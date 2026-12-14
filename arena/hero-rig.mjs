@@ -7,9 +7,9 @@ export function makeHeroRig(B,scene,spec,material){
  function bone(name,p,xyz){const prev=p<0?[0,0,0]:joints[p],m=B.Matrix.Translation(xyz[0]-prev[0],xyz[1]-prev[1],xyz[2]-prev[2]);let b=new B.Bone(name,skeleton,p<0?null:bones[p],m);bones.push(b);joints.push(xyz);parent.push(p);return bones.length-1}
  const root=bone('root',-1,[0,0,0]),pelvis=bone('pelvis',root,[0,25,0]),chest=bone('spine',pelvis,[0,38,0]),head=bone('head',chest,[0,50,0]),cape=bone('coat',chest,[-6,42,0]),legs=[],arms=[];
  for(let s of [-1,1]){let hip=bone('hip'+s,pelvis,[0,25,s*5.3]),knee=bone('knee'+s,hip,[0,13,s*5.3]),ankle=bone('ankle'+s,knee,[0,3,s*5.3]);legs.push([hip,knee,ankle]);let sh=bone('shoulder'+s,chest,[0,42,s*(heavy?12:10)]),el=bone('elbow'+s,sh,[1,31,s*(heavy?14:12)]),hand=bone('hand'+s,el,[3,23,s*(heavy?14:12)]);arms.push([sh,el,hand])}
- const P=[],N=[],C=[],I=[],W=[],indices=[],colors=new Map();
+ const P=[],N=[],C=[],I=[],W=[],indices=[],UV=[],colors=new Map();
  function col(hex){if(!colors.has(hex)){let c=B.Color3.FromHexString(hex);colors.set(hex,[c.r,c.g,c.b])}return colors.get(hex)}
- function tri(a,b,c,hex,k,shade=1){let u=b.map((v,i)=>v-a[i]),v=c.map((v,i)=>v-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n)||1;n=n.map(x=>x/l);let rgb=col(hex);for(let p of [a,b,c]){indices.push(P.length/3);P.push(...p);N.push(...n);C.push(...rgb.map(x=>Math.min(1,x*shade)),1);I.push(k,0,0,0);W.push(1,0,0,0)}}
+ function tri(a,b,c,hex,k,shade=1){let u=b.map((v,i)=>v-a[i]),v=c.map((v,i)=>v-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n)||1;n=n.map(x=>x/l);let rgb=col(hex);for(let p of [a,b,c]){indices.push(P.length/3);P.push(...p);N.push(...n);C.push(...rgb.map(x=>Math.min(1,x*shade)),1);I.push(k,0,0,0);W.push(1,0,0,0);UV.push(p[0]/18+p[2]/37,p[1]/20)}}
  function quad(a,b,c,d,hex,k,shade=1){tri(a,b,c,hex,k,shade);tri(a,c,d,hex,k,shade)}
  // Elliptical profile; seams, insets and edge trim are geometry rather than spheres.
  function shell(cx,cz,rings,hex,k,n=12){const ring=([y,rx,rz],a)=>[cx+Math.cos(a)*rx,y,cz+Math.sin(a)*rz];for(let j=0;j<rings.length-1;j++)for(let i=0;i<n;i++){let a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n;quad(ring(rings[j],a),ring(rings[j+1],a),ring(rings[j+1],b),ring(rings[j],b),hex,k,1-(i%3)*.035)}}
@@ -40,9 +40,23 @@ export function makeHeroRig(B,scene,spec,material){
  for(let j=-3;j<=3;j++){let z=j*1.5;rod([-1,57,z],[-7-(Math.abs(j)%2)*2,49-(female?3:0),z*1.25],2.2,.1,hair,head,5)}
  if([5,6,8].includes(id))for(let s of [-1,1])rod([0,57,s*4],[0,65,s*7],2.2,.05,trim,head,6);
  if(id===1||female||mage||id===6){for(let s of [-1,1]){quad([-5,43,s*4],[-7,42,s*10],[-11,23,s*12],[-13,17,s*4],cloth,cape);quad([-7.2,42,s*10],[-7.2,42,s*9],[-12,23,s*11],[-12,23,s*12],trim,cape);quad([-13,17,s*4],[-11,23,s*12],[-13,20,s*12],[-15,15,s*4],accent,cape)}}
- const mesh=new B.Mesh('hero-rig-'+id,scene),data=new B.VertexData();data.positions=new Float32Array(P);data.normals=new Float32Array(N);data.colors=new Float32Array(C);data.indices=new Uint16Array(indices);data.matricesIndices=new Float32Array(I);data.matricesWeights=new Float32Array(W);data.applyToMesh(mesh,false);mesh.skeleton=skeleton;mesh.numBoneInfluencers=4;mesh.computeBonesUsingShaders=true;mesh.material=material;mesh.isPickable=false;mesh.alwaysSelectAsActiveMesh=true;mesh.setEnabled(false);skeleton.prepare();
- const zero=new B.Vector3(0,0,0),rot=bones.map(()=>zero.clone());function pose(i,x,y,z){rot[i].set(x,y,z);bones[i].setRotation(rot[i],B.Space.LOCAL)}
- return {mesh,skeleton,triangles:indices.length/3,update(h,t){mesh.setEnabled(true);mesh.position.set(h.x,Math.abs(Math.sin(h.gait||0))*(h.walk?1.1:0),h.y);mesh.rotation.y=-(h.angle||0);let k=heavy?1.12:1;mesh.scaling.set(k,k,k);let walk=h.walk?Math.sin(h.gait||0):0,attack=h.attack||0,dash=h.dash?1:0;pose(pelvis,0,0,-dash*.12);pose(chest,0,walk*.045,-dash*.19+attack*.09);pose(head,0,0,.03*Math.sin(t*2+id));pose(cape,walk*.08,walk*.16,-.12-walk*.1-dash*.24);
- for(let i=0;i<2;i++){let s=i?1:-1,g=walk*s,[hi,kn,an]=legs[i],[sh,el,ha]=arms[i];pose(hi,0,0,g*.43-dash*.2);pose(kn,0,0,-Math.max(0,-g)*.65);pose(an,0,0,Math.max(0,-g)*.21);pose(sh,s*.06,i?attack*.8:0,-g*.32+(i?attack*1.05:0));pose(el,0,0,.16+(i?attack*.44:0));pose(ha,0,0,i?attack*.32:0)}
- },hide(){mesh.setEnabled(false)},dispose(){mesh.dispose();skeleton.dispose()}};
+ // Distinct layered insignia, armor flanges, cloth and weapon profiles.
+ for(let s of [-1,1]){let [hi,kn,an]=legs[s===1?1:0], [sh,el,ha]=arms[s===1?1:0],zs=s*(heavy?12:10),ze=s*(heavy?14:12);
+ for(let j=0;j<3;j++){let y=43-j*2.4,z=zs+s*j*1.5;rod([-5,y,z],[5,y,z],.44,.44,trim,sh,6);rod([4,y,z],[6,y-3,z+s*3],.48,.36,accent,sh,5)}
+ for(let j=0;j<3;j++)box(3.8,6+j*2.1,s*5.3,.55,.42,2.7,trim,kn);
+ if(heavy){shell(1,zs,[[35,4,5],[40,7,7],[44,6,6],[47,2,3]],armor,sh,10);box(7,40,zs,.8,3.2,2,accent,sh)}
+ if(id===1){for(let j=0;j<4;j++){let y=28-j*2.1;quad([-5,y,s*8],[4,y,s*8],[4,y-3,s*11],[-5,y-3,s*11],j%2?cloth:trim,pelvis)}}
+ if(s===1&&!mage&&!gun){let end=heavy?37:48;quad([9,24,ze-1.6],[end-5,24,ze-1],[end,25,ze],[10,25,ze],metal,ha);rod([10,24,ze-1.4],[end-3,25,ze-.3],.28,.08,'#f1f6ef',ha,4)}
+ if(id===3||id===8){box(-5,37,zs*.45,3,7,2,armor,chest);box(-8.1,38,zs*.45,.4,5,.6,accent,chest)}
+ }
+ for(let s of [-1,1]){rod([6,43,s*2],[7,39,s*5],.6,.6,trim,chest,6);rod([7,39,s*5],[7.5,33,s*3],.6,.6,trim,chest,6)}
+ if(id===1||female){for(let j=-3;j<=3;j++){let z=j*1.4;rod([2.3,58,z],[4.7,52+(Math.abs(j)%3),z*1.25],1.5,.06,hair,head,6)}}
+ if(id===1){rod([-5,57,0],[-9,49,0],2.4,1.2,hair,head,8);rod([-9,49,0],[-13,42,0],1.2,.08,hair,head,8)}
+ if(id===5){for(let s of [-1,1])rod([0,58,s*4],[3,68,s*8],2.3,.05,trim,head,8)}
+ if(mage){for(let j=0;j<6;j++){let a=j*Math.PI/3;rod([3+Math.cos(a)*5,55,arms[1]&& (heavy?14:12)+Math.sin(a)*5],[3+Math.cos(a)*6,61,(heavy?14:12)+Math.sin(a)*6],.7,.08,trim,arms[1][2],5)}}
+ const mesh=new B.Mesh('hero-rig-'+id,scene),data=new B.VertexData();data.positions=new Float32Array(P);data.normals=new Float32Array(N);data.colors=new Float32Array(C);data.uvs=new Float32Array(UV);data.indices=new Uint16Array(indices);data.matricesIndices=new Float32Array(I);data.matricesWeights=new Float32Array(W);data.applyToMesh(mesh,false);mesh.skeleton=skeleton;mesh.numBoneInfluencers=4;mesh.computeBonesUsingShaders=true;mesh.material=material;mesh.isPickable=false;mesh.alwaysSelectAsActiveMesh=true;mesh.setEnabled(false);skeleton.prepare();
+ const zero=new B.Vector3(0,0,0),rot=bones.map(()=>zero.clone());let prevTime=null,blend=1;function pose(i,x,y,z){let p=rot[i];p.set(p.x+(x-p.x)*blend,p.y+(y-p.y)*blend,p.z+(z-p.z)*blend);bones[i].setRotation(p,B.Space.LOCAL)}
+ return {mesh,skeleton,triangles:indices.length/3,update(h,t){blend=prevTime===null?1:1-Math.exp(-Math.max(0,Math.min(.12,t-prevTime))*22);prevTime=t;mesh.setEnabled(true);mesh.position.set(h.x,Math.abs(Math.sin(h.gait||0))*(h.walk?1.1:0),h.y);mesh.rotation.y=-(h.angle||0);let k=heavy?1.12:1;mesh.scaling.set(k,k,k);let walk=h.walk?Math.sin(h.gait||0):0,attack=h.attack||0,dash=h.dash?1:0,cast=h.cast||0,hit=h.hit||0;pose(pelvis,0,0,-dash*.12);pose(chest,0,walk*.045+attack*.12,-dash*.19+attack*.09-hit*.18);pose(head,0,0,.03*Math.sin(t*2+id));pose(cape,walk*.08,walk*.16,-.12-walk*.1-dash*.24);
+ for(let i=0;i<2;i++){let s=i?1:-1,g=walk*s,[hi,kn,an]=legs[i],[sh,el,ha]=arms[i];pose(hi,0,0,g*.43-dash*.2);pose(kn,0,0,-Math.max(0,-g)*.65);pose(an,0,0,Math.max(0,-g)*.21);pose(sh,s*.06,i?attack*.8:0,-g*.32+(i?attack*1.05:0)+cast*.9);pose(el,0,0,.16+(i?attack*.44:0));pose(ha,0,0,i?attack*.32:0)}
+ },hide(){mesh.setEnabled(false);prevTime=null},dispose(){mesh.dispose();skeleton.dispose()}};
 }
