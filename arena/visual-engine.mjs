@@ -5,7 +5,7 @@ import {GLTFLoader} from './vendor/loaders/GLTFLoader.js';
 import {clone as cloneSkeleton} from './vendor/utils/SkeletonUtils.js';
 import {MODELS} from './assets/nature-models.js';
 import {GARDEN} from './assets/garden-models.js';
-import {createWorldArt} from './world-art.mjs?v=22';
+import {createWorldArt} from './world-art.mjs?v=23';
 
 const loader=new GLTFLoader(), modelLibrary={}, U=1/255;
 const linearLUT=Float32Array.from({length:1025},(_,i)=>{let v=i/1024;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});const lin=v=>linearLUT[Math.max(0,Math.min(1024,Math.round(v*1024)))];
