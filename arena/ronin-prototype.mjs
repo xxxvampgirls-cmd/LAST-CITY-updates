@@ -9,7 +9,7 @@ export function makeRoninPrototype(B,scene,spec,material){
  for(let s of [-1,1]){let hip=bone('hip'+s,pelvis,[0,25,s*5.3]),knee=bone('knee'+s,hip,[0,13,s*5.3]),ankle=bone('ankle'+s,knee,[0,3,s*5.3]);legs.push([hip,knee,ankle]);let sh=bone('shoulder'+s,chest,[0,42,s*(heavy?12:10)]),el=bone('elbow'+s,sh,[1,31,s*(heavy?14:12)]),hand=bone('hand'+s,el,[3,23,s*(heavy?14:12)]);arms.push([sh,el,hand])}
  const P=[],N=[],C=[],I=[],W=[],indices=[],UV=[],colors=new Map();
  function col(hex){if(!colors.has(hex)){let c=B.Color3.FromHexString(hex);colors.set(hex,[c.r,c.g,c.b])}return colors.get(hex)}
- let normalFn=null;function tri(a,b,c,hex,k,shade=1){let u=b.map((v,i)=>v-a[i]),v=c.map((v,i)=>v-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n)||1;n=n.map(x=>x/l);let rgb=col(hex);for(let p of [a,b,c]){indices.push(P.length/3);P.push(...p);N.push(...(normalFn?normalFn(p):n));C.push(...rgb.map(x=>Math.min(1,x*shade)),1);I.push(k,0,0,0);W.push(1,0,0,0);UV.push(p[0]/18+p[2]/37,p[1]/20)}}
+ let normalFn=null;function tri(a,b,c,hex,k,shade=1){let u=b.map((v,i)=>v-a[i]),v=c.map((v,i)=>v-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n)||1;n=n.map(x=>x/l);let rgb=col(hex);for(let p of [a,b,c]){indices.push(P.length/3);P.push(...p);N.push(...(normalFn?normalFn(p):n));let pigment=id===1?1+.035*Math.sin(p[1]*2.3+p[2]*1.7)+.045*Math.sin(p[0]*.7+p[1]*.42):1;C.push(...rgb.map(x=>Math.min(1,x*shade*pigment)),1);I.push(k,0,0,0);W.push(1,0,0,0);UV.push(p[0]/18+p[2]/37,p[1]/20)}}
  function quad(a,b,c,d,hex,k,shade=1){tri(a,b,c,hex,k,shade);tri(a,c,d,hex,k,shade)}
  // Elliptical profile; seams, insets and edge trim are geometry rather than spheres.
  function shell(cx,cz,rings,hex,k,n=12){const ring=([y,rx,rz],a)=>[cx+Math.cos(a)*rx,y,cz+Math.sin(a)*rz];for(let j=0;j<rings.length-1;j++)for(let i=0;i<n;i++){let a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n;quad(ring(rings[j],a),ring(rings[j+1],a),ring(rings[j+1],b),ring(rings[j],b),hex,k,1-(i%3)*.035)}}
@@ -19,7 +19,7 @@ export function makeRoninPrototype(B,scene,spec,material){
  // Original Ronin art prototype: layered hakama, curved haori, visible face, katana.
  const styles=[
  ['#39334d','#e6b2bd','#f9d9d8','#ad715e','#fff0dc','#e2d7e4','#e6b39a','#30283c','#e7d8e8',.93],
- ['#252c45','#a52d39','#d35d4b','#d6a55e','#ebd5b3','#d2e3e8','#e0b097','#242435','#dce5e9',1],
+ ['#252c45','#a52d39','#d35d4b','#d6a55e','#ebd5b3','#d2e3e8','#e0b097','#242435','#25232e',1],
  ['#384751','#4e817d','#86b1a4','#cda86b','#e2d8b7','#d0d9d7','#b88c72','#27343d','#4b4b4e',1.18],
  ['#262d43','#465577','#8499d4','#c7ad83','#d5dfeb','#bdd7e5','#d3a38a','#202638','#34334d',.89],
  ['#442e48','#a76542','#e0a455','#e9bd66','#fae5be','#e5d5cb','#e8af99','#392a3d','#ddac79',.91],
@@ -79,7 +79,24 @@ export function makeRoninPrototype(B,scene,spec,material){
  // wind-bent asymmetric haori sleeve behind the shoulder
  for(let side of [-1,1]){let rows=[];for(let j=0;j<=7;j++){let f=j/7;rows.push(Array.from({length:7},(_,i)=>{let u=i/6;return [-4.7-6.5*f-Math.sin(u*Math.PI)*2.1,43-28*f+Math.sin(u*Math.PI)*f*3,side*(3+u*(8+6*f))]}))}for(let j=0;j<7;j++)for(let i=0;i<6;i++)quad(rows[j][i],rows[j][i+1],rows[j+1][i+1],rows[j+1][i],j===6?cream:i===0?redLight:red,cape)}
  rod([-4,46,0],[-12,43,2],1.5,1.0,red,cape,8);rod([-12,43,2],[-17,36,3],1.0,.05,red,cape,8);
- const mesh=new B.Mesh('hero-rig-'+id,scene),data=new B.VertexData();data.positions=new Float32Array(P);data.normals=new Float32Array(N);data.colors=new Float32Array(C);data.uvs=new Float32Array(UV);data.indices=new Uint16Array(indices);data.matricesIndices=new Float32Array(I);data.matricesWeights=new Float32Array(W);data.applyToMesh(mesh,false);mesh.skeleton=skeleton;mesh.numBoneInfluencers=4;mesh.computeBonesUsingShaders=true;mesh.material=material;mesh.isPickable=false;mesh.alwaysSelectAsActiveMesh=true;mesh.setEnabled(false);skeleton.prepare();
+ if(id===1){
+ // Sculpted jaw, cheek planes and recessed eyes, layered black hair.
+ for(let side of [-1,1]){
+ ell(3.1,51.5,side*2.3,2.8,3.1,2.5,face,head,18);
+ rod([5.1,54.6,side*.9],[4.8,55.0,side*3.4],.31,.12,black,head,8);
+ rod([5.3,53.6,side*1.0],[4.9,53.5,side*3.0],.16,.07,'#87584f',head,6);
+ for(let i=0;i<9;i++){let a=i/8;rod([-2,59.8,side*(.5+a*4.8)],[-5.7,55.5,side*(1+a*4.6)],.55,.12,i%2?'#393643':'#24232d',head,8)}
+ // Folded textile, embroidered wave motifs on curved lower coat.
+ for(let j=0;j<4;j++){let y=16+j*2.6;for(let i=0;i<5;i++){let a=.35+i*.24;let pts=Array.from({length:9},(_,k)=>{let t=k/8*Math.PI;return [(9.1-(y-16)*.13)*Math.cos(a+.17*Math.cos(t))-(29-y)*.10,y+1.1*Math.sin(t),side*(10.8-(y-16)*.13)*Math.sin(a+.17*Math.cos(t))]});for(let k=0;k<8;k++)rod(pts[k],pts[k+1],.11,.11,cream,pelvis,5)}}
+ for(let i=0;i<5;i++){let z=side*(3.2+i*.85);rod([5.1,15,z],[5.5,23,z],.18,.10,'#53566c',legs[side===1?1:0][0],6)}
+ }
+ // layered scabbard, cord wrapping and belt ornaments
+ rod([-3,28,-9],[-32,18,-12],1.7,1.2,black,pelvis,16);
+ for(let i=0;i<5;i++)rod([-4-i*.8,27.7-i*.28,-9],[-4-i*.8,27.7-i*.28,-10.8],.26,.26,gold,pelvis,6);
+ ell(-31,18,-12,1.7,1.4,1.4,gold,pelvis,12);
+ for(let i=0;i<7;i++){let a=i*Math.PI/3.5;rod([7.8,28,0],[8.2,28+2*Math.cos(a),2*Math.sin(a)],.18,.18,cream,pelvis,6)}
+}
+ const mesh=new B.Mesh('hero-rig-'+id,scene),data=new B.VertexData();data.positions=new Float32Array(P);data.normals=new Float32Array(N);data.colors=new Float32Array(C);data.uvs=new Float32Array(UV);data.indices=P.length/3>65535?new Uint32Array(indices):new Uint16Array(indices);data.matricesIndices=new Float32Array(I);data.matricesWeights=new Float32Array(W);data.applyToMesh(mesh,false);mesh.skeleton=skeleton;mesh.numBoneInfluencers=4;mesh.computeBonesUsingShaders=true;mesh.material=material;mesh.isPickable=false;mesh.alwaysSelectAsActiveMesh=true;mesh.setEnabled(false);skeleton.prepare();
  const zero=new B.Vector3(0,0,0),rot=bones.map(()=>zero.clone());let prevTime=null,blend=1;function pose(i,x,y,z){let p=rot[i];p.set(p.x+(x-p.x)*blend,p.y+(y-p.y)*blend,p.z+(z-p.z)*blend);bones[i].setRotation(p,B.Space.LOCAL)}
  return {mesh,skeleton,triangles:indices.length/3,update(h,t){blend=prevTime===null?1:1-Math.exp(-Math.max(0,Math.min(.12,t-prevTime))*22);prevTime=t;mesh.setEnabled(true);mesh.position.set(h.x,Math.abs(Math.sin(h.gait||0))*(h.walk?1.1:0),h.y);mesh.rotation.y=-(h.angle||0);let k=heavy?1.08:1;mesh.scaling.set(k*bodyWidth,k,k*bodyWidth);let walk=h.walk?Math.sin(h.gait||0):0,attack=h.attack||0,dash=h.dash?1:0,cast=h.cast||0,hit=h.hit||0;pose(pelvis,0,0,-dash*.12);pose(chest,0,walk*.045+attack*.12,-dash*.19+attack*.09-hit*.18);pose(head,0,0,.03*Math.sin(t*2+id));pose(cape,walk*.08,walk*.16,-.12-walk*.1-dash*.24);
  for(let i=0;i<2;i++){let s=i?1:-1,g=walk*s,[hi,kn,an]=legs[i],[sh,el,ha]=arms[i];pose(hi,0,0,g*.43-dash*.2);pose(kn,0,0,-Math.max(0,-g)*.65);pose(an,0,0,Math.max(0,-g)*.21);pose(sh,s*.06,i?attack*.8:0,-g*.32+(i?attack*1.05:0)+cast*.9);pose(el,0,0,.16+(i?attack*.44:0));pose(ha,0,0,i?attack*.32:0)}
