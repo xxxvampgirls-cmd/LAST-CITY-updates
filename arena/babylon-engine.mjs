@@ -27,7 +27,7 @@ function create(canvas){
  function staticRaw(data){if(!data.length)return;let count=data.length/6,P=new Float32Array(count*3),N=new Float32Array(count*3),C=new Float32Array(count*4);writeRaw(data,P,N,C);let m=new B.Mesh('static-world',scene),vd=new B.VertexData();vd.positions=P;vd.normals=N;vd.colors=C;vd.indices=Uint32Array.from({length:count},(_,i)=>i);vd.applyToMesh(m);m.material=dynamic.material;m.isPickable=false;objects.push(m)}
  function updateRaw(data){let count=data.length/6;dynamic.setEnabled(count>0);if(!count)return;
   if(capacity<count){capacity=Math.max(1024,Math.ceil(count*1.25/3)*3);bufP=new Float32Array(capacity*3);bufN=new Float32Array(capacity*3);bufC=new Float32Array(capacity*4);writeRaw(data,bufP,bufN,bufC);dynamic.setVerticesData(K.PositionKind,bufP,true);dynamic.setVerticesData(K.NormalKind,bufN,true);dynamic.setVerticesData(K.ColorKind,bufC,true);dynamic.setIndices(Uint32Array.from({length:capacity},(_,i)=>i),capacity);dynamic.alwaysSelectAsActiveMesh=true;
-  }else{writeRaw(data,bufP,bufN,bufC);dynamic.updateVerticesDataDirectly(K.PositionKind,bufP.subarray(0,count*3),0);dynamic.updateVerticesDataDirectly(K.NormalKind,bufN.subarray(0,count*3),0);dynamic.updateVerticesDataDirectly(K.ColorKind,bufC.subarray(0,count*4),0)}
+  }else{writeRaw(data,bufP,bufN,bufC);dynamic.geometry.updateVerticesDataDirectly(K.PositionKind,bufP.subarray(0,count*3),0);dynamic.geometry.updateVerticesDataDirectly(K.NormalKind,bufN.subarray(0,count*3),0);dynamic.geometry.updateVerticesDataDirectly(K.ColorKind,bufC.subarray(0,count*4),0)}
   if(dynamic.subMeshes[0]){dynamic.subMeshes[0].indexCount=count;dynamic.subMeshes[0].verticesCount=count}
  }
  function plane(name,x0,y0,x1,y1,z,mat){let mesh=new B.Mesh(name,scene),v=new B.VertexData();v.positions=[x0,y0,z,x1,y0,z,x1,y1,z,x0,y1,z];v.indices=[0,2,1,0,3,2];v.normals=[0,0,1,0,0,1,0,0,1,0,0,1];v.uvs=[0,0,1,0,1,1,0,1];v.applyToMesh(mesh);mesh.material=mat;mesh.isPickable=false;objects.push(mesh);return mesh}
@@ -49,6 +49,6 @@ function create(canvas){
   let W=v.cw/v.scale,H=v.ch/v.scale,offset=H*.045,cx=v.cam.x,cy=-v.cam.y,d=5500;camera.orthoLeft=-W/2;camera.orthoRight=W/2;camera.orthoTop=H/2+offset;camera.orthoBottom=-H/2+offset;camera.position.set(cx-v.sa*v.cos*d,cy-v.ca*v.cos*d,v.sin*d);camera.setTarget(new B.Vector3(cx,cy,0));camera.getProjectionMatrix(true);
   updateContacts(v.contacts||[]);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
  }
- return {name:'Babylon.js',mobile,legacyUnits:true,render,info(){return {engine:'Babylon.js '+B.Engine.Version,fps:Math.round(1000/avg),scale:Math.round(scale*100),mobile,shadows:false,p95:Math.round(p95*10)/10,cpu:Math.round(cpu*10)/10,drawCalls:scene.getActiveMeshes().length,activeMeshes:scene.getActiveMeshes().length}},dispose(){clearWorld();scene.dispose();engine.dispose()}};
+ return {name:'Babylon.js',mobile,legacyUnits:true,render,info(){return {engine:'Babylon.js '+B.Engine.Version,fps:Math.round(1000/avg),scale:Math.round(scale*100),mobile,shadows:false,p95:Math.round(p95*10)/10,cpu:Math.round(cpu*10)/10,activeMeshes:scene.getActiveMeshes().length}},dispose(){clearWorld();scene.dispose();engine.dispose()}};
 }
 window.LCBabylon={create};
