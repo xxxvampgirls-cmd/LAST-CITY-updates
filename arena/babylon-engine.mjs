@@ -13,7 +13,7 @@ function create(canvas){
  const color=(hex)=>B.Color3.FromHexString(hex);
  function material(name,col,lit=true){const m=new B.StandardMaterial(name,scene);m.diffuseColor=color(col);m.specularColor=new B.Color3(.10,.10,.10);m.specularPower=28;m.backFaceCulling=false;if(!lit){m.disableLighting=true;m.emissiveColor=color(col)}return m}
  let objects=[],mats=[],textures=[],worldId=null,frame=0,last=0,avg=mobile?22:16.7,scale=mobile?.78:1,lastChange=0,cpu=0,samples=[],p95=0;
- const dynamic=new B.Mesh('battle-batch',scene);dynamic.alwaysSelectAsActiveMesh=true;dynamic.isPickable=false;dynamic.material=material('battle-colors','#ffffff');dynamic.useVertexColors=true;
+ const dynamic=new B.Mesh('battle-batch',scene);dynamic.alwaysSelectAsActiveMesh=true;dynamic.isPickable=false;dynamic.material=material('battle-colors','#ffffff');dynamic.useVertexColors=true;dynamic.setEnabled(false);
  let capacity=0,bufP,bufN,bufC;const poses=new Map(),activePoses=new Set();let poseBytes=0,poseCount=0,poseTriangles=0,rawTriangles=0;
  const K=B.VertexBuffer;
  function writeRaw(data,P,N,C){
@@ -76,7 +76,7 @@ function create(canvas){
   for(let i=0;i<templates.length;i++){let t=templates[i];if(!poses.has(t.key))addPose(t.key,t.build());if(i%3===0||i===templates.length-1){progress(35+Math.round(48*(i+1)/templates.length),'GPU-модели '+(i+1)+' / '+templates.length);await tick()}}
   progress(85,'Компиляция материалов и шейдеров');await tick();
   const first=poses.values().next().value;if(first){first.mesh.setEnabled(true);first.mesh.thinInstanceCount=1;try{await dynamic.material.forceCompilationAsync(first.mesh,{useInstances:true})}finally{first.mesh.setEnabled(false);first.mesh.thinInstanceCount=0}}
-  await Promise.all(objects.filter(o=>o.material&&o.material!==dynamic.material).map(o=>o.material.forceCompilationAsync(o,{useInstances:o.hasThinInstances})));
+  await Promise.all(objects.filter(o=>o.material).map(o=>o.material.forceCompilationAsync(o,{useInstances:!!o.hasThinInstances})));await shadowMat.forceCompilationAsync(shadow,{useInstances:true});
   await scene.whenReadyAsync();
   progress(97,'Буферы подготовлены');await tick();last=0;frame=0;samples=[];avg=mobile?22:16.7;
  }
