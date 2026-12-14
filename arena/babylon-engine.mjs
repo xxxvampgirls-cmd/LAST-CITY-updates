@@ -1,12 +1,13 @@
+import {makeHeroRig} from './hero-rig.mjs?v=60';
 import {terrainCanvas} from './terrain-canvas.mjs?v=26';
 import {createWorldArt} from './world-art.mjs?v=23';
 // The simulation retains its existing world coordinates. Babylon is the actual renderer;
 // the old environment kit supplies CPU-side mesh and instance data during migration.
-function create(canvas){
+function create(canvas,providedEngine=null){
  const B=window.BABYLON;if(!B)throw Error('Babylon.js not loaded');
  const mobile=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/i.test(navigator.userAgent);
- const settings=new URLSearchParams(location.search),high=settings.get('quality')==='high',debug=settings.get('debug')==='1';const engine=new B.Engine(canvas,false,{preserveDrawingBuffer:false,stencil:false,adaptToDeviceRatio:false,powerPreference:'high-performance'},false);
- const scene=new B.Scene(engine);const instrumentation=debug&&B.EngineInstrumentation?new B.EngineInstrumentation(engine):null;if(instrumentation)instrumentation.captureGPUFrameTime=true;scene.useRightHandedSystem=true;scene.clearColor=new B.Color4(.31,.43,.45,1);scene.skipPointerMovePicking=true;scene.skipPointerDownPicking=true;scene.skipPointerUpPicking=true;
+ const settings=new URLSearchParams(location.search),high=settings.get('quality')==='high',debug=settings.get('debug')==='1';const engine=providedEngine||new B.Engine(canvas,false,{preserveDrawingBuffer:false,stencil:false,adaptToDeviceRatio:false,powerPreference:'high-performance'},false);
+ const scene=new B.Scene(engine);const instrumentation=debug&&!engine.isWebGPU&&B.EngineInstrumentation?new B.EngineInstrumentation(engine):null;if(instrumentation)instrumentation.captureGPUFrameTime=true;scene.useRightHandedSystem=true;scene.clearColor=new B.Color4(.31,.43,.45,1);scene.skipPointerMovePicking=true;scene.skipPointerDownPicking=true;scene.skipPointerUpPicking=true;
  const camera=new B.FreeCamera('MOBA camera',new B.Vector3(0,0,100),scene);camera.upVector=new B.Vector3(0,1,0);camera.mode=B.Camera.ORTHOGRAPHIC_CAMERA;camera.minZ=1;camera.maxZ=13000;scene.activeCamera=camera;
  const hemi=new B.HemisphericLight('sky',new B.Vector3(0,1,0),scene);hemi.intensity=.66;hemi.diffuse=new B.Color3(.92,.96,1);hemi.groundColor=new B.Color3(.35,.43,.36);
  const sun=new B.DirectionalLight('sun',new B.Vector3(.45,-.9,.35),scene);sun.diffuse=new B.Color3(1,.92,.80);sun.intensity=1.02;
@@ -16,6 +17,7 @@ function create(canvas){
  const dynamic=new B.Mesh('battle-batch',scene);dynamic.alwaysSelectAsActiveMesh=true;dynamic.isPickable=false;dynamic.material=material('battle-colors','#ffffff');dynamic.useVertexColors=true;dynamic.setEnabled(false);
  let capacity=0,bufP,bufN,bufC;const poses=new Map(),activePoses=new Set();let poseBytes=0,poseCount=0,poseTriangles=0,rawTriangles=0;
  const K=B.VertexBuffer;
+ const heroRigs=new Map();let rigEnabled=false,rigTriangles=0;const rigMaterial=material('hero-armor','#ffffff');rigMaterial.specularColor=new B.Color3(.21,.22,.24);rigMaterial.specularPower=48;
  function writeRaw(data,P,N,C){
   const count=data.length/6;
   for(let i=0;i<count;i+=3){
@@ -33,6 +35,11 @@ function create(canvas){
  let matrices=new Float32Array(32*16);mesh.thinInstanceSetBuffer('matrix',matrices,16,false);mesh.thinInstanceCount=0;mesh.setEnabled(false);
  poses.set(key,{mesh,matrices,count:0,triangles:count/3});poseBytes+=P.byteLength+N.byteLength+C.byteLength+vd.indices.byteLength+matrices.byteLength
  }
+ async function prepareRigs(specs){if(rigEnabled||!specs?.length||settings.get('rig')==='off')return;
+ try{for(let spec of specs){let id=spec.side*5+spec.i,rig=makeHeroRig(B,scene,spec,rigMaterial);heroRigs.set(id,rig)}
+ const first=heroRigs.values().next().value;first.mesh.setEnabled(true);await rigMaterial.forceCompilationAsync(first.mesh);first.hide();rigEnabled=true;
+ }catch(e){console.warn('Rig cache fallback',e);for(let r of heroRigs.values())r.dispose();heroRigs.clear();rigEnabled=false}}
+ function updateRigs(list,time){if(!rigEnabled)return;let seen=new Set();rigTriangles=0;for(let h of list||[]){let r=heroRigs.get(h.id);if(!r)continue;r.update(h,time);seen.add(h.id);rigTriangles+=r.triangles}for(let [id,r] of heroRigs)if(!seen.has(id))r.hide()}
  function updatePoses(entries){
   for(let p of activePoses)p.count=0;
   poseCount=0;poseTriangles=0;const used=new Set();
@@ -69,19 +76,23 @@ function create(canvas){
   if(frame>30&&now-lastChange>1800){if(avg>21&&cpu<avg*.82)scale=Math.max(mobile?.60:.72,scale-.04);else if(avg<17.5)scale=Math.min(1,scale+.02);lastChange=now}
   let rw=Math.max(1,Math.round(v.width*scale)),rh=Math.max(1,Math.round(v.height*scale));if(canvas.width!==rw||canvas.height!==rh)engine.setSize(rw,rh,true);
   let W=v.cw/v.scale,H=v.ch/v.scale,offset=H*.045,cx=v.cam.x,cy=-v.cam.y,d=5500;camera.orthoLeft=-W/2;camera.orthoRight=W/2;camera.orthoTop=H/2+offset;camera.orthoBottom=-H/2+offset;camera.position.set(cx-v.sa*v.cos*d,v.sin*d,-cy+v.ca*v.cos*d);camera.setTarget(new B.Vector3(cx,0,-cy));camera.getProjectionMatrix(true);
-  updateContacts(v.contacts||[]);updateEffects(v.effects||[]);updatePoses(v.poses||[]);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
+  updateContacts(v.contacts||[]);updateEffects(v.effects||[]);updatePoses(v.poses||[]);updateRigs(v.heroes||[],v.time);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
  }
- async function prepare(w,templates,progress){
+ async function prepare(w,templates,progress,specs){
   const tick=()=>new Promise(r=>setTimeout(r,0));
   progress(18,'Карта и текстуры');await tick();if(worldId!==w.id)setup(w);
   progress(35,'Модели и кадры анимации');await tick();
   for(let i=0;i<templates.length;i++){let t=templates[i];if(!poses.has(t.key))addPose(t.key,t.build());if(i%3===0||i===templates.length-1){progress(35+Math.round(48*(i+1)/templates.length),'GPU-модели '+(i+1)+' / '+templates.length);await tick()}}
-  progress(85,'Компиляция материалов и шейдеров');await tick();
+  progress(83,'Подготовка скелетов героев');await tick();await prepareRigs(specs);progress(87,'Компиляция материалов и шейдеров');await tick();
   const first=poses.values().next().value;if(first){first.mesh.setEnabled(true);first.mesh.thinInstanceCount=1;try{await dynamic.material.forceCompilationAsync(first.mesh,{useInstances:true})}finally{first.mesh.setEnabled(false);first.mesh.thinInstanceCount=0}}
   const variants=new Map();for(let o of objects){if(!o.material)continue;let key=o.material.uniqueId+':'+!!o.hasThinInstances+':'+o.isVerticesDataPresent(K.ColorKind);if(!variants.has(key))variants.set(key,o)}await Promise.all([...variants.values()].map(o=>o.material.forceCompilationAsync(o,{useInstances:!!o.hasThinInstances})));await shadowMat.forceCompilationAsync(shadow,{useInstances:true});await fxMat.forceCompilationAsync(fxRing,{useInstances:true});
   await scene.whenReadyAsync();
   progress(97,'Буферы подготовлены');await tick();last=0;frame=0;samples=[];avg=mobile?22:16.7;
  }
- return {name:'Babylon.js',mobile,legacyUnits:true,cachedUnits:true,prepare,render,info(){return {engine:'Babylon.js '+B.Engine.Version,fps:Math.round(1000/avg),scale:Math.round(scale*100),mobile,shadows:false,p95:Math.round(p95*10)/10,cpu:Math.round(cpu*10)/10,gpuMs:instrumentation?Math.round(instrumentation.gpuFrameTimeCounter.average/1e5)/10:null,frameMs:Math.round(avg*10)/10,activeMeshes:scene.getActiveMeshes().length,quality:high?'high':'balanced',activeIndices:scene.getActiveIndices(),cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){clearWorld();poses.clear();activePoses.clear();instrumentation?.dispose();scene.dispose();engine.dispose()}};
+ return {name:'Babylon.js',mobile,legacyUnits:true,cachedUnits:true,get riggedHeroes(){return rigEnabled},prepare,render,info(){return {engine:'Babylon.js '+B.Engine.Version,api:engine.isWebGPU?'WebGPU':'WebGL',riggedHeroes:rigEnabled?heroRigs.size:0,rigTriangles,fps:Math.round(1000/avg),scale:Math.round(scale*100),mobile,shadows:false,p95:Math.round(p95*10)/10,cpu:Math.round(cpu*10)/10,gpuMs:instrumentation?Math.round(instrumentation.gpuFrameTimeCounter.average/1e5)/10:null,frameMs:Math.round(avg*10)/10,activeMeshes:scene.getActiveMeshes().length,quality:high?'high':'balanced',activeIndices:scene.getActiveIndices(),cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){clearWorld();poses.clear();activePoses.clear();for(let r of heroRigs.values())r.dispose();heroRigs.clear();instrumentation?.dispose();scene.dispose();engine.dispose()}};
 }
-window.LCBabylon={create};
+async function createAsync(canvas){
+ const B=window.BABYLON,p=new URLSearchParams(location.search);if(p.get('gpu')==='1'&&B.WebGPUEngine&&await B.WebGPUEngine.IsSupportedAsync){let e;try{e=new B.WebGPUEngine(canvas,{antialias:false,adaptToDeviceRatio:false});await e.initAsync();return create(canvas,e)}catch(err){console.warn('WebGPU initialization failed',err);e?.dispose();const replacement=canvas.cloneNode();canvas.replaceWith(replacement);return create(replacement)}}
+ return create(canvas)
+}
+window.LCBabylon={create,createAsync};
