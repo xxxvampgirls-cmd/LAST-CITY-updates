@@ -59,5 +59,8 @@ export function terrainCanvas(w){
  for(let z of w.rocks){let rr=z.r,dx=rr*.85,dy=rr*.64;g.save();g.translate(z.x+dx,z.y+dy);g.rotate(.62);g.scale(1,.48);let sh=g.createRadialGradient(0,0,rr*.18,0,0,rr*2.15);sh.addColorStop(0,'rgba(26,43,45,.34)');sh.addColorStop(.65,'rgba(35,49,49,.18)');sh.addColorStop(1,'rgba(35,49,49,0)');g.fillStyle=sh;g.fillRect(-rr*2.2,-rr*2.2,rr*4.4,rr*4.4);g.restore()}
  for(let z of w.bush)contact(z.x+z.r*.26,z.y+z.r*.22,z.r*1.15,z.r*.72,.23);
  for(let i=0;i<Math.round(S*S/220);i++){let x=r()*S,y=r()*S;g.fillStyle=i%3===0?'rgba(242,235,207,.10)':'rgba(48,56,47,.085)';g.fillRect(x,y,.55+r()*1.6,.45+r()*1.4)}
+ // Ink and pigment details in world units, baked once. No marks across combat lanes.
+ g.globalAlpha=1;g.lineCap='round';
+ for(let i=0;i<Math.round(S*S/3200);i++){let x=r()*S,y=r()*S,p={x,y};if(routes.some(l=>distPath(p,l)<(w.paths.includes(l)?82:44))||landmarks.some(z=>Math.hypot(x-z.x,y-z.y)<65))continue;let len=3+r()*9,ang=r()*6.28;g.save();g.translate(x,y);g.rotate(ang);g.strokeStyle=w.index===3?'rgba(47,78,103,.22)':w.index===2?'rgba(37,43,49,.30)':'rgba(64,55,57,.22)';g.lineWidth=.7;g.beginPath();g.moveTo(-len*.4,0);g.quadraticCurveTo(0,-len*.24,len*.5,0);g.stroke();g.strokeStyle=w.index===0?'rgba(245,219,193,.45)':'rgba(223,230,226,.35)';g.beginPath();g.moveTo(-len*.35,1.2);g.lineTo(len*.24,1.8);g.stroke();g.restore()}
  g.globalAlpha=1;return c;
 }
