@@ -4,7 +4,7 @@ import {clone as cloneSkeleton} from './vendor/utils/SkeletonUtils.js';
 import {MODELS} from './assets/nature-models.js';
 
 const loader=new GLTFLoader(), modelLibrary={}, U=1/255;
-const lin=v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);
+const linearLUT=Float32Array.from({length:1025},(_,i)=>{let v=i/1024;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});const lin=v=>linearLUT[Math.max(0,Math.min(1024,Math.round(v*1024)))];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function rng(seed){let n=seed>>>0;return()=>((n=Math.imul(1664525,n)+1013904223>>>0)/4294967296)}
 function path(g,ps){g.beginPath();ps.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y))}
@@ -18,22 +18,31 @@ function terrainTexture(w){
  let palette=w.index===3?['#c0d7d6','#91b5b9','#b2c8c1']:w.index===2?['#d1c5a6','#9fa583','#b6ba91']:['#b9c99d','#87a77e','#a9be8c','#a2bc91'];
  for(let i=0;i<Math.round(S*S/2600);i++){let x=r()*S,y=r()*S,rr=20+r()*85;g.globalAlpha=.20+r()*.22;let grd=g.createRadialGradient(x,y,0,x,y,rr);let col=palette[i%palette.length];grd.addColorStop(0,rgba(col,1));grd.addColorStop(1,rgba(col,0));g.fillStyle=grd;g.fillRect(x-rr,y-rr,rr*2,rr*2)}
  g.globalAlpha=1;
+ // Soft broad variations and ambient occlusion are baked once, not rendered as real-time shadows.
+ for(let i=0;i<Math.round(S*S/19000);i++){let x=r()*S,y=r()*S,rr=28+r()*55;g.save();g.translate(x,y);g.rotate(r()*6.28);let gr=g.createRadialGradient(0,0,0,0,0,rr);gr.addColorStop(0,w.index===3?'rgba(236,247,244,.46)':'rgba(215,220,166,.42)');gr.addColorStop(1,'rgba(220,224,183,0)');g.scale(1,.55);g.fillStyle=gr;g.fillRect(-rr,-rr,rr*2,rr*2);g.restore()}
  // Painted shrub beds are part of the real walkable world, not decorative collision circles.
  for(let z of w.bush){let gr=g.createRadialGradient(z.x,z.y,0,z.x,z.y,z.r*1.16);gr.addColorStop(0,'#789a57');gr.addColorStop(.7,'#88a565');gr.addColorStop(1,'rgba(136,165,101,0)');g.fillStyle=gr;g.fillRect(z.x-z.r*1.2,z.y-z.r*1.2,z.r*2.4,z.r*2.4)}
  // All main lanes are traced from the same simulation coordinates, with soft curbs and ivory stone.
  for(let p of w.cross){stroke(g,p,88,'#8fa680');stroke(g,p,78,'#cbcdb3');stroke(g,p,67,'#e7e1d1')}
- for(let p of w.paths){stroke(g,p,164,'#8fa57e');stroke(g,p,152,'#b2b7a0');stroke(g,p,143,'#e3ddcc');stroke(g,p,130,'#f8f1df')}
+ for(let p of w.paths){stroke(g,p,164,'#8fa57e');stroke(g,p,152,'#b2b7a0');stroke(g,p,143,'#e3ddcc');stroke(g,p,130,'#fff9ed')}
  // Stone joints are painted in world-space, staggered and subtle. Keep them away from foliage.
  const all=w.paths.concat(w.cross);
  for(let p of all){let major=w.paths.includes(p),width=major?126:62;
   for(let i=1;i<p.length;i++){let a=p[i-1],b=p[i],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);if(len<1)continue;let ang=Math.atan2(dy,dx);
    g.save();g.translate(a.x,a.y);g.rotate(ang);g.beginPath();g.rect(0,-width/2,len,width);g.clip();
-   let step=27,rows=Math.ceil(width/22);for(let row=0;row<rows;row++){let y=-width/2+row*22;for(let x=-step+(row%2)*step*.5;x<len;x+=step){let c=['#f6efdd','#f1e9d7','#faf4e5','#eee5d3','#f4ebd9'][Math.floor(r()*5)];g.fillStyle=c;g.fillRect(x+.6,y+.6,step-1.2,20.8);g.strokeStyle='rgba(161,150,127,.22)';g.lineWidth=.6;g.strokeRect(x+.6,y+.6,step-1.2,20.8);if(r()<.11){g.strokeStyle='rgba(166,152,127,.17)';g.beginPath();g.moveTo(x+6,y+5);g.lineTo(x+11,y+9);g.lineTo(x+15,y+8);g.stroke()}}}
+   let step=27,rows=Math.ceil(width/22);for(let row=0;row<rows;row++){let y=-width/2+row*22;for(let x=-step+(row%2)*step*.5;x<len;x+=step){let c=['#fff9ee','#f7f0e5','#fffdf5','#f3ecdf','#faf4e9'][Math.floor(r()*5)];g.fillStyle=c;g.fillRect(x+.6,y+.6,step-1.2,20.8);g.strokeStyle='rgba(161,150,127,.22)';g.lineWidth=.6;g.strokeRect(x+.6,y+.6,step-1.2,20.8);if(r()<.11){g.strokeStyle='rgba(166,152,127,.17)';g.beginPath();g.moveTo(x+6,y+5);g.lineTo(x+11,y+9);g.lineTo(x+15,y+8);g.stroke()}}}
    g.restore();
   }
  }
  // Rounded paved plazas visually connect the lanes, and match the actual bases and camps.
  for(let z of w.bases.concat(w.camps,w.bosses)){let rr=z.kind==='base'?96:z.kind==='camp'?53:92;g.beginPath();g.arc(z.x,z.y,rr+6,0,Math.PI*2);g.fillStyle='#b6bba4';g.fill();g.beginPath();g.arc(z.x,z.y,rr,0,Math.PI*2);g.fillStyle='#e7e1d0';g.fill();for(let j=0;j<3;j++){g.beginPath();g.arc(z.x,z.y,rr-7-j*7,0,Math.PI*2);g.lineWidth=1;g.strokeStyle='#c5bba6';g.stroke()}for(let j=0;j<8;j++){let ang=j*Math.PI/4;g.beginPath();g.moveTo(z.x+Math.cos(ang)*rr*.55,z.y+Math.sin(ang)*rr*.55);g.lineTo(z.x+Math.cos(ang)*(rr-7),z.y+Math.sin(ang)*(rr-7));g.stroke()}}
+ // Ground contact tint for fixed obstacles and cover, plus architectural accents.
+ function contact(x,y,rx,ry,opacity){g.save();g.translate(x,y);g.scale(1,ry/rx);let gr=g.createRadialGradient(0,0,0,0,0,rx);gr.addColorStop(0,'rgba(49,67,56,'+opacity+')');gr.addColorStop(.55,'rgba(58,77,58,'+(opacity*.7)+')');gr.addColorStop(1,'rgba(58,77,58,0)');g.fillStyle=gr;g.fillRect(-rx,-rx,rx*2,rx*2);g.restore()}
+ for(let z of w.rocks)contact(z.x+z.r*.16,z.y+z.r*.15,z.r*1.25,z.r*.82,.28);
+ for(let z of w.bush)contact(z.x,z.y,z.r*1.02,z.r*.87,.20);
+ for(let z of w.bases.concat(w.camps,w.bosses)){let rr=z.kind==='base'?96:z.kind==='camp'?53:92;g.save();g.translate(z.x,z.y);g.strokeStyle='rgba(157,130,85,.53)';g.lineWidth=2;for(let i=0;i<8;i++){g.save();g.rotate(i*Math.PI/4);g.beginPath();g.moveTo(rr-10,-5);g.lineTo(rr-17,0);g.lineTo(rr-10,5);g.stroke();g.restore()}g.restore()}
+ // A quiet, repeating botanical border makes lanes legible without busy geometry.
+ for(let p of w.paths){for(let i=1;i<p.length;i++){let a=p[i-1],b=p[i],dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(L<1)continue;for(let d=18;d<L-18;d+=24){for(let sign of [-1,1]){let off=86+r()*11,x=a.x+dx*d/L-dy/L*off*sign,y=a.y+dy*d/L+dx/L*off*sign;if(x<0||y<0||x>S||y>S||all.some(l=>distPath({x,y},l)<(w.paths.includes(l)?78:39)))continue;g.fillStyle=r()<.14?'rgba(213,142,172,.46)':'rgba(102,143,77,.35)';g.beginPath();g.ellipse(x,y,2.2+r()*3,1.4+r()*1.8,r()*6.28,0,Math.PI*2);g.fill()}}}}
  // Sparse flowers and moss at the edges, not in combat lanes.
  for(let i=0;i<Math.round(S*S/2300);i++){let x=r()*S,y=r()*S,p={x,y};if(all.some(l=>distPath(p,l)<(w.paths.includes(l)?79:43)))continue;let rr=1+r()*2.5;g.fillStyle=i%7===0?'#d6b9c6':i%4===0?'#d3d1a8':'#769965';g.globalAlpha=.28+r()*.23;g.beginPath();g.ellipse(x,y,rr*1.7,rr,.4,0,Math.PI*2);g.fill()}
  g.globalAlpha=1;let tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=4;return tx;
@@ -50,41 +59,41 @@ function meshData(geo,data){
 function staticGeometry(data){let geo=new T.BufferGeometry();meshData(geo,data);return geo}
 function addBlade(buf,x,y,h,w,ang,lean,cl){let dx=Math.cos(ang),dy=Math.sin(ang),rx=-dy*w,ry=dx*w;let pts=[[x-rx,y-ry,.2],[x+rx,y+ry,.2],[x+dx*lean*.32+rx*.48,y+dy*lean*.32+ry*.48,h*.58],[x+dx*lean*.32-rx*.48,y+dy*lean*.32-ry*.48,h*.58],[x+dx*lean,y+dy*lean,h]];
  for(let tri of [[0,1,2],[0,2,3],[3,2,4]])for(let i of tri){let p=pts[i],f=i<2?.75:i===4?1.12:1;buf.push(...p,cl[0]*f,cl[1]*f,cl[2]*f)}}
-function grassMesh(w){let a=[],r=rng(118+w.index);for(let z of w.bush){let cl=w.index===3?[.45,.65,.55]:[.37,.57,.22];for(let i=0;i<Math.round(z.r*2.5);i++){let t=r()*Math.PI*2,d=Math.sqrt(r())*z.r*.87,x=z.x+Math.cos(t)*d,y=z.y+Math.sin(t)*d,scale=.72+r()*.52;let col=cl.map(v=>v*scale);addBlade(a,x,y,13+r()*14,1.8+r()*2.4,r()*6.28,4+r()*9,col)}}let geo=staticGeometry(a),mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});let m=new T.Mesh(geo,mat);m.receiveShadow=true;m.castShadow=true;return m}
+function grassMesh(w){let a=[],r=rng(118+w.index);for(let z of w.bush){let cl=w.index===3?[.45,.65,.55]:[.37,.57,.22];for(let i=0;i<Math.round(z.r*1.65);i++){let t=r()*Math.PI*2,d=Math.sqrt(r())*z.r*.87,x=z.x+Math.cos(t)*d,y=z.y+Math.sin(t)*d,scale=.72+r()*.52;let col=cl.map(v=>v*scale);addBlade(a,x,y,15+r()*15,2.4+r()*2.7,r()*6.28,4+r()*9,col)}}let geo=staticGeometry(a),mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});let m=new T.Mesh(geo,mat);m.receiveShadow=false;m.castShadow=false;const clock={value:0};mat.onBeforeCompile=shader=>{shader.uniforms.uWindTime=clock;shader.vertexShader='uniform float uWindTime;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloat sway=clamp(position.z/28.0,0.0,1.0); transformed.x+=sin(position.x*0.045+position.y*0.027+uWindTime*1.6)*sway*sway*2.2; transformed.y+=cos(position.y*0.035+uWindTime*1.2)*sway*sway*1.1;')};m.userData.wind=clock;return m}
 function loadAsset(name,b64){return new Promise((resolve,reject)=>{let b=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));loader.parse(b.buffer,'',g=>{let root=g.scene;root.rotation.x=Math.PI/2;root.updateMatrixWorld(true);let box=new T.Box3().setFromObject(root),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());root.position.set(-center.x,-center.y,-box.min.z);let group=new T.Group();group.add(root);root.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true}});modelLibrary[name]={group,size};resolve()},reject)})}
 const assetsReady=Promise.allSettled(Object.entries(MODELS).map(([k,v])=>loadAsset(k,v)));
 function makeAsset(name,x,y,r,height,angle){let lib=modelLibrary[name];if(!lib)return null;let o=lib.group.clone(true),s=Math.min(r*1.9/Math.max(.01,lib.size.x,lib.size.y),height/Math.max(.01,lib.size.z));o.scale.setScalar(s);o.position.set(x,-y,0);o.rotation.z=angle;return o}
 function disposeTree(root){root.traverse(o=>{if(o.isMesh){o.geometry?.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material?.dispose()}})}
 function portraitTree(x,y,r){let group=new T.Group(),trunk=new T.Mesh(new T.CylinderGeometry(r*.065,r*.11,r*1.05,9),new T.MeshStandardMaterial({color:'#8e7056',roughness:1}));trunk.rotation.x=Math.PI/2;trunk.position.z=r*.525;group.add(trunk);let geo=new T.IcosahedronGeometry(r*.42,2),cols=['#d5a0b8','#e4b1c4','#c486a7'];for(let i=0;i<5;i++){let o=new T.Mesh(geo,new T.MeshStandardMaterial({color:cols[i%3],roughness:.92}));let angle=i*2.4;o.position.set(Math.cos(angle)*r*.32,Math.sin(angle)*r*.32,r*(1.05+(i%3)*.14));o.scale.set(1.1,.92,.74);group.add(o)}group.position.set(x,-y,0);group.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});return group}
 function rendererFor(canvas){
- const renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(1);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+ const renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(1);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.shadowMap.enabled=false;
  const scene=new T.Scene();scene.background=new T.Color('#b5d1d6');
  const camera=new T.OrthographicCamera(-1,1,1,-1,1,13000);camera.up.set(0,0,1);
  let hemi=new T.HemisphereLight('#f9fbff','#a4ab85',1.65);scene.add(hemi);
- let sun=new T.DirectionalLight('#fff2d8',2.25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0002;sun.shadow.normalBias=1.1;sun.shadow.camera.near=10;sun.shadow.camera.far=2600;scene.add(sun,sun.target);
+ let sun=new T.DirectionalLight('#fff2d8',2.25);sun.castShadow=false;scene.add(sun,sun.target);
  let worldGroup=new T.Group();scene.add(worldGroup);
- let dynamicGeo=new T.BufferGeometry(),mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.82,metalness:.03,side:T.DoubleSide});let dyn=new T.Mesh(dynamicGeo,mat);dyn.frustumCulled=false;dyn.castShadow=true;dyn.receiveShadow=true;scene.add(dyn);
- let world=null,terrain=null,owned=[],assetObjects=[],assetVersion=0,builtVersion=-1,frame=0;
+ let dynamicGeo=new T.BufferGeometry(),mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});let dyn=new T.Mesh(dynamicGeo,mat);dyn.frustumCulled=false;dyn.castShadow=false;dyn.receiveShadow=false;scene.add(dyn);
+ let world=null,terrain=null,owned=[],assetObjects=[],assetVersion=0,builtVersion=-1,frame=0,grass=null,lastFrame=0,avgMs=16.7,renderScale=1,lastQualityChange=0;const stamp=document.createElement('canvas');stamp.width=stamp.height=64;const sg=stamp.getContext('2d'),gradient=sg.createRadialGradient(32,32,0,32,32,32);gradient.addColorStop(0,'rgba(36,49,45,.42)');gradient.addColorStop(.45,'rgba(36,49,45,.29)');gradient.addColorStop(1,'rgba(36,49,45,0)');sg.fillStyle=gradient;sg.fillRect(0,0,64,64);const stampTex=new T.CanvasTexture(stamp),stampGeo=new T.PlaneGeometry(1,1),stampMat=new T.MeshBasicMaterial({map:stampTex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});const contacts=new T.InstancedMesh(stampGeo,stampMat,512);contacts.count=0;contacts.frustumCulled=false;contacts.renderOrder=1;contacts.instanceMatrix.setUsage(T.DynamicDrawUsage);scene.add(contacts);const transform=new T.Object3D();
  assetsReady.then(()=>assetVersion++);
  function clearWorld(){for(let o of owned)disposeTree(o);for(let o of assetObjects)worldGroup.remove(o);owned=[];assetObjects=[];worldGroup.clear();if(terrain){terrain.dispose();terrain=null}}
  function setup(w){
   clearWorld();world=w;builtVersion=assetVersion;terrain=terrainTexture(w);
-  let plane=new T.Mesh(new T.PlaneGeometry(w.size,w.size),new T.MeshStandardMaterial({map:terrain,roughness:1,metalness:0}));plane.position.set(w.size/2,-w.size/2,0);plane.receiveShadow=true;worldGroup.add(plane);owned.push(plane);
-  let staticM=new T.Mesh(staticGeometry(w.geometry),new T.MeshStandardMaterial({vertexColors:true,roughness:.91,side:T.DoubleSide}));staticM.frustumCulled=false;staticM.castShadow=true;staticM.receiveShadow=true;worldGroup.add(staticM);owned.push(staticM);
-  let grass=grassMesh(w);worldGroup.add(grass);owned.push(grass);
+  let plane=new T.Mesh(new T.PlaneGeometry(w.size,w.size),new T.MeshBasicMaterial({map:terrain}));plane.position.set(w.size/2,-w.size/2,0);plane.receiveShadow=true;worldGroup.add(plane);owned.push(plane);
+  let staticM=new T.Mesh(staticGeometry(w.geometry),new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));staticM.frustumCulled=false;staticM.castShadow=true;staticM.receiveShadow=true;worldGroup.add(staticM);owned.push(staticM);
+  grass=grassMesh(w);worldGroup.add(grass);owned.push(grass);
   for(let z of w.rocks){let key=Math.abs(Math.round(z.x+z.y)),tree=key%3===0||w.index===0&&key%4!==0;if(!tree&&w.index!==3)continue;let o=tree&&w.index!==3&&key%2===0?portraitTree(z.x,z.y,z.r*.92):makeAsset(tree?(w.index===3?'pine':'oak'):'rock',z.x,z.y,z.r*.83,tree?z.r*1.9:z.r*.9,key*.618);
    if(!o&&tree)o=portraitTree(z.x,z.y,z.r*.8);if(!o)continue;worldGroup.add(o);if(o.children[0]?.isMesh&&o.children[0].geometry?.type==='CylinderGeometry')owned.push(o);else assetObjects.push(o)}
  }
  // The real simulation still owns positions, collision, skills and camera state.
  function render(w,view,vertices){
   if(!world||world.id!==w.id||builtVersion!==assetVersion)setup(w);
-  if(canvas.width!==view.width||canvas.height!==view.height)renderer.setSize(view.width,view.height,false);
+  const now=performance.now();if(lastFrame&&now-lastFrame<180){avgMs=avgMs*.94+(now-lastFrame)*.06;}lastFrame=now;if(frame>90&&now-lastQualityChange>2600){let old=renderScale;if(avgMs>25)renderScale=Math.max(.65,renderScale-.1);else if(avgMs<17.7)renderScale=Math.min(1,renderScale+.05);if(old!==renderScale)lastQualityChange=now}let rw=Math.max(1,Math.round(view.width*renderScale)),rh=Math.max(1,Math.round(view.height*renderScale));if(canvas.width!==rw||canvas.height!==rh)renderer.setSize(rw,rh,false);
   let W=view.cw/view.scale,H=view.ch/view.scale,vertical=H*.045;camera.left=-W/2;camera.right=W/2;camera.top=H/2+vertical;camera.bottom=-H/2+vertical;
   let cx=view.cam.x,cy=-view.cam.y,d=5500;camera.position.set(cx-view.sa*view.cos*d,cy-view.ca*view.cos*d,view.sin*d);camera.lookAt(cx,cy,0);camera.updateProjectionMatrix();
-  let sh=Math.max(250,Math.min(900,Math.max(W,H)*.70));sun.position.set(cx-450,cy+350,900);sun.target.position.set(cx,cy,0);let sc=sun.shadow.camera;sc.left=-sh;sc.right=sh;sc.top=sh;sc.bottom=-sh;sc.updateProjectionMatrix();sun.castShadow=view.zoom>.28;
+  sun.position.set(-450,350,900);sun.target.position.set(0,0,0);if(grass?.userData.wind)grass.userData.wind.value=view.time||0;let count=0;for(let z of view.contacts||[]){if(count>=512)break;transform.position.set(z.x,-z.y,.035);transform.scale.set(z.r*2,z.r*1.35,1);transform.updateMatrix();contacts.setMatrixAt(count++,transform.matrix)}contacts.count=count;contacts.instanceMatrix.needsUpdate=true;
   meshData(dynamicGeo,vertices);dyn.visible=vertices.length>0;renderer.render(scene,camera);frame++;
   return true;
  }
- return {render,dispose(){clearWorld();dynamicGeo.dispose();mat.dispose();renderer.dispose()},info(){return {triangles:renderer.info.render.triangles,calls:renderer.info.render.calls,assets:Object.keys(modelLibrary)}}};
+ return {render,dispose(){clearWorld();dynamicGeo.dispose();mat.dispose();stampGeo.dispose();stampMat.dispose();stampTex.dispose();renderer.dispose()},info(){return {triangles:renderer.info.render.triangles,calls:renderer.info.render.calls,assets:Object.keys(modelLibrary),fps:Math.round(1000/avgMs),scale:Math.round(renderScale*100),shadows:false}}};
 }
-window.LCVisual={create:rendererFor,version:'Three.js r160'};
+window.LCVisual={create:rendererFor,version:'Three.js r160 / lightweight'};
