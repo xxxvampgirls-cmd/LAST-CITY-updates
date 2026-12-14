@@ -1,0 +1,20 @@
+name: Ronin v103 Blender test
+on:
+  push:
+    paths:
+      - '.github/workflows/ronin-v103.yml'
+      - 'tools/ronin-v103.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender
+      - run: blender -b -t 4 --python-exit-code 1 --python tools/ronin-v103.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ronin-v103
+          path: output/
