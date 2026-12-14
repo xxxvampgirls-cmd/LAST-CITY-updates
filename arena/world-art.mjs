@@ -6,8 +6,8 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function dist(p,a,b){let x=b.x-a.x,y=b.y-a.y,t=clamp(((p.x-a.x)*x+(p.y-a.y)*y)/(x*x+y*y||1),0,1);return Math.hypot(p.x-a.x-t*x,p.y-a.y-t*y)}
 function pathDist(p,path){let d=Infinity;for(let i=1;i<path.length;i++)d=Math.min(d,dist(p,path[i-1],path[i]));return d}
 const palette={limestone:'#d1c5a8',edge:'#f0e2c7',stone:'#a09d88',dark:'#3c4b50',roof:'#365c64',roofLight:'#5c8385',gold:'#bc9456',red:'#a75343',wood:'#7e6750',trunk:'#76574c',leaf:'#709a55',leaf2:'#a0b96c',leaf3:'#4c764c',pink:'#cd869e',pink2:'#ecc3c2',pink3:'#b76f91',blue:'#63b8c2',snow:'#e3ece4'};
-export function createWorldArt(w,surface){
- const root=new T.Group(),geos={box:new T.BoxGeometry(1,1,1),ball:new T.IcosahedronGeometry(1,2),rock:new T.IcosahedronGeometry(1,0),pillar:new T.CylinderGeometry(.42,.5,1,8),cone:new T.CylinderGeometry(.05,.5,1,8),roof:new T.CylinderGeometry(.14,.73,1,4,1,false,Math.PI/4),ring:new T.TorusGeometry(1,.045,4,20)};
+export function createWorldArt(w,surface,mobile=false){
+ const root=new T.Group(),geos={box:new T.BoxGeometry(1,1,1),ball:new T.IcosahedronGeometry(1,mobile?1:2),rock:new T.IcosahedronGeometry(1,0),pillar:new T.CylinderGeometry(.42,.5,1,8),cone:new T.CylinderGeometry(.05,.5,1,8),roof:new T.CylinderGeometry(.14,.73,1,4,1,false,Math.PI/4),ring:new T.TorusGeometry(1,.045,4,20)};
  const mats=new Map(),batches=new Map(),q=new T.Quaternion(),o=new T.Object3D(),random=rng(14271+w.index);
  for(let g of [geos.pillar,geos.cone,geos.roof])g.rotateX(Math.PI/2);
  function put(type,col,x,y,z,sx,sy,sz,rot=0,quat=null){
@@ -26,7 +26,7 @@ export function createWorldArt(w,surface){
    put('ball',cs[(i+1)%3],z.x+dx*.82,z.y+dy*.82,cz+r*.27,r*.43,r*.38,r*.29,a);
   }
   put('ball',cs[1],bx,by,h*.94,r*.55,r*.53,r*.38);
-  for(let i=0;i<18;i++){let a=rot+i*2.39996,d=r*(.34+random()*.38),xx=z.x+Math.cos(a)*d,yy=z.y+Math.sin(a)*d,zz=h*(.72+random()*.30);put('ball',cs[i%3],xx,yy,zz,r*(.20+random()*.13),r*.24,r*.19,a);if(i%3===0)limb(bx,by,h*.54,xx,yy,zz-r*.09,r*.055,palette.trunk)}
+  for(let i=0;i<(mobile?8:18);i++){let a=rot+i*2.39996,d=r*(.34+random()*.38),xx=z.x+Math.cos(a)*d,yy=z.y+Math.sin(a)*d,zz=h*(.72+random()*.30);put('ball',cs[i%3],xx,yy,zz,r*(.20+random()*.13),r*.24,r*.19,a);if(i%3===0)limb(bx,by,h*.54,xx,yy,zz-r*.09,r*.055,palette.trunk)}
 
   for(let i=0;i<4;i++){let a=rot+i*TAU/4;put('rock',palette.stone,z.x+Math.cos(a)*r*.58,z.y+Math.sin(a)*r*.58,r*.10,r*.24,r*.18,r*.15,a)}
  }
@@ -81,6 +81,6 @@ export function createWorldArt(w,surface){
  // Small flush ground ornaments only: they do not create invisible obstacles.
  const all=w.paths.concat(w.cross),objectives=w.bases.concat(w.camps,w.bosses);
  for(let p of w.paths){for(let i=1;i<p.length;i++){let a=p[i-1],b=p[i],dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(!L)continue;for(let d=76;d<L-76;d+=125){for(let sign of [-1,1]){let x=a.x+dx*d/L-dy/L*91*sign,y=a.y+dy*d/L+dx/L*91*sign;let pt={x,y};if(x<30||y<30||x>S-30||y>S-30||all.some(l=>pathDist(pt,l)<(w.paths.includes(l)?82:43))||w.rocks.some(z=>Math.hypot(x-z.x,y-z.y)<z.r+15)||w.bush.some(z=>Math.hypot(x-z.x,y-z.y)<z.r+10)||objectives.some(z=>Math.hypot(x-z.x,y-z.y)<110))continue;put('box',palette.limestone,x,y,.65,18,8,1.3,Math.atan2(dy,dx));put('box',palette.gold,x,y,1.4,11,3,1.2,Math.atan2(dy,dx))}}}}
- for(let b of batches.values()){let m=mats.get(b.col);if(!m){m=surface?surface.material([palette.wood,palette.trunk].includes(b.col)?'wood': [palette.gold,palette.blue,palette.roof,palette.roofLight].includes(b.col)?'metal':'stone',{color:b.col}):new T.MeshStandardMaterial({color:b.col,roughness:.9});mats.set(b.col,m)}let mesh=new T.InstancedMesh(b.geo,m,b.transforms.length);for(let i=0;i<b.transforms.length;i++)mesh.setMatrixAt(i,b.transforms[i]);mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh)}
+ for(let b of batches.values()){let m=mats.get(b.col);if(!m){m=surface?surface.material([palette.wood,palette.trunk].includes(b.col)?'wood': [palette.gold,palette.blue,palette.roof,palette.roofLight].includes(b.col)?'metal':'stone',{color:b.col}):new T.MeshLambertMaterial({color:b.col});mats.set(b.col,m)}let mesh=new T.InstancedMesh(b.geo,m,b.transforms.length);for(let i=0;i<b.transforms.length;i++)mesh.setMatrixAt(i,b.transforms[i]);mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.castShadow=!mobile;mesh.receiveShadow=!mobile;root.add(mesh)}
  root.userData.dispose=()=>{for(let g of Object.values(geos))g.dispose();for(let m of mats.values())m.dispose();for(let o of root.children)o.dispose?.()};return root
 }
