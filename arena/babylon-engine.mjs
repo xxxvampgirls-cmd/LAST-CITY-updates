@@ -1,0 +1,54 @@
+import {terrainCanvas} from './terrain-canvas.mjs?v=24';
+import {createWorldArt} from './world-art.mjs?v=23';
+// The simulation retains its existing world coordinates. Babylon is the actual renderer;
+// the old environment kit supplies CPU-side mesh and instance data during migration.
+function create(canvas){
+ const B=window.BABYLON;if(!B)throw Error('Babylon.js not loaded');
+ const mobile=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/i.test(navigator.userAgent);
+ const engine=new B.Engine(canvas,!mobile,{preserveDrawingBuffer:false,stencil:false,adaptToDeviceRatio:false,powerPreference:'high-performance'},false);
+ const scene=new B.Scene(engine);scene.useRightHandedSystem=true;scene.clearColor=new B.Color4(.31,.43,.45,1);scene.skipPointerMovePicking=true;scene.skipPointerDownPicking=true;scene.skipPointerUpPicking=true;
+ const camera=new B.FreeCamera('MOBA camera',new B.Vector3(0,0,100),scene);camera.upVector=new B.Vector3(0,0,1);camera.mode=B.Camera.ORTHOGRAPHIC_CAMERA;camera.minZ=1;camera.maxZ=13000;scene.activeCamera=camera;
+ const hemi=new B.HemisphericLight('sky',new B.Vector3(0,0,1),scene);hemi.intensity=.83;hemi.diffuse=new B.Color3(.92,.96,1);hemi.groundColor=new B.Color3(.35,.43,.36);
+ const sun=new B.DirectionalLight('sun',new B.Vector3(.45,-.35,-.9),scene);sun.diffuse=new B.Color3(1,.92,.80);sun.intensity=1.12;
+ const color=(hex)=>B.Color3.FromHexString(hex);
+ function material(name,col,lit=true){const m=new B.StandardMaterial(name,scene);m.diffuseColor=color(col);m.specularColor=new B.Color3(.10,.10,.10);m.specularPower=28;m.backFaceCulling=false;if(!lit){m.disableLighting=true;m.emissiveColor=color(col)}return m}
+ let objects=[],mats=[],textures=[],worldId=null,frame=0,last=0,avg=mobile?22:16.7,scale=mobile?.78:1,lastChange=0,cpu=0,samples=[],p95=0;
+ const dynamic=new B.Mesh('battle-batch',scene);dynamic.alwaysSelectAsActiveMesh=true;dynamic.isPickable=false;dynamic.material=material('battle-colors','#ffffff');dynamic.useVertexColors=true;
+ let capacity=0,bufP,bufN,bufC;
+ const K=B.VertexBuffer;
+ function writeRaw(data,P,N,C){
+  const count=data.length/6;
+  for(let i=0;i<count;i+=3){
+   for(let j=0;j<3;j++){let src=(i+(j===0?0:j===1?2:1))*6,d=(i+j)*3,k=(i+j)*4;P[d]=data[src];P[d+1]=-data[src+1];P[d+2]=data[src+2];C[k]=Math.min(1,Math.max(0,data[src+3]));C[k+1]=Math.min(1,Math.max(0,data[src+4]));C[k+2]=Math.min(1,Math.max(0,data[src+5]));C[k+3]=1}
+   let a=i*3,b=a+3,c=a+6,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,L=Math.hypot(nx,ny,nz)||1;
+   for(let j=0;j<3;j++){N[a+j*3]=nx/L;N[a+j*3+1]=ny/L;N[a+j*3+2]=nz/L}
+  }
+ }
+ function staticRaw(data){if(!data.length)return;let count=data.length/6,P=new Float32Array(count*3),N=new Float32Array(count*3),C=new Float32Array(count*4);writeRaw(data,P,N,C);let m=new B.Mesh('static-world',scene),vd=new B.VertexData();vd.positions=P;vd.normals=N;vd.colors=C;vd.indices=Uint32Array.from({length:count},(_,i)=>i);vd.applyToMesh(m);m.material=dynamic.material;m.isPickable=false;objects.push(m)}
+ function updateRaw(data){let count=data.length/6;dynamic.setEnabled(count>0);if(!count)return;
+  if(capacity<count){capacity=Math.max(1024,Math.ceil(count*1.25/3)*3);bufP=new Float32Array(capacity*3);bufN=new Float32Array(capacity*3);bufC=new Float32Array(capacity*4);writeRaw(data,bufP,bufN,bufC);dynamic.setVerticesData(K.PositionKind,bufP,true);dynamic.setVerticesData(K.NormalKind,bufN,true);dynamic.setVerticesData(K.ColorKind,bufC,true);dynamic.setIndices(Uint32Array.from({length:capacity},(_,i)=>i),capacity);dynamic.alwaysSelectAsActiveMesh=true;
+  }else{writeRaw(data,bufP,bufN,bufC);dynamic.updateVerticesDataDirectly(K.PositionKind,bufP.subarray(0,count*3),0);dynamic.updateVerticesDataDirectly(K.NormalKind,bufN.subarray(0,count*3),0);dynamic.updateVerticesDataDirectly(K.ColorKind,bufC.subarray(0,count*4),0)}
+  if(dynamic.subMeshes[0]){dynamic.subMeshes[0].indexCount=count;dynamic.subMeshes[0].verticesCount=count}
+ }
+ function plane(name,x0,y0,x1,y1,z,mat){let mesh=new B.Mesh(name,scene),v=new B.VertexData();v.positions=[x0,y0,z,x1,y0,z,x1,y1,z,x0,y1,z];v.indices=[0,2,1,0,3,2];v.normals=[0,0,1,0,0,1,0,0,1,0,0,1];v.uvs=[0,0,1,0,1,1,0,1];v.applyToMesh(mesh);mesh.material=mat;mesh.isPickable=false;objects.push(mesh);return mesh}
+ function clearWorld(){for(let o of objects)o.dispose();for(let m of mats)m.dispose();for(let t of textures)t.dispose();objects=[];mats=[];textures=[]}
+ function setup(w){clearWorld();worldId=w.id;let S=w.size,ext=material('exterior',w.index===3?'#8faab0':w.index===2?'#7a7965':'#506e59',false);mats.push(ext);plane('exterior',-1100,1100,S+1100,-S-1100,-5,ext);
+  let ground=terrainCanvas(w),tx=new B.DynamicTexture('painted-terrain',{width:ground.width,height:ground.height},scene,true,B.Texture.TRILINEAR_SAMPLINGMODE);tx.getContext().drawImage(ground,0,0);tx.update(false);tx.anisotropicFilteringLevel=4;textures.push(tx);let gm=material('terrain','#ffffff',false);gm.emissiveColor=B.Color3.Black();gm.emissiveTexture=tx;gm.diffuseColor=B.Color3.Black();mats.push(gm);plane('terrain',0,0,S,-S,0,gm);
+  staticRaw(w.geometry);
+  let art=createWorldArt(w,null,mobile);try{for(let source of art.children){let geo=source.geometry,mesh=new B.Mesh('world-instance-batch',scene),vd=new B.VertexData(),p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;vd.positions=Float32Array.from(p.array);if(n)vd.normals=Float32Array.from(n.array);if(uv)vd.uvs=Float32Array.from(uv.array);vd.indices=geo.index?Uint32Array.from(geo.index.array):Uint32Array.from({length:p.count},(_,i)=>i);vd.applyToMesh(mesh);let m=material('world-art','#'+source.material.color.getHexString());if(mobile)m.specularColor=B.Color3.Black();mats.push(m);mesh.material=m;mesh.isPickable=false;mesh.thinInstanceSetBuffer('matrix',Float32Array.from(source.instanceMatrix.array.subarray(0,source.count*16)),16,true);mesh.thinInstanceRefreshBoundingInfo(true);mesh.freezeWorldMatrix();objects.push(mesh)}}finally{art.userData.dispose()}
+ }
+ // Contact shadows are one instanced batch, independent of expensive shadow-map passes.
+ let shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=64;let sg=shadowCanvas.getContext('2d'),grad=sg.createRadialGradient(32,32,0,32,32,32);grad.addColorStop(0,'rgba(27,42,35,.48)');grad.addColorStop(.5,'rgba(27,42,35,.27)');grad.addColorStop(1,'rgba(27,42,35,0)');sg.fillStyle=grad;sg.fillRect(0,0,64,64);
+ const shadowTex=new B.DynamicTexture('contact-shadow',64,scene,false);shadowTex.getContext().drawImage(shadowCanvas,0,0);shadowTex.hasAlpha=true;shadowTex.update(false);
+ const shadowMat=new B.StandardMaterial('contact',scene);shadowMat.disableLighting=true;shadowMat.diffuseTexture=shadowTex;shadowMat.emissiveColor=B.Color3.White();shadowMat.useAlphaFromDiffuseTexture=true;shadowMat.disableDepthWrite=true;shadowMat.backFaceCulling=false;shadowMat.zOffset=-1;
+ const shadow=new B.Mesh('contact-instances',scene),sv=new B.VertexData();sv.positions=[-.5,-.5,0,.5,-.5,0,.5,.5,0,-.5,.5,0];sv.indices=[0,1,2,0,2,3];sv.uvs=[0,0,1,0,1,1,0,1];sv.normals=[0,0,1,0,0,1,0,0,1,0,0,1];sv.applyToMesh(shadow);shadow.material=shadowMat;shadow.isPickable=false;shadow.alwaysSelectAsActiveMesh=true;const shadowMatrices=new Float32Array(512*16);shadow.thinInstanceSetBuffer('matrix',shadowMatrices,16,false);
+ function updateContacts(contacts){let count=Math.min(512,contacts.length);shadow.setEnabled(count>0);if(!count)return;for(let i=0;i<count;i++){let z=contacts[i],k=i*16;shadowMatrices.fill(0,k,k+16);shadowMatrices[k]=z.r*2.2;shadowMatrices[k+5]=z.r*1.6;shadowMatrices[k+10]=1;shadowMatrices[k+12]=z.x+2;shadowMatrices[k+13]=-z.y-3;shadowMatrices[k+14]=.045;shadowMatrices[k+15]=1}shadow.thinInstanceCount=count;shadow.thinInstanceBufferUpdated('matrix')}
+ function render(w,v,data){let now=performance.now();if(last&&now-last<500){let dt=now-last;avg=avg*.92+dt*.08;samples.push(dt);if(samples.length>180)samples.shift()}last=now;if(!worldId||worldId!==w.id)setup(w);if(frame%60===0&&samples.length){let a=samples.slice().sort((x,y)=>x-y);p95=a[Math.min(a.length-1,Math.floor(a.length*.95))]}
+  if(frame>30&&now-lastChange>1500){let prev=scale;if(avg>22)scale=Math.max(mobile?.55:.70,scale-.06);else if(avg<17.5)scale=Math.min(1,scale+.025);if(prev!==scale)lastChange=now}
+  let rw=Math.max(1,Math.round(v.width*scale)),rh=Math.max(1,Math.round(v.height*scale));if(canvas.width!==rw||canvas.height!==rh)engine.setSize(rw,rh,true);
+  let W=v.cw/v.scale,H=v.ch/v.scale,offset=H*.045,cx=v.cam.x,cy=-v.cam.y,d=5500;camera.orthoLeft=-W/2;camera.orthoRight=W/2;camera.orthoTop=H/2+offset;camera.orthoBottom=-H/2+offset;camera.position.set(cx-v.sa*v.cos*d,cy-v.ca*v.cos*d,v.sin*d);camera.setTarget(new B.Vector3(cx,cy,0));camera.getProjectionMatrix(true);
+  updateContacts(v.contacts||[]);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
+ }
+ return {name:'Babylon.js',mobile,legacyUnits:true,render,info(){return {engine:'Babylon.js '+B.Engine.Version,fps:Math.round(1000/avg),scale:Math.round(scale*100),mobile,shadows:false,p95:Math.round(p95*10)/10,cpu:Math.round(cpu*10)/10,drawCalls:scene.getActiveMeshes().length,activeMeshes:scene.getActiveMeshes().length}},dispose(){clearWorld();scene.dispose();engine.dispose()}};
+}
+window.LCBabylon={create};
