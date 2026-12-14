@@ -3,7 +3,7 @@ import {GLTFLoader} from './vendor/loaders/GLTFLoader.js';
 import {clone as cloneSkeleton} from './vendor/utils/SkeletonUtils.js';
 import {MODELS} from './assets/nature-models.js';
 import {GARDEN} from './assets/garden-models.js';
-import {createWorldArt} from './world-art.mjs';
+import {createWorldArt} from './world-art.mjs?v=16';
 
 const loader=new GLTFLoader(), modelLibrary={}, U=1/255;
 const linearLUT=Float32Array.from({length:1025},(_,i)=>{let v=i/1024;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});const lin=v=>linearLUT[Math.max(0,Math.min(1024,Math.round(v*1024)))];
@@ -35,19 +35,19 @@ function terrainTexture(w){
  // Painted shrub beds are part of the real walkable world, not decorative collision circles.
  for(let z of w.bush){let gr=g.createRadialGradient(z.x,z.y,0,z.x,z.y,z.r*1.16);gr.addColorStop(0,'#789a57');gr.addColorStop(.7,'#88a565');gr.addColorStop(1,'rgba(136,165,101,0)');g.fillStyle=gr;g.fillRect(z.x-z.r*1.2,z.y-z.r*1.2,z.r*2.4,z.r*2.4)}
  // All main lanes are traced from the same simulation coordinates, with soft curbs and ivory stone.
- for(let p of w.cross){stroke(g,p,88,'#8fa680');stroke(g,p,78,'#cbcdb3');stroke(g,p,67,'#e7e1d1')}
- for(let p of w.paths){stroke(g,p,180,'#607d58');stroke(g,p,170,'#9c9a78');stroke(g,p,158,'#c6b79b');stroke(g,p,150,'#e0cda7');stroke(g,p,142,'#bfb49a');stroke(g,p,134,'#fff7e5')}
+ for(let p of w.cross){stroke(g,p,88,'#8fa680');stroke(g,p,78,'#cbcdb3');stroke(g,p,67,'#b5b8a4')}
+ for(let p of w.paths){stroke(g,p,180,'#607d58');stroke(g,p,170,'#9c9a78');stroke(g,p,158,'#c6b79b');stroke(g,p,150,'#e0cda7');stroke(g,p,142,'#bfb49a');stroke(g,p,134,'#b8b29e')}
  // Stone joints are painted in world-space, staggered and subtle. Keep them away from foliage.
  const all=w.paths.concat(w.cross);
  for(let p of all){let major=w.paths.includes(p),width=major?126:62;
   for(let i=1;i<p.length;i++){let a=p[i-1],b=p[i],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);if(len<1)continue;let ang=Math.atan2(dy,dx);
    g.save();g.translate(a.x,a.y);g.rotate(ang);g.beginPath();g.rect(0,-width/2,len,width);g.clip();
-   let step=32,rows=Math.ceil(width/22);for(let row=0;row<rows;row++){let y=-width/2+row*22;for(let x=-step+(row%2)*step*.5;x<len;x+=step){let c=['#fff9ee','#f7f0e5','#fffdf5','#f3ecdf','#faf4e9'][Math.floor(r()*5)];g.fillStyle=c;g.fillRect(x+.6,y+.6,step-1.2,20.8);g.strokeStyle='rgba(129,119,100,.39)';g.lineWidth=.85;g.strokeRect(x+.6,y+.6,step-1.2,20.8);if(r()<.11){g.strokeStyle='rgba(166,152,127,.17)';g.beginPath();g.moveTo(x+6,y+5);g.lineTo(x+11,y+9);g.lineTo(x+15,y+8);g.stroke()}}}
-   g.restore();
+   let step=49,rows=Math.ceil(width/22);for(let row=0;row<rows;row++){let y=-width/2+row*22;for(let x=-step+(row%2)*step*.5;x<len;x+=step){let c=['#b9b5a5','#a8a594','#c3bdae','#b3ae9b','#bbb6a6'][Math.floor(r()*5)];g.fillStyle=c;g.fillRect(x+.6,y+.6,step-1.2,20.8);g.strokeStyle='rgba(129,119,100,.39)';g.lineWidth=.85;g.strokeRect(x+.6,y+.6,step-1.2,20.8);if(r()<.28){g.strokeStyle='rgba(76,81,65,.32)';g.beginPath();g.moveTo(x+6,y+5);g.lineTo(x+11,y+9);g.lineTo(x+15,y+8);g.stroke()}}}
+   g.strokeStyle='rgba(75,104,103,.5)';g.lineWidth=2;for(let y of [-width/2+3,width/2-3]){g.beginPath();g.moveTo(0,y);g.lineTo(len,y);g.stroke()}g.restore();
   }
  }
  // Rounded paved plazas visually connect the lanes, and match the actual bases and camps.
- for(let z of w.bases.concat(w.camps,w.bosses)){let rr=z.kind==='base'?96:z.kind==='camp'?53:92;g.beginPath();g.arc(z.x,z.y,rr+6,0,Math.PI*2);g.fillStyle='#b6bba4';g.fill();g.beginPath();g.arc(z.x,z.y,rr,0,Math.PI*2);g.fillStyle='#e7e1d0';g.fill();for(let j=0;j<3;j++){g.beginPath();g.arc(z.x,z.y,rr-7-j*7,0,Math.PI*2);g.lineWidth=1;g.strokeStyle='#c5bba6';g.stroke()}for(let j=0;j<8;j++){let ang=j*Math.PI/4;g.beginPath();g.moveTo(z.x+Math.cos(ang)*rr*.55,z.y+Math.sin(ang)*rr*.55);g.lineTo(z.x+Math.cos(ang)*(rr-7),z.y+Math.sin(ang)*(rr-7));g.stroke()}}
+ for(let z of w.bases.concat(w.camps,w.bosses)){let rr=z.kind==='base'?96:z.kind==='camp'?53:92;g.beginPath();g.arc(z.x,z.y,rr+6,0,Math.PI*2);g.fillStyle='#b6bba4';g.fill();g.beginPath();g.arc(z.x,z.y,rr,0,Math.PI*2);g.fillStyle='#bcb9a5';g.fill();for(let j=0;j<3;j++){g.beginPath();g.arc(z.x,z.y,rr-7-j*7,0,Math.PI*2);g.lineWidth=1;g.strokeStyle='#c5bba6';g.stroke()}for(let j=0;j<8;j++){let ang=j*Math.PI/4;g.beginPath();g.moveTo(z.x+Math.cos(ang)*rr*.55,z.y+Math.sin(ang)*rr*.55);g.lineTo(z.x+Math.cos(ang)*(rr-7),z.y+Math.sin(ang)*(rr-7));g.stroke()}}
  // Ground contact tint for fixed obstacles and cover, plus architectural accents.
  function contact(x,y,rx,ry,opacity){g.save();g.translate(x,y);g.scale(1,ry/rx);let gr=g.createRadialGradient(0,0,0,0,0,rx);gr.addColorStop(0,'rgba(49,67,56,'+opacity+')');gr.addColorStop(.55,'rgba(58,77,58,'+(opacity*.7)+')');gr.addColorStop(1,'rgba(58,77,58,0)');g.fillStyle=gr;g.fillRect(-rx,-rx,rx*2,rx*2);g.restore()}
  for(let z of w.rocks)contact(z.x+z.r*.16,z.y+z.r*.15,z.r*1.25,z.r*.82,.28);
@@ -78,24 +78,24 @@ function makeAsset(name,x,y,r,height,angle){let lib=modelLibrary[name];if(!lib)r
 function disposeTree(root){root.traverse(o=>{if(o.isMesh){o.geometry?.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material?.dispose()}})}
 function portraitTree(x,y,r){let group=new T.Group(),trunk=new T.Mesh(new T.CylinderGeometry(r*.065,r*.11,r*1.05,9),new T.MeshStandardMaterial({color:'#8e7056',roughness:1}));trunk.rotation.x=Math.PI/2;trunk.position.z=r*.525;group.add(trunk);let geo=new T.IcosahedronGeometry(r*.42,2),cols=['#d5a0b8','#e4b1c4','#c486a7'];for(let i=0;i<5;i++){let o=new T.Mesh(geo,new T.MeshStandardMaterial({color:cols[i%3],roughness:.92}));let angle=i*2.4;o.position.set(Math.cos(angle)*r*.32,Math.sin(angle)*r*.32,r*(1.05+(i%3)*.14));o.scale.set(1.1,.92,.74);group.add(o)}group.position.set(x,-y,0);group.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});return group}
 function rendererFor(canvas){
- const renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(1);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.shadowMap.enabled=false;
- const scene=new T.Scene();scene.background=new T.Color('#b5d1d6');
+ const renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(1);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;renderer.shadowMap.enabled=false;
+ const scene=new T.Scene();scene.background=new T.Color('#607f86');
  const camera=new T.OrthographicCamera(-1,1,1,-1,1,13000);camera.up.set(0,0,1);
- let hemi=new T.HemisphereLight('#f9fbff','#a4ab85',1.65);scene.add(hemi);
- let sun=new T.DirectionalLight('#fff2d8',2.25);sun.castShadow=false;scene.add(sun,sun.target);
- let worldGroup=new T.Group();scene.add(worldGroup);
+ let hemi=new T.HemisphereLight('#d3e7ff','#67755d',1.35);scene.add(hemi);
+ let sun=new T.DirectionalLight('#ffe1b3',2.0);sun.castShadow=false;scene.add(sun,sun.target);
+ let worldGroup=new T.Group();scene.add(worldGroup);const rim=new T.DirectionalLight('#9bc8ff',.55);rim.position.set(500,-600,350);scene.add(rim);
  let dynamicGeo=new T.BufferGeometry(),mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});let dyn=new T.Mesh(dynamicGeo,mat);dyn.frustumCulled=false;dyn.castShadow=false;dyn.receiveShadow=false;scene.add(dyn);
  let art=null;let world=null,terrain=null,owned=[],assetObjects=[],assetVersion=0,builtVersion=-1,frame=0,grass=null,lastFrame=0,avgMs=16.7,renderScale=1,lastQualityChange=0;const stamp=document.createElement('canvas');stamp.width=stamp.height=64;const sg=stamp.getContext('2d'),gradient=sg.createRadialGradient(32,32,0,32,32,32);gradient.addColorStop(0,'rgba(36,49,45,.42)');gradient.addColorStop(.45,'rgba(36,49,45,.29)');gradient.addColorStop(1,'rgba(36,49,45,0)');sg.fillStyle=gradient;sg.fillRect(0,0,64,64);const stampTex=new T.CanvasTexture(stamp),stampGeo=new T.PlaneGeometry(1,1),stampMat=new T.MeshBasicMaterial({map:stampTex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});const contacts=new T.InstancedMesh(stampGeo,stampMat,512);contacts.count=0;contacts.frustumCulled=false;contacts.renderOrder=1;contacts.instanceMatrix.setUsage(T.DynamicDrawUsage);scene.add(contacts);const transform=new T.Object3D();const airGeo=new T.BufferGeometry(),airCount=52,airSeeds=new Float32Array(airCount*3),airRng=rng(84531);for(let i=0;i<airSeeds.length;i++)airSeeds[i]=airRng();airGeo.setAttribute('position',new T.BufferAttribute(airSeeds,3));const airMat=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uClock:{value:0},uCenter:{value:new T.Vector2()},uSpan:{value:new T.Vector2(500,500)},uColor:{value:new T.Color('#e7afbd')},uSize:{value:3.0}},vertexShader:'uniform float uClock; uniform vec2 uCenter; uniform vec2 uSpan; uniform float uSize; varying float vFade; void main(){ vec3 seed=position; vec2 drift=fract(seed.xy+vec2(uClock*0.012,uClock*0.006)); vec2 p=uCenter+(drift-0.5)*uSpan; float z=13.0+seed.z*42.0+sin(seed.x*24.0+uClock*1.1)*6.0; vFade= smoothstep(0.0,0.12,drift.x)*smoothstep(0.0,0.12,drift.y)*(1.0-smoothstep(0.88,1.0,drift.x))*(1.0-smoothstep(0.88,1.0,drift.y)); gl_Position=projectionMatrix*modelViewMatrix*vec4(p,z,1.0); gl_PointSize=uSize*(0.7+seed.z*0.65); }',fragmentShader:'uniform vec3 uColor; varying float vFade; void main(){vec2 d=gl_PointCoord-0.5;float k=1.0-smoothstep(0.2,0.5,length(d*vec2(1.0,1.5))); gl_FragColor=vec4(uColor,k*vFade*0.55); }'});const air=new T.Points(airGeo,airMat);air.frustumCulled=false;scene.add(air);
  assetsReady.then(()=>assetVersion++);
  function clearWorld(){if(art){art.userData.dispose();worldGroup.remove(art);art=null}for(let o of owned)disposeTree(o);for(let o of assetObjects){worldGroup.remove(o);o.dispose?.()};owned=[];assetObjects=[];worldGroup.clear();if(terrain){terrain.dispose();terrain=null}}
  function setup(w){
   clearWorld();world=w;builtVersion=assetVersion;terrain=terrainTexture(w);
-  let plane=new T.Mesh(new T.PlaneGeometry(w.size,w.size),new T.MeshBasicMaterial({map:terrain,toneMapped:false}));plane.position.set(w.size/2,-w.size/2,0);plane.receiveShadow=true;worldGroup.add(plane);owned.push(plane);
+  let exterior=new T.Mesh(new T.PlaneGeometry(w.size+2200,w.size+2200),new T.MeshBasicMaterial({color:w.index===3?'#8faab0':w.index===2?'#7a7965':'#506e59'}));exterior.position.set(w.size/2,-w.size/2,-5);worldGroup.add(exterior);owned.push(exterior);let plane=new T.Mesh(new T.PlaneGeometry(w.size,w.size),new T.MeshBasicMaterial({map:terrain,toneMapped:false}));plane.position.set(w.size/2,-w.size/2,0);plane.receiveShadow=true;worldGroup.add(plane);owned.push(plane);
   let staticM=new T.Mesh(staticGeometry(w.geometry),new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));staticM.frustumCulled=false;staticM.castShadow=true;staticM.receiveShadow=true;worldGroup.add(staticM);owned.push(staticM);
   grass=grassMesh(w);worldGroup.add(grass);owned.push(grass);
   art=createWorldArt(w);worldGroup.add(art);
   // Actual authored shrub meshes, grouped into one instanced draw per material.
-  if(modelLibrary.shrub){let templates=new Map();for(let z of w.bush){let r=rng(Math.round(z.x*17+z.y*23));for(let j=0;j<4;j++){let a=j*1.57+r()*.4,d=z.r*.65,x=z.x+Math.cos(a)*d,y=z.y+Math.sin(a)*d,o=makeAsset('shrub',x,y,z.r*.32,z.r*.43,a);if(!o)continue;o.updateMatrixWorld(true);o.traverse(m=>{if(!m.isMesh)return;let key=m.geometry.uuid+'|'+m.material.uuid;if(!templates.has(key))templates.set(key,{geo:m.geometry,mat:m.material,matrices:[]});templates.get(key).matrices.push(m.matrixWorld.clone())})}}
+  if(false&&modelLibrary.shrub){let templates=new Map();for(let z of w.bush){let r=rng(Math.round(z.x*17+z.y*23));for(let j=0;j<4;j++){let a=j*1.57+r()*.4,d=z.r*.65,x=z.x+Math.cos(a)*d,y=z.y+Math.sin(a)*d,o=makeAsset('shrub',x,y,z.r*.32,z.r*.43,a);if(!o)continue;o.updateMatrixWorld(true);o.traverse(m=>{if(!m.isMesh)return;let key=m.geometry.uuid+'|'+m.material.uuid;if(!templates.has(key))templates.set(key,{geo:m.geometry,mat:m.material,matrices:[]});templates.get(key).matrices.push(m.matrixWorld.clone())})}}
    for(let p of templates.values()){let o=new T.InstancedMesh(p.geo,p.mat,p.matrices.length);p.matrices.forEach((m,i)=>o.setMatrixAt(i,m));o.instanceMatrix.needsUpdate=true;o.computeBoundingSphere();worldGroup.add(o);assetObjects.push(o)}
   }
  }
