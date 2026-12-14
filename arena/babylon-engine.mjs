@@ -14,7 +14,7 @@ function create(canvas){
  function material(name,col,lit=true){const m=new B.StandardMaterial(name,scene);m.diffuseColor=color(col);m.specularColor=new B.Color3(.10,.10,.10);m.specularPower=28;m.backFaceCulling=false;if(!lit){m.disableLighting=true;m.emissiveColor=color(col)}return m}
  let objects=[],mats=[],textures=[],worldId=null,frame=0,last=0,avg=mobile?22:16.7,scale=mobile?.78:1,lastChange=0,cpu=0,samples=[],p95=0;
  const dynamic=new B.Mesh('battle-batch',scene);dynamic.alwaysSelectAsActiveMesh=true;dynamic.isPickable=false;dynamic.material=material('battle-colors','#ffffff');dynamic.useVertexColors=true;
- let capacity=0,bufP,bufN,bufC;
+ let capacity=0,bufP,bufN,bufC;const poses=new Map(),activePoses=new Set();let poseBytes=0,poseCount=0,poseTriangles=0,rawTriangles=0;
  const K=B.VertexBuffer;
  function writeRaw(data,P,N,C){
   const count=data.length/6;
@@ -24,8 +24,26 @@ function create(canvas){
    for(let j=0;j<3;j++){N[a+j*3]=nx/L;N[a+j*3+1]=ny/L;N[a+j*3+2]=nz/L}
   }
  }
+ function addPose(key,data){
+ if(poses.has(key))return;
+ if(!data?.length||data.length%18)throw Error('Invalid geometry '+key);
+ let count=data.length/6,P=new Float32Array(count*3),N=new Float32Array(count*3),C=new Float32Array(count*4);writeRaw(data,P,N,C);
+ let mesh=new B.Mesh('cached-'+key,scene),vd=new B.VertexData();vd.positions=P;vd.normals=N;vd.colors=C;vd.indices=count<65536?Uint16Array.from({length:count},(_,i)=>i):Uint32Array.from({length:count},(_,i)=>i);
+ vd.applyToMesh(mesh,false);mesh.material=dynamic.material;mesh.useVertexColors=true;mesh.isPickable=false;mesh.alwaysSelectAsActiveMesh=true;mesh.freezeWorldMatrix();
+ let matrices=new Float32Array(32*16);mesh.thinInstanceSetBuffer('matrix',matrices,16,false);mesh.thinInstanceCount=0;mesh.setEnabled(false);
+ poses.set(key,{mesh,matrices,count:0,triangles:count/3});poseBytes+=P.byteLength+N.byteLength+C.byteLength+vd.indices.byteLength+matrices.byteLength
+ }
+ function updatePoses(entries){
+  for(let p of activePoses)p.count=0;
+  poseCount=0;poseTriangles=0;const used=new Set();
+  for(let e of entries||[]){let p=poses.get(e.key);if(!p)continue;used.add(p);if(p.count*16>=p.matrices.length){let a=new Float32Array(p.matrices.length*2);a.set(p.matrices);poseBytes+=a.byteLength-p.matrices.byteLength;p.matrices=a;p.mesh.thinInstanceSetBuffer('matrix',a,16,false)}
+   let k=p.count++*16,a=p.matrices,t=e.angle||0,s=e.scale||1,c=Math.cos(t)*s,n=Math.sin(t)*s;a.fill(0,k,k+16);a[k]=c;a[k+2]=n;a[k+5]=s;a[k+8]=-n;a[k+10]=c;a[k+12]=e.x;a[k+13]=e.z||0;a[k+14]=e.y;a[k+15]=1;poseCount++;poseTriangles+=p.triangles;
+  }
+  for(let p of activePoses)if(!used.has(p)){p.mesh.thinInstanceCount=0;p.mesh.setEnabled(false)}
+  activePoses.clear();for(let p of used){p.mesh.setEnabled(true);p.mesh.thinInstanceCount=p.count;p.mesh.thinInstanceBufferUpdated('matrix');activePoses.add(p)}
+ }
  function staticRaw(data){if(!data.length)return;let count=data.length/6,P=new Float32Array(count*3),N=new Float32Array(count*3),C=new Float32Array(count*4);writeRaw(data,P,N,C);let m=new B.Mesh('static-world',scene),vd=new B.VertexData();vd.positions=P;vd.normals=N;vd.colors=C;vd.indices=Uint32Array.from({length:count},(_,i)=>i);vd.applyToMesh(m);m.material=dynamic.material;m.isPickable=false;objects.push(m)}
- function updateRaw(data){let count=data.length/6;dynamic.setEnabled(count>0);if(!count)return;
+ function updateRaw(data){let count=data.length/6;rawTriangles=count/3;dynamic.setEnabled(count>0);if(!count)return;
   if(capacity<count){capacity=Math.max(1024,Math.ceil(count*1.25/3)*3);bufP=new Float32Array(capacity*3);bufN=new Float32Array(capacity*3);bufC=new Float32Array(capacity*4);writeRaw(data,bufP,bufN,bufC);dynamic.setVerticesData(K.PositionKind,bufP,true);dynamic.setVerticesData(K.NormalKind,bufN,true);dynamic.setVerticesData(K.ColorKind,bufC,true);dynamic.setIndices(Uint32Array.from({length:capacity},(_,i)=>i),capacity);dynamic.alwaysSelectAsActiveMesh=true;
   }else{writeRaw(data,bufP,bufN,bufC);dynamic.geometry.updateVerticesDataDirectly(K.PositionKind,bufP.subarray(0,count*3),0);dynamic.geometry.updateVerticesDataDirectly(K.NormalKind,bufN.subarray(0,count*3),0);dynamic.geometry.updateVerticesDataDirectly(K.ColorKind,bufC.subarray(0,count*4),0)}
   if(dynamic.subMeshes[0]){dynamic.subMeshes[0].indexCount=count;dynamic.subMeshes[0].verticesCount=count}
@@ -45,12 +63,23 @@ function create(canvas){
  const shadowMat=new B.StandardMaterial('contact',scene);shadowMat.disableLighting=true;shadowMat.diffuseTexture=shadowTex;shadowMat.emissiveColor=B.Color3.Black();shadowMat.emissiveTexture=shadowTex;shadowMat.useAlphaFromDiffuseTexture=true;shadowMat.disableDepthWrite=true;shadowMat.backFaceCulling=false;shadowMat.zOffset=-1;
  const shadow=new B.Mesh('contact-instances',scene),sv=new B.VertexData();sv.positions=[-.5,0,-.5,.5,0,-.5,.5,0,.5,-.5,0,.5];sv.indices=[0,1,2,0,2,3];sv.uvs=[0,0,1,0,1,1,0,1];sv.normals=[0,1,0,0,1,0,0,1,0,0,1,0];sv.applyToMesh(shadow);shadow.material=shadowMat;shadow.isPickable=false;shadow.alwaysSelectAsActiveMesh=true;const shadowMatrices=new Float32Array(512*16);shadow.thinInstanceSetBuffer('matrix',shadowMatrices,16,false);
  function updateContacts(contacts){let count=Math.min(512,contacts.length);shadow.setEnabled(count>0);if(!count)return;for(let i=0;i<count;i++){let z=contacts[i],k=i*16;shadowMatrices.fill(0,k,k+16);shadowMatrices[k]=z.r*2.2;shadowMatrices[k+5]=1;shadowMatrices[k+10]=z.r*1.6;shadowMatrices[k+12]=z.x+2;shadowMatrices[k+13]=.045;shadowMatrices[k+14]=z.y+3;shadowMatrices[k+15]=1}shadow.thinInstanceCount=count;shadow.thinInstanceBufferUpdated('matrix')}
- function render(w,v,data){let now=performance.now();if(last&&now-last<500){let dt=now-last;avg=avg*.92+dt*.08;samples.push(dt);if(samples.length>180)samples.shift()}last=now;if(!worldId||worldId!==w.id)setup(w);if(frame%60===0&&samples.length){let a=samples.slice().sort((x,y)=>x-y);p95=a[Math.min(a.length-1,Math.floor(a.length*.95))]}
+ function render(w,v,data){let now=performance.now();if(last&&now-last<500){let dt=now-last;avg=avg*.92+dt*.08;samples.push(dt);if(samples.length>180)samples.shift()}last=now;if(worldId!==w.id)setup(w);if(frame%60===0&&samples.length){let a=samples.slice().sort((x,y)=>x-y);p95=a[Math.min(a.length-1,Math.floor(a.length*.95))]}
   if(frame>30&&now-lastChange>1500){let prev=scale;if(avg>22)scale=Math.max(mobile?.55:.70,scale-.06);else if(avg<17.5)scale=Math.min(1,scale+.025);if(prev!==scale)lastChange=now}
   let rw=Math.max(1,Math.round(v.width*scale)),rh=Math.max(1,Math.round(v.height*scale));if(canvas.width!==rw||canvas.height!==rh)engine.setSize(rw,rh,true);
   let W=v.cw/v.scale,H=v.ch/v.scale,offset=H*.045,cx=v.cam.x,cy=-v.cam.y,d=5500;camera.orthoLeft=-W/2;camera.orthoRight=W/2;camera.orthoTop=H/2+offset;camera.orthoBottom=-H/2+offset;camera.position.set(cx-v.sa*v.cos*d,v.sin*d,-cy+v.ca*v.cos*d);camera.setTarget(new B.Vector3(cx,0,-cy));camera.getProjectionMatrix(true);
-  updateContacts(v.contacts||[]);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
+  updateContacts(v.contacts||[]);updatePoses(v.poses||[]);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
  }
- return {name:'Babylon.js',mobile,legacyUnits:true,render,info(){return {engine:'Babylon.js '+B.Engine.Version,fps:Math.round(1000/avg),scale:Math.round(scale*100),mobile,shadows:false,p95:Math.round(p95*10)/10,cpu:Math.round(cpu*10)/10,activeMeshes:scene.getActiveMeshes().length}},dispose(){clearWorld();scene.dispose();engine.dispose()}};
+ async function prepare(w,templates,progress){
+  const tick=()=>new Promise(r=>setTimeout(r,0));
+  progress(18,'Карта и текстуры');await tick();if(worldId!==w.id)setup(w);
+  progress(35,'Модели и кадры анимации');await tick();
+  for(let i=0;i<templates.length;i++){let t=templates[i];if(!poses.has(t.key))addPose(t.key,t.build());if(i%3===0||i===templates.length-1){progress(35+Math.round(48*(i+1)/templates.length),'GPU-модели '+(i+1)+' / '+templates.length);await tick()}}
+  progress(85,'Компиляция материалов и шейдеров');await tick();
+  const first=poses.values().next().value;if(first){first.mesh.setEnabled(true);first.mesh.thinInstanceCount=1;try{await dynamic.material.forceCompilationAsync(first.mesh,{useInstances:true})}finally{first.mesh.setEnabled(false);first.mesh.thinInstanceCount=0}}
+  await Promise.all(objects.filter(o=>o.material&&o.material!==dynamic.material).map(o=>o.material.forceCompilationAsync(o,{useInstances:o.hasThinInstances})));
+  await scene.whenReadyAsync();
+  progress(97,'Буферы подготовлены');await tick();last=0;frame=0;samples=[];avg=mobile?22:16.7;
+ }
+ return {name:'Babylon.js',mobile,legacyUnits:true,cachedUnits:true,prepare,render,info(){return {engine:'Babylon.js '+B.Engine.Version,fps:Math.round(1000/avg),scale:Math.round(scale*100),mobile,shadows:false,p95:Math.round(p95*10)/10,cpu:Math.round(cpu*10)/10,activeMeshes:scene.getActiveMeshes().length,cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){clearWorld();poses.clear();activePoses.clear();scene.dispose();engine.dispose()}};
 }
 window.LCBabylon={create};
