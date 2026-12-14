@@ -6,7 +6,7 @@ function distTo(p,a,b){let x=b.x-a.x,y=b.y-a.y,n=x*x+y*y||1,t=clamp(((p.x-a.x)*x
 function distPath(p,ps){let n=Infinity;for(let i=1;i<ps.length;i++)n=Math.min(n,distTo(p,ps[i-1],ps[i]));return n}
 function rgba(hex,alpha){let n=parseInt(hex.slice(1),16);return 'rgba('+[(n>>16)&255,(n>>8)&255,n&255,alpha].join(',')+')'}
 export function terrainCanvas(w){
- const c=document.createElement('canvas');c.width=c.height=w.size>2600?3072:2048;let g=c.getContext('2d'),S=w.size,k=c.width/S,r=rng(8261+w.index);
+ const c=document.createElement('canvas');c.lcWater=[];c.width=c.height=w.size>2600?3072:2048;let g=c.getContext('2d'),S=w.size,k=c.width/S,r=rng(8261+w.index);
  g.scale(k,k);g.lineJoin='round';g.lineCap='round';g.fillStyle=w.index===3?'#8eafb1':w.index===2?'#b3a27a':'#789a6b';g.fillRect(0,0,S,S);
  let palette=w.index===3?['#c0d7d6','#91b5b9','#b2c8c1']:w.index===2?['#d1c5a6','#9fa583','#b6ba91']:['#acbf80','#64885e','#93ad69','#c0c791'];
  for(let i=0;i<Math.round(S*S/2600);i++){let x=r()*S,y=r()*S,rr=20+r()*85;g.globalAlpha=.20+r()*.22;let grd=g.createRadialGradient(x,y,0,x,y,rr);let col=palette[i%palette.length];grd.addColorStop(0,rgba(col,1));grd.addColorStop(1,rgba(col,0));g.fillStyle=grd;g.fillRect(x-rr,y-rr,rr*2,rr*2)}
@@ -22,7 +22,7 @@ export function terrainCanvas(w){
   for(let j=0;j<34;j++){let t=r()*Math.PI*2,d=(.7+r()*1.35)*R,x=z.x+Math.cos(t)*d,y=z.y+Math.sin(t)*d;if(routes.some(l=>distPath({x,y},l)<(w.paths.includes(l)?83:45)))continue;let rr=2+r()*5;organic(x,y,rr*1.6,rr*.6,t,j%9===0?'#d9a7b3':j%3===0?'#b9c688':'#658a56')}
  }
  // Decorative narrow water-like channels are painted into the landscaping only, so no invisible walls.
- for(let j=0;j<Math.round(S/280);j++){let x=(.13+r()*.74)*S,y=(.13+r()*.74)*S,rx=36+r()*38,ry=20+r()*18;let p={x,y};if(routes.some(l=>distPath(p,l)<rx+90)||landmarks.some(z=>Math.hypot(x-z.x,y-z.y)<rx+120)||w.rocks.some(z=>Math.hypot(x-z.x,y-z.y)<rx+z.r+15)||w.bush.some(z=>Math.hypot(x-z.x,y-z.y)<rx+z.r+15))continue;organic(x,y,rx+5,ry+5,.4,'#b4b596');organic(x,y,rx,ry,.4,w.index===3?'#9bc3c9':'#91bba0');g.save();g.globalAlpha=.36;for(let n=0;n<6;n++){let dy=(n-2.5)*4;g.strokeStyle='#dce9c9';g.lineWidth=1.4;g.beginPath();g.moveTo(x-rx*.45,y+dy);g.quadraticCurveTo(x,y+dy-2,x+rx*.42,y+dy);g.stroke()}g.restore()}
+ for(let j=0;j<Math.round(S/280);j++){let x=(.13+r()*.74)*S,y=(.13+r()*.74)*S,rx=36+r()*38,ry=20+r()*18;let p={x,y};if(routes.some(l=>distPath(p,l)<rx+90)||landmarks.some(z=>Math.hypot(x-z.x,y-z.y)<rx+120)||w.rocks.some(z=>Math.hypot(x-z.x,y-z.y)<rx+z.r+15)||w.bush.some(z=>Math.hypot(x-z.x,y-z.y)<rx+z.r+15))continue;c.lcWater.push({x,y,rx,ry,angle:.4});organic(x,y,rx+5,ry+5,.4,'#b4b596');organic(x,y,rx,ry,.4,w.index===3?'#9bc3c9':'#91bba0');g.save();g.globalAlpha=.36;for(let n=0;n<6;n++){let dy=(n-2.5)*4;g.strokeStyle='#dce9c9';g.lineWidth=1.4;g.beginPath();g.moveTo(x-rx*.45,y+dy);g.quadraticCurveTo(x,y+dy-2,x+rx*.42,y+dy);g.stroke()}g.restore()}
  // Painted shrub beds are part of the real walkable world, not decorative collision circles.
  for(let z of w.bush){let gr=g.createRadialGradient(z.x,z.y,0,z.x,z.y,z.r*1.16);gr.addColorStop(0,'#789a57');gr.addColorStop(.7,'#88a565');gr.addColorStop(1,'rgba(136,165,101,0)');g.fillStyle=gr;g.fillRect(z.x-z.r*1.2,z.y-z.r*1.2,z.r*2.4,z.r*2.4)}
  // All main lanes are traced from the same simulation coordinates, with soft curbs and ivory stone.
