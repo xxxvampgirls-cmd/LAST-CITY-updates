@@ -1,0 +1,78 @@
+// Original LAST CITY environment kit. All large props stay within the simulation's rock sites.
+import * as T from './vendor/three.module.js';
+const TAU=Math.PI*2;
+const rng=seed=>()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function dist(p,a,b){let x=b.x-a.x,y=b.y-a.y,t=clamp(((p.x-a.x)*x+(p.y-a.y)*y)/(x*x+y*y||1),0,1);return Math.hypot(p.x-a.x-t*x,p.y-a.y-t*y)}
+function pathDist(p,path){let d=Infinity;for(let i=1;i<path.length;i++)d=Math.min(d,dist(p,path[i-1],path[i]));return d}
+const palette={limestone:'#d1c5a8',edge:'#f0e2c7',stone:'#a09d88',dark:'#3c4b50',roof:'#365c64',roofLight:'#5c8385',gold:'#bc9456',red:'#a75343',wood:'#7e6750',trunk:'#76574c',leaf:'#709a55',leaf2:'#a0b96c',leaf3:'#4c764c',pink:'#cd869e',pink2:'#ecc3c2',pink3:'#b76f91',blue:'#63b8c2',snow:'#e3ece4'};
+export function createWorldArt(w){
+ const root=new T.Group(),geos={box:new T.BoxGeometry(1,1,1),ball:new T.IcosahedronGeometry(1,2),rock:new T.IcosahedronGeometry(1,0),pillar:new T.CylinderGeometry(.42,.5,1,8),cone:new T.CylinderGeometry(.05,.5,1,8),roof:new T.CylinderGeometry(.14,.73,1,4,1,false,Math.PI/4),ring:new T.TorusGeometry(1,.045,4,20)};
+ const mats=new Map(),batches=new Map(),q=new T.Quaternion(),o=new T.Object3D(),random=rng(14271+w.index);
+ for(let g of [geos.pillar,geos.cone,geos.roof])g.rotateX(Math.PI/2);
+ function put(type,col,x,y,z,sx,sy,sz,rot=0,quat=null){
+  const key=type+'|'+col;let b=batches.get(key);if(!b){b={geo:geos[type],col,transforms:[]};batches.set(key,b)}
+  o.position.set(x,-y,z);o.scale.set(sx,sy,sz);if(quat)o.quaternion.copy(quat);else o.rotation.set(0,0,-rot);o.updateMatrix();b.transforms.push(o.matrix.clone())
+ }
+ function local(z,dx,dy,rot){return{x:z.x+dx*Math.cos(rot)-dy*Math.sin(rot),y:z.y+dx*Math.sin(rot)+dy*Math.cos(rot)}}
+ function at(z,type,col,dx,dy,zz,sx,sy,sz,rot){let p=local(z,dx,dy,rot);put(type,col,p.x,p.y,zz,sx,sy,sz,rot)}
+ function limb(x,y,z,x2,y2,z2,width,col){let d=new T.Vector3(x2-x,-(y2-y),z2-z),l=d.length();q.setFromUnitVectors(new T.Vector3(0,0,1),d.normalize());put('pillar',col,(x+x2)/2,(y+y2)/2,(z+z2)/2,width,width,l,0,q)}
+ function tree(z,k){
+  let r=z.r,rot=k*.618,h=r*2.65,blossom=w.index===0||w.index===4&&k%3!==1,cs=blossom?[palette.pink,palette.pink2,palette.pink3]:w.index===3?[palette.leaf3,'#91b3ac','#c9dcd1']:[palette.leaf,palette.leaf2,palette.leaf3];
+  let bx=z.x+r*.1,by=z.y-r*.12;limb(z.x,z.y,0,bx,by,h*.64,r*.27,palette.trunk);
+  for(let i=0;i<5;i++){let a=rot+i*2.4,dx=Math.cos(a)*r*.52,dy=Math.sin(a)*r*.52,cz=h*(.59+(i%3)*.14);
+   limb(bx,by,h*.37,z.x+dx,z.y+dy,cz,r*.12,palette.wood);
+   put('ball',cs[i%3],z.x+dx,z.y+dy,cz,r*.63,r*.56,r*.38,a);
+   put('ball',cs[(i+1)%3],z.x+dx*.82,z.y+dy*.82,cz+r*.27,r*.43,r*.38,r*.29,a);
+  }
+  put('ball',cs[1],bx,by,h*.94,r*.55,r*.53,r*.38);
+  for(let i=0;i<4;i++){let a=rot+i*TAU/4;put('rock',palette.stone,z.x+Math.cos(a)*r*.58,z.y+Math.sin(a)*r*.58,r*.10,r*.24,r*.18,r*.15,a)}
+ }
+ function shrine(z,k){
+  let r=z.r,t=(k%4)*Math.PI/2,b=r*1.43,h=r*.95;
+  at(z,'box',palette.stone,0,0,2,b*1.17,b*.96,4,t);
+  at(z,'box',palette.edge,0,0,5,b*1.11,b*.91,3,t);
+  for(let i=0;i<3;i++)at(z,'box',palette.limestone,0,-b*.43-i*1.6,4-i, b*.67,b*.16,2,t);
+  at(z,'box',palette.dark,0,0,9+h*.5,b*.76,b*.67,h,t);
+  at(z,'box',palette.limestone,0,0,8+h*.48,b*.70,b*.70,h*.9,t);
+  for(let a of [-1,1])for(let c of [-1,1]){
+   at(z,'box',palette.wood,a*b*.38,c*b*.34,8+h*.5,b*.12,b*.12,h,t);
+   at(z,'box',palette.gold,a*b*.38,c*b*.34,8+h*.96,b*.16,b*.16,3,t)
+  }
+  at(z,'box',palette.roof,0,0,8+h,b*1.10,b*.94,4,t);
+  at(z,'roof',palette.roof,0,0,12+h+r*.24,b*1.05,b*.91,r*.49,t);
+  at(z,'box',palette.roofLight,0,0,13+h+r*.47,b*.40,b*.10,3,t);
+  at(z,'box',palette.dark,0,-b*.36,7+h*.43,b*.31,2,h*.72,t);
+  at(z,'box',palette.gold,0,-b*.38,8+h*.50,b*.09,2,h*.55,t);
+  for(let a of [-1,1]){
+   at(z,'box',palette.red,a*b*.26,-b*.37,9+h*.68,b*.14,2,h*.34,t);
+   at(z,'box',palette.blue,a*b*.26,-b*.39,9+h*.68,b*.085,2,h*.22,t)
+  }
+  if(k%3===0){at(z,'pillar',palette.red,0,0,15+h+r*.52,6,6,12,t);at(z,'ball',palette.gold,0,0,22+h+r*.52,4,4,4,t)}
+ }
+ function ruins(z,k){
+  let r=z.r,t=k*.618;
+  at(z,'rock',w.index===3?palette.snow:palette.stone,0,0,r*.36,r*.78,r*.69,r*.62,t);
+  at(z,'rock',palette.limestone,r*.4,-r*.24,r*.19,r*.39,r*.31,r*.32,t+.5);
+  at(z,'rock',palette.dark,-r*.3,r*.36,r*.12,r*.31,r*.25,r*.20,t+1.3);
+  if(w.index!==3){at(z,'box',palette.limestone,-r*.27,-r*.21,r*.69,r*.3,r*.33,r*.88,t);at(z,'box',palette.edge,-r*.27,-r*.21,r*1.15,r*.43,r*.43,4,t)}
+ }
+ function garden(z,k){
+  let r=z.r,rot=k*.618;
+  for(let i=0;i<5;i++){let a=i*TAU/5+rot,d=r*(.50+random()*.25);put('rock',palette.stone,z.x+Math.cos(a)*d,z.y+Math.sin(a)*d,r*.07,r*.15,r*.13,r*.12,a)}
+ }
+ for(let z of w.rocks){let k=Math.abs(Math.round(z.x+z.y));if(w.index===3){k%3===0?tree(z,k):ruins(z,k)}else if(k%5<2)tree(z,k);else if(k%5<4)shrine(z,k);else ruins(z,k)}
+ for(let z of w.bush)garden(z,Math.round(z.x+z.y));
+ // Gateways outside the battlefield give the whole map a coherent silhouette, not isolated floating objects.
+ let S=w.size;
+ for(let i=0;i<Math.ceil(S/145);i++){
+  let t=(i+.5)*145;if(t>S)break;
+  for(let s of [-1,1]){let x=s<0?-22:S+22,y=t;put('box',palette.stone,x,y,18,33,137,36);put('box',palette.edge,x,y,37,40,142,6);put('box',palette.roof,x,y,43,43,142,6);let yy=s<0?-22:S+22;put('box',palette.stone,t,yy,18,137,33,36);put('box',palette.edge,t,yy,37,142,40,6);put('box',palette.roof,t,yy,43,142,43,6)}
+ }
+ for(let x of [-24,S+24])for(let y of [-24,S+24]){put('box',palette.limestone,x,y,35,55,55,70);put('roof',palette.roof,x,y,77,72,72,30);put('ball',palette.gold,x,y,96,6,6,6)}
+ // Small flush ground ornaments only: they do not create invisible obstacles.
+ const all=w.paths.concat(w.cross),objectives=w.bases.concat(w.camps,w.bosses);
+ for(let p of w.paths){for(let i=1;i<p.length;i++){let a=p[i-1],b=p[i],dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(!L)continue;for(let d=76;d<L-76;d+=125){for(let sign of [-1,1]){let x=a.x+dx*d/L-dy/L*91*sign,y=a.y+dy*d/L+dx/L*91*sign;let pt={x,y};if(x<30||y<30||x>S-30||y>S-30||all.some(l=>pathDist(pt,l)<(w.paths.includes(l)?82:43))||w.rocks.some(z=>Math.hypot(x-z.x,y-z.y)<z.r+15)||w.bush.some(z=>Math.hypot(x-z.x,y-z.y)<z.r+10)||objectives.some(z=>Math.hypot(x-z.x,y-z.y)<110))continue;put('box',palette.limestone,x,y,.65,18,8,1.3,Math.atan2(dy,dx));put('box',palette.gold,x,y,1.4,11,3,1.2,Math.atan2(dy,dx))}}}}
+ for(let b of batches.values()){let m=mats.get(b.col);if(!m){m=new T.MeshLambertMaterial({color:b.col});mats.set(b.col,m)}let mesh=new T.InstancedMesh(b.geo,m,b.transforms.length);for(let i=0;i<b.transforms.length;i++)mesh.setMatrixAt(i,b.transforms[i]);mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();root.add(mesh)}
+ root.userData.dispose=()=>{for(let g of Object.values(geos))g.dispose();for(let m of mats.values())m.dispose();for(let o of root.children)o.dispose?.()};return root
+}
