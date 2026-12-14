@@ -1,8 +1,8 @@
 import {createAtmosphere} from './atmosphere.mjs?v=80';
-import {makeHeroRig} from './hero-rig.mjs?v=80';
-import {terrainCanvas} from './terrain-canvas.mjs?v=80';
-import {preparedTerrain} from './asset-cache.mjs?v=80';
-import {createWorldArt} from './world-art.mjs?v=80';
+import {makeHeroRig} from './hero-rig.mjs?v=90';
+import {terrainCanvas} from './terrain-canvas.mjs?v=90';
+import {preparedTerrain} from './asset-cache.mjs?v=90';
+import {createWorldArt} from './world-art.mjs?v=90';
 // The simulation retains its existing world coordinates. Babylon is the actual renderer;
 // the old environment kit supplies CPU-side mesh and instance data during migration.
 function create(canvas,providedEngine=null){
@@ -66,7 +66,7 @@ function create(canvas,providedEngine=null){
  function clearWorld(){waterTex=null;waterCount=0;worldBatches=worldInstances=0;if(shadowGen)shadowGen.getShadowMap().renderList=[];materialsByColor.clear();for(let o of objects)o.dispose();for(let m of mats)m.dispose();for(let t of textures)t.dispose();objects=[];mats=[];textures=[]}
  function axes(a){let out=new Float32Array(a.length);for(let i=0;i<a.length;i+=3){out[i]=a[i];out[i+1]=a[i+2];out[i+2]=-a[i+1]}return out}
  function matrices(a,count){let out=new Float32Array(count*16),p=[0,2,1,3],s=[1,1,-1,1];for(let k=0;k<count;k++)for(let j=0;j<4;j++)for(let i=0;i<4;i++)out[k*16+j*4+i]=s[i]*s[j]*a[k*16+p[j]*4+p[i]];return out}
- function setup(w,readyGround=null){clearWorld();worldId=w.id;let S=w.size,ext=material('exterior',w.index===3?'#8faab0':w.index===2?'#7a7965':'#506e59',false);mats.push(ext);plane('exterior',-260,260,S+260,-S-260,-5,ext);scene.clearColor=B.Color4.FromColor3(ext.diffuseColor,1);
+ function setup(w,readyGround=null){clearWorld();const ambient=['#eef2e0','#aacbdf','#ead6b8','#c4e5ff','#dae5ce'][w.index],direct=['#ffe6cb','#cceaff','#ffe0b4','#e1f4ff','#e5ddc0'][w.index];hemi.diffuse=B.Color3.FromHexString(ambient);sun.diffuse=B.Color3.FromHexString(direct);worldId=w.id;let S=w.size,ext=material('exterior',w.index===3?'#8faab0':w.index===2?'#7a7965':'#506e59',false);mats.push(ext);plane('exterior',-260,260,S+260,-S-260,-5,ext);scene.clearColor=B.Color4.FromColor3(ext.diffuseColor,1);
   let ground=readyGround||terrainCanvas(w),tx=new B.DynamicTexture('painted-terrain',{width:ground.width,height:ground.height},scene,true,B.Texture.TRILINEAR_SAMPLINGMODE);tx.getContext().drawImage(ground,0,0);tx.update(false);tx.anisotropicFilteringLevel=4;textures.push(tx);let gm=material('terrain','#ffffff',!!shadowGen);gm.emissiveColor=B.Color3.Black();if(shadowGen){gm.diffuseTexture=tx;gm.specularColor=B.Color3.Black()}else{gm.emissiveTexture=tx;gm.diffuseColor=B.Color3.Black()}mats.push(gm);let land=plane('terrain',0,0,S,-S,0,gm);land.receiveShadows=!!shadowGen;makeWater(ground.lcWater||[]);
   staticRaw(w.geometry);
   let art=createWorldArt(w,null,mobile);try{for(let source of art.children){let geo=source.geometry,mesh=new B.Mesh('world-instance-batch',scene),vd=new B.VertexData(),p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;vd.positions=axes(p.array);if(n)vd.normals=axes(n.array);if(uv)vd.uvs=Float32Array.from(uv.array);vd.indices=geo.index?Uint32Array.from(geo.index.array):Uint32Array.from({length:p.count},(_,i)=>i);vd.applyToMesh(mesh);let hex='#'+source.material.color.getHexString(),m=materialsByColor.get(hex);if(!m){if(high&&B.PBRMetallicRoughnessMaterial){m=new B.PBRMetallicRoughnessMaterial('world-pbr-'+hex,scene);m.baseColor=color(hex);m.metallic=0.04;m.roughness=.88;m.backFaceCulling=false}else{m=material('world-art',hex);m.specularColor=new B.Color3(.04,.04,.04)}materialsByColor.set(hex,m);mats.push(m)}mesh.material=m;mesh.isPickable=false;let matricesAll=matrices(source.instanceMatrix.array,source.count);// Independent mesh per batch, no cloned thin-instance state or stale bounds.
