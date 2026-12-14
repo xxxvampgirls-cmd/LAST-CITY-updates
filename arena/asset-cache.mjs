@@ -1,11 +1,11 @@
 // Versioned browser cache of deterministic painted maps; browser storage is optional.
-import {terrainCanvas} from './terrain-canvas.mjs?v=60';
-const DB='last-city-assets-60',STORE='terrain',memory=new Map();
+import {terrainCanvas} from './terrain-canvas.mjs?v=80';
+const DB='last-city-assets-80',STORE='terrain',memory=new Map();
 let dbPromise;
 function db(){if(!('indexedDB' in globalThis))return Promise.resolve(null);if(!dbPromise)dbPromise=new Promise(resolve=>{let req;try{req=indexedDB.open(DB,1)}catch{return resolve(null)}req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE)};req.onsuccess=()=>resolve(req.result);req.onerror=req.onblocked=()=>resolve(null);setTimeout(()=>resolve(null),1200)});return dbPromise}
 async function read(key){try{const d=await db();if(!d)return null;return await new Promise(resolve=>{let q=d.transaction(STORE,'readonly').objectStore(STORE).get(key);q.onsuccess=()=>resolve(q.result||null);q.onerror=()=>resolve(null);setTimeout(()=>resolve(null),1200)})}catch{return null}}
 async function save(key,canvas){try{let d=await db();if(!d)return;let blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)return;let tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).put({blob,water:canvas.lcWater||[]},key)}catch(e){console.debug('Terrain cache disabled',e)}}
-export async function preparedTerrain(w){let key='60.1:'+w.index+':'+w.size,entry=memory.get(key);if(entry)return {canvas:entry,source:'RAM'};
+export async function preparedTerrain(w){let key='80.1:'+w.index+':'+w.size,entry=memory.get(key);if(entry)return {canvas:entry,source:'RAM'};
  let record=await read(key),c;if(record?.blob&&typeof createImageBitmap==='function'){try{let img=await createImageBitmap(record.blob);c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);img.close();c.lcWater=record.water||[];memory.clear();memory.set(key,c);return {canvas:c,source:'IndexedDB'}}catch{}}
  c=terrainCanvas(w);memory.clear();memory.set(key,c);void save(key,c);return {canvas:c,source:'generated'}
 }
