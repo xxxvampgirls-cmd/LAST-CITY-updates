@@ -14,11 +14,14 @@ export function createWorldArt(w,surface,mobile=false){
  {roof:'#375b79',roofLight:'#759cac',gold:'#bbd4d8',blue:'#96eaff',stone:'#b4c9d0',leaf:'#719ca8',leaf2:'#e4eff1',leaf3:'#3c647b'},
  {roof:'#344d50',roofLight:'#7e9283',gold:'#8ca49a',blue:'#7fe3c5',stone:'#7b8277',red:'#945d62',leaf:'#62844f'}
  ][w.index]||{})};
+ // Original illustrated geometry: curved pagoda eaves and layered pointed leaf cards.
+ function illustratedRoof(){let P=[],U=[],I=[],n=8;for(let side=0;side<4;side++){let a=side*Math.PI/2;for(let i=0;i<=n;i++)for(let j=0;j<=5;j++){let u=i/n*2-1,t=j/5,span=.70*(1-t)+.10*t,x=u*span,y=span,z=-.44+.94*Math.pow(t,1.25)+.17*Math.pow(Math.abs(u),3)*(1-t);P.push(x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a),z);U.push(i/n,t)}let base=side*(n+1)*6;for(let i=0;i<n;i++)for(let j=0;j<5;j++){let k=base+i*6+j;I.push(k,k+6,k+7,k,k+7,k+1)}}let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();return g}
+ function leafCluster(){let P=[],U=[],I=[],rnd=rng(4821),n=mobile?22:34;for(let i=0;i<n;i++){let a=i*2.39996,rad=.18+.72*Math.sqrt((i+.5)/n),x=Math.cos(a)*rad,y=Math.sin(a)*rad,z=.72*Math.sqrt(Math.max(0,1-rad*rad))-.34,dx=Math.cos(a),dy=Math.sin(a),w=.12+rnd()*.15,l=.36+rnd()*.25,k=P.length/3;let v=(along,across,h)=>P.push(x+dx*along-dy*across,y+dy*along+dx*across,z+h);v(-l*.4,0,.05);v(0,-w,.13);v(l*.64,-w*.48,-.04);v(l,0,-.30-rnd()*.10);v(l*.64,w*.48,-.04);v(0,w,.13);v(l*.16,0,.22);U.push(.5,0,0,.32,.15,.7,.5,1,.85,.7,1,.32,.5,.48);for(let j=0;j<6;j++)I.push(k+6,k+j,k+(j+1)%6)}let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();return g}
  function bevelPanel(){const shape=new T.Shape();shape.moveTo(-.43,-.43);shape.lineTo(.43,-.43);shape.lineTo(.43,.43);shape.lineTo(-.43,.43);shape.closePath();let g=new T.ExtrudeGeometry(shape,{depth:.86,bevelEnabled:true,bevelThickness:.07,bevelSize:.07,bevelSegments:mobile?1:2,steps:1,curveSegments:1});g.translate(0,0,-.43);return g}
  function reactorBody(){let g=new T.LatheGeometry([new T.Vector2(0,-.5),new T.Vector2(.38,-.5),new T.Vector2(.49,-.38),new T.Vector2(.49,-.22),new T.Vector2(.40,-.16),new T.Vector2(.40,.26),new T.Vector2(.48,.32),new T.Vector2(.43,.45),new T.Vector2(.31,.5),new T.Vector2(0,.5)],mobile?12:20);g.rotateX(Math.PI/2);return g}
- const root=new T.Group(),geos={box:new T.BoxGeometry(1,1,1),panel:bevelPanel(),reactor:reactorBody(),pipe:new T.CylinderGeometry(.5,.5,1,mobile?8:12),ball:new T.IcosahedronGeometry(1,mobile?1:2),rock:new T.IcosahedronGeometry(1,1),leaf:new T.IcosahedronGeometry(1,0),crystal:new T.OctahedronGeometry(1,0),tile:new T.BoxGeometry(1,1,1),pillar:new T.CylinderGeometry(.42,.5,1,8),cone:new T.CylinderGeometry(.05,.5,1,8),roof:new T.CylinderGeometry(.14,.73,1,4,1,false,Math.PI/4),ring:new T.TorusGeometry(1,.045,4,20)};
+ const root=new T.Group(),geos={box:new T.BoxGeometry(1,1,1),panel:bevelPanel(),reactor:reactorBody(),pipe:new T.CylinderGeometry(.5,.5,1,mobile?8:12),ball:new T.IcosahedronGeometry(1,mobile?1:2),canopy:leafCluster(),rock:new T.IcosahedronGeometry(1,1),leaf:new T.IcosahedronGeometry(1,0),crystal:new T.OctahedronGeometry(1,0),tile:new T.BoxGeometry(1,1,1),pillar:new T.CylinderGeometry(.42,.5,1,8),cone:new T.CylinderGeometry(.05,.5,1,8),roof:illustratedRoof(),ring:new T.TorusGeometry(1,.045,4,20)};
  const mats=new Map(),batches=new Map(),q=new T.Quaternion(),o=new T.Object3D(),random=rng(14271+w.index);
- for(let g of [geos.pillar,geos.cone,geos.roof,geos.pipe])g.rotateX(Math.PI/2);
+ for(let g of [geos.pillar,geos.cone,geos.pipe])g.rotateX(Math.PI/2);
  function put(type,col,x,y,z,sx,sy,sz,rot=0,quat=null){
   const key=type+'|'+col;let b=batches.get(key);if(!b){b={geo:geos[type],col,transforms:[]};batches.set(key,b)}
   o.position.set(x,-y,z);o.scale.set(sx,sy,sz);if(quat)o.quaternion.copy(quat);else o.rotation.set(0,0,-rot);o.updateMatrix();b.transforms.push(o.matrix.clone())
@@ -28,20 +31,20 @@ export function createWorldArt(w,surface,mobile=false){
  function limb(x,y,z,x2,y2,z2,width,col){let d=new T.Vector3(x2-x,-(y2-y),z2-z),l=d.length();q.setFromUnitVectors(new T.Vector3(0,0,1),d.normalize());put('pillar',col,(x+x2)/2,(y+y2)/2,(z+z2)/2,width,width,l,0,q)}
  function tree(z,k){
   let r=z.r,rot=k*.618,h=r*2.65,blossom=w.index===0||w.index===4&&k%3!==1,cs=blossom?[palette.pink,palette.pink2,palette.pink3]:w.index===3?[palette.leaf3,'#91b3ac','#c9dcd1']:[palette.leaf,palette.leaf2,palette.leaf3];
-  let bx=z.x+r*.1,by=z.y-r*.12;limb(z.x,z.y,0,bx,by,h*.64,r*.27,palette.trunk);
+  let bx=z.x+r*.1,by=z.y-r*.12;limb(z.x,z.y,0,z.x-r*.16,z.y+r*.13,h*.32,r*.32,palette.trunk);limb(z.x-r*.16,z.y+r*.13,h*.25,bx,by,h*.64,r*.23,palette.trunk);for(let j=0;j<4;j++){let a=j*TAU/4+rot;limb(z.x,z.y,r*.17,z.x+Math.cos(a)*r*.60,z.y+Math.sin(a)*r*.60,r*.025,r*.12,palette.trunk)}
   for(let i=0;i<5;i++){let a=rot+i*2.4,dx=Math.cos(a)*r*.52,dy=Math.sin(a)*r*.52,cz=h*(.59+(i%3)*.14);
    limb(bx,by,h*.37,z.x+dx,z.y+dy,cz,r*.12,palette.wood);
-   put('ball',cs[i%3],z.x+dx,z.y+dy,cz,r*.63,r*.56,r*.38,a);
-   put('ball',cs[(i+1)%3],z.x+dx*.82,z.y+dy*.82,cz+r*.27,r*.43,r*.38,r*.29,a);
+   put('canopy',cs[i%3],z.x+dx,z.y+dy,cz,r*.63,r*.56,r*.38,a);
+   put('canopy',cs[(i+1)%3],z.x+dx*.82,z.y+dy*.82,cz+r*.27,r*.43,r*.38,r*.29,a);
   }
-  put('ball',cs[1],bx,by,h*.94,r*.55,r*.53,r*.38);
-  for(let i=0;i<(mobile?8:18);i++){let a=rot+i*2.39996,d=r*(.34+random()*.38),xx=z.x+Math.cos(a)*d,yy=z.y+Math.sin(a)*d,zz=h*(.72+random()*.30);put('ball',cs[i%3],xx,yy,zz,r*(.20+random()*.13),r*.24,r*.19,a);if(i%3===0)limb(bx,by,h*.54,xx,yy,zz-r*.09,r*.055,palette.trunk)}
+  put('canopy',cs[1],bx,by,h*.94,r*.55,r*.53,r*.38);
+  for(let i=0;i<(mobile?8:18);i++){let a=rot+i*2.39996,d=r*(.34+random()*.38),xx=z.x+Math.cos(a)*d,yy=z.y+Math.sin(a)*d,zz=h*(.72+random()*.30);put('canopy',cs[i%3],xx,yy,zz,r*(.20+random()*.13),r*.24,r*.19,a);if(i%3===0)limb(bx,by,h*.54,xx,yy,zz-r*.09,r*.055,palette.trunk)}
 
   for(let i=0;i<(mobile?7:12);i++){let a=rot+i*2.39996,d=r*(.45+random()*.3);put('leaf',cs[i%3],z.x+Math.cos(a)*d,z.y+Math.sin(a)*d,h*(.73+random()*.24),r*.29,r*.21,r*.15,a)}
   for(let i=0;i<4;i++){let a=rot+i*TAU/4;put('rock',palette.stone,z.x+Math.cos(a)*r*.58,z.y+Math.sin(a)*r*.58,r*.10,r*.24,r*.18,r*.15,a)}
  }
  function shrine(z,k){
-  let r=z.r,t=(k%4)*Math.PI/2,b=r*1.43,h=r*.95;
+  let r=z.r,t=(k%4)*Math.PI/2+Math.sin(k)*.09,b=r*1.43,h=r*.95;
   at(z,'box',palette.stone,0,0,2,b*1.17,b*.96,4,t);
   at(z,'box',palette.edge,0,0,5,b*1.11,b*.91,3,t);
   for(let i=0;i<3;i++)at(z,'box',palette.limestone,0,-b*.43-i*1.6,4-i, b*.67,b*.16,2,t);
@@ -54,7 +57,7 @@ export function createWorldArt(w,surface,mobile=false){
   at(z,'box',palette.roof,0,0,8+h,b*1.10,b*.94,4,t);
   at(z,'roof',palette.roof,0,0,12+h+r*.24,b*1.05,b*.91,r*.49,t);
   at(z,'box',palette.roofLight,0,0,13+h+r*.47,b*.40,b*.10,3,t);
-  for(let j=-3;j<=3;j++){at(z,'box',palette.roofLight,j*b*.14,0,11+h+r*.20,1.4,b*.91,2,t);at(z,'box',palette.gold,j*b*.14,-b*.44,9+h,2,3,2,t)}
+  for(let j=-3;j<=3;j++){at(z,'box',palette.roofLight,j*b*.14,-b*.43,9+h+r*.06,1.4,b*.09,1.5,t);at(z,'box',palette.gold,j*b*.14,-b*.44,9+h,2,3,2,t)}
   for(let a of [-1,1]){at(z,'box',palette.roof,a*b*.48,0,9+h,5,b*.99,4,t);at(z,'cone',palette.gold,a*b*.48,-b*.44,15+h,5,5,10,t)}
   at(z,'roof',palette.roof,0,0,15+h+r*.62,b*.48,b*.42,r*.29,t);at(z,'ball',palette.gold,0,0,16+h+r*.80,2.5,2.5,3.5,t);
   at(z,'box',palette.dark,0,-b*.36,7+h*.43,b*.31,2,h*.72,t);
