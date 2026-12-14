@@ -26,6 +26,8 @@ export function createWorldArt(w){
    put('ball',cs[(i+1)%3],z.x+dx*.82,z.y+dy*.82,cz+r*.27,r*.43,r*.38,r*.29,a);
   }
   put('ball',cs[1],bx,by,h*.94,r*.55,r*.53,r*.38);
+  for(let i=0;i<12;i++){let a=rot+i*2.39996,d=r*(.34+random()*.38),xx=z.x+Math.cos(a)*d,yy=z.y+Math.sin(a)*d,zz=h*(.72+random()*.30);put('ball',cs[i%3],xx,yy,zz,r*(.20+random()*.13),r*.24,r*.19,a);if(i%3===0)limb(bx,by,h*.54,xx,yy,zz-r*.09,r*.055,palette.trunk)}
+
   for(let i=0;i<4;i++){let a=rot+i*TAU/4;put('rock',palette.stone,z.x+Math.cos(a)*r*.58,z.y+Math.sin(a)*r*.58,r*.10,r*.24,r*.18,r*.15,a)}
  }
  function shrine(z,k){
@@ -62,9 +64,12 @@ export function createWorldArt(w){
   for(let i=0;i<5;i++){let a=i*TAU/5+rot,d=r*(.50+random()*.25);put('rock',palette.stone,z.x+Math.cos(a)*d,z.y+Math.sin(a)*d,r*.07,r*.15,r*.13,r*.12,a)}
  }
  for(let z of w.rocks){let k=Math.abs(Math.round(z.x+z.y));if(w.index===3){k%3===0?tree(z,k):ruins(z,k)}else if(k%5<2)tree(z,k);else if(k%5<4)shrine(z,k);else ruins(z,k)}
- for(let z of w.bush)garden(z,Math.round(z.x+z.y));
+ for(let z of w.bush){garden(z,Math.round(z.x+z.y));for(let i=0;i<9;i++){let a=i*2.39996,d=z.r*.63*Math.sqrt((i+.5)/9),x=z.x+Math.cos(a)*d,y=z.y+Math.sin(a)*d;put('ball',[palette.leaf3,palette.leaf,palette.leaf2][i%3],x,y,7+random()*6,z.r*.25,z.r*.20,8+random()*6,a);if(w.index===0&&i%4===0)put('ball',palette.pink,x,y,17,z.r*.10,z.r*.10,4,a)}}
  // Gateways outside the battlefield give the whole map a coherent silhouette, not isolated floating objects.
  let S=w.size;
+ // Continuous exterior landscape, entirely outside the collision domain.
+ for(let side=0;side<4;side++){for(let i=0;i<Math.ceil(S/95);i++){let t=i*95+45,d=95+random()*115,x=side===0?-d:side===1?S+d:t,y=side===2?-d:side===3?S+d:t;let rr=35+random()*42;put('rock',w.index===3?'#869fa9':'#647b72',x,y,-8,rr*1.5,rr,rr*.85,random()*TAU);if(i%2===0)tree({x,y,r:22+random()*15},i+side*13);if(i%4===0){let xx=side===0?x-110:side===1?x+110:x,yy=side===2?y-110:side===3?y+110:y;put('box','#435860',xx,yy,35,42,42,95+random()*50);put('roof',palette.roof,xx,yy,112,62,62,22);for(let j=0;j<4;j++)put('box','#afc6ba',xx,yy-22,18+j*17,25,2,3)}}}
+
  for(let i=0;i<Math.ceil(S/145);i++){
   let t=(i+.5)*145;if(t>S)break;
   for(let s of [-1,1]){let x=s<0?-22:S+22,y=t;put('box',palette.stone,x,y,18,33,137,36);put('box',palette.edge,x,y,37,40,142,6);put('box',palette.roof,x,y,43,43,142,6);let yy=s<0?-22:S+22;put('box',palette.stone,t,yy,18,137,33,36);put('box',palette.edge,t,yy,37,142,40,6);put('box',palette.roof,t,yy,43,142,43,6)}
