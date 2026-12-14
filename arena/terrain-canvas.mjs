@@ -48,5 +48,10 @@ export function terrainCanvas(w){
  for(let p of w.paths){for(let i=1;i<p.length;i++){let a=p[i-1],b=p[i],dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(L<1)continue;for(let d=18;d<L-18;d+=24){for(let sign of [-1,1]){let off=86+r()*11,x=a.x+dx*d/L-dy/L*off*sign,y=a.y+dy*d/L+dx/L*off*sign;if(x<0||y<0||x>S||y>S||all.some(l=>distPath({x,y},l)<(w.paths.includes(l)?78:39)))continue;g.fillStyle=r()<.14?'rgba(213,142,172,.46)':'rgba(102,143,77,.35)';g.beginPath();g.ellipse(x,y,2.2+r()*3,1.4+r()*1.8,r()*6.28,0,Math.PI*2);g.fill()}}}}
  // Sparse flowers and moss at the edges, not in combat lanes.
  for(let i=0;i<Math.round(S*S/2300);i++){let x=r()*S,y=r()*S,p={x,y};if(all.some(l=>distPath(p,l)<(w.paths.includes(l)?79:43)))continue;let rr=1+r()*2.5;g.fillStyle=i%7===0?'#d6b9c6':i%4===0?'#d3d1a8':'#769965';g.globalAlpha=.28+r()*.23;g.beginPath();g.ellipse(x,y,rr*1.7,rr,.4,0,Math.PI*2);g.fill()}
+ // Baked directional shadows and pavement wear: once per map, not per rendered frame.
+ g.globalAlpha=1;
+ for(let z of w.rocks){let rr=z.r,dx=rr*.85,dy=rr*.64;g.save();g.translate(z.x+dx,z.y+dy);g.rotate(.62);g.scale(1,.48);let sh=g.createRadialGradient(0,0,rr*.18,0,0,rr*2.15);sh.addColorStop(0,'rgba(26,43,45,.34)');sh.addColorStop(.65,'rgba(35,49,49,.18)');sh.addColorStop(1,'rgba(35,49,49,0)');g.fillStyle=sh;g.fillRect(-rr*2.2,-rr*2.2,rr*4.4,rr*4.4);g.restore()}
+ for(let z of w.bush)contact(z.x+z.r*.26,z.y+z.r*.22,z.r*1.15,z.r*.72,.23);
+ for(let i=0;i<Math.round(S*S/220);i++){let x=r()*S,y=r()*S;g.fillStyle=i%3===0?'rgba(242,235,207,.10)':'rgba(48,56,47,.085)';g.fillRect(x,y,.55+r()*1.6,.45+r()*1.4)}
  g.globalAlpha=1;return c;
 }
