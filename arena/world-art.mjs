@@ -5,9 +5,16 @@ const rng=seed=>()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function dist(p,a,b){let x=b.x-a.x,y=b.y-a.y,t=clamp(((p.x-a.x)*x+(p.y-a.y)*y)/(x*x+y*y||1),0,1);return Math.hypot(p.x-a.x-t*x,p.y-a.y-t*y)}
 function pathDist(p,path){let d=Infinity;for(let i=1;i<path.length;i++)d=Math.min(d,dist(p,path[i-1],path[i]));return d}
-const palette={limestone:'#d1c5a8',edge:'#f0e2c7',stone:'#a09d88',dark:'#3c4b50',roof:'#365c64',roofLight:'#5c8385',gold:'#bc9456',red:'#a75343',wood:'#7e6750',trunk:'#76574c',leaf:'#709a55',leaf2:'#a0b96c',leaf3:'#4c764c',pink:'#cd869e',pink2:'#ecc3c2',pink3:'#b76f91',blue:'#63b8c2',snow:'#e3ece4'};
+const basePalette={limestone:'#d1c5a8',edge:'#f0e2c7',stone:'#a09d88',dark:'#3c4b50',roof:'#365c64',roofLight:'#5c8385',gold:'#bc9456',red:'#a75343',wood:'#7e6750',trunk:'#76574c',leaf:'#709a55',leaf2:'#a0b96c',leaf3:'#4c764c',pink:'#cd869e',pink2:'#ecc3c2',pink3:'#b76f91',blue:'#63b8c2',snow:'#e3ece4'};
 export function createWorldArt(w,surface,mobile=false){
- const root=new T.Group(),geos={box:new T.BoxGeometry(1,1,1),ball:new T.IcosahedronGeometry(1,mobile?1:2),rock:new T.IcosahedronGeometry(1,0),pillar:new T.CylinderGeometry(.42,.5,1,8),cone:new T.CylinderGeometry(.05,.5,1,8),roof:new T.CylinderGeometry(.14,.73,1,4,1,false,Math.PI/4),ring:new T.TorusGeometry(1,.045,4,20)};
+ const palette={...basePalette,...([
+ {roof:'#345763',wood:'#78513d',leaf:'#688d4b',pink:'#d887ac',pink2:'#f4bfcf',pink3:'#a85c83'},
+ {roof:'#263c53',roofLight:'#587c97',gold:'#a4bac6',blue:'#57e7ff',stone:'#647a86',red:'#d477a6',leaf:'#426c65'},
+ {roof:'#564c3f',roofLight:'#8d7758',gold:'#d1a45a',blue:'#ef9b43',stone:'#68695f',red:'#b45d39',leaf:'#777a42'},
+ {roof:'#375b79',roofLight:'#759cac',gold:'#bbd4d8',blue:'#96eaff',stone:'#b4c9d0',leaf:'#517e79'},
+ {roof:'#344d50',roofLight:'#7e9283',gold:'#8ca49a',blue:'#7fe3c5',stone:'#7b8277',red:'#945d62',leaf:'#62844f'}
+ ][w.index]||{})};
+ const root=new T.Group(),geos={box:new T.BoxGeometry(1,1,1),ball:new T.IcosahedronGeometry(1,mobile?1:2),rock:new T.IcosahedronGeometry(1,1),leaf:new T.IcosahedronGeometry(1,0),crystal:new T.OctahedronGeometry(1,0),tile:new T.BoxGeometry(1,1,1),pillar:new T.CylinderGeometry(.42,.5,1,8),cone:new T.CylinderGeometry(.05,.5,1,8),roof:new T.CylinderGeometry(.14,.73,1,4,1,false,Math.PI/4),ring:new T.TorusGeometry(1,.045,4,20)};
  const mats=new Map(),batches=new Map(),q=new T.Quaternion(),o=new T.Object3D(),random=rng(14271+w.index);
  for(let g of [geos.pillar,geos.cone,geos.roof])g.rotateX(Math.PI/2);
  function put(type,col,x,y,z,sx,sy,sz,rot=0,quat=null){
@@ -28,6 +35,7 @@ export function createWorldArt(w,surface,mobile=false){
   put('ball',cs[1],bx,by,h*.94,r*.55,r*.53,r*.38);
   for(let i=0;i<(mobile?8:18);i++){let a=rot+i*2.39996,d=r*(.34+random()*.38),xx=z.x+Math.cos(a)*d,yy=z.y+Math.sin(a)*d,zz=h*(.72+random()*.30);put('ball',cs[i%3],xx,yy,zz,r*(.20+random()*.13),r*.24,r*.19,a);if(i%3===0)limb(bx,by,h*.54,xx,yy,zz-r*.09,r*.055,palette.trunk)}
 
+  for(let i=0;i<(mobile?7:12);i++){let a=rot+i*2.39996,d=r*(.45+random()*.3);put('leaf',cs[i%3],z.x+Math.cos(a)*d,z.y+Math.sin(a)*d,h*(.73+random()*.24),r*.29,r*.21,r*.15,a)}
   for(let i=0;i<4;i++){let a=rot+i*TAU/4;put('rock',palette.stone,z.x+Math.cos(a)*r*.58,z.y+Math.sin(a)*r*.58,r*.10,r*.24,r*.18,r*.15,a)}
  }
  function shrine(z,k){
@@ -66,12 +74,19 @@ export function createWorldArt(w,surface,mobile=false){
   let r=z.r,rot=k*.618;
   for(let i=0;i<5;i++){let a=i*TAU/5+rot,d=r*(.50+random()*.25);put('rock',palette.stone,z.x+Math.cos(a)*d,z.y+Math.sin(a)*d,r*.07,r*.15,r*.13,r*.12,a)}
  }
- for(let z of w.rocks){let k=Math.abs(Math.round(z.x+z.y));if(w.index===3){k%3===0?tree(z,k):ruins(z,k)}else if(k%5<2)tree(z,k);else if(k%5<4)shrine(z,k);else ruins(z,k)}
- for(let z of w.bush){garden(z,Math.round(z.x+z.y));for(let i=0;i<9;i++){let a=i*2.39996,d=z.r*.63*Math.sqrt((i+.5)/9),x=z.x+Math.cos(a)*d,y=z.y+Math.sin(a)*d;put('ball',[palette.leaf3,palette.leaf,palette.leaf2][i%3],x,y,7+random()*6,z.r*.25,z.r*.20,8+random()*6,a);if(w.index===0&&i%4===0)put('ball',palette.pink,x,y,17,z.r*.10,z.r*.10,4,a)}}
+ function tech(z,k){let r=z.r,t=k*.618,ice=w.index===3,industrial=w.index===2,ruined=w.index===4;
+ at(z,'box',palette.dark,0,0,3,r*1.45,r*1.35,6,t);at(z,'box',palette.stone,0,0,r*.43,r*.94,r*.86,r*.78,t);
+ if(ice){for(let j=0;j<5;j++){let a=j*2.4,xx=Math.cos(a)*r*.42,yy=Math.sin(a)*r*.42;at(z,'crystal',j%2?'#b5e9ed':'#6caccb',xx,yy,r*(.72+j*.12),r*.24,r*.24,r*(.72+j*.11),t+a)}return}
+ if(industrial){at(z,'pillar',palette.dark,0,0,r*.8,r*.83,r*.83,r*1.35,t);at(z,'pillar',palette.blue,0,0,r*1.48,r*.70,r*.70,r*.16,t);for(let j=0;j<4;j++){let a=j*TAU/4;at(z,'pillar',palette.gold,Math.cos(a)*r*.46,Math.sin(a)*r*.46,r*.5,r*.19,r*.19,r*.94,t);at(z,'box',palette.red,Math.cos(a)*r*.5,Math.sin(a)*r*.5,r*.35,r*.13,r*.19,r*.36,t+a)}return}
+ let h=r*(ruined?1.65:2.15);at(z,'box',palette.dark,0,0,h*.6,r*.74,r*.72,h,t);at(z,'box',palette.roofLight,0,0,h*1.06,r*.91,r*.86,4,t);for(let j=0;j<(ruined?3:5);j++){let zz=r*.55+j*r*.30;for(let sign of [-1,1]){at(z,'box',palette.blue,sign*r*.385,0,zz,1.8,r*.42,2.4,t);at(z,'box',palette.gold,0,sign*r*.37,zz,r*.37,1.6,2,t)}}
+ at(z,'pillar',palette.dark,0,0,h*1.20,r*.15,r*.15,r*.37,t);at(z,'crystal',palette.blue,0,0,h*1.36,r*.12,r*.12,r*.19,t);if(ruined){for(let j=0;j<7;j++){let a=j*2.4;at(z,'leaf',j%2?palette.leaf:palette.leaf3,Math.cos(a)*r*.43,Math.sin(a)*r*.43,r*(.23+(j%3)*.28),r*.3,r*.22,r*.24,t+a)}}
+ }
+ for(let z of w.rocks){let k=Math.abs(Math.round(z.x+z.y));if(w.index===0){if(k%5<3)tree(z,k);else shrine(z,k)}else if(w.index===3){k%3===0?tree(z,k):tech(z,k)}else if(w.index===4){k%4===0?tree(z,k):tech(z,k)}else tech(z,k)}
+ for(let z of w.bush){garden(z,Math.round(z.x+z.y));for(let i=0;i<(mobile?12:19);i++){let a=i*2.39996,d=z.r*.69*Math.sqrt((i+.5)/(mobile?12:19)),x=z.x+Math.cos(a)*d,y=z.y+Math.sin(a)*d;put('ball',[palette.leaf3,palette.leaf,palette.leaf2][i%3],x,y,7+random()*6,z.r*.25,z.r*.20,8+random()*6,a);if(w.index===0&&i%4===0)put('leaf',palette.pink,x,y,18,z.r*.13,z.r*.10,4,a);put('leaf',[palette.leaf,palette.leaf2,palette.leaf3][i%3],x+2,y-3,15+random()*5,z.r*.17,z.r*.11,z.r*.08,a)}}
  // Gateways outside the battlefield give the whole map a coherent silhouette, not isolated floating objects.
  let S=w.size;
  // Continuous exterior landscape, entirely outside the collision domain.
- for(let side=0;side<4;side++){for(let i=0;i<Math.ceil(S/95);i++){let t=i*95+45,d=95+random()*115,x=side===0?-d:side===1?S+d:t,y=side===2?-d:side===3?S+d:t;let rr=35+random()*42;put('rock',w.index===3?'#869fa9':'#647b72',x,y,-8,rr*1.5,rr,rr*.85,random()*TAU);if(i%2===0)tree({x,y,r:22+random()*15},i+side*13);if(i%4===0){let xx=side===0?x-110:side===1?x+110:x,yy=side===2?y-110:side===3?y+110:y;put('box','#435860',xx,yy,35,42,42,95+random()*50);put('roof',palette.roof,xx,yy,112,62,62,22);for(let j=0;j<4;j++)put('box','#afc6ba',xx,yy-22,18+j*17,25,2,3)}}}
+ for(let side=0;side<4;side++){for(let i=0;i<Math.ceil(S/95);i++){let t=i*95+45,d=95+random()*115,x=side===0?-d:side===1?S+d:t,y=side===2?-d:side===3?S+d:t;let rr=35+random()*42;put('rock',w.index===3?'#869fa9':'#647b72',x,y,-8,rr*1.5,rr,rr*.85,random()*TAU);if(i%2===0){let z={x,y,r:22+random()*15};if(w.index===0||w.index===4||w.index===3)tree(z,i+side*13);else tech(z,i+side*13)}if(i%4===0){let xx=side===0?x-110:side===1?x+110:x,yy=side===2?y-110:side===3?y+110:y;put('box','#435860',xx,yy,35,42,42,95+random()*50);put('roof',palette.roof,xx,yy,112,62,62,22);for(let j=0;j<4;j++)put('box','#afc6ba',xx,yy-22,18+j*17,25,2,3)}}}
 
  for(let i=0;i<Math.ceil(S/145);i++){
   let t=(i+.5)*145;if(t>S)break;
