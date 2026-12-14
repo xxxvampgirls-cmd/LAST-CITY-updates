@@ -135,10 +135,10 @@ const ROSTER=[
 {name:'Синдикат',role:'Стрелок',lane:'Золото',pet:'Мехапаук',shape:'spider',color:'#f9b85c',hp:320,atk:38,range:235,desc:'Дистанционный огонь',side:1,i:3},
 {name:'Крайт',role:'Маг',lane:'Центр',pet:'Кибердракон',shape:'dragon',color:'#ed7b9d',hp:330,atk:42,range:190,desc:'Плазменный удар',side:1,i:4}];
 let profile={coins:800,eggs:1,hero:1,levels:{},pets:{},wins:0,matches:0,challenge:1,map:0,spell:'heal'};
-try{let p=JSON.parse(localStorage.getItem('last-city-profile-v03')||'null');if(p&&typeof p==='object')profile={...profile,...p}}catch(e){}
+try{let p=JSON.parse(localStorage.getItem('last-city-evolution-profile-v01')||'null');if(p&&typeof p==='object')profile={...profile,...p}}catch(e){}
 const artParams=new URLSearchParams(location.search),artPrototype=artParams.get('prototype')==='1',artHero=artParams.get('hero');let selected=clampProfile(artHero!==null&&/^\d$/.test(artHero)?Number(artHero):profile.hero,0,9),mapPick=clampProfile(profile.map,0,4),mode='classic',page='home',inMatch=false,settled=false,challengeTier=1,inventory=[],extraAtk=0,extraHp=0,spellCd=0,deaths=0,hatchBusy=false;
 function clampProfile(x,a,b){return Math.max(a,Math.min(b,Number.isInteger(x)?x:a))}
-function save(){try{localStorage.setItem('last-city-profile-v03',JSON.stringify(profile))}catch(e){}}
+function save(){try{localStorage.setItem('last-city-evolution-profile-v01',JSON.stringify(profile))}catch(e){}}
 function current(){return ROSTER[selected]}
 function petLevel(i){return profile.pets[i]||0}
 function heroLevel(i){return profile.levels[i]||1}
