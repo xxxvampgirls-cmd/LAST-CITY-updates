@@ -1,0 +1,10 @@
+// Experimental material library: original procedural surface data, not reference assets.
+export function makeStudioMaterials(B,scene){
+ const profiles={metal:[.66,.39,.22],stone:[.04,.84,.45],wood:[.02,.75,.32],foliage:[0,.91,.10],ice:[.03,.34,.23],ceramic:[.10,.42,.14],energy:[.10,.31,.06]};
+ const surfaces=new Map();
+ function normal(kind){if(surfaces.has(kind))return surfaces.get(kind);let n=128,tex=new B.DynamicTexture('studio-normal-'+kind,n,scene,true),ctx=tex.getContext(),img=ctx.createImageData(n,n),h=new Float32Array(n*n),seed=1771;let rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){let a=x/n*Math.PI*2,b=y/n*Math.PI*2,v=rnd()-.5;if(kind==='metal'||kind==='ceramic'){v=v*.07+Math.sin(a*24)*.10+Math.sin(b*4)*.018;if(kind==='ceramic')v*=.36}else if(kind==='wood')v=v*.10+Math.sin(a*12+Math.sin(b*2)*1.2)*.17+Math.cos(a*25+b)*.06;else if(kind==='ice')v=v*.10+Math.sin(a*5+b*3)*.09+Math.cos(b*8-a*2)*.06;else v=v*.17+Math.sin(a*7+b*5)*.09+Math.sin(a*15-b*11)*.06;h[y*n+x]=v}
+ const get=(x,y)=>h[((y+n)%n)*n+(x+n)%n];for(let y=0;y<n;y++)for(let x=0;x<n;x++){let dx=(get(x-1,y)-get(x+1,y))*1.8,dy=(get(x,y-1)-get(x,y+1))*1.8,l=Math.hypot(dx,dy,1),i=(y*n+x)*4;img.data[i]=Math.round(127.5+127.5*dx/l);img.data[i+1]=Math.round(127.5+127.5*dy/l);img.data[i+2]=Math.round(127.5+127.5/l);img.data[i+3]=255}ctx.putImageData(img,0,0);tex.update(false);tex.gammaSpace=false;tex.wrapU=tex.wrapV=B.Texture.WRAP_ADDRESSMODE;tex.anisotropicFilteringLevel=4;tex.level=profiles[kind][2];surfaces.set(kind,tex);return tex}
+ function material(name,hex,kind='stone'){let p=profiles[kind]||profiles.stone,m=new B.PBRMaterial(name,scene);m.albedoColor=B.Color3.FromHexString(hex);m.metallic=p[0];m.roughness=p[1];m.backFaceCulling=false;m.environmentIntensity=.65;m.bumpTexture=normal(profiles[kind]?kind:'stone');if(kind==='energy')m.emissiveColor=m.albedoColor.scale(.22);return m}
+ return {material,dispose(){for(let t of surfaces.values())t.dispose();surfaces.clear()},get textureCount(){return surfaces.size}}
+}
