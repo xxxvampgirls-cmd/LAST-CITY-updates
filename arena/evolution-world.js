@@ -1,4 +1,3 @@
-/* Original geometry and texture artwork for LAST CITY: EVOLUTION. No external art dependencies. */
 window.EVO_WORLD = (() => {
   'use strict';
   const BRIDGES = [-32,0,32];
@@ -224,6 +223,32 @@ window.EVO_WORLD = (() => {
         let g=ctx.createRadialGradient(0,0,.08,0,0,1);g.addColorStop(0,'rgba(32,46,43,'+a+')');g.addColorStop(1,'rgba(32,46,43,0)');ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
       }
     }
+    // Keep the original placements, RNG stream, shadows and collision footprints.
+    // Redirect only geometry into per-model fallback batches for orthographic LOD.
+    const assets=EVO_ASSETS(B,s);
+    function variant(x,z,n=3){return 1+Math.abs(Math.round(13*x+37*z))%n}
+    function detail(draw,describe){
+      return (...args)=>{
+        const [path,...pose]=describe(...args);
+        assets.record(path,pose,batch=>{
+          const previous=chunks;
+          chunks=batch;
+          try{draw(...args)}finally{chunks=previous}
+        });
+      };
+    }
+    standingLantern=detail(standingLantern,(x,z,h)=>['Props/Lantern',x,z,0,h]);
+    house=detail(house,(x,z,w,d,h,kind)=>[
+      'Buildings/'+['House','Forge','Barracks'][kind]+(x<0?1:3),x,z,w+1,h+1.9,d+1,z<0?Math.PI:0]);
+    pagoda=detail(pagoda,(x,z)=>['Buildings/Temple3',x,z,9,11,8,z<0?Math.PI:0]);
+    gate=detail(gate,(x,z,w,h)=>['Walls/Gate',x,z,w*1.32,h+1,2]);
+    bridge=detail(bridge,x=>['Paths/WoodBridge',x,0,9.1,.95,12.4]);
+    blossom=detail(blossom,(x,z,r,pink)=>[
+      'Trees/'+(pink?'Sakura':'Maple')+variant(x,z),x,z,2.55*r,3.3+r,2.55*r,x]);
+    pine=detail(pine,(x,z,r)=>['Trees/'+(variant(x,z,5)===1?'Bamboo2':'Pine'+variant(x,z)),x,z,2.2*r,4.3*r,2.2*r,z]);
+    mountain=detail(mountain,(x,z,r,h)=>['Stone/Peak3',x,z,r*2,h,r*2]);
+    rock=detail(rock,(x,z,r)=>['Stone/'+(r>1?'Crag2':'Scree2'),x,z,2*r,r,1.7*r,x]);
+    plant=detail(plant,(x,z,k)=>['Flora/'+(variant(x,z,9)===1?'Flower1':'Grass1'),x,z,0,.52*k,0,x]);
     for(let team of [0,1]){
       let sign=team?1:-1, tint=team?P.brick:P.jade;
       for(let side of [-1,1]){
@@ -374,11 +399,12 @@ window.EVO_WORLD = (() => {
       vd.indices.push(i,i+1,i+2,i,i+2,i+3);vd.uvs.push(0,0,1,0,1,1,0,1)
     }
     vd.applyToMesh(drift);drift.material=pm;drift.isPickable=false;drift.alwaysSelectAsActiveMesh=true;drift.freezeWorldMatrix();
+    assets.install(bake,river);
     pm.setFloat('t',0);
     return {
-      fortVisual,
+      fortVisual,actor:assets.actor,stats:assets.stats,
       blocked(x,z){return footprints.some(f=>Math.abs(x-f.x)<f.w+.44&&Math.abs(z-f.z)<f.d+.44)},
-      tick(dt,elapsed){riverMat.setFloat('t',elapsed%720);pm.setFloat('t',elapsed%720)}
+      tick(dt,elapsed,player){assets.tick(player);riverMat.setFloat('t',elapsed%720);pm.setFloat('t',elapsed%720)}
     };
   }
   return {build};

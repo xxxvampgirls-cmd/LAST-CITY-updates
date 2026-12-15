@@ -147,12 +147,14 @@ function resourceActor(o){const root=new B.TransformNode('Gather '+o.type,s);if(
 function visual(o){
  let v=visuals.get(o.id);
  if(v&&o.kind==='hero'&&v.role!==o.role){v.vr.dispose();v.root.dispose();visuals.delete(o.id);v=null;}
- if(!v){v=o.kind==='hero'?roleActor(o):o.kind==='robot'?botActor(o):o.kind==='resource'?resourceActor(o):fortActor(o);visuals.set(o.id,v);}
+ if(!v){v=o.kind==='hero'?roleActor(o):o.kind==='robot'?botActor(o):o.kind==='resource'?resourceActor(o):fortActor(o);visuals.set(o.id,v);world.actor(o,v);}
  v.o=o;return v;
 }
 function sync(dt){
  for(const o of [...match.units,...match.structures,...match.nodes]){
   const v=visual(o),root=v.root;const living=o.hp>0,fallen=o.kind==='hero'&&!living&&o.revive-match.time>9.1;
+  if(!living)v.onDeath?.();
+  if(v.model&&o.kind==='gun')v.model.rotation.y=o.angle;
   root.setEnabled(living||fallen);if(!living&&!fallen)continue;
   const bridge=Math.abs(o.z)<5&&EVO_MATCH.LANES.some(x=>Math.abs(x-o.x)<4);
   if(!v.init||(o.kind==='hero'&&Math.hypot(root.position.x-o.x,root.position.z-o.z)>7)){root.position.set(o.x,0,o.z);v.init=true;}
@@ -251,7 +253,7 @@ e.runRenderLoop(()=>{
   while(simDebt>=1/30){match.step(1/30,{x,z,attack:attackPointer!==null||held.has('Space')});simDebt-=1/30;}
   events();audio.tick(dt,match.player);
  }
- world.tick(dt,clock);sync(dt);fxTick(dt);
+ world.tick(dt,clock,match.player);sync(dt);fxTick(dt);
  const asp=e.getRenderWidth()/Math.max(1,e.getRenderHeight()),targetZoom=over?Math.max(102,144/asp)*goalZoom/14:goalZoom;
  zoom+=(targetZoom-zoom)*(1-Math.exp(-dt*8));const p=over?{x:0,z:0}:match.player;
  focus.x+=(p.x-focus.x)*(1-Math.exp(-dt*7));focus.z+=(p.z-focus.z)*(1-Math.exp(-dt*7));
@@ -267,7 +269,7 @@ e.runRenderLoop(()=>{
  }
 });
 if(new URLSearchParams(location.search).has('evo-qa'))Object.defineProperty(window,'EVOLUTION_QA',{value:Object.freeze({
- snapshot(){return {player:{x:match.player.x,z:match.player.z,role:match.player.role},frame,time:match.time,zoom,over,babylon:B.Engine.Version,robotMeshes:robotTemplates.length,units:match.units.length,structures:match.structures.length,drawMeshes:s.getActiveMeshes().length,canFence:match.canBuild('fence',match.preview()),fps:$('#fps').textContent};},
+ snapshot(){return {world:world.stats,player:{x:match.player.x,z:match.player.z,role:match.player.role},frame,time:match.time,zoom,over,babylon:B.Engine.Version,robotMeshes:robotTemplates.length,units:match.units.length,structures:match.structures.length,drawMeshes:s.getActiveMeshes().length,canFence:match.canBuild('fence',match.preview()),fps:$('#fps').textContent};},
  replay(){const test=EVO_MATCH.createMatch({blocked:world.blocked,resources,chosen:'RONIN'}),towerLoss=[0,0];let firstWave=null;for(let i=0;i<12000&&test.winner===null;i++){test.step(.1);for(const e of test.drain()){if(firstWave===null&&e.type==='wave')firstWave=test.time;if(e.type==='destroy'&&e.target.kind==='tower')towerLoss[e.target.team]++;}}return {winner:test.winner,time:test.time,firstWave,towerLoss,core:test.structures.filter(o=>o.kind==='core').map(o=>o.hp),sample:test.units.map(o=>({role:o.role||o.kind,team:o.team,x:Math.round(o.x*10)/10,z:Math.round(o.z*10)/10,hp:o.hp,route:o.route?.length})).slice(0,25)};}
 })});
 }catch(err){failed(err);}
