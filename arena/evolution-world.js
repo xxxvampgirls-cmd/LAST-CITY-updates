@@ -153,11 +153,11 @@ window.EVO_WORLD = (() => {
     function mountain(x,z,r,h){
       const q=chunk(x,z), steps=9, base=[];
       for(let j=0;j<steps;j++){let a=j*Math.PI*2/steps;let v=r*(.83+rnd()*.23);base.push([x+Math.cos(a)*v,0,z+Math.sin(a)*v])}
-      const heights=[0,.28,.50,.67,.83,1], scales=[1,.82,.61,.41,.27,.045], colors=['#647f7d','#668589','#7b969b','#9caeb3','#d6e0df'];
+      const heights=[0,.28,.50,.67,.83,1], scales=[1,.82,.61,.41,.27,0], colors=['#647f7d','#668589','#7b969b','#9caeb3','#d6e0df'];
       const rings=heights.map((y,k)=>base.map((pt,j)=>[x+(pt[0]-x)*scales[k]+y*4,y*h+(k>0&&k<5?Math.sin(j*14.4+k)*h*.049:0),z+(pt[2]-z)*scales[k]+y*1.4]));
       for(let k=0;k<5;k++)for(let j=0;j<steps;j++){
         let n=(j+1)%steps,a=rings[k][j],b=rings[k][n],c=rings[k+1][n],d=rings[k+1][j];
-        face(q,[a,b,c],colors[k],.78+.16*Math.sin(j*.64+1)+.11);face(q,[a,c,d],colors[k],.82+.17*Math.sin(j*.64+1)+.11);
+        face(q,[a,c,b],colors[k],.78+.16*Math.sin(j*.64+1)+.11);face(q,[a,d,c],colors[k],.82+.17*Math.sin(j*.64+1)+.11);
       }
     }
     function bridge(x){
@@ -246,7 +246,7 @@ window.EVO_WORLD = (() => {
     blossom=detail(blossom,(x,z,r,pink)=>[
       'Trees/'+(pink?'Sakura':'Maple')+variant(x,z),x,z,2.55*r,3.3+r,2.55*r,x]);
     pine=detail(pine,(x,z,r)=>['Trees/'+(variant(x,z,5)===1?'Bamboo2':'Pine'+variant(x,z)),x,z,2.2*r,4.3*r,2.2*r,z]);
-    mountain=detail(mountain,(x,z,r,h)=>['Stone/Peak3',x,z,r*2,h,r*2]);
+    // Use closed, terrain-matched mountain geometry at every zoom.
     rock=detail(rock,(x,z,r)=>['Stone/'+(r>1?'Crag2':'Scree2'),x,z,2*r,r,1.7*r,x]);
     plant=detail(plant,(x,z,k)=>['Flora/'+(variant(x,z,9)===1?'Flower1':'Grass1'),x,z,0,.52*k,0,x]);
     for(let team of [0,1]){
