@@ -126,7 +126,7 @@ window.EVO_ASSETS = function(B, scene) {
       });
       let previous;
       function update(zoom){
-        const near=zoom<cutoff;
+        const near=previous===undefined?zoom<cutoff:previous?zoom<cutoff+8:zoom<cutoff-8;
         if(previous===near)return;
         previous=near;
         group.setEnabled(near);
@@ -140,7 +140,7 @@ window.EVO_ASSETS = function(B, scene) {
     // Recombine distant geometry by spatial cell, regardless of GLB variant.
     const tiers=new Map();
     for(const [path,batch] of batches){
-      const cutoff=path.startsWith('Flora/')?23:path.startsWith('Trees/')?46:68;
+      const cutoff=path.startsWith('Flora/')?23:path.startsWith('Trees/')?160:180;
       if(!tiers.has(cutoff))tiers.set(cutoff,{items:[],cells:new Map()});
       const {items,cells}=tiers.get(cutoff);
       items.push([path,batch.poses]);
@@ -156,7 +156,7 @@ window.EVO_ASSETS = function(B, scene) {
     batches.clear();
     const water=[];
     for(let x=-85;x<90;x+=10)water.push([x,0,7.6,.12,10,Math.PI/2,-.085]);
-    level([['Water/River',water]],[river],68);
+    level([['Water/River',water]],[river],180);
   }
   function actor(o,v){
     const core=o.kind==='core', tower=o.kind==='tower', wood=o.type==='wood';
