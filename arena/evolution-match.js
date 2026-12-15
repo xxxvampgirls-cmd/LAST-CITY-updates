@@ -127,6 +127,7 @@ function createMatch({blocked,resources=[],chosen='RONIN'}={}){
     if(a.hp>a.maxHp*.7)a.retreat=false;
     if(a.retreat){const home={x:(a.i-2)*3,z:a.team?64:-64};if(d(a,home)<6){a.hp=Math.min(a.maxHp,a.hp+dt*18);a.moving=false;}else navigate(a,home,dt);continue;}
    }
+   if(a.command){if(d(a,a.command)>1.5){navigate(a,a.command,dt);continue;}if(a.command.mode==='hold'){a.moving=false;continue;}a.command=null;}
    const threats=closest(a,units,a.kind==='hero'?10:4,enemy);
    const q=threats||closest(a,structures,Infinity,o=>enemy(o)&&(['tower','core'].includes(o.kind)||o.initial));
    navigate(a,q,dt);
@@ -144,8 +145,9 @@ function createMatch({blocked,resources=[],chosen='RONIN'}={}){
   move(player,input.x||0,input.z||0,dt,ROLE[player.role].speed);if(input.attack)attack();
   lastAI+=dt;if(lastAI>=.099){if(!dev.bots)ai(lastAI);lastAI=0;for(let i=units.length-1;i>=0;i--)if(units[i].kind==='robot'&&!units[i].hp)units.splice(i,1);}
  }
+ function order(ids,p,mode='move'){if(!Number.isFinite(p.x)||!Number.isFinite(p.z))return 0;let n=0;for(const u of units)if(ids.includes(u.id)&&u.team===0&&!u.player&&u.hp>0){u.command={x:Math.max(-84,Math.min(84,p.x+(n%3-1)*2)),z:Math.max(-84,Math.min(84,p.z+Math.floor(n/3)*2)),mode};u.repath=0;n++;}return n;}
  function manualFire(a){if(!a||a.team!==0||a.hp<=0||a.cd>time||a.ready>time)return false;const q=closest(a,units,22,o=>available(o,0));if(!q)return false;a.cd=time+.65;return fire(a,q,48,true);}
- return {manualFire,dev,devSet,devAction,units,structures,nodes,player,grid,free,step,attack,ability,interact,repair,build,canBuild,preview:()=>site(player),extra,role,drain:()=>events.splice(0),get gold(){return gold;},get nextWave(){return nextWave;},get time(){return time;},get winner(){return winner;},get nextExtra(){return nextExtra;},get selection(){return selection;},set selection(q){selection=q;}};
+ return {order,manualFire,dev,devSet,devAction,units,structures,nodes,player,grid,free,step,attack,ability,interact,repair,build,canBuild,preview:()=>site(player),extra,role,drain:()=>events.splice(0),get gold(){return gold;},get nextWave(){return nextWave;},get time(){return time;},get winner(){return winner;},get nextExtra(){return nextExtra;},get selection(){return selection;},set selection(q){selection=q;}};
 }
 const api={createMatch,createGrid,ROLE,ROLES,COST,LANES};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.EVO_MATCH=api;
