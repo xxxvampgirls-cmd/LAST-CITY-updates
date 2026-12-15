@@ -1,4 +1,4 @@
-import {loadClassicRonin} from './classic-ronin.mjs?v=136';
+import {loadClassicRonin} from './classic-ronin.mjs?v=137';
 import {createClassicWorld} from './classic-world.mjs?v=137';
 import {loadSamurai} from './samurai-pack.mjs?v=1';
 import {createPaintKit} from './paint-engine.mjs?v=100';
