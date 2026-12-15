@@ -1,4 +1,4 @@
-﻿// The map is described in simulation XY. Babylon uses XZ and a positive Y elevation.
+// The map is described in simulation XY. Babylon uses XZ and a positive Y elevation.
 const TAU = Math.PI*2, clamp = t=>Math.max(0,Math.min(1,t));
 const ease = t=>{ t=clamp(t);return t*t*(3-2*t); };
 const random = seed=>()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
@@ -7,34 +7,17 @@ export function makeValley(w, mobile) {
   const S=w.size;
   // Anti-symmetric stream: distances and cover on opposite banks agree after a half turn.
   // The two boss platforms sit on raised banks, with a continuous channel around them.
-  const bend=t=>Math.exp(-(((t-.34)/.102)**2));
-  const offset=t=>70*(bend(1-t/S)-bend(t/S))+Math.sin(4*Math.PI*t/S)*Math.min(52,S*.026)+Math.sin(10*Math.PI*t/S)*8;
-  function stream(t) {const d=offset(t);return {x:t+d,y:t-d};}
-  function bank(x,y) {return (x-y-2*offset((x+y)*.5))*Math.SQRT1_2;}
-  const bridges=[];
-  for (const line of w.paths) {
-    for(let k=1;k<line.length;k++) {
-      let p=line[k-1],q=line[k],a=bank(p.x,p.y),b=bank(q.x,q.y);
-      if(a*b>0)continue;
-      const dir=Math.atan2(q.y-p.y,q.x-p.x),c=Math.cos(dir),s=Math.sin(dir);
-      for(let j=0;j<12;j++){
-        const m={x:(p.x+q.x)*.5,y:(p.y+q.y)*.5};
-        if(bank(m.x,m.y)*a>0)p=m;else q=m;
-      }
-      bridges.push({x:q.x,y:q.y,c,s,dir});
-      break;
-    }
-  }
+  const {stream,bank,bridges}=window.riverLayout(w);
   const sites=[...w.bosses,...w.camps,...w.bases,...(w.towers||[])].map(o=>({
     x:o.x,y:o.y,r:({base:92,camp:49,tower:36})[o.kind]||91,level:o.kind==='base'?8:2
   }));
-  // Outside the roads the relief is continuous. Shallow water is traversable.
+  // Outside the roads the relief is continuous. Crossings use the same bridge coordinates as pathfinding.
   const n=mobile?128:176, step=S/n, samples=new Float32Array((n+1)**2);
   const at=(i,j)=>i+j*(n+1);
   for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){
     const x=i*step,y=j*step,X=x-S*.5,Y=y-S*.5,d=Math.abs(bank(x,y));
-    let h=4.6+2.2*Math.cos((X+Y)/82)+1.8*Math.cos((X-Y)/57)+Math.cos(X/33)*Math.cos(Y/36);
-    h+=11*ease(1-Math.min(x,S-x,y,S-y)/88);
+    let h=7.8+4.3*Math.cos((X+Y)/82)+3.8*Math.cos((X-Y)/57)+Math.cos(X/33)*Math.cos(Y/36);
+    h+=22*ease(1-Math.min(x,S-x,y,S-y)/88);
     h=-3+ease((d-30)/37)*(h+3);
     for(const p of sites){
       const dx=x-p.x,dy=y-p.y;

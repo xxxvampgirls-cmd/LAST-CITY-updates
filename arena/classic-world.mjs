@@ -31,10 +31,10 @@ function layoutWorld(w,valley) {
     mirror('castle',-45,-45,98,212,-Math.PI/4);
     mirror('shrine',lim,-40,69,123,Math.PI);
     mirror('shrine',-40,lim,69,123,Math.PI/2);
-    for(let i=0;i<3;i++){
+    for(let i=0;i<8;i++){
       const t=lim+131+i*91;
-      mirror(i===1?'forge':'house',t,-48,38,62,Math.PI);
-      mirror(i===1?'forge':'house',-48,t,38,62,Math.PI/2);
+      mirror(i===1?'forge':'house',t,-66-16*(i%2),34+i%3*4,54+i%3*9,Math.PI+i%2*.22);
+      mirror(i===1?'forge':'house',-64-14*(i%3),t,34+i%3*4,58+i%2*14,Math.PI/2-i%2*.2);
       mirror('wall',t,-1,35,18,0);
       mirror('wall',-1,t,35,18,Math.PI/2);
     }
@@ -58,9 +58,9 @@ function layoutWorld(w,valley) {
     // Exposed outcrops are the only collision props permitted in the shallows.
     const type=Math.abs(valley.bank(z.x,z.y))<r+36?4:Math.floor(i/2)%8;
     if(type===0)place('shrine',1.04,2.6,Math.PI*.25);
-    else if(type===1)place('house',1.02,1.88,-Math.PI*.25);
+    else if(type===1)place('pine',1.16,2.6,-Math.PI*.25);
     else if(type===2)place('ruin',1.05,1.55,Math.PI*.25);
-    else if(type===3)place('forge',1.04,1.86,Math.PI*.5);
+    else if(type===3)place('bamboo',1,2.65,Math.PI*.5);
     else if(type===4)place('crag',1.12,2.3,1.3);
     else {
       place('crag',.97,1,.47);
@@ -71,6 +71,10 @@ function layoutWorld(w,valley) {
       put(names[type],z.x+r*.72*s,z.y-r*.67*s,r*.72,r*1.88,i*.81);
     }
     if(type===4)continue;
+    if(type!==0&&type!==2)for(let k=0;k<4;k++){
+      const a=k*1.571+i*.46;
+      put(['bamboo','pine','sakura','maple'][(k+Math.floor(i/2))%4],z.x+Math.cos(a)*r*.86,z.y+Math.sin(a)*r*.86,r*.61,r*(1.35+.6*rand()),a);
+    }
     for(let j=0;j<4;j++){
       const a=j*1.6+i;
       put(j===0?'flower':'grass',z.x+Math.cos(a)*r,z.y+Math.sin(a)*r,7+rand()*5,6+rand()*6,a);
@@ -89,7 +93,7 @@ function layoutWorld(w,valley) {
     const big=o.kind!=='camp',r=big?88:48;
     for(let j=0;j<4;j++){
       const a=j*Math.PI/2+Math.PI/4,x=o.x+r*Math.cos(a),y=o.y+r*Math.sin(a);
-      put(big&&j%2?'guardian':'lantern',x,y,big?11:8,big?34:22,a+Math.PI/2);
+      put(big&&j%2?'guardian':({blue:'jade',gold:'crag',xp:'bamboo',red:'amethyst'}[o.type]||'lantern'),x,y,big?11:8,big?34:22,a+Math.PI/2);
     }
     if(big)for(let j=0;j<12;j++){
       const a=j*TAU/12;
@@ -104,25 +108,13 @@ function layoutWorld(w,valley) {
       if(clear(x,y,7))put('lantern',x,y,7,23,p.dir);
     }
   }
-  for(const p of w.paths)for(let i=1;i<p.length;i++){
-    const a=p[i-1],dx=p[i].x-a.x,dy=p[i].y-a.y,L=Math.hypot(dx,dy);
-    const count=Math.round(L/167);
-    for(let j=0;j<count;j++){
-      const u=(j+.5)/count;
-      for(const s of [-1,1]){
-        const x=a.x+dx*u+dy/L*s*65,y=a.y+dy*u-dx/L*s*65;
-        if(x>0&&y>0&&x<S&&y<S&&clear(x,y,11)&&Math.abs(valley.bank(x,y))>67)
-          put('lantern',x,y,6.8,21,Math.atan2(dy,dx));
-      }
-    }
-  }
-
+  for(const o of w.lamps)put('lantern',o.x,o.y,7,23,0);
   // Border forest and mountain amphitheatre. No camera-distance mesh swaps.
   for(let edge=0;edge<4;edge++){
     const putEdge=(name,t,d,r,h,angle)=>put(name,[t,S+d,S-t,-d][edge],[ -d,t,S+d,S-t][edge],r,h,angle,{base:-4});
     for(let i=0;i<S/103;i++){
       const t=i*103,house=(edge%2===0?t>S-S*.1-350:t<S*.1+350);
-      putEdge('peak',t,212+rand()*107,113+rand()*55,173+rand()*148,rand()*TAU);
+      putEdge('peak',t,212+rand()*107,108+rand()*104,118+rand()*216,rand()*TAU);
       putEdge('crag',t+51,124+rand()*68,87+rand()*60,57+rand()*65,rand()*TAU);
       if(house)continue;
       const species=['pine','pine','sakura','maple','bamboo'];
