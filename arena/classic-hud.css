@@ -142,3 +142,5 @@ body.inmatch.matchmenu .toolbar #resumeMenu {background:linear-gradient(132deg,#
 #lcCompass,#lcFlip{position:absolute;pointer-events:auto;top:calc(env(safe-area-inset-top) + 65px);left:calc(env(safe-area-inset-left) + clamp(125px,19vh,190px));background:#10273bee;color:#ffe8af;border:1px solid #d9bb72;border-radius:12px;font:600 11px system-ui;padding:6px 9px;touch-action:manipulation}
 #lcFlip{margin-left:65px}
 @media(min-height:600px){#lcCompass,#lcFlip{top:92px;left:188px}}
+
+#foxStatus{color:#ffd27d;font-size:10px;white-space:nowrap}#foxStatus:empty{display:none}#frameRate{max-width:150px}

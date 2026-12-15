@@ -35,6 +35,16 @@
   quality.innerHTML = 'Качество <select id="classicQuality"><option>Low</option><option>Medium</option><option>High</option><option>Ultra</option></select>';
   toolbar.insertBefore(quality, el('resumeMenu'));
   const select = el('classicQuality');
+  const rate=document.createElement('select');
+  rate.id='frameRate';rate.title='Лимит FPS';
+  const rates=[[30,'ECO 30'],[60,'Balanced 60'],[90,'Performance 90'],[120,'Ultra Performance 120'],[144,'144 FPS'],[0,'Unlimited']];
+  for(const [f,label] of rates)rate.add(new Option(label,f));
+  quality.append(rate);
+  rate.value=matchMedia('(pointer:coarse)').matches||navigator.hardwareConcurrency<6?'60':'120';
+  try{const r=localStorage.getItem('classic.fps');if(rates.some(([f])=>String(f)===r))rate.value=r}catch{}
+  rate.onchange=()=>{try{localStorage.setItem('classic.fps',rate.value)}catch{}};
+  const foxStatus=document.createElement('span');
+  foxStatus.id='foxStatus';el('lcName').after(foxStatus);
   const storageKey = 'last-city.classic.quality';
   let saved;
   try { saved = localStorage.getItem(storageKey); } catch {}
@@ -253,8 +263,10 @@
       }
     }
     compass.textContent='↥ '+((Math.round(yaw*180/Math.PI)%360+360)%360)+'°';
+    const state=({home:'к базе',hunt:'охота',guard:'охрана',follow:'отряд',return:'рядом',explore:'поиск',sit:'сидит',look:'дозор',sleep:'спит',sniff:'след',bite:'атака',rebound:'отскок'})[pet.state]||'рядом';
+    put('foxStatus',pet.summoned&&player.spec.name==='Ронин'?'◆ '+state:'');
     paintMap();
   }
-  window.classicHUD={tick,get quality(){return select.value;}};
+  window.classicHUD={tick,get limit(){return Number(rate.value)},get quality(){return select.value;}};
 })();
 

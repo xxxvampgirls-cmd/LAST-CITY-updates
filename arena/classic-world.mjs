@@ -1,4 +1,4 @@
-import { makeValley, paintValley } from './classic-terrain.mjs?v=136';
+import { makeValley, paintValley } from './classic-terrain.mjs?v=137';
 
 // Only existing Classic asset paths. Reuse the original vertex pigments and static geometry.
 const KIT={
