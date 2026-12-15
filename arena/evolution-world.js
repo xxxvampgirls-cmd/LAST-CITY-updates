@@ -7,7 +7,7 @@ window.EVO_WORLD = (() => {
     const V=B.Vector3,P=palette, shadow=[], footprints=[], petalFields=[];
     const fog=new B.Color3(.63,.73,.79);
     s.clearColor=new B.Color4(.60,.71,.76,1);
-    s.fogMode=B.Scene.FOGMODE_LINEAR;s.fogColor=fog;s.fogStart=92;s.fogEnd=220;
+    s.fogMode=B.Scene.FOGMODE_NONE;s.fogColor=fog;s.fogStart=92;s.fogEnd=220;
     function color(hex,shade=1){let n=parseInt(hex.slice(1),16);return [(n>>16)*shade/255,((n>>8)&255)*shade/255,(n&255)*shade/255,1]}
     let chunks=new Map;
     function chunk(x,z){const k=Math.floor((x+100)/17)+','+Math.floor((z+100)/17);if(!chunks.has(k))chunks.set(k,{p:[],i:[],c:[]}); return chunks.get(k)}
@@ -271,7 +271,7 @@ window.EVO_WORLD = (() => {
           let xx=side*(8.5+i*1.8),zz=sign*23.8;
           cub(xx,.17,zz,1.74,.35,.65,'#807f72');cub(xx,.47,zz,.24,.48,.72,'#5d7773');
         }
-        for(let i=0;i<3;i++)block(side*(8+i*2.15),sign*25.8,'stone',1.25);
+        for(let i=0;i<3;i++)block(side*(12+i*2.15),sign*30.8,'stone',1.25);
       }
       gate(0,sign*64,8.3,4.9,team);
       for(let side of [-1,1])for(let x of [7,10.7,18.1,30.2])blossom(x*side,sign*(36.5+(Math.abs(x*3.9)%6)),1.22+rnd()*.49,true);
