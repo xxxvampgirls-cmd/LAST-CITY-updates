@@ -123,11 +123,13 @@ function create(canvas,providedEngine=null){
  }
 
  function clearWorld(){classic.clear();
- for(const m of towerModels.values()){
+ for(const m of [...towerModels.values()].reverse()){
    if(shadowGen)shadowGen.removeShadowCaster(m.root,true);
-   m.root.dispose(false,true);
+   if(!m.base&&fortTemplates.get(0)!==m&&fortTemplates.get(1)!==m){
+     m.crystal.dispose();m.label.material.dispose(false,true);m.root.dispose(false,false)
+   }else m.root.dispose(false,true);
  }
- towerModels.clear();for(const item of sceneryRoots){for(const a of item.entries.animationGroups||[])a.dispose();for(const sk of item.entries.skeletons||[])sk.dispose();item.root.dispose()}sceneryRoots=[];sceneryPlaced=0;waterTex=null;waterCount=0;worldBatches=worldInstances=0;if(shadowGen)shadowGen.getShadowMap().renderList=[];materialsByColor.clear();for(let o of objects)o.dispose();for(let m of mats)m.dispose();for(let t of textures)t.dispose();objects=[];mats=[];textures=[]}
+ towerModels.clear();fortTemplates.clear();for(const item of sceneryRoots){for(const a of item.entries.animationGroups||[])a.dispose();for(const sk of item.entries.skeletons||[])sk.dispose();item.root.dispose()}sceneryRoots=[];sceneryPlaced=0;waterTex=null;waterCount=0;worldBatches=worldInstances=0;if(shadowGen)shadowGen.getShadowMap().renderList=[];materialsByColor.clear();for(let o of objects)o.dispose();for(let m of mats)m.dispose();for(let t of textures)t.dispose();objects=[];mats=[];textures=[]}
  function axes(a){let out=new Float32Array(a.length);for(let i=0;i<a.length;i+=3){out[i]=a[i];out[i+1]=a[i+2];out[i+2]=-a[i+1]}return out}
  function matrices(a,count){let out=new Float32Array(count*16),p=[0,2,1,3],s=[1,1,-1,1];for(let k=0;k<count;k++)for(let j=0;j<4;j++)for(let i=0;i<4;i++)out[k*16+j*4+i]=s[i]*s[j]*a[k*16+p[j]*4+p[i]];return out}
 async function loadTowerKit(){
@@ -162,7 +164,49 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  else{cyl('bearing',3,6,32,36,edge,pivot);cyl('turretArmor',10,15,24,34,flag,pivot);cyl('turretCap',18,5,20,26,stone,pivot);box('rearMechanism',0,10,-13,19,12,10,dark,pivot);for(let x of [-12,12]){box('hinge'+x,x,9,0,5,9,15,edge,pivot);for(let j=0;j<3;j++)box('vent'+x+j,x,12,-8+j*5,6,2,2,dark,pivot);}for(let x of [-8,8]){let gun=cyl('barrel'+x,13,42,6,9,dark,pivot,x,18);gun.rotation.x=Math.PI/2;let muzzle=cyl('muzzle'+x,13,6,9,10,edge,pivot,x,38);muzzle.rotation.x=Math.PI/2;let hole=cyl('bore'+x,13,1,6,6,dark,pivot,x,42);hole.rotation.x=Math.PI/2}box('vent',0,21,-4,8,2,7,trim,pivot);for(let x of [-8,8]){let collar=cyl('collar'+x,13,5,11,11,stone,pivot,x,9);collar.rotation.x=Math.PI/2;let sleeve=cyl('sleeve'+x,13,12,8,10,edge,pivot,x,20);sleeve.rotation.x=Math.PI/2;}}
  if(!base){for(let x of [-8,8]){for(let z of [15,25,34]){let ring=cyl('ring'+x+z,13,1.5,9,9,trim,pivot,x,z);ring.rotation.x=Math.PI/2}for(let j=0;j<4;j++)box('cooling'+x+j,x,19,-8+j*3,5,1.5,1,dark,pivot)}for(let x of [-15,15]){let piston=cyl('piston'+x,8,17,3,4,edge,pivot,x,-4);piston.rotation.x=Math.PI/2;}}let banners=[];if(base){for(let x of [-29,29]){cyl('flagpole'+x,67,22,1,1,trim,root,x,29);let banner=box('banner'+x,x+4,72,29,8,13,.45,flag);banners.push(banner);box('bannerMark'+x,x+4,72,29.4,2,6,.5,trim);for(let z of [-29,29]){box('lanternFrame'+x+z,x,18,z+Math.sign(z)*9,5,7,4,trim);box('lantern'+x+z,x,18,z+Math.sign(z)*11,3,5,1,energy)}}}let upgrades=[];if(!base){for(let l=2;l<=5;l++){let group=new B.TransformNode(key+'upgrade'+l,scene);group.parent=root;for(let i=0;i<4;i++){let a=i*Math.PI/2+l*.2;let p=box('upgradePlate'+l+i,Math.cos(a)*(23+l),12+l*5,Math.sin(a)*(23+l),7+l,8+l*2,5,l%2?trim:flag,group);p.rotation.y=-a+Math.PI/2;}if(l>=4)cyl('upgradeRing'+l,37+l,2,48+l,48+l,trim,group);if(l>=3){let gunGroup=new B.TransformNode(key+'weaponUpgrade'+l,scene);gunGroup.parent=pivot;for(let x of [-8,8]){let sleeve=cyl('upgradeWeapon'+l+x,13,5+l,9+l,9+l, l===5?energy:trim,gunGroup,x,25+l*2);sleeve.rotation.x=Math.PI/2;}upgrades.push({group:gunGroup,l});}upgrades.push({group,l});}}let gem=B.MeshBuilder.CreatePolyhedron(key+'core',{type:1,size:base?7:4.2},scene);gem.parent=root;gem.position.y=(base?74:76)*k;let crystal=new B.StandardMaterial(key+'crystal',scene);gem.material=crystal;gem.scaling.y=1.35;let guns=pivot.getChildMeshes().filter(m=>/barrel|muzzle|bore|collar|sleeve|ring|upgradeWeapon/.test(m.name)).map(m=>({m,z:m.position.z}));let flashMat=new B.StandardMaterial(key+'flash',scene);flashMat.emissiveColor=new B.Color3(1,.65,.12);flashMat.disableLighting=true;let flashes=base?[]:[-8,8].map(x=>{let f=B.MeshBuilder.CreateSphere(key+'flash'+x,{diameter:12,segments:8},scene);f.parent=pivot;f.position.set(x,13,46);f.material=flashMat;f.setEnabled(false);return f});let label=B.MeshBuilder.CreatePlane(key+'level',{width:18,height:9},scene);label.parent=root;label.position.y=(base?85:87)*k;label.billboardMode=B.Mesh.BILLBOARDMODE_ALL;let lt=new B.DynamicTexture(key+'leveltex',{width:256,height:128},scene,true),lm=new B.StandardMaterial(key+'levelmat',scene);lm.diffuseTexture=lt;lt.hasAlpha=true;lm.useAlphaFromDiffuseTexture=true;lm.disableLighting=true;lm.emissiveColor=B.Color3.White();label.material=lm;return {root,pivot,gem,energy,base,crystal,guns,flashes,lt,label,lastLevel:0,upgrades,banners,parts:root.getChildMeshes().filter(x=>/armor|foot|seam|rib|bolt|lamp/.test(x.name)).map((mesh,i)=>({mesh,i,pos:mesh.position.clone(),rot:mesh.rotation.clone()}))};
  }
- function updateTowerKit(poses,t){let seen=new Set(),out=[];for(let p of poses){let m=/^(tower|base):(\d):1(?:[:]|$)/.exec(p.key);if(!m){out.push(p);continue}let key=m[1]+':'+m[2]+':'+p.x+':'+p.y,model=towerModels.get(key);if(!model){model=originalFort(key,Number(m[2]),m[1]==='base');towerModels.set(key,model);for(let u of model.upgrades)u.group.setEnabled(false);model.label.setEnabled(false);for(let mesh of model.root.getChildMeshes()){mesh.isPickable=false;if(shadowGen){mesh.receiveShadows=true;shadowGen.addShadowCaster(mesh,false)}}}seen.add(key);model.root.setEnabled(true);model.root.position.set(p.x,classic.height(p.x,p.y),p.y);for(const u of model.upgrades)u.group.setEnabled(u.l<=(p.tier||1));model.gem.rotation.y=t;let hp=Math.max(0,Math.min(1,p.hp??1));
+ // Assemble one detailed source per team. Only labels and health gems need individual materials.
+ const fortTemplates=new Map();
+ function makeFort(key,team,base){
+   const src=fortTemplates.get(team);
+   if(!src||base){
+     const model=originalFort(key,team,base);
+     const buckets=new Map();
+     for(const mesh of model.root.getChildMeshes()){
+       if(mesh.parent!==model.root||mesh===model.gem||mesh===model.label||model.banners.includes(mesh))continue;
+       const id=mesh.material.uniqueId+'-'+mesh.sideOrientation;
+       if(!buckets.has(id))buckets.set(id,[]);
+       buckets.get(id).push(mesh);
+     }
+     for(const [id,meshes] of buckets){
+       if(meshes.length<2)continue;
+       const merged=B.Mesh.MergeMeshes(meshes,true,true);
+       if(!merged)continue;merged.name=key+' shell '+id;merged.parent=model.root
+     }
+     model.parts=[];
+     if(!base)fortTemplates.set(team,model);
+     return model
+   }
+   const root=new B.TransformNode(key,scene),nodes=new Map([[src.root,root]]);
+   function copy(o,parent){
+     const unique=o===src.gem||o===src.label;
+     const n=unique?o.clone(key+o.name,parent,true):o instanceof B.Mesh?o.createInstance(key+o.name):new B.TransformNode(key+o.name,scene);
+     nodes.set(o,n);n.parent=parent;
+     n.position.copyFrom(o.position);n.rotation.copyFrom(o.rotation);n.scaling.copyFrom(o.scaling);
+     if(o.rotationQuaternion)n.rotationQuaternion=o.rotationQuaternion.clone();
+     if(unique)n.material=o.material.clone(key+o.name);
+     for(const child of o.getChildren())copy(child,n);
+   }
+   for(const child of src.root.getChildren())copy(child,root);
+   const get=node=>nodes.get(node),label=get(src.label),gem=get(src.gem);
+   const lt=new B.DynamicTexture(key+'leveltex',{width:256,height:128},scene,true);
+   lt.hasAlpha=true;label.material.diffuseTexture=lt;
+   const guns=src.guns.map(({m,z})=>({m:get(m),z}));
+   for(const g of guns)g.m.position.z=g.z;
+   return {root,base,pivot:get(src.pivot),gem,energy:src.energy,crystal:gem.material,guns,
+     flashes:src.flashes.map(get),lt,label,lastLevel:0,parts:[],
+     upgrades:src.upgrades.map(({group,l})=>({group:get(group),l})),banners:src.banners.map(get)}
+ }
+ function updateTowerKit(poses,t){let seen=new Set(),out=[];for(let p of poses){let m=/^(tower|base):(\d):1(?:[:]|$)/.exec(p.key);if(!m){out.push(p);continue}let key=m[1]+':'+m[2]+':'+p.x+':'+p.y,model=towerModels.get(key);if(!model){model=makeFort(key,Number(m[2]),m[1]==='base');towerModels.set(key,model);for(let u of model.upgrades)u.group.setEnabled(false);model.label.setEnabled(false);for(let mesh of model.root.getChildMeshes()){mesh.isPickable=false;if(shadowGen){mesh.receiveShadows=true;shadowGen.addShadowCaster(mesh,false)}}}seen.add(key);model.root.setEnabled(true);model.root.position.set(p.x,classic.height(p.x,p.y),p.y);for(const u of model.upgrades)u.group.setEnabled(u.l<=(p.tier||1));model.gem.rotation.y=t;let hp=Math.max(0,Math.min(1,p.hp??1));
  for(let i=0;i<model.banners.length;i++)model.banners[i].setEnabled(hp>(i%2?.22:.4));let c=hp>.5?B.Color3.Lerp(new B.Color3(1,.65,.08),new B.Color3(.12,.85,1),(hp-.5)*2):B.Color3.Lerp(new B.Color3(1,.05,.03),new B.Color3(1,.65,.08),hp*2);model.crystal.diffuseColor=c;model.crystal.emissiveColor=c.scale(hp<.28?.75+.25*Math.sin(t*10):.65);for(let banner of model.banners)banner.rotation.y=Math.sin(t*3)*.13;model.energy.emissiveColor=model.energy.diffuseColor.scale(.65+.25*Math.sin(t*3));if(!model.base){const yaw=Math.PI/2-(p.angle||0);
  model.pivot.rotation.y=yaw;model.lastFrame=t;
  const tier=p.tier||1;
