@@ -72,6 +72,12 @@
   shop.style.setProperty('--glyph', icon('shop'));
   shop.innerHTML = '<span id="lcGold"></span>';
   const skills = stage.querySelector('.skills');
+  const compass=document.createElement('button'),flip=document.createElement('button');
+  compass.id='lcCompass';flip.id='lcFlip';flip.textContent='180°';
+  compass.title='Исходный ракурс';flip.title='Развернуть камеру';
+  compass.onclick=()=>{orbit+=Math.atan2(Math.sin(homeYaw-orbit),Math.cos(homeYaw-orbit));tiltGoal=0;returnCamera()};
+  flip.onclick=()=>orbit+=Math.PI;
+  hud.append(compass,flip);
   const commands = {
     hit:['Атака','Space','cd',.72], dash:['Рывок','Q','dash',5],
     ult:['Ульта','R','ult',16], pet:['Спутник','E','petCd',8],
@@ -177,6 +183,10 @@
     for (const p of heroes) if (p!==player && alive(p) && (p.team===side || visibleTarget(p))) {
       mark(brush,p,.021,team[p.team],'#102734');
     }
+    const c=pv.cam||cam;
+    brush.save();brush.translate(c.x,c.y);brush.rotate(yaw);
+    brush.strokeStyle='#fff0b2';brush.lineWidth=S*.009;brush.beginPath();
+    brush.moveTo(-S*.06,-S*.085);brush.lineTo(0,-S*.16);brush.lineTo(S*.06,-S*.085);brush.stroke();brush.restore();
     if (alive(player)) {
       mark(brush,player,.037,'#fff7d2','#251b17');
       brush.save();brush.translate(player.x,player.y);brush.rotate(player.angle||0);
@@ -242,6 +252,7 @@
         if(button.textContent!==text)button.textContent=text;
       }
     }
+    compass.textContent='↥ '+((Math.round(yaw*180/Math.PI)%360+360)%360)+'°';
     paintMap();
   }
   window.classicHUD={tick,get quality(){return select.value;}};

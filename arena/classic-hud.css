@@ -1,4 +1,4 @@
-﻿/* Classic match, compact instrument panel. Safe insets are relative to the game stage. */
+/* Classic match, compact instrument panel. Safe insets are relative to the game stage. */
 body.inmatch #stage {
   --rail:#cdb57d; --ivory:#fff0ce; --cobalt:#0a1924; --ink:#091723eb;
   --left:calc(env(safe-area-inset-left,0px) + clamp(8px,1.15vw,19px));
@@ -138,3 +138,7 @@ body.inmatch.matchmenu .toolbar #resumeMenu {background:linear-gradient(132deg,#
   body.inmatch #stage {--diam:39px;--map:76px}
   #lcVersion {display:none}
 }
+
+#lcCompass,#lcFlip{position:absolute;pointer-events:auto;top:calc(env(safe-area-inset-top) + 65px);left:calc(env(safe-area-inset-left) + clamp(125px,19vh,190px));background:#10273bee;color:#ffe8af;border:1px solid #d9bb72;border-radius:12px;font:600 11px system-ui;padding:6px 9px;touch-action:manipulation}
+#lcFlip{margin-left:65px}
+@media(min-height:600px){#lcCompass,#lcFlip{top:92px;left:188px}}
