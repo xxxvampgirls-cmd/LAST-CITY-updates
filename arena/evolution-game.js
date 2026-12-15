@@ -26,6 +26,12 @@ function box(x,y,z,w,h,d,col,group=null){const m=B.MeshBuilder.CreateBox('timber
 function block(x,z,type='stone',height=1.5){const b={x,z,type,h:height};resources.push(b);return b;}
 let seed=731;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
 const world=EVO_WORLD.build({B,s,box,mat,statics,block,rnd});
+const plinth=B.MeshBuilder.CreateBox('Walnut diorama plinth',{width:184,depth:184,height:4},s);plinth.position.y=-5.2;plinth.material=mat('#49372b');plinth.isPickable=false;
+const table=B.MeshBuilder.CreateGround('Display table',{width:1600,height:1600},s);table.position.y=-7.3;table.material=mat('#82715e');table.isPickable=false;
+for(const side of [-1,1]){box(side*91.5,-3.4,0,1.4,.55,184,'#b49a68');box(0,-3.4,side*91.5,184,.55,1.4,'#b49a68');}
+const shadows=new B.ShadowGenerator(1024,sun);shadows.usePercentageCloserFiltering=true;shadows.bias=.0015;shadows.normalBias=.04;
+for(const m of s.meshes){if(m.name.includes('District'))shadows.addShadowCaster(m);if(m.name.includes('Earth'))m.receiveShadows=true;}
+
 for(const [col,items] of Object.entries(statics)){const m=B.Mesh.MergeMeshes(items,true,true);if(m){m.name='Terrain '+col;m.isPickable=false;m.freezeWorldMatrix();}}
 const audio=EVO_AUDIO.create();window.addEventListener('pointerdown',()=>audio.unlock(),{once:true});window.addEventListener('keydown',()=>audio.unlock(),{once:true});
 let quality='auto',scale=Math.max(1,devicePixelRatio/(matchMedia('(pointer:coarse)').matches?1:1.35));e.setHardwareScalingLevel(scale);
@@ -35,9 +41,9 @@ $('#effects').onchange=ev=>audio.setEffects(ev.target.checked);
 $('#music').onchange=ev=>audio.setMusic(ev.target.checked);
 function cameraScale(z){const a=e.getRenderWidth()/Math.max(1,e.getRenderHeight());cam.orthoTop=z;cam.orthoBottom=-z;cam.orthoLeft=-z*a;cam.orthoRight=z*a;}
 window.addEventListener('resize',()=>{e.resize();cameraScale(zoom);});
-const focus=new V(0,0,-62);let zoom=14,goalZoom=14,over=false,dice=0;
+const focus=new V(0,0,-62);let zoom=38,goalZoom=38,over=true,dice=0,commandFocus={x:0,z:-22},gun=null;
 function toZoom(v){goalZoom=Math.max(6,Math.min(270,v));}
-function toggleMap(){over=!over;$('#overview').setAttribute('aria-pressed',String(over));$('#mapLabel').textContent=over?'К ГЕРОЮ':'ВСЯ КАРТА';toZoom(14);}
+function toggleMap(){over=!over;$('#overview').setAttribute('aria-pressed',String(over));$('#mapLabel').textContent=over?'К ГЕРОЮ':'ВСЯ КАРТА';gun=null;toZoom(over?38:14);}
 $('#overview').onclick=toggleMap;
 $('#zoomIn').onclick=()=>toZoom(goalZoom*.8);$('#zoomOut').onclick=()=>toZoom(goalZoom*1.25);
 field.addEventListener('wheel',ev=>{ev.preventDefault();toZoom(goalZoom*Math.exp(ev.deltaY*.001));},{passive:false});
@@ -47,7 +53,7 @@ field.onpointerdown=ev=>{field.setPointerCapture(ev.pointerId);contacts.set(ev.p
 field.onpointermove=ev=>{const p=contacts.get(ev.pointerId);if(!p)return;p.x=ev.clientX;p.y=ev.clientY;if(contacts.size===2){const d=gap();if(d>8&&pinch>8)toZoom(goalZoom*pinch/d);pinch=d;}};
 for(const name of ['pointerup','pointercancel','lostpointercapture'])field.addEventListener(name,ev=>{
  const p=contacts.get(ev.pointerId);if(!p)return;
- if(name==='pointerup'&&!wasPinch&&Math.hypot(p.x-p.sx,p.y-p.sy)<10&&shown&&!paused&&activeBuild)place();
+ if(name==='pointerup'&&!wasPinch&&Math.hypot(p.x-p.sx,p.y-p.sy)<10&&shown&&!paused){const ray=s.createPickingRay(ev.clientX,ev.clientY,B.Matrix.Identity(),cam);const t=-ray.origin.y/ray.direction.y;const q=ray.origin.add(ray.direction.scale(t));if(activeBuild){if(over){if(match.build(activeBuild,{x:Math.round(q.x/2)*2,z:Math.round(q.z/2)*2},match.player,true)){activeBuild=null;markBuild();}else say('Позиция недоступна');}else place();}else if(over){const a=match.structures.find(o=>o.team===0&&o.hp>0&&['gun','tower'].includes(o.kind)&&Math.hypot(o.x-q.x,o.z-q.z)<3.5);if(a){gun=a;over=false;toZoom(9);say('Орудие под управлением. Атака — огонь, M — выход.');}else commandFocus={x:q.x,z:q.z};}}
  contacts.delete(ev.pointerId);if(contacts.size===0){pinch=0;wasPinch=false;}
 });
 const held=new Set(), codes=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyQ','KeyE','KeyB','KeyM','Enter','Escape'];
@@ -64,7 +70,7 @@ stick.onpointerdown=ev=>{if(stickId!==null)return;stickId=ev.pointerId;stick.set
 stick.onpointermove=ev=>{if(ev.pointerId===stickId)nudge(ev);};
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(ev,q=>{if(q.pointerId===stickId)clearStick();});
 const attack=$('#attack');
-attack.onpointerdown=ev=>{if(!shown||paused)return;attackPointer=ev.pointerId;attack.setPointerCapture(attackPointer);match.attack();};
+attack.onpointerdown=ev=>{if(!shown||paused)return;attackPointer=ev.pointerId;attack.setPointerCapture(attackPointer);(gun?match.manualFire(gun):match.attack());};
 attack.onclick=ev=>{if(ev.detail===0&&shown&&!paused)match.attack();};
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])attack.addEventListener(ev,q=>{if(q.pointerId===attackPointer)attackPointer=null;});
 function pause(on){if(!shown||match.winner!==null)return;paused=on;$('#settingsPanel').hidden=!on;held.clear();clearStick();attackPointer=null;}
@@ -148,7 +154,7 @@ function visual(o){
  let v=visuals.get(o.id);
  if(v&&o.kind==='hero'&&v.role!==o.role){v.vr.dispose();v.root.dispose();visuals.delete(o.id);v=null;}
  if(!v){v=o.kind==='hero'?roleActor(o):o.kind==='robot'?botActor(o):o.kind==='resource'?resourceActor(o):fortActor(o);visuals.set(o.id,v);world.actor(o,v);}
- v.o=o;return v;
+ v.o=o;if(!v.shadowRegistered){v.shadowRegistered=true;for(const m of v.root.getChildMeshes())if(m.material!==shading)shadows.addShadowCaster(m,false);}return v;
 }
 function sync(dt){
  for(const o of [...match.units,...match.structures,...match.nodes]){
@@ -238,8 +244,8 @@ function updateHUD(){
 }
 match=EVO_MATCH.createMatch({blocked:world.blocked,resources,chosen:role});updateHUD();
 let robotIssue=null;try{await robots();if(!robotTemplates.length)throw Error('Classic GLB is empty');}catch(err){robotIssue=err;console.error('Classic robot model',err);}
-start.disabled=false;start.textContent='Начать битву';if(robotIssue)$('#bootNote').textContent='Модель Classic не загрузилась: для этой сессии используется резервная модель.';
-start.onclick=()=>{shown=true;startPanel.hidden=true;held.clear();field.focus();say('Впереди три моста. Первая волна через 30 секунд.');};
+start.disabled=false;start.textContent='Начать операцию';if(robotIssue)$('#bootNote').textContent='Модель Classic не загрузилась: для этой сессии используется резервная модель.';
+start.onclick=()=>{shown=true;startPanel.hidden=true;held.clear();field.focus();say('Командный режим: выбери позицию или союзную башню. M — герой / штаб.');};
 $('#restart').onclick=()=>location.reload();
 let metrics=[],sample=0,adapt=0,slow=0,uis=0, simDebt=0;
 e.runRenderLoop(()=>{
@@ -250,12 +256,12 @@ e.runRenderLoop(()=>{
   // Camera-relative ground axes match the directions shown on the stick.
   const x=ix*.774-iz*.633,z=ix*.633+iz*.774;
   simDebt=Math.min(.32,simDebt+ms/1000);
-  while(simDebt>=1/30){match.step(1/30,{x,z,attack:attackPointer!==null||held.has('Space')});simDebt-=1/30;}
+  while(simDebt>=1/30){if(over){commandFocus.x=Math.max(-80,Math.min(80,commandFocus.x+x*.65));commandFocus.z=Math.max(-80,Math.min(80,commandFocus.z+z*.65));}if(gun&&gun.hp<=0){gun=null;over=true;}if(gun&&(attackPointer!==null||held.has('Space')))match.manualFire(gun);match.step(1/30,{x:over||gun?0:x,z:over||gun?0:z,attack:!over&&!gun&&(attackPointer!==null||held.has('Space'))});simDebt-=1/30;}
   events();audio.tick(dt,match.player);
  }
  world.tick(dt,clock,match.player);sync(dt);fxTick(dt);
- const asp=e.getRenderWidth()/Math.max(1,e.getRenderHeight()),targetZoom=over?Math.max(116,145/asp)*goalZoom/14:goalZoom;
- zoom+=(targetZoom-zoom)*(1-Math.exp(-dt*8));const p=over?{x:0,z:0}:match.player;
+ const asp=e.getRenderWidth()/Math.max(1,e.getRenderHeight()),targetZoom=over?goalZoom:gun?9:goalZoom;
+ zoom+=(targetZoom-zoom)*(1-Math.exp(-dt*8));const p=gun|| (over?commandFocus:match.player);
  focus.x+=(p.x-focus.x)*(1-Math.exp(-dt*7));focus.z+=(p.z-focus.z)*(1-Math.exp(-dt*7));
  const cameraSpread=Math.max(2.9,zoom/22+2);cam.position.set(focus.x+18*cameraSpread,28*cameraSpread,focus.z-22*cameraSpread);cam.setTarget(focus);
  s.fogMode=B.Scene.FOGMODE_NONE;
