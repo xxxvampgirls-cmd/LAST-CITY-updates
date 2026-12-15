@@ -277,6 +277,12 @@ window.EVO_WORLD = (() => {
       for(let side of [-1,1])for(let x of [7,10.7,18.1,30.2])blossom(x*side,sign*(36.5+(Math.abs(x*3.9)%6)),1.22+rnd()*.49,true);
     }
     for(let x of BRIDGES)bridge(x);
+    for(const [cx,cz] of [[-17,-15],[17,15]]){
+      for(let j=0;j<12;j++){const a=j*Math.PI/6;rock(cx+Math.cos(a)*5.6,cz+Math.sin(a)*5.6,.65,'#a69b73');}
+      for(let j=0;j<7;j++){const a=j*2.399;const x=cx+Math.cos(a)*8,z=cz+Math.sin(a)*8;if(!nearLane(x)&&Math.abs(z)>5)pine(x,z,1.3);}
+      standingLantern(cx-4,cz-4,3.4);standingLantern(cx+4,cz+4,3.4);
+    }
+    for(const sign of [-1,1])for(const side of [-1,1])for(let j=0;j<5;j++)block(side*(46+j*2.4),sign*39,'wood',2.1);
     for(let side of [-1,1]){
       for(let k=0;k<4;k++)mountain(side*(77+rnd()*13),-75+k*47,14+rnd()*7,10+rnd()*17);
       for(let i=0;i<80;i++){
