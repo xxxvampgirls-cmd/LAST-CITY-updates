@@ -16,7 +16,7 @@ const server=require('http').createServer((req,res)=>{
   p.on('pageerror',e=>{if(errors.length<4){errors.push(e.message);console.log(e.stack?.slice(0,400))}});
   p.on('console',m=>{if(['warning','error'].includes(m.type()))console.log(m.text().slice(0,140))});
   await p.goto(process.env.CLASSIC_URL||'http://127.0.0.1:8721/',{timeout:90000});
-  if(process.env.CI)await p.selectOption('#classicQuality','Low');
+  if(process.env.CI)await p.evaluate(()=>{document.getElementById('classicQuality').value='Low'});
   await p.evaluate(()=>begin('classic',1));
   await p.waitForFunction(()=>time>1&&modernRenderer?.info().roninMetrics?.clips===26,null,{timeout:90000});
   console.log(id,await p.evaluate(()=>[player.name,player.lane,idx,modernRenderer.info()]));
