@@ -1,0 +1,59 @@
+// Decisions run at 5 Hz. Navigation and the contact point of a bite use simulation time.
+function freePetAI(h,p,dt){
+ p.isPet=true;
+ const home=!alive(h),origin=home?spawnPoint(h):h,low=h.hp<h.max*.32;
+ const dist=D(p,origin),leash=low?82:155;
+ const set=(state,goal=null)=>{
+   if(p.state!==state){p.state=state;p.since=time;p.navPath=null}
+   p.goal=goal;
+ };
+ const beside=()=>nearestFree({x:origin.x-38*Math.cos(h.angle+.72),y:origin.y-38*Math.sin(h.angle+.72)});
+ if(!Number.isFinite(dist)||(!home&&(dist>520||p.stuck>3))){
+   const q=beside();
+   for(const a of [p,q])if(Number.isFinite(a.x+a.y))fx.push({a:{x:a.x,y:a.y},radius:39,col:'#8debf5',life:.52,max:.52});
+   p.x=q.x;p.y=q.y;p.stuck=0;p.check=null;p.summonTime=time;p.bite=null;p.teleports=(p.teleports||0)+1;
+   set('return');p.think=0;
+ }
+ if(home){
+   if(p.state!=='home'){p.bite=null;p.enemy=null;p.commandUntil=0;set('home',origin)}
+ }else if(p.bite){
+   const z=p.bite;
+   if(time>=p.contact){
+     if(alive(z)&&D(z,p)<49&&lineClear(p,z)){hit(h,z,22+h.lv*3);ray(p,z,'#ffca77',3);playTone(390,.09,p)}
+     p.bite=null;p.think=time+.36;
+     set('rebound',nearestFree({x:p.x-27*Math.cos(p.angle),y:p.y-27*Math.sin(p.angle)}));
+   }
+ }else if(!(p.think>time)){
+   p.think=time+.2;
+   const command=p.commandUntil>time;
+   const valid=z=>alive(z)&&z.kind!=='tower'&&z.kind!=='base'&&D(h,z)<(command?220:low?65:100)&&visibleTarget(z);
+   const z=command&&p.enemy&&valid(p.enemy)?p.enemy:near(h,command?enemies(h.team).concat(camps,bosses):enemies(h.team),command?220:100,valid);
+   if(dist>(command?245:leash)||p.stuck>1.3){set('return',beside());p.nextDecision=0}
+   else if(z){
+     p.enemy=z;p.nextDecision=0;p.angle=Math.atan2(z.y-p.y,z.x-p.x);
+     if(D(p,z)>36||!lineClear(p,z))set('hunt',nearestFree({x:z.x-24*Math.cos(p.angle),y:z.y-24*Math.sin(p.angle)}));
+     else if(!(p.biteAt>time)){
+       set('bite');p.bite=z;p.contact=time+.34;p.biteAt=time+1.35;p.attackUntil=time+.63;
+     }else set('guard')
+   }else if(low||h.walk>time&&dist>78){set('guard',dist>49?beside():null);p.nextDecision=0}
+   else if(p.state==='follow'&&alive(p.follow)&&D(h,p.follow)<125&&time<p.nextDecision){
+     const u=p.follow;set('follow',nearestFree({x:u.x-28*Math.cos(u.angle||0),y:u.y-28*Math.sin(u.angle||0)}))
+   }else if(!(p.nextDecision>time)||['hunt','rebound','follow','home'].includes(p.state)){
+     p.nextDecision=time+2.5+Math.random()*2;
+     const u=near(p,minions,88,m=>m.team===h.team),r=Math.random();
+     if(u&&r<.22){p.follow=u;set('follow')}
+     else if(r<.58){
+       const a=h.angle+(Math.random()-.5)*3.8;
+       set('explore',nearestFree({x:h.x+88*Math.cos(a),y:h.y+88*Math.sin(a)}))
+     }else set(r<.70?'look':r<.8?'sit':r<.91?'sniff':'sleep')
+   }
+ }
+ const x=p.x,y=p.y;
+ if(p.goal&&D(p,p.goal)>6)navigate(p,p.goal,dt*(home||dist>leash?245:p.state==='explore'?72:p.state==='rebound'?95:167));
+ else {p.goal=null;if(p.state==='explore')set('sniff')}
+ p.speed=Math.hypot(p.x-x,p.y-y)/Math.max(dt,.001);
+ p.walk=p.speed>3?time+.1:0;
+ if(!p.goal){p.check=null;p.stuck=0}
+ else if(!p.check||D(p,p.check)>9){p.check={x:p.x,y:p.y,t:time};p.stuck=0}
+ else {p.stuck=time-p.check.t;if(p.stuck>.65&&!(p.retry>time)){p.navPath=null;p.retry=time+.6}}
+}
