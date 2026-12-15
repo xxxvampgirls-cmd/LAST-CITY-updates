@@ -40,10 +40,11 @@ $('#effects').onchange=ev=>audio.setEffects(ev.target.checked);
 $('#music').onchange=ev=>audio.setMusic(ev.target.checked);
 function cameraScale(z){const a=e.getRenderWidth()/Math.max(1,e.getRenderHeight());cam.orthoTop=z;cam.orthoBottom=-z;cam.orthoLeft=-z*a;cam.orthoRight=z*a;}
 window.addEventListener('resize',()=>{e.resize();cameraScale(zoom);});
-const focus=new V(0,0,-62);let zoom=38,goalZoom=38,over=true,dice=0,commandFocus={x:0,z:-22},gun=null;
+const focus=new V(0,0,-62);let zoom=38,goalZoom=38,over=true,dice=0,commandFocus={x:0,z:-22},gun=null,selected=[],orderMode='move';
 function toZoom(v){goalZoom=Math.max(6,Math.min(270,v));}
 function toggleMap(){over=!over;$('#overview').setAttribute('aria-pressed',String(over));$('#mapLabel').textContent=over?'К ГЕРОЮ':'ВСЯ КАРТА';gun=null;toZoom(over?38:14);}
 $('#overview').onclick=toggleMap;
+const commandBar=document.createElement('div');commandBar.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:20;display:none;gap:5px;background:#172b2de8;padding:6px;border-radius:8px;color:white';commandBar.innerHTML='<button>Армия</button><button>Держать</button><button>Марш</button><button>Сброс</button>';document.body.append(commandBar);const cb=commandBar.querySelectorAll('button');cb[0].onclick=()=>{selected=match.units.filter(o=>o.team===0&&!o.player&&o.hp>0).map(o=>o.id);say("Выбрано: "+selected.length)};cb[1].onclick=()=>{orderMode="hold";say("Укажи позицию обороны")};cb[2].onclick=()=>{orderMode="move";say("Укажи направление марша")};cb[3].onclick=()=>{selected=[];say("Выбор снят")};
 $('#zoomIn').onclick=()=>toZoom(goalZoom*.8);$('#zoomOut').onclick=()=>toZoom(goalZoom*1.25);
 field.addEventListener('wheel',ev=>{ev.preventDefault();toZoom(goalZoom*Math.exp(ev.deltaY*.001));},{passive:false});
 const contacts=new Map();let pinch=0,wasPinch=false;
@@ -52,7 +53,7 @@ field.onpointerdown=ev=>{field.setPointerCapture(ev.pointerId);contacts.set(ev.p
 field.onpointermove=ev=>{const p=contacts.get(ev.pointerId);if(!p)return;p.x=ev.clientX;p.y=ev.clientY;if(contacts.size===2){const d=gap();if(d>8&&pinch>8)toZoom(goalZoom*pinch/d);pinch=d;}};
 for(const name of ['pointerup','pointercancel','lostpointercapture'])field.addEventListener(name,ev=>{
  const p=contacts.get(ev.pointerId);if(!p)return;
- if(name==='pointerup'&&!wasPinch&&Math.hypot(p.x-p.sx,p.y-p.sy)<10&&shown&&!paused){const ray=s.createPickingRay(ev.clientX,ev.clientY,B.Matrix.Identity(),cam);const t=-ray.origin.y/ray.direction.y;const q=ray.origin.add(ray.direction.scale(t));if(activeBuild){if(over){if(match.build(activeBuild,{x:Math.round(q.x/2)*2,z:Math.round(q.z/2)*2},match.player,true)){activeBuild=null;markBuild();}else say('Позиция недоступна');}else place();}else if(over){const a=match.structures.find(o=>o.team===0&&o.hp>0&&['gun','tower'].includes(o.kind)&&Math.hypot(o.x-q.x,o.z-q.z)<3.5);if(a){gun=a;over=false;toZoom(9);say('Орудие под управлением. Атака — огонь, M — выход.');}else commandFocus={x:q.x,z:q.z};}}
+ if(name==='pointerup'&&!wasPinch&&Math.hypot(p.x-p.sx,p.y-p.sy)<10&&shown&&!paused){const rect=field.getBoundingClientRect();const ray=s.createPickingRay(ev.clientX-rect.left,ev.clientY-rect.top,B.Matrix.Identity(),cam);const t=-ray.origin.y/ray.direction.y;const q=ray.origin.add(ray.direction.scale(t));if(activeBuild){if(over){if(match.build(activeBuild,{x:Math.round(q.x/2)*2,z:Math.round(q.z/2)*2},match.player,true)){activeBuild=null;markBuild();}else say('Позиция недоступна');}else place();}else if(over){const a=match.structures.find(o=>o.team===0&&o.hp>0&&['gun','tower'].includes(o.kind)&&Math.hypot(o.x-q.x,o.z-q.z)<3.5);if(a){gun=a;over=false;toZoom(9);say('Орудие под управлением. Атака — огонь, M — выход.');}else {const u=match.units.find(o=>o.team===0&&!o.player&&o.hp>0&&Math.hypot(o.x-q.x,o.z-q.z)<2.8);if(u){selected=selected.includes(u.id)?selected.filter(id=>id!==u.id):[...selected,u.id];say('Выбрано: '+selected.length);}else if(selected.length){say('Приказ получили: '+match.order(selected,q,orderMode));}else commandFocus={x:q.x,z:q.z};}}}
  contacts.delete(ev.pointerId);if(contacts.size===0){pinch=0;wasPinch=false;}
 });
 const held=new Set(), codes=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyQ','KeyE','KeyB','KeyM','Enter','Escape'];
@@ -211,13 +212,13 @@ function tags(){
  if(tagCanvas.width!==w||tagCanvas.height!==h){tagCanvas.width=w;tagCanvas.height=h;}
  tg.clearRect(0,0,w,h);if(!shown||paused)return;
  const rect=vp.toGlobal(w,h);
- for(const o of match.units)if(o.hp>0&&(o.player||o.kind==='hero'&&(!over&&o.hp<o.maxHp||over))){
+ for(const o of match.units)if(o.hp>0&&(o.player||selected.includes(o.id)||o.kind==='hero'&&(!over&&o.hp<o.maxHp||over))){
   const pos=visuals.get(o.id)?.root.position;if(!pos)continue;
   mid.copyFrom(pos);mid.y+=o.player?3.35:2.95;
   const p=V.Project(mid,B.Matrix.IdentityReadOnly,s.getTransformMatrix(),rect);
   if(p.z<0||p.z>1||p.x<6||p.x>w-6||p.y<6||p.y>h-6)continue;
   const tint=o.player?'#ffe29c':o.team?'#ff9b78':'#85ebc0';
-  if(o.player||over){tg.fillStyle='#172522';tg.beginPath();tg.moveTo(p.x-6,p.y-5);tg.lineTo(p.x+6,p.y-5);tg.lineTo(p.x,p.y+3);tg.closePath();tg.fill();tg.fillStyle=tint;tg.beginPath();tg.moveTo(p.x-3.6,p.y-3.8);tg.lineTo(p.x+3.6,p.y-3.8);tg.lineTo(p.x,p.y+.9);tg.closePath();tg.fill();}
+  if(selected.includes(o.id)&&over){tg.strokeStyle='#ffdf83';tg.lineWidth=2;tg.beginPath();tg.arc(p.x,p.y,10,0,Math.PI*2);tg.stroke();}if(o.player||over){tg.fillStyle='#172522';tg.beginPath();tg.moveTo(p.x-6,p.y-5);tg.lineTo(p.x+6,p.y-5);tg.lineTo(p.x,p.y+3);tg.closePath();tg.fill();tg.fillStyle=tint;tg.beginPath();tg.moveTo(p.x-3.6,p.y-3.8);tg.lineTo(p.x+3.6,p.y-3.8);tg.lineTo(p.x,p.y+.9);tg.closePath();tg.fill();}
   else{tg.fillStyle='#172522';tg.fillRect(p.x-13,p.y-3,26,5);tg.fillStyle=tint;tg.fillRect(p.x-12,p.y-2,24*o.hp/o.maxHp,3);}
  }
 }
@@ -229,6 +230,7 @@ function drawRadar(){
 }
 function fmt(t){return Math.floor(t/60).toString().padStart(2,'0')+':'+Math.floor(t%60).toString().padStart(2,'0');}
 function updateHUD(){
+ commandBar.style.display=shown&&over&&!paused?'flex':'none';
  const p=match.player;
  for(const [t,n] of [[0,'ally'],[1,'enemy']]){
   const towerCount=match.structures.filter(q=>q.team===t&&q.kind==='tower'&&q.hp>0).length,core=match.structures.find(q=>q.team===t&&q.kind==='core');
