@@ -11,7 +11,7 @@ const info={
 };
 let role='RONIN',match,shown=false,paused=false,frame=0,clock=0,noticeUntil=0,activeBuild=null;
 function say(t){notice.textContent=t;noticeUntil=clock+5;}
-function failed(err){console.error(err);start.disabled=true;start.textContent='Не удалось запустить игру';$('#bootNote').textContent='Обнови страницу и проверь, что в браузере включена 3D-графика.';}
+function failed(err){console.error(err);start.disabled=true;start.textContent='Не удалось запустить игру';$('#bootNote').textContent='Ошибка запуска: '+(err?.stack||err?.message||String(err)).slice(0,600);}
 try{
 const B=window.BABYLON,V=B.Vector3,e=new B.Engine(field,true,{stencil:false,antialias:true}),s=new B.Scene(e);
 s.skipPointerMovePicking=true;s.skipPointerDownPicking=true;s.skipPointerUpPicking=true;
@@ -29,8 +29,7 @@ const world=EVO_WORLD.build({B,s,box,mat,statics,block,rnd});
 const plinth=B.MeshBuilder.CreateBox('Walnut diorama plinth',{width:184,depth:184,height:4},s);plinth.position.y=-5.2;plinth.material=mat('#49372b');plinth.isPickable=false;
 const table=B.MeshBuilder.CreateGround('Display table',{width:1600,height:1600},s);table.position.y=-7.3;table.material=mat('#82715e');table.isPickable=false;
 for(const side of [-1,1]){box(side*91.5,-3.4,0,1.4,.55,184,'#b49a68');box(0,-3.4,side*91.5,184,.55,1.4,'#b49a68');}
-const shadows=new B.ShadowGenerator(1024,sun);shadows.usePercentageCloserFiltering=true;shadows.bias=.0015;shadows.normalBias=.04;
-for(const m of s.meshes){if(m.name.includes('District'))shadows.addShadowCaster(m);if(m.name.includes('Earth'))m.receiveShadows=true;}
+// Optional shadow rendering disabled until compatibility is verified. Existing baked contact shadows remain.
 
 for(const [col,items] of Object.entries(statics)){const m=B.Mesh.MergeMeshes(items,true,true);if(m){m.name='Terrain '+col;m.isPickable=false;m.freezeWorldMatrix();}}
 const audio=EVO_AUDIO.create();window.addEventListener('pointerdown',()=>audio.unlock(),{once:true});window.addEventListener('keydown',()=>audio.unlock(),{once:true});
@@ -154,7 +153,7 @@ function visual(o){
  let v=visuals.get(o.id);
  if(v&&o.kind==='hero'&&v.role!==o.role){v.vr.dispose();v.root.dispose();visuals.delete(o.id);v=null;}
  if(!v){v=o.kind==='hero'?roleActor(o):o.kind==='robot'?botActor(o):o.kind==='resource'?resourceActor(o):fortActor(o);visuals.set(o.id,v);world.actor(o,v);}
- v.o=o;if(!v.shadowRegistered){v.shadowRegistered=true;for(const m of v.root.getChildMeshes())if(m.material!==shading)shadows.addShadowCaster(m,false);}return v;
+ v.o=o;return v;
 }
 function sync(dt){
  for(const o of [...match.units,...match.structures,...match.nodes]){
