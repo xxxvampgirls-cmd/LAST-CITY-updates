@@ -1,0 +1,249 @@
+/* Classic HUD. Match state and input handlers come from index.html. */
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const stage = el('stage');
+  const hud = document.createElement('div');
+  hud.id = 'classicHUD';
+  hud.innerHTML = `
+    <section id="lcHero">
+      <div id="lcHealth" role="meter" aria-label="Здоровье" aria-valuemin="0">
+        <div class="lcPortrait"><img id="lcFace" alt=""></div><strong id="lcLv"></strong>
+      </div>
+      <div class="lcHeroText">
+        <strong id="lcName"></strong>
+        <span id="lcHP"></span>
+        <div id="lcXp" role="meter" aria-label="Опыт до нового уровня" aria-valuemin="0" aria-valuemax="70"><div></div></div>
+      </div>
+    </section>
+    <div id="lcCartography"><canvas id="lcRadar" width="320" height="320" tabindex="0" aria-label="Мини-карта. Перетащите для обзора. Ввод открывает всю карту." title="Перетащите для обзора"></canvas></div>
+    <section id="lcScores" aria-label="Счёт матча">
+      <span id="lcBlue"></span><time id="lcClock"></time><span id="lcRed"></span>
+    </section>
+    <div id="lcStatus"><span id="lcBoss"></span><span id="lcVersion"></span></div>
+    <div id="lcRevive" hidden></div>
+  `;
+  stage.append(hud);
+  const version = window.LAST_CITY_TEST?.version || '136.0';
+  el('lcVersion').textContent = 'CLASSIC · ' + version;
+  el('battleNotice').setAttribute('role', 'status');
+  el('pcHelp').textContent = 'WASD · движение　/　C · камера　/　F · модуль';
+
+  const toolbar = document.querySelector('main .toolbar');
+  const quality = document.createElement('label');
+  quality.id = 'lcQuality';
+  quality.innerHTML = 'Качество <select id="classicQuality"><option>Low</option><option>Medium</option><option>High</option><option>Ultra</option></select>';
+  toolbar.insertBefore(quality, el('resumeMenu'));
+  const select = el('classicQuality');
+  const storageKey = 'last-city.classic.quality';
+  let saved;
+  try { saved = localStorage.getItem(storageKey); } catch {}
+  select.value = ['Low', 'Medium', 'High', 'Ultra'].includes(saved) ? saved :
+    matchMedia('(pointer: coarse)').matches ? 'Medium' : 'High';
+  select.onchange = () => {
+    try { localStorage.setItem(storageKey, select.value); } catch {}
+    window.dispatchEvent(new CustomEvent('classicquality', {detail: select.value}));
+  };
+  const devButton = document.createElement('button');
+  devButton.id = 'lcDevAccess';
+  devButton.textContent = 'Разработчик · T';
+  devButton.onclick = () => {
+    toggleMenu(false);
+    devSection.hidden = !devSection.hidden;
+  };
+  toolbar.append(devButton);
+  el('menuTitle').textContent = 'CLASSIC  /  ' + version;
+  // Each icon is rendered in CSS, so text updates from the existing skill timers are safe.
+  const glyphs = {
+    hit: '<path d="M12 36C28 28 42 13 55 4c-6 14-18 31-36 39z"/><path d="M8 30l18 19M16 39 5 54l4 4 12-16" fill="none" stroke-width="4"/><path d="M34 13c-14 6-24 14-28 21 3-10 12-19 28-21Z" opacity=".55"/>',
+    heavy: '<path d="m10 9 18 8 19 24-9 7-22-24zM27 48l21-16 4 4-22 16zM41 44l8-5 9 14-5 4z"/><path d="M8 29 3 41l15 1-2 12 12-6-7-1 1-11-13 1Z" opacity=".65"/>',
+    ult: '<path d="M32 3c5 15-10 17 1 30 5-5 10-11 9-17 18 15 10 37-5 42 5-9 3-13-3-18-7 9-12 10-8 18C11 54 5 35 15 23c0 7 2 9 6 10C14 18 28 16 32 3Z"/>',
+    pet: '<path d="M9 8l16 10 14 0L55 8l-4 24-5 12-14 12-14-12-5-12z"/><path stroke="#15575a" stroke-width="4" fill="none" d="m18 29 9 6m19-6-9 6M29 45h6"/>',
+    dash: '<path d="M21 9 55 32 21 55l12-23zM4 23h18l3 6H11zm2 12h19l-3 6H3Z"/>',
+    dodge: '<path d="M14 17a24 24 0 1 1-5 27l7-4a16 16 0 1 0 4-17l9 6L6 33 8 9Z"/><path d="m19 38 20-12-9 17z"/>',
+    block: '<path d="M32 5C24 11 16 13 10 13c0 24 3 33 22 46C51 46 54 37 54 13 48 13 40 11 32 5Zm0 8 14 6c0 12-3 21-14 30Z"/>',
+    shop: '<path d="M10 26h44l-5 27H15Z" fill="none" stroke-width="5"/><path d="M22 27a10 10 0 0 1 20-8v8M32 34v9" stroke-width="5" fill="none"/>'
+  };
+  function icon(key) {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#fff1cb" stroke="#fff1cb" stroke-linejoin="round" stroke-linecap="round">' + glyphs[key] + '</svg>';
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  }
+  const shop = el('quickShop');
+  shop.style.setProperty('--glyph', icon('shop'));
+  shop.innerHTML = '<span id="lcGold"></span>';
+  const skills = stage.querySelector('.skills');
+  const commands = {
+    hit:['Атака','Space','cd',.72], dash:['Рывок','Q','dash',5],
+    ult:['Ульта','R','ult',16], pet:['Спутник','E','petCd',8],
+    block:['Блок','B','blockCD',5], dodge:['Уворот','V','dodgeCD',4],
+    heavy:['Сильная атака','X','heavyCD',6]
+  };
+  const slots = [];
+  for (const [id,[label,key,prop,duration]] of Object.entries(commands)) {
+    let button = skills.querySelector('[data-skill="'+id+'"]');
+    const extra = !button;
+    if (extra) {
+      button = document.createElement('button');
+      button.type = 'button';
+      button.onclick = () => {
+        if (cameraInputAllowed()) window.classicCommand?.(id);
+      };
+      skills.append(button);
+    }
+    button.setAttribute('aria-label', label);
+    button.setAttribute('aria-keyshortcuts', key);
+    button.title = label + ' · ' + key;
+    button.dataset.key = key;
+    button.dataset.command = id;
+    button.style.setProperty('--glyph', icon(id));
+    slots.push({button,prop,duration,extra,id,label});
+  }
+  // Mouse/touch already starts an attack on pointerdown. Retain keyboard activation.
+  const attack = skills.querySelector('[data-skill="hit"]');
+  attack.onclick = event => { if (!event?.detail && !attackHeld) act('hit'); };
+
+  const map = el('lcRadar'), brush = map.getContext('2d');
+  const terrain = document.createElement('canvas');
+  terrain.width = terrain.height = map.width;
+  let lastPaths;
+  const spawnWindow=new WeakMap();
+  const team = ['#49d7ff','#ff6966'];
+  function routeLine(ctx, path, color, width) {
+    ctx.beginPath();
+    path.forEach((p, i) => i ? ctx.lineTo(p.x,p.y) : ctx.moveTo(p.x,p.y));
+    ctx.strokeStyle=color;
+    ctx.lineWidth=width*S;
+    ctx.stroke();
+  }
+  function mark(ctx, p, radius, fill, border) {
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,S*radius,0,2*Math.PI);
+    ctx.fillStyle=fill;
+    ctx.fill();
+    if (border) {ctx.strokeStyle=border;ctx.lineWidth=S*.006;ctx.stroke();}
+  }
+  function paintTerrain() {
+    const bg = terrain.getContext('2d'), k = terrain.width/S;
+    bg.setTransform(k,0,0,k,0,0);
+    bg.fillStyle='#132630';bg.fillRect(0,0,S,S);
+    const tint=bg.createLinearGradient(0,S,S,0);
+    tint.addColorStop(0,'#1e5971');tint.addColorStop(.44,'#204542');
+    tint.addColorStop(.56,'#264337');tint.addColorStop(1,'#6f3939');
+    bg.fillStyle=tint;bg.fillRect(0,0,S,S);
+    for (const p of bush) mark(bg,p,p.r/S,'#3a644d');
+    for (const p of rocks) mark(bg,p,p.r/S,'#152e35');
+    bg.lineJoin='round';bg.lineCap='round';
+    for (const road of cross) routeLine(bg,road,'#617459',.012);
+    // Same anti-symmetric river centre line as makeValley in classic-terrain.mjs.
+    const river=Array.from({length:65},(_,i)=>{
+      const u=i/64, d=Math.sin(4*Math.PI*u)*Math.min(52,S*.026)+Math.sin(10*Math.PI*u)*8;
+      return {x:u*S+d,y:u*S-d};
+    });
+    routeLine(bg,river,'#277191',74/S);
+    for (const path of paths) {
+      routeLine(bg,path,'#252f2a',.046);
+      routeLine(bg,path,'#9e926f',.035);
+      routeLine(bg,path,'#cfb994',.014);
+    }
+    lastPaths=paths;
+  }
+  function paintMap() {
+    if (lastPaths!==paths) paintTerrain();
+    const k=map.width/S;
+    brush.setTransform(1,0,0,1,0,0);
+    brush.drawImage(terrain,0,0);
+    brush.setTransform(k,0,0,k,0,0);
+    for (const p of camps) if (alive(p)) mark(brush,p,.011,'#f3ce72','#172125');
+    for (const p of minions) if (alive(p)) mark(brush,p,p.kind==='siege'?.016:.007,team[p.team]);
+    for (const p of [...towers,...bases]) {
+      if (!alive(p)) continue;
+      const size=(p.kind==='base'?.069:.035)*S;
+      brush.fillStyle=team[p.team];brush.strokeStyle='#11232c';brush.lineWidth=.007*S;
+      brush.fillRect(p.x-size/2,p.y-size/2,size,size);
+      brush.strokeRect(p.x-size/2,p.y-size/2,size,size);
+    }
+    for (const p of bosses) {
+      mark(brush,p,.03,alive(p)?'#d985ff':'#192431','#f8d9f6');
+      if (!alive(p)) {
+        const remaining=Math.max(0,p.resp-time);
+        const previous=spawnWindow.get(p);
+        if(!previous || previous.until!==p.resp) spawnWindow.set(p,{until:p.resp,total:Math.max(1,remaining)});
+        brush.beginPath();brush.arc(p.x,p.y,.03*S,-Math.PI/2,(.75-Math.min(1,remaining/spawnWindow.get(p).total))*2*Math.PI);
+        brush.strokeStyle='#cf95ff';brush.lineWidth=.013*S;brush.stroke();
+      }
+    }
+    const corners = [[0,0],[CW,0],[CW,CH],[0,CH],[0,0]].map(([x,y])=>screenGround(x,y));
+    routeLine(brush,corners,'#fff2c190',.008);
+    for (const p of heroes) if (p!==player && alive(p) && (p.team===side || visibleTarget(p))) {
+      mark(brush,p,.021,team[p.team],'#102734');
+    }
+    if (alive(player)) {
+      mark(brush,player,.037,'#fff7d2','#251b17');
+      brush.save();brush.translate(player.x,player.y);brush.rotate(player.angle||0);
+      brush.fillStyle='#102734';brush.beginPath();brush.moveTo(.032*S,0);brush.lineTo(-.021*S,-.023*S);
+      brush.lineTo(-.01*S,0);brush.lineTo(-.021*S,.023*S);brush.closePath();brush.fill();brush.restore();
+    }
+  }
+  function pan(event) {
+    if (!cameraInputAllowed()) return;
+    const rect=map.getBoundingClientRect();
+    cameraFocus={x:S*clamp((event.clientX-rect.left)/rect.width,0,1),y:S*clamp((event.clientY-rect.top)/rect.height,0,1)};
+    cameraFree=true;
+    updateCameraMode();
+    if (overview || cameraGoal<.15) setCameraGoal(.78);
+  }
+  map.addEventListener('pointerdown', e=>{
+    if (!cameraInputAllowed()) return;
+    e.preventDefault(); map.setPointerCapture(e.pointerId);pan(e);
+  });
+  map.addEventListener('pointermove', e=>{if(map.hasPointerCapture(e.pointerId))pan(e);});
+  map.addEventListener('keydown', e=>{
+    if (e.code==='Enter' && cameraInputAllowed()) { e.preventDefault();el('zoomValue').click(); }
+  });
+  function put(id,v) {
+    const t=el(id);
+    if (t.textContent!==String(v)) t.textContent=v;
+  }
+  let last=0,hero;
+  function tick() {
+    const now=performance.now();
+    if (!inMatch || !player || now-last<66) return;
+    last=now;
+    if (hero!==player) {
+      hero=player;
+      put('lcName', player.name);
+      const face=el('lcFace');
+      face.alt=player.name;
+      face.classList.toggle('concept',player.name!=='Ронин');
+      face.src=player.name==='Ронин'?'classic-portrait.png?v=136':window.LC_ART?.[String(selected)] || 'classic-portrait.png?v=136';
+    }
+    const hp=clamp(player.hp/player.max,0,1), meter=el('lcHealth');
+    meter.style.setProperty('--life',hp*100+'%');
+    meter.classList.toggle('low',hp<.27);
+    meter.setAttribute('aria-valuenow', Math.max(0,Math.ceil(player.hp)));
+    meter.setAttribute('aria-valuemax',player.max);
+    put('lcHP',Math.max(0,Math.ceil(player.hp))+' / '+player.max);put('lcLv',player.lv);
+    const progress=player.lv>=15?70:player.xp%70;
+    el('lcXp').setAttribute('aria-valuenow',progress);
+    el('lcXp').firstElementChild.style.width=(progress*100/70)+'%';
+    put('lcGold',player.gold);put('lcBlue',score[0]);put('lcRed',score[1]);
+    put('lcClock',Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0'));
+    const boss=bosses[0];
+    put('lcBoss',alive(boss)?'Лорд на арене':'Лорд · '+Math.max(0,Math.ceil(boss.resp-time))+' с');
+    el('lcRevive').hidden=alive(player)||over;
+    if(!alive(player))put('lcRevive','Возрождение · '+Math.max(0,Math.ceil(player.resp-time))+' с');
+    for (const {id,button,prop,duration,extra,label} of slots) {
+      const left=Math.max(0,(player[prop]||0)-time);
+      button.style.setProperty('--charge', (100*clamp(1-left/duration,0,1)).toFixed(1)+'%');
+      if(extra){button.hidden=player.spec.name!=="Ронин";
+        button.disabled=left>0||!alive(player);
+        button.classList.toggle('recharging',left>0);
+        const text=left>0?Math.ceil(left)+' с':label;
+        if(button.textContent!==text)button.textContent=text;
+      }
+    }
+    paintMap();
+  }
+  window.classicHUD={tick,get quality(){return select.value;}};
+})();
+
