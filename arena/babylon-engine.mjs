@@ -73,7 +73,7 @@ function create(canvas,providedEngine=null){
 
  // GLB scenery library: retain procedural fallback for any failed asset.
  const sceneryLibrary=new Map(),sceneryFailures=new Set();let sceneryPlaced=0,sceneryRoots=[];
- const sceneryFiles=['Trees/Sakura1.glb','Trees/Maple1.glb','Trees/Pine1.glb','Buildings/Temple1.glb','Flora/Bush1.glb'];
+ const sceneryFiles=["Buildings/Temple1.glb","Buildings/Temple2.glb","Buildings/House1.glb","Buildings/House2.glb","Buildings/Forge1.glb","Stone/Peak1.glb","Stone/Peak2.glb","Stone/Crag1.glb","Props/Lantern.glb","Props/Banner.glb","Trees/Bamboo1.glb","Trees/Bamboo2.glb","Ruins/Temple1_Ruin.glb"];
  async function prepareScenery(){
   await Promise.all(sceneryFiles.map(async path=>{if(sceneryLibrary.has(path)||sceneryFailures.has(path))return;try{
    const folder='./assets/world/'+path.slice(0,path.lastIndexOf('/')+1),file=path.split('/').pop();
@@ -102,11 +102,18 @@ function create(canvas,providedEngine=null){
   }catch(e){root?.dispose();for(const n of entries?.rootNodes||[])n.dispose();console.warn('Scenery placement fallback',path,e);return false}
  }
  function sceneryWorld(w){
-  if(![0,3,4].includes(w.index))return w;
-  const rocks=w.rocks.filter(z=>{const k=Math.abs(Math.round(z.x+z.y));let path=w.index===0?(k%5<3?(k%3===0?'Trees/Sakura1.glb':'Trees/Maple1.glb'):'Buildings/Temple1.glb'):w.index===3?(k%3===0?'Trees/Pine1.glb':null):(k%4===0?'Trees/Maple1.glb':null);
-   return !path||!placeScenery(path,z,z.r*(path.includes('Trees')?2.65:1.65),k*.618)});
-  const bush=w.index===0||w.index===4?w.bush.filter(z=>!placeScenery('Flora/Bush1.glb',z,z.r*.8,Math.round(z.x+z.y)*.618)):w.bush;
-  return {...w,rocks,bush};
+ if(w.index!==0&&w.index!==4)return w;
+ const rocks=w.rocks.filter((z,i)=>{const k=Math.abs(Math.round(z.x+z.y));if(k%5<3)return true;
+ const choices=w.index===4?['Ruins/Temple1_Ruin.glb','Stone/Crag1.glb']:['Buildings/Temple1.glb','Buildings/Temple2.glb','Buildings/House1.glb','Buildings/House2.glb','Buildings/Forge1.glb'];
+ return !placeScenery(choices[i%choices.length],z,z.r*2.4,(k%4)*Math.PI/2)});
+ const S=w.size;
+ for(let side=0;side<4;side++)for(let i=0;i<Math.ceil(S/240);i++){
+ const t=120+i*240,d=190+(i%3)*35,x=side===0?-d:side===1?S+d:t,y=side===2?-d:side===3?S+d:t;
+ placeScenery('Stone/Peak'+(1+i%2)+'.glb',{x,y,r:125},180+i%3*45,i*.73);
+ }
+ for(let i=0;i<w.bush.length;i++){const z=w.bush[i];if(i%2===0)placeScenery('Trees/Bamboo'+(1+i%2)+'.glb',{x:z.x+z.r*.35,y:z.y,r:z.r*.32},z.r*1.1,i*.62);}
+ for(const z of [...w.camps,...w.bosses])for(let i=0;i<4;i++){let a=i*Math.PI/2+.785,d=z.kind==='camp'?46:83;placeScenery(i%2?'Props/Lantern.glb':'Props/Banner.glb',{x:z.x+Math.cos(a)*d,y:z.y+Math.sin(a)*d,r:8},18,a);}
+ return {...w,rocks};
  }
 
  function clearWorld(){for(const item of sceneryRoots){for(const a of item.entries.animationGroups||[])a.dispose();for(const sk of item.entries.skeletons||[])sk.dispose();item.root.dispose()}sceneryRoots=[];sceneryPlaced=0;waterTex=null;waterCount=0;worldBatches=worldInstances=0;if(shadowGen)shadowGen.getShadowMap().renderList=[];materialsByColor.clear();for(let o of objects)o.dispose();for(let m of mats)m.dispose();for(let t of textures)t.dispose();objects=[];mats=[];textures=[]}
@@ -115,7 +122,7 @@ function create(canvas,providedEngine=null){
  function setup(w,readyGround=null){clearWorld();const ambient=['#eef2e0','#aacbdf','#ead6b8','#c4e5ff','#dae5ce'][w.index],direct=['#ffe6cb','#cceaff','#ffe0b4','#e1f4ff','#e5ddc0'][w.index];hemi.diffuse=B.Color3.FromHexString(ambient);sun.diffuse=B.Color3.FromHexString(direct);worldId=w.id;let S=w.size,ext=material('exterior',w.index===3?'#8faab0':w.index===2?'#3e4d54':'#506e59',false);mats.push(ext);plane('exterior',-260,260,S+260,-S-260,-5,ext);scene.clearColor=B.Color4.FromColor3(ext.diffuseColor,1);
   let ground=readyGround||terrainCanvas(w),tx=new B.DynamicTexture('painted-terrain',{width:ground.width,height:ground.height},scene,true,B.Texture.TRILINEAR_SAMPLINGMODE);tx.getContext().drawImage(ground,0,0);tx.update(false);tx.anisotropicFilteringLevel=4;textures.push(tx);let gm=material('terrain','#ffffff',!!shadowGen);gm.emissiveColor=B.Color3.Black();if(shadowGen){gm.diffuseTexture=tx;gm.specularColor=B.Color3.Black()}else{gm.emissiveTexture=tx;gm.diffuseColor=B.Color3.Black()}mats.push(gm);let land=plane('terrain',0,0,S,-S,0,gm);land.receiveShadows=!!shadowGen;makeWater(ground.lcWater||[]);
   staticRaw(w.geometry);
-  let art=createWorldArt(w,null,mobile);try{for(let source of art.children){let geo=source.geometry,mesh=new B.Mesh('world-instance-batch',scene),vd=new B.VertexData(),p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;vd.positions=axes(p.array);if(n)vd.normals=axes(n.array);if(uv)vd.uvs=Float32Array.from(uv.array);if(paint&&vd.normals)vd.colors=paint.shade(vd.normals,vd.positions);vd.indices=geo.index?Uint32Array.from(geo.index.array):Uint32Array.from({length:p.count},(_,i)=>i);vd.applyToMesh(mesh);let hex='#'+source.material.color.getHexString(),kind=source.userData.surfaceKind||'stone',key=studio||paint?hex+':'+kind:hex,m=materialsByColor.get(key);if(!m){if(paint)m=paint.material('paint-'+key,hex,kind);else if(studio)m=studio.material('studio-'+key,hex,kind);else if(high&&B.PBRMetallicRoughnessMaterial){m=new B.PBRMetallicRoughnessMaterial('world-pbr-'+hex,scene);m.baseColor=color(hex);m.metallic=0.04;m.roughness=.88;m.backFaceCulling=false}else{m=material('world-art',hex);m.specularColor=kind==='metal'?new B.Color3(.23,.26,.28):new B.Color3(.04,.04,.04);if(kind==='metal')m.specularPower=55;if(kind==='energy')m.emissiveColor=color(hex).scale(.18)}materialsByColor.set(key,m);mats.push(m)}mesh.material=m;mesh.isPickable=false;mesh.useVertexColors=!!paint;if(paint&&settings.get('ink')==='all')paint.outline(mesh,.018);let matricesAll=matrices(source.instanceMatrix.array,source.count);// Independent mesh per batch, no cloned thin-instance state or stale bounds.
+  let art=createWorldArt(sceneryWorld(w),null,mobile);try{for(let source of art.children){let geo=source.geometry,mesh=new B.Mesh('world-instance-batch',scene),vd=new B.VertexData(),p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;vd.positions=axes(p.array);if(n)vd.normals=axes(n.array);if(uv)vd.uvs=Float32Array.from(uv.array);if(paint&&vd.normals)vd.colors=paint.shade(vd.normals,vd.positions);vd.indices=geo.index?Uint32Array.from(geo.index.array):Uint32Array.from({length:p.count},(_,i)=>i);vd.applyToMesh(mesh);let hex='#'+source.material.color.getHexString(),kind=source.userData.surfaceKind||'stone',key=studio||paint?hex+':'+kind:hex,m=materialsByColor.get(key);if(!m){if(paint)m=paint.material('paint-'+key,hex,kind);else if(studio)m=studio.material('studio-'+key,hex,kind);else if(high&&B.PBRMetallicRoughnessMaterial){m=new B.PBRMetallicRoughnessMaterial('world-pbr-'+hex,scene);m.baseColor=color(hex);m.metallic=0.04;m.roughness=.88;m.backFaceCulling=false}else{m=material('world-art',hex);m.specularColor=kind==='metal'?new B.Color3(.23,.26,.28):new B.Color3(.04,.04,.04);if(kind==='metal')m.specularPower=55;if(kind==='energy')m.emissiveColor=color(hex).scale(.18)}materialsByColor.set(key,m);mats.push(m)}mesh.material=m;mesh.isPickable=false;mesh.useVertexColors=!!paint;if(paint&&settings.get('ink')==='all')paint.outline(mesh,.018);let matricesAll=matrices(source.instanceMatrix.array,source.count);// Independent mesh per batch, no cloned thin-instance state or stale bounds.
  mesh.thinInstanceSetBuffer('matrix',matricesAll,16,true);mesh.thinInstanceRefreshBoundingInfo(true);mesh.alwaysSelectAsActiveMesh=true;mesh.freezeWorldMatrix();objects.push(mesh);worldBatches++;worldInstances+=source.count}}finally{art.userData.dispose()}
  if(shadowGen){for(let m of objects){if(m.name.startsWith('world-')){m.receiveShadows=true;shadowGen.addShadowCaster(m,false)}}for(let rig of heroRigs.values())shadowGen.addShadowCaster(rig.mesh,false)}
  }
@@ -139,7 +146,7 @@ function create(canvas,providedEngine=null){
  }
  async function prepare(w,templates,progress,specs){
   const tick=()=>new Promise(r=>setTimeout(r,0));
-  progress(18,'Карта и текстуры');await tick();if(worldId!==w.id){let asset=await preparedTerrain(w);terrainSource=asset.source;setup(w,asset.canvas)}
+  progress(18,'Карта и текстуры');await tick();if(worldId!==w.id){if(w.index===0||w.index===4)await prepareScenery();let asset=await preparedTerrain(w);terrainSource=asset.source;setup(w,asset.canvas)}
   progress(35,'Модели и кадры анимации');await tick();
   for(let i=0;i<templates.length;i++){let t=templates[i];if(!poses.has(t.key))addPose(t.key,t.build());if(i%3===0||i===templates.length-1){progress(35+Math.round(48*(i+1)/templates.length),'GPU-модели '+(i+1)+' / '+templates.length);await tick()}}
   progress(83,'Подготовка скелетов героев');await tick();await prepareRigs(specs);if(rigEnabled&&!roninAttempt){roninAttempt=true;try{progress(84,'Ронин v105: GLB');loadRoninGLB(B,scene).then(model=>{if(scene.isDisposed)model.dispose();else roninGLB=model}).catch(e=>console.warn('Ronin GLB fallback',e))}catch(e){console.warn('Ronin GLB fallback',e)}}if(settings.get('ftmhero')==='1'&&rigEnabled&&!referenceHero&&referenceStatus==='off'){referenceStatus='loading';progress(85,'FTM: загрузка оригинального героя');let expired=false,timer;try{let task=loadReferenceHero(B,scene).then(x=>{if(expired){x.dispose();throw Error('FTM timeout')}return x});referenceHero=await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('FTM timeout')),20000)})]);referenceStatus='loaded'}catch(e){expired=true;referenceStatus='fallback';console.warn('FTM hero unavailable',e)}finally{clearTimeout(timer)}}progress(87,'Компиляция материалов и шейдеров');await tick();
