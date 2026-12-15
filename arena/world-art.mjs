@@ -30,8 +30,8 @@ export function createWorldArt(w,surface,mobile=false){
  function at(z,type,col,dx,dy,zz,sx,sy,sz,rot){let p=local(z,dx,dy,rot);put(type,col,p.x,p.y,zz,sx,sy,sz,rot)}
  function limb(x,y,z,x2,y2,z2,width,col){let d=new T.Vector3(x2-x,-(y2-y),z2-z),l=d.length();q.setFromUnitVectors(new T.Vector3(0,0,1),d.normalize());put('pillar',col,(x+x2)/2,(y+y2)/2,(z+z2)/2,width,width,l,0,q)}
  function tree(z,k){
-  let r=z.r,rot=k*.618,h=r*2.65,blossom=w.index===0||w.index===4&&k%3!==1,cs=blossom?[palette.pink,palette.pink2,palette.pink3]:w.index===3?[palette.leaf3,'#91b3ac','#c9dcd1']:[palette.leaf,palette.leaf2,palette.leaf3];
-  let bx=z.x+r*.1,by=z.y-r*.12;limb(z.x,z.y,0,z.x-r*.16,z.y+r*.13,h*.32,r*.32,palette.trunk);limb(z.x-r*.16,z.y+r*.13,h*.25,bx,by,h*.64,r*.23,palette.trunk);for(let j=0;j<4;j++){let a=j*TAU/4+rot;limb(z.x,z.y,r*.17,z.x+Math.cos(a)*r*.60,z.y+Math.sin(a)*r*.60,r*.025,r*.12,palette.trunk)}
+  let r=z.r,rot=k*.618,h=r*2.65,blossom=(w.index===0||w.index===4)&&k%3===0,cs=blossom?[palette.pink,palette.pink2,palette.pink3]:w.index===3?[palette.leaf3,'#91b3ac','#c9dcd1']:[palette.leaf,palette.leaf2,palette.leaf3];
+  if(!blossom&&k%3===1){put('pillar',palette.trunk,z.x,z.y,h*.38,r*.24,r*.24,h*.76);for(let j=0;j<4;j++)put('cone',cs[j%3],z.x,z.y,h*(.42+j*.19),r*(1.65-j*.29),r*(1.65-j*.29),h*.43,rot);return;}let bx=z.x+r*.1,by=z.y-r*.12;limb(z.x,z.y,0,z.x-r*.16,z.y+r*.13,h*.32,r*.32,palette.trunk);limb(z.x-r*.16,z.y+r*.13,h*.25,bx,by,h*.64,r*.23,palette.trunk);for(let j=0;j<4;j++){let a=j*TAU/4+rot;limb(z.x,z.y,r*.17,z.x+Math.cos(a)*r*.60,z.y+Math.sin(a)*r*.60,r*.025,r*.12,palette.trunk)}
   for(let i=0;i<5;i++){let a=rot+i*2.4,dx=Math.cos(a)*r*.52,dy=Math.sin(a)*r*.52,cz=h*(.59+(i%3)*.14);
    limb(bx,by,h*.37,z.x+dx,z.y+dy,cz,r*.12,palette.wood);
    put('canopy',cs[i%3],z.x+dx,z.y+dy,cz,r*.63,r*.56,r*.38,a);
