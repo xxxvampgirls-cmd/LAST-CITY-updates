@@ -1,0 +1,77 @@
+const fs=require('fs'),{chromium}=require('playwright-core'),assert=require('node:assert/strict');
+const path=require('path'),root=path.resolve(__dirname,'../arena');
+const server=require('http').createServer((req,res)=>{
+ const f=path.resolve(root,'.'+decodeURI(req.url.split('?')[0]||'/').replace(/^\/$/,'/index.html'));
+ if(!f.startsWith(root+path.sep)||!fs.existsSync(f)){res.writeHead(404);return res.end()}
+ res.setHeader('Content-Type',({js:'text/javascript',mjs:'text/javascript',html:'text/html',css:'text/css',glb:'model/gltf-binary',png:'image/png'})[f.split('.').pop()]||'application/octet-stream');
+ fs.createReadStream(f).on('error',()=>res.destroy()).pipe(res)
+}).listen(8721,'127.0.0.1');server.unref()
+
+;(async()=>{
+ const browser=await chromium.launch({channel:process.platform==='win32'?'msedge':undefined,args:['--enable-unsafe-swiftshader','--no-first-run']});
+ try{
+ for(const touch of [false,true]){
+  const id=touch?'phone':'desktop',errors=[];
+  const p=await browser.newPage({viewport:touch?{width:844,height:390}:{width:1280,height:720},hasTouch:touch,isMobile:touch});
+  p.on('pageerror',e=>{if(errors.length<4){errors.push(e.message);console.log(e.stack?.slice(0,400))}});
+  p.on('console',m=>{if(['warning','error'].includes(m.type()))console.log(m.text().slice(0,140))});
+  await p.goto(process.env.CLASSIC_URL||'http://127.0.0.1:8721/',{timeout:90000});
+  if(process.env.CI)await p.evaluate(()=>{document.getElementById('classicQuality').value='Low'});
+  await p.evaluate(()=>begin('classic',1));
+  await p.waitForFunction(()=>time>1&&modernRenderer?.info().roninMetrics?.clips===26,null,{timeout:90000});
+  console.log(id,await p.evaluate(()=>[player.name,player.lane,idx,modernRenderer.info()]));
+  await p.screenshot({path:id+'.jpg'});
+  const fps=await p.evaluate(async()=>{
+   const frames=[],start=performance.now();let prev=start;
+   while(prev-start<5000){await new Promise(requestAnimationFrame);let t=performance.now();frames.push(t-prev);prev=t}
+   return [1000*frames.length/(prev-start),frames.sort((a,b)=>a-b)[Math.floor(frames.length*.95)]]
+  });
+  console.log(id,'fps/p95',fps);
+  for(const [key,clip] of [['b','Block'],['v','DodgeBackward'],['q','Roll'],['r','SpinAttack']]){
+   if(touch)await p.locator('[data-command="'+({b:'block',v:'dodge',q:'dash',r:'ult'})[key]+'"]').tap({timeout:15000});
+   else await p.keyboard.press(key);
+   await p.waitForFunction(expected=>modernRenderer.info().roninAction===expected,clip,{timeout:15000});
+   console.log(key,await p.evaluate(()=>[player.motion,modernRenderer.info().roninAction]));
+   await p.waitForFunction(()=>time>=player.motionUntil&&time>=player.cd&&!(player.dashMotion?.end>time),null,{timeout:30000})
+  }
+  await p.evaluate(()=>act('pet'));
+  assert.ok(await p.evaluate(()=>pet.summoned));
+  if(!touch){
+   const pos=await p.evaluate(()=>[player.x,player.y]);
+   await p.keyboard.down('w');await p.waitForFunction(([x,y])=>Math.hypot(player.x-x,player.y-y)>5,pos);await p.keyboard.up('w');
+   assert.ok(await p.evaluate(([x,y])=>Math.hypot(player.x-x,player.y-y)>5&&free(player.x,player.y),pos));
+   await p.mouse.wheel(0,-180);await p.waitForTimeout(450)
+  }
+  await p.locator('#lcRadar').click();
+  await p.waitForFunction(()=>cameraFree);await p.screenshot({path:id+'-river.jpg'});
+  assert.ok(await p.evaluate(()=>cameraFree));await p.evaluate(()=>{returnCamera();player.lv=12});
+  await p.waitForFunction(()=>modernRenderer.info().roninMetrics.level===100);
+  await p.screenshot({path:id+'100.jpg'});
+  if(!touch){
+   const actions=await p.evaluate(()=>{
+    player.cd=0;const enemy=heroes.find(h=>h.team!==side);
+    enemy.x=player.x+24;enemy.y=player.y;
+    const hp=enemy.hp,clips=[];
+    for(let i=0;i<3;i++){
+     attack(player,enemy,10);clips.push(player.motion);time+=.91;resolveHits()
+    }
+    lockedTarget=enemy;classicCommand('heavy');clips.push(player.motion);
+    time+=1;resolveHits();hit(enemy,player,10000);clips.push(player.motion);
+    time+=7.1;update(.05);clips.push(player.motion);return [clips,enemy.hp<hp]
+   });
+   console.log(actions);
+   assert.deepEqual(actions,[['Attack01','Attack02','Attack03','JumpAttack','Death','Respawn'],true]);
+   await p.evaluate(()=>reset(0));await p.waitForFunction(()=>!assetLoading&&time>.25);
+   const result=await p.evaluate(()=>{player.lane??=1;
+    for(let i=0;i<72000&&!over;i++){
+     update(.05);if(alive(player)&&!over)bot(player,.05);
+    }
+    return {time,over,score,bases:bases.map(b=>b.hp),fx:fx.length,heroes:heroes.length}
+   });console.log(result);assert.ok(result.over);
+  }
+  await p.close();assert.deepEqual(errors,[]);
+ }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
+
+
