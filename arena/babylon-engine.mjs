@@ -4,7 +4,7 @@ import {loadReferenceHero} from './ftm-reference.mjs?v=100';
 import {createAtmosphere} from './atmosphere.mjs?v=81';
 import {makeStudioMaterials} from './studio-materials.mjs?v=91';
 import {makeRoninPrototype} from './ronin-prototype.mjs?v=101';
-import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=103';
+import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=104';
 import {makeHeroRig} from './hero-rig.mjs?v=90';
 import {terrainCanvas} from './terrain-canvas.mjs?v=100';
 import {preparedTerrain} from './asset-cache.mjs?v=100';
@@ -15,10 +15,10 @@ function create(canvas,providedEngine=null){
  const B=window.BABYLON;if(!B)throw Error('Babylon.js not loaded');
  const mobile=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/i.test(navigator.userAgent);
  const settings=new URLSearchParams(location.search),painted=!['classic','studio'].includes(settings.get('art')),high=settings.get('quality')==='high',fast=settings.get('quality')==='performance',debug=settings.get('debug')==='1';const engine=providedEngine||new B.Engine(canvas,false,{preserveDrawingBuffer:false,stencil:false,adaptToDeviceRatio:false,powerPreference:'high-performance'},false);
- const scene=new B.Scene(engine);const instrumentation=debug&&!engine.isWebGPU&&B.EngineInstrumentation?new B.EngineInstrumentation(engine):null;if(instrumentation)instrumentation.captureGPUFrameTime=true;scene.useRightHandedSystem=true;scene.clearColor=new B.Color4(.31,.43,.45,1);scene.skipPointerMovePicking=true;scene.skipPointerDownPicking=true;scene.skipPointerUpPicking=true;
+ const scene=new B.Scene(engine);const instrumentation=debug&&!engine.isWebGPU&&B.EngineInstrumentation?new B.EngineInstrumentation(engine):null;if(instrumentation)instrumentation.captureGPUFrameTime=true;scene.useRightHandedSystem=true;scene.clearColor=new B.Color4(.31,.43,.45,1);scene.fogMode=B.Scene.FOGMODE_NONE;scene.imageProcessingConfiguration.contrast=1.19;scene.imageProcessingConfiguration.exposure=1.02;scene.skipPointerMovePicking=true;scene.skipPointerDownPicking=true;scene.skipPointerUpPicking=true;
  const camera=new B.FreeCamera('MOBA camera',new B.Vector3(0,0,100),scene);camera.upVector=new B.Vector3(0,1,0);camera.mode=B.Camera.ORTHOGRAPHIC_CAMERA;camera.minZ=1;camera.maxZ=13000;scene.activeCamera=camera;
- const hemi=new B.HemisphericLight('sky',new B.Vector3(0,1,0),scene);hemi.intensity=.66;hemi.diffuse=new B.Color3(.92,.96,1);hemi.groundColor=new B.Color3(.35,.43,.36);
- const sun=new B.DirectionalLight('sun',new B.Vector3(.45,-.9,.35),scene);sun.diffuse=new B.Color3(1,.92,.80);sun.intensity=1.02;
+ const hemi=new B.HemisphericLight('sky',new B.Vector3(0,1,0),scene);hemi.intensity=.49;hemi.diffuse=new B.Color3(.92,.96,1);hemi.groundColor=new B.Color3(.35,.43,.36);
+ const sun=new B.DirectionalLight('sun',new B.Vector3(.45,-.9,.35),scene);sun.diffuse=new B.Color3(1,.92,.80);sun.intensity=1.18;
  let shadowGen=null,localLight=null;try{if(!painted&&high&&settings.get('shadows')!=='off'&&B.ShadowGenerator){sun.shadowFrustumSize=1250;sun.shadowMinZ=1;sun.shadowMaxZ=2500;sun.autoUpdateExtends=false;shadowGen=new B.ShadowGenerator(1024,sun);shadowGen.usePercentageCloserFiltering=true;shadowGen.bias=.001;shadowGen.normalBias=.04;shadowGen.getShadowMap().refreshRate=2}if(!painted&&high){localLight=new B.PointLight('ability-light',new B.Vector3(0,40,0),scene);localLight.diffuse=new B.Color3(.4,.7,1);localLight.range=160;localLight.intensity=0}}catch(e){console.warn('Optional lighting',e);shadowGen?.dispose();shadowGen=null}
  const color=(hex)=>B.Color3.FromHexString(hex);
  function material(name,col,lit=true){const m=new B.StandardMaterial(name,scene);m.diffuseColor=color(col);m.specularColor=new B.Color3(.10,.10,.10);m.specularPower=28;m.backFaceCulling=false;if(!lit){m.disableLighting=true;m.emissiveColor=color(col)}return m}
