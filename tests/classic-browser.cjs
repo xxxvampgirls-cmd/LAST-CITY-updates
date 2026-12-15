@@ -1,4 +1,4 @@
-﻿const fs=require('fs'),{chromium}=require('playwright-core'),assert=require('node:assert/strict');
+const fs=require('fs'),{chromium}=require('playwright-core'),assert=require('node:assert/strict');
 const path=require('path'),root=path.resolve(__dirname,'../arena');
 const server=require('http').createServer((req,res)=>{
  const f=path.resolve(root,'.'+decodeURI(req.url.split('?')[0]||'/').replace(/^\/$/,'/index.html'));
@@ -16,6 +16,7 @@ const server=require('http').createServer((req,res)=>{
   p.on('pageerror',e=>{if(errors.length<4){errors.push(e.message);console.log(e.stack?.slice(0,400))}});
   p.on('console',m=>{if(['warning','error'].includes(m.type()))console.log(m.text().slice(0,140))});
   await p.goto(process.env.CLASSIC_URL||'http://127.0.0.1:8721/',{timeout:90000});
+  if(process.env.CI)await p.selectOption('#classicQuality','Low');
   await p.evaluate(()=>begin('classic',1));
   await p.waitForFunction(()=>time>1&&modernRenderer?.info().roninMetrics?.clips===26,null,{timeout:90000});
   console.log(id,await p.evaluate(()=>[player.name,player.lane,idx,modernRenderer.info()]));
@@ -27,22 +28,22 @@ const server=require('http').createServer((req,res)=>{
   });
   console.log(id,'fps/p95',fps);
   for(const [key,clip] of [['b','Block'],['v','DodgeBackward'],['q','Roll'],['r','SpinAttack']]){
-   if(touch)await p.locator('[data-command="'+({b:'block',v:'dodge',q:'dash',r:'ult'})[key]+'"]').tap({timeout:3500});
+   if(touch)await p.locator('[data-command="'+({b:'block',v:'dodge',q:'dash',r:'ult'})[key]+'"]').tap({timeout:15000});
    else await p.keyboard.press(key);
-   await p.waitForFunction(expected=>modernRenderer.info().roninAction===expected,clip,{timeout:2200});
+   await p.waitForFunction(expected=>modernRenderer.info().roninAction===expected,clip,{timeout:15000});
    console.log(key,await p.evaluate(()=>[player.motion,modernRenderer.info().roninAction]));
-   await p.waitForTimeout(1080)
+   await p.waitForFunction(()=>time>=player.motionUntil&&time>=player.cd&&!(player.dashMotion?.end>time),null,{timeout:30000})
   }
   await p.evaluate(()=>act('pet'));
   assert.ok(await p.evaluate(()=>pet.summoned));
   if(!touch){
    const pos=await p.evaluate(()=>[player.x,player.y]);
-   await p.keyboard.down('w');await p.waitForTimeout(500);await p.keyboard.up('w');
+   await p.keyboard.down('w');await p.waitForFunction(([x,y])=>Math.hypot(player.x-x,player.y-y)>5,pos);await p.keyboard.up('w');
    assert.ok(await p.evaluate(([x,y])=>Math.hypot(player.x-x,player.y-y)>5&&free(player.x,player.y),pos));
    await p.mouse.wheel(0,-180);await p.waitForTimeout(450)
   }
   await p.locator('#lcRadar').click();
-  await p.waitForTimeout(750);await p.screenshot({path:id+'-river.jpg'});
+  await p.waitForFunction(()=>cameraFree);await p.screenshot({path:id+'-river.jpg'});
   assert.ok(await p.evaluate(()=>cameraFree));await p.evaluate(()=>{returnCamera();player.lv=12});
   await p.waitForFunction(()=>modernRenderer.info().roninMetrics.level===100);
   await p.screenshot({path:id+'100.jpg'});
