@@ -7,7 +7,7 @@ import {makeFoxPrototype} from './fox-prototype.mjs?v=101';
 import {makeHeroRig} from './hero-rig.mjs?v=90';
 import {terrainCanvas} from './terrain-canvas.mjs?v=100';
 import {preparedTerrain} from './asset-cache.mjs?v=100';
-import {createWorldArt} from './world-art.mjs?v=100';
+import {createWorldArt} from './world-art.mjs?v=1100';
 // The simulation retains its existing world coordinates. Babylon is the actual renderer;
 // the old environment kit supplies CPU-side mesh and instance data during migration.
 function create(canvas,providedEngine=null){
