@@ -152,7 +152,7 @@ function visual(o){
 }
 function sync(dt){
  for(const o of [...match.units,...match.structures,...match.nodes]){
-  const v=visual(o),root=v.root;const living=o.hp>0,fallen=o.kind==='hero'&&!living&&o.revive-match.time>9.1;
+  const v=visual(o),root=v.root;if(o.camp||o.siege)root.scaling.setAll(o.camp?2.8:2.1);const living=o.hp>0,fallen=o.kind==='hero'&&!living&&o.revive-match.time>9.1;
   if(!living)v.onDeath?.();
   if(v.model&&o.kind==='gun')v.model.rotation.y=o.angle;
   root.setEnabled(living||fallen);if(!living&&!fallen)continue;
@@ -195,7 +195,7 @@ function events(){
   if(a.type==='destroy'){effect('dust',a.target,null,a.target.kind==='tower'||a.target.kind==='core'?24:10);effect('ring',a.target,null,1);audio.play('break',a.target,p);if(a.target.kind==='tower')say(a.target.team?'Башня Киновари пала.':'Нефрит потерял башню.');}
   if(a.type==='cast'){effect('ring',a.source,null,1);audio.play('cast',a.source,p);if(a.source.player)say(info[a.role][3]);}
   if(a.type==='build'||a.type==='repair'){effect('ring',a.target,null,1);audio.play(a.type,a.target,p);if(a.source.player)say(a.type==='build'?'Начато строительство.':'Укрепление восстановлено.');}
-  if(a.type==='wave'&&a.team===0){say('Волна Нефрита вышла к мостам.');audio.play('wave',p,p);}
+  if(a.type==='camp')say(a.name+' появился в лесу!');if(a.type==='capture')say(a.name+' побеждён. Осадный робот вступил в бой!');if(a.type==='wave'&&a.team===0){say('Волна Нефрита вышла к мостам.');audio.play('wave',p,p);}
   if(a.type==='end'){const won=a.winner===0;$('#resultTitle').textContent=won?'Победа Нефрита':'Победа Киновари';$('#resultNote').textContent='Сердце крепости разрушено. Время матча: '+fmt(match.time)+'.';$('#result').hidden=false;audio.play(won?'victory':'defeat',p,p);}
  }
  if(clock>=quack){quack=clock+.8+rnd()*1.5;const next=match.units.find(q=>q.kind==='robot'&&Math.hypot(q.x-p.x,q.z-p.z)<17);if(next)audio.play('quack',next,p);}
