@@ -57,6 +57,7 @@ function createMatch({blocked,resources=[],chosen='RONIN'}={}){
  function fort(team,x,z,kind,rank){const o=put({x,z,team,kind,rank,radius:kind==='core'?2.9:1.55},kind==='core'?1140:rank===0?350:440);structures.push(o);return o;}
  for(let t=0;t<2;t++){const sign=t?1:-1;fort(t,0,sign*76,'core',2);for(const x of LANES){const z=sign*26;const tower=fort(t,x,z,'tower',x===0?0:1);for(const dx of [-4,-2,0,2,4]){const f=put({team:t,x:x+dx,z:z-sign*4,kind:'fence',radius:1.05,ready:0,protects:tower.id,initial:true},110);structures.push(f);}}}
  function hero(team,role,i,player=false){const p=put({team,kind:'hero',role,i,player,x:player?0:(i-2)*3.2,z:player?-68:(team?67:-67)+(i%2)*2,lane:LANES[i%3],route:[],repath:0,skill:0},ROLE[role].hp);units.push(p);return p;}
+ const camps=[{x:-17,z:-15,name:'Голем',at:90,hp:520},{x:17,z:15,name:'Осадный страж',at:360,hp:1050}];
  const player=hero(0,ROLE[chosen]?chosen:'RONIN',2,true);
  for(let t=0;t<2;t++)ROLES.filter(r=>t||r!==player.role).forEach((r,i)=>hero(t,r,i));
  function free(x,z,ignore=null){return !grid.base(x,z)&&!structures.some(o=>o!==ignore&&o.hp>0&&d(o,{x,z})<o.radius)&&!nodes.some(o=>o.hp>0&&d(o,{x,z})<1);}
@@ -70,6 +71,7 @@ function createMatch({blocked,resources=[],chosen='RONIN'}={}){
   if(target.kind==='core'&&!available(target,source.team))return false;
   if(target.kind==='tower'&&structures.some(f=>f.protects===target.id&&f.hp>0))amount*=.25;target.hp=Math.max(0,target.hp-amount*(target.guard>time?.59:1));target.hit=.25;event(fire?'fire':'hit',{source,target,amount});
   if(!target.hp){event('destroy',{source,target});
+   if(target.team===2){const c=target.camp;c.at=time+150;const t=source.team;if(t===0||t===1){if(t===0)gold=Math.min(999,gold+100);else enemyGold=Math.min(999,enemyGold+100);units.push(put({team:t,kind:'robot',style:'heavy',siege:true,x:target.x,z:target.z,lane:LANES.reduce((a,b)=>Math.abs(b-target.x)<Math.abs(a-target.x)?b:a),route:[],repath:0},650));event('capture',{team:t,name:c.name});}}
    if(target.team===1&&source.team===0){gold=Math.min(999,gold+(target.kind==='hero'?22:target.kind==='tower'?65:5));}
    if(target.kind==='hero'){target.revive=time+10;target.route=[];}else if(target.kind==='core'){winner=source.team;event('end',{winner});}else if(target.kind!=='robot'){invalidate();}
   }
@@ -112,10 +114,11 @@ function createMatch({blocked,resources=[],chosen='RONIN'}={}){
  }
  function ai(dt){
   for(const a of units){if(a.hp<=0||a.player)continue;
+   if(a.team===2){const q=closest(a,units,5,o=>o.team!==2&&o.hp>0);if(q&&a.cd<=time){a.cd=time+1.4;fire(a,q,42);}continue;}
    const r=a.kind==='hero'?ROLE[a.role].range:a.style==='ranged'?5.6:a.style==='heavy'?3.5:2.7;
    const enemy=o=>available(o,a.team);
    let strike=closest(a,units,r,enemy)||closest(a,structures,r+3,o=>enemy(o)&&d(a,o)<Math.max(r+o.radius*.77,o.radius+.6));
-   if(strike){a.moving=false;if(a.cd<=time){a.cd=time+(a.kind==='hero'?.9:a.style==='heavy'?1.25:.86);fire(a,strike,(a.kind==='hero'?ROLE[a.role].dmg:a.style==='heavy'?31:14)*(a.boon>time?1.35:1),r>5);}
+   if(strike){a.moving=false;if(a.cd<=time){a.cd=time+(a.kind==='hero'?.9:a.style==='heavy'?1.25:.86);fire(a,strike,(a.kind==='hero'?ROLE[a.role].dmg:a.siege?95:a.style==='heavy'?31:14)*(a.boon>time?1.35:1),r>5);}
     if(a.kind==='hero'&&a.skill<=time&&((a.role==='ONI'||a.role==='YUKI')?a.hp<a.maxHp*.66:d(a,strike)<5))ability(a);
     continue;}
    if(a.kind==='hero'){
@@ -134,6 +137,7 @@ function createMatch({blocked,resources=[],chosen='RONIN'}={}){
  }
  let dev={level:1,god:false,cd:false,bots:false};function devSet(n){dev.level=Math.max(1,Math.min(100,+n||1));player.maxHp=ROLE[player.role].hp+(dev.level-1)*22;player.hp=player.maxHp;}function devAction(k){if(k==='gold'){gold=999;return}if(k==='heal'){player.hp=player.maxHp;return}if(k==='block'){player.devBlock=time+3;return}if(dev.cd){player.cd=0;player.skill=0}if(k==='ult')ability();else if(k==='dash'){move(player,Math.sin(player.angle),Math.cos(player.angle),.2,18)}else {player.devCombo=+k;attack()}}function step(dt,input={}){if(dev.god)player.hp=player.maxHp;if(dev.cd){player.cd=0;player.skill=0;}
   if(winner!==null)return;dt=Math.min(.1,Math.max(0,dt));time+=dt;gold=Math.min(999,gold+.95*dt);enemyGold=Math.min(999,enemyGold+.75*dt);
+  for(const c of camps)if(time>=c.at&&!units.some(u=>u.camp===c&&u.hp>0)){units.push(put({team:2,kind:'robot',style:'heavy',camp:c,x:c.x,z:c.z,route:[],repath:0},c.hp));event('camp',{name:c.name});}
   while(time+1e-7>=nextWave){spawn(0);spawn(1);nextWave+=30;}
   for(const a of units){for(const k of ['attack','cast','hit'])a[k]=Math.max(0,a[k]-dt);if(a.kind==='hero'&&!a.hp&&time>=a.revive){a.hp=a.maxHp;a.x=a.player?0:(a.i-2)*3.2;a.z=a.team?67:-68;a.retreat=false;a.repath=0;event('respawn',{target:a});}}
   for(const n of nodes)if(!n.hp&&time>=n.revive){n.hp=3;invalidate();event('respawn',{target:n});}
