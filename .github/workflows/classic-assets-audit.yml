@@ -1,0 +1,33 @@
+name: Classic assets audit
+on:
+  push:
+    paths:
+      - '.github/workflows/classic-assets-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect asset archives
+        run: |
+          python - <<'PY'
+          import zipfile, pathlib, json, struct
+          for p in pathlib.Path('arena').glob('*.zip'):
+              print('ARCHIVE',p)
+              with zipfile.ZipFile(p) as z:
+                  for n in z.namelist():
+                      if n.lower().endswith(('.glb','.fbx','.obj','.gltf')): print(n)
+                      if 'license' in n.lower() and n.lower().endswith(('.txt','.md')): print(z.read(n).decode(errors='replace')[:5000])
+                      if n.lower().endswith('.glb'):
+                          b=z.read(n)
+                          if b[:4]==b'glTF':
+                              l=struct.unpack_from('<I',b,12)[0]
+                              j=json.loads(b[20:20+l])
+                              print('ANIMATIONS', [a.get('name') for a in j.get('animations',[])])
+          PY
+      - name: Check modules
+        run: |
+          for f in arena/*.mjs; do node --check "$f" || exit 1; done
