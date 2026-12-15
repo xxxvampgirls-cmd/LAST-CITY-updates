@@ -55,7 +55,7 @@ function createMatch({blocked,resources=[],chosen='RONIN'}={}){
  const event=(type,o={})=>events.push({type,...o});
  const put=(o,maxHp)=>({...o,id:++seq,hp:maxHp,maxHp,cd:0,angle:o.team?Math.PI:0,moving:false,attack:0,cast:0,hit:0});
  function fort(team,x,z,kind,rank){const o=put({x,z,team,kind,rank,radius:kind==='core'?2.9:1.55},kind==='core'?1140:rank===0?350:440);structures.push(o);return o;}
- for(let t=0;t<2;t++){const sign=t?1:-1;fort(t,0,sign*76,'core',2);fort(t,0,sign*26,'tower',0);fort(t,-28,sign*48,'tower',1);fort(t,28,sign*48,'tower',1);}
+ for(let t=0;t<2;t++){const sign=t?1:-1;fort(t,0,sign*76,'core',2);for(const x of LANES){const z=sign*26;const tower=fort(t,x,z,'tower',x===0?0:1);for(const dx of [-4,-2,0,2,4]){const f=put({team:t,x:x+dx,z:z-sign*4,kind:'fence',radius:1.05,ready:0,protects:tower.id,initial:true},110);structures.push(f);}}}
  function hero(team,role,i,player=false){const p=put({team,kind:'hero',role,i,player,x:player?0:(i-2)*3.2,z:player?-68:(team?67:-67)+(i%2)*2,lane:LANES[i%3],route:[],repath:0,skill:0},ROLE[role].hp);units.push(p);return p;}
  const player=hero(0,ROLE[chosen]?chosen:'RONIN',2,true);
  for(let t=0;t<2;t++)ROLES.filter(r=>t||r!==player.role).forEach((r,i)=>hero(t,r,i));
@@ -68,7 +68,7 @@ function createMatch({blocked,resources=[],chosen='RONIN'}={}){
  function deal(source,target,amount,fire=false){
   if(target.hp<=0||winner!==null)return false;
   if(target.kind==='core'&&!available(target,source.team))return false;
-  target.hp=Math.max(0,target.hp-amount*(target.guard>time?.59:1));target.hit=.25;event(fire?'fire':'hit',{source,target,amount});
+  if(target.kind==='tower'&&structures.some(f=>f.protects===target.id&&f.hp>0))amount*=.25;target.hp=Math.max(0,target.hp-amount*(target.guard>time?.59:1));target.hit=.25;event(fire?'fire':'hit',{source,target,amount});
   if(!target.hp){event('destroy',{source,target});
    if(target.team===1&&source.team===0){gold=Math.min(999,gold+(target.kind==='hero'?22:target.kind==='tower'?65:5));}
    if(target.kind==='hero'){target.revive=time+10;target.route=[];}else if(target.kind==='core'){winner=source.team;event('end',{winner});}else if(target.kind!=='robot'){invalidate();}
@@ -84,7 +84,7 @@ function createMatch({blocked,resources=[],chosen='RONIN'}={}){
  }
  function extra(){if(player.hp<=0||winner!==null||time<nextExtra||gold<COST.wave||!spawn(0))return false;gold-=COST.wave;nextExtra=time+30;return true;}
  function site(a){return {x:Math.round((a.x+Math.sin(a.angle)*3.2)/2)*2,z:Math.round((a.z+Math.cos(a.angle)*3.2)/2)*2};}
- function canBuild(kind,p,a=player){return ['fence','wall','gun'].includes(kind)&&a.hp>0&&winner===null&&d(a,p)<=4.6&&Math.abs(p.z)<74&&Math.abs(p.z)>5&&free(p.x,p.z)&&structures.filter(q=>q.team===a.team&&['fence','wall','gun'].includes(q.kind)&&q.hp>0).length<10&&!structures.some(q=>q.hp>0&&d(q,p)<q.radius+1.2)&&!units.some(q=>q.hp>0&&d(q,p)<1.35)&&(a.team?enemyGold:gold)>=COST[kind];}
+ function canBuild(kind,p,a=player){return ['fence','wall','gun'].includes(kind)&&a.hp>0&&winner===null&&d(a,p)<=4.6&&Math.abs(p.z)<74&&Math.abs(p.z)>5&&free(p.x,p.z)&&structures.filter(q=>q.team===a.team&&!q.initial&&['fence','wall','gun'].includes(q.kind)&&q.hp>0).length<10&&!structures.some(q=>q.hp>0&&d(q,p)<q.radius+1.2)&&!units.some(q=>q.hp>0&&d(q,p)<1.35)&&(a.team?enemyGold:gold)>=COST[kind];}
  function build(kind,p=site(player),a=player){if(!canBuild(kind,p,a))return false;if(a.team)enemyGold-=COST[kind];else gold-=COST[kind];const o=put({...p,team:a.team,kind,radius:1.18,ready:time+(kind==='gun'?4:2.5)*(a.role==='TAKUMI'?.63:1)},kind==='gun'?290:kind==='wall'?270:140);structures.push(o);invalidate();event('build',{source:a,target:o});return o;}
  function repair(a=player){const q=closest(a,structures,4.5,o=>o.team===a.team&&o.hp>0&&o.hp<o.maxHp);if(!q||a.hp<=0||winner!==null||(!a.team?gold:enemyGold)<COST.repair)return false;if(a.team)enemyGold-=COST.repair;else gold-=COST.repair;q.hp=Math.min(q.maxHp,q.hp+(a.role==='TAKUMI'?135:75));event('repair',{source:a,target:q});return true;}
  function interact(){if(player.hp<=0||winner!==null)return false;if(repair())return true;let q=closest(player,nodes,4.3,o=>o.hp>0);if(!q||time<player.cd)return false;player.cd=time+.33;player.attack=.38;q.hp--;event(q.hp?'hit':'destroy',{source:player,target:q});if(!q.hp){gold=Math.min(999,gold+(player.role==='KIBA'?34:22));q.revive=time+90;invalidate();}return true;}
@@ -125,7 +125,7 @@ function createMatch({blocked,resources=[],chosen='RONIN'}={}){
     if(a.retreat){const home={x:(a.i-2)*3,z:a.team?64:-64};if(d(a,home)<6){a.hp=Math.min(a.maxHp,a.hp+dt*18);a.moving=false;}else navigate(a,home,dt);continue;}
    }
    const threats=closest(a,units,a.kind==='hero'?10:4,enemy);
-   const q=threats||closest(a,structures,Infinity,o=>enemy(o)&&['tower','core'].includes(o.kind));
+   const q=threats||closest(a,structures,Infinity,o=>enemy(o)&&(['tower','core'].includes(o.kind)||o.initial));
    navigate(a,q,dt);
   }
   for(const a of structures)if(a.hp>0&&a.cd<=time&&(a.kind==='tower'||a.kind==='gun'&&time>=a.ready)){
