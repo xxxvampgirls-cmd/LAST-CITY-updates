@@ -16,7 +16,7 @@ try{
 const B=window.BABYLON,V=B.Vector3,e=new B.Engine(field,true,{stencil:false,antialias:true}),s=new B.Scene(e);
 s.skipPointerMovePicking=true;s.skipPointerDownPicking=true;s.skipPointerUpPicking=true;
 s.clearColor=new B.Color4(.32,.48,.47,1);s.ambientColor=new B.Color3(.3,.36,.31);
-s.fogMode=B.Scene.FOGMODE_LINEAR;s.fogColor.set(.42,.61,.58);s.fogStart=74;s.fogEnd=168;
+s.fogMode=B.Scene.FOGMODE_NONE;s.fogColor.set(.42,.61,.58);s.fogStart=74;s.fogEnd=168;
 new B.HemisphericLight('Paper sky',new V(-.35,1,-.55),s).intensity=.84;
 const sun=new B.DirectionalLight('Evening sun',new V(-.6,-1,.72),s);sun.intensity=1.05;sun.diffuse.set(1,.89,.72);sun.specular.set(.28,.22,.17);
 const cam=new B.FreeCamera('Tactical camera',new V(18,28,-22),s);cam.mode=B.Camera.ORTHOGRAPHIC_CAMERA;cam.minZ=.1;cam.maxZ=1000;
@@ -258,7 +258,7 @@ e.runRenderLoop(()=>{
  zoom+=(targetZoom-zoom)*(1-Math.exp(-dt*8));const p=over?{x:0,z:0}:match.player;
  focus.x+=(p.x-focus.x)*(1-Math.exp(-dt*7));focus.z+=(p.z-focus.z)*(1-Math.exp(-dt*7));
  const cameraSpread=Math.max(2.9,zoom/22+2);cam.position.set(focus.x+18*cameraSpread,28*cameraSpread,focus.z-22*cameraSpread);cam.setTarget(focus);
- const fogWeight=Math.min(1,zoom/95);s.fogStart=70+fogWeight*74;s.fogEnd=155+fogWeight*146;
+ s.fogMode=B.Scene.FOGMODE_NONE;
  cameraScale(zoom);s.render();tags();metrics.push(ms);sample+=ms;adapt+=ms;
  if(uis>=.15){uis=0;updateHUD();}
  if(sample>=1700){
