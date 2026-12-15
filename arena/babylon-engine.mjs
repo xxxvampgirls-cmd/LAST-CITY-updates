@@ -4,7 +4,7 @@ import {loadReferenceHero} from './ftm-reference.mjs?v=100';
 import {createAtmosphere} from './atmosphere.mjs?v=81';
 import {makeStudioMaterials} from './studio-materials.mjs?v=91';
 import {makeRoninPrototype} from './ronin-prototype.mjs?v=101';
-import {makeFoxPrototype} from './fox-prototype.mjs?v=101';
+import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=102';
 import {makeHeroRig} from './hero-rig.mjs?v=90';
 import {terrainCanvas} from './terrain-canvas.mjs?v=100';
 import {preparedTerrain} from './asset-cache.mjs?v=100';
@@ -51,7 +51,7 @@ function create(canvas,providedEngine=null){
  }
  async function prepareRigs(specs){if(rigEnabled||!specs?.length||settings.get('rig')==='off')return;
  try{for(let spec of specs){let id=spec.side*5+spec.i,rig=(prototype?makeRoninPrototype:makeHeroRig)(B,scene,spec,rigMaterial);if(paint){let mesh=rig.mesh,p=mesh.getVerticesData(K.PositionKind),n=mesh.getVerticesData(K.NormalKind),c=mesh.getVerticesData(K.ColorKind);let colors=paint.shade(n,p,c);if(prototype){for(let i=0;i<colors.length;i+=4){let l=colors[i]*.22+colors[i+1]*.70+colors[i+2]*.08;for(let j=0;j<3;j++)colors[i+j]=Math.max(0,Math.min(1,(colors[i+j]-l)*1.25+(l-.43)*1.16+.43))}}mesh.setVerticesData(K.ColorKind,colors,false);if(!fast)paint.outline(mesh,prototype?.85:.55)}heroRigs.set(id,rig)}
- const first=heroRigs.values().next().value;first.mesh.setEnabled(true);await rigMaterial.forceCompilationAsync(first.mesh);first.hide();if(prototype){try{fox=makeFoxPrototype(B,scene)}catch(e){console.warn('Fox prototype unavailable',e)}}rigEnabled=true;if(shadowGen)for(let rig of heroRigs.values()){rig.mesh.receiveShadows=true;shadowGen.addShadowCaster(rig.mesh,false)}
+ const first=heroRigs.values().next().value;first.mesh.setEnabled(true);await rigMaterial.forceCompilationAsync(first.mesh);first.hide();try{fox=await loadAnimatedFox(B,scene)}catch(e){console.warn('Animated fox unavailable',e);fox=makeFoxPrototype(B,scene)}rigEnabled=true;if(shadowGen)for(let rig of heroRigs.values()){rig.mesh.receiveShadows=true;shadowGen.addShadowCaster(rig.mesh,false)}
  }catch(e){console.warn('Rig cache fallback',e);for(let r of heroRigs.values())r.dispose();heroRigs.clear();rigEnabled=false}}
  function disableRigs(){fox?.hide();referenceHero?.hide();roninGLB?.hide();rigEnabled=false;rigTriangles=0;for(let r of heroRigs.values()){if(shadowGen)shadowGen.removeShadowCaster(r.mesh,false);r.hide()}}
  function updateRigs(list,time){referenceHero?.hide();if(!rigEnabled){roninGLB?.hide();return;}let roninSeen=false;let seen=new Set();rigTriangles=0;for(let h of list||[]){if(roninGLB&&h.id===1){roninSeen=true;roninGLB.update(h);rigTriangles+=roninGLB.triangles;continue}if(referenceHero&&h.player){referenceHero.update(h,time);rigTriangles+=4898;continue}let r=heroRigs.get(h.id);if(!r)continue;r.update(h,time);seen.add(h.id);rigTriangles+=r.triangles}if(!roninSeen)roninGLB?.hide();for(let [id,r] of heroRigs)if(!seen.has(id))r.hide()}
