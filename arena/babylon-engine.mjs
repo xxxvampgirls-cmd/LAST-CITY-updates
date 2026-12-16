@@ -183,7 +183,10 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
        if(!merged)continue;merged.name=key+' shell '+id;merged.parent=model.root
      }
      model.parts=[];
-     if(!base)fortTemplates.set(team,model);
+     if(!base){
+       model.bindPose=new Map(model.root.getDescendants().map(n=>[n,[n.position.clone(),n.rotation.clone(),n.scaling.clone()]]));
+       fortTemplates.set(team,model)
+     }
      return model
    }
    const root=new B.TransformNode(key,scene),nodes=new Map([[src.root,root]]);
@@ -191,7 +194,8 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
      const unique=o===src.gem||o===src.label;
      const n=unique?o.clone(key+o.name,parent,true):o instanceof B.Mesh?o.createInstance(key+o.name):new B.TransformNode(key+o.name,scene);
      nodes.set(o,n);n.parent=parent;
-     n.position.copyFrom(o.position);n.rotation.copyFrom(o.rotation);n.scaling.copyFrom(o.scaling);
+     const [position,rotation,scaling]=src.bindPose.get(o);
+     n.position.copyFrom(position);n.rotation.copyFrom(rotation);n.scaling.copyFrom(scaling);
      if(o.rotationQuaternion)n.rotationQuaternion=o.rotationQuaternion.clone();
      if(unique)n.material=o.material.clone(key+o.name);
      for(const child of o.getChildren())copy(child,n);
@@ -206,7 +210,32 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
      flashes:src.flashes.map(get),lt,label,lastLevel:0,parts:[],
      upgrades:src.upgrades.map(({group,l})=>({group:get(group),l})),banners:src.banners.map(get)}
  }
- function updateTowerKit(poses,t){let seen=new Set(),out=[];for(let p of poses){let m=/^(tower|base):(\d):1(?:[:]|$)/.exec(p.key);if(!m){out.push(p);continue}let key=m[1]+':'+m[2]+':'+p.x+':'+p.y,model=towerModels.get(key);if(!model){model=makeFort(key,Number(m[2]),m[1]==='base');towerModels.set(key,model);for(let u of model.upgrades)u.group.setEnabled(false);model.label.setEnabled(false);for(let mesh of model.root.getChildMeshes()){mesh.isPickable=false;if(shadowGen){mesh.receiveShadows=true;shadowGen.addShadowCaster(mesh,false)}}}seen.add(key);model.root.setEnabled(true);model.root.position.set(p.x,classic.height(p.x,p.y),p.y);for(const u of model.upgrades)u.group.setEnabled(u.l<=(p.tier||1));model.gem.rotation.y=t;let hp=Math.max(0,Math.min(1,p.hp??1));
+ function breakFort(model,age){
+   if(!model.debris){
+     model.gem.setEnabled(false);model.label.setEnabled(false);
+     for(const f of model.flashes)f.setEnabled(false);
+     const parts=model.root.getChildMeshes().filter(o=>o.isEnabled());
+     model.debris=parts.map((o,i)=>({o,p:o.position.clone(),r:o.rotation.clone(),angle:i*2.39996,delay:(i%6)*.044}));
+   }
+   const k=model.base?1.45:1;
+   for(const {o,p,r,angle,delay} of model.debris){
+     const u=Math.min(1,Math.max(0,age/k-delay));
+     const d=k*24*u*(1+.28*Math.sin(angle));
+     o.position.set(p.x+d*Math.cos(angle),p.y+32*k*4*u*(1-u)-u*u*(Math.abs(p.y)+85*k),p.z+d*Math.sin(angle));
+     o.rotation.set(r.x+u*Math.cos(angle),r.y+u*.55,r.z+u*Math.sin(angle));
+   }
+ }
+ function updateTowerKit(poses,t){let seen=new Set(),out=[];for(let p of poses){let m=/^(tower|base):(\d):1(?:[:]|$)/.exec(p.key);if(!m){
+   const broken=/^(tower|base):(\d):0/.exec(p.key);
+   if(broken&&p.destroyedAt){
+     const key=broken[1]+':'+broken[2]+':'+p.x+':'+p.y,model=towerModels.get(key);
+     const age=(performance.now()-p.destroyedAt)/1000;
+     if(model&&age<(model.base?1.8:1.23)){
+       seen.add(key);model.root.setEnabled(true);breakFort(model,age);
+       if(age<.6)continue
+     }
+   }
+   out.push(p);continue}let key=m[1]+':'+m[2]+':'+p.x+':'+p.y,model=towerModels.get(key);if(!model){model=makeFort(key,Number(m[2]),m[1]==='base');towerModels.set(key,model);for(let u of model.upgrades)u.group.setEnabled(false);model.label.setEnabled(false);for(let mesh of model.root.getChildMeshes()){mesh.isPickable=false;if(shadowGen){mesh.receiveShadows=true;shadowGen.addShadowCaster(mesh,false)}}}seen.add(key);model.root.setEnabled(true);model.root.position.set(p.x,classic.height(p.x,p.y),p.y);for(const u of model.upgrades)u.group.setEnabled(u.l<=(p.tier||1));model.gem.rotation.y=t;let hp=Math.max(0,Math.min(1,p.hp??1));
  for(let i=0;i<model.banners.length;i++)model.banners[i].setEnabled(hp>(i%2?.22:.4));let c=hp>.5?B.Color3.Lerp(new B.Color3(1,.65,.08),new B.Color3(.12,.85,1),(hp-.5)*2):B.Color3.Lerp(new B.Color3(1,.05,.03),new B.Color3(1,.65,.08),hp*2);model.crystal.diffuseColor=c;model.crystal.emissiveColor=c.scale(hp<.28?.75+.25*Math.sin(t*10):.65);for(let banner of model.banners)banner.rotation.y=Math.sin(t*3)*.13;model.energy.emissiveColor=model.energy.diffuseColor.scale(.65+.25*Math.sin(t*3));if(!model.base){const yaw=Math.PI/2-(p.angle||0);
  model.pivot.rotation.y=yaw;model.lastFrame=t;
  const tier=p.tier||1;
@@ -250,7 +279,7 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
   await scene.whenReadyAsync();
   progress(97,'Буферы подготовлены');await tick();last=0;frame=0;samples=[];p95=p99=fps1low=0;avg=mobile?22:16.7;
  }
- return {name:'Babylon.js',mobile,legacyUnits:true,cachedUnits:true,get riggedHeroes(){return rigEnabled},height:classic.height,disableRigs,prepare,render,info(){return {engine:'Babylon.js '+B.Engine.Version,api:engine.isWebGPU?'WebGPU':'WebGL',riggedHeroes:rigEnabled?heroRigs.size:0,rigTriangles,roninAction:roninGLB?.action,drawCalls:calls,meanFPS,resolution:canvas.width+'×'+canvas.height,animations:scene.animatables.length,foxAction:fox?.action,foxClips:fox?.clips?.size,foxVisible:fox?.root.isEnabled(),roninMetrics:roninGLB?.metrics,fps:Math.round(1000/avg),scale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),mobile,shadows:!!shadowGen&&scene.shadowsEnabled,art:paint?'hand-painted':studio?'studio':'classic',referenceStatus,surfaceTextures:paint?.textureCount||studio?.textureCount||0,terrainSource,waterCount,worldBatches,worldInstances,sceneryGLB:sceneryLibrary.size,sceneryPlaced,sceneryErrors:sceneryFailures.size,...(classic.info().worldInstances?classic.info():{}),particles:atmosphere.count(),bloom:!!post?.bloomEnabled,p95:Math.round(p95*10)/10,p99:Math.round(p99*10)/10,fps1low:Math.round(fps1low),samples:samples.length,cpu:Math.round(cpu*10)/10,gpuMs:instrumentation?Math.round(instrumentation.gpuFrameTimeCounter.average/1e5)/10:null,frameMs:Math.round(avg*10)/10,activeMeshes:scene.getActiveMeshes().length,quality:high?'high':fast?'performance':'balanced',activeIndices:scene.getActiveIndices(),cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){clearWorld();for(const a of sceneryLibrary.values())a.dispose();sceneryLibrary.clear();poses.clear();activePoses.clear();for(let r of heroRigs.values())r.dispose();heroRigs.clear();instrumentation?.dispose();atmosphere.dispose();fox?.dispose();referenceHero?.dispose();roninGLB?.dispose();armorTex.dispose();paint?.dispose();studio?.dispose();post?.dispose();shadowGen?.dispose();scene.dispose();engine.dispose()}};
+ return {name:'Babylon.js',mobile,legacyUnits:true,cachedUnits:true,get riggedHeroes(){return rigEnabled},height:classic.height,disableRigs,prepare,render,info(){return {engine:'Babylon.js '+B.Engine.Version,api:engine.isWebGPU?'WebGPU':'WebGL',riggedHeroes:rigEnabled?heroRigs.size:0,rigTriangles,roninAction:roninGLB?.action,renderedFrames:frame,drawCalls:calls,meanFPS,resolution:canvas.width+'×'+canvas.height,animations:scene.animatables.length,foxAction:fox?.action,foxClips:fox?.clips?.size,foxVisible:fox?.root.isEnabled(),roninMetrics:roninGLB?.metrics,fps:Math.round(1000/avg),scale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),mobile,shadows:!!shadowGen&&scene.shadowsEnabled,art:paint?'hand-painted':studio?'studio':'classic',referenceStatus,surfaceTextures:paint?.textureCount||studio?.textureCount||0,terrainSource,waterCount,worldBatches,worldInstances,sceneryGLB:sceneryLibrary.size,sceneryPlaced,sceneryErrors:sceneryFailures.size,...(classic.info().worldInstances?classic.info():{}),particles:atmosphere.count(),bloom:!!post?.bloomEnabled,p95:Math.round(p95*10)/10,p99:Math.round(p99*10)/10,fps1low:Math.round(fps1low),samples:samples.length,cpu:Math.round(cpu*10)/10,gpuMs:instrumentation?Math.round(instrumentation.gpuFrameTimeCounter.average/1e5)/10:null,frameMs:Math.round(avg*10)/10,activeMeshes:scene.getActiveMeshes().length,quality:high?'high':fast?'performance':'balanced',activeIndices:scene.getActiveIndices(),cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){clearWorld();for(const a of sceneryLibrary.values())a.dispose();sceneryLibrary.clear();poses.clear();activePoses.clear();for(let r of heroRigs.values())r.dispose();heroRigs.clear();instrumentation?.dispose();atmosphere.dispose();fox?.dispose();referenceHero?.dispose();roninGLB?.dispose();armorTex.dispose();paint?.dispose();studio?.dispose();post?.dispose();shadowGen?.dispose();scene.dispose();engine.dispose()}};
 }
 async function createAsync(canvas,allowGpu=true){
  const B=window.BABYLON,p=new URLSearchParams(location.search);if(allowGpu&&p.get('gpu')!=='0'&&B.WebGPUEngine&&await B.WebGPUEngine.IsSupportedAsync){let e;try{e=new B.WebGPUEngine(canvas,{antialias:false,adaptToDeviceRatio:false});await e.initAsync();return create(canvas,e)}catch(err){console.warn('WebGPU initialization failed',err);e?.dispose();const replacement=canvas.cloneNode();canvas.replaceWith(replacement);return create(replacement)}}

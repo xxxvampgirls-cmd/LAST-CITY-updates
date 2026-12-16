@@ -165,6 +165,7 @@ function guardianData(B) {
 export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,high=false}){
   const library=new Map(),failures=new Set(),pending=new Map();
   let valley=null,objects=[],materials=[],textures=[],batches=[],water=null,foam=null,disposed=false;
+  let lastHX=NaN,lastHY=NaN;
   let source='painted',worldInstances=0,lastX=NaN,lastY=NaN,lastWidth=NaN,lastHeight=NaN,lastCa=NaN,lastSa=NaN,lastPitch=NaN,lastWind=-1;
   const color=h=>B.Color3.FromHexString(h);
   const rgb=(r,g,b)=>new B.Color3(r,g,b);
@@ -385,6 +386,17 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       mesh.useVertexColors=!!info.data.colors;
       const matrices=new Float32Array(items.length*16);
       const batch={mesh,wind,matrices,items,shown:[],key,level:0};
+      if(['pine','sakura','maple','bamboo','house','shrine','castle','forge','gate','crag'].includes(key)){
+        const ghost=new B.Mesh('canopy fade '+key,scene);
+        mesh.geometry.applyToMesh(ghost);
+        ghost.isPickable=false;ghost.alwaysSelectAsActiveMesh=true;
+        const translucent=mesh.material.clone('screened '+key);
+        translucent.alpha=.24;translucent.transparencyMode=B.Material.MATERIAL_ALPHABLEND;
+        materials.push(translucent);objects.push(ghost);ghost.material=translucent;
+        batch.faded=new Float32Array(items.length*16);
+        ghost.thinInstanceSetBuffer('matrix',batch.faded,16,false);
+        ghost.setEnabled(false);batch.ghost=ghost
+      }
       const asset=indicesByKind.get(key);
       if(asset&&asset.vertices===mesh.getTotalVertices()&&asset.indices===mesh.getTotalIndices()){
         batch.lods=[info.data.indices,...asset.levels];
@@ -428,19 +440,31 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     if(water)water.vOffset=-t*.086;
     if(foam)foam.vOffset=-t*.85;
     const width=v.cw/v.scale,height=v.ch/v.scale,cx=v.cam.x,cy=v.cam.y;
-    const visible=!(Math.abs(cx-lastX)<18&&Math.abs(cy-lastY)<18&&Math.abs(width-lastWidth)<22&&Math.abs(height-lastHeight)<22&&v.ca===lastCa&&v.sa===lastSa&&v.sin===lastPitch);
+    const hx=v.player?.x||0,hy=v.player?.y||0;
+    const visible=!(Math.abs(hx-lastHX)<9&&Math.abs(hy-lastHY)<9&&Math.abs(cx-lastX)<18&&Math.abs(cy-lastY)<18&&Math.abs(width-lastWidth)<22&&Math.abs(height-lastHeight)<22&&v.ca===lastCa&&v.sa===lastSa&&v.sin===lastPitch);
     const tick=Math.floor(t*(mobile?12:18)),wind=tick!==lastWind&&!fast;
     if(!visible&&!wind)return;
     const s=v.sin||.65,c=v.cos||.74;
     for(const b of batches){
       if(!visible&&(!wind||!b.wind))continue;
       if(visible){
-        b.shown.length=0;
+        b.shown.length=0;let ghosts=0;
         for(const a of b.items){
           const x=a.x-cx,y=a.y-cy,margin=Math.max(a.r*1.6,62)+58;
           if(Math.abs(x*v.ca+y*v.sa)>width*.5+margin)continue;
           if(Math.abs((x*v.sa-y*v.ca)*s)>height*.57+margin+a.height*c)continue;
+          if(b.ghost&&a.height>32&&width<valley.S){
+            const dx=a.x-hx,dy=a.y-hy;
+            const front=dy*v.ca-dx*v.sa;
+            if(front>0&&front*s<(a.height-14)*c+8&&Math.abs(dx*v.ca+dy*v.sa)<a.r*.88+10){
+              b.faded.set(a.matrix,ghosts++*16);continue
+            }
+          }
           b.shown.push(a);
+        }
+        if(b.ghost){
+          b.ghost.setEnabled(ghosts>0);b.ghost.thinInstanceCount=ghosts;
+          if(ghosts)b.ghost.thinInstanceBufferUpdated('matrix')
         }
       }
       const count=b.shown.length;
@@ -464,7 +488,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       }
       b.mesh.thinInstanceBufferUpdated('matrix');
     }
-    if(visible){lastX=cx;lastY=cy;lastWidth=width;lastHeight=height;lastCa=v.ca;lastSa=v.sa;lastPitch=v.sin}
+    if(visible){lastX=cx;lastY=cy;lastHX=hx;lastHY=hy;lastWidth=width;lastHeight=height;lastCa=v.ca;lastSa=v.sa;lastPitch=v.sin}
     lastWind=tick;
   }
   return {prepare,setup,update,clear,height:(x,y)=>valley?.height(x,y)||0,
