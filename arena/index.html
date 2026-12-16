@@ -319,16 +319,15 @@ for(let z of towers){if(!alive(z))continue;let q=near(z,combatLists().m[1-z.team
  }
 }
 for(const z of camps){if(!alive(z))continue;
- z.home??={x:z.x,y:z.y};
- const ranged=z.type==='red', reach=ranged?135:38;
- if(!alive(z.attacker)||z.agg<=time||D(z.home,z.attacker)>220){
- z.attacker=heroes.filter(h=>alive(h)&&D(z.home,h)<105&&lineClear(z,h)).sort((a,b)=>D(z,a)-D(z,b))[0]||null;
- }
- const q=z.attacker;
- if(q&&alive(q)&&D(z.home,q)<220){z.agg=time+1;z.angle=Math.atan2(q.y-z.y,q.x-z.x);
- if(D(z,q)>reach){let d=Math.min(D(z,q)-reach,dt*(ranged?42:85)),p={x:z.x+Math.cos(z.angle)*d,y:z.y+Math.sin(z.angle)*d};if(free(p.x,p.y,12)){z.x=p.x;z.y=p.y}}
- if(D(z,q)<=reach+5)attack(z,q,ranged?18:z.type==='blue'?22:14);
- }else{z.agg=0;let d=D(z,z.home);if(d>1){let k=Math.min(1,dt*90/d),p={x:z.x+(z.home.x-z.x)*k,y:z.y+(z.home.y-z.y)*k};if(free(p.x,p.y,12)){z.x=p.x;z.y=p.y}}}
+ z.home??={x:z.x,y:z.y};const territory=105,ranged=z.type==='red',reach=ranged?90:38;
+ const move=(goal,speed)=>{const d=D(z,goal);if(d<1)return false;const k=Math.min(1,dt*speed/d),p={x:z.x+(goal.x-z.x)*k,y:z.y+(goal.y-z.y)*k};if(D(z.home,p)>territory||!free(p.x,p.y,12))return false;z.angle=Math.atan2(p.y-z.y,p.x-z.x);z.x=p.x;z.y=p.y;return true};
+ if(!alive(z.attacker)||D(z.home,z.attacker)>territory){z.attacker=null;z.agg=0;}
+ if(!z.attacker&&!z.returning)z.attacker=heroes.filter(h=>alive(h)&&D(z.home,h)<territory&&lineClear(z,h)).sort((a,b)=>D(z,a)-D(z,b))[0]||null;
+ const q=z.attacker;z.monsterAction='Idle';
+ if(q&&alive(q)&&D(z.home,q)<=territory){z.agg=time+1;z.angle=Math.atan2(q.y-z.y,q.x-z.x);if(D(z,q)>reach){if(move(q,ranged?42:85))z.monsterAction='Run';}else{attack(z,q,ranged?18:z.type==='blue'?22:14);z.monsterAction='Attack';}}
+ else if(D(z,z.home)>3){z.returning=true;if(move(z.home,65))z.monsterAction='Walk';}
+ else{z.returning=false;z.agg=0;}
+ if(z.flash>time)z.monsterAction='HitReaction';
 }
 for(let z of bosses){if(alive(z)&&z.agg>time&&alive(z.attacker)&&D(z,z.attacker)<145){attack(z,z.attacker,z.kind==='lord'?38:z.kind==='guardian'?24:12);if(z.kind!=='camp'&&!z.warning&&(z.phaseCd||0)<time){
  const lord=z.kind==='lord',enraged=z.hp<z.max*.45;
