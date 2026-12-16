@@ -1,14 +1,14 @@
 function motion(h,name,duration){
-  if(h.spec?.name!=='Ронин')return;
+  if(h.spec?.name!==window.classicLead)return;
   h.motion=name;h.motionId=(h.motionId||0)+1;
-  h.duration=duration;h.motionUntil=time+duration;h.guardUntil=time+3;
+  h.duration=duration;h.motionUntil=time+duration;h.guardUntil=time+6;
 }
 function classicPose(h){
   return {time:renderClock,dead:!alive(h),guard:h.guardUntil>time,evolved:h.lv>=12||h===player&&heroLevel(h.i)>=100,
     motion:h.motionUntil>time?h.motion:null,motionId:h.motionId,duration:h.duration||1,left:Math.max(0,(h.motionUntil||0)-time)};
 }
 function classicCommand(id){
-  if(!cameraInputAllowed()||!alive(player)||player.spec.name!=='Ронин'||player.dashMotion?.end>time)return;
+  if(!cameraInputAllowed()||!alive(player)||player.spec.name!==window.classicLead||player.dashMotion?.end>time)return;
   const h=player;
   if(h.cd>time)return;
   if(id==='block'&&!(h.blockCD>time)){
@@ -24,7 +24,7 @@ function classicCommand(id){
     if(!b||D(h,b)>h.spec.range+28||!lineClear(h,b))return say('Подойди к цели');
     h.heavyCD=time+6;h.cd=time+.95;h.angle=Math.atan2(b.y-h.y,b.x-h.x);
     motion(h,'JumpAttack',.95);
-    pendingHits.push({a:h,b,amount:damageForPlayer()*2,at:time+.487,range:h.spec.range+32});
+    pendingHits.push({a:h,b,crescent:window.axeNinja,amount:damageForPlayer()*2,at:time+(window.axeNinja?.76:.487),range:h.spec.range+32});
   }
 }
 window.addEventListener('keydown',e=>{
@@ -53,6 +53,7 @@ setInterval(()=>{
 },630);
 
 function updateStance(h,manual){
+  if(window.axeNinja)return;
   if(h.motionUntil>time){
     if(manual&&['DrawSword','SheatheSword','ReturnToGuard'].includes(h.motion))h.motionUntil=time;
     if(/^Attack|SpinAttack|Block|JumpAttack/.test(h.motion))h.drawn=true;
@@ -61,10 +62,10 @@ function updateStance(h,manual){
   }
   if(manual||h.walk>time||h.nextScan>time)return;
   h.nextScan=time+.2;
-  const threat=near(h,combatLists().legal[1-h.team],205,visibleTarget);
+  const threat=near(h,combatLists().legal[1-h.team],h.drawn?205:Math.min(115,h.spec.range+40),visibleTarget);
   if(threat){
     if(!h.drawn){motion(h,'DrawSword',.74);h.drawn=true}
-    h.guardUntil=time+3
+    h.guardUntil=time+6
   }else if(h.drawn&&h.guardUntil<time){
     h.drawn=false;motion(h,'SheatheSword',.9);h.guardUntil=0
   }
