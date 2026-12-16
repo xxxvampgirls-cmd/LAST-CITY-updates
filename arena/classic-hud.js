@@ -235,7 +235,7 @@
       const face=el('lcFace');
       face.alt=player.name;
       face.classList.toggle('concept',player.name!==window.classicLead);
-      face.src=player.name===window.classicLead?'classic-portrait.png?v=136':window.LC_ART?.[String(selected)] || 'classic-portrait.png?v=136';
+      face.src=player.name===window.classicLead?(window.axeNinja?'classic-ninja.png':'classic-portrait.png?v=136'):window.LC_ART?.[String(selected)] || 'classic-portrait.png?v=136';
     }
     const hp=clamp(player.hp/player.max,0,1), meter=el('lcHealth');
     meter.style.setProperty('--life',hp*100+'%');

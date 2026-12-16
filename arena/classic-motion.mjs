@@ -8,14 +8,6 @@ export function loadLibrary(){
   return {clips:JSON.parse(new TextDecoder().decode(new Uint8Array(data,4,n))),data:new Int16Array(data,4+n)};
  }).catch(e=>{library=null;throw e});
 }
-// Normalize authored -Z assets before sampling joint centres and weights.
-export function faceForward(B,a,file){
- if(!['voron','syndicate','krayn','magnific_image-to-3d_lJQ0Xsfgv9','magnific_image-to-3d_WD4HkERcXe'].includes(file))return;
- for(const m of a.meshes)if(m.getTotalVertices()){
-  m.bakeTransformIntoVertices(B.Matrix.RotationY(Math.PI));
-  m.refreshBoundingInfo();
- }
-}
 export function bindCast(B,scene,a,min,max,{clips,data},file){
  const rigs=autoHeroSkin(a,min,max,B,scene,file);
  for(const {sk} of rigs)a.skeletons.push(sk);
