@@ -1,0 +1,36 @@
+name: Monster GLB audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'arena/magnific_image-to-3d_*.glb'
+      - 'arena/LAST_CITY*.zip'
+      - 'arena/tools/audit_monster_glb.py'
+      - '.github/workflows/monster-glb-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Inspect binary assets
+        run: python3 arena/tools/audit_monster_glb.py > monster-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: monster-glb-audit
+          path: monster-audit.json
+      - name: Validate inventory
+        run: |
+          python3 - <<'PY'
+          import json
+          d=json.load(open('monster-audit.json'))
+          originals={k:v for k,v in d.items() if k.startswith('magnific_image-to-3d_') and k.endswith('.glb')}
+          print('Original models:',len(originals))
+          for k,v in d.items():
+              print(k, 'ERROR: '+v['error'] if 'error' in v else f"skins={v['skins']} animations={len(v['animations'])}")
+          assert len(originals)==11, 'Expected 11 originals'
+          assert not any('error' in v for v in d.values()), 'Binary audit errors'
+          PY
