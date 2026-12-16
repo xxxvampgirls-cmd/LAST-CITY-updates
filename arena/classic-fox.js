@@ -8,10 +8,10 @@ function freePetAI(h,p,dt){
    p.goal=goal;
  };
  const beside=()=>nearestFree({x:origin.x-38*Math.cos(h.angle+.72),y:origin.y-38*Math.sin(h.angle+.72)});
- if(!Number.isFinite(dist)||(!home&&(dist>520||p.stuck>3))){
-   const q=beside();
+ if(!Number.isFinite(dist)||(!home&&dist>520)||p.stuck>3){
+   const q=home?nearestFree(origin):beside();
    for(const a of [p,q])if(Number.isFinite(a.x+a.y))fx.push({a:{x:a.x,y:a.y},radius:39,col:'#8debf5',life:.52,max:.52});
-   p.x=q.x;p.y=q.y;p.stuck=0;p.check=null;p.summonTime=time;p.bite=null;p.teleports=(p.teleports||0)+1;
+   p.x=q.x;p.y=q.y;p.stuck=0;p.check=null;p.summonTime=time;p.navPath=null;p.bite=null;p.teleports=(p.teleports||0)+1;
    set('return');p.think=0;
  }
  if(home){

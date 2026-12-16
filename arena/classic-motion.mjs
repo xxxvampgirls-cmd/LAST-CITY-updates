@@ -41,13 +41,13 @@ export function bindCast(B,scene,a,min,max,{clips,data}){
 }
 const profiles={
  2:['Punch_Cross','Punch_Jab','OverhandThrow','Kick'],
- 3:['Sword_Attack_Standing','Punch_Jab','Sword_Heavy_A','Kick'],
+ 3:['Bow_Shoot','Bow_Shoot','Bow_Shoot','OverhandThrow'],
  4:['Spell_Simple_Shoot','Spell_Double_Shoot_Loop','OverhandThrow','Spell_Double_Enter'],
  5:['Sword_Heavy_A','Sword_Attack_Standing','OverhandThrow','Sword_Heavy_A'],
  6:['Sword_Attack_Standing','Punch_Jab','Kick','Sword_Heavy_A'],
- 7:['Spell_Double_Shoot_Loop','Spell_Simple_Shoot','OverhandThrow','Spell_Double_Enter'],
+ 7:['Punch_Jab','Punch_Cross','Kick','Spell_Double_Enter'],
  8:['Pistol_Shoot','Pistol_Shoot','Pistol_Shoot','OverhandThrow'],
- 9:['Punch_Cross','OverhandThrow','Punch_Jab','Punch_Cross']
+ 9:['Spell_Double_Shoot_Loop','Spell_Simple_Shoot','OverhandThrow','Spell_Double_Enter']
 };
 // Normalized peak reach from tests/contact.py. Ranged releases keep gameplay timing.
 const reach={Punch_Cross:.30,Punch_Jab:.231,Kick:.485,Sword_Attack_Standing:.283,Sword_Heavy_A:.773,OverhandThrow:.8};
@@ -56,7 +56,7 @@ export function impactDelay(a){
  return reach[clip]*a.period||null;
 }
 export function playCast(u,h,t){
- const heavy=[2,5,9].includes(h.id),profile=profiles[h.id];
+ const heavy=[2,5,7,9].includes(h.id),profile=profiles[h.id];
  const dt=Math.max(0,Math.min(.1,t-(u.time??t)));
  const d=Math.hypot(h.x-(u.x??h.x),h.y-(u.y??h.y));
  u.x=h.x;u.y=h.y;u.time=t;

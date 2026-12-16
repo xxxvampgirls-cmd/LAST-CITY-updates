@@ -32,6 +32,32 @@ const server=require('http').createServer((req,res)=>{
   console.log(id,result);
   await p.screenshot({path:'cast-'+id+'.jpg'});
   assert.equal(result.first.filter(r=>r[2]===17).length,8);
+  if(!touch){
+   const hits=await p.evaluate(async()=>{
+    const scene=BABYLON.EngineStore.LastCreatedScene;
+    const cast=heroes.filter(h=>h.team*5+h.i>=2);
+    const x=player.x,y=player.y;
+    for(const [j,h] of cast.entries()){
+     h.x=x+(j%4-1.5)*35;h.y=y+(j<4?-28:28);h.cd=0;h.castUntil=0;
+    }
+    for(const [j,h] of cast.entries())attack(h,cast[(j+4)%8],1);
+    const seen=new Map(),until=performance.now()+520;
+    while(performance.now()<until){
+     await new Promise(requestAnimationFrame);
+     for(const h of cast){
+      const id=h.team*5+h.i,r=scene.getTransformNodeByName('custom-hero-'+id);
+      const sk=r.getChildMeshes().find(m=>m.skeleton).skeleton;
+      const g=scene.animationGroups.find(g=>g.isStarted&&g.targetedAnimations[0]?.target===sk.bones[0]&&!/Idle|Walk|Jog|Sprint|Hit/.test(g.name));
+      if(g&&r.isEnabled()&&sk.bones.some(b=>Math.abs(b.rotationQuaternion.w)<.998))seen.set(id,g.name);
+     }
+    }
+    return [...seen]
+   });
+   console.log('combat',hits);
+   assert.equal(hits.length,8);
+   assert.equal(new Map(hits).get(3),'Bow_Shoot');
+   assert.equal(new Map(hits).get(8),'Pistol_Shoot');
+  }
   assert.deepEqual(errors,[]);
   await p.close();
  }
