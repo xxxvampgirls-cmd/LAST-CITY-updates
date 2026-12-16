@@ -35,6 +35,16 @@
   quality.innerHTML = 'Качество <select id="classicQuality"><option>Low</option><option>Medium</option><option>High</option><option>Ultra</option></select>';
   toolbar.insertBefore(quality, el('resumeMenu'));
   const select = el('classicQuality');
+  const rate=document.createElement('select');
+  rate.id='frameRate';rate.title='Лимит FPS';
+  const rates=[[30,'ECO 30'],[60,'Balanced 60'],[90,'Performance 90'],[120,'Ultra Performance 120'],[144,'144 FPS'],[0,'Unlimited']];
+  for(const [f,label] of rates)rate.add(new Option(label,f));
+  quality.append(rate);
+  rate.value=matchMedia('(pointer:coarse)').matches||navigator.hardwareConcurrency<6?'60':'120';
+  try{const r=localStorage.getItem('classic.fps');if(rates.some(([f])=>String(f)===r))rate.value=r}catch{}
+  rate.onchange=()=>{try{localStorage.setItem('classic.fps',rate.value)}catch{}};
+  const foxStatus=document.createElement('span');
+  foxStatus.id='foxStatus';el('lcName').after(foxStatus);
   const storageKey = 'last-city.classic.quality';
   let saved;
   try { saved = localStorage.getItem(storageKey); } catch {}
@@ -72,6 +82,12 @@
   shop.style.setProperty('--glyph', icon('shop'));
   shop.innerHTML = '<span id="lcGold"></span>';
   const skills = stage.querySelector('.skills');
+  const compass=document.createElement('button'),flip=document.createElement('button');
+  compass.id='lcCompass';flip.id='lcFlip';flip.textContent='180°';
+  compass.title='Исходный ракурс';flip.title='Развернуть камеру';
+  compass.onclick=()=>{orbit+=Math.atan2(Math.sin(homeYaw-orbit),Math.cos(homeYaw-orbit));tiltGoal=0;returnCamera()};
+  flip.onclick=()=>orbit+=Math.PI;
+  hud.append(compass,flip);
   const commands = {
     hit:['Атака','Space','cd',.72], dash:['Рывок','Q','dash',5],
     ult:['Ульта','R','ult',16], pet:['Спутник','E','petCd',8],
@@ -177,6 +193,10 @@
     for (const p of heroes) if (p!==player && alive(p) && (p.team===side || visibleTarget(p))) {
       mark(brush,p,.021,team[p.team],'#102734');
     }
+    const c=pv.cam||cam;
+    brush.save();brush.translate(c.x,c.y);brush.rotate(yaw);
+    brush.strokeStyle='#fff0b2';brush.lineWidth=S*.009;brush.beginPath();
+    brush.moveTo(-S*.06,-S*.085);brush.lineTo(0,-S*.16);brush.lineTo(S*.06,-S*.085);brush.stroke();brush.restore();
     if (alive(player)) {
       mark(brush,player,.037,'#fff7d2','#251b17');
       brush.save();brush.translate(player.x,player.y);brush.rotate(player.angle||0);
@@ -242,8 +262,11 @@
         if(button.textContent!==text)button.textContent=text;
       }
     }
+    compass.textContent='↥ '+((Math.round(yaw*180/Math.PI)%360+360)%360)+'°';
+    const state=({home:'к базе',hunt:'охота',guard:'охрана',follow:'отряд',return:'рядом',explore:'поиск',sit:'сидит',look:'дозор',sleep:'спит',sniff:'след',bite:'атака',rebound:'отскок'})[pet.state]||'рядом';
+    put('foxStatus',pet.summoned&&player.spec.name==='Ронин'?'◆ '+state:'');
     paintMap();
   }
-  window.classicHUD={tick,get quality(){return select.value;}};
+  window.classicHUD={tick,get limit(){return Number(rate.value)},get quality(){return select.value;}};
 })();
 

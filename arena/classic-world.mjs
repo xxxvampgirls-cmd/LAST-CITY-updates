@@ -1,4 +1,4 @@
-import { makeValley, paintValley } from './classic-terrain.mjs?v=136';
+import { makeValley, paintValley } from './classic-terrain.mjs?v=137';
 
 // Only existing Classic asset paths. Reuse the original vertex pigments and static geometry.
 const KIT={
@@ -31,10 +31,10 @@ function layoutWorld(w,valley) {
     mirror('castle',-45,-45,98,212,-Math.PI/4);
     mirror('shrine',lim,-40,69,123,Math.PI);
     mirror('shrine',-40,lim,69,123,Math.PI/2);
-    for(let i=0;i<3;i++){
+    for(let i=0;i<8;i++){
       const t=lim+131+i*91;
-      mirror(i===1?'forge':'house',t,-48,38,62,Math.PI);
-      mirror(i===1?'forge':'house',-48,t,38,62,Math.PI/2);
+      mirror(i===1?'forge':'house',t,-66-16*(i%2),34+i%3*4,54+i%3*9,Math.PI+i%2*.22);
+      mirror(i===1?'forge':'house',-64-14*(i%3),t,34+i%3*4,58+i%2*14,Math.PI/2-i%2*.2);
       mirror('wall',t,-1,35,18,0);
       mirror('wall',-1,t,35,18,Math.PI/2);
     }
@@ -58,9 +58,9 @@ function layoutWorld(w,valley) {
     // Exposed outcrops are the only collision props permitted in the shallows.
     const type=Math.abs(valley.bank(z.x,z.y))<r+36?4:Math.floor(i/2)%8;
     if(type===0)place('shrine',1.04,2.6,Math.PI*.25);
-    else if(type===1)place('house',1.02,1.88,-Math.PI*.25);
+    else if(type===1)place('pine',1.16,2.6,-Math.PI*.25);
     else if(type===2)place('ruin',1.05,1.55,Math.PI*.25);
-    else if(type===3)place('forge',1.04,1.86,Math.PI*.5);
+    else if(type===3)place('bamboo',1,2.65,Math.PI*.5);
     else if(type===4)place('crag',1.12,2.3,1.3);
     else {
       place('crag',.97,1,.47);
@@ -71,6 +71,10 @@ function layoutWorld(w,valley) {
       put(names[type],z.x+r*.72*s,z.y-r*.67*s,r*.72,r*1.88,i*.81);
     }
     if(type===4)continue;
+    if(type!==0&&type!==2)for(let k=0;k<4;k++){
+      const a=k*1.571+i*.46;
+      put(['bamboo','pine','sakura','maple'][(k+Math.floor(i/2))%4],z.x+Math.cos(a)*r*.86,z.y+Math.sin(a)*r*.86,r*.61,r*(1.35+.6*rand()),a);
+    }
     for(let j=0;j<4;j++){
       const a=j*1.6+i;
       put(j===0?'flower':'grass',z.x+Math.cos(a)*r,z.y+Math.sin(a)*r,7+rand()*5,6+rand()*6,a);
@@ -89,7 +93,7 @@ function layoutWorld(w,valley) {
     const big=o.kind!=='camp',r=big?88:48;
     for(let j=0;j<4;j++){
       const a=j*Math.PI/2+Math.PI/4,x=o.x+r*Math.cos(a),y=o.y+r*Math.sin(a);
-      put(big&&j%2?'guardian':'lantern',x,y,big?11:8,big?34:22,a+Math.PI/2);
+      put(big&&j%2?'guardian':({blue:'jade',gold:'crag',xp:'bamboo',red:'amethyst'}[o.type]||'lantern'),x,y,big?11:8,big?34:22,a+Math.PI/2);
     }
     if(big)for(let j=0;j<12;j++){
       const a=j*TAU/12;
@@ -104,26 +108,14 @@ function layoutWorld(w,valley) {
       if(clear(x,y,7))put('lantern',x,y,7,23,p.dir);
     }
   }
-  for(const p of w.paths)for(let i=1;i<p.length;i++){
-    const a=p[i-1],dx=p[i].x-a.x,dy=p[i].y-a.y,L=Math.hypot(dx,dy);
-    const count=Math.round(L/167);
-    for(let j=0;j<count;j++){
-      const u=(j+.5)/count;
-      for(const s of [-1,1]){
-        const x=a.x+dx*u+dy/L*s*65,y=a.y+dy*u-dx/L*s*65;
-        if(x>0&&y>0&&x<S&&y<S&&clear(x,y,11)&&Math.abs(valley.bank(x,y))>67)
-          put('lantern',x,y,6.8,21,Math.atan2(dy,dx));
-      }
-    }
-  }
-
+  for(const o of w.lamps)put('lantern',o.x,o.y,7,23,0);
   // Border forest and mountain amphitheatre. No camera-distance mesh swaps.
   for(let edge=0;edge<4;edge++){
     const putEdge=(name,t,d,r,h,angle)=>put(name,[t,S+d,S-t,-d][edge],[ -d,t,S+d,S-t][edge],r,h,angle,{base:-4});
     for(let i=0;i<S/103;i++){
       const t=i*103,house=(edge%2===0?t>S-S*.1-350:t<S*.1+350);
-      putEdge('peak',t,212+rand()*107,113+rand()*55,173+rand()*148,rand()*TAU);
-      putEdge('crag',t+51,124+rand()*68,87+rand()*60,57+rand()*65,rand()*TAU);
+      if(i%5===1)putEdge('peak',t,300+rand()*70,140+rand()*64,120+rand()*145,rand()*TAU);
+      if(!house&&i%2===0)putEdge('crag',t+51,158+rand()*68,87+rand()*60,57+rand()*65,rand()*TAU);
       if(house)continue;
       const species=['pine','pine','sakura','maple','bamboo'];
       putEdge(species[i%5],t+21,28+rand()*34,34+rand()*20,65+rand()*35,rand()*TAU);
@@ -173,6 +165,7 @@ function guardianData(B) {
 export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,high=false}){
   const library=new Map(),failures=new Set(),pending=new Map();
   let valley=null,objects=[],materials=[],textures=[],batches=[],water=null,foam=null,disposed=false;
+  let lastHX=NaN,lastHY=NaN;
   let source='painted',worldInstances=0,lastX=NaN,lastY=NaN,lastWidth=NaN,lastHeight=NaN,lastCa=NaN,lastSa=NaN,lastPitch=NaN,lastWind=-1;
   const color=h=>B.Color3.FromHexString(h);
   const rgb=(r,g,b)=>new B.Color3(r,g,b);
@@ -243,12 +236,31 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     })();
     pending.set(key,task);return task;
   }
+  const indicesByKind=new Map();
+  let levelsReady;
+  async function prepareIndices(){
+    const response=await fetch('./classic/foliage-137.bin');
+    if(!response.ok)throw Error('foliage '+response.status);
+    const data=new Uint16Array(await response.arrayBuffer());
+    if(data[0]!==137||data[1]!==WIND.size)throw Error('foliage version');
+    let offset=2;
+    for(const name of WIND){
+      const vertices=data[offset++],indices=data[offset++],levels=[];
+      for(let i=0;i<3;i++){
+        const n=data[offset++],level=data.subarray(offset,offset+n);
+        if(n%3||level.length!==n||level.some(j=>j>=vertices))throw Error('invalid '+name);
+        levels.push(level);offset+=n;
+      }
+      indicesByKind.set(name,{vertices,indices,levels});
+    }
+  }
   async function prepare(w){
+    levelsReady??=prepareIndices().catch(e=>console.warn('Original foliage only',e));
     if(!B.SceneLoader.IsPluginForExtensionAvailable('.glb'))throw Error('Classic requires Babylon glTF loader');
     const queue=Object.keys(KIT).filter(k=>!library.has(k));
     // Limit simultaneous GLB decodes during startup on phones.
     async function worker(){while(queue.length&&!disposed)await loadAsset(queue.shift());}
-    await Promise.all(Array.from({length:mobile?4:6},()=>worker()));
+    await levelsReady;await Promise.all(Array.from({length:mobile?4:6},()=>worker()));
     if(!library.has('guardian'))library.set('guardian',pigment(guardianData(B),'guardian'));
   }
   function makeLand(w,layout){
@@ -291,6 +303,31 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     B.VertexData.ComputeNormals(verts,faces,vNormals);
     Object.assign(wall,{positions:verts,indices:faces,normals:vNormals});
     geometry('cutaway banks',wall,skirt).freezeWorldMatrix();
+  }
+  // Continuous foothills with staggered ridgelines. The low edge leaves room for the outer village.
+  function makeRidges(){
+    const S=valley.S,rand=seedGen(171),p=[],c=[],idx=[],normals=[];
+    const steps=90,rows=11;
+    for(let side=0;side<4;side++)for(let i=0;i<=steps;i++){
+      const t=i/steps,along=t*S;
+      const ridge=145+70*Math.sin(t*20+side)+28*Math.cos(t*51-side)+55*rand();
+      for(let j=0;j<=rows;j++){
+        const u=j/rows,depth=92+u*730,spread=along+(2*t-1)*depth+(i&&i<steps?rand()*22:0);
+        const k=p.length/3;
+        const h=-7+Math.max(0,Math.sin(Math.PI*u))*(ridge+u*70+25*Math.sin(i*.78+j*.9)+rand()*41);
+        const x=[spread,S+depth,S-spread,-depth][side],z=[-depth,spread,S+depth,S-spread][side];
+        p.push(x,h,z);
+        const snow=Math.max(0,Math.min(1,(h-237)/100)),b=.85+rand()*.16;
+        c.push((.19+u*.19+snow*.39)*b,(.32+u*.11+snow*.33)*b,(.29+u*.25+snow*.27)*b,1);
+        if(i&&j)idx.push(k-rows-2,k-1,k,k-rows-2,k,k-rows-1);
+      }
+    }
+    const data=new B.VertexData();
+    B.VertexData.ComputeNormals(p,idx,normals,{useRightHandedSystem:true});
+    if(normals[4]<0)for(let i=0;i<normals.length;i++)normals[i]*=-1;
+    Object.assign(data,{positions:p,indices:idx,colors:c,normals});
+    const mesh=geometry('cedar ridges',data,surface('mountain strata'));
+    mesh.useVertexColors=true;mesh.freezeWorldMatrix()
   }
   function makeRiver() {
     const rand=seedGen(5438);
@@ -348,7 +385,23 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         ['crag','peak','ruin','guardian','wall','fall'].includes(key)?stone:wood);
       mesh.useVertexColors=!!info.data.colors;
       const matrices=new Float32Array(items.length*16);
-      const batch={mesh,wind,matrices,items,shown:[],key};
+      const batch={mesh,wind,matrices,items,shown:[],key,level:0};
+      if(['pine','sakura','maple','bamboo','house','shrine','castle','forge','gate','crag'].includes(key)){
+        const ghost=new B.Mesh('canopy fade '+key,scene);
+        mesh.geometry.applyToMesh(ghost);
+        ghost.isPickable=false;ghost.alwaysSelectAsActiveMesh=true;
+        const translucent=mesh.material.clone('screened '+key);
+        translucent.alpha=.24;translucent.transparencyMode=B.Material.MATERIAL_ALPHABLEND;
+        materials.push(translucent);objects.push(ghost);ghost.material=translucent;
+        batch.faded=new Float32Array(items.length*16);
+        ghost.thinInstanceSetBuffer('matrix',batch.faded,16,false);
+        ghost.setEnabled(false);batch.ghost=ghost
+      }
+      const asset=indicesByKind.get(key);
+      if(asset&&asset.vertices===mesh.getTotalVertices()&&asset.indices===mesh.getTotalIndices()){
+        batch.lods=[info.data.indices,...asset.levels];
+        batch.diameter=Math.max(...items.map(a=>Math.max(a.r*2,a.height)));
+      }
       for(const a of items){
         const scale=Math.min(a.height/info.h,a.r*2.08/info.span);
         const sx=a.sx||scale,sy=a.sy||Math.min(a.height/info.h,scale*1.34),sz=a.sz||scale;
@@ -378,7 +431,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     scene.clearColor=new B.Color4(.24,.38,.38,1);
     valley=makeValley(w,mobile||fast);
     const layout=layoutWorld(w,valley);
-    makeLand(w,layout);makeRiver();populate(layout);
+    makeLand(w,layout);makeRidges();makeRiver();populate(layout);
     source='Classic · '+(valley.n+1)+'²';
   }
   function update(v){
@@ -387,22 +440,42 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     if(water)water.vOffset=-t*.086;
     if(foam)foam.vOffset=-t*.85;
     const width=v.cw/v.scale,height=v.ch/v.scale,cx=v.cam.x,cy=v.cam.y;
-    const visible=!(Math.abs(cx-lastX)<18&&Math.abs(cy-lastY)<18&&Math.abs(width-lastWidth)<22&&Math.abs(height-lastHeight)<22&&v.ca===lastCa&&v.sa===lastSa&&v.sin===lastPitch);
+    const hx=v.player?.x||0,hy=v.player?.y||0;
+    const visible=!(Math.abs(hx-lastHX)<9&&Math.abs(hy-lastHY)<9&&Math.abs(cx-lastX)<18&&Math.abs(cy-lastY)<18&&Math.abs(width-lastWidth)<22&&Math.abs(height-lastHeight)<22&&v.ca===lastCa&&v.sa===lastSa&&v.sin===lastPitch);
     const tick=Math.floor(t*(mobile?12:18)),wind=tick!==lastWind&&!fast;
     if(!visible&&!wind)return;
     const s=v.sin||.65,c=v.cos||.74;
     for(const b of batches){
       if(!visible&&(!wind||!b.wind))continue;
       if(visible){
-        b.shown.length=0;
+        b.shown.length=0;let ghosts=0;
         for(const a of b.items){
           const x=a.x-cx,y=a.y-cy,margin=Math.max(a.r*1.6,62)+58;
           if(Math.abs(x*v.ca+y*v.sa)>width*.5+margin)continue;
           if(Math.abs((x*v.sa-y*v.ca)*s)>height*.57+margin+a.height*c)continue;
+          if(b.ghost&&a.height>32&&width<valley.S){
+            const dx=a.x-hx,dy=a.y-hy;
+            const front=dy*v.ca-dx*v.sa;
+            if(front>0&&front*s<(a.height-14)*c+8&&Math.abs(dx*v.ca+dy*v.sa)<a.r*.88+10){
+              b.faded.set(a.matrix,ghosts++*16);continue
+            }
+          }
           b.shown.push(a);
+        }
+        if(b.ghost){
+          b.ghost.setEnabled(ghosts>0);b.ghost.thinInstanceCount=ghosts;
+          if(ghosts)b.ghost.thinInstanceBufferUpdated('matrix')
         }
       }
       const count=b.shown.length;
+      if(visible&&count&&b.lods){
+        // Orthographic projection gives all instances in a batch the same pixel scale.
+        const size=b.diameter*v.scale,threshold=[96,53,27];
+        let l=b.level;
+        while(l<3&&size<threshold[l]*.93)l++;
+        while(l>0&&size>threshold[l-1]*1.07)l--;
+        if(l!==b.level){b.mesh.setIndices(b.lods[l],null,false);b.level=l}
+      }
       if(visible){b.mesh.setEnabled(count>0);b.mesh.thinInstanceCount=count}
       if(!count)continue;
       for(let i=0;i<count;i++){
@@ -415,13 +488,13 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       }
       b.mesh.thinInstanceBufferUpdated('matrix');
     }
-    if(visible){lastX=cx;lastY=cy;lastWidth=width;lastHeight=height;lastCa=v.ca;lastSa=v.sa;lastPitch=v.sin}
+    if(visible){lastX=cx;lastY=cy;lastHX=hx;lastHY=hy;lastWidth=width;lastHeight=height;lastCa=v.ca;lastSa=v.sa;lastPitch=v.sin}
     lastWind=tick;
   }
   return {prepare,setup,update,clear,height:(x,y)=>valley?.height(x,y)||0,
     info:()=>({terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,
       sceneryGLB:Object.keys(KIT).filter(key=>library.has(key)).length,sceneryPlaced:worldInstances,sceneryErrors:failures.size,
-      sceneryVisible:batches.reduce((n,b)=>n+b.shown.length,0)}),
+      foliageLevels:batches.filter(b=>b.lods).map(b=>b.level),sceneryVisible:batches.reduce((n,b)=>n+b.shown.length,0)}),
     dispose(){disposed=true;clear();library.clear();failures.clear()}
   };
 }

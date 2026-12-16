@@ -1,4 +1,4 @@
-﻿// The map is described in simulation XY. Babylon uses XZ and a positive Y elevation.
+// The map is described in simulation XY. Babylon uses XZ and a positive Y elevation.
 const TAU = Math.PI*2, clamp = t=>Math.max(0,Math.min(1,t));
 const ease = t=>{ t=clamp(t);return t*t*(3-2*t); };
 const random = seed=>()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
@@ -7,34 +7,17 @@ export function makeValley(w, mobile) {
   const S=w.size;
   // Anti-symmetric stream: distances and cover on opposite banks agree after a half turn.
   // The two boss platforms sit on raised banks, with a continuous channel around them.
-  const bend=t=>Math.exp(-(((t-.34)/.102)**2));
-  const offset=t=>70*(bend(1-t/S)-bend(t/S))+Math.sin(4*Math.PI*t/S)*Math.min(52,S*.026)+Math.sin(10*Math.PI*t/S)*8;
-  function stream(t) {const d=offset(t);return {x:t+d,y:t-d};}
-  function bank(x,y) {return (x-y-2*offset((x+y)*.5))*Math.SQRT1_2;}
-  const bridges=[];
-  for (const line of w.paths) {
-    for(let k=1;k<line.length;k++) {
-      let p=line[k-1],q=line[k],a=bank(p.x,p.y),b=bank(q.x,q.y);
-      if(a*b>0)continue;
-      const dir=Math.atan2(q.y-p.y,q.x-p.x),c=Math.cos(dir),s=Math.sin(dir);
-      for(let j=0;j<12;j++){
-        const m={x:(p.x+q.x)*.5,y:(p.y+q.y)*.5};
-        if(bank(m.x,m.y)*a>0)p=m;else q=m;
-      }
-      bridges.push({x:q.x,y:q.y,c,s,dir});
-      break;
-    }
-  }
+  const {stream,bank,bridges}=window.riverLayout(w);
   const sites=[...w.bosses,...w.camps,...w.bases,...(w.towers||[])].map(o=>({
     x:o.x,y:o.y,r:({base:92,camp:49,tower:36})[o.kind]||91,level:o.kind==='base'?8:2
   }));
-  // Outside the roads the relief is continuous. Shallow water is traversable.
+  // Outside the roads the relief is continuous. Crossings use the same bridge coordinates as pathfinding.
   const n=mobile?128:176, step=S/n, samples=new Float32Array((n+1)**2);
   const at=(i,j)=>i+j*(n+1);
   for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){
     const x=i*step,y=j*step,X=x-S*.5,Y=y-S*.5,d=Math.abs(bank(x,y));
-    let h=4.6+2.2*Math.cos((X+Y)/82)+1.8*Math.cos((X-Y)/57)+Math.cos(X/33)*Math.cos(Y/36);
-    h+=11*ease(1-Math.min(x,S-x,y,S-y)/88);
+    let h=7.8+4.3*Math.cos((X+Y)/82)+3.8*Math.cos((X-Y)/57)+Math.cos(X/33)*Math.cos(Y/36);
+    h+=22*ease(1-Math.min(x,S-x,y,S-y)/88);
     h=-3+ease((d-30)/37)*(h+3);
     for(const p of sites){
       const dx=x-p.x,dy=y-p.y;
@@ -117,6 +100,21 @@ function courtyard(g,z) {
   const r=base?106:large?92:z.kind==='tower'?41:50;
   const accent=base||z.kind==='tower'?(z.team?'#be7360':'#40989b'):large?'#a77699':'#c39655';
   g.save();g.translate(z.x,z.y);
+  if(z.kind==='camp'){
+    const tint={xp:'#8fc696',red:'#d891bc',blue:'#82d7d4',gold:'#efc477'}[z.type];
+    halo(g,0,0,74,65,'#243438b0');
+    const seed=random(Math.round(z.x+z.y*33));
+    for(let j=0;j<19;j++){
+      g.save();g.rotate(TAU*j/19);g.translate(0,29+seed()*20);g.rotate(seed());
+      g.fillStyle=j%4===0?tint:'#566357';g.beginPath();g.ellipse(0,0,5+seed()*6,4,0,0,TAU);g.fill();g.restore()
+    }
+    g.strokeStyle=tint;g.lineWidth=2.2;
+    const count={xp:3,blue:6,gold:4,red:5}[z.type];
+    for(let k=0;k<count;k++){
+      g.rotate(TAU/count);g.beginPath();g.moveTo(-6,19);g.lineTo(0,30);g.lineTo(6,19);g.stroke()
+    }
+    g.restore();return;
+  }
   halo(g,3,6,r*1.4,r*1.32,'#162d36ad');
   for (const [k,c] of [[1,'#495763'],[.96,'#b8aa86'],[.93,'#767e7c'],[.8,accent],[.77,'#454f5c'],[.742,'#a8a795'],[.58,'#969787']]) disc(g,0,0,r*k,c);
   for(let i=0;i<24;i++) {

@@ -24,6 +24,30 @@ export async function loadAnimatedFox(B,scene){
  entries.sort((a,b)=>Number(/lod[1-9]/i.test(a.name))-Number(/lod[1-9]/i.test(b.name)));if(!entries.length)throw Error('Fox GLB missing');p=entries[0].p;
  let off=d.getUint32(p+42,true),start=off+30+d.getUint16(off+26,true)+d.getUint16(off+28,true),bytes=u.slice(start,start+d.getUint32(p+20,true)),method=d.getUint16(p+10,true);if(method===8)bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());else if(method!==0)throw Error('Unsupported ZIP compression');
  let url=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'})),a;try{a=await B.SceneLoader.LoadAssetContainerAsync('',url,scene,undefined,'.glb')}finally{URL.revokeObjectURL(url)}
- a.addAllToScene();const root=new B.TransformNode('fox-world',scene),offset=new B.TransformNode('fox-offset',scene);offset.parent=root;let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity);for(let m of a.meshes){if(!m.getTotalVertices())continue;m.computeWorldMatrix(true);let b=m.getBoundingInfo().boundingBox;min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld);m.isPickable=false}if(!Number.isFinite(min.y)||max.y-min.y<.001){a.dispose();root.dispose();throw Error('Invalid fox bounds')}for(let n of a.rootNodes)n.parent=offset;offset.position.set(-(min.x+max.x)/2,-min.y,-(min.z+max.z)/2);offset.scaling.setAll(1);let base=20/(max.y-min.y),groups=a.animationGroups;groups.forEach(g=>g.stop());let find=re=>groups.find(g=>re.test(g.name)),idle=find(/idle|stand|breath/i),walk=find(/walk/i),run=find(/run|trot/i)||walk,attack=find(/attack|bite/i),jump=find(/jump/i),sit=find(/^sit$/i),idleAlt=find(/^idle_alt$/i);if(!idle||!walk){a.dispose();root.dispose();throw Error('Fox locomotion clips missing: '+groups.map(g=>g.name).join(', '))}let active=null;root.setEnabled(false);console.info('Fox animations',groups.map(g=>g.name));
- return {root,update(p,t){root.setEnabled(true);root.position.set(p.x,0,p.y);root.rotation.y=-(p.angle||0)+Math.PI/2;root.scaling.setAll(base*(p.scale||1));let g=p.attack&&attack?attack:p.summon&&jump?jump:(p.walk||p.speed>3)?(p.speed>125?(run||walk):walk):(p.sit&&sit?sit:Math.sin(t*.65)>0.8&&idleAlt?idleAlt:idle);if(g!==active){active?.stop();active=g;g.start(g!==attack&&g!==jump,1,g.from,g.to)}if(g===walk||g===run){if(!g.isPlaying)g.play(true);g.speedRatio=Math.max(.65,Math.min(1.7,(p.speed||85)/(g===run?160:85)));}},hide(){root.setEnabled(false);active?.stop();active=null},dispose(){a.dispose();root.dispose()}};
+ a.addAllToScene();const root=new B.TransformNode('fox-world',scene),offset=new B.TransformNode('fox-offset',scene);offset.parent=root;let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity);for(let m of a.meshes){if(!m.getTotalVertices())continue;if(/LOD1/i.test(m.name)){m.setEnabled(false);continue}m.alwaysSelectAsActiveMesh=true;m.computeWorldMatrix(true);let b=m.getBoundingInfo().boundingBox;min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld);m.isPickable=false}if(!Number.isFinite(min.y)||max.y-min.y<.001){a.dispose();root.dispose();throw Error('Invalid fox bounds')}for(let n of a.rootNodes)n.parent=offset;offset.position.set(-(min.x+max.x)/2,-min.y,-(min.z+max.z)/2);offset.scaling.setAll(1);let base=20/(max.y-min.y),groups=a.animationGroups;groups.forEach(g=>g.stop());let find=re=>groups.find(g=>re.test(g.name)),idle=find(/idle|stand|breath/i),walk=find(/walk/i),run=find(/run|trot/i)||walk,attack=find(/attack|bite/i),jump=find(/jump/i),sit=find(/^sit$/i),idleAlt=find(/^idle_alt$/i);if(!idle||!walk){a.dispose();root.dispose();throw Error('Fox locomotion clips missing: '+groups.map(g=>g.name).join(', '))}let active=null;root.setEnabled(false);console.info('Fox animations',groups.map(g=>g.name));
+
+ const clips=new Map(groups.map(g=>[g.name.toLowerCase(),g]));
+ let fade,changed=0,prev,yaw;
+ return {root,clips,get action(){return active?.name},update(p,t){
+   const dt=Math.max(0,Math.min(.12,t-(prev??t)));prev=t;
+   root.setEnabled(true);root.position.set(p.x,0,p.y);
+   const angle=Math.PI/2-(p.angle||0);yaw??=angle;
+   yaw+=Math.atan2(Math.sin(angle-yaw),Math.cos(angle-yaw))*(1-Math.exp(-dt*15));
+   root.rotation.y=yaw;root.scaling.setAll(base*(p.scale||1));
+   const rest={look:'idle_alt',sit:'sit',sniff:'eat',sleep:'sleep',guard:'assist',rebound:'jump'};
+   const key=p.testClip||(p.attack?'attack':p.summon?'jump':p.speed>3?(p.speed>120?'run':'walk'):rest[p.state]||'idle');
+   const g=clips.get(key)||idle;
+   if(g!==active){
+     fade?.stop();fade=active;active=g;changed=t;
+     g.start(!['attack','jump','hit','death'].includes(key),1,g.from,g.to);g.pause()
+   }
+   const w=Math.min(1,Math.max(0,(t-changed)/.14));
+   if(fade){fade.setWeightForAllAnimatables(1-w);if(w>=1){fade.stop();fade=null}}
+   g.setWeightForAllAnimatables(fade?w:1);
+   const duration=(g.to-g.from)/g.targetedAnimations[0].animation.framePerSecond;
+   const rate=g===walk||g===run?Math.max(.55,Math.min(1.8,p.speed/((g===run?165:76)*(p.scale||1)))):1;
+   if(t===changed)g.elapsed=0;else g.elapsed=(g.elapsed||0)+dt*rate;
+   const phase=g.elapsed/(key==='attack'?.64:key==='jump'?.68:duration);
+   g.goToFrame(g.from+(g.to-g.from)*(g.loopAnimation?phase%1:Math.min(1,phase)))
+ },hide(){root.setEnabled(false);active?.stop();fade?.stop();active=fade=null;prev=yaw=undefined},dispose(){a.dispose();root.dispose()}};
 }

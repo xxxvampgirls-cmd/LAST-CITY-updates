@@ -1,12 +1,12 @@
-import {loadClassicRonin} from './classic-ronin.mjs?v=136';
-import {createClassicWorld} from './classic-world.mjs?v=136';
+import {loadClassicRonin} from './classic-ronin.mjs?v=137';
+import {createClassicWorld} from './classic-world.mjs?v=137';
 import {loadSamurai} from './samurai-pack.mjs?v=1';
 import {createPaintKit} from './paint-engine.mjs?v=100';
 import {loadReferenceHero} from './ftm-reference.mjs?v=100';
 import {createAtmosphere} from './atmosphere.mjs?v=81';
 import {makeStudioMaterials} from './studio-materials.mjs?v=91';
 import {makeRoninPrototype} from './ronin-prototype.mjs?v=101';
-import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=105';
+import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=137';
 import {makeHeroRig} from './hero-rig.mjs?v=90';
 import {terrainCanvas} from './terrain-canvas.mjs?v=101';
 import {preparedTerrain} from './asset-cache.mjs?v=101';
@@ -17,7 +17,11 @@ function create(canvas,providedEngine=null){
  const B=window.BABYLON;if(!B)throw Error('Babylon.js not loaded');
  const mobile=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/i.test(navigator.userAgent);
  const settings=new URLSearchParams(location.search),painted=!['classic','studio'].includes(settings.get('art')),high=settings.get('quality')==='high',fast=settings.get('quality')==='performance',debug=settings.get('debug')==='1';const engine=providedEngine||new B.Engine(canvas,false,{preserveDrawingBuffer:false,stencil:false,adaptToDeviceRatio:false,powerPreference:'high-performance'},false);
- const scene=new B.Scene(engine);const instrumentation=debug&&!engine.isWebGPU&&B.EngineInstrumentation?new B.EngineInstrumentation(engine):null;if(instrumentation)instrumentation.captureGPUFrameTime=true;scene.useRightHandedSystem=true;scene.clearColor=new B.Color4(.31,.43,.45,1);scene.fogMode=B.Scene.FOGMODE_NONE;scene.imageProcessingConfiguration.contrast=1.19;scene.imageProcessingConfiguration.exposure=1.02;scene.skipPointerMovePicking=true;scene.skipPointerDownPicking=true;scene.skipPointerUpPicking=true;
+ const scene=new B.Scene(engine);
+ if(engine.isWebGPU&&settings.get('compat')!=='1')engine.compatibilityMode=false;
+ 
+ const meter=new B.SceneInstrumentation(scene);
+ let calls=0,meanFPS=0;const instrumentation=debug&&!engine.isWebGPU&&B.EngineInstrumentation?new B.EngineInstrumentation(engine):null;if(instrumentation)instrumentation.captureGPUFrameTime=true;scene.useRightHandedSystem=true;scene.clearColor=new B.Color4(.31,.43,.45,1);scene.fogMode=B.Scene.FOGMODE_NONE;scene.imageProcessingConfiguration.contrast=1.19;scene.imageProcessingConfiguration.exposure=1.02;scene.skipPointerMovePicking=true;scene.skipPointerDownPicking=true;scene.skipPointerUpPicking=true;
  const camera=new B.FreeCamera('MOBA camera',new B.Vector3(0,0,100),scene);camera.upVector=new B.Vector3(0,1,0);camera.mode=B.Camera.ORTHOGRAPHIC_CAMERA;camera.minZ=1;camera.maxZ=13000;scene.activeCamera=camera;
  const hemi=new B.HemisphericLight('sky',new B.Vector3(0,1,0),scene);hemi.intensity=.49;hemi.diffuse=new B.Color3(.92,.96,1);hemi.groundColor=new B.Color3(.35,.43,.36);
  const sun=new B.DirectionalLight('sun',new B.Vector3(.45,-.9,.35),scene);sun.diffuse=new B.Color3(1,.92,.80);sun.intensity=1.18;
@@ -121,11 +125,13 @@ function create(canvas,providedEngine=null){
  }
 
  function clearWorld(){classic.clear();
- for(const m of towerModels.values()){
+ for(const m of [...towerModels.values()].reverse()){
    if(shadowGen)shadowGen.removeShadowCaster(m.root,true);
-   m.root.dispose(false,true);
+   if(!m.base&&fortTemplates.get(0)!==m&&fortTemplates.get(1)!==m){
+     m.crystal.dispose();m.label.material.dispose(false,true);m.root.dispose(false,false)
+   }else m.root.dispose(false,true);
  }
- towerModels.clear();for(const item of sceneryRoots){for(const a of item.entries.animationGroups||[])a.dispose();for(const sk of item.entries.skeletons||[])sk.dispose();item.root.dispose()}sceneryRoots=[];sceneryPlaced=0;waterTex=null;waterCount=0;worldBatches=worldInstances=0;if(shadowGen)shadowGen.getShadowMap().renderList=[];materialsByColor.clear();for(let o of objects)o.dispose();for(let m of mats)m.dispose();for(let t of textures)t.dispose();objects=[];mats=[];textures=[]}
+ towerModels.clear();fortTemplates.clear();for(const item of sceneryRoots){for(const a of item.entries.animationGroups||[])a.dispose();for(const sk of item.entries.skeletons||[])sk.dispose();item.root.dispose()}sceneryRoots=[];sceneryPlaced=0;waterTex=null;waterCount=0;worldBatches=worldInstances=0;if(shadowGen)shadowGen.getShadowMap().renderList=[];materialsByColor.clear();for(let o of objects)o.dispose();for(let m of mats)m.dispose();for(let t of textures)t.dispose();objects=[];mats=[];textures=[]}
  function axes(a){let out=new Float32Array(a.length);for(let i=0;i<a.length;i+=3){out[i]=a[i];out[i+1]=a[i+2];out[i+2]=-a[i+1]}return out}
  function matrices(a,count){let out=new Float32Array(count*16),p=[0,2,1,3],s=[1,1,-1,1];for(let k=0;k<count;k++)for(let j=0;j<4;j++)for(let i=0;i<4;i++)out[k*16+j*4+i]=s[i]*s[j]*a[k*16+p[j]*4+p[i]];return out}
 async function loadTowerKit(){
@@ -158,11 +164,122 @@ box('gateFrame',0,22,31,22,24,6,trim);box('gate',0,21,34.5,16,20,2,dark);for(let
 for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,stone);box('cornerBand'+x+z,x,36,z,17,3,17,trim);roof('cornerRoof'+x+z,44,24,10,root,x,z);box('cornerUpper'+x+z,x,48,z,10,8,10,flag);roof('cornerTop'+x+z,55,17,8,root,x,z);box('cornerLight'+x+z,x,28,z+Math.sign(z)*8,3,8,1,energy);}
 }
  else{cyl('bearing',3,6,32,36,edge,pivot);cyl('turretArmor',10,15,24,34,flag,pivot);cyl('turretCap',18,5,20,26,stone,pivot);box('rearMechanism',0,10,-13,19,12,10,dark,pivot);for(let x of [-12,12]){box('hinge'+x,x,9,0,5,9,15,edge,pivot);for(let j=0;j<3;j++)box('vent'+x+j,x,12,-8+j*5,6,2,2,dark,pivot);}for(let x of [-8,8]){let gun=cyl('barrel'+x,13,42,6,9,dark,pivot,x,18);gun.rotation.x=Math.PI/2;let muzzle=cyl('muzzle'+x,13,6,9,10,edge,pivot,x,38);muzzle.rotation.x=Math.PI/2;let hole=cyl('bore'+x,13,1,6,6,dark,pivot,x,42);hole.rotation.x=Math.PI/2}box('vent',0,21,-4,8,2,7,trim,pivot);for(let x of [-8,8]){let collar=cyl('collar'+x,13,5,11,11,stone,pivot,x,9);collar.rotation.x=Math.PI/2;let sleeve=cyl('sleeve'+x,13,12,8,10,edge,pivot,x,20);sleeve.rotation.x=Math.PI/2;}}
- if(!base){for(let x of [-8,8]){for(let z of [15,25,34]){let ring=cyl('ring'+x+z,13,1.5,9,9,trim,pivot,x,z);ring.rotation.x=Math.PI/2}for(let j=0;j<4;j++)box('cooling'+x+j,x,19,-8+j*3,5,1.5,1,dark,pivot)}for(let x of [-15,15]){let piston=cyl('piston'+x,8,17,3,4,edge,pivot,x,-4);piston.rotation.x=Math.PI/2;}}let banners=[];if(base){for(let x of [-29,29]){cyl('flagpole'+x,67,22,1,1,trim,root,x,29);let banner=box('banner'+x,x+4,72,29,8,13,.45,flag);banners.push(banner);box('bannerMark'+x,x+4,72,29.4,2,6,.5,trim);for(let z of [-29,29]){box('lanternFrame'+x+z,x,18,z+Math.sign(z)*9,5,7,4,trim);box('lantern'+x+z,x,18,z+Math.sign(z)*11,3,5,1,energy)}}}let upgrades=[];if(!base){for(let l=2;l<=5;l++){let group=new B.TransformNode(key+'upgrade'+l,scene);group.parent=root;for(let i=0;i<4;i++){let a=i*Math.PI/2+l*.2;let p=box('upgradePlate'+l+i,Math.cos(a)*(23+l),12+l*5,Math.sin(a)*(23+l),7+l,8+l*2,5,l%2?trim:flag,group);p.rotation.y=-a+Math.PI/2;}if(l>=4)cyl('upgradeRing'+l,37+l,2,48+l,48+l,trim,group);if(l>=3){let gunGroup=new B.TransformNode(key+'weaponUpgrade'+l,scene);gunGroup.parent=pivot;for(let x of [-8,8]){let sleeve=cyl('upgradeWeapon'+l+x,13,5+l,9+l,9+l, l===5?energy:trim,gunGroup,x,25+l*2);sleeve.rotation.x=Math.PI/2;}upgrades.push({group:gunGroup,l});}upgrades.push({group,l});}}let gem=B.MeshBuilder.CreatePolyhedron(key+'core',{type:1,size:base?7:4.2},scene);gem.parent=root;gem.position.y=(base?74:76)*k;let crystal=new B.StandardMaterial(key+'crystal',scene);gem.material=crystal;gem.scaling.y=1.35;let guns=pivot.getChildMeshes().filter(m=>/barrel|muzzle|bore|collar|sleeve|ring/.test(m.name)).map(m=>({m,z:m.position.z}));let flashMat=new B.StandardMaterial(key+'flash',scene);flashMat.emissiveColor=new B.Color3(1,.65,.12);flashMat.disableLighting=true;let flashes=base?[]:[-8,8].map(x=>{let f=B.MeshBuilder.CreateSphere(key+'flash'+x,{diameter:12,segments:8},scene);f.parent=pivot;f.position.set(x,13,46);f.material=flashMat;f.setEnabled(false);return f});let label=B.MeshBuilder.CreatePlane(key+'level',{width:18,height:9},scene);label.parent=root;label.position.y=(base?85:87)*k;label.billboardMode=B.Mesh.BILLBOARDMODE_ALL;let lt=new B.DynamicTexture(key+'leveltex',{width:256,height:128},scene,true),lm=new B.StandardMaterial(key+'levelmat',scene);lm.diffuseTexture=lt;lt.hasAlpha=true;lm.useAlphaFromDiffuseTexture=true;lm.disableLighting=true;lm.emissiveColor=B.Color3.White();label.material=lm;return {root,pivot,gem,energy,base,crystal,guns,flashes,lt,label,lastLevel:0,upgrades,banners,parts:root.getChildMeshes().filter(x=>/armor|foot|seam|rib|bolt|lamp/.test(x.name)).map((mesh,i)=>({mesh,i,pos:mesh.position.clone(),rot:mesh.rotation.clone()}))};
+ if(!base){for(let x of [-8,8]){for(let z of [15,25,34]){let ring=cyl('ring'+x+z,13,1.5,9,9,trim,pivot,x,z);ring.rotation.x=Math.PI/2}for(let j=0;j<4;j++)box('cooling'+x+j,x,19,-8+j*3,5,1.5,1,dark,pivot)}for(let x of [-15,15]){let piston=cyl('piston'+x,8,17,3,4,edge,pivot,x,-4);piston.rotation.x=Math.PI/2;}}let banners=[];if(base){for(let x of [-29,29]){cyl('flagpole'+x,67,22,1,1,trim,root,x,29);let banner=box('banner'+x,x+4,72,29,8,13,.45,flag);banners.push(banner);box('bannerMark'+x,x+4,72,29.4,2,6,.5,trim);for(let z of [-29,29]){box('lanternFrame'+x+z,x,18,z+Math.sign(z)*9,5,7,4,trim);box('lantern'+x+z,x,18,z+Math.sign(z)*11,3,5,1,energy)}}}let upgrades=[];if(!base){for(let l=2;l<=5;l++){let group=new B.TransformNode(key+'upgrade'+l,scene);group.parent=root;for(let i=0;i<4;i++){let a=i*Math.PI/2+l*.2;let p=box('upgradePlate'+l+i,Math.cos(a)*(23+l),12+l*5,Math.sin(a)*(23+l),7+l,8+l*2,5,l%2?trim:flag,group);p.rotation.y=-a+Math.PI/2;}if(l>=4)cyl('upgradeRing'+l,37+l,2,48+l,48+l,trim,group);if(l>=3){let gunGroup=new B.TransformNode(key+'weaponUpgrade'+l,scene);gunGroup.parent=pivot;for(let x of [-8,8]){let sleeve=cyl('upgradeWeapon'+l+x,13,5+l,9+l,9+l, l===5?energy:trim,gunGroup,x,25+l*2);sleeve.rotation.x=Math.PI/2;}upgrades.push({group:gunGroup,l});}upgrades.push({group,l});}}let gem=B.MeshBuilder.CreatePolyhedron(key+'core',{type:1,size:base?7:4.2},scene);gem.parent=root;gem.position.y=(base?74:76)*k;let crystal=new B.StandardMaterial(key+'crystal',scene);gem.material=crystal;gem.scaling.y=1.35;let guns=pivot.getChildMeshes().filter(m=>/barrel|muzzle|bore|collar|sleeve|ring|upgradeWeapon/.test(m.name)).map(m=>({m,z:m.position.z}));let flashMat=new B.StandardMaterial(key+'flash',scene);flashMat.emissiveColor=new B.Color3(1,.65,.12);flashMat.disableLighting=true;let flashes=base?[]:[-8,8].map(x=>{let f=B.MeshBuilder.CreateSphere(key+'flash'+x,{diameter:12,segments:8},scene);f.parent=pivot;f.position.set(x,13,46);f.material=flashMat;f.setEnabled(false);return f});let label=B.MeshBuilder.CreatePlane(key+'level',{width:18,height:9},scene);label.parent=root;label.position.y=(base?85:87)*k;label.billboardMode=B.Mesh.BILLBOARDMODE_ALL;let lt=new B.DynamicTexture(key+'leveltex',{width:256,height:128},scene,true),lm=new B.StandardMaterial(key+'levelmat',scene);lm.diffuseTexture=lt;lt.hasAlpha=true;lm.useAlphaFromDiffuseTexture=true;lm.disableLighting=true;lm.emissiveColor=B.Color3.White();label.material=lm;return {root,pivot,gem,energy,base,crystal,guns,flashes,lt,label,lastLevel:0,upgrades,banners,parts:root.getChildMeshes().filter(x=>/armor|foot|seam|rib|bolt|lamp/.test(x.name)).map((mesh,i)=>({mesh,i,pos:mesh.position.clone(),rot:mesh.rotation.clone()}))};
  }
- function updateTowerKit(poses,t){let seen=new Set(),out=[];for(let p of poses){let m=/^(tower|base):(\d):1(?:[:]|$)/.exec(p.key);if(!m){out.push(p);continue}let key=m[1]+':'+m[2]+':'+p.x+':'+p.y,model=towerModels.get(key);if(!model){model=originalFort(key,Number(m[2]),m[1]==='base');towerModels.set(key,model);for(let u of model.upgrades)u.group.setEnabled(false);model.label.setEnabled(false);for(let mesh of model.root.getChildMeshes()){mesh.isPickable=false;if(shadowGen){mesh.receiveShadows=true;shadowGen.addShadowCaster(mesh,false)}}}seen.add(key);model.root.setEnabled(true);model.root.position.set(p.x,classic.height(p.x,p.y),p.y);for(const u of model.upgrades)u.group.setEnabled(u.l<=(p.tier||1));model.gem.rotation.y=t;let hp=Math.max(0,Math.min(1,p.hp??1));
- for(let i=0;i<model.banners.length;i++)model.banners[i].setEnabled(hp>(i%2?.22:.4));let c=hp>.5?B.Color3.Lerp(new B.Color3(1,.65,.08),new B.Color3(.12,.85,1),(hp-.5)*2):B.Color3.Lerp(new B.Color3(1,.05,.03),new B.Color3(1,.65,.08),hp*2);model.crystal.diffuseColor=c;model.crystal.emissiveColor=c.scale(.65);for(let banner of model.banners)banner.rotation.y=Math.sin(t*3)*.13;model.energy.emissiveColor=model.energy.diffuseColor.scale(.65+.25*Math.sin(t*3));if(!model.base){let yaw=Math.PI/2-(p.angle??((Number(p.key.split(':')[3])||0)*Math.PI/4)),diff=Math.atan2(Math.sin(yaw-model.pivot.rotation.y),Math.cos(yaw-model.pivot.rotation.y));const elapsed=model.lastFrame==null?1:Math.max(0,t-model.lastFrame);
- model.pivot.rotation.y+=diff*(1-Math.exp(-12*elapsed));model.lastFrame=t;let age=p.shotAge??100,side=p.shotCount%2?-1:1;for(let g of model.guns)g.m.position.z=g.z-(age<.45&&Math.sign(g.m.position.x)===side?6*Math.exp(-age*10):0);for(let f of model.flashes){f.setEnabled(age<.09&&Math.sign(f.position.x)===side);f.scaling.setAll(1+Math.max(0,Math.min(.09,age))*4);}}}for(let [k,m] of towerModels)if(!seen.has(k))m.root.setEnabled(false);window.LCTowerStatus='original '+seen.size;return out}
+ // Assemble one detailed source per team. Only labels and health gems need individual materials.
+ const fortTemplates=new Map();
+ function makeFort(key,team,base){
+   const src=fortTemplates.get(team);
+   if(!src||base){
+     const model=originalFort(key,team,base);
+     const buckets=new Map();
+     for(const mesh of model.root.getChildMeshes()){
+       if(mesh.parent!==model.root||mesh===model.gem||mesh===model.label||model.banners.includes(mesh))continue;
+       const id=mesh.material.uniqueId+'-'+mesh.sideOrientation;
+       if(!buckets.has(id))buckets.set(id,[]);
+       buckets.get(id).push(mesh);
+     }
+     for(const [id,meshes] of buckets){
+       if(meshes.length<2)continue;
+       const merged=B.Mesh.MergeMeshes(meshes,true,true);
+       if(!merged)continue;merged.name=key+' shell '+id;merged.parent=model.root
+     }
+     // Merge rigid details in turret-local coordinates. Moving pieces retain their transforms.
+     if(!base){
+       const skip=new Set([...model.guns.map(g=>g.m),...model.flashes,...model.banners]);
+       const y=model.pivot.position.y;
+       model.pivot.position.y=0;model.pivot.computeWorldMatrix(true);
+       buckets.clear();
+       for(const mesh of model.pivot.getChildMeshes(true)){
+         if(skip.has(mesh)||!mesh.material)continue;
+         const id=mesh.material.uniqueId+'-'+mesh.sideOrientation;
+         if(!buckets.has(id))buckets.set(id,[]);
+         buckets.get(id).push(mesh)
+       }
+       for(const meshes of buckets.values())if(meshes.length>1){
+         const merged=B.Mesh.MergeMeshes(meshes,true,true);
+         if(merged)merged.parent=model.pivot
+       }
+       // Keep independent recoil transforms while grouping all fixed details on the same side.
+       buckets.clear();
+       for(const g of model.guns)if(g.m.parent===model.pivot){
+         const id=[g.m.material.uniqueId,g.m.sideOrientation,Math.sign(g.m.position.x)].join('/');
+         if(!buckets.has(id))buckets.set(id,[]);
+         buckets.get(id).push(g.m)
+       }
+       for(const meshes of buckets.values())if(meshes.length>1){
+         const side=Math.sign(meshes[0].position.x),merged=B.Mesh.MergeMeshes(meshes,true,true);
+         if(!merged)continue;
+         merged.parent=model.pivot;
+         model.guns=model.guns.filter(g=>!meshes.includes(g.m));
+         model.guns.push({m:merged,z:0,side})
+       }
+       model.pivot.position.y=y;model.pivot.computeWorldMatrix(true)
+     }
+     model.parts=[];
+     if(!base){
+       model.bindPose=new Map(model.root.getDescendants().map(n=>[n,[n.position.clone(),n.rotation.clone(),n.scaling.clone()]]));
+       fortTemplates.set(team,model)
+     }
+     return model
+   }
+   const root=new B.TransformNode(key,scene),nodes=new Map([[src.root,root]]);
+   function copy(o,parent){
+     const unique=o===src.gem||o===src.label;
+     const n=unique?o.clone(key+o.name,parent,true):o instanceof B.Mesh?o.createInstance(key+o.name):new B.TransformNode(key+o.name,scene);
+     nodes.set(o,n);n.parent=parent;
+     const [position,rotation,scaling]=src.bindPose.get(o);
+     n.position.copyFrom(position);n.rotation.copyFrom(rotation);n.scaling.copyFrom(scaling);
+     if(o.rotationQuaternion)n.rotationQuaternion=o.rotationQuaternion.clone();
+     if(unique)n.material=o.material.clone(key+o.name);
+     for(const child of o.getChildren())copy(child,n);
+   }
+   for(const child of src.root.getChildren())copy(child,root);
+   const get=node=>nodes.get(node),label=get(src.label),gem=get(src.gem);
+   const lt=new B.DynamicTexture(key+'leveltex',{width:256,height:128},scene,true);
+   lt.hasAlpha=true;label.material.diffuseTexture=lt;
+   const guns=src.guns.map(({m,z,side})=>({m:get(m),z,side}));
+   for(const g of guns)g.m.position.z=g.z;
+   return {root,base,pivot:get(src.pivot),gem,energy:src.energy,crystal:gem.material,guns,
+     flashes:src.flashes.map(get),lt,label,lastLevel:0,parts:[],
+     upgrades:src.upgrades.map(({group,l})=>({group:get(group),l})),banners:src.banners.map(get)}
+ }
+ function breakFort(model,age){
+   if(!model.debris){
+     model.gem.setEnabled(false);model.label.setEnabled(false);
+     for(const f of model.flashes)f.setEnabled(false);
+     const parts=model.root.getChildMeshes().filter(o=>o.isEnabled());
+     model.debris=parts.map((o,i)=>({o,p:o.position.clone(),r:o.rotation.clone(),angle:i*2.39996,delay:(i%6)*.044}));
+   }
+   const k=model.base?1.45:1;
+   for(const {o,p,r,angle,delay} of model.debris){
+     const u=Math.min(1,Math.max(0,age/k-delay));
+     const d=k*24*u*(1+.28*Math.sin(angle));
+     o.position.set(p.x+d*Math.cos(angle),p.y+32*k*4*u*(1-u)-u*u*(Math.abs(p.y)+85*k),p.z+d*Math.sin(angle));
+     o.rotation.set(r.x+u*Math.cos(angle),r.y+u*.55,r.z+u*Math.sin(angle));
+   }
+ }
+ function updateTowerKit(poses,t){let seen=new Set(),out=[];for(let p of poses){let m=/^(tower|base):(\d):1(?:[:]|$)/.exec(p.key);if(!m){
+   const broken=/^(tower|base):(\d):0/.exec(p.key);
+   if(broken&&p.destroyedAt){
+     const key=broken[1]+':'+broken[2]+':'+p.x+':'+p.y,model=towerModels.get(key);
+     const age=(performance.now()-p.destroyedAt)/1000;
+     if(model&&age<(model.base?1.8:1.23)){
+       seen.add(key);model.root.setEnabled(true);breakFort(model,age);
+       if(age<.6)continue
+     }
+   }
+   out.push(p);continue}let key=m[1]+':'+m[2]+':'+p.x+':'+p.y,model=towerModels.get(key);if(!model){model=makeFort(key,Number(m[2]),m[1]==='base');towerModels.set(key,model);for(let u of model.upgrades)u.group.setEnabled(false);model.label.setEnabled(false);for(let mesh of model.root.getChildMeshes()){mesh.isPickable=false;if(shadowGen){mesh.receiveShadows=true;shadowGen.addShadowCaster(mesh,false)}}}seen.add(key);
+ if(!model.root.isEnabled())model.root.setEnabled(true);
+ if(!model.placed){model.root.position.set(p.x,classic.height(p.x,p.y),p.y);model.root.freezeWorldMatrix();model.placed=true}
+ if(model.lastLevel!==(p.tier||1))for(const u of model.upgrades)u.group.setEnabled(u.l<=(p.tier||1));model.gem.rotation.y=t;let hp=Math.max(0,Math.min(1,p.hp??1));
+ for(let i=0;i<model.banners.length;i++)model.banners[i].setEnabled(hp>(i%2?.22:.4));let c=hp>.5?B.Color3.Lerp(new B.Color3(1,.65,.08),new B.Color3(.12,.85,1),(hp-.5)*2):B.Color3.Lerp(new B.Color3(1,.05,.03),new B.Color3(1,.65,.08),hp*2);model.crystal.diffuseColor=c;model.crystal.emissiveColor=c.scale(hp<.28?.75+.25*Math.sin(t*10):.65);for(let banner of model.banners)banner.rotation.y=Math.sin(t*3)*.13;model.energy.emissiveColor=model.energy.diffuseColor.scale(.65+.25*Math.sin(t*3));if(!model.base){const yaw=Math.PI/2-(p.angle||0);
+ model.pivot.rotation.y=yaw;model.lastFrame=t;
+ const tier=p.tier||1;
+ if(model.lastLevel!==tier){
+  model.lt.drawText('LV '+tier,null,88,'bold 70px Arial','#ffe6aa','#142139',true);
+  model.label.setEnabled(true);model.lastLevel=tier
+ }let age=p.shotAge??100,side=p.shotCount%2?-1:1;if(age<=.5||model.wasRecoiling)for(let g of model.guns)g.m.position.z=g.z-(age<.45&&(g.side??Math.sign(g.m.position.x))===side?6*Math.exp(-age*10):0);model.wasRecoiling=age<.45;for(let f of model.flashes){f.setEnabled(age<.09&&Math.sign(f.position.x)===side);f.scaling.setAll(1+Math.max(0,Math.min(.09,age))*4);}}}for(let [k,m] of towerModels)if(!seen.has(k)&&m.root.isEnabled())m.root.setEnabled(false);window.LCTowerStatus='original '+seen.size;return out}
  function setup(w,readyGround=null){clearWorld();if(!readyGround){worldId=w.id;classic.setup(w);return}const ambient=['#eef2e0','#aacbdf','#ead6b8','#c4e5ff','#dae5ce'][w.index],direct=['#ffe6cb','#cceaff','#ffe0b4','#e1f4ff','#e5ddc0'][w.index];hemi.diffuse=B.Color3.FromHexString(ambient);sun.diffuse=B.Color3.FromHexString(direct);worldId=w.id;let S=w.size,ext=material('exterior',w.index===3?'#8faab0':w.index===2?'#3e4d54':'#506e59',false);mats.push(ext);plane('exterior',-260,260,S+260,-S-260,-5,ext);scene.clearColor=B.Color4.FromColor3(ext.diffuseColor,1);
   let ground=readyGround||terrainCanvas(w),tx=new B.DynamicTexture('painted-terrain',{width:ground.width,height:ground.height},scene,true,B.Texture.TRILINEAR_SAMPLINGMODE);tx.getContext().drawImage(ground,0,0);tx.update(false);tx.anisotropicFilteringLevel=4;textures.push(tx);let gm=material('terrain','#ffffff',!!shadowGen);gm.emissiveColor=B.Color3.Black();if(shadowGen){gm.diffuseTexture=tx;gm.specularColor=B.Color3.Black()}else{gm.emissiveTexture=tx;gm.diffuseColor=B.Color3.Black()}mats.push(gm);let land=plane('terrain',0,0,S,-S,0,gm);land.receiveShadows=!!shadowGen;makeWater(ground.lcWater||[]);
   staticRaw(w.geometry);
@@ -182,9 +299,10 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  const fxRing=B.MeshBuilder.CreateTorus('area-energy',{diameter:2,thickness:.025,tessellation:32},scene),fxMat=new B.StandardMaterial('area-energy',scene),fxMatrices=new Float32Array(32*16);fxMat.disableLighting=true;fxMat.emissiveColor=new B.Color3(.42,.72,1);fxMat.diffuseColor=B.Color3.Black();fxMat.alpha=.48;fxMat.disableDepthWrite=true;fxRing.material=fxMat;fxRing.isPickable=false;fxRing.alwaysSelectAsActiveMesh=true;fxRing.thinInstanceSetBuffer('matrix',fxMatrices,16,false);fxRing.thinInstanceCount=0;fxRing.setEnabled(false);
  function updateEffects(effects){let n=Math.min(32,effects.length);fxRing.setEnabled(n>0);if(!n)return;for(let i=0;i<n;i++){let e=effects[i],k=i*16;fxMatrices.fill(0,k,k+16);fxMatrices[k]=e.r;fxMatrices[k+5]=.8;fxMatrices[k+10]=e.r;fxMatrices[k+12]=e.x;fxMatrices[k+13]=1.7+classic.height(e.x,e.y);fxMatrices[k+14]=e.y;fxMatrices[k+15]=1}fxRing.thinInstanceCount=n;fxRing.thinInstanceBufferUpdated('matrix')}
  function updateContacts(contacts){let count=Math.min(512,contacts.length);shadow.setEnabled(count>0);if(!count)return;for(let i=0;i<count;i++){let z=contacts[i],k=i*16;shadowMatrices.fill(0,k,k+16);shadowMatrices[k]=z.r*2.2;shadowMatrices[k+5]=1;shadowMatrices[k+10]=z.r*1.6;shadowMatrices[k+12]=z.x+2;shadowMatrices[k+13]=.045+classic.height(z.x,z.y);shadowMatrices[k+14]=z.y+3;shadowMatrices[k+15]=1}shadow.thinInstanceCount=count;shadow.thinInstanceBufferUpdated('matrix')}
- function render(w,v,data){let now=performance.now();if(last&&now-last<500){let dt=now-last;avg=avg*.92+dt*.08;samples.push(dt);if(samples.length>180)samples.shift()}last=now;if(worldId!==w.id)setup(w);if(frame%60===0&&samples.length){let a=samples.slice().sort((x,y)=>x-y);p95=a[Math.min(a.length-1,Math.floor(a.length*.95))];p99=a[Math.min(a.length-1,Math.floor(a.length*.99))];let slow=a.slice(-Math.max(1,Math.ceil(a.length*.01)));fps1low=1000/(slow.reduce((x,y)=>x+y,0)/slow.length)}
-  if(frame>30&&now-lastChange>1800){if(avg>24&&cpu<avg*.85)scale=Math.max(fast?.52:mobile?.60:.72,scale-.04);else if(avg<13.5)scale=Math.min(fast?.88:1,scale+.02);if(shadowGen){if(avg>24)scene.shadowsEnabled=false;else if(avg<17.4)scene.shadowsEnabled=true}if(post){if(avg>23)post.bloomEnabled=false;else if(avg<17.4)post.bloomEnabled=true}lastChange=now}
-  const res=Math.min(scale,({Low:.58,Medium:.78,High:.92,Ultra:1})[window.classicHUD?.quality]||1);let rw=Math.max(1,Math.round(v.width*res/2)*2),rh=Math.max(1,Math.round(v.height*res/2)*2);if(canvas.width!==rw||canvas.height!==rh)engine.setSize(rw,rh,true);
+ function render(w,v,data){let now=performance.now();if(last&&now-last<500){let dt=now-last;avg=avg*.92+dt*.08;samples.push(dt);if(samples.length>180)samples.shift()}last=now;if(worldId!==w.id)setup(w);if(frame%30===0&&samples.length){calls=meter.drawCallsCounter?.current||0;meanFPS=Math.round(1000*samples.length/samples.reduce((a,b)=>a+b,0));let a=samples.slice().sort((x,y)=>x-y);p95=a[Math.min(a.length-1,Math.floor(a.length*.95))];p99=a[Math.min(a.length-1,Math.floor(a.length*.99))];let slow=a.slice(-Math.max(1,Math.ceil(a.length*.01)));fps1low=1000/(slow.reduce((x,y)=>x+y,0)/slow.length)}
+  if(frame>30&&now-lastChange>1800){const budget=1000/(window.classicHUD?.limit||120);if(avg>budget*1.23&&cpu<avg*.85)scale=Math.max(fast?.52:mobile?.60:.72,scale-.04);else if(avg<budget*1.05)scale=Math.min(fast?.88:1,scale+.02);if(shadowGen){if(avg>24)scene.shadowsEnabled=false;else if(avg<17.4)scene.shadowsEnabled=true}if(post){if(avg>23)post.bloomEnabled=false;else if(avg<17.4)post.bloomEnabled=true}lastChange=now}
+  const res=settings.get('native')==='1'?1:Math.min(scale,({Low:.58,Medium:.78,High:.92,Ultra:1})[window.classicHUD?.quality]||1);const full=settings.get('native')==='1';
+  let rw=Math.max(1,Math.round((full?canvas.clientWidth*devicePixelRatio:v.width*res)/2)*2),rh=Math.max(1,Math.round((full?canvas.clientHeight*devicePixelRatio:v.height*res)/2)*2);if(canvas.width!==rw||canvas.height!==rh)engine.setSize(rw,rh,true);
   let W=v.cw/v.scale,H=v.ch/v.scale,offset=H*.045,cx=v.cam.x,cy=-v.cam.y,d=5500;camera.orthoLeft=-W/2;camera.orthoRight=W/2;camera.orthoTop=H/2+offset;camera.orthoBottom=-H/2+offset;camera.position.set(cx-v.sa*v.cos*d,v.sin*d,-cy+v.ca*v.cos*d);camera.setTarget(new B.Vector3(cx,0,-cy));camera.getProjectionMatrix(true);
   if(waterTex){waterTex.uOffset=v.time*.023;waterTex.vOffset=v.time*.011}if(shadowGen&&frame%2===0){sun.position.set(v.cam.x-450,900,v.cam.y+350)}if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y)}if(w.index===0&&settings.get("legacyWorld")!=="1")classic.update(v);atmosphere.update(v,w);updateContacts(v.contacts||[]);updateEffects(v.effects||[]);let newPet=fox&&rigEnabled?v.fox:null;if(newPet){fox.update(newPet,v.time);fox.root.position.y+=classic.height(newPet.x,newPet.y)}else fox?.hide();updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time));updateRigs(v.heroes||[],v.time);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
  }
@@ -199,10 +317,10 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
   await scene.whenReadyAsync();
   progress(97,'Буферы подготовлены');await tick();last=0;frame=0;samples=[];p95=p99=fps1low=0;avg=mobile?22:16.7;
  }
- return {name:'Babylon.js',mobile,legacyUnits:true,cachedUnits:true,get riggedHeroes(){return rigEnabled},height:classic.height,disableRigs,prepare,render,info(){return {engine:'Babylon.js '+B.Engine.Version,api:engine.isWebGPU?'WebGPU':'WebGL',riggedHeroes:rigEnabled?heroRigs.size:0,rigTriangles,roninAction:roninGLB?.action,roninMetrics:roninGLB?.metrics,fps:Math.round(1000/avg),scale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),mobile,shadows:!!shadowGen&&scene.shadowsEnabled,art:paint?'hand-painted':studio?'studio':'classic',referenceStatus,surfaceTextures:paint?.textureCount||studio?.textureCount||0,terrainSource,waterCount,worldBatches,worldInstances,sceneryGLB:sceneryLibrary.size,sceneryPlaced,sceneryErrors:sceneryFailures.size,...(classic.info().worldInstances?classic.info():{}),particles:atmosphere.count(),bloom:!!post?.bloomEnabled,p95:Math.round(p95*10)/10,p99:Math.round(p99*10)/10,fps1low:Math.round(fps1low),samples:samples.length,cpu:Math.round(cpu*10)/10,gpuMs:instrumentation?Math.round(instrumentation.gpuFrameTimeCounter.average/1e5)/10:null,frameMs:Math.round(avg*10)/10,activeMeshes:scene.getActiveMeshes().length,quality:high?'high':fast?'performance':'balanced',activeIndices:scene.getActiveIndices(),cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){clearWorld();for(const a of sceneryLibrary.values())a.dispose();sceneryLibrary.clear();poses.clear();activePoses.clear();for(let r of heroRigs.values())r.dispose();heroRigs.clear();instrumentation?.dispose();atmosphere.dispose();fox?.dispose();referenceHero?.dispose();roninGLB?.dispose();armorTex.dispose();paint?.dispose();studio?.dispose();post?.dispose();shadowGen?.dispose();scene.dispose();engine.dispose()}};
+ return {name:'Babylon.js',mobile,legacyUnits:true,cachedUnits:true,get riggedHeroes(){return rigEnabled},get renderedFrames(){return frame},height:classic.height,disableRigs,prepare,render,info(){return {engine:'Babylon.js '+B.Engine.Version,api:engine.isWebGPU?'WebGPU':'WebGL',riggedHeroes:rigEnabled?heroRigs.size:0,rigTriangles,roninAction:roninGLB?.action,renderedFrames:frame,drawCalls:calls,meanFPS,resolution:canvas.width+'×'+canvas.height,animations:scene.animatables.length,foxAction:fox?.action,foxClips:fox?.clips?.size,foxVisible:fox?.root.isEnabled(),roninMetrics:roninGLB?.metrics,fps:Math.round(1000/avg),scale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),mobile,shadows:!!shadowGen&&scene.shadowsEnabled,art:paint?'hand-painted':studio?'studio':'classic',referenceStatus,surfaceTextures:paint?.textureCount||studio?.textureCount||0,terrainSource,waterCount,worldBatches,worldInstances,sceneryGLB:sceneryLibrary.size,sceneryPlaced,sceneryErrors:sceneryFailures.size,...(classic.info().worldInstances?classic.info():{}),particles:atmosphere.count(),bloom:!!post?.bloomEnabled,p95:Math.round(p95*10)/10,p99:Math.round(p99*10)/10,fps1low:Math.round(fps1low),samples:samples.length,cpu:Math.round(cpu*10)/10,gpuMs:instrumentation?Math.round(instrumentation.gpuFrameTimeCounter.average/1e5)/10:null,frameMs:Math.round(avg*10)/10,activeMeshes:scene.getActiveMeshes().length,quality:high?'high':fast?'performance':'balanced',activeIndices:scene.getActiveIndices(),cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){clearWorld();for(const a of sceneryLibrary.values())a.dispose();sceneryLibrary.clear();poses.clear();activePoses.clear();for(let r of heroRigs.values())r.dispose();heroRigs.clear();instrumentation?.dispose();atmosphere.dispose();fox?.dispose();referenceHero?.dispose();roninGLB?.dispose();armorTex.dispose();paint?.dispose();studio?.dispose();post?.dispose();shadowGen?.dispose();scene.dispose();engine.dispose()}};
 }
 async function createAsync(canvas,allowGpu=true){
- const B=window.BABYLON,p=new URLSearchParams(location.search);if(allowGpu&&p.get('gpu')==='1'&&B.WebGPUEngine&&await B.WebGPUEngine.IsSupportedAsync){let e;try{e=new B.WebGPUEngine(canvas,{antialias:false,adaptToDeviceRatio:false});await e.initAsync();return create(canvas,e)}catch(err){console.warn('WebGPU initialization failed',err);e?.dispose();const replacement=canvas.cloneNode();canvas.replaceWith(replacement);return create(replacement)}}
+ const B=window.BABYLON,p=new URLSearchParams(location.search);if(allowGpu&&p.get('gpu')!=='0'&&B.WebGPUEngine&&await B.WebGPUEngine.IsSupportedAsync){let e;try{e=new B.WebGPUEngine(canvas,{antialias:false,adaptToDeviceRatio:false});await e.initAsync();return create(canvas,e)}catch(err){console.warn('WebGPU initialization failed',err);e?.dispose();const replacement=canvas.cloneNode();canvas.replaceWith(replacement);return create(replacement)}}
  return create(canvas)
 }
 window.LCBabylon={create,createAsync};
