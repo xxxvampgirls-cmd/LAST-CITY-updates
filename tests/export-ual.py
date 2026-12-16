@@ -10,7 +10,7 @@ for side in ['r','l']:
 parents=[-1,0,1,2,3,2,5,6,0,8,9,2,11,12,0,14,15]
 out=bytearray()
 clips={}
-for name in 'Idle_Loop Walk_Fwd_Loop Jog_Fwd_Loop Sprint_Loop Punch_Cross Punch_Jab Kick OverhandThrow Spell_Double_Enter Spell_Double_Shoot_Loop Spell_Simple_Shoot Pistol_Idle_Loop Pistol_Shoot Bow_Shoot Sword_Attack_Standing Sword_Heavy_A Hit_Chest Hit_Stomach Hit_Knockback Death01 Death02 Crouch_Exit Turn90_L Turn90_R'.split():
+for name in 'Idle_Loop Walk_Fwd_Loop Jog_Fwd_Loop Sprint_Loop Punch_Cross Punch_Jab Kick OverhandThrow Spell_Double_Enter Spell_Double_Shoot_Loop Spell_Simple_Shoot Pistol_Idle_Loop Pistol_Shoot Bow_Shoot Sword_Attack_Standing Sword_Heavy_A Hit_Chest Hit_Stomach Hit_Knockback Death01 Death02 Crouch_Exit Turn90_L Turn90_R Roll Dodge_Left Dodge_Right Sword_Block Sword_GroundPound_RM Sword_Heavy_B Sword_Heavy_C Sword_Heavy_D Sword_Idle'.split():
     a=bpy.data.actions[name]
     o.animation_data.action=a
     start,end=map(int,a.frame_range)

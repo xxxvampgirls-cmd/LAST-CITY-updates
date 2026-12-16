@@ -90,9 +90,9 @@
   hud.append(compass,flip);
   const commands = {
     hit:['Атака','Space','cd',.72], dash:['Рывок','Q','dash',5],
-    ult:['Ульта','R','ult',16], pet:['Спутник','E','petCd',8],
+    ult:[window.axeNinja&&selected===1?'Буря':'Ульта','R','ult',16], pet:['Спутник','E','petCd',8],
     block:['Блок','B','blockCD',5], dodge:['Уворот','V','dodgeCD',4],
-    heavy:['Сильная атака','X','heavyCD',6]
+    heavy:[window.axeNinja?'Раскол':'Сильная атака','X','heavyCD',6]
   };
   const slots = [];
   for (const [id,[label,key,prop,duration]] of Object.entries(commands)) {
@@ -234,8 +234,8 @@
       put('lcName', player.name);
       const face=el('lcFace');
       face.alt=player.name;
-      face.classList.toggle('concept',player.name!=='Ронин');
-      face.src=player.name==='Ронин'?'classic-portrait.png?v=136':window.LC_ART?.[String(selected)] || 'classic-portrait.png?v=136';
+      face.classList.toggle('concept',player.name!==window.classicLead);
+      face.src=player.name===window.classicLead?'classic-portrait.png?v=136':window.LC_ART?.[String(selected)] || 'classic-portrait.png?v=136';
     }
     const hp=clamp(player.hp/player.max,0,1), meter=el('lcHealth');
     meter.style.setProperty('--life',hp*100+'%');
@@ -255,7 +255,7 @@
     for (const {id,button,prop,duration,extra,label} of slots) {
       const left=Math.max(0,(player[prop]||0)-time);
       button.style.setProperty('--charge', (100*clamp(1-left/duration,0,1)).toFixed(1)+'%');
-      if(extra){button.hidden=player.spec.name!=="Ронин";
+      if(extra){button.hidden=player.spec.name!==window.classicLead;
         button.disabled=left>0||!alive(player);
         button.classList.toggle('recharging',left>0);
         const text=left>0?Math.ceil(left)+' с':label;
@@ -264,7 +264,7 @@
     }
     compass.textContent='↥ '+((Math.round(yaw*180/Math.PI)%360+360)%360)+'°';
     const state=({home:'к базе',hunt:'охота',guard:'охрана',follow:'отряд',return:'рядом',explore:'поиск',sit:'сидит',look:'дозор',sleep:'спит',sniff:'след',bite:'атака',rebound:'отскок'})[pet.state]||'рядом';
-    put('foxStatus',pet.summoned&&player.spec.name==='Ронин'?'◆ '+state:'');
+    put('foxStatus',pet.summoned&&player.spec.name===window.classicLead?'◆ '+state:'');
     paintMap();
   }
   window.classicHUD={tick,get limit(){return Number(rate.value)},get quality(){return select.value;}};

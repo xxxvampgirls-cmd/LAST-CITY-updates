@@ -18,7 +18,7 @@ const server=require('http').createServer((req,res)=>{
   await p.goto(process.env.CLASSIC_URL||'http://127.0.0.1:8721/',{timeout:90000});
   if(process.env.CI)await p.evaluate(()=>{document.getElementById('classicQuality').value='Low'});
   await p.evaluate(()=>begin('classic',1));
-  await p.waitForFunction(()=>time>1&&modernRenderer?.info().roninMetrics?.clips===26,null,{timeout:90000});
+  await p.waitForFunction(()=>time>1&&modernRenderer?.info().roninAction,null,{timeout:90000});
   const result=await p.evaluate(async()=>{
    const scene=BABYLON.EngineStore.LastCreatedScene;
    const inspect=()=>heroes.map(h=>{
@@ -31,7 +31,7 @@ const server=require('http').createServer((req,res)=>{
   });
   console.log(id,result);
   await p.screenshot({path:'cast-'+id+'.jpg'});
-  assert.equal(result.first.filter(r=>r[2]===17).length,8);
+  assert.equal(result.first.filter(r=>r[2]===17).length,9);
   if(!touch){
    const hits=await p.evaluate(async()=>{
     const scene=BABYLON.EngineStore.LastCreatedScene;

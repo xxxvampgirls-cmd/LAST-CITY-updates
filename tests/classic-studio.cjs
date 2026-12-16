@@ -13,12 +13,12 @@ const server=require('http').createServer((req,res)=>{
  const p=await browser.newPage({viewport:{width:800,height:520}});
  const errors=[];p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});
  await p.goto('http://127.0.0.1:8728/character-studio.html',{timeout:120000});
- for(let i=0;i<15;i++){
+ for(let i=0;i<16;i++){
   if(i)await p.selectOption('#model',{index:i});
   await p.waitForFunction(()=>document.querySelector('#clip').options.length>0,null,{timeout:35000}).catch(async()=>{throw Error(await p.innerText('#status'))});
   const n=await p.locator('#clip option').count();
   console.log(i,await p.innerText('#info'));
-  assert.equal(n,i<8?24:i<10?26:i===10?13:6);
+  assert.equal(n,i<9?33:i<11?26:i===11?13:6);
   await p.selectOption('#clip',{index:1});
   await p.waitForTimeout(300);
   await p.screenshot({path:'studio-'+i+'.jpg'});

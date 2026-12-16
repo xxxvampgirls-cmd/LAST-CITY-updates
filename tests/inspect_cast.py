@@ -27,7 +27,7 @@ def inspect(path):
     return dict(bounds=bounds,vertices=vertices,unweighted=unweighted,unnormalized=bad,bones=bones,weighted=len(weighted),actions=[(a.name,round((a.frame_range[1]-a.frame_range[0])/scene.render.fps,3)) for a in bpy.data.actions])
 result={}
 with tempfile.TemporaryDirectory() as temp:
-    paths=[root/(n+'.glb') for n in 'mayk voron iskra oni zhbec nexia syndicate krayn'.split()]+list((root/'classic').glob('Ronin*Lite.glb'))
+    paths=[root/(n+'.glb') for n in 'mayk voron iskra oni zhbec nexia magnific_image-to-3d_lJQ0Xsfgv9 krayn magnific_image-to-3d_WD4HkERcXe'.split()]+list((root/'classic').glob('Ronin*Lite.glb'))
     for filename in ['LAST_CITY_anatomy_v2.zip','LAST_CITY_rigged.zip','Cute-Pets-Wildlife-FREE-Sample-CC0.zip']:
         with zipfile.ZipFile(root/filename) as z:
             for n in z.namelist():

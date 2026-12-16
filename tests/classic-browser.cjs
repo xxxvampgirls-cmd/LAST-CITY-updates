@@ -15,7 +15,7 @@ const server=require('http').createServer((req,res)=>{
   const p=await browser.newPage({viewport:touch?{width:844,height:390}:{width:1280,height:720},hasTouch:touch,isMobile:touch});
   p.on('pageerror',e=>{if(errors.length<4){errors.push(e.message);console.log(e.stack?.slice(0,400))}});
   p.on('console',m=>{if(['warning','error'].includes(m.type()))console.log(m.text().slice(0,140))});
-  await p.goto(process.env.CLASSIC_URL||'http://127.0.0.1:8721/',{timeout:90000});
+  await p.goto(new URL('?ronin=1',process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
   if(process.env.CI)await p.evaluate(()=>{document.getElementById('classicQuality').value='Low'});
   // Commands below belong to Ronin. Fresh profiles may default to Mayk.
   await p.evaluate(()=>{selected=ROSTER.findIndex(h=>h.name==='Ронин');begin('classic',1)});
