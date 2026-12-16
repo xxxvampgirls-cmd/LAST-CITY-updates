@@ -62,7 +62,7 @@ export async function loadClassicRonin(B,scene) {
     const first=g.targetedAnimations[0].animation.getKeys()[0].frame;
     const duration=(g.to-first)/g.targetedAnimations[0].animation.framePerSecond;
     const stride={Walk:.96,Run:5.88,Sprint:8.88}[action];
-    if(stride&&dist<60)phase+=dist/(33*stride*duration);
+    if(stride&&dist<60)phase+=dist/(33*stride*duration)*(action==='Walk'?1.15:action==='Run'?1.10:1);
     const u=h.motion||h.dead?Math.min(1,Math.max(0,1-h.left/h.duration)):stride?phase%1:(t-s.changed)/duration%1;
     g.goToFrame(first+(g.to-first)*u);
     // The game moves the actor. Cancel the clips' authored linear displacement at the pivot.
