@@ -1,7 +1,7 @@
 function motion(h,name,duration){
   if(h.spec?.name!=='Ронин')return;
   h.motion=name;h.motionId=(h.motionId||0)+1;
-  h.duration=duration;h.motionUntil=time+duration;h.guardUntil=time+3;
+  h.duration=duration;h.motionUntil=time+duration;h.guardUntil=time+6;
 }
 function classicPose(h){
   return {time:renderClock,dead:!alive(h),guard:h.guardUntil>time,evolved:h.lv>=12||h===player&&heroLevel(h.i)>=100,
@@ -61,10 +61,10 @@ function updateStance(h,manual){
   }
   if(manual||h.walk>time||h.nextScan>time)return;
   h.nextScan=time+.2;
-  const threat=near(h,combatLists().legal[1-h.team],205,visibleTarget);
+  const threat=near(h,combatLists().legal[1-h.team],h.drawn?205:Math.min(115,h.spec.range+40),visibleTarget);
   if(threat){
     if(!h.drawn){motion(h,'DrawSword',.74);h.drawn=true}
-    h.guardUntil=time+3
+    h.guardUntil=time+6
   }else if(h.drawn&&h.guardUntil<time){
     h.drawn=false;motion(h,'SheatheSword',.9);h.guardUntil=0
   }
