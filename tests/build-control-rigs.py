@@ -83,6 +83,9 @@ for name, values in profiles:
         weights/=weights.sum(1,keepdims=True)
         for i,row in enumerate(ids):
             for k,j in enumerate(row):groups[j].add([i],float(weights[i,k]),'REPLACE')
+        transform=m.matrix_world.copy()
+        m.parent=rig
+        m.matrix_world=transform
         m.modifiers.new('Classic','ARMATURE').object=rig
     bpy.ops.wm.save_as_mainfile(filepath=str(out/(name+'.blend')),compress=True)
     print('RIG',name,len(data.bones),len(samples),flush=True)
