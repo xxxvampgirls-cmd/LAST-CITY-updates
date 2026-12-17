@@ -174,6 +174,28 @@ export function paintValley(w,valley,layout,resolution){
     g.fill();
   }
   for(const z of w.rocks)halo(g,z.x,z.y,z.r*3.3,z.r*2.6,pal[2]+'d8',z.x);
+  if(w.rocks.some(o=>o.zone)){
+    // Broad soil transitions are baked once. Never repaint the road or water layer.
+    for(const o of w.rocks){
+      const tone=({blossom:'#cc8d86',bamboo:'#237566',ruins:'#b99b65',canyon:'#926449',shrine:'#245050'})[o.zone];
+      halo(g,o.x,o.y,255,170,tone+'bb',-.67);
+      halo(g,o.x,o.y,110,91,'#223734b8');
+    }
+    for(const z of [...w.bosses,...w.camps,...w.bases]){
+      const boss=z.kind==='lord'||z.kind==='guardian',base=z.kind==='base';
+      const tone=base?(z.team?'#443650':'#e4a2ad'):boss?(z.kind==='lord'?'#684381':'#1b928e'):
+        ({gold:'#cb9a4a',blue:'#bb5732',red:'#954570',xp:'#3a975b'})[z.type];
+      const r=base?325:boss?162:102;
+      halo(g,z.x,z.y,r*1.5,r*1.3,tone+'ed');
+      if(base)continue;
+      g.save();g.translate(z.x,z.y);
+      for(let i=0;i<3;i++){
+        g.strokeStyle=i===1?tone+'dd':'#f5e0ac90';g.lineWidth=i===1?6:2;
+        g.setLineDash([r*.18,r*.06]);g.beginPath();g.arc(0,0,r*(.51+.065*i),0,TAU);g.stroke();
+      }
+      g.restore();
+    }
+  }
   for(const ps of w.cross) {
     line(g,ps,53,'#56674752');line(g,ps,44,'#cab17a85');line(g,ps,26,'#d9bf8b69');
     g.setLineDash([5,11]);line(g,ps,3,'#f4dba455');g.setLineDash([]);

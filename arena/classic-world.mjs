@@ -1,4 +1,4 @@
-import { makeValley, paintValley } from './classic-terrain.mjs?v=137';
+import { makeValley, paintValley } from './classic-terrain.mjs?v=172w';
 
 // Only existing Classic asset paths. Reuse the original vertex pigments and static geometry.
 const KIT={
@@ -13,7 +13,7 @@ const WIND=new Set(['sakura','maple','pine','bamboo','bush','flower','grass']);
 const TAU=Math.PI*2, sq=x=>x*x;
 const seedGen=seed=>()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
 
-function layoutWorld(w,valley) {
+function layoutWorld(w,valley,library) {
   const S=w.size,items=[],rand=seedGen(7223+w.index);
   function put(asset,x,y,r,height,angle=0,opt={}){
     items.push({asset,x,y,r,height,angle,seed:x*.4+y*.25,...opt});
@@ -44,7 +44,13 @@ function layoutWorld(w,valley) {
       mirror(d>lim?'pine':'maple',d,-95,32,h,1,{base:-5});
       mirror(d>lim?'sakura':'maple',-95,d,32,h,-1,{base:-5});
     }
-    mirror('gate',lim*.42,lim*.42,50,78,-Math.PI/4);
+    if(w.rocks.some(o=>o.zone)){
+      for(const k of [0,1]){
+        const x=k?lim*.72:49,y=k?49:lim*.72;
+        mirror('gate',x,y,35,63,k?Math.PI:Math.PI/2);
+        mirror(team?'pine':'sakura',x+36,y+36,25,58,k);
+      }
+    }else mirror('gate',lim*.42,lim*.42,50,78,-Math.PI/4);
     for(const s of [-1,1]){
       const x=lim*.42+s*49,y=lim*.42-s*49;
       mirror('sakura',x,y,32,61,s*.45);
@@ -56,6 +62,28 @@ function layoutWorld(w,valley) {
   for(let i=0;i<w.rocks.length;i++) {
     const z=w.rocks[i],s=2*(i%2)-1,r=z.r,angle=(i%2)*Math.PI;
     const place=(name,wid,h,a=0)=>put(name,z.x,z.y,r*wid,r*h,angle+a);
+    if(z.zone){
+      const pair=i>>1,west=i%2===0;
+      const [core,canopy,accent]=({
+        blossom:west?['crag','sakura','maple']:['crag','pine','maple'],
+        bamboo:['bamboo','bamboo',west?'pine':'sakura'],
+        ruins:[pair%3?'ruin':'shrine','maple','pine'],
+        canyon:['crag','crag',west?'pine':'maple'],
+        shrine:[pair%3?'pine':'shrine','pine',west?'sakura':'bamboo']
+      })[z.zone];
+      const built=core==='shrine'||core==='ruin',cliff=z.zone==='canyon';
+      place(core,built?.89:1,cliff?2.48:built?2.1:1.62,pair*.65);
+      const count=built?2:cliff?4:7;
+      for(let j=0;j<count;j++){
+        const a=angle+pair*2.4+j*TAU/count;
+        const d=r*(built?1.04:.73+.25*rand());
+        const kind=j%4===0?accent:canopy;
+        put(kind,z.x+d*Math.cos(a),z.y+d*Math.sin(a),r*(built?.36:.47+.27*rand()),
+          r*(cliff?1.12+rand():1.62+rand()*.91),a);
+        put(j%3?'grass':'flower',z.x+1.21*d*Math.cos(a+.23),z.y+1.21*d*Math.sin(a+.23),9,11,a);
+      }
+      continue;
+    }
     // Exposed outcrops are the only collision props permitted in the shallows.
     const type=Math.abs(valley.bank(z.x,z.y))<r+36?4:Math.floor(i/2)%8;
     if(type===0)place('shrine',1.04,2.6,Math.PI*.25);
@@ -90,6 +118,25 @@ function layoutWorld(w,valley) {
     }
     if(i%3===0) put('bamboo',q.x+q.r*.34,q.y-q.r*.52,14,43,angle);
   }
+  // Each approach stays open toward the nearest trail. The rear arc
+  // carries the minerals and rubble, outside the monster's spawn radius.
+  if(w.rocks.some(o=>o.zone)){
+    for(const o of [...w.camps,...w.bosses]){
+      const boss=o.kind!=='camp';
+      const set=boss?(o.kind==='guardian'?['jade','pine','guardian','bamboo']:['amethyst','crag','guardian','maple']):
+        ({gold:['crag','maple','grass','lantern'],red:['amethyst','maple','crag','flower'],
+          blue:['crag','amethyst','crag','maple'],xp:['bamboo','flower','jade','pine']})[o.type];
+      const front=Math.atan2(S/2-o.y,S/2-o.x);
+      for(let j=0;j<9;j++){
+        const a=front+Math.PI+(j-4)*.42,d=(boss?112:68)+(j%2)*10;
+        const x=o.x+Math.cos(a)*d,y=o.y+Math.sin(a)*d;
+        if(Math.abs(valley.bank(x,y))<45||w.paths.some(l=>pathDist({x,y},l)<86)||
+           w.cross.some(l=>pathDist({x,y},l)<42)||w.rocks.some(z=>Math.hypot(x-z.x,y-z.y)<z.r+22))continue;
+        const kind=set[j%4],tall=WIND.has(kind)&&kind!=='flower'&&kind!=='grass';
+        put(kind,x,y,boss?16:11,tall?47:boss?35:19,a);
+      }
+    }
+  }else
   for(const o of [...w.camps,...w.bosses]){
     const big=o.kind!=='camp',r=big?88:48;
     for(let j=0;j<4;j++){
@@ -118,7 +165,18 @@ function layoutWorld(w,valley) {
       if(i%5===1)putEdge('peak',t,300+rand()*70,140+rand()*64,120+rand()*145,rand()*TAU);
       if(!house&&i%2===0)putEdge('crag',t+51,158+rand()*68,87+rand()*60,57+rand()*65,rand()*TAU);
       if(house)continue;
-      const species=['pine','pine','sakura','maple','bamboo'];
+      const species=w.rocks.some(o=>o.zone)?
+        (edge<2?['pine','pine','maple','pine','bamboo']:['sakura','sakura','pine','bamboo','sakura']):
+        ['pine','pine','sakura','maple','bamboo'];
+      if(w.rocks.some(o=>o.zone)){
+        const cluster=(i+edge*3)%7;
+        if(cluster===3||cluster===4)continue;
+        const depth=25+41*(1+Math.cos(i*1.7+edge));
+        for(let j=0;j<(cluster===0?4:2);j++){
+          putEdge(species[(i+j)%5],t+j*37+rand()*16,depth+rand()*38,24+rand()*26,46+rand()*73,rand()*TAU);
+        }
+        continue;
+      }
       putEdge(species[i%5],t+21,28+rand()*34,34+rand()*20,65+rand()*35,rand()*TAU);
       putEdge(species[(i+2)%5],t+65,36+rand()*34,38,64+rand()*34,rand()*TAU);
     }
@@ -127,7 +185,23 @@ function layoutWorld(w,valley) {
     const p=side<0?-88:S+88;
     put('fall',p,p,113,127,side<0?-Math.PI*.75:Math.PI*.25,{base:-10});
   }
-  return items;
+  if(!w.rocks.some(z=>z.zone))return items;
+  const structures=[],trees=new Set(['bamboo','sakura','maple','pine']);
+  const buildings=new Set(['gate','house','forge','merchant','inn','villa','shrine','castle','ruin']);
+  const accepted=items.filter(a=>{
+    const info=library.get(a.asset);
+    if(!info||(!trees.has(a.asset)&&!buildings.has(a.asset)))return true;
+    const rad=a.bound=info.radius*Math.min(a.height/info.h,a.r*2.08/info.span);
+    if(w.paths.some(line=>pathDist(a,line)<68+rad)||w.cross.some(line=>pathDist(a,line)<27+rad))return false;
+    if(buildings.has(a.asset)){
+      if(structures.some(o=>Math.hypot(a.x-o.x,a.y-o.y)<rad+o.bound+2))return false;
+      structures.push(a);
+    }
+    return true;
+  });
+  if(new URLSearchParams(location.search).has('worldAudit'))
+    window.classicFootprints=accepted.filter(a=>a.bound).map(({x,y,bound,asset})=>({x,y,bound,asset}));
+  return accepted;
 }
 
 function guardianData(B) {
@@ -207,7 +281,9 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       }
       data.colors=colors;
     }
-    return {data,h,span,minY,cx:(minX+maxX)*.5,cz:(minZ+maxZ)*.5};
+    let radius=0;
+    for(let i=0;i<pos.length;i+=3)radius=Math.max(radius,Math.hypot(pos[i]-(minX+maxX)/2,pos[i+2]-(minZ+maxZ)/2));
+    return {data,h,span,radius,minY,cx:(minX+maxX)*.5,cz:(minZ+maxZ)*.5};
   }
   async function loadAsset(key) {
     if(library.has(key))return;
@@ -431,8 +507,12 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     sun.diffuse=rgb(1,.924,.792);sun.intensity=.82;
     scene.clearColor=new B.Color4(.24,.38,.38,1);
     valley=makeValley(w,mobile||fast);
-    const layout=layoutWorld(w,valley);
+    const layout=layoutWorld(w,valley,library);
     makeLand(w,layout);makeRidges();makeRiver();populate(layout);
+    if(w.rocks.some(o=>o.zone)){
+      w.groves=layout.filter(a=>a.asset==='sakura'||a.asset==='bamboo')
+        .map(a=>({x:a.x,z:a.y,y:valley.land(a.x,a.y),height:a.height,pink:a.asset==='sakura',seed:a.seed}));
+    }
     source='Classic · '+(valley.n+1)+'²';
   }
   function update(v){
