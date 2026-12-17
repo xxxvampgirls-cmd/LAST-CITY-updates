@@ -84,3 +84,6 @@ Integrated main 69bef8c with coin pickup and monster AI. Edge cut, charge, disch
 
 ## Combat FX stage 2
 PR 11 deployed separately at 233659a8. Existing monster Death clips blend over 140 ms, with varied timing, impact debris and a final fade. Tower pieces fade into the original collidable ruin. Edge classic-fall.cjs verified beetle defeat, visible respawn, destroyed tower hp 0, collision radius 18 and zero surviving destruction effects. See tests/fall-phases.jpg. Remaining work includes visual review of both boss deaths, individual hero death poses, damage cracks and sustained performance on mobile. No credit purchases.
+
+## Publication hold PR 12
+GitHub Actions 50150898375 failed twice at tests/classic-browser.cjs line 72 after reset(0) and 72000 simulation ticks. Both bases remained at 1900 HP after 3600 s. Scores 5–1 and 0–1. Local beetle and tower checks passed. No stage 2 deployment. Investigate wave state, stuck navigation, protected tower ranks, and compare the same seed on main. Keep the victory assertion intact. Stage 1 is live at 233659a8.
