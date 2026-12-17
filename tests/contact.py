@@ -2,7 +2,7 @@ import bpy
 o=bpy.data.objects['Armature']
 o.animation_data_create()
 for n in 'Punch_Cross Punch_Jab Kick OverhandThrow Spell_Double_Shoot_Loop Spell_Simple_Shoot Pistol_Shoot Sword_Attack_Standing Sword_Heavy_A'.split():
- a=bpy.data.actions[n];o.animation_data.action=a
+ a=bpy.data.actions[n];o.animation_data.action=a;o.animation_data.action_slot=a.slots[0]
  lo,hi=map(int,a.frame_range)
  values=[]
  for f in range(lo,hi+1):

@@ -1,3 +1,4 @@
+import {bindFeet} from './classic-feet.mjs?v=172';
 // Original animated fox prototype; native Babylon geometry, no borrowed character asset.
 export function makeFoxPrototype(B,scene){
  const root=new B.TransformNode('kitsune',scene),parts=[],legs=[],tails=[];
@@ -27,8 +28,9 @@ export async function loadAnimatedFox(B,scene){
  a.addAllToScene();const root=new B.TransformNode('fox-world',scene),offset=new B.TransformNode('fox-offset',scene);offset.parent=root;let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity);for(let m of a.meshes){if(!m.getTotalVertices())continue;if(/LOD1/i.test(m.name)){m.setEnabled(false);continue}m.alwaysSelectAsActiveMesh=true;m.computeWorldMatrix(true);let b=m.getBoundingInfo().boundingBox;min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld);m.isPickable=false}if(!Number.isFinite(min.y)||max.y-min.y<.001){a.dispose();root.dispose();throw Error('Invalid fox bounds')}for(let n of a.rootNodes)n.parent=offset;offset.position.set(-(min.x+max.x)/2,-min.y,-(min.z+max.z)/2);offset.scaling.setAll(1);let base=20/(max.y-min.y),groups=a.animationGroups;groups.forEach(g=>g.stop());let find=re=>groups.find(g=>re.test(g.name)),idle=find(/idle|stand|breath/i),walk=find(/walk/i),run=find(/run|trot/i)||walk,attack=find(/attack|bite/i),jump=find(/jump/i),sit=find(/^sit$/i),idleAlt=find(/^idle_alt$/i);if(!idle||!walk){a.dispose();root.dispose();throw Error('Fox locomotion clips missing: '+groups.map(g=>g.name).join(', '))}let active=null;root.setEnabled(false);console.info('Fox animations',groups.map(g=>g.name));
 
  const clips=new Map(groups.map(g=>[g.name.toLowerCase(),g]));
+ const contact=bindFeet(B,scene,root,a.skeletons[0],'fox');
  let fade,changed=0,prev,yaw,lastX,lastY,gait=0;
- return {root,clips,get action(){return active?.name},update(p,t){
+ return {root,clips,get action(){return active?.name},update(p,t,height){
    const dt=Math.max(0,Math.min(.12,t-(prev??t)));prev=t;
    root.setEnabled(true);root.position.set(p.x,0,p.y);
    const angle=Math.PI/2-(p.angle||0);yaw??=angle;
@@ -50,7 +52,9 @@ export async function loadAnimatedFox(B,scene){
    const rate=g===walk||g===run?Math.max(.55,Math.min(1.8,p.speed/((g===run?165:76)*(p.scale||1)))):1;
    if(t===changed)g.elapsed=0;else g.elapsed=(g.elapsed||0)+dt*rate;
    const locomotion=!p.testClip&&(g===walk||g===run);
-   if(locomotion&&distance<40)gait=(gait+distance/((g===run?165:76)*(p.scale||1)*duration))%1;
+   const stride=(g===run?15:9)*(p.scale||1);
+   if(locomotion&&distance<40)gait=(gait+distance/stride)%1;
+   if(contact)Object.assign(contact,{on:locomotion,phase:gait,stride,run:g===run,height});
    const phase=locomotion?gait:g.elapsed/(key==='attack'?.64:key==='jump'?.68:duration);
    g.goToFrame(g.from+(g.to-g.from)*(g.loopAnimation?phase%1:Math.min(1,phase)))
  },hide(){root.setEnabled(false);active?.stop();fade?.stop();active=fade=null;prev=yaw=lastX=lastY=undefined;gait=0},dispose(){a.dispose();root.dispose()}};
