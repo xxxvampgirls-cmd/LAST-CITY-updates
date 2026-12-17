@@ -1,0 +1,95 @@
+{
+  "sourceRun": 50002284505,
+  "sourceArtifact": 17091793638,
+  "identityStatus": "visual working labels, not canonical game names",
+  "models": [
+    {
+      "id": "0eNCIU5TfW",
+      "file": "magnific_image-to-3d_0eNCIU5TfW.glb",
+      "label": "Тануки-инженер",
+      "rigFamily": "biped-tail",
+      "rigVerified": false,
+      "animationVerified": false
+    },
+    {
+      "id": "4RxMVnH9Aa",
+      "file": "magnific_image-to-3d_4RxMVnH9Aa.glb",
+      "label": "Кристальный голем",
+      "rigFamily": "heavy-biped",
+      "rigVerified": false,
+      "animationVerified": false
+    },
+    {
+      "id": "JNKWuxuOq4",
+      "file": "magnific_image-to-3d_JNKWuxuOq4.glb",
+      "label": "Кицунэ",
+      "rigFamily": "biped-multitail",
+      "rigVerified": false,
+      "animationVerified": false
+    },
+    {
+      "id": "KLm9i4Gkqp",
+      "file": "magnific_image-to-3d_KLm9i4Gkqp.glb",
+      "label": "Лесной хранитель",
+      "rigFamily": "biped",
+      "rigVerified": false,
+      "animationVerified": false
+    },
+    {
+      "id": "WD4HkERcXe",
+      "file": "magnific_image-to-3d_WD4HkERcXe.glb",
+      "label": "Лесной голем",
+      "rigFamily": "heavy-biped",
+      "rigVerified": false,
+      "animationVerified": false
+    },
+    {
+      "id": "YMPh2CKWeC",
+      "file": "magnific_image-to-3d_YMPh2CKWeC.glb",
+      "label": "Сереброволосый ниндзя",
+      "rigFamily": "biped-scarf",
+      "rigVerified": false,
+      "animationVerified": false
+    },
+    {
+      "id": "aFMO2Y8fSh",
+      "file": "magnific_image-to-3d_aFMO2Y8fSh.glb",
+      "label": "Бронированный жук",
+      "rigFamily": "arthropod",
+      "rigVerified": false,
+      "animationVerified": false
+    },
+    {
+      "id": "lJQ0Xsfgv9",
+      "file": "magnific_image-to-3d_lJQ0Xsfgv9.glb",
+      "label": "Лавовый голем",
+      "rigFamily": "heavy-biped",
+      "rigVerified": false,
+      "animationVerified": false
+    },
+    {
+      "id": "ovnkHnI829",
+      "file": "magnific_image-to-3d_ovnkHnI829.glb",
+      "label": "Ниндзя в капюшоне",
+      "rigFamily": "biped-scarf",
+      "rigVerified": false,
+      "animationVerified": false
+    },
+    {
+      "id": "p8ZHm2qehw",
+      "file": "magnific_image-to-3d_p8ZHm2qehw.glb",
+      "label": "Они-самурай",
+      "rigFamily": "heavy-biped",
+      "rigVerified": false,
+      "animationVerified": false
+    },
+    {
+      "id": "xSfnBZljfW",
+      "file": "magnific_image-to-3d_xSfnBZljfW.glb",
+      "label": "Черепаха-храм",
+      "rigFamily": "quadruped-tail",
+      "rigVerified": false,
+      "animationVerified": false
+    }
+  ]
+}
