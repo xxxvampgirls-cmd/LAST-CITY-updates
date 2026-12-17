@@ -17,6 +17,7 @@ const server=require('http').createServer((req,res)=>{
  p.setDefaultTimeout(45000);await p.evaluate(()=>begin('classic',1));
  await p.waitForFunction(()=>time>1,null,{timeout:90000});
  console.log(await p.evaluate(()=>[player.name,modernRenderer.info().roninAction]));
+ await p.evaluate(view=>window.gaitView=view,process.env.GAIT_VIEW||'side');
  const label=process.argv[2]||'motion';
  const out=path.resolve(label);fs.mkdirSync(out,{recursive:true});
  await p.evaluate(()=>{
@@ -53,7 +54,8 @@ const server=require('http').createServer((req,res)=>{
   s.onBeforeRenderObservable.add(()=>{
    if(!frame)return;
    const {x,y,h,id}=frame,span=[70,65,69,69,64,69,67,68,72,68,34,56,112,174,182,42,54,54,52,56][id];
-   cam.position.set(x,h+span*.56,y+span*1.7);cam.setTarget(new V(x,h+span*.39,y));
+   const face=window.gaitView==='both'?(frame.k<16?1:-1):0;
+   cam.position.set(x+face*span*1.7,h+span*.56,y+(face?0:span*1.7));cam.setTarget(new V(x,h+span*.39,y));
    cam.orthoTop=span*.5;cam.orthoBottom=-span*.5;
    cam.orthoRight=span*cam.getEngine().getAspectRatio(cam)/2;cam.orthoLeft=-cam.orthoRight;cam.getProjectionMatrix(true)
   });

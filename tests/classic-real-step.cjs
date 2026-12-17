@@ -59,6 +59,8 @@ const server=require('http').createServer((req,res)=>{
   const arc=a=>Math.abs(Math.atan2(Math.sin(a),Math.cos(a)));
   assert.ok(steps.every(s=>s.feet.flat().every(Number.isFinite)));
   assert.ok(steps.some(s=>arc(s.yaw-steps[0].yaw)>2.7));
+  const widths=steps.map(({feet:[a,b],yaw})=>(a[0]-b[0])*Math.cos(yaw)-(a[2]-b[2])*Math.sin(yaw));
+  assert.ok(widths.every(w=>w*widths[0]>0),'feet crossed during reversal');
   assert.equal(clip,'Sword_Idle');
   const settled=steps.filter(s=>s.t>steps.at(-1).t-.12);
   assert.ok(settled.length>=2);
