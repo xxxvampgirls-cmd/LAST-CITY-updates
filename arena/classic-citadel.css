@@ -38,3 +38,30 @@
  #lobby .lc5.showhome{grid-template-rows:minmax(0,1fr) minmax(248px,38vh)!important}
  #lobby .lc5 .quick button{min-height:40px!important}
 }
+
+
+/* Sakura cinematic lobby — preserve existing game controls and live model viewer. */
+#lobby:has(.lc5){background:radial-gradient(ellipse at 25% 0%,#51353e,#141c2a 52%,#0b111b)!important;padding:clamp(6px,1.3vw,20px)!important;display:flex;flex-direction:column;gap:8px}
+#lobby:has(.lc5)>header{flex:none;width:100%;margin:0 auto!important;border:1px solid #c7a77b55!important;border-radius:6px!important;background:linear-gradient(100deg,#151d2a,#262b38)!important;box-shadow:0 8px 24px #0003}
+#lobby:has(.lc5)>header h1{font-family:Georgia,serif;font-style:normal;letter-spacing:.15em;color:#fff0d8;text-shadow:0 2px 12px #000}
+#lobby:has(.lc5)>header h1 b{color:#e9b579}
+#lobby:has(.lc5)>header .tag{color:#c9a67f;letter-spacing:.18em}
+#lobby:has(.lc5)>nav{display:none!important}
+#lobby:has(.lc5) #hub{flex:1;width:100%;min-height:0!important;margin:0 auto!important}
+#lobby:has(.lc5) #hub>.reveal{height:100%!important}
+#lobby .lc5.showhome{height:100%!important;min-height:0!important;max-height:none!important;gap:0!important;border:1px solid #c9a77b70!important;border-radius:8px!important;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr)!important;box-shadow:0 16px 50px #0006}
+#lobby .lc5 .showfigure{background:linear-gradient(0deg,#101724e8,transparent 34%,transparent 75%,#402a3633),url('sakura-lobby.svg') center / cover!important}
+#lobby .lc5 .lc-petals{display:none!important}
+#lobby .lc5 .showmenu{height:100%!important;min-height:0!important;justify-content:center!important;background:radial-gradient(ellipse at 0 0,#343345,#171e2b 65%,#101722)!important;border:0!important;border-left:1px solid #c7a77b55!important;border-radius:0!important;padding:clamp(12px,2.8vw,42px)!important;gap:clamp(8px,1.7vh,20px)!important}
+#lobby .lc5 .lc2-kicker{color:#e2bc91!important;letter-spacing:.2em!important;text-align:left!important}
+#lobby .lc5 .showmenu button.lc2-battle{background:linear-gradient(125deg,#f8dda1,#d9a35e 60%,#b67a43)!important;border:1px solid #ffe4ad!important;border-radius:5px!important;box-shadow:0 5px 0 #76502e,0 12px 28px #0005!important;color:#261a17!important;min-height:clamp(54px,10vh,100px)!important}
+#lobby .lc5 .lc2-battle strong{font-size:clamp(22px,3vw,42px)!important;letter-spacing:.08em}
+#lobby .lc5 .lc2-evolution{background:linear-gradient(110deg,#34434a,#202d3b)!important;color:#f5dfbd!important;border:1px solid #a4b5b480!important;border-radius:5px!important;min-height:42px!important}
+#lobby .lc5 .quick{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+#lobby .lc5 .showmenu .quick button{background:linear-gradient(145deg,#303b4a,#202936)!important;border:1px solid #a2a9ac40!important;border-radius:5px!important;box-shadow:none!important;min-height:clamp(48px,10vh,96px)!important}
+#lobby .lc5 .quick svg{color:#e9c18b!important}
+#lobby .lc5 .heroname{background:linear-gradient(90deg,#111925ef,#252c39e8)!important;border:1px solid #e4bd8170!important;border-radius:4px!important;box-shadow:0 8px 24px #0005!important}
+#lobby .lc5 .lc2-foot a,#lobby .lc5 .lc2-foot button{color:#e8d4b6!important;text-decoration:none;border:1px solid #c6a77855!important;border-radius:4px!important;padding:8px 12px!important}
+@media(orientation:portrait){#lobby .lc5.showhome{grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr) auto!important}#lobby .lc5 .showmenu{height:auto!important;padding:10px!important;gap:7px!important;border-left:0!important;border-top:1px solid #c7a77b55!important}#lobby .lc5 .showmenu .quick button{min-height:42px!important}#lobby .lc5 .showmenu button.lc2-battle{min-height:52px!important}}
+@media(max-height:500px) and (orientation:landscape){#lobby .lc5 .showmenu{padding:7px 12px!important;gap:5px!important}#lobby .lc5 .showmenu .quick button{min-height:32px!important}#lobby .lc5 .showmenu button.lc2-battle{min-height:42px!important}#lobby .lc5 .lc2-evolution{min-height:28px!important}#lobby .lc5 .lc2-foot a,#lobby .lc5 .lc2-foot button{padding:3px 8px!important}}
+@media(prefers-reduced-motion:reduce){#lobby .lc5 *{animation:none!important;transition:none!important}}
