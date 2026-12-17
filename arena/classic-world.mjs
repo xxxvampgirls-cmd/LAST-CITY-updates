@@ -2,7 +2,7 @@ import { makeValley, paintValley } from './classic-terrain.mjs?v=137';
 
 // Only existing Classic asset paths. Reuse the original vertex pigments and static geometry.
 const KIT={
-  castle:'Buildings/Temple2',shrine:'Buildings/Temple1',house:'Buildings/House1',forge:'Buildings/Forge1',
+  castle:'Buildings/Temple2',shrine:'Buildings/Temple1',house:'Buildings/House1',merchant:'Buildings/House2',inn:'Buildings/House3',villa:'Buildings/House4',forge:'Buildings/Forge1',
   ruin:'Ruins/Temple1_Ruin',gate:'Walls/Gate',wall:'Walls/StoneWall',
   sakura:'Trees/Sakura1',maple:'Trees/Maple1',pine:'Trees/Pine1',bamboo:'Trees/Bamboo1',
   bush:'Flora/Bush1',grass:'Flora/Grass1',flower:'Flora/Flower1',
@@ -33,8 +33,9 @@ function layoutWorld(w,valley) {
     mirror('shrine',-40,lim,69,123,Math.PI/2);
     for(let i=0;i<8;i++){
       const t=lim+131+i*91;
-      mirror(i===1?'forge':'house',t,-66-16*(i%2),34+i%3*4,54+i%3*9,Math.PI+i%2*.22);
-      mirror(i===1?'forge':'house',-64-14*(i%3),t,34+i%3*4,58+i%2*14,Math.PI/2-i%2*.2);
+      const district=['house','forge','merchant','villa','inn','house','merchant','inn'];
+      mirror(district[i],t,-66-16*(i%2),34+i%3*4,54+i%3*9,Math.PI+i%2*.22);
+      mirror(district[7-i],-64-14*(i%3),t,34+i%3*4,58+i%2*14,Math.PI/2-i%2*.2);
       mirror('wall',t,-1,35,18,0);
       mirror('wall',-1,t,35,18,Math.PI/2);
     }

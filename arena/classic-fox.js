@@ -58,7 +58,8 @@ function freePetAI(h,p,dt){
  if(p.goal&&D(p,p.goal)>6)navigate(p,p.goal,dt*(home||dist>leash?245:p.state==='explore'?72:p.state==='rebound'?95:167));
  else {p.goal=null;if(p.state==='explore')set('sniff')}
  // Keep a small separation from allies, without crossing a bank or solid object.
- for(const other of [h,...minions]){
+ for(let j=-1;j<minions.length;j++){
+  const other=j<0?h:minions[j];
   if(!alive(other)||Math.abs(other.x-p.x)>22||Math.abs(other.y-p.y)>22)continue;
   const distance=D(p,other),radius=other===h?21:14;
   if(distance>=radius)continue;
