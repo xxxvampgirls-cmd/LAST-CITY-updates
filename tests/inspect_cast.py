@@ -1,4 +1,5 @@
 """Blender -b --factory-startup --python-exit-code 1 -P inspect_cast.py -- arena report.json"""
+import base64
 import bpy, sys, json, zipfile, tempfile, pathlib, math
 from mathutils import Vector
 root,out=map(pathlib.Path,sys.argv[sys.argv.index('--')+1:])
@@ -28,6 +29,9 @@ def inspect(path):
 result={}
 with tempfile.TemporaryDirectory() as temp:
     paths=[root/(n+'.glb') for n in 'mayk voron iskra oni zhbec nexia magnific_image-to-3d_lJQ0Xsfgv9 krayn magnific_image-to-3d_WD4HkERcXe'.split()]+list((root/'classic').glob('Ronin*Lite.glb'))
+    robot=pathlib.Path(temp)/'Classic-robot.glb'
+    robot.write_bytes(base64.b64decode((root/'apk-minion.js').read_text().split('"')[1]))
+    paths.append(robot)
     for filename in ['LAST_CITY_anatomy_v2.zip','LAST_CITY_rigged.zip','Cute-Pets-Wildlife-FREE-Sample-CC0.zip']:
         with zipfile.ZipFile(root/filename) as z:
             for n in z.namelist():

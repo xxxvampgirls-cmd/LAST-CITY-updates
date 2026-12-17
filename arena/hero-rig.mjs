@@ -1,3 +1,4 @@
+import {footPath} from './classic-feet.mjs?v=172';
 // LAST CITY v60 original articulated armor kit. One skinned mesh per hero.
 export function makeHeroRig(B,scene,spec,material){
  const id=spec.side*5+spec.i,heavy=spec.role==='Танк',mage=spec.role==='Маг',gun=spec.role==='Стрелок',female=[0,4,7].includes(id);
@@ -55,8 +56,23 @@ export function makeHeroRig(B,scene,spec,material){
  if(id===5){for(let s of [-1,1])rod([0,58,s*4],[3,68,s*8],2.3,.05,trim,head,8)}
  if(mage){for(let j=0;j<6;j++){let a=j*Math.PI/3;rod([3+Math.cos(a)*5,55,arms[1]&& (heavy?14:12)+Math.sin(a)*5],[3+Math.cos(a)*6,61,(heavy?14:12)+Math.sin(a)*6],.7,.08,trim,arms[1][2],5)}}
  const mesh=new B.Mesh('hero-rig-'+id,scene),data=new B.VertexData();data.positions=new Float32Array(P);data.normals=new Float32Array(N);data.colors=new Float32Array(C);data.uvs=new Float32Array(UV);data.indices=new Uint16Array(indices);data.matricesIndices=new Float32Array(I);data.matricesWeights=new Float32Array(W);data.applyToMesh(mesh,false);mesh.skeleton=skeleton;mesh.numBoneInfluencers=4;mesh.computeBonesUsingShaders=true;mesh.material=material;mesh.isPickable=false;mesh.alwaysSelectAsActiveMesh=true;mesh.setEnabled(false);skeleton.prepare();
- const zero=new B.Vector3(0,0,0),rot=bones.map(()=>zero.clone());let prevTime=null,blend=1;function pose(i,x,y,z){let p=rot[i];p.set(p.x+(x-p.x)*blend,p.y+(y-p.y)*blend,p.z+(z-p.z)*blend);bones[i].setRotation(p,B.Space.LOCAL)}
- return {mesh,skeleton,triangles:indices.length/3,update(h,t){blend=prevTime===null?1:1-Math.exp(-Math.max(0,Math.min(.12,t-prevTime))*22);prevTime=t;mesh.setEnabled(true);mesh.position.set(h.x,Math.abs(Math.sin(h.gait||0))*(h.walk?1.1:0),h.y);mesh.rotation.y=-(h.angle||0);let k=heavy?1.12:1;mesh.scaling.set(k,k,k);let walk=h.walk?Math.sin(h.gait||0):0,attack=h.attack||0,dash=h.dash?1:0,cast=h.cast||0,hit=h.hit||0;pose(pelvis,0,0,-dash*.12);pose(chest,0,walk*.045+attack*.12,-dash*.19+attack*.09-hit*.18);pose(head,0,0,.03*Math.sin(t*2+id));pose(cape,walk*.08,walk*.16,-.12-walk*.1-dash*.24);
- for(let i=0;i<2;i++){let s=i?1:-1,g=walk*s,[hi,kn,an]=legs[i],[sh,el,ha]=arms[i];pose(hi,0,0,g*.43-dash*.2);pose(kn,0,0,-Math.max(0,-g)*.65);pose(an,0,0,Math.max(0,-g)*.21);pose(sh,s*.06,i?attack*.8:0,-g*.32+(i?attack*1.05:0)+cast*.9);pose(el,0,0,.16+(i?attack*.44:0));pose(ha,0,0,i?attack*.32:0)}
+ const zero=new B.Vector3(0,0,0),rot=bones.map(()=>zero.clone());let prevTime=null,blend=1,travel=0,lastX,lastZ,mix=0;function pose(i,x,y,z){let p=rot[i];p.set(p.x+(x-p.x)*blend,p.y+(y-p.y)*blend,p.z+(z-p.z)*blend);bones[i].setRotation(p,B.Space.LOCAL)}
+ return {mesh,skeleton,triangles:indices.length/3,update(h,t,height){blend=prevTime===null?1:1-Math.exp(-Math.max(0,Math.min(.12,t-prevTime))*22);prevTime=t;mesh.setEnabled(true);mesh.position.set(h.x,.18,h.y);mesh.rotation.y=-(h.angle||0);let k=heavy?1.12:1;mesh.scaling.set(k,k,k);const d=Math.hypot(h.x-(lastX??h.x),h.y-(lastZ??h.y));
+ lastX=h.x;lastZ=h.y;
+ const running=d>0&&d>65*Math.max(.001,-Math.log(Math.max(.0001,1-blend))/22);
+ const stride=running?50:32;
+ if(h.walk&&d<20)travel=(travel+d/stride)%1;
+ mix+=((h.walk?1:0)-mix)*blend;
+ let walk=mix*Math.cos(travel*2*Math.PI),attack=h.attack||0,dash=h.dash?1:0,cast=h.cast||0,hit=h.hit||0;pose(pelvis,0,0,-dash*.12);pose(chest,0,walk*.045+attack*.12,-dash*.19+attack*.09-hit*.18);pose(head,0,0,.03*Math.sin(t*2+id));pose(cape,walk*.08,walk*.16,-.12-walk*.1-dash*.24);
+ for(let i=0;i<2;i++){let s=i?1:-1,g=walk*s,[hi,kn,an]=legs[i],[sh,el,ha]=arms[i];const [f,l]=footPath((travel+i*.5)%1,stride,running,22);
+ const fore=f*mix;
+ const ground=height(h.x+Math.cos(h.angle)*fore,h.y+Math.sin(h.angle)*fore)-height(h.x,h.y);
+ const down=22-l*mix-ground-2.7*mix;
+ const knee=Math.acos(Math.min(1,Math.max(-1,(fore*fore+down*down-244)/240)));
+ const hip=Math.atan2(fore,down)+Math.atan2(10*Math.sin(knee),12+10*Math.cos(knee));
+ bones[hi].setRotation(new B.Vector3(0,0,hip),B.Space.LOCAL);
+ bones[kn].setRotation(new B.Vector3(0,0,-knee),B.Space.LOCAL);
+ bones[an].setRotation(new B.Vector3(0,0,knee-hip),B.Space.LOCAL);
+ bones[pelvis].position=new B.Vector3(0,25-2.7*mix,0);pose(sh,s*.06,i?attack*.8:0,-g*.32+(i?attack*1.05:0)+cast*.9);pose(el,0,0,.16+(i?attack*.44:0));pose(ha,0,0,i?attack*.32:0)}
  },hide(){mesh.setEnabled(false);prevTime=null},dispose(){mesh.dispose();skeleton.dispose()}};
 }

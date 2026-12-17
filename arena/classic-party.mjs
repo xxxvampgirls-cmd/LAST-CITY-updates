@@ -1,5 +1,5 @@
-import {bindCast,loadLibrary} from './classic-motion.mjs?v=171';
-import {loadAnimatedFox} from './fox-prototype.mjs?v=171';
+import {bindCast,loadLibrary} from './classic-motion.mjs?v=172';
+import {loadAnimatedFox} from './fox-prototype.mjs?v=172';
 
 // Use the same GLB, skin weights and robot triangle stream as a live match.
 export async function showParty(B,canvas,register,robot){

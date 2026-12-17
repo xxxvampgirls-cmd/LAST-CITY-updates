@@ -1,3 +1,4 @@
+import {groundCast} from './classic-feet.mjs?v=172';
 // Quaternius Universal Animation Library, CC0. See tests/export-ual.py.
 // Source armature is Z-up, facing -Y. Store parent-relative deltas in +Z forward.
 let library;
@@ -48,7 +49,7 @@ export function impactDelay(a){
  const clip=profiles[a.team*5+a.i]?.[(a.sequence-1)%3];
  return reach[clip]*a.period||null;
 }
-export function playCast(u,h,t){
+export function playCast(u,h,t,height){
  const heavy=[2,5,7,9].includes(h.id),profile=profiles[h.id];
  const dt=Math.max(0,Math.min(.1,t-(u.time??t)));
  const d=Math.hypot(h.x-(u.x??h.x),h.y-(u.y??h.y));
@@ -56,7 +57,7 @@ export function playCast(u,h,t){
  const angle=Math.PI/2-h.angle,delta=angle-u.root.rotation.y;
  u.root.rotation.y+=u.active?Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-dt*(h.attack?32:16))):delta;
  if(dt)u.speed=(u.speed||0)*.8+.2*Math.min(240,d/dt);
- const moving=h.walk&&u.speed>5;
+ const moving=!!h.walk&&(u.speed>4||d>.15)&&d<45;
  const strike=h.strike>0;
  const burst=moving&&u.speed>135&&!heavy;
  const command=h.id===1&&({Attack01:profile[0],Attack02:profile[1],Attack03:profile[2],
@@ -80,14 +81,19 @@ export function playCast(u,h,t){
  if(!loop&&(command||strike&&!h.cast&&!h.dead&&!h.spawn)){
   const remaining=command?h.left:h.strike,period=command?h.duration:h.period;
   const phase=1-Math.max(0,Math.min(1,remaining/period));
-  g.speedRatio=0;g.goToFrame(g.from+phase*(g.to-g.from));
+  g.pause();g.goToFrame(g.from+phase*(g.to-g.from));
  }
- if(loop&&moving){
-  // Accumulate travelled distance instead of advancing feet by wall clock.
-  const extent=[1,.72,.89,.88,.83,1.04,.81,.85,1,.94][h.id]||1;
-  const stride=(clip==='Walk_Fwd_Loop'?34:clip==='Sprint_Loop'?73:55)*extent;
-  u.phase=((u.phase||0)+Math.min(d,12)/stride)%1;
-  g.speedRatio=0;g.goToFrame(g.from+u.phase*(g.to-g.from));
+ const run=clip!=='Walk_Fwd_Loop';
+ u.mix=Math.min(1,Math.max(0,(u.mix||0)+(moving?1:-1)*dt*8));
+ for(const rig of u.rigs){
+  const len=rig.bones[9].position.length()+rig.bones[10].position.length();
+  const stride=len*(run?2.44:1.45);
+  if(loop&&moving){
+   u.phase=((u.phase||0)+d/(stride*rig.unit))%1;
+   g.pause();
+   g.goToFrame(g.from+u.phase*(g.to-g.from));
+  }
+  rig.gait=loop&&!h.dash?{phase:u.phase||0,stride,run,mix:u.mix,height,x:h.x,z:h.y,angle:h.angle}:null;
  }
  if(u.previous){
   u.fade=Math.min(1,u.fade+dt/(loop?.16:.08));
@@ -120,8 +126,15 @@ export function playCast(u,h,t){
  let candidates=y>chin+.035?[4]:[0,1,2,3,4];
  if(y<waist+.06)candidates.push(limb+3,limb+4,limb+5);
  if(y>wrist-.075&&y<shoulder+.055&&Math.abs(x)>.12)candidates.push(limb,limb+1,limb+2);
- if(y<waist*.3)candidates=[limb+4,limb+5];
- let scores=candidates.map(i=>{let start=defs[i][2],d=[4,7,10,13,16].includes(i)?start:defs[i+1][2],v=d.subtract(start),f=Math.max(0,Math.min(1,B.Vector3.Dot(q.subtract(start),v)/Math.max(1e-8,v.lengthSquared()))),dist=B.Vector3.DistanceSquared(q,start.add(v.scale(f)));return [i,1/Math.pow(dist+H*H*.0008,2.25)]}).sort((a,b)=>b[1]-a[1]).slice(0,4),sum=scores.reduce((a,b)=>a+b[1],0);for(let k=0;k<scores.length;k++){ids[j/3*4+k]=scores[k][0];weights[j/3*4+k]=scores[k][1]/sum}}m.setVerticesData(B.VertexBuffer.MatricesIndicesKind,ids,false,4);m.setVerticesData(B.VertexBuffer.MatricesWeightsKind,weights,false,4);m.numBoneInfluencers=4;m.skeleton=sk;rigs.push({bones,sk});if(file==="mayk")equipNinja(B,scene,m,sk,H);}return rigs}
+ if(y<waist*.43)candidates=[limb+4,limb+5];
+ if(y<waist*.255)candidates=[limb+5];
+ let scores=candidates.map(i=>{let start=defs[i][2],d=[4,7,10,13,16].includes(i)?start:defs[i+1][2],v=d.subtract(start),f=Math.max(0,Math.min(1,B.Vector3.Dot(q.subtract(start),v)/Math.max(1e-8,v.lengthSquared()))),dist=B.Vector3.DistanceSquared(q,start.add(v.scale(f)));return [i,1/Math.pow(dist+H*H*.0008,2.25)]}).sort((a,b)=>b[1]-a[1]).slice(0,4),sum=scores.reduce((a,b)=>a+b[1],0);for(let k=0;k<scores.length;k++){ids[j/3*4+k]=scores[k][0];weights[j/3*4+k]=scores[k][1]/sum}}m.setVerticesData(B.VertexBuffer.MatricesIndicesKind,ids,false,4);m.setVerticesData(B.VertexBuffer.MatricesWeightsKind,weights,false,4);m.numBoneInfluencers=4;m.skeleton=sk;const clearance=({krayn:.39,voron:.14,'magnific_image-to-3d_WD4HkERcXe':.49,'magnific_image-to-3d_lJQ0Xsfgv9':.42})[file]||0;
+ const rig={bones,sk,clearance,rest:pts,legs:[[8,.5],[14,0]],unit:48/H};
+ rigs.push(rig);
+ const observer=scene.onBeforeRenderObservable.add(()=>{
+  if(rig.gait&&m.isEnabled())groundCast(B,rig,rig.gait)
+ });
+ m.onDisposeObservable.addOnce(()=>scene.onBeforeRenderObservable.remove(observer));if(file==="mayk")equipNinja(B,scene,m,sk,H);}return rigs}
 
 function equipNinja(B,scene,m,sk,H){
  const V=B.Vector3,Q=B.Quaternion;
