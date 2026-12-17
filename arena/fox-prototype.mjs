@@ -37,7 +37,7 @@ export async function loadAnimatedFox(B,scene){
    const rest={look:'idle_alt',sit:'sit',sniff:'eat',sleep:'sleep',guard:'assist',rebound:'jump'};
    const distance=Math.hypot(p.x-(lastX??p.x),p.y-(lastY??p.y));
    lastX=p.x;lastY=p.y;
-   const key=p.testClip||(p.attack?'attack':p.summon?'jump':p.speed>3?(p.speed>(active===run?106:127)?'run':'walk'):rest[p.state]||'idle');
+   const key=p.testClip||(p.state==='rebound'?'jump':p.attack?'attack':p.summon?'jump':p.speed>3?(p.speed>(active===run?106:127)?'run':'walk'):rest[p.state]||'idle');
    const g=clips.get(key)||idle;
    if(g!==active){
      fade?.stop();fade=active;active=g;changed=t;

@@ -1,4 +1,4 @@
-import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=169b';
+import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=171';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
 import {createClassicWorld} from './classic-world.mjs?v=137';
@@ -8,7 +8,7 @@ import {loadReferenceHero} from './ftm-reference.mjs?v=100';
 import {createAtmosphere} from './atmosphere.mjs?v=81';
 import {makeStudioMaterials} from './studio-materials.mjs?v=91';
 import {makeRoninPrototype} from './ronin-prototype.mjs?v=101';
-import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=169a';
+import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=171';
 import {makeHeroRig} from './hero-rig.mjs?v=90';
 import {terrainCanvas} from './terrain-canvas.mjs?v=101';
 import {preparedTerrain} from './asset-cache.mjs?v=101';

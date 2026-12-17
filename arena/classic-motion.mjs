@@ -58,12 +58,13 @@ export function playCast(u,h,t){
  if(dt)u.speed=(u.speed||0)*.8+.2*Math.min(240,d/dt);
  const moving=h.walk&&u.speed>5;
  const strike=h.strike>0;
+ const burst=moving&&u.speed>135&&!heavy;
  const command=h.id===1&&({Attack01:profile[0],Attack02:profile[1],Attack03:profile[2],
    JumpAttack:'Sword_GroundPound_RM',SpinAttack:profile[3],Block:'Sword_Block',Roll:'Roll',
    DodgeLeft:'Dodge_Left',DodgeRight:'Dodge_Right',DodgeBackward:'Dodge_Left'})[h.motion];
  const clip=h.dead?(heavy?'Death02':'Death01'):h.spawn?'Crouch_Exit':command|| (h.cast?profile[3]:
   strike?profile[(h.sequence-1)%3]:h.hit?(heavy?'Hit_Stomach':'Hit_Chest'):
-  h.dash?'Sprint_Loop':moving?(u.speed<55?'Walk_Fwd_Loop':'Jog_Fwd_Loop'):h.id===8?'Pistol_Idle_Loop':h.id===1?'Sword_Idle':'Idle_Loop');
+  h.dash||burst?'Sprint_Loop':moving?(u.speed<55?'Walk_Fwd_Loop':'Jog_Fwd_Loop'):h.id===8?'Pistol_Idle_Loop':h.id===1?'Sword_Idle':'Idle_Loop');
  const g=u.a.animationGroups.find(x=>x.name===clip);
  if(!g)return;
  const loop=!command&&!h.dead&&!h.spawn&&!h.cast&&!strike&&!h.hit;
@@ -75,9 +76,16 @@ export function playCast(u,h,t){
   g.start(loop,rate);u.motionId=h.motionId;u.active=g;u.loop=loop;u.serial=h.sequence;u.fade=u.previous?0:1;
  }
  g.speedRatio=rate;
+ // Match the pose to the simulation even when the renderer misses frames.
+ if(!loop&&(command||strike&&!h.cast&&!h.dead&&!h.spawn)){
+  const remaining=command?h.left:h.strike,period=command?h.duration:h.period;
+  const phase=1-Math.max(0,Math.min(1,remaining/period));
+  g.speedRatio=0;g.goToFrame(g.from+phase*(g.to-g.from));
+ }
  if(loop&&moving){
   // Accumulate travelled distance instead of advancing feet by wall clock.
-  const stride=(clip==='Walk_Fwd_Loop'?34:55)*(h.id===1?.72:1);
+  const extent=[1,.72,.89,.88,.83,1.04,.81,.85,1,.94][h.id]||1;
+  const stride=(clip==='Walk_Fwd_Loop'?34:clip==='Sprint_Loop'?73:55)*extent;
   u.phase=((u.phase||0)+Math.min(d,12)/stride)%1;
   g.speedRatio=0;g.goToFrame(g.from+u.phase*(g.to-g.from));
  }
@@ -149,6 +157,10 @@ function equipNinja(B,scene,m,sk,H){
   const center=V.Lerp(r,l,.32);
   center.z=Math.max(center.z,(shoulder.z+other.z)*.5+.13*H);
   const axis=r.subtract(l).scale(.5).add(new V(-.05,.21,.09).scale(H)).normalize();
+  // Leave room between the head of the axe and the face during a close guard.
+  const head=at(4);
+  if(Math.abs(center.x-head.x)<.18*H&&center.y>head.y-.36*H)
+   center.z=Math.max(center.z,head.z+.19*H);
   const a=center.add(axis.scale(.076*H)),b=center.subtract(axis.scale(.076*H));
   // Keep both grip points inside the two arm reach spheres.
   for(let k=0;k<4;k++)for(const [base,goal] of [[5,a],[11,b]]){
@@ -170,7 +182,19 @@ function equipNinja(B,scene,m,sk,H){
    }
   }
   prop.position.copyFrom(V.Center(a,b));
-  const right=V.Cross(axis,new V(0,0,1)).normalize();
+  const right=V.Cross(axis,Math.abs(axis.z)>.985?V.Right():V.Forward()).normalize();
+  // Align each mitten to the shaft without inheriting the source sword wrist twist.
+  for(const i of [7,13]){
+   const side=i===7?-1:1;
+   const palm=at(i).subtract(at(i-1)).normalize();
+   const across=V.Cross(axis,palm);
+   if(across.lengthSquared()<.001)continue;
+   across.normalize();
+   const normal=V.Cross(across,axis).normalize();
+   const grip=Q.RotationQuaternionFromAxis(axis.scale(side),normal.scale(-1),across.scale(side));
+   const old=bones[i].getRotationQuaternion(B.Space.WORLD);
+   bones[i].setRotationQuaternion(Q.Slerp(old,grip,.52),B.Space.WORLD);
+  }
   prop.rotationQuaternion.copyFrom(Q.RotationQuaternionFromAxis(right,axis,V.Cross(right,axis)));
   prop.metadata={gap:Math.max(V.Distance(at(7),a),V.Distance(at(13),b))/H};
  });

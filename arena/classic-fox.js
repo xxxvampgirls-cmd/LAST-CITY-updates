@@ -7,7 +7,13 @@ function freePetAI(h,p,dt){
    if(p.state!==state){p.state=state;p.since=time;p.navPath=null}
    p.goal=goal;
  };
- const beside=()=>nearestFree({x:origin.x-38*Math.cos(h.angle+.72),y:origin.y-38*Math.sin(h.angle+.72)});
+ const beside=()=>{
+  for(const a of [.72,-.72,1.45,-1.45,0]){
+   const q={x:origin.x-38*Math.cos(h.angle+a),y:origin.y-38*Math.sin(h.angle+a)};
+   if(free(q.x,q.y,12)&&direct(origin,q))return q;
+  }
+  return nearestFree(origin)
+ };
  if(!Number.isFinite(dist)||(!home&&dist>520)||p.stuck>3){
    const q=home?nearestFree(origin):beside();
    for(const a of [p,q])if(Number.isFinite(a.x+a.y))fx.push({a:{x:a.x,y:a.y},radius:39,col:'#8debf5',life:.52,max:.52});
@@ -51,6 +57,16 @@ function freePetAI(h,p,dt){
  const x=p.x,y=p.y;
  if(p.goal&&D(p,p.goal)>6)navigate(p,p.goal,dt*(home||dist>leash?245:p.state==='explore'?72:p.state==='rebound'?95:167));
  else {p.goal=null;if(p.state==='explore')set('sniff')}
+ // Keep a small separation from allies, without crossing a bank or solid object.
+ for(const other of [h,...minions]){
+  if(!alive(other)||Math.abs(other.x-p.x)>22||Math.abs(other.y-p.y)>22)continue;
+  const distance=D(p,other),radius=other===h?21:14;
+  if(distance>=radius)continue;
+  const a=distance>.01?Math.atan2(p.y-other.y,p.x-other.x):h.angle+Math.PI;
+  const push=Math.min(radius-distance,dt*66);
+  const q={x:p.x+Math.cos(a)*push,y:p.y+Math.sin(a)*push};
+  if(free(q.x,q.y,10)&&direct(p,q)){p.x=q.x;p.y=q.y}
+ }
  p.speed=Math.hypot(p.x-x,p.y-y)/Math.max(dt,.001);
  p.walk=p.speed>3?time+.1:0;
  if(!p.goal){p.check=null;p.stuck=0}
