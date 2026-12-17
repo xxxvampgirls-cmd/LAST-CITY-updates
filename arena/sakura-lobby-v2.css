@@ -159,3 +159,23 @@
 #lobby #hub .heroDetail .lc-detail-preview .lc-preview{position:absolute!important;inset:0!important;min-height:0!important;height:100%!important;width:100%!important}
 #lobby #hub .herocard{min-height:max-content!important;align-content:start!important}
 #lobby #hub .herocard small{white-space:normal!important;overflow-wrap:anywhere}
+
+/* LOBBY 3: actual game models only. Full-body stage reserves space for the caption. */
+#lobby .lc-fullbody{background:transparent!important;isolation:isolate}
+#lobby .lc-fullbody .lc-roster-portrait,#lobby .lc-fullbody .lc-model{position:absolute!important;inset:0!important;display:block;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center center!important}
+#lobby .lc-fullbody .lc-roster-portrait{z-index:0;pointer-events:none;filter:drop-shadow(0 12px 13px #10101ba0)}
+#lobby .lc-fullbody .lc-model{z-index:1}
+#lobby .lc-fullbody.model-ready .lc-roster-portrait{visibility:hidden}
+#lobby .lc-roster-v3 .lc-v2-scene .lc-fullbody{inset:1% 0 14%!important;width:100%!important;height:85%!important}
+#lobby .lc-roster-v3 .lc-v2-character{bottom:0!important;max-width:90%}
+#lobby .lc-roster-v3 .lc-v2-character h2{font-size:clamp(25px,3.2vw,46px)!important;line-height:1.05!important}
+#lobby .lc-roster-v3 .hero-counter{bottom:2px!important;z-index:4}
+#lobby .lc-roster-v3 .hero-prev,#lobby .lc-roster-v3 .hero-next{z-index:5}
+#lobby #hub .heroDetail .lc-detail-preview{height:clamp(210px,34vh,330px)!important;overflow:hidden!important}
+#lobby .lc-detail-preview .lc-fullbody .lc-roster-portrait,#lobby .lc-detail-preview .lc-fullbody .lc-model{inset:4% 9% 7%!important;width:82%!important;height:89%!important}
+#lobby #hub .herocard .lc-card-art{display:grid;place-items:center;height:clamp(88px,13vh,150px)!important}
+#lobby #hub .herocard .lc-card-art img{object-fit:contain!important;object-position:center!important;max-width:100%;max-height:100%}
+#lobby #hub .herocard b{line-height:1.2;white-space:normal;overflow-wrap:anywhere;min-height:2.4em}
+@media(min-width:1100px){#lobby #hub .herogrid{grid-template-columns:repeat(9,minmax(0,1fr))!important}}
+@media(orientation:portrait){#lobby .lc-roster-v3 .lc-v2-scene .lc-fullbody{inset:0 0 18%!important;height:82%!important}#lobby .lc-roster-v3 .lc-v2-character h2{font-size:clamp(20px,6vw,33px)!important}#lobby #hub .heroDetail .lc-detail-preview{height:210px!important}}
+@media(max-height:540px) and (orientation:landscape){#lobby .lc-roster-v3 .lc-v2-scene .lc-fullbody{inset:0 0 20%!important;height:80%!important}#lobby .lc-roster-v3 .lc-v2-character h2{font-size:22px!important}#lobby #hub .heroDetail .lc-detail-preview{height:150px!important}}
