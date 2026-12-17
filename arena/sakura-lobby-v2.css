@@ -107,3 +107,47 @@
 #lobby .lc-v2-character h2{font-size:29px!important}.lc-v2-character button{font-size:11px;padding:4px 8px!important}.lc-v2-version{bottom:2px;font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){#lobby .lc-home-v2 *{animation:none!important;transition:none!important}}
+
+/* Second visual pass: move player label away from companion, unify all lobby pages. */
+@media(orientation:landscape) and (min-height:541px){
+ .lc-v2-character{bottom:0;left:5%}
+ #lobby .lc-v2-character h2{font-size:clamp(32px,4vw,47px)!important;margin:2px 0 6px!important}
+ .lc-v2-character .lc-v2-role{font-size:10px}
+ .lc-v2-character button{padding:7px 13px!important}
+}
+#lobby:not(:has(.lc-home-v2)){background:#121624 url('sakura-cinematic-v2.webp') center/cover no-repeat!important;color:#f0e1cc!important;padding:clamp(8px,1.4vw,22px)!important;gap:10px}
+#lobby:not(:has(.lc-home-v2))::after{background:linear-gradient(0deg,#0c101cee,#101522e0 60%,#171a2cb5)!important}
+#lobby:not(:has(.lc-home-v2))>#lobbyCity{display:none!important}
+#lobby:not(:has(.lc-home-v2))>header{background:transparent!important;border:0!important;border-bottom:1px solid #d6b27a60!important;box-shadow:none!important;border-radius:0!important;padding:4px 10px 12px!important}
+#lobby:not(:has(.lc-home-v2))>header h1{color:#ffefcf!important;font-family:Georgia,serif!important;font-style:normal!important;font-size:clamp(23px,4vw,40px)!important}
+#lobby:not(:has(.lc-home-v2))>header h1 b{color:#e9b579!important}
+#lobby:not(:has(.lc-home-v2))>header .tag,#lobby:not(:has(.lc-home-v2)) #wallet{color:#e8c99c!important}
+#lobby:not(:has(.lc-home-v2))>header small{color:#c0b6a7!important}
+#lobby:not(:has(.lc-home-v2))>nav{justify-content:flex-start!important;gap:5px!important;overflow-x:auto!important;scrollbar-width:none}
+#lobby:not(:has(.lc-home-v2))>nav button{color:#edd9bc!important;border:1px solid #d6b27a44!important;border-radius:4px!important;background:#181e30c9!important;box-shadow:none!important;padding:9px 13px!important;min-height:37px}
+#lobby:not(:has(.lc-home-v2))>nav button.active{background:#e3b77a!important;color:#221922!important;border-color:#ffdfac!important;box-shadow:none!important}
+#lobby:not(:has(.lc-home-v2)) #hub>.reveal{animation:none!important;display:grid;align-content:start;gap:12px;padding:3px 1px 8px;scrollbar-color:#8e7459 #121724}
+#lobby:not(:has(.lc-home-v2)) #hub .hubpanel{margin:0!important;border:1px solid #dfb77b48!important;background:linear-gradient(145deg,#202737ee,#111727f2)!important;border-radius:7px!important;box-shadow:0 7px 24px #0004!important;padding:clamp(14px,1.8vw,25px)!important;color:#f1dfc4!important}
+#lobby:not(:has(.lc-home-v2)) #hub .hubpanel h2,#lobby:not(:has(.lc-home-v2)) #hub .hubpanel h3{color:#fae8cc!important}
+#lobby:not(:has(.lc-home-v2)) #hub .hubpanel p,#lobby:not(:has(.lc-home-v2)) #hub .hubpanel small{color:#bcb6b4!important}
+#lobby:not(:has(.lc-home-v2)) #hub .chapter{color:#d9b786!important}
+#lobby:not(:has(.lc-home-v2)) button,#lobby:not(:has(.lc-home-v2)) select{background:#2a3345!important;border:1px solid #d8bc8855!important;color:#f6e6cd!important;border-radius:4px!important}
+#lobby:not(:has(.lc-home-v2)) #hub .primary{background:linear-gradient(120deg,#f5d39a,#d4a064)!important;border:1px solid #ffdca5!important;color:#211922!important;box-shadow:0 3px 0 #875c3f!important}
+#lobby:not(:has(.lc-home-v2)) #hub .herocard,#lobby:not(:has(.lc-home-v2)) #hub .arenaCard{background:linear-gradient(145deg,#30394b,#191f2d)!important;border:1px solid #d4b47d45!important;color:#f3e1c5!important;padding:7px!important;min-width:0;box-shadow:none!important}
+#lobby:not(:has(.lc-home-v2)) #hub .herocard.active,#lobby:not(:has(.lc-home-v2)) #hub .arenaCard.active{border:2px solid #e9be7d!important;background:#44404a!important}
+#lobby #hub .heroDetail{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.3fr)!important;gap:22px!important;align-items:center}
+.lc-detail-preview{height:clamp(190px,34vh,330px);min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 45% 60%,#5d475350,#191e2b)!important;border:1px solid #d6b27a33;border-radius:5px}
+.lc-detail-preview .lc-preview{background:none!important}
+.lc-detail-party{position:absolute;inset:0;margin:auto;height:94%;width:100%;object-fit:contain;pointer-events:none}
+.lead-detail .lc-fallback{display:none!important}.lead-detail:has(.lc-static-portrait) .lc-detail-party,.lead-detail:has(canvas[style*="visibility: visible"]) .lc-detail-party{display:none}
+#lobby .lc-detail-preview .hero-prev,#lobby .lc-detail-preview .hero-next{background:#121a2dcc!important;color:#e8c99c!important;min-width:34px;min-height:34px}
+#lobby .lc-detail-preview .hero-counter{color:#f1d7b2;background:#14192bbf}
+#lobby #hub .herogrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important}
+#lobby #hub .herocard .heroart,#lobby #hub .herocard .lc-card-art{height:clamp(78px,12vh,132px)!important;min-height:0!important;margin:0;border:0!important;border-radius:3px!important;overflow:hidden;background:radial-gradient(ellipse,#5d4a5450,#161b29)!important}
+#lobby #hub .herocard .heroart img,#lobby #hub .herocard .lc-card-art img{width:100%;height:100%;object-fit:contain!important}
+#lobby #hub .herocard .artCaption{display:none}
+#lobby #hub .heroStats>div{background:#151c2b!important;border:1px solid #dcb77c33!important;color:#f4ddb8!important}
+.lc-settings{width:min(760px,100%);justify-self:center}
+@media(min-width:1100px){#lobby #hub .herogrid{grid-template-columns:repeat(10,minmax(0,1fr))!important}}
+@media(orientation:portrait){#lobby:not(:has(.lc-home-v2))>header .tag,#lobby:not(:has(.lc-home-v2))>header small{display:none!important}#lobby:not(:has(.lc-home-v2))>header h1{font-size:23px!important}#lobby:not(:has(.lc-home-v2)) #wallet{font-size:9px!important}#lobby #hub .heroDetail{grid-template-columns:1fr!important;gap:9px!important}.lc-detail-preview{height:200px}#lobby #hub .herogrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.lc-settings label{font-size:12px;gap:6px}.lc-settings select{min-width:105px;max-width:48%}.lc-v2-character{bottom:0}.lc-v2-character button{display:none}}
+@media(max-height:540px) and (orientation:landscape){#lobby:not(:has(.lc-home-v2)){gap:4px;padding:6px!important}#lobby:not(:has(.lc-home-v2))>header{padding:1px 6px!important}#lobby:not(:has(.lc-home-v2))>nav button{min-height:27px;padding:3px 8px!important;font-size:11px}.lc-detail-preview{height:150px}#lobby:not(:has(.lc-home-v2)) #hub .hubpanel{padding:10px!important}}
