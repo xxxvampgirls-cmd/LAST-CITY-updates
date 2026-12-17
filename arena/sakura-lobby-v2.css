@@ -151,3 +151,11 @@
 @media(min-width:1100px){#lobby #hub .herogrid{grid-template-columns:repeat(10,minmax(0,1fr))!important}}
 @media(orientation:portrait){#lobby:not(:has(.lc-home-v2))>header .tag,#lobby:not(:has(.lc-home-v2))>header small{display:none!important}#lobby:not(:has(.lc-home-v2))>header h1{font-size:23px!important}#lobby:not(:has(.lc-home-v2)) #wallet{font-size:9px!important}#lobby #hub .heroDetail{grid-template-columns:1fr!important;gap:9px!important}.lc-detail-preview{height:200px}#lobby #hub .herogrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.lc-settings label{font-size:12px;gap:6px}.lc-settings select{min-width:105px;max-width:48%}.lc-v2-character{bottom:0}.lc-v2-character button{display:none}}
 @media(max-height:540px) and (orientation:landscape){#lobby:not(:has(.lc-home-v2)){gap:4px;padding:6px!important}#lobby:not(:has(.lc-home-v2))>header{padding:1px 6px!important}#lobby:not(:has(.lc-home-v2))>nav button{min-height:27px;padding:3px 8px!important;font-size:11px}.lc-detail-preview{height:150px}#lobby:not(:has(.lc-home-v2)) #hub .hubpanel{padding:10px!important}}
+
+/* Keep secondary pages intrinsically sized and scrollable rather than clipping panels. */
+#lobby:not(:has(.lc-home-v2)) #hub>.reveal{display:flex!important;flex-direction:column!important;overflow-y:auto!important;overflow-x:hidden!important;align-items:stretch!important;justify-content:flex-start!important;grid-template-rows:none!important}
+#lobby:not(:has(.lc-home-v2)) #hub>.reveal>.hubpanel{flex:0 0 auto!important;min-height:min-content!important;overflow:visible!important}
+#lobby #hub .heroDetail .lc-detail-preview{min-height:0!important}
+#lobby #hub .heroDetail .lc-detail-preview .lc-preview{position:absolute!important;inset:0!important;min-height:0!important;height:100%!important;width:100%!important}
+#lobby #hub .herocard{min-height:max-content!important;align-content:start!important}
+#lobby #hub .herocard small{white-space:normal!important;overflow-wrap:anywhere}
