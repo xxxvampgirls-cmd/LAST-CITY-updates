@@ -63,3 +63,6 @@ TURN=1 node tests/classic-real-step.cjs turn173 passed locally in Edge. Ninja ke
 
 ## Classic character skin checkpoint
 Nine heroes in Edge. 27 controlled sequences (42 walk, 98 jog, -1 primary strike) from finalSkin with corrected retakes in strikeFix and lastSkin, assembled in verifiedSkin. check-stride.py and check-skin.py passed. Peak edge growth relative to bind height was 3.90%, 4.35%, 4.72% respectively across 216 sampled poses. No sampled edge above 5%. This does not certify alternate attacks, every frame, mobile performance or other creatures. Eight skin influences in Classic only. Keep Evolution unchanged.
+
+## Sakura Citadel — road clearance
+Replaced random Classic blockers with paired ridge sites and moved ambush brush off paved routes. Edge ?worldAudit exported 503 measured tree/building footprints. tests/citadel-routes.cjs passed for radii 10, 16 and 22 with 18 lane towers and access to all 12 camps, two bosses, three bridges and lane exits. Grid is a conservative sample around solid bodies, not a full match simulation.

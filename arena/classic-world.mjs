@@ -13,7 +13,7 @@ const WIND=new Set(['sakura','maple','pine','bamboo','bush','flower','grass']);
 const TAU=Math.PI*2, sq=x=>x*x;
 const seedGen=seed=>()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
 
-function layoutWorld(w,valley) {
+function layoutWorld(w,valley,library) {
   const S=w.size,items=[],rand=seedGen(7223+w.index);
   function put(asset,x,y,r,height,angle=0,opt={}){
     items.push({asset,x,y,r,height,angle,seed:x*.4+y*.25,...opt});
@@ -127,7 +127,23 @@ function layoutWorld(w,valley) {
     const p=side<0?-88:S+88;
     put('fall',p,p,113,127,side<0?-Math.PI*.75:Math.PI*.25,{base:-10});
   }
-  return items;
+  if(!w.rocks.some(z=>z.zone))return items;
+  const structures=[],trees=new Set(['bamboo','sakura','maple','pine']);
+  const buildings=new Set(['gate','house','forge','merchant','inn','villa','shrine','castle','ruin']);
+  const accepted=items.filter(a=>{
+    const info=library.get(a.asset);
+    if(!info||(!trees.has(a.asset)&&!buildings.has(a.asset)))return true;
+    const rad=a.bound=info.radius*Math.min(a.height/info.h,a.r*2.08/info.span);
+    if(w.paths.some(line=>pathDist(a,line)<68+rad)||w.cross.some(line=>pathDist(a,line)<27+rad))return false;
+    if(buildings.has(a.asset)){
+      if(structures.some(o=>Math.hypot(a.x-o.x,a.y-o.y)<rad+o.bound+2))return false;
+      structures.push(a);
+    }
+    return true;
+  });
+  if(new URLSearchParams(location.search).has('worldAudit'))
+    window.classicFootprints=accepted.filter(a=>a.bound).map(({x,y,bound,asset})=>({x,y,bound,asset}));
+  return accepted;
 }
 
 function guardianData(B) {
@@ -207,7 +223,9 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       }
       data.colors=colors;
     }
-    return {data,h,span,minY,cx:(minX+maxX)*.5,cz:(minZ+maxZ)*.5};
+    let radius=0;
+    for(let i=0;i<pos.length;i+=3)radius=Math.max(radius,Math.hypot(pos[i]-(minX+maxX)/2,pos[i+2]-(minZ+maxZ)/2));
+    return {data,h,span,radius,minY,cx:(minX+maxX)*.5,cz:(minZ+maxZ)*.5};
   }
   async function loadAsset(key) {
     if(library.has(key))return;
@@ -431,7 +449,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     sun.diffuse=rgb(1,.924,.792);sun.intensity=.82;
     scene.clearColor=new B.Color4(.24,.38,.38,1);
     valley=makeValley(w,mobile||fast);
-    const layout=layoutWorld(w,valley);
+    const layout=layoutWorld(w,valley,library);
     makeLand(w,layout);makeRidges();makeRiver();populate(layout);
     source='Classic · '+(valley.n+1)+'²';
   }
