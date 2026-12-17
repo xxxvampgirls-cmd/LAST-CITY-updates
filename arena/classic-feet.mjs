@@ -1,7 +1,6 @@
 // Contact solver in bind-mesh space. The torso and arm tracks come from UAL.
 // A planted ankle moves backwards by exactly the distance the root travelled.
-export function footPath(phase,stride,run,length){
- const duty=run?.36:.55;
+export function footPath(phase,stride,run,length,duty=run?.36:.55){
  if(phase<duty)return [(duty/2-phase)*stride,0,true];
  const u=(phase-duty)/(1-duty);
  const s=u*u*(3-2*u);
@@ -96,7 +95,7 @@ export function bindFeet(B,scene,root,sk,type){
   for(const {a,b,c,heel,phase,sign,neutral,tip} of legs){
    const h=world(a),mid=world(b),end=c?world(c):V.TransformCoordinates(tip,b.getWorldMatrix());
    const l1=V.Distance(h,mid),l2=V.Distance(mid,end),len=l1+l2;
-   const [forward,lift]=footPath((state.phase+phase)%1,state.stride,state.run,len);
+   const [forward,lift]=footPath((state.phase+phase)%1,state.stride,state.run,len,fox&&state.run?.20:undefined);
    const goal=V.TransformCoordinates(heel,matrix).addInPlace(f.scale(forward));
    const terrain=state.height?state.height(goal.x,goal.z):root.position.y;
    goal.y+=lift+terrain-root.position.y;

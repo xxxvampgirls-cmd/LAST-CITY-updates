@@ -75,9 +75,14 @@ const server=require('http').createServer((req,res)=>{
       let low=Infinity,top=-Infinity,left=Infinity,right=-Infinity;
       for(let i=0;i<p.length;i+=3){low=Math.min(low,p[i+1]);top=Math.max(top,p[i+1]);left=Math.min(left,p[i]);right=Math.max(right,p[i])}
       frame.probes=[];
-      for(let i=0;i<p.length;i+=3)if(p[i+1]<low+(top-low)*.04)frame.probes.push([i,p[i]<(left+right)/2?0:1])
+      for(let i=0;i<p.length;i+=3)if(p[i+1]<low+(top-low)*.04){
+       let side=p[i]<(left+right)/2?0:1;
+       if(id===0)side=p[i+2]<0?0:1;
+       if(id===10)side+=p[i+2]<0?2:0;
+       frame.probes.push([i,side])
+      }
      }
-     const soles=[[Infinity,0],[Infinity,0]];
+     const soles=Array.from({length:id===10?4:2},()=>[Infinity,0]);
      for(const [i,side] of frame.probes){
       let a=0,b=0,c=0;
       for(let j=i/3*4;j<i/3*4+4;j++){

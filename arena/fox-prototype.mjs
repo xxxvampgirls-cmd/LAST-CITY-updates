@@ -39,7 +39,7 @@ export async function loadAnimatedFox(B,scene){
    const rest={look:'idle_alt',sit:'sit',sniff:'eat',sleep:'sleep',guard:'assist',rebound:'jump'};
    const distance=Math.hypot(p.x-(lastX??p.x),p.y-(lastY??p.y));
    lastX=p.x;lastY=p.y;
-   const key=p.testClip||(p.state==='rebound'?'jump':p.attack?'attack':p.summon?'jump':p.speed>3?(p.speed>(active===run?106:127)?'run':'walk'):rest[p.state]||'idle');
+   const key=p.testClip||(p.state==='rebound'?'jump':p.attack?'attack':p.summon?'jump':p.speed>3?(p.speed>(active===run?67:84)?'run':'walk'):rest[p.state]||'idle');
    const g=clips.get(key)||idle;
    if(g!==active){
      fade?.stop();fade=active;active=g;changed=t;
@@ -52,7 +52,7 @@ export async function loadAnimatedFox(B,scene){
    const rate=g===walk||g===run?Math.max(.55,Math.min(1.8,p.speed/((g===run?165:76)*(p.scale||1)))):1;
    if(t===changed)g.elapsed=0;else g.elapsed=(g.elapsed||0)+dt*rate;
    const locomotion=!p.testClip&&(g===walk||g===run);
-   const stride=(g===run?15:9)*(p.scale||1);
+   const stride=(g===run?25:11)*(p.scale||1);
    if(locomotion&&distance<40)gait=(gait+distance/stride)%1;
    if(contact)Object.assign(contact,{on:locomotion,phase:gait,stride,run:g===run,height});
    const phase=locomotion?gait:g.elapsed/(key==='attack'?.64:key==='jump'?.68:duration);
