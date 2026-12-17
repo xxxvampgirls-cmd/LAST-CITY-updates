@@ -1,0 +1,40 @@
+/* Keep the existing v170 hub and its navigation. */
+#lobby:has(.lc5){height:100dvh!important;box-sizing:border-box;overflow:hidden!important;background:#142e40!important;padding:clamp(5px,1vw,16px)!important}
+#lobby:has(.lc5)>header{border-radius:12px!important;background:linear-gradient(105deg,#172939,#214358)!important;border:1px solid #dbb07a77!important}
+#lobby:has(.lc5) #hub,#lobby:has(.lc5) #hub>div{min-height:0;overflow:hidden!important}
+#lobby .lc5.showhome{grid-template-columns:minmax(0,1.7fr) minmax(310px,1fr)!important;background:#efcab3!important;border-radius:18px!important}
+#lobby .lc5 .showfigure{isolation:isolate;overflow:hidden;min-height:0;background:linear-gradient(0deg,#182537c2,transparent 26%,transparent 64%,#ffd89a36),url('sakura-lobby.svg') 20% 52% / cover!important}
+.lc-skyline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#lobby .lc5 .lc-preview{height:91%!important;min-height:0;align-self:start}
+#lobby .lc5 .showmenu{padding:clamp(10px,2vw,32px)!important;background:radial-gradient(ellipse at 20% 10%,#284e59,#142436 80%)!important;box-shadow:inset 5px 0 15px #0a182933;gap:clamp(6px,1.25vh,16px)!important}
+#lobby .lc5 .showmenu button:not(.lc2-evolution){border-radius:12px!important;background:linear-gradient(#365565,#213849)!important;border:1px solid #b3c3b780!important;box-shadow:0 4px #0b1e2c,inset 0 1px #f7f7de40!important;color:#fff2dd!important;transition:filter .16s,transform .16s}
+#lobby .lc5 .showmenu button.lc2-battle{background:linear-gradient(165deg,#ffca70 0%,#f79d50 45%,#da5b3c 100%)!important;border:2px solid #ffe4a3!important;box-shadow:0 5px #933d37,0 10px 22px #030e2066,inset 0 2px #fff7d2!important;color:#421e21!important}
+#lobby .lc5 .showmenu button:hover{filter:brightness(1.11)}
+#lobby .lc5 .showmenu button:active{transform:translateY(3px)}
+#lobby .lc5 .quick svg{color:#ffd390!important}
+#lobby .lc5 .heroname{border-radius:14px!important;background:#142739e8!important;border:1px solid #f2c586!important}
+@media(orientation:portrait){
+ #lobby .lc5.showhome{grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr) auto!important}
+ #lobby .lc5 .showmenu{padding:9px 12px 13px!important;gap:7px!important}
+ #lobby .lc5 .showfigure{min-height:0!important;height:100%!important}
+ #lobby .lc5 .heroname{bottom:4px!important;transform:translateX(-50%) scale(.74)!important;transform-origin:bottom center}
+ #lobby .lc5 .quick button{min-height:36px!important}
+}
+@media(max-height:500px){
+ #lobby .lc5 .showmenu{padding:6px 10px 10px!important;gap:5px!important}
+ #lobby .lc5 .lc2-kicker,#lobby:has(.lc5)>header small{display:none!important}
+ #lobby .lc5 .quick{gap:5px!important}
+ #lobby .lc5 .quick button{min-height:30px!important;font-size:10px!important;padding:1px!important}
+ #lobby .lc5 .heroname{bottom:3px!important;padding:2px 16px!important}
+ #lobby .lc5 .heroname h2{font-size:15px!important}
+}
+@media (orientation:portrait){
+ body:not(.inmatch) #lobby:has(.lc5){inset:0!important;width:100dvw!important;height:100dvh!important;transform:none!important}
+ #lobby:has(.lc5)>header h1{font-size:clamp(17px,5.4vw,24px)!important;white-space:nowrap}
+ #lobby:has(.lc5)>header small,#lobby:has(.lc5)>header .tag{display:none!important}
+ #lobby:has(.lc5)>header{gap:3px!important;padding:8px 6px!important}
+ #lobby .lc5.showhome .lc-preview{transform:translateY(6%)}
+ #lobby .lc5.showhome .showmenu{min-height:0!important;height:auto!important;position:relative!important}
+ #lobby .lc5.showhome{grid-template-rows:minmax(0,1fr) minmax(248px,38vh)!important}
+ #lobby .lc5 .quick button{min-height:40px!important}
+}

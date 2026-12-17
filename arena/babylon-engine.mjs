@@ -1,14 +1,14 @@
-import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=169b';
+import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=171';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
-import {createClassicWorld} from './classic-world.mjs?v=137';
+import {createClassicWorld} from './classic-world.mjs?v=171';
 import {loadSamurai} from './samurai-pack.mjs?v=1';
 import {createPaintKit} from './paint-engine.mjs?v=100';
 import {loadReferenceHero} from './ftm-reference.mjs?v=100';
 import {createAtmosphere} from './atmosphere.mjs?v=81';
 import {makeStudioMaterials} from './studio-materials.mjs?v=91';
 import {makeRoninPrototype} from './ronin-prototype.mjs?v=101';
-import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=169a';
+import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=171';
 import {makeHeroRig} from './hero-rig.mjs?v=90';
 import {terrainCanvas} from './terrain-canvas.mjs?v=101';
 import {preparedTerrain} from './asset-cache.mjs?v=101';
@@ -66,8 +66,16 @@ function create(canvas,providedEngine=null){
  // First-pass geometry-derived humanoid skin; authored clips remain preferred.
  const customHeroes=new Map();let customAttempt=false;
  async function prepareCustomHeroes(){if(customAttempt)return;customAttempt=true;const files={...(window.axeNinja?{1:'mayk'}:{}),2:'magnific_image-to-3d_WD4HkERcXe',3:'voron',4:'iskra',5:'oni',6:'zhbec',7:'nexia',8:'magnific_image-to-3d_lJQ0Xsfgv9',9:'krayn'};await Promise.all(Object.entries(files).map(async ([id,file])=>{let a,root;try{a=await B.SceneLoader.LoadAssetContainerAsync('./',file+'.glb',scene);a.addAllToScene();root=new B.TransformNode('custom-hero-'+id,scene);const offset=new B.TransformNode('custom-offset-'+id,scene);offset.parent=root;let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity),tri=0;for(const m of a.meshes){if(!m.getTotalVertices())continue;m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld);tri+=m.getTotalIndices()/3;m.isPickable=false}if(!Number.isFinite(min.y)||max.y-min.y<.001)throw Error('bounds');const rigs=a.animationGroups.length?[]:bindCast(B,scene,a,min,max,await loadLibrary(),file);for(const n of a.rootNodes)n.parent=offset;offset.position.set(-(min.x+max.x)/2,-min.y,-(min.z+max.z)/2);root.scaling.setAll(48/(max.y-min.y));a.animationGroups.forEach(g=>g.stop());root.setEnabled(false);customHeroes.set(+id,{a,root,offset,tri,rigs,active:null})}catch(e){a?.dispose();root?.dispose();console.warn('Hero fallback',file,e)}}))}
- function customHeroUpdate(u,h,t){u.root.setEnabled(true);u.root.position.set(h.x,classic.height(h.x,h.y),h.y);playCast(u,h,t)}
- function updateRigs(list,time){referenceHero?.hide();for(const u of customHeroes.values())u.root.setEnabled(false);if(!rigEnabled){roninGLB?.hide();return;}let roninSeen=false;let seen=new Set();rigTriangles=0;for(let h of list||[]){if(roninGLB&&h.id===1&&!customHeroes.has(1)){roninSeen=true;roninGLB.update(h,classic.height(h.x,h.y));rigTriangles+=roninGLB.triangles;continue}const custom=customHeroes.get(h.id);if(custom){customHeroUpdate(custom,h,time);rigTriangles+=custom.tri;continue}if(referenceHero&&h.player){referenceHero.update(h,time);rigTriangles+=4898;continue}let r=heroRigs.get(h.id);if(!r)continue;r.update(h,time);r.mesh.position.y+=classic.height(h.x,h.y);seen.add(h.id);rigTriangles+=r.triangles}if(!roninSeen)roninGLB?.hide();for(let [id,r] of heroRigs)if(!seen.has(id))r.hide()}
+ function customHeroUpdate(u,h,t){u.root.position.set(h.x,classic.height(h.x,h.y),h.y);playCast(u,h,t)}
+ function updateRigs(list,time){referenceHero?.hide();// Suspend off-screen animation groups once per visibility transition.
+ for(const [id,u] of customHeroes){
+  const visible=rigEnabled&&list?.some(h=>h.id===id);
+  if(visible===u.visible)continue;
+  u.visible=visible;u.root.setEnabled(!!visible);
+  if(!visible){u.active?.pause();u.previous?.pause()}
+  else{u.active?.restart();u.previous?.restart();u.x=u.y=u.time=undefined}
+ }
+ if(!rigEnabled){roninGLB?.hide();return;}let roninSeen=false;let seen=new Set();rigTriangles=0;for(let h of list||[]){if(roninGLB&&h.id===1&&!customHeroes.has(1)){roninSeen=true;roninGLB.update(h,classic.height(h.x,h.y));rigTriangles+=roninGLB.triangles;continue}const custom=customHeroes.get(h.id);if(custom){customHeroUpdate(custom,h,time);rigTriangles+=custom.tri;continue}if(referenceHero&&h.player){referenceHero.update(h,time);rigTriangles+=4898;continue}let r=heroRigs.get(h.id);if(!r)continue;r.update(h,time);r.mesh.position.y+=classic.height(h.x,h.y);seen.add(h.id);rigTriangles+=r.triangles}if(!roninSeen)roninGLB?.hide();for(let [id,r] of heroRigs)if(!seen.has(id))r.hide()}
  function updatePoses(entries){
   for(let p of activePoses)p.count=0;
   poseCount=0;poseTriangles=0;const used=new Set();
