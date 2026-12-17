@@ -75,3 +75,6 @@ Grouped perimeter groves, nearby drifting petals and fireflies, no extra dynamic
 
 ## Classic treasure
 LC mint and crystal thin instances. Awards stay 40, 125 and 200. Both teams use nearest living hero under 42 after 0.55 seconds. Claims are settled once before cosmetic travel. Edge test classic-treasure.cjs verified enemy ownership, no early payout and duplicate rejection. Original Web Audio chime uses the FX bus setting.
+
+## Combat effects DEV only
+Keep codex/classic-combat-fx separate from the coin release (3c24bfbc). stormB exposed draw3DOverlay dereferencing f.b on particle-only events. Both canvas passes now skip these events. Recheck attack timing, ultimate telegraphs, hero deaths and monster transitions, debris lifetime, reduced flashes, audio, hit stop, mobile performance and HUD before merging. Use tests/classic-treasure.cjs. No changes to Evolution.

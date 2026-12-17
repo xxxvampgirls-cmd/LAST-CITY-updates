@@ -22,6 +22,20 @@ const server=require('http').createServer((req,res)=>{
  await p.evaluate(()=>{setCameraGoal(1);devGod=true});
  await p.waitForTimeout(1300);
  await p.evaluate(()=>{
+  const z=camps[0];Object.assign(z,{x:player.x+34,y:player.y-22,hp:800,max:800});
+  window.testEnemy=z;
+  player.cd=0;attack(player,z,35);
+ });
+ await p.waitForTimeout(152);
+ await p.screenshot({path:id+'-cut.jpg'});
+ await p.waitForTimeout(670);
+ await p.evaluate(()=>{player.ult=0;heroUltimate(player,[testEnemy])});
+ await p.waitForTimeout(350);
+ await p.screenshot({path:id+'-cast.jpg'});
+ await p.waitForTimeout(505);
+ await p.screenshot({path:id+'-storm.jpg'});
+ await p.waitForTimeout(800);
+ await p.evaluate(()=>{
   const z=bosses.find(o=>o.kind==='lord');
   Object.assign(z,{x:player.x+60,y:player.y-60,hp:1});
   hit(player,z,10);
