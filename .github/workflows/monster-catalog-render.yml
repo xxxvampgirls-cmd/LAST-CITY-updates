@@ -1,0 +1,49 @@
+name: Monster catalog render
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'arena/magnific_image-to-3d_*.glb'
+      - 'arena/tools/render_monster_catalog.py'
+      - '.github/workflows/monster-catalog-render.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Install Blender and virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender xvfb xauth libgl1-mesa-dri
+          blender --version
+      - name: Render all originals
+        run: xvfb-run -a blender -b -t 4 --python-exit-code 1 --python arena/tools/render_monster_catalog.py
+      - name: Validate output
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('arena/monster-catalog-renders')
+          data=json.loads((root/'manifest.json').read_text())
+          assert len(data)==11
+          assert len({x['file'] for x in data})==11
+          for x in data:
+              assert set(x['views'])=={'front','side','three-quarter'}
+              for name in x['views'].values():
+                  p=root/name
+                  assert p.stat().st_size>1000
+                  assert p.read_bytes()[:8]==bytes.fromhex('89504e470d0a1a0a')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: monster-catalog-renders
+          path: arena/monster-catalog-renders/
+          if-no-files-found: warn
