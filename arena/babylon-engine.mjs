@@ -148,6 +148,7 @@ function create(canvas,providedEngine=null){
 
  function clearWorld(){classic.clear();
  for(const m of [...towerModels.values()].reverse()){
+   m.fragments?.dispose(false,false);
    if(shadowGen)shadowGen.removeShadowCaster(m.root,true);
    if(!m.base&&fortTemplates.get(0)!==m&&fortTemplates.get(1)!==m){
      m.crystal.dispose();m.label.material.dispose(false,true);m.root.dispose(false,false)
@@ -271,7 +272,27 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
    if(!model.debris){
      model.gem.setEnabled(false);model.label.setEnabled(false);
      for(const f of model.flashes)f.setEnabled(false);
+     // InstancedMesh.visibility belongs to the team's source mesh. Animate
+     // separate debris nodes sharing only geometry and material. Keep them
+     // outside the template hierarchy so later towers never inherit debris.
      const parts=model.root.getChildMeshes().filter(o=>o.isEnabled());
+     if(!model.base){
+       const fragments=model.fragments=new B.TransformNode(model.root.name+' debris',scene);
+       fragments.position.copyFrom(model.root.position);
+       for(let i=0;i<parts.length;i++){
+         const original=parts[i],src=original.sourceMesh||original;
+         const shard=new B.Mesh(original.name+' shard',scene);
+         src.geometry.applyToMesh(shard);
+         shard.material=src.material;shard.sideOrientation=src.sideOrientation;
+         shard.isPickable=false;shard.parent=fragments;
+         const local=original.computeWorldMatrix(true).multiply(fragments.computeWorldMatrix(true).clone().invert());
+         const rotation=new B.Quaternion();
+         local.decompose(shard.scaling,rotation,shard.position);
+         rotation.toEulerAnglesToRef(shard.rotation);
+         parts[i]=shard;
+       }
+       model.root.setEnabled(false);
+     }
      model.debris=parts.map((o,i)=>({o,p:o.position.clone(),r:o.rotation.clone(),angle:i*2.39996,delay:(i%6)*.044}));
    }
    const k=model.base?1.45:1;
@@ -290,7 +311,7 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
      const key=broken[1]+':'+broken[2]+':'+p.x+':'+p.y,model=towerModels.get(key);
      const age=(performance.now()-p.destroyedAt)/1000;
      if(model&&age<(model.base?1.8:1.23)){
-       seen.add(key);model.root.setEnabled(true);breakFort(model,age);
+       seen.add(key);if(!model.debris)model.root.setEnabled(true);breakFort(model,age);
        if(age<.6)continue
      }
    }
@@ -304,7 +325,10 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  if(model.lastLevel!==tier){
   model.lt.drawText('LV '+tier,null,88,'bold 70px Arial','#ffe6aa','#142139',true);
   model.label.setEnabled(true);model.lastLevel=tier
- }let age=p.shotAge??100,side=p.shotCount%2?-1:1;if(age<=.5||model.wasRecoiling)for(let g of model.guns)g.m.position.z=g.z-(age<.45&&(g.side??Math.sign(g.m.position.x))===side?6*Math.exp(-age*10):0);model.wasRecoiling=age<.45;for(let f of model.flashes){f.setEnabled(age<.09&&Math.sign(f.position.x)===side);f.scaling.setAll(1+Math.max(0,Math.min(.09,age))*4);}}}for(let [k,m] of towerModels)if(!seen.has(k)&&m.root.isEnabled())m.root.setEnabled(false);window.LCTowerStatus='original '+seen.size;return out}
+ }let age=p.shotAge??100,side=p.shotCount%2?-1:1;if(age<=.5||model.wasRecoiling)for(let g of model.guns)g.m.position.z=g.z-(age<.45&&(g.side??Math.sign(g.m.position.x))===side?6*Math.exp(-age*10):0);model.wasRecoiling=age<.45;for(let f of model.flashes){f.setEnabled(age<.09&&Math.sign(f.position.x)===side);f.scaling.setAll(1+Math.max(0,Math.min(.09,age))*4);}}}for(let [k,m] of towerModels)if(!seen.has(k)){
+   if(m.root.isEnabled())m.root.setEnabled(false);
+   if(m.fragments){m.fragments.dispose(false,false);m.fragments=null;m.debris=null}
+ }window.LCTowerStatus='original '+seen.size;return out}
  function setup(w,readyGround=null){clearWorld();if(!readyGround){worldId=w.id;classic.setup(w);return}const ambient=['#eef2e0','#aacbdf','#ead6b8','#c4e5ff','#dae5ce'][w.index],direct=['#ffe6cb','#cceaff','#ffe0b4','#e1f4ff','#e5ddc0'][w.index];hemi.diffuse=B.Color3.FromHexString(ambient);sun.diffuse=B.Color3.FromHexString(direct);worldId=w.id;let S=w.size,ext=material('exterior',w.index===3?'#8faab0':w.index===2?'#3e4d54':'#506e59',false);mats.push(ext);plane('exterior',-260,260,S+260,-S-260,-5,ext);scene.clearColor=B.Color4.FromColor3(ext.diffuseColor,1);
   let ground=readyGround||terrainCanvas(w),tx=new B.DynamicTexture('painted-terrain',{width:ground.width,height:ground.height},scene,true,B.Texture.TRILINEAR_SAMPLINGMODE);tx.getContext().drawImage(ground,0,0);tx.update(false);tx.anisotropicFilteringLevel=4;textures.push(tx);let gm=material('terrain','#ffffff',!!shadowGen);gm.emissiveColor=B.Color3.Black();if(shadowGen){gm.diffuseTexture=tx;gm.specularColor=B.Color3.Black()}else{gm.emissiveTexture=tx;gm.diffuseColor=B.Color3.Black()}mats.push(gm);let land=plane('terrain',0,0,S,-S,0,gm);land.receiveShadows=!!shadowGen;makeWater(ground.lcWater||[]);
   staticRaw(w.geometry);
