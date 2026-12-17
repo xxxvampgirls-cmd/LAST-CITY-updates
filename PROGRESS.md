@@ -66,3 +66,6 @@ Nine heroes in Edge. 27 controlled sequences (42 walk, 98 jog, -1 primary strike
 
 ## Sakura Citadel — road clearance
 Replaced random Classic blockers with paired ridge sites and moved ambush brush off paved routes. Edge ?worldAudit exported 503 measured tree/building footprints. tests/citadel-routes.cjs passed for radii 10, 16 and 22 with 18 lane towers and access to all 12 camps, two bosses, three bridges and lane exits. Grid is a conservative sample around solid bodies, not a full match simulation.
+
+## Sakura Citadel — visual districts
+Reused Classic GLBs for cherry and pine precincts, bamboo stands, temple ruins, cliff clusters, camp arcs and guardian groves. Tint and objective markings baked into terrain. Local WebGL match passed the same grid checks with 592 measured footprints. Short rotating overview still showed uneven frame times.
