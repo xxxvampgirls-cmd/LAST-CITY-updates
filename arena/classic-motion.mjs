@@ -106,6 +106,7 @@ export function playCast(u,h,t,height){
   for(const rig of u.rigs){
    if(!loop||h.dash||d>=45||!u.mix)rig.anchors=null;
    rig.groundedStrike=!h.dead&&!h.dash&&!h.spawn&&(strike||/^Attack[0-9]/.test(h.motion||''))&&h.motion!=='JumpAttack';
+   rig.slashing=h.id===1&&!h.dead&&(strike||h.cast||/^Attack|SpinAttack|JumpAttack/.test(h.motion||""));
    rig.gait=loop&&!h.dash?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
     height,x:h.x,z:h.y,angle:Math.PI/2-u.root.rotation.y,travel}:null;
   }
@@ -163,10 +164,38 @@ export function playCast(u,h,t,height){
    }
   }
  });
- m.onDisposeObservable.addOnce(()=>scene.onBeforeRenderObservable.remove(observer));if(file==="mayk")equipNinja(B,scene,m,sk,H);}return rigs}
+ m.onDisposeObservable.addOnce(()=>scene.onBeforeRenderObservable.remove(observer));if(file==="mayk")equipNinja(B,scene,m,sk,H,rig);}return rigs}
 
-function equipNinja(B,scene,m,sk,H){
+function equipNinja(B,scene,m,sk,H,rig){
  const V=B.Vector3,Q=B.Quaternion;
+ const history=[],trail=new B.Mesh('Kitsune blade trace',scene);
+ trail.isPickable=false;trail.alwaysSelectAsActiveMesh=true;trail.hasVertexAlpha=true;
+ const mat=trail.material=new B.StandardMaterial('Moon edge',scene);
+ mat.disableLighting=true;mat.emissiveColor=new B.Color3(.19,.81,1);
+ mat.backFaceCulling=false;mat.alphaMode=B.Engine.ALPHA_ADD;mat.alpha=.72;mat.disableDepthWrite=true;
+ const xyz=new Float32Array(16*3),tint=[],faces=[];
+ for(let j=0;j<8;j++){
+  tint.push(.32,.66,1,0,1,1,1,1-j/7);
+  if(j){const k=2*j;faces.push(k-2,k-1,k,k,k-1,k+1)}
+ }
+ trail.setVerticesData('position',xyz,true);trail.setVerticesData('color',tint);trail.setIndices(faces);
+ trail.setEnabled(false);
+ function sampleEdge(){
+  const now=performance.now();
+  if(!m.isEnabled()||!rig.slashing){history.length=0;trail.setEnabled(false);return}
+  if(history.length&&now-history[0].t<10)return;
+  const w=prop.computeWorldMatrix(true);
+  const tip=V.TransformCoordinates(new V(0,.37,.207),w);
+  if(history.length&&(now-history[0].t>100||V.Distance(tip,history[0].tip)>50))history.length=0;
+  history.unshift({t:now,tip,heel:V.TransformCoordinates(new V(0,.33,.056),w)});
+  if(history.length>8)history.pop();
+  for(let j=0;j<8;j++){
+   const point=history[Math.min(j,history.length-1)];
+   point.heel.toArray(xyz,j*6);point.tip.toArray(xyz,j*6+3);
+  }
+  trail.updateVerticesData('position',xyz);trail.setEnabled(history.length>1);
+ }
+ m.onDisposeObservable.addOnce(()=>{trail.dispose();mat.dispose()});
  const prop=new B.TransformNode('Kitsune • crescent',scene);
  prop.parent=m;prop.scaling.setAll(H);prop.rotationQuaternion=Q.Identity();
  function finish(mesh,color,glow=0){
@@ -193,7 +222,7 @@ function equipNinja(B,scene,m,sk,H){
  facet([[0,.401],[.044,.36],[0,.319],[-.029,.36]],'#ed4166',.028,.3);
  const bones=sk.bones,at=i=>bones[i].getAbsolutePosition();
  const obs=scene.onBeforeRenderObservable.add(()=>{
-  if(!m.isEnabled())return;
+  if(!m.isEnabled()){sampleEdge();return;}
   sk.computeAbsoluteMatrices(true);
   const r=at(7),l=at(13),shoulder=at(5),other=at(11);
   const center=V.Lerp(r,l,.32);
@@ -238,6 +267,7 @@ function equipNinja(B,scene,m,sk,H){
    bones[i].setRotationQuaternion(Q.Slerp(old,grip,.52),B.Space.WORLD);
   }
   prop.rotationQuaternion.copyFrom(Q.RotationQuaternionFromAxis(right,axis,V.Cross(right,axis)));
+  sampleEdge();
   prop.metadata={gap:Math.max(V.Distance(at(7),a),V.Distance(at(13),b))/H};
  });
  m.onDisposeObservable.addOnce(()=>scene.onBeforeRenderObservable.remove(obs));

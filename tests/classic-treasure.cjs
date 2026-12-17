@@ -11,7 +11,7 @@ const server=require('http').createServer((req,res)=>{
  const browser=await chromium.launch({channel:process.platform==='win32'?'msedge':undefined,args:['--enable-unsafe-swiftshader','--no-first-run']});
  try{
  const p=await browser.newPage({viewport:{width:1280,height:720}});
- p.on('pageerror',e=>console.log('ERROR',e.stack?.slice(0,300)));
+ p.on('pageerror',e=>{console.error(e);process.exitCode=1});
  p.on('console',m=>{if(['error','warning'].includes(m.type()))console.log(m.text().slice(0,150))});
  await p.goto(process.env.CLASSIC_URL||'http://127.0.0.1:8793/?gpu=0',{timeout:120000});
  await p.evaluate(()=>begin('classic',1));
@@ -21,6 +21,20 @@ const server=require('http').createServer((req,res)=>{
  const id=process.argv[2]||'loot';
  await p.evaluate(()=>{setCameraGoal(1);devGod=true});
  await p.waitForTimeout(1300);
+ await p.evaluate(()=>{
+  const z=camps[0];Object.assign(z,{x:player.x+34,y:player.y-22,hp:800,max:800});
+  window.testEnemy=z;
+  player.cd=0;attack(player,z,35);
+ });
+ await p.waitForTimeout(152);
+ await p.screenshot({path:id+'-cut.jpg'});
+ await p.waitForTimeout(670);
+ await p.evaluate(()=>{player.ult=0;heroUltimate(player,[testEnemy])});
+ await p.waitForTimeout(350);
+ await p.screenshot({path:id+'-cast.jpg'});
+ await p.waitForTimeout(505);
+ await p.screenshot({path:id+'-storm.jpg'});
+ await p.waitForTimeout(800);
  await p.evaluate(()=>{
   const z=bosses.find(o=>o.kind==='lord');
   Object.assign(z,{x:player.x+60,y:player.y-60,hp:1});

@@ -54,3 +54,102 @@ export function treasury(B,scene,batch,put,mobile){
   for(const f of flights)draw(f.coin,f);
  };
 }
+
+// A tapered blade ribbon with a bright leading bevel and translucent tail.
+function ribbon(B,scene){
+ const m=new B.Mesh('cut',scene),v=new B.VertexData(),p=[],c=[],ix=[];
+ for(let i=0;i<=22;i++){
+  const u=i/22,a=(u-.5)*1.94,w=Math.pow(Math.sin(u*Math.PI),.65);
+  for(const r of [1-.21*w,1-.044*w,1]){
+   p.push(Math.cos(a)*r,.21*Math.sin(a*2),Math.sin(a)*r);
+   c.push(1,1,1,r===1?w:r>.91?.85*w:.03);
+  }
+  if(i)for(let j=i*3-3;j<i*3-1;j++)ix.push(j,j+1,j+3,j+1,j+4,j+3);
+ }
+ v.positions=p;v.colors=c;v.indices=ix;v.normals=[];B.VertexData.ComputeNormals(p,ix,v.normals);
+ v.applyToMesh(m);m.hasVertexAlpha=true;return m;
+}
+export function combat(B,scene,batch,put,sparks,debris,mobile){
+ const colors=['#ff7fa2','#56eaff','#ffbc62','#c4fc8c','#ffcf5c','#c19aff','#ef68ce','#66ffcd','#51a6ff','#ff6748','#ffd67e'];
+ const arcs=new Map(),bits=new Map();
+ function pool(style,cut=false){
+  const map=cut?arcs:bits;
+  if(!map.has(style)){
+   const mesh=cut?ribbon(B,scene):B.MeshBuilder.CreatePolyhedron('shard',{type:1,size:1},scene);
+   const b=batch('fx '+style,mesh,colors[style]||colors[1],cut?12:80,.84);
+   b.mat.alphaMode=B.Engine.ALPHA_ADD;b.mat.alpha=cut?.73:.52;map.set(style,b);
+  }
+  return map.get(style);
+ }
+ const smoke=batch('ash',B.MeshBuilder.CreateIcoSphere('dust',{radius:1,subdivisions:1},scene),'#896f60',40,.24);
+ const tau=Math.PI*2;
+ return (v,height)=>{
+  const quality=({Low:.35,Medium:.57,High:.82,Ultra:1})[v.fxBudget]||.7;
+  const density=quality*(mobile?.7:1)*(scene.getEngine().getFps()<43?.55:1);
+  const light=v.quietLight?.38:1;
+  const cam=v.cam;
+  for(const f of v.combatFx||[]){
+   const {a,mode,style=1,reach:r=24,angle=0}=f;
+   const p=1-f.life,life=f.life,x=a.x,z=a.y,y=height(x,z),age=p*f.max;
+   if(!mode&&!f.slash&&!f.destruction)continue;
+   const b=pool(style),count=Math.ceil(density*14);
+   if(f.slash&&style!==1){
+    const u=Math.min(1,age/f.windup),s=Math.min(1,Math.max(0,(u-.23)/.77));
+    const size=Math.min(78,Math.hypot(f.b.x-x,f.b.y-z)+3);
+    if(s>0)put(pool(style,true),x,y+23,z,size,22*s,size*light,0,-angle+1.09*(1-s),.13);
+   }
+   if(mode==='ultimate'){
+    const charging=age<f.windup,k=charging?age/f.windup:(age-f.windup)/.57;
+    const width=f.cone?Math.acos(.2)*2:tau;
+    const n=Math.ceil(22+density*19);
+    for(let j=0;j<=n;j++){
+     const t=angle+width*(j/n-.5),dx=Math.cos(t),dz=Math.sin(t);
+     const R=charging?r:r*(1+.04*k);
+     put(b,x+R*dx,height(x+R*dx,z+R*dz)+3,z+R*dz,1.1,charging?1+k:3.5*(1-k),R*width/n*.34,0,-t);
+     if(j%3===0){
+      const d=r*(charging?.22+.68*(1-k):Math.sqrt(k));
+      put(b,x+d*dx,y+4+(charging?k*17:Math.sin(k*Math.PI)*30),z+d*dz,2,(charging?6:16*light)*(1-.6*k),2,0,-t,k);
+     }
+    }
+    if(!charging)for(let i=0;i<(f.cone?1:3);i++){
+     const d=r*(.24+.74*Math.sqrt(k));
+     put(pool(style,true),x,y+16,z,d,(1-k)*48*light,d,0,f.cone?-angle:i*tau/3+k*3,0);
+    }
+   }else if(mode==='guard'){
+    put(pool(7,true),x,y+23,z,22,22,22,0,Math.PI-angle,.2);
+   }else if(mode==='dash'){
+    for(let j=-1;j<=1;j++)put(b,x+p*r*Math.cos(angle)-j*8*Math.sin(angle),y+7+j*3,z+p*r*Math.sin(angle)+j*8*Math.cos(angle),r*life,1,1,0,-angle);
+   }else if(mode||f.destruction){
+    const rising=mode==='rise'||mode==='soul',heavy=mode==='crush'||mode==='fracture'||f.destruction;
+    const base=y+(rising?1:mode==='short'?12:19);
+    for(let j=0;j<count;j++){
+     const t=j*2.39996+angle,d=r*(.32+j/count*.6)*(1-life*life);
+     const X=x+Math.cos(t)*d,Z=z+Math.sin(t)*d;
+     const Y=rising?base+p*(35+j*3):base+Math.sin(Math.PI*p)*(9+j*1.2)-p*13;
+     put(j%4?b:sparks,X,Y,Z,(1+life*6)*light,life*1.5,life*1.3,0,-t,rising?1.45:.65-p);
+     if(heavy&&j%3===0){
+      const size=3+life*4;
+      put(smoke,X,y+3+p*13,Z,size*(1+p),size,size,0,t,p);
+      put(debris,X,height(X,Z)+2+Math.abs(Math.sin(p*5))*life*22,Z,2*life,3*life,4*life,t,p*8,p*5);
+     }
+    }
+    if(heavy)for(let j=0;j<3;j++){
+     const d=r*(1-life*life);
+     put(pool(style,true),x,y+3,z,d,7*life*light,d,0,j*tau/3,0);
+    }
+    if(p<.38&&!rising){
+     const shine=light*(1-p/.38);
+     put(b,x,base,z,15*shine,1,1,0,-angle,.62);
+     put(b,x,base,z,1,12*shine,1,0,-angle,.62);
+    }
+   }
+  }
+  for(const tower of v.towers||[]){
+   if(tower.hp<=0||tower.hp>tower.max*.4||Math.hypot(cam.x-tower.x,cam.y-tower.y)>650)continue;
+   for(let j=0;j<3;j++){
+    const u=(v.time*.52+j/3+tower.x)%1,s=3+u*5;
+    put(smoke,tower.x+7*u,height(tower.x,tower.y)+48+u*38,tower.y,s,s*1.35,s,0,u,0);
+   }
+  }
+ };
+}

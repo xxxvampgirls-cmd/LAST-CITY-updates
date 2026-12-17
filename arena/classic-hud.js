@@ -40,6 +40,15 @@
   const rates=[[30,'ECO 30'],[60,'Balanced 60'],[90,'Performance 90'],[120,'Ultra Performance 120'],[144,'144 FPS'],[0,'Unlimited']];
   for(const [f,label] of rates)rate.add(new Option(label,f));
   quality.append(rate);
+  const toggles=['Слабые вспышки','Без тряски'].map((title,i)=>{
+    const label=document.createElement('label'),input=document.createElement('input');
+    input.type='checkbox';
+    const key='classic.accessible.'+i;
+    input.checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try{if(localStorage.getItem(key)!=null)input.checked=localStorage.getItem(key)==='1'}catch{}
+    input.onchange=()=>{try{localStorage.setItem(key,input.checked?'1':'0')}catch{}};
+    label.append(input,title);toolbar.insertBefore(label,el('resumeMenu'));return input;
+  });
   rate.value=matchMedia('(pointer:coarse)').matches||navigator.hardwareConcurrency<6?'60':'120';
   try{const r=localStorage.getItem('classic.fps');if(rates.some(([f])=>String(f)===r))rate.value=r}catch{}
   rate.onchange=()=>{try{localStorage.setItem('classic.fps',rate.value)}catch{}};
@@ -269,6 +278,6 @@
     put('foxStatus',pet.summoned&&player.spec.name===window.classicLead?'◆ '+state:'');
     paintMap();
   }
-  window.classicHUD={tick,get limit(){return Number(rate.value)},get quality(){return select.value;}};
+  window.classicHUD={tick,get quietLight(){return toggles[0].checked},get quietMotion(){return toggles[1].checked},get limit(){return Number(rate.value)},get quality(){return select.value;}};
 })();
 
