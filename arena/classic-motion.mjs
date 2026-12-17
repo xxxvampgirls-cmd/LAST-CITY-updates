@@ -105,6 +105,7 @@ export function playCast(u,h,t,height){
   }
   for(const rig of u.rigs){
    if(!loop||h.dash||d>=45||!u.mix)rig.anchors=null;
+   rig.groundedStrike=!h.dead&&!h.dash&&!h.spawn&&(strike||/^Attack[0-9]/.test(h.motion||''))&&h.motion!=='JumpAttack';
    rig.gait=loop&&!h.dash?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
     height,x:h.x,z:h.y,angle:Math.PI/2-u.root.rotation.y,travel}:null;
   }
@@ -127,12 +128,40 @@ export function playCast(u,h,t,height){
    ['hand'+side,n+1,V(side*wx*H/W,wrist)],['hip'+side,0,V(side*leg,waist)],
    ['knee'+side,n+3,V(side*leg*1.1,waist*.54)],['foot'+side,n+4,V(side*leg*1.18,waist*.16)]);
  }
- const rigs=[];for(const m of a.meshes){if(m.skeleton||!m.getTotalVertices())continue;const p=m.getVerticesData(B.VertexBuffer.PositionKind);if(!p)continue;m.computeWorldMatrix(true);const inv=m.getWorldMatrix().clone().invert(),pts=defs.map(d=>B.Vector3.TransformCoordinates(d[2],inv)),sk=new B.Skeleton('auto-'+m.name,'auto-'+m.uniqueId,scene),bones=[];for(let i=0;i<defs.length;i++){const par=defs[i][1],v=par<0?pts[i]:pts[i].subtract(pts[par]);bones.push(new B.Bone(defs[i][0],sk,par<0?null:bones[par],B.Matrix.Translation(v.x,v.y,v.z)));}const ids=new Float32Array(p.length/3*4),weights=new Float32Array(ids.length);const world=m.getWorldMatrix();paint(p,m.getIndices(),ids,weights,file,H,world,cx,min.y);
- m.setVerticesData(B.VertexBuffer.MatricesIndicesKind,ids,false,4);m.setVerticesData(B.VertexBuffer.MatricesWeightsKind,weights,false,4);m.numBoneInfluencers=4;m.skeleton=sk;const clearance=({krayn:.39,voron:.14,'magnific_image-to-3d_WD4HkERcXe':.49,'magnific_image-to-3d_lJQ0Xsfgv9':.42})[file]||0;
+ const rigs=[];for(const m of a.meshes){if(m.skeleton||!m.getTotalVertices())continue;const p=m.getVerticesData(B.VertexBuffer.PositionKind);if(!p)continue;m.computeWorldMatrix(true);const inv=m.getWorldMatrix().clone().invert(),pts=defs.map(d=>B.Vector3.TransformCoordinates(d[2],inv)),sk=new B.Skeleton('auto-'+m.name,'auto-'+m.uniqueId,scene),bones=[];for(let i=0;i<defs.length;i++){const par=defs[i][1],v=par<0?pts[i]:pts[i].subtract(pts[par]);bones.push(new B.Bone(defs[i][0],sk,par<0?null:bones[par],B.Matrix.Translation(v.x,v.y,v.z)));}const ids=new Float32Array(p.length/3*4),weights=new Float32Array(ids.length);const world=m.getWorldMatrix();const {moreIds,moreWeights}=paint(p,m.getIndices(),ids,weights,file,H,world,cx,min.y);
+ m.setVerticesData(B.VertexBuffer.MatricesIndicesKind,ids,false,4);m.setVerticesData(B.VertexBuffer.MatricesWeightsKind,weights,false,4);m.setVerticesData(B.VertexBuffer.MatricesIndicesExtraKind,moreIds,false,4);
+ m.setVerticesData(B.VertexBuffer.MatricesWeightsExtraKind,moreWeights,false,4);
+ m.numBoneInfluencers=8;m.skeleton=sk;const clearance=({krayn:.39,voron:.14,'magnific_image-to-3d_WD4HkERcXe':.49,'magnific_image-to-3d_lJQ0Xsfgv9':.42})[file]||0;
  const rig={bones,sk,clearance,rest:pts,legs:[[8,.5],[14,0]],unit:48/H};
  rigs.push(rig);
+ // Cache bind-space sole samples. Retargeted strikes preserve their
+ // original knee and ankle curves but the supporting foot must meet the floor.
+ const soles=[];
+ let bottom=Infinity;
+ for(let j=1;j<p.length;j+=3)bottom=Math.min(bottom,p[j]);
+ for(let i=0;i<p.length/3;i++)if(p[3*i+1]<bottom+H*.04)soles.push(i);
  const observer=scene.onBeforeRenderObservable.add(()=>{
-  if(rig.gait&&m.isEnabled())groundCast(B,rig,rig.gait)
+  if(!m.isEnabled())return;
+  if(rig.gait)groundCast(B,rig,rig.gait);
+  else if(rig.groundedStrike){
+   sk.computeAbsoluteMatrices(true);
+   const rows=bones.map(b=>b.getAbsoluteTransform().m);
+   let floor=Infinity;
+   for(const i of soles){
+    let y=0;
+    for(let k=0;k<8;k++){
+     const j=4*i+(k%4),w=(k<4?weights:moreWeights)[j];
+     if(!w)continue;
+     const id=(k<4?ids:moreIds)[j],r=rows[id],a=pts[id];
+     y+=w*((p[3*i]-a.x)*r[1]+(p[3*i+1]-a.y)*r[5]+(p[3*i+2]-a.z)*r[9]+r[13]);
+    }
+    floor=Math.min(floor,y);
+   }
+   if(Number.isFinite(floor)){
+    const pos=bones[0].position.clone();pos.y+=bottom-floor+(file.endsWith('lJQ0Xsfgv9')?rig.clearance/rig.unit:0);
+    bones[0].position=pos;sk.computeAbsoluteMatrices(true);
+   }
+  }
  });
  m.onDisposeObservable.addOnce(()=>scene.onBeforeRenderObservable.remove(observer));if(file==="mayk")equipNinja(B,scene,m,sk,H);}return rigs}
 

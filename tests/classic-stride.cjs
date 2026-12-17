@@ -76,6 +76,7 @@ const server=require('http').createServer((req,res)=>{
      const group=s.animationGroups.find(g=>g.isStarted&&g.targetedAnimations.some(a=>a.target===sk.bones[0]||a.target===sk.bones[0].getTransformNode()));
      // Measure skinned vertices using the actual render palette, independent of the IK targets.
      const p=mesh.getVerticesData('position'),indices=mesh.getVerticesData('matricesIndices'),weights=mesh.getVerticesData('matricesWeights');
+     const extraI=mesh.getVerticesData('matricesIndicesExtra'),extraW=mesh.getVerticesData('matricesWeightsExtra');
      const palette=sk.getTransformMatrices(mesh),world=mesh.getWorldMatrix().m;
      if(!frame.probes){
       let low=Infinity,top=-Infinity,left=Infinity,right=-Infinity;
@@ -91,8 +92,8 @@ const server=require('http').createServer((req,res)=>{
      const soles=Array.from({length:id===10?4:2},()=>[Infinity,0]);
      for(const [i,side] of frame.probes){
       let a=0,b=0,c=0;
-      for(let j=i/3*4;j<i/3*4+4;j++){
-       const n=indices[j]*16,w=weights[j];if(!w)continue;
+      for(let layer=0;layer<(extraW?2:1);layer++)for(let j=i/3*4;j<i/3*4+4;j++){
+       const n=(layer?extraI:indices)[j]*16,w=(layer?extraW:weights)[j];if(!w)continue;
        a+=w*(p[i]*palette[n]+p[i+1]*palette[n+4]+p[i+2]*palette[n+8]+palette[n+12]);
        b+=w*(p[i]*palette[n+1]+p[i+1]*palette[n+5]+p[i+2]*palette[n+9]+palette[n+13]);
        c+=w*(p[i]*palette[n+2]+p[i+1]*palette[n+6]+p[i+2]*palette[n+10]+palette[n+14])
@@ -107,8 +108,8 @@ const server=require('http').createServer((req,res)=>{
       let lo=Infinity,hi=-Infinity;
       for(let i=0;i<p.length;i+=3){
        lo=Math.min(lo,p[i+1]);hi=Math.max(hi,p[i+1]);
-       for(let j=i/3*4;j<i/3*4+4;j++){
-        const n=indices[j]*16,w=weights[j];if(!w)continue;
+       for(let layer=0;layer<(extraW?2:1);layer++)for(let j=i/3*4;j<i/3*4+4;j++){
+        const n=(layer?extraI:indices)[j]*16,w=(layer?extraW:weights)[j];if(!w)continue;
         for(let c=0;c<3;c++)out[i+c]+=w*(p[i]*palette[n+c]+p[i+1]*palette[n+4+c]+p[i+2]*palette[n+8+c]+palette[n+12+c]);
        }
       }

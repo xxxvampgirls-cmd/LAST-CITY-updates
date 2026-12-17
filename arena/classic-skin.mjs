@@ -63,7 +63,11 @@ export function paint(p,tri,ids,weights,file,H,world,cx,low){
   const t=((x-ex)*(wx-sx)+(y-ey)*(wy-sy))/Math.hypot(wx-sx,wy-sy);
   const fore=clamp(.5+t/.105),hand=clamp(.5+(t-Math.hypot(wx-ex,wy-ey))/.07);
   score[base]=arm*(1-fore);score[base+1]=arm*fore*(1-hand);score[base+2]=arm*fore*hand;
-  const leg=(1-arm)*clamp((hy+.01-y)/(.33*hy))*clamp((x+.014)/(.68*hx));
+  // Keep apron, cloak and centreline panels on the pelvis.
+  const depth=Math.abs(p[3*i+2]/H);
+  const cloth=file==='iskra'||file==='zhbec';
+  const panel=file==='zhbec'?clamp((.235-depth)/.09):cloth?Math.max(clamp((.235-depth)/.09),clamp((.15-y)/.07)):1;
+  const leg=(1-arm)*clamp((hy+.015-y)/(.33*hy))*clamp((x-.08*hx)/(.66*hx))*panel;
   const shin=clamp((hy*.69-y)/(.30*hy)),foot=clamp((hy*.34-y)/(.15*hy));
   score[base+3]=leg*(1-shin);score[base+4]=leg*shin*(1-foot);score[base+5]=leg*shin*foot;
   const trunk=1-arm-leg;
@@ -78,11 +82,30 @@ export function paint(p,tri,ids,weights,file,H,world,cx,low){
    ids[4*i+k]=b;weights[4*i+k]=score[b];score[b]=0;
   }
  }
- relaxSkin(p,tri,ids,weights,17);
+ const extra=relaxSkin(p,tri,ids,weights,17,file.endsWith('WD4HkERcXe')?100:46);
+ if(file!=="iskra"&&!file.endsWith("lJQ0Xsfgv9"))return extra;
+ // Preserve soles as rigid contact patches, feathering into the ankle cuff.
+ for(let i=0;i<n;i++){
+  const pin=clamp((.09-Y[i])/.06)*clamp(Math.abs(X[i])/(.48*hx));
+  if(!pin)continue;
+  const foot=X[i]<0?10:16;
+  let best=-1,min=Infinity;
+  for(let k=0;k<8;k++){
+   const j=4*i+k%4,ix=k<4?ids:extra.moreIds,w=k<4?weights:extra.moreWeights;
+   if(ix[j]===foot){best=k;break}
+   if(w[j]<min){min=w[j];best=k}
+  }
+  for(let k=0;k<8;k++){
+   const j=4*i+k%4,ix=k<4?ids:extra.moreIds,w=k<4?weights:extra.moreWeights;
+   w[j]*=1-pin;
+   if(k===best){ix[j]=foot;w[j]+=pin}
+  }
+ }
+ return extra;
 }
 // Diffuse weights along the triangle surface only. UV splits share one
 // virtual vertex. Positions, indices, normals and the texture seams stay intact.
-export function relaxSkin(p,tri,ids,weights,count){
+export function relaxSkin(p,tri,ids,weights,count,passes){
  const n=p.length/3,canonical=new Uint32Array(n),weld=new Map();
  let size=0;
  for(let i=0;i<n;i++){
@@ -98,7 +121,7 @@ export function relaxSkin(p,tri,ids,weights,count){
  const width=4,score=new Float32Array(size*count);
  for(let i=0;i<n;i++)for(let j=4*i;j<4*i+4;j++)if(weights[j])score[canonical[i]*count+ids[j]]=weights[j];
  let current=score,next=new Float32Array(score.length);
- for(let pass=0;pass<36;pass++){
+ for(let pass=0;pass<passes;pass++){
   next.fill(0);
   for(let e=0;e<edges.length;e+=2){
    const a=edges[e]*count,b=edges[e+1]*count;
@@ -114,19 +137,26 @@ export function relaxSkin(p,tri,ids,weights,count){
   if(current===score)current=new Float32Array(score.length);
   [current,next]=[next,current];
  }
+ // Preserve secondary influences at seams instead of dropping the fifth
+ // weight abruptly where two nearby joints exchange rank.
+ const moreIds=new Float32Array(ids.length),moreWeights=new Float32Array(weights.length);
+ const sorted=new Uint8Array(count);
  for(let i=0;i<n;i++){
   const start=i*width,base=canonical[i]*count;
-  weights.fill(0,start,start+width);
+  let sum=0;
   for(let j=0;j<count;j++){
-   const value=current[base+j];
-   if(value<=weights[start+3])continue;
-   let slot=start+3;
-   while(slot>start&&value>weights[slot-1]){
-    weights[slot]=weights[slot-1];ids[slot]=ids[slot-1];slot--;
+   let slot=j;
+   while(slot&&current[base+sorted[slot-1]]<current[base+j]){
+    sorted[slot]=sorted[slot-1];slot--;
    }
-   weights[slot]=value;ids[slot]=j;
+   sorted[slot]=j;
   }
-  const sum=weights[start]+weights[start+1]+weights[start+2]+weights[start+3];
-  for(let j=start;j<start+4;j++)weights[j]/=sum;
+  for(let j=0;j<8;j++)sum+=current[base+sorted[j]];
+  for(let j=0;j<8;j++){
+   const id=sorted[j],slot=start+(j%4);
+   (j<4?ids:moreIds)[slot]=id;
+   (j<4?weights:moreWeights)[slot]=current[base+id]/sum;
+  }
  }
+ return {moreIds,moreWeights};
 }
