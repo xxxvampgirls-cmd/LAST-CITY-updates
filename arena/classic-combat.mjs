@@ -77,7 +77,7 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
   if(!map.has(style)){
    const mesh=cut?ribbon(B,scene):B.MeshBuilder.CreatePolyhedron('shard',{type:1,size:1},scene);
    const b=batch('fx '+style,mesh,colors[style]||colors[1],cut?12:80,.84);
-   b.mat.alphaMode=B.Engine.ALPHA_ADD;map.set(style,b);
+   b.mat.alphaMode=B.Engine.ALPHA_ADD;b.mat.alpha=cut?.73:.52;map.set(style,b);
   }
   return map.get(style);
  }
@@ -93,7 +93,7 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
    const p=1-f.life,life=f.life,x=a.x,z=a.y,y=height(x,z),age=p*f.max;
    if(!mode&&!f.slash&&!f.destruction)continue;
    const b=pool(style),count=Math.ceil(density*14);
-   if(f.slash){
+   if(f.slash&&style!==1){
     const u=Math.min(1,age/f.windup),s=Math.min(1,Math.max(0,(u-.23)/.77));
     const size=Math.min(78,Math.hypot(f.b.x-x,f.b.y-z)+3);
     if(s>0)put(pool(style,true),x,y+23,z,size,22*s,size*light,0,-angle+1.09*(1-s),.13);
@@ -105,7 +105,7 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
     for(let j=0;j<=n;j++){
      const t=angle+width*(j/n-.5),dx=Math.cos(t),dz=Math.sin(t);
      const R=charging?r:r*(1+.04*k);
-     put(b,x+R*dx,height(x+R*dx,z+R*dz)+3,z+R*dz,1.7,charging?2+k*3:6*(1-k),R*width/n*.47,0,-t);
+     put(b,x+R*dx,height(x+R*dx,z+R*dz)+3,z+R*dz,1.1,charging?1+k:3.5*(1-k),R*width/n*.34,0,-t);
      if(j%3===0){
       const d=r*(charging?.22+.68*(1-k):Math.sqrt(k));
       put(b,x+d*dx,y+4+(charging?k*17:Math.sin(k*Math.PI)*30),z+d*dz,2,(charging?6:16*light)*(1-.6*k),2,0,-t,k);

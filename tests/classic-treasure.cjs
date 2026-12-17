@@ -11,7 +11,7 @@ const server=require('http').createServer((req,res)=>{
  const browser=await chromium.launch({channel:process.platform==='win32'?'msedge':undefined,args:['--enable-unsafe-swiftshader','--no-first-run']});
  try{
  const p=await browser.newPage({viewport:{width:1280,height:720}});
- p.on('pageerror',e=>console.log('ERROR',e.stack?.slice(0,300)));
+ p.on('pageerror',e=>{console.error(e);process.exitCode=1});
  p.on('console',m=>{if(['error','warning'].includes(m.type()))console.log(m.text().slice(0,150))});
  await p.goto(process.env.CLASSIC_URL||'http://127.0.0.1:8793/?gpu=0',{timeout:120000});
  await p.evaluate(()=>begin('classic',1));
