@@ -81,3 +81,13 @@ Keep codex/classic-combat-fx separate from the coin release (3c24bfbc). stormB e
 
 ## Combat FX stage 1
 Integrated main 69bef8c with coin pickup and monster AI. Edge cut, charge, discharge and opposing pickups 40/125/200 passed without the previous overlay error. Blade trace samples actual axe transform. See tests/strike-phases.jpg. Further death and destruction work separate. No mobile frame-rate claim.
+
+## Combat FX stage 2
+PR 11 deployed separately at 233659a8. Existing monster Death clips blend over 140 ms, with varied timing, impact debris and a final fade. Tower pieces fade into the original collidable ruin. Edge classic-fall.cjs verified beetle defeat, visible respawn, destroyed tower hp 0, collision radius 18 and zero surviving destruction effects. See tests/fall-phases.jpg. Remaining work includes visual review of both boss deaths, individual hero death poses, damage cracks and sustained performance on mobile. No credit purchases.
+
+## Publication hold PR 12
+GitHub Actions 50150898375 failed twice at tests/classic-browser.cjs line 72 after reset(0) and 72000 simulation ticks. Both bases remained at 1900 HP after 3600 s. Scores 5–1 and 0–1. Local beetle and tower checks passed. No stage 2 deployment. Investigate wave state, stuck navigation, protected tower ranks, and compare the same seed on main. Keep the victory assertion intact. Stage 1 is live at 233659a8.
+
+## Classic — automatic match stall
+Before: 9/10 bots retreating at 480 s, both bases 1900. Lane fallback points outside the 115 healing radius caused permanent retreat. Assigned separate recovery targets at radius 110 (solid clearance 106). Bots use full existing attack range when approaching the enemy base. No changes to victory, building stats or damage.
+Edge simulation, tests/classic-lanes.cjs, 50 ms ticks without graphics: over at 1971.25 s, score 64–59, bases 0/615.8. Minions hit towers 210 times, towers hit minions 225 times, heroes and minions hit bases 36 and 75 times. Single run only. Follow up on short range melee (76 vs 106 clearance) and repeat across seeds.

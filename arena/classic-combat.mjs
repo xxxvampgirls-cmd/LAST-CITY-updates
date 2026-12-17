@@ -93,6 +93,26 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
    const p=1-f.life,life=f.life,x=a.x,z=a.y,y=height(x,z),age=p*f.max;
    if(!mode&&!f.slash&&!f.destruction)continue;
    const b=pool(style),count=Math.ceil(density*14);
+   if(f.destruction){
+    // Secondary pressure front and settling ash. Ground each parcel separately.
+    const extent=f.radius||46;
+    for(let j=0;j<count;j++){
+     const t=j*2.39996,d=extent*(1-life**3)*(.52+.44*(j%3)/2);
+     const X=x+d*Math.cos(t),Z=z+d*Math.sin(t),floor=height(X,Z);
+     const size=(4+16*Math.sin(p*Math.PI))*life;
+     put(smoke,X,floor+4+p*(13+2*j),Z,size,size*1.35,size,t,p,0);
+     if(p<.52)put(sparks,X,floor+5+Math.sin(p*6)*40,Z,light,9*life,light,t,p,p*4);
+    }
+   }
+   if(mode==='shell'||mode==='short'){
+    const mechanical=mode==='short';
+    for(let j=0;j<6;j++){
+     const t=j*tau/6+p*.35,d=r*(1-life**3);
+     const X=x+d*Math.cos(t),Z=z+d*Math.sin(t);
+     put(mechanical?b:debris,X,height(X,Z)+2+life*(8+Math.sin(Math.PI*p)*16),Z,
+       life*3,life*(mechanical?8:2),life*4,t,p*5,t+p*4);
+    }
+   }
    if(f.slash&&style!==1){
     const u=Math.min(1,age/f.windup),s=Math.min(1,Math.max(0,(u-.23)/.77));
     const size=Math.min(78,Math.hypot(f.b.x-x,f.b.y-z)+3);
