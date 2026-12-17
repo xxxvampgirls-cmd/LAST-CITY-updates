@@ -1,4 +1,4 @@
-import {treasury,combat} from './classic-combat.mjs?v=2';
+import {treasury,combat} from './classic-combat.mjs?v=3';
 // Original reusable GPU batches for combat and atmosphere. No mesh creation during combat.
 export function createAtmosphere(B,scene,mobile,fast){
  const limit=mobile?120:240,groups=[],matrix=B.Matrix.Identity(),sc=new B.Vector3(),pos=new B.Vector3(),rot=new B.Quaternion();

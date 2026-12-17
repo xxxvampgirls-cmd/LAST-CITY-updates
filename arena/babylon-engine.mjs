@@ -6,7 +6,7 @@ import {createClassicWorld} from './classic-world.mjs?v=172w';
 import {loadSamurai} from './samurai-pack.mjs?v=1';
 import {createPaintKit} from './paint-engine.mjs?v=100';
 import {loadReferenceHero} from './ftm-reference.mjs?v=100';
-import {createAtmosphere} from './atmosphere.mjs?v=172combat';
+import {createAtmosphere} from './atmosphere.mjs?v=172fall';
 import {makeStudioMaterials} from './studio-materials.mjs?v=91';
 import {makeRoninPrototype} from './ronin-prototype.mjs?v=101';
 import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=172';
@@ -278,6 +278,8 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
    for(const {o,p,r,angle,delay} of model.debris){
      const u=Math.min(1,Math.max(0,age/k-delay));
      const d=k*24*u*(1+.28*Math.sin(angle));
+     // Fragments leave the silhouette before fading into the persistent ruin.
+     if(u>.66)o.visibility=Math.max(0,(1-u)/.34);
      o.position.set(p.x+d*Math.cos(angle),p.y+32*k*4*u*(1-u)-u*u*(Math.abs(p.y)+85*k),p.z+d*Math.sin(angle));
      o.rotation.set(r.x+u*Math.cos(angle),r.y+u*.55,r.z+u*Math.sin(angle));
    }
@@ -328,14 +330,38 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  function spawnDebris(z,type){const colors={juk:[.7,.48,.15],lord:[.35,.48,.3],lord2:[.8,.25,.08],cherepaha:[.3,.65,.75]};for(let i=0;i<10&&debris.length<80;i++){const m=B.MeshBuilder.CreateBox('jungle-fragment',{size:3+Math.random()*5},scene),mat=new B.StandardMaterial('fragment',scene);mat.diffuseColor=new B.Color3(...colors[type]);m.material=mat;m.position.set(z.x,classic.height(z.x,z.y)+12,z.y);debris.push({m,mat,vx:(Math.random()-.5)*85,vz:(Math.random()-.5)*85,vy:35+Math.random()*55,life:1.6})}}
  let jungleTime=0;
  function updateJungle(w,v){if(jungleWorld!==w.id){for(const u of jungleUnits.values()){u.root.dispose();u.groups.forEach(g=>g.dispose());u.skeletons.forEach(g=>g.dispose())}jungleUnits.clear();jungleWorld=w.id}const dt=Math.min(.05,Math.max(0,v.time-jungleTime));jungleTime=v.time;const hide=new Set();for(const z of [...(v.camps||[]),...(v.bosses||[])]){const type=jungleType(z),a=jungleModels.get(type);if(!a)continue;let u=jungleUnits.get(z);if(!u&&z.hp>0){const root=new B.TransformNode('jungle-'+type,scene),inst=a.instantiateModelsToScene(n=>'jungle-'+n,false,{doNotInstantiate:true});let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity);for(const n of inst.rootNodes){n.parent=root;for(const m of n.getChildMeshes(false)){if(!m.getTotalVertices())continue;m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld)}}if(!Number.isFinite(min.y)){root.dispose();continue}const k=(type==='lord'?140:type==='lord2'?155:type==='cherepaha'?90:42)/Math.max(.01,max.x-min.x,max.y-min.y,max.z-min.z);for(const n of inst.rootNodes){n.position.subtractInPlace(new B.Vector3((min.x+max.x)/2,min.y,(min.z+max.z)/2))}root.scaling.setAll(k);u={root,groups:inst.animationGroups,skeletons:inst.skeletons,active:null,alive:true,x:z.x,y:z.y};u.contact=bindFeet(B,scene,root,inst.skeletons[0],type);jungleUnits.set(z,u)}if(!u)continue;if(u.contact)u.contact.on=false;if(z.hp<=0){
+ const boss=type==='lord'||type==='lord2';
  if(u.alive){
-  u.alive=false;u.fell=v.time;u.fade?.stop();u.fade=null;u.active?.stop();
-  u.active=u.groups.find(g=>/death/i.test(g.name));u.active?.start(false);
+  u.alive=false;u.fell=v.time;u.fade?.stop();u.fade=null;
+  u.prior=u.active;
+  u.active=u.groups.find(g=>/death/i.test(g.name));
+  u.duration=type==='juk'?1.38:boss?2.08:1.76;
+  u.parts??=u.root.getChildMeshes().map(m=>[m,m.visibility]);
+  u.shattered=false;
+  if(u.active){
+   u.active.start(false,1.5/u.duration);
+   u.active.setWeightForAllAnimatables(0);
+  }
  }
- if(u.active&&v.time-u.fell<1.48)continue;
- if(u.root.isEnabled())spawnDebris(z,type);
- u.root.setEnabled(false);u.active?.stop();u.active=null;continue
-}u.alive=true;u.root.setEnabled(true);u.root.position.set(z.x,classic.height(z.x,z.y),z.y);const targetYaw=-(z.angle||0)+Math.PI/2,delta=targetYaw-u.root.rotation.y;
+ const age=v.time-u.fell;
+ if(u.prior){
+  const mix=Math.min(1,age/.14);
+  u.prior.setWeightForAllAnimatables(1-mix);
+  u.active?.setWeightForAllAnimatables(mix);
+  if(mix===1){u.prior.stop();u.prior=null}
+ }
+ if(!u.shattered&&age>=u.duration*.72){spawnDebris(z,type);u.shattered=true}
+ if(age<u.duration)continue;
+ const fade=Math.min(1,(age-u.duration)/(boss?.78:.46));
+ if(u.root.isEnabled())for(const [m,original] of u.parts)m.visibility=original*(1-fade*fade*(3-2*fade));
+ if(fade===1&&u.root.isEnabled()){u.root.setEnabled(false);u.active?.stop();u.active=null}
+ continue
+}
+if(!u.alive){
+ u.prior?.stop();u.prior=null;u.active?.stop();u.active=null;
+ for(const [m,original] of u.parts)m.visibility=original;
+}
+u.alive=true;u.root.setEnabled(true);u.root.position.set(z.x,classic.height(z.x,z.y),z.y);const targetYaw=-(z.angle||0)+Math.PI/2,delta=targetYaw-u.root.rotation.y;
  u.root.rotation.y+=u.active?Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-dt*10)):delta;
  const travelled=Math.hypot(z.x-u.x,z.y-u.y),moving=travelled>.1;u.x=z.x;u.y=z.y;const action=z.flash>v.time?'HitReaction':z.swing>v.time-.6?'Attack':z.monsterAction||(moving?'Walk':'Idle');const g=u.groups.find(g=>g.name.toLowerCase().includes(action.toLowerCase()))||u.groups.find(g=>/idle/i.test(g.name))||u.groups[0];if(g&&(g!==u.active||(action==='Attack'&&u.swing!==z.swing))){
  u.fade?.stop();u.fade=u.active===g?null:u.active;

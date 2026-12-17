@@ -81,3 +81,6 @@ Keep codex/classic-combat-fx separate from the coin release (3c24bfbc). stormB e
 
 ## Combat FX stage 1
 Integrated main 69bef8c with coin pickup and monster AI. Edge cut, charge, discharge and opposing pickups 40/125/200 passed without the previous overlay error. Blade trace samples actual axe transform. See tests/strike-phases.jpg. Further death and destruction work separate. No mobile frame-rate claim.
+
+## Combat FX stage 2
+PR 11 deployed separately at 233659a8. Existing monster Death clips blend over 140 ms, with varied timing, impact debris and a final fade. Tower pieces fade into the original collidable ruin. Edge classic-fall.cjs verified beetle defeat, visible respawn, destroyed tower hp 0, collision radius 18 and zero surviving destruction effects. See tests/fall-phases.jpg. Remaining work includes visual review of both boss deaths, individual hero death poses, damage cracks and sustained performance on mobile. No credit purchases.
