@@ -168,6 +168,15 @@ function layoutWorld(w,valley,library) {
       const species=w.rocks.some(o=>o.zone)?
         (edge<2?['pine','pine','maple','pine','bamboo']:['sakura','sakura','pine','bamboo','sakura']):
         ['pine','pine','sakura','maple','bamboo'];
+      if(w.rocks.some(o=>o.zone)){
+        const cluster=(i+edge*3)%7;
+        if(cluster===3||cluster===4)continue;
+        const depth=25+41*(1+Math.cos(i*1.7+edge));
+        for(let j=0;j<(cluster===0?4:2);j++){
+          putEdge(species[(i+j)%5],t+j*37+rand()*16,depth+rand()*38,24+rand()*26,46+rand()*73,rand()*TAU);
+        }
+        continue;
+      }
       putEdge(species[i%5],t+21,28+rand()*34,34+rand()*20,65+rand()*35,rand()*TAU);
       putEdge(species[(i+2)%5],t+65,36+rand()*34,38,64+rand()*34,rand()*TAU);
     }
@@ -500,6 +509,10 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     valley=makeValley(w,mobile||fast);
     const layout=layoutWorld(w,valley,library);
     makeLand(w,layout);makeRidges();makeRiver();populate(layout);
+    if(w.rocks.some(o=>o.zone)){
+      w.groves=layout.filter(a=>a.asset==='sakura'||a.asset==='bamboo')
+        .map(a=>({x:a.x,z:a.y,y:valley.land(a.x,a.y),height:a.height,pink:a.asset==='sakura',seed:a.seed}));
+    }
     source='Classic · '+(valley.n+1)+'²';
   }
   function update(v){

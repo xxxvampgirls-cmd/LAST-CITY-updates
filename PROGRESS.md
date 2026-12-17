@@ -69,3 +69,6 @@ Replaced random Classic blockers with paired ridge sites and moved ambush brush 
 
 ## Sakura Citadel — visual districts
 Reused Classic GLBs for cherry and pine precincts, bamboo stands, temple ruins, cliff clusters, camp arcs and guardian groves. Tint and objective markings baked into terrain. Local WebGL match passed the same grid checks with 592 measured footprints. Short rotating overview still showed uneven frame times.
+
+## Sakura Citadel — final pass
+Grouped perimeter groves, nearby drifting petals and fireflies, no extra dynamic lights. Final desktop and touch Edge matches passed validate() with 10 heroes, 34 game pathfinder queries and 566 measured footprints. WebGL RTX 3060 at 1280x720 viewport, adaptive 1178x662, 3.5 s samples. Mean FPS 113.6–119.3 by view, 1% low 52.6–70.1, draws 61–223, JS heap 381–434 MiB. No sustained 120 guarantee. Touch was emulated. Full match balance, every prop height and real device thermals remain unverified. See tests/citadel-assets.md.
