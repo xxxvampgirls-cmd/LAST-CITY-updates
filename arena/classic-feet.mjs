@@ -1,10 +1,11 @@
 // Contact solver in bind-mesh space. The torso and arm tracks come from UAL.
 // A planted ankle moves backwards by exactly the distance the root travelled.
-export function footPath(phase,stride,run,length,duty=run?.36:.55){
+export function footPath(phase,stride,run,length,duty=.55-.19*run){
  if(phase<duty)return [(duty/2-phase)*stride,0,true];
  const u=(phase-duty)/(1-duty);
  const s=u*u*(3-2*u);
- return [(s-.5)*stride*duty,Math.sin(Math.PI*u)**2*length*(run?.36:.21),false];
+ // Match ground-relative velocity through toe-off and landing.
+ return [stride*(s-.5*duty-u*(1-duty)),16*u*u*(1-u)*(1-u)*length*(.21+.15*run),false];
 }
 export function groundCast(B,rig,gait){
  const {sk,bones,legs,rest,unit}=rig,{phase,stride,run,mix,height,x,z,angle}=gait;
@@ -19,8 +20,19 @@ export function groundCast(B,rig,gait){
   const a=bones[index+1].position.length(),b=bones[index+2].position.length(),len=a+b;
   const [fore,lift,plant]=footPath((phase+offset)%1,stride,run,len);
   const target=ankle.clone();target.z+=fore*mix;target.y+=lift*mix;
-  const across=(ankle.x-rest[0].x)*unit,along=fore*mix*unit;
-  const floor=height(x+Math.cos(angle)*along+Math.sin(angle)*across,z+Math.sin(angle)*along-Math.cos(angle)*across);
+  const cos=Math.cos(angle),sin=Math.sin(angle);
+  const across=(ankle.x-rest[0].x)*unit,along=(target.z-rest[0].z)*unit;
+  let wx=x+cos*along+sin*across,wz=z+sin*along-cos*across;
+  const anchors=rig.anchors??=new Map();
+  const pin=anchors.get(index);
+  if(plant&&gait.travel){
+   if(pin&&Math.hypot(pin.x-wx,pin.z-wz)<len*unit*.42){
+    wx=pin.x;wz=pin.z;
+    target.x=rest[0].x+((wx-x)*sin-(wz-z)*cos)/unit;
+    target.z=rest[0].z+((wx-x)*cos+(wz-z)*sin)/unit;
+   }else anchors.set(index,{x:wx,z:wz});
+  }else anchors.delete(index);
+  const floor=height(wx,wz);
   const slope=Math.min(3,Math.max(-3,floor-height(x,z)))/unit;
   target.y+=slope+rig.clearance/unit;
   const horizontal=(target.x-hip.x)**2+(target.z-hip.z)**2;

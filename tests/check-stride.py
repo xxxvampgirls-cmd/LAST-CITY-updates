@@ -11,6 +11,9 @@ for p in files:
     assert len(frames) >= 30, p
     clearance = [min(s[0] for s in f['soles'] if s[0] is not None) for f in frames]
     assert max(map(abs, clearance)) <= (2 if actor in (13,14) else 1.2 if not actor else .6), p
+    if '--1' in p.stem:
+        assert all(f['clip'] for f in frames), p
+        continue  # strike contact, not a walking cycle
     legs = [[(f['x'], x, y) for f in frames for n,x,y,z in f['pos'] if n == name]
             for name,*_ in frames[0]['pos'] if any(k in name.lower() for k in ('foot','ankle','lowerleg'))]
     assert legs, p

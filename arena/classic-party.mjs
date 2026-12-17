@@ -1,4 +1,4 @@
-import {bindCast,loadLibrary} from './classic-motion.mjs?v=172';
+import {bindCast,loadLibrary} from './classic-motion.mjs?v=172b';
 import {loadAnimatedFox} from './fox-prototype.mjs?v=172';
 
 // Use the same GLB, skin weights and robot triangle stream as a live match.

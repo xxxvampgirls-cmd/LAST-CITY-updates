@@ -33,7 +33,7 @@ const server=require('http').createServer((req,res)=>{
   scene.onAfterRenderObservable.add(()=>{
    if(!window.record)return;
    const feet=[10,16].map(i=>sk.bones[i].getAbsolutePosition(mesh).asArray());
-   steps.push({feet,t:time,x:root.position.x,z:root.position.z,clip:modernRenderer.info().roninAction});
+   steps.push({feet,yaw:root.rotation.y,t:time,x:root.position.x,z:root.position.z,clip:modernRenderer.info().roninAction});
    if(n<16&&time-last>.048){
     const src=scene.getEngine().getRenderingCanvas(),size=src.height;
     ctx.drawImage(src,(src.width-size)/2,0,size,size,n%8*180,Math.floor(n/8)*184,180,184);
@@ -45,10 +45,31 @@ const server=require('http').createServer((req,res)=>{
  await p.keyboard.down('d');await p.waitForTimeout(150);
  await p.evaluate(()=>window.record=true);
  await p.waitForFunction(()=>window.photo);
- await p.keyboard.up('d');await p.waitForTimeout(550);
+ await p.keyboard.up('d');
+ if(process.env.TURN){
+  for(const key of ['a','w','s']){
+   await p.keyboard.down(key);await p.waitForTimeout(560);await p.keyboard.up(key);
+  }
+ }
+ await p.waitForTimeout(550);
  const {steps,photo,version,clip}=await p.evaluate(()=>({steps,photo,version:LAST_CITY_TEST.version,clip:modernRenderer.info().roninAction}));
  fs.writeFileSync(label+'.jpg',Buffer.from(photo.split(',')[1],'base64'));
  fs.writeFileSync(label+'.json',JSON.stringify(steps));
+ if(process.env.TURN){
+  const arc=a=>Math.abs(Math.atan2(Math.sin(a),Math.cos(a)));
+  assert.ok(steps.every(s=>s.feet.flat().every(Number.isFinite)));
+  assert.ok(steps.some(s=>arc(s.yaw-steps[0].yaw)>2.7));
+  const widths=steps.map(({feet:[a,b],yaw})=>(a[0]-b[0])*Math.cos(yaw)-(a[2]-b[2])*Math.sin(yaw));
+  assert.ok(widths.every(w=>w*widths[0]>0),'feet crossed during reversal');
+  assert.equal(clip,'Sword_Idle');
+  const settled=steps.filter(s=>s.t>steps.at(-1).t-.12);
+  assert.ok(settled.length>=2);
+  for(const k of [0,1]){
+   const drift=Math.max(...settled.map(s=>Math.hypot(...s.feet[k].map((v,i)=>v-settled[0].feet[k][i]))));
+   console.log('rest drift',k,drift);
+   assert.ok(drift<.35);
+  }
+ }
  const moving=steps.filter(s=>/Walk|Jog|Sprint/.test(s.clip));
  assert.ok(moving.length>4);
  const distance=Math.hypot(moving.at(-1).x-moving[0].x,moving.at(-1).z-moving[0].z);
