@@ -18,6 +18,7 @@ const server=require('http').createServer((req,res)=>{
  await p.waitForFunction(()=>time>1,null,{timeout:90000});
  console.log(await p.evaluate(()=>[player.name,modernRenderer.info().roninAction]));
  await p.evaluate(view=>window.gaitView=view,process.env.GAIT_VIEW||'side');
+ await p.evaluate(v=>window.measureSkin=v,!!process.env.SKIN);
  const label=process.argv[2]||'motion';
  const out=path.resolve(label);fs.mkdirSync(out,{recursive:true});
  await p.evaluate(()=>{
@@ -29,11 +30,14 @@ const server=require('http').createServer((req,res)=>{
   window.trace=(id,speed)=>new Promise(resolve=>{frame={id,speed,resolve,k:-12,samples:[],z:null}});
   renderer.render=(world,v,data)=>{
    if(!frame)return render(world,v,data);
-   const {k,id,speed}=frame,dist=(k+12)*speed/32;
+   const {k,id,speed}=frame,dist=(k+12)*Math.max(speed,0)/32;
    const x=player.x+dist-38,y=player.y+75;
    const clock=20+(k+12)/32;
    v.time=clock;v.cam={x,y};v.heroes=[];v.poses=[];v.contacts=[];v.fox=null;v.bosses=[];v.camps=[];
    if(id<10)v.heroes=[{...classicPose(heroes[id]),id,x,y,angle:0,walk:true,gait:dist*.09,hit:0,cast:0,attack:0,dead:false,motion:null}];
+   if(id>0&&id<10&&speed===-1){
+    Object.assign(v.heroes[0],{walk:false,strike:1-Math.max(0,k)/32,period:1,sequence:1,attack:1});
+   }
    if(id===10)v.fox={x,y,angle:0,speed,walk:true,state:'follow',scale:1};
    if(id>=11&&id<=14){
     const z=frame.z??={kind:['camp','camp','lord','guardian'][id-11],name:['Скарабей','Энергоголем','Лорд','Хранитель'][id-11],hp:100};
@@ -97,7 +101,30 @@ const server=require('http').createServer((req,res)=>{
       const clearance=Y-renderer.height(X,Z);
       if(clearance<soles[side][0])soles[side]=[clearance,X]
      }
-     samples.push({x,h,clip:group?.name,pos,soles});
+     let stretch;
+     if(window.measureSkin && !(k%4)){
+      const out=new Float32Array(p.length);
+      let lo=Infinity,hi=-Infinity;
+      for(let i=0;i<p.length;i+=3){
+       lo=Math.min(lo,p[i+1]);hi=Math.max(hi,p[i+1]);
+       for(let j=i/3*4;j<i/3*4+4;j++){
+        const n=indices[j]*16,w=weights[j];if(!w)continue;
+        for(let c=0;c<3;c++)out[i+c]+=w*(p[i]*palette[n+c]+p[i+1]*palette[n+4+c]+p[i+2]*palette[n+8+c]+palette[n+12+c]);
+       }
+      }
+      const tri=mesh.getIndices(),len=(a,i,j)=>Math.sqrt((a[i]-a[j])**2+(a[i+1]-a[j+1])**2+(a[i+2]-a[j+2])**2);
+      let peak=0,bad=0,pair=[];
+      for(let e=0;e<tri.length;e++){
+       const i=tri[e]*3,j=tri[e%3===2?e-2:e+1]*3;
+       const growth=(len(out,i,j)-len(p,i,j))/(hi-lo);
+       if(growth>.05)bad++;
+       if(growth>peak){
+        peak=growth;pair=[i,j].map(t=>[sk.bones[indices[t/3*4]].name,...Array.from(p.slice(t,t+3),v=>+(v/(hi-lo)).toFixed(2)),...Array.from(indices.slice(t/3*4,t/3*4+4)),...Array.from(weights.slice(t/3*4,t/3*4+4),v=>+v.toFixed(2))]);
+       }
+      }
+      stretch={peak,bad,pair};
+     }
+     samples.push({stretch,x,h,clip:group?.name,pos,soles});
     }
     if(k%2===0){
      const src=s.getEngine().getRenderingCanvas(),w=src.height;

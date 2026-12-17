@@ -8,8 +8,8 @@ from mathutils import Vector
 arena = Path(__file__).resolve().parents[1] / 'arena'
 out = Path(sys.argv[-1]).resolve()
 out.mkdir(exist_ok=True)
-source = (arena / 'classic-motion.mjs').read_text(encoding='utf8')
-profiles = re.findall(r"'?([\w-]+)'?:\[([.\d,]+)\]", source.split('const [waist,shoulder')[1].split('})[file]')[0])
+source = (arena / 'classic-skin.mjs').read_text(encoding='utf8')
+profiles = re.findall(r"'?([\w-]+)'?:\[([.\d,]+)\]", source.split('export const landmarks=')[1].split('};')[0])
 assert len(profiles) == 9
 for name, values in profiles:
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -24,7 +24,8 @@ for name, values in profiles:
     lo,hi=samples.min(axis=0),samples.max(axis=0)
     w,_,h=hi-lo
     center=(lo+hi)/2
-    waist,chest,chin,arm,wrist,leg=map(float,values.split(','))
+    ax,chest,ex,ey,wx,wrist,hx,waist,chin=map(float,values.split(','))
+    arm,leg=ax*h/w,hx*h/w
     data=bpy.data.armatures.new(name)
     rig=bpy.data.objects.new('CTRL_'+name,data)
     bpy.context.collection.objects.link(rig)
@@ -47,7 +48,7 @@ for name, values in profiles:
         parent=n
     for s,side in [(-1,'.R'),(1,'.L')]:
         for chain,base,coords in [
-            (['clavicle','upperarm','forearm','hand'],'chest',[(0,chest),(s*arm,chest),(s*.32,(chest+wrist)/2),(s*.40,wrist),(s*.46,wrist-.03)]),
+            (['clavicle','upperarm','forearm','hand'],'chest',[(0,chest),(s*arm,chest),(s*ex*h/w,ey),(s*wx*h/w,wrist),(s*(wx+.045)*h/w,wrist-.03)]),
             (['thigh','shin','foot','toe'],'pelvis',[(s*leg,waist),(s*leg*1.1,waist*.54,-.014),(s*leg*1.18,waist*.16),(s*leg*1.18,.035,-.05),(s*leg*1.18,.035,-.09)])]:
             for i,n in enumerate(chain):
                 bone(n+side,pt(*coords[i]),pt(*coords[i+1]),base)
@@ -55,7 +56,7 @@ for name, values in profiles:
         for n in ['hand','foot']:
             e=data.edit_bones[n+side]
             bone('IK_'+n+side,e.head.copy(),e.tail.copy(),'root',False)
-        bone('socket'+side,pt(s*.43,wrist),pt(s*.43,wrist+.1),'hand'+side,False)
+        bone('socket'+side,pt(s*wx*h/w,wrist),pt(s*wx*h/w,wrist+.1),'hand'+side,False)
     bpy.ops.object.mode_set(mode='POSE')
     for side in ['.L','.R']:
         for effector,segment in [('hand','forearm'),('foot','shin')]:

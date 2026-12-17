@@ -1,3 +1,4 @@
+import {paint,landmarks} from './classic-skin.mjs';
 import {groundCast} from './classic-feet.mjs?v=172b';
 // Quaternius Universal Animation Library, CC0. See tests/export-ual.py.
 // Source armature is Z-up, facing -Y. Store parent-relative deltas in +Z forward.
@@ -93,7 +94,7 @@ export function playCast(u,h,t,height){
  const ref=u.rigs[0];
  if(ref){
   const length=ref.bones[9].position.length()+ref.bones[10].position.length();
-  const cycle=length*(1.45+.99*weight)*ref.unit;
+  const cycle=length*(heavy?1.31+.68*weight:1.45+.88*weight)*ref.unit;
   if(travel){
    // One clock for every mesh, including both clips during gait transitions.
    u.phase=((u.phase||0)+d/cycle)%1;
@@ -116,32 +117,18 @@ export function playCast(u,h,t,height){
  g.setWeightForAllAnimatables(u.fade*u.fade*(3-2*u.fade));
 }
  function autoHeroSkin(a,min,max,B,scene,file){const H=max.y-min.y,W=max.x-min.x,cx=(min.x+max.x)/2,cz=(min.z+max.z)/2;const V=(x,y,z=0)=>new B.Vector3(cx+x*W,min.y+y*H,cz+z*H);// Normalized joint landmarks measured on the individual character silhouettes.
- const [waist,shoulder,chin,arm,wrist,leg]=({
-  mayk:[.31,.51,.57,.20,.30,.12],voron:[.39,.64,.70,.22,.36,.12],
-  iskra:[.37,.58,.64,.23,.35,.13],oni:[.45,.69,.75,.20,.44,.12],
-  zhbec:[.39,.61,.69,.19,.36,.10],nexia:[.36,.58,.66,.18,.33,.11],
-  krayn:[.41,.71,.81,.24,.32,.14],
-  'magnific_image-to-3d_lJQ0Xsfgv9':[.43,.69,.79,.24,.35,.14],
-  'magnific_image-to-3d_WD4HkERcXe':[.39,.64,.76,.24,.30,.13]
- })[file]||[.44,.71,.82,.2,.42,.12];
+ const [ax,shoulder,ex,ey,wx,wrist,hx,waist,chin]=landmarks[file];
+ const arm=ax*H/W,leg=hx*H/W;
  const defs=[['pelvis',-1,V(0,waist)],['spine',0,V(0,(waist+shoulder)/2)],
  ['chest',1,V(0,shoulder)],['neck',2,V(0,chin)],['head',3,V(0,chin+.045)]];
  for(const side of [-1,1]){
   const n=defs.length;
-  defs.push(['shoulder'+side,2,V(side*arm,shoulder)],['elbow'+side,n,V(side*.32,(shoulder+wrist)/2)],
-   ['hand'+side,n+1,V(side*.40,wrist)],['hip'+side,0,V(side*leg,waist)],
+  defs.push(['shoulder'+side,2,V(side*arm,shoulder)],['elbow'+side,n,V(side*ex*H/W,ey)],
+   ['hand'+side,n+1,V(side*wx*H/W,wrist)],['hip'+side,0,V(side*leg,waist)],
    ['knee'+side,n+3,V(side*leg*1.1,waist*.54)],['foot'+side,n+4,V(side*leg*1.18,waist*.16)]);
  }
- // Estimate lateral limb centers from actual mesh cross sections, separately per side.
- const samples=[];for(const m of a.meshes){if(!m.getTotalVertices())continue;const p=m.getVerticesData(B.VertexBuffer.PositionKind);if(!p)continue;m.computeWorldMatrix(true);const mat=m.getWorldMatrix();for(let j=0;j<p.length;j+=3){const q=B.Vector3.TransformCoordinates(B.Vector3.FromArray(p,j),mat);samples.push(q)}}
- for(const side of [-1,1]){const base=side<0?5:11;for(const [k,y,lo,hi] of [[0,shoulder,.13,.32],[1,(shoulder+wrist)/2,.21,.43],[2,wrist,.24,.49]]){const pts=samples.filter(q=>Math.abs((q.y-min.y)/H-y)<.045&&side*(q.x-cx)/W>lo&&side*(q.x-cx)/W<hi);if(pts.length>12){const median=key=>{const v=pts.map(q=>q[key]).sort((a,b)=>a-b);return v[Math.floor(v.length/2)]};defs[base+k][2]=new B.Vector3(median('x'),median('y'),median('z'))}}}
- const rigs=[];for(const m of a.meshes){if(m.skeleton||!m.getTotalVertices())continue;const p=m.getVerticesData(B.VertexBuffer.PositionKind);if(!p)continue;m.computeWorldMatrix(true);const inv=m.getWorldMatrix().clone().invert(),pts=defs.map(d=>B.Vector3.TransformCoordinates(d[2],inv)),sk=new B.Skeleton('auto-'+m.name,'auto-'+m.uniqueId,scene),bones=[];for(let i=0;i<defs.length;i++){const par=defs[i][1],v=par<0?pts[i]:pts[i].subtract(pts[par]);bones.push(new B.Bone(defs[i][0],sk,par<0?null:bones[par],B.Matrix.Translation(v.x,v.y,v.z)));}const ids=new Float32Array(p.length/3*4),weights=new Float32Array(ids.length);const world=m.getWorldMatrix();for(let j=0;j<p.length;j+=3){const q=B.Vector3.TransformCoordinates(B.Vector3.FromArray(p,j),world),y=(q.y-min.y)/H,x=(q.x-cx)/W,side=x<0?-1:1;const limb=side<0?5:11;
- let candidates=y>chin+.035?[4]:[0,1,2,3,4];
- if(y<waist+.06)candidates.push(limb+3,limb+4,limb+5);
- if(y>wrist-.075&&y<shoulder+.055&&Math.abs(x)>.12)candidates.push(limb,limb+1,limb+2);
- if(y<waist*.43)candidates=[limb+4,limb+5];
- if(y<waist*.255)candidates=[limb+5];
- let scores=candidates.map(i=>{let start=defs[i][2],d=[4,7,10,13,16].includes(i)?start:defs[i+1][2],v=d.subtract(start),f=Math.max(0,Math.min(1,B.Vector3.Dot(q.subtract(start),v)/Math.max(1e-8,v.lengthSquared()))),dist=B.Vector3.DistanceSquared(q,start.add(v.scale(f)));return [i,1/Math.pow(dist+H*H*.0008,2.25)]}).sort((a,b)=>b[1]-a[1]).slice(0,4),sum=scores.reduce((a,b)=>a+b[1],0);for(let k=0;k<scores.length;k++){ids[j/3*4+k]=scores[k][0];weights[j/3*4+k]=scores[k][1]/sum}}m.setVerticesData(B.VertexBuffer.MatricesIndicesKind,ids,false,4);m.setVerticesData(B.VertexBuffer.MatricesWeightsKind,weights,false,4);m.numBoneInfluencers=4;m.skeleton=sk;const clearance=({krayn:.39,voron:.14,'magnific_image-to-3d_WD4HkERcXe':.49,'magnific_image-to-3d_lJQ0Xsfgv9':.42})[file]||0;
+ const rigs=[];for(const m of a.meshes){if(m.skeleton||!m.getTotalVertices())continue;const p=m.getVerticesData(B.VertexBuffer.PositionKind);if(!p)continue;m.computeWorldMatrix(true);const inv=m.getWorldMatrix().clone().invert(),pts=defs.map(d=>B.Vector3.TransformCoordinates(d[2],inv)),sk=new B.Skeleton('auto-'+m.name,'auto-'+m.uniqueId,scene),bones=[];for(let i=0;i<defs.length;i++){const par=defs[i][1],v=par<0?pts[i]:pts[i].subtract(pts[par]);bones.push(new B.Bone(defs[i][0],sk,par<0?null:bones[par],B.Matrix.Translation(v.x,v.y,v.z)));}const ids=new Float32Array(p.length/3*4),weights=new Float32Array(ids.length);const world=m.getWorldMatrix();paint(p,m.getIndices(),ids,weights,file,H,world,cx,min.y);
+ m.setVerticesData(B.VertexBuffer.MatricesIndicesKind,ids,false,4);m.setVerticesData(B.VertexBuffer.MatricesWeightsKind,weights,false,4);m.numBoneInfluencers=4;m.skeleton=sk;const clearance=({krayn:.39,voron:.14,'magnific_image-to-3d_WD4HkERcXe':.49,'magnific_image-to-3d_lJQ0Xsfgv9':.42})[file]||0;
  const rig={bones,sk,clearance,rest:pts,legs:[[8,.5],[14,0]],unit:48/H};
  rigs.push(rig);
  const observer=scene.onBeforeRenderObservable.add(()=>{
