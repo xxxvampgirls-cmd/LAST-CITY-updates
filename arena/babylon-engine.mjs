@@ -1,5 +1,5 @@
 import {bindFeet,floorContact} from './classic-feet.mjs?v=172';
-import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=172';
+import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=172b';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
 import {createClassicWorld} from './classic-world.mjs?v=171';

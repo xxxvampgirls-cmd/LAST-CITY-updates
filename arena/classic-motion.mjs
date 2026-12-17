@@ -1,4 +1,4 @@
-import {groundCast} from './classic-feet.mjs?v=172';
+import {groundCast} from './classic-feet.mjs?v=172b';
 // Quaternius Universal Animation Library, CC0. See tests/export-ual.py.
 // Source armature is Z-up, facing -Y. Store parent-relative deltas in +Z forward.
 let library;
@@ -56,8 +56,9 @@ export function playCast(u,h,t,height){
  u.x=h.x;u.y=h.y;u.time=t;
  const angle=Math.PI/2-h.angle,delta=angle-u.root.rotation.y;
  u.root.rotation.y+=u.active?Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-dt*(h.attack?32:16))):delta;
- if(dt)u.speed=(u.speed||0)*.8+.2*Math.min(240,d/dt);
+ if(dt)u.speed=(u.speed||0)+(Math.min(240,d/dt)-(u.speed||0))*(1-Math.exp(-dt*14));
  const moving=!!h.walk&&(u.speed>4||d>.15)&&d<45;
+ if(moving)u.running=u.speed>(u.running?49:59);
  const strike=h.strike>0;
  const burst=moving&&u.speed>135&&!heavy;
  const command=h.id===1&&({Attack01:profile[0],Attack02:profile[1],Attack03:profile[2],
@@ -65,7 +66,7 @@ export function playCast(u,h,t,height){
    DodgeLeft:'Dodge_Left',DodgeRight:'Dodge_Right',DodgeBackward:'Dodge_Left'})[h.motion];
  const clip=h.dead?(heavy?'Death02':'Death01'):h.spawn?'Crouch_Exit':command|| (h.cast?profile[3]:
   strike?profile[(h.sequence-1)%3]:h.hit?(heavy?'Hit_Stomach':'Hit_Chest'):
-  h.dash||burst?'Sprint_Loop':moving?(u.speed<55?'Walk_Fwd_Loop':'Jog_Fwd_Loop'):h.id===8?'Pistol_Idle_Loop':h.id===1?'Sword_Idle':'Idle_Loop');
+  h.dash||burst?'Sprint_Loop':moving?(!u.running?'Walk_Fwd_Loop':'Jog_Fwd_Loop'):h.id===8?'Pistol_Idle_Loop':h.id===1?'Sword_Idle':'Idle_Loop');
  const g=u.a.animationGroups.find(x=>x.name===clip);
  if(!g)return;
  const loop=!command&&!h.dead&&!h.spawn&&!h.cast&&!strike&&!h.hit;
@@ -83,24 +84,36 @@ export function playCast(u,h,t,height){
   const phase=1-Math.max(0,Math.min(1,remaining/period));
   g.pause();g.goToFrame(g.from+phase*(g.to-g.from));
  }
- const run=clip!=='Walk_Fwd_Loop';
- u.mix=Math.min(1,Math.max(0,(u.mix||0)+(moving?1:-1)*dt*8));
- for(const rig of u.rigs){
-  const len=rig.bones[9].position.length()+rig.bones[10].position.length();
-  const stride=len*(run?2.44:1.45);
-  if(loop&&moving){
-   u.phase=((u.phase||0)+d/(stride*rig.unit))%1;
-   g.pause();
-   g.goToFrame(g.from+u.phase*(g.to-g.from));
+ const travel=moving&&loop&&!h.dash;
+ const step=dt/(heavy?.155:.115);
+ u.mix=Math.min(1,Math.max(0,(u.mix||0)+(travel?step:-step)));
+ const old=u.runWeight??0;
+ u.runWeight=travel?old+Math.max(-step,Math.min(step,Number(u.running)-old)):old;
+ const weight=u.runWeight;
+ const ref=u.rigs[0];
+ if(ref){
+  const length=ref.bones[9].position.length()+ref.bones[10].position.length();
+  const cycle=length*(1.45+.99*weight)*ref.unit;
+  if(travel){
+   // One clock for every mesh, including both clips during gait transitions.
+   u.phase=((u.phase||0)+d/cycle)%1;
+   for(const track of [g,u.previous]){
+    if(!track||!/(Walk_Fwd|Jog_Fwd|Sprint)_Loop/.test(track.name))continue;
+    track.pause();track.goToFrame(track.from+u.phase*(track.to-track.from));
+   }
   }
-  rig.gait=loop&&!h.dash?{phase:u.phase||0,stride,run,mix:u.mix,height,x:h.x,z:h.y,angle:h.angle}:null;
+  for(const rig of u.rigs){
+   if(!loop||h.dash||d>=45||!u.mix)rig.anchors=null;
+   rig.gait=loop&&!h.dash?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
+    height,x:h.x,z:h.y,angle:Math.PI/2-u.root.rotation.y,travel}:null;
+  }
  }
  if(u.previous){
   u.fade=Math.min(1,u.fade+dt/(loop?.16:.08));
-  u.previous.setWeightForAllAnimatables(1-u.fade);
+  u.previous.setWeightForAllAnimatables(1-u.fade*u.fade*(3-2*u.fade));
   if(u.fade===1){u.previous.stop();u.previous=null}
  }
- g.setWeightForAllAnimatables(u.fade);
+ g.setWeightForAllAnimatables(u.fade*u.fade*(3-2*u.fade));
 }
  function autoHeroSkin(a,min,max,B,scene,file){const H=max.y-min.y,W=max.x-min.x,cx=(min.x+max.x)/2,cz=(min.z+max.z)/2;const V=(x,y,z=0)=>new B.Vector3(cx+x*W,min.y+y*H,cz+z*H);// Normalized joint landmarks measured on the individual character silhouettes.
  const [waist,shoulder,chin,arm,wrist,leg]=({
