@@ -72,3 +72,6 @@ Reused Classic GLBs for cherry and pine precincts, bamboo stands, temple ruins, 
 
 ## Sakura Citadel — final pass
 Grouped perimeter groves, nearby drifting petals and fireflies, no extra dynamic lights. Final desktop and touch Edge matches passed validate() with 10 heroes, 34 game pathfinder queries and 566 measured footprints. WebGL RTX 3060 at 1280x720 viewport, adaptive 1178x662, 3.5 s samples. Mean FPS 113.6–119.3 by view, 1% low 52.6–70.1, draws 61–223, JS heap 381–434 MiB. No sustained 120 guarantee. Touch was emulated. Full match balance, every prop height and real device thermals remain unverified. See tests/citadel-assets.md.
+
+## Classic treasure
+LC mint and crystal thin instances. Awards stay 40, 125 and 200. Both teams use nearest living hero under 42 after 0.55 seconds. Claims are settled once before cosmetic travel. Edge test classic-treasure.cjs verified enemy ownership, no early payout and duplicate rejection. Original Web Audio chime uses the FX bus setting.
