@@ -41,6 +41,7 @@ function motion(strikes,cast,idle,hit,death,dash,strideWalk,strideRun,jog,duty,d
  return Object.freeze({strikes:Object.freeze(strikes),cast,idle,hit,death,dash,strideWalk,strideRun,jog,duty,deathTime});
 }
 const profiles={
+ 0:motion(['Attack01','Attack02','Attack03'],'PetalSweep','Idle_Loop','Hit_Chest','Death01','Sprint_Loop',1.48,2.33,61,.012,1.46),
  1:motion(['Sword_Attack_Standing','Sword_Heavy_A','Sword_Heavy_C'],'Sword_Heavy_D','Sword_Idle','Hit_Chest','Death01','Sprint_Loop',1.44,2.31,56,-.018,1.36),
  2:motion(['Punch_Cross','Punch_Jab','OverhandThrow'],'Kick','Idle_Loop','Hit_Stomach','Death02','Jog_Fwd_Loop',1.30,1.96,62,.035,1.56),
  3:motion(['Bow_Shoot','Bow_Shoot','Bow_Shoot'],'OverhandThrow','Idle_Loop','Hit_Chest','Death01','Sprint_Loop',1.42,2.22,54,-.006,1.42),
@@ -81,12 +82,12 @@ const extraStrikes={
  6:['Sword_Regular_A','Sword_Attack_Standing','Melee_Hook','Sword_Regular_C','Sword_Heavy_C'],
  7:['Punch_Jab','Punch_Cross','Melee_Hook','Shield_OneShot','Kick']
 };
-const clipContact={...reach,Bow_Shoot:.28,Pistol_Shoot:.26,Spell_Simple_Shoot:.39,
+const clipContact={...reach,Attack01:.48,Attack02:.52,Attack03:.58,Bow_Shoot:.28,Pistol_Shoot:.26,Spell_Simple_Shoot:.39,
  Spell_Double_Shoot_Loop:.39,Melee_Hook:.48,Shield_OneShot:.46,
  Sword_Regular_A:.44,Sword_Regular_B:.49,Sword_Regular_C:.55,
  Sword_Heavy_B:.52,Sword_Heavy_C:.60,Sword_Heavy_D:.67};
 const calmChoices=[
- [],['Sword_Idle','Idle_FoldArms_Loop'],['Idle_Shield_Loop','Idle_FoldArms_Loop','Idle_Torch_Loop'],
+ ['Ready_Loop','Inspect_Loop','PetalIdle_Loop'],['Sword_Idle','Idle_FoldArms_Loop'],['Idle_Shield_Loop','Idle_FoldArms_Loop','Idle_Torch_Loop'],
  ['Idle_Lantern_Loop','Idle_FoldArms_Loop'],['Spell_Simple_Idle_Loop','Idle_Lantern_Loop','Idle_Talking_Loop'],
  ['Sword_Idle','Idle_FoldArms_Loop'],['Sword_Idle','Idle_Lantern_Loop'],
  ['Idle_Shield_Loop','Idle_Talking_Loop'],['Pistol_Idle_Loop','Idle_FoldArms_Loop'],
@@ -127,8 +128,8 @@ export function playCast(u,h,t,height){
   idle=quiet[Math.floor(relaxed/7.3)%quiet.length];
  if(!map.has(idle))idle=p.idle;
  const walk=(u.speed??pace)<36&&map.has('Walk_Formal_Loop')?'Walk_Formal_Loop':'Walk_Fwd_Loop';
- const celebrate=h.victory&&map.has('Dance_Loop');
- const clip=h.dead?p.death:h.spawn?'Crouch_Exit':celebrate?'Dance_Loop':(command&&(!strike||!/^Attack0/.test(h.motion)))?command:(h.cast?p.cast:
+ const victory=h.id===0?'Victory':'Dance_Loop',celebrate=h.victory&&map.has(victory);
+ const clip=h.dead?p.death:h.spawn?'Crouch_Exit':celebrate?victory:(command&&(!strike||!/^Attack0/.test(h.motion)))?command:(h.cast?p.cast:
    strike?strikeClip:h.hit?(context?.hitStrength>.75?'Hit_Knockback':p.hit):
    h.dash||burst?p.dash:moving?(u.running?'Jog_Fwd_Loop':walk):idle);
  const special=h.dash&&!h.dead&&!h.spawn&&!command&&!strike&&!h.cast?
@@ -159,7 +160,8 @@ export function playCast(u,h,t,height){
  const weight=u.runWeight;
  const ref=u.rigs[0];
  const length=ref?ref.bones[9].position.length()+ref.bones[10].position.length():24;
- const cycle=Math.max(1,length*(p.strideWalk+(p.strideRun-p.strideWalk)*weight)*(ref?.unit??1));
+ const authored=h.id===0?({Walk_Fwd_Loop:.76,Walk_Formal_Loop:.59,Jog_Fwd_Loop:1.015,Sprint_Loop:1.2})[g.name]:0;
+ const cycle=authored?authored*u.root.scaling.x:Math.max(1,length*(p.strideWalk+(p.strideRun-p.strideWalk)*weight)*(ref?.unit??1));
  const scrub=Number.isFinite(h.devClipPhase)&&forced;
  const timed=!loop&&!forced;
  let contactPhase=0;

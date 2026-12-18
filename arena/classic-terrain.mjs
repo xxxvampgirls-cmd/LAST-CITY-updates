@@ -216,7 +216,7 @@ export function paintValley(w,valley,layout,resolution){
     halo(g,b.x,b.y,b.r*1.29,b.r*1.22,'#22453edb');
     halo(g,b.x,b.y,b.r*.92,b.r*.86,'#90b455a0');
   }
-  for(const z of [...w.bases,...(w.towers||[]),...w.camps,...w.bosses])courtyard(g,z);
+  for(const z of [...w.bases,...(w.towers||[])])courtyard(g,z);
   for(let i=0;i<28500;i++){
     const x=rand()*S,y=rand()*S,h=.6+rand()*2;
     g.fillStyle=i%2?'#243d3020':'#eedba62d';g.fillRect(x,y,h*1.6,h);

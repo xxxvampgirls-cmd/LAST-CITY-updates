@@ -1,0 +1,110 @@
+/* Browser regression for Classic authoritative neutral-camp storage and HUD timing.
+   Run: node tests/classic-living-browser-regression.cjs
+   Optional CLASSIC_BASELINE=1 permits an immutable checkout without the new timer API. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const {chromium}=require('playwright-core');
+const root=path.resolve(process.argv[2]||path.join(__dirname,'..'),'arena');
+const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.glb':'model/gltf-binary','.svg':'image/svg+xml'};
+const server=http.createServer((req,res)=>{
+ const f=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname.replace(/^\/$/,'/index.html'));
+ if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);res.end();return}
+ res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(res)
+});
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM || (process.env.PLAYWRIGHT_USE_LAMBDA ? await require('@sparticuz/chromium').default.executablePath() : undefined),args:['--no-sandbox','--disable-gpu']});
+ try{
+  const p=await browser.newPage({viewport:{width:1280,height:720}});
+  const issues=[];p.on('pageerror',e=>issues.push(String(e)));
+  // Browser, not a copied simulator: runs full index JS. Rendering is deliberately suppressed
+  // here to keep the exact boundary deterministic and leave art QA independent.
+  await p.addInitScript(()=>{window.requestAnimationFrame=()=>1;window.cancelAnimationFrame=()=>{}});
+  await p.route('https://**/*',r=>r.abort());
+  await p.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded'});
+  await p.waitForFunction(()=>!!window.LAST_CITY_TEST,{polling:10});
+  const snapshot=await p.evaluate(({baseline})=>{
+   const fail=(v,s)=>{if(!v)throw new Error(s)};
+   const coord=z=>({x:z.x,y:z.y});
+   const result={maps:[],types:[],hasTimer:!!window.ClassicLivingRespawn};
+   const meter=window.ClassicLivingRespawn;
+   const expected=['Скарабей','Плазмозверь','Энергоголем','Киберволк','Дрон-охотник','Рудный жук','Лорд','Хранитель'];
+   fail(baseline||meter?.state&&meter?.arrival,'published respawn API missing');
+   for(let i=0;i<MAPS.length;i++){
+    reset(i);fail(validate(),'map invariant '+i);
+    fail(paths.length===3&&paths.every(p=>p.length>=4),'broken lanes '+i);
+    fail(towers.length===18&&towers.every(z=>pathDist(z,paths[z.lane])<.01),'off-lane tower '+i);
+    for(const z of camps.concat(bosses)){
+     fail(Number.isFinite(z.x+z.y)&&Math.min(z.x,z.y,S-z.x,S-z.y)>20,'bad camp bounds '+i+' '+z.name);
+     fail(camps.every(other=>other===z||D(other,z)>30),'overlapping camps '+i+' '+z.name);
+    }
+    const bridgeRows=(river?.bridges||[]).map((p,j)=>{
+     const a={x:p.x-p.c*60,y:p.y-p.s*60},b={x:p.x+p.c*60,y:p.y+p.s*60};
+     return {x:Math.round(p.x),y:Math.round(p.y),lane:Number(pathDist(p,paths[j]).toFixed(2)),waterBlocked:crossesWater(a,b),blocked:!free(p.x,p.y,16)};
+    });
+    if(i===0)fail(bridgeRows.length===3&&bridgeRows.every(b=>b.lane<1&&!b.waterBlocked),'Sakura bridge alignment/access '+JSON.stringify(bridgeRows));
+    // Sample the true game movement mask using a padded body, not the visual artwork.
+    const step=24,N=Math.ceil(S/step),seen=new Uint8Array(N*N);
+    for(let k=0;k<seen.length;k++)if(!free(step*(k%N+.5),step*(Math.floor(k/N)+.5),19))seen[k]=1;
+    const index=p=>Math.floor(p.x/step)+Math.floor(p.y/step)*N;
+    const seed=index(paths[1][1]);fail(seen[seed]===0,'mid seed blocked '+i);seen[seed]=2;
+    const q=[seed];for(let v=0;v<q.length;v++){
+     const k=q[v];
+     for(const h of [k%N?k-1:-1,(k+1)%N?k+1:-1,k-N,k+N])if(seen[h]===0){seen[h]=2;q.push(h)}
+    }
+    const allSites=camps.concat(bosses),unreachable=allSites.filter(z=>{
+     const k=index(z);return ![-N-1,-N,-N+1,-1,0,1,N-1,N,N+1].some(offset=>seen[k+offset]===2);
+    }).map(z=>z.name);
+    result.maps.push({i,name:M.name,size:S,camps:camps.length,bosses:bosses.length,bridges:bridgeRows,unreachable,blockedCamps:allSites.filter(z=>!free(z.x,z.y,19)).map(z=>[z.name,Math.round(z.x),Math.round(z.y)])});
+   }
+   for(const name of expected){
+    reset(0);inMatch=true;paused=over=menuOpen=exitOpen=rotateBlocked=false;
+    mode='classic';devBots=true;nextWave=Infinity;time=100;pendingHits=[];loot=[];
+    const z=camps.concat(bosses).find(o=>o.name===name);
+    fail(z,'no authoritative actor '+name);
+    const home=z.home??=coord(z);
+    // Bosses can spawn later when a match opens. This is the regular actor above;
+    // give it a live starting state, then kill via the real game damage path.
+    z.hp=z.max;z.x=home.x+9;z.y=home.y+9;
+    const pXP=player.xp,pGold=player.gold,death=time;
+    hit(player,z,z.max*100);
+    const wait=z.kind==='camp'?24:75,coins=z.kind==='camp'?40:z.kind==='guardian'?125:200;
+    fail(z.hp===0&&z.resp===death+wait,name+' died without exact timer');
+    fail(loot.length===(z.kind==='camp'?5:10)&&loot.reduce((s,c)=>s+c.value,0)===coins,name+' loot regression');
+    fail(player.gold===pGold&&player.xp===pXP+coins,name+' XP or direct gold regression');
+    const initial=meter?.state(z,time);
+    if(meter){
+     fail(initial?.seconds===wait&&initial.fill===0,name+' initial display mismatch: '+JSON.stringify(initial));
+     const c=document.createElement('canvas');c.width=240;c.height=180;
+     const g=c.getContext('2d'),labels=[],original=g.fillText.bind(g);
+     g.fillText=(str,...args)=>{labels.push(str);original(str,...args)};
+     const v={project:(x,y,h)=>({x:120+(x-home.x)*.8,y:90+(y-home.y)*.55-h}),scale:.87,width:240,height:180,small:true};
+     fail(meter.paint(g,z,time,v)&&labels.includes(wait+' с'),name+' mobile Canvas timer missing');
+     fail(g.getImageData(0,0,240,180).data.some((v,i)=>(i%4===3)&&v>80),name+' empty timer render');
+    }
+    time=death+wait/2;update(0);
+    fail(!z.hp&&z.resp===death+wait,name+' midway HP or scheduled timer changed');
+    const half=meter?.state(z,time);
+    if(meter)fail(half?.seconds===Math.ceil(wait/2)&&Math.abs(half.fill-.5)<.001,name+' midway display mismatch: '+JSON.stringify(half));
+    time=z.resp-.02;update(.01);
+    const final=meter?.state(z,time);
+    fail(!z.hp,name+' respawned early');
+    if(meter)fail(final?.seconds===1&&final.fill>.99,name+' last fractional second mismatch');
+    // Use exact authoritative edge, not a wall-clock wait or a manual DEV revive.
+    time=z.resp;update(0);
+    fail(z.hp===z.max&&z.x===home.x&&z.y===home.y,name+' did not respawn at home at exact edge');
+    if(meter)fail(!meter.state(z,time)&&meter.arrival(z,time),name+' timer should become arrival effect on respawn');
+    time+=2;update(0);
+    if(meter)fail(!meter.arrival(z,time),name+' lingering arrival effect');
+    result.types.push({name,kind:z.kind,wait,coins});
+    inMatch=false;
+   }
+   reset(0);page='heroes';renderHub();
+   result.roster=ROSTER.map((s,i)=>{const card=document.querySelector('.herocard[data-hero="'+i+'"]');return {i,name:s.name,role:s.role,hasCard:!!card,portrait:card?.querySelector('img')?.getAttribute('src')||null,vector:!!card?.querySelector('svg')}});
+   return result;
+  },{baseline:process.env.CLASSIC_BASELINE==='1'});
+  assert.equal(snapshot.types.length,8);
+  assert.equal(snapshot.roster.length,10);
+  assert.deepEqual(issues,[]);
+  console.log(JSON.stringify(snapshot,null,2));
+ }finally{await browser.close();server.close()}
+})().catch(e=>{console.error(e);process.exitCode=1;server.close()});

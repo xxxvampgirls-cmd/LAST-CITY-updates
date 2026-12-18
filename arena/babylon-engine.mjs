@@ -1,15 +1,17 @@
-import {createCyberwolfView} from './classic-cyberwolf-view.mjs?v=4';
+import {createCyberwolfView} from './classic-cyberwolf-view.mjs?v=living-arenas1';
+import {loadClassicSakura} from './classic-native-hero.mjs?v=1';
+import {createLivingCampArchitecture,livingCampStyle,livingCampPerimeter} from './classic-living-camps.mjs?v=2';
 import {createCyberwolfAudio} from './classic-cyberwolf-audio.mjs?v=4';
 window.createCyberwolfAudio=createCyberwolfAudio;
 import {createCastContext,updateCastContext} from './classic-cast-context.mjs?v=living1';
 window.ClassicCastContext={createCastContext,updateCastContext};
-import {makeClassicWeapon,supportClassicGrip,installClassicWeaponTrail} from './classic-weapon-kit.mjs?v=living1';
+import {makeClassicWeapon,supportClassicGrip,installClassicWeaponTrail} from './classic-weapon-kit.mjs?v=sakura1';
 import {createFoxRenderer} from './classic-fox-render.mjs?v=living2';
 import {bindFeet,floorContact} from './classic-feet.mjs?v=classic-motion-living1';
-import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=living1';
+import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=sakura1';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
-import {createClassicWorld} from './classic-world.mjs?v=172w';
+import {createClassicWorld} from './classic-world.mjs?v=living-arenas1';
 import {loadSamurai} from './samurai-pack.mjs?v=1';
 import {createPaintKit} from './paint-engine.mjs?v=100';
 import {loadReferenceHero} from './ftm-reference.mjs?v=100';
@@ -36,6 +38,9 @@ function create(canvas,providedEngine=null){
  const hemi=new B.HemisphericLight('sky',new B.Vector3(0,1,0),scene);hemi.intensity=.49;hemi.diffuse=new B.Color3(.92,.96,1);hemi.groundColor=new B.Color3(.35,.43,.36);
  const sun=new B.DirectionalLight('sun',new B.Vector3(.45,-.9,.35),scene);sun.diffuse=new B.Color3(1,.92,.80);sun.intensity=1.18;
  const classic=createClassicWorld({B,scene,hemi,sun,mobile,fast,high});
+ const campArt=createLivingCampArchitecture(B,scene,{height:classic.height});
+ const campOutlines=new WeakMap();
+ scene.onDisposeObservable.addOnce(()=>campArt.dispose());
  const wolfView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y)),scarabView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'scarab'),lordView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'lord'),plasmaView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'plasmabeast');
  let shadowGen=null,localLight=null;try{if(!painted&&high&&settings.get('shadows')!=='off'&&B.ShadowGenerator){sun.shadowFrustumSize=1250;sun.shadowMinZ=1;sun.shadowMaxZ=2500;sun.autoUpdateExtends=false;shadowGen=new B.ShadowGenerator(1024,sun);shadowGen.usePercentageCloserFiltering=true;shadowGen.bias=.001;shadowGen.normalBias=.04;shadowGen.getShadowMap().refreshRate=2}if(!painted&&high){localLight=new B.PointLight('ability-light',new B.Vector3(0,40,0),scene);localLight.diffuse=new B.Color3(.4,.7,1);localLight.range=160;localLight.intensity=0}}catch(e){console.warn('Optional lighting',e);shadowGen?.dispose();shadowGen=null}
  const color=(hex)=>B.Color3.FromHexString(hex);
@@ -87,16 +92,21 @@ function create(canvas,providedEngine=null){
   const trace=[5,6,7].includes(id)?installClassicWeaponTrail(B,scene,weapon,mesh):null;
   return {...weapon,update(h){weapon.update(h);grip?.(h);trace?.(h)}};
  }
- async function prepareCustomHeroes(){if(customAttempt)return;customAttempt=true;const files={...(window.axeNinja?{1:'mayk'}:{}),2:'magnific_image-to-3d_WD4HkERcXe',3:'voron',4:'iskra',5:'oni',6:'zhbec',7:'nexia',8:'magnific_image-to-3d_lJQ0Xsfgv9',9:'krayn'};await Promise.all(Object.entries(files).map(async ([id,file])=>{let a,root;try{a=await B.SceneLoader.LoadAssetContainerAsync('./',file+'.glb',scene);a.addAllToScene();root=new B.TransformNode('custom-hero-'+id,scene);const offset=new B.TransformNode('custom-offset-'+id,scene);offset.parent=root;let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity),tri=0;for(const m of a.meshes){if(!m.getTotalVertices())continue;m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld);tri+=m.getTotalIndices()/3;m.isPickable=false}if(!Number.isFinite(min.y)||max.y-min.y<.001)throw Error('bounds');const rigs=a.animationGroups.length?[]:bindCast(B,scene,a,min,max,await loadLibrary(),file);for(const n of a.rootNodes)n.parent=offset;offset.position.set(-(min.x+max.x)/2,-min.y,-(min.z+max.z)/2);root.scaling.setAll(48/(max.y-min.y));a.animationGroups.forEach(g=>g.stop());root.setEnabled(false);const u={a,root,offset,tri,rigs,active:null};
+ async function prepareCustomHeroes(){if(customAttempt)return;customAttempt=true;const files={0:'sakura-native',...(window.axeNinja?{1:'mayk'}:{}),2:'magnific_image-to-3d_WD4HkERcXe',3:'voron',4:'iskra',5:'oni',6:'zhbec',7:'nexia',8:'magnific_image-to-3d_lJQ0Xsfgv9',9:'krayn'};await Promise.all(Object.entries(files).map(async ([id,file])=>{let a,root;try{a=+id===0?await loadClassicSakura(B,scene):await B.SceneLoader.LoadAssetContainerAsync('./',file+'.glb',scene);a.addAllToScene();root=new B.TransformNode('custom-hero-'+id,scene);const offset=new B.TransformNode('custom-offset-'+id,scene);offset.parent=root;let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity),tri=0;for(const m of a.meshes){if(!m.getTotalVertices())continue;m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;if(+id!==0||!m.name.includes('SakuraGlaive')){min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld);}tri+=m.getTotalIndices()/3;m.isPickable=false}if(!Number.isFinite(min.y)||max.y-min.y<.001)throw Error('bounds');const rigs=a.animationGroups.length?[]:bindCast(B,scene,a,min,max,await loadLibrary(),file);for(const n of a.rootNodes)n.parent=offset;offset.position.set(-(min.x+max.x)/2,-min.y,-(min.z+max.z)/2);root.scaling.setAll(48/(max.y-min.y));a.animationGroups.forEach(g=>g.stop());root.setEnabled(false);const u={a,root,offset,tri,rigs,active:null};
  try{u.weapon=mountCastWeapon(u,+id);if(u.weapon)root.onDisposeObservable.addOnce(()=>u.weapon.dispose());}catch(e){console.warn("Classic prop was skipped",id,e)}
- const m=a.meshes.find(m=>m.skeleton);
+ if(+id===0){
+  const find=name=>a.transformNodes.find(n=>n.name===name);
+  const top=find('GlaiveTip'),base=find('GlaiveHeel'),blade=a.meshes.find(m=>m.name.includes('SakuraGlaive')&&m.getTotalVertices());
+  if(top&&base&&blade)u.nativeTrail=installClassicWeaponTrail(B,scene,{mesh:blade,spec:{id:'sakura',accent:'#ff8dc0'},endpoints:{top,base}},root);
+ }
+ const m=a.meshes.find(m=>m.skeleton && (+id!==0||!m.name.includes('SakuraGlaive')));
  if(m){
   const plant=floorContact(m,root,(x,z)=>classic.height(x,z),1.8);
   const obs=scene.onBeforeRenderObservable.add(()=>{if(u.visible&&u.loop)plant()});
   root.onDisposeObservable.addOnce(()=>scene.onBeforeRenderObservable.remove(obs));
  }
  customHeroes.set(+id,u)}catch(e){a?.dispose();root?.dispose();console.warn('Hero fallback',file,e)}}))}
- function customHeroUpdate(u,h,t){u.root.position.set(h.x,classic.height(h.x,h.y),h.y);playCast(u,h,t,(x,z)=>classic.height(x,z));u.weapon?.update(h)}
+ function customHeroUpdate(u,h,t){u.root.position.set(h.x,classic.height(h.x,h.y),h.y);playCast(u,h,t,(x,z)=>classic.height(x,z));u.weapon?.update(h);u.nativeTrail?.(h)}
  function updateRigs(list,time){referenceHero?.hide();// Suspend off-screen animation groups once per visibility transition.
  for(const [id,u] of customHeroes){
   const visible=rigEnabled&&list?.some(h=>h.id===id);
@@ -403,9 +413,15 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  if(fade===1&&u.root.isEnabled()){u.root.setEnabled(false);u.active?.stop();u.active=null}
  continue
 }
+const spawn=globalThis.ClassicLivingRespawn?.arrival(z,v.time);
 if(!u.alive){
  u.prior?.stop();u.prior=null;u.active?.stop();u.active=null;
  for(const [m,original] of u.parts)m.visibility=original;
+}
+if(spawn||u.spawnTint){
+ u.parts??=u.root.getChildMeshes().map(m=>[m,m.visibility]);
+ const clarity=spawn?Math.min(1,.24+spawn.phase*3.1):1;
+ for(const [m,original] of u.parts)m.visibility=original*clarity;u.spawnTint=clarity<1;
 }
 u.alive=true;u.root.setEnabled(true);u.root.position.set(z.x,classic.height(z.x,z.y),z.y);const targetYaw=-(z.angle||0)+Math.PI/2,delta=targetYaw-u.root.rotation.y;
  u.root.rotation.y+=u.active?Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-dt*10)):delta;
@@ -477,7 +493,7 @@ if(g){
   const res=settings.get('native')==='1'?1:Math.min(scale,({Low:.58,Medium:.78,High:.92,Ultra:1})[window.classicHUD?.quality]||1);const full=settings.get('native')==='1';
   let rw=Math.max(1,Math.round((full?canvas.clientWidth*devicePixelRatio:v.width*res)/2)*2),rh=Math.max(1,Math.round((full?canvas.clientHeight*devicePixelRatio:v.height*res)/2)*2);if(canvas.width!==rw||canvas.height!==rh)engine.setSize(rw,rh,true);
   let W=v.cw/v.scale,H=v.ch/v.scale,offset=H*.045,cx=v.cam.x,cy=-v.cam.y,d=5500;camera.orthoLeft=-W/2;camera.orthoRight=W/2;camera.orthoTop=H/2+offset;camera.orthoBottom=-H/2+offset;camera.position.set(cx-v.sa*v.cos*d,v.sin*d,-cy+v.ca*v.cos*d);camera.setTarget(new B.Vector3(cx,0,-cy));camera.getProjectionMatrix(true);
-  if(waterTex){waterTex.uOffset=v.time*.023;waterTex.vOffset=v.time*.011}if(shadowGen&&frame%2===0){sun.position.set(v.cam.x-450,900,v.cam.y+350)}if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y)}if(w.index===0&&settings.get("legacyWorld")!=="1")classic.update(v);atmosphere.update(v,w,classic.height);updateContacts(v.contacts||[]);updateEffects(v.effects||[]);let newPet=fox&&rigEnabled?v.fox:null;if(newPet){fox.setVariant?.(newPet.variant);fox.update(newPet,v.time,(x,y)=>classic.height(x,y));fox.root.position.y+=classic.height(newPet.x,newPet.y)}else fox?.hide();wolfView.sync(w,v);scarabView.sync(w,v);lordView.sync(w,v);plasmaView.sync(w,v);const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!wolfView.has(p.neutral)&&!scarabView.has(p.neutral)&&!lordView.has(p.neutral)&&!plasmaView.has(p.neutral)&&!jungleHidden.has(p.key));updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time));updateRigs(v.heroes||[],v.heroTime??v.time);updatePartyFoxRender(v);characterDebug(v.characterDebug);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
+  if(waterTex){waterTex.uOffset=v.time*.023;waterTex.vOffset=v.time*.011}if(shadowGen&&frame%2===0){sun.position.set(v.cam.x-450,900,v.cam.y+350)}if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y)}if(w.index===0&&settings.get("legacyWorld")!=="1")classic.update(v);campArt.sync(w);campArt.update({x:v.cam.x,z:v.cam.y},Math.hypot(W,H)*.72+105);atmosphere.update(v,w,classic.height);updateContacts(v.contacts||[]);updateEffects(v.effects||[]);let newPet=fox&&rigEnabled?v.fox:null;if(newPet){fox.setVariant?.(newPet.variant);fox.update(newPet,v.time,(x,y)=>classic.height(x,y));fox.root.position.y+=classic.height(newPet.x,newPet.y)}else fox?.hide();wolfView.sync(w,v);scarabView.sync(w,v);lordView.sync(w,v);plasmaView.sync(w,v);const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!wolfView.has(p.neutral)&&!scarabView.has(p.neutral)&&!lordView.has(p.neutral)&&!plasmaView.has(p.neutral)&&!jungleHidden.has(p.key));updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time));updateRigs(v.heroes||[],v.heroTime??v.time);updatePartyFoxRender(v);characterDebug(v.characterDebug);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
  }
  async function prepare(w,templates,progress,specs){
   const tick=()=>new Promise(r=>setTimeout(r,0));
@@ -490,12 +506,29 @@ if(g){
   await scene.whenReadyAsync();
   progress(97,'Буферы подготовлены');await tick();last=0;frame=0;samples=[];p95=p99=fps1low=0;avg=mobile?22:16.7;
  }
- return {name:'Babylon.js',mobile,legacyUnits:true,cachedUnits:true,get riggedHeroes(){return rigEnabled},get renderedFrames(){return frame},height:classic.height,disableRigs,prepare,render,heroClips,monsterInfo(z){
+ return {name:'Babylon.js',mobile,legacyUnits:true,cachedUnits:true,get riggedHeroes(){return rigEnabled},get renderedFrames(){return frame},height:classic.height,disableRigs,prepare,render,heroClips,campOutline(w,z){
+  let line=campOutlines.get(z);
+  if(!line){
+   const p=livingCampStyle(z),points=livingCampPerimeter(w,z),home=z.home||z,n=96,limits=new Float32Array(n);
+   const edges=points.map((q,i)=>{const b=points[(i+1)%points.length];return [q.x-home.x,q.y-home.y,b.x-q.x,b.y-q.y];});
+   for(let i=0;i<n;i++){
+    const a=i*Math.PI*2/n,x=Math.cos(a),y=Math.sin(a);let distance=Infinity;
+    for(const [u,v,s,t] of edges){
+     const d=x*t-y*s;if(Math.abs(d)<1e-8)continue;
+     const along=(u*t-v*s)/d,onEdge=(u*y-v*x)/d;
+     if(along>0&&onEdge>=0&&onEdge<=1)distance=Math.min(distance,along);
+    }
+    limits[i]=Number.isFinite(distance)?distance:p.radius;
+   }
+   line={radius:p.radius,limits};campOutlines.set(z,line);
+  }
+  return line;
+ },monsterInfo(z){
  if(!z)return null;if(z.species==='cyberwolf')return wolfView.info(z);if(z.species==='scarab')return scarabView.info(z);if(z.species==='lord')return lordView.info(z);if(z.species==='plasmabeast')return plasmaView.info(z);
  const u=jungleUnits.get(z);
  return {model:u?'Классическая GLB':'Резервная модель',clip:u?.active?.name||null,clips:u?u.groups.map(g=>g.name):[],
  behavior:z.monsterAction||'Idle',threat:z.attacker?Math.round(Math.hypot(z.attacker.x-z.x,z.attacker.y-z.y))+' ед.':'нет цели'};
- },info(){return {engine:'Babylon.js '+B.Engine.Version,api:engine.isWebGPU?'WebGPU':'WebGL',riggedHeroes:rigEnabled?heroRigs.size:0,rigTriangles,roninAction:customHeroes.get(1)?.active?.name||roninGLB?.action,renderedFrames:frame,drawCalls:calls,meanFPS,resolution:canvas.width+'×'+canvas.height,animations:scene.animatables.length,partyFoxStats:partyFoxRenderer?.info?.(),foxAction:fox?.action,foxClips:fox?.clips?.size,foxVisible:fox?.root.isEnabled(),roninMetrics:roninGLB?.metrics,fps:Math.round(1000/avg),scale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),mobile,shadows:!!shadowGen&&scene.shadowsEnabled,art:paint?'hand-painted':studio?'studio':'classic',referenceStatus,surfaceTextures:paint?.textureCount||studio?.textureCount||0,terrainSource,waterCount,worldBatches,worldInstances,sceneryGLB:sceneryLibrary.size,sceneryPlaced,sceneryErrors:sceneryFailures.size,...(classic.info().worldInstances?classic.info():{}),particles:atmosphere.count(),bloom:!!post?.bloomEnabled,p95:Math.round(p95*10)/10,p99:Math.round(p99*10)/10,fps1low:Math.round(fps1low),samples:samples.length,cpu:Math.round(cpu*10)/10,gpuMs:instrumentation?Math.round(instrumentation.gpuFrameTimeCounter.average/1e5)/10:null,frameMs:Math.round(avg*10)/10,activeMeshes:scene.getActiveMeshes().length,quality:high?'high':fast?'performance':'balanced',activeIndices:scene.getActiveIndices(),cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){wolfView.dispose();scarabView.dispose();lordView.dispose();plasmaView.dispose();clearWorld();for(const a of sceneryLibrary.values())a.dispose();sceneryLibrary.clear();poses.clear();activePoses.clear();for(let r of heroRigs.values())r.dispose();heroRigs.clear();instrumentation?.dispose();atmosphere.dispose();fox?.dispose();referenceHero?.dispose();roninGLB?.dispose();armorTex.dispose();paint?.dispose();studio?.dispose();post?.dispose();shadowGen?.dispose();scene.dispose();engine.dispose()}};
+ },info(){return {engine:'Babylon.js '+B.Engine.Version,api:engine.isWebGPU?'WebGPU':'WebGL',riggedHeroes:rigEnabled?heroRigs.size:0,rigTriangles,roninAction:customHeroes.get(1)?.active?.name||roninGLB?.action,renderedFrames:frame,sakuraNative:customHeroes.get(0)?.a.skeletons[0]?.bones.length||0,sakuraAction:customHeroes.get(0)?.active?.name||null,campArt:campArt.stats(),drawCalls:calls,meanFPS,resolution:canvas.width+'×'+canvas.height,animations:scene.animatables.length,partyFoxStats:partyFoxRenderer?.info?.(),foxAction:fox?.action,foxClips:fox?.clips?.size,foxVisible:fox?.root.isEnabled(),roninMetrics:roninGLB?.metrics,fps:Math.round(1000/avg),scale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),mobile,shadows:!!shadowGen&&scene.shadowsEnabled,art:paint?'hand-painted':studio?'studio':'classic',referenceStatus,surfaceTextures:paint?.textureCount||studio?.textureCount||0,terrainSource,waterCount,worldBatches,worldInstances,sceneryGLB:sceneryLibrary.size,sceneryPlaced,sceneryErrors:sceneryFailures.size,...(classic.info().worldInstances?classic.info():{}),particles:atmosphere.count(),bloom:!!post?.bloomEnabled,p95:Math.round(p95*10)/10,p99:Math.round(p99*10)/10,fps1low:Math.round(fps1low),samples:samples.length,cpu:Math.round(cpu*10)/10,gpuMs:instrumentation?Math.round(instrumentation.gpuFrameTimeCounter.average/1e5)/10:null,frameMs:Math.round(avg*10)/10,activeMeshes:scene.getActiveMeshes().length,quality:high?'high':fast?'performance':'balanced',activeIndices:scene.getActiveIndices(),cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){wolfView.dispose();scarabView.dispose();lordView.dispose();plasmaView.dispose();clearWorld();for(const a of sceneryLibrary.values())a.dispose();sceneryLibrary.clear();poses.clear();activePoses.clear();for(let r of heroRigs.values())r.dispose();heroRigs.clear();instrumentation?.dispose();atmosphere.dispose();fox?.dispose();referenceHero?.dispose();roninGLB?.dispose();armorTex.dispose();paint?.dispose();studio?.dispose();post?.dispose();shadowGen?.dispose();scene.dispose();engine.dispose()}};
 }
 async function createAsync(canvas,allowGpu=true){
  const B=window.BABYLON,p=new URLSearchParams(location.search);if(allowGpu&&p.get('gpu')!=='0'&&B.WebGPUEngine&&await B.WebGPUEngine.IsSupportedAsync){let e;try{e=new B.WebGPUEngine(canvas,{antialias:false,adaptToDeviceRatio:false});await e.initAsync();return create(canvas,e)}catch(err){console.warn('WebGPU initialization failed',err);e?.dispose();const replacement=canvas.cloneNode();canvas.replaceWith(replacement);return create(replacement)}}

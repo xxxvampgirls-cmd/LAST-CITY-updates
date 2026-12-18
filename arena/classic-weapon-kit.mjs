@@ -176,12 +176,16 @@ export function installClassicWeaponTrail(B,scene,weapon,owner){
  const tip=new V(weapon.spec.id==='nexia'?31:36,2,0),heel=new V(16,0,0);
  let state=null,last=-1;
  const obs=scene.onBeforeRenderObservable.add(()=>{
-  if(!state||state.dead||!(state.strike>0)||!owner.isEnabled()||!weapon.mesh.isEnabled()){
+  if(!state||state.dead||!(state.strike>0||weapon.endpoints&&state.cast)||!owner.isEnabled()||!weapon.mesh.isEnabled()){
    history.length=0;if(ribbon.isEnabled())ribbon.setEnabled(false);return;
   }
   const t=performance.now();
   if(t-last<13)return;last=t;
-  const m=weapon.mesh.computeWorldMatrix(true),top=V.TransformCoordinates(tip,m),base=V.TransformCoordinates(heel,m);
+  const m=weapon.mesh.computeWorldMatrix(true);
+  const socket=weapon.endpoints;
+  if(socket){socket.top.computeWorldMatrix(true);socket.base.computeWorldMatrix(true);}
+  const top=socket?socket.top.getAbsolutePosition().clone():V.TransformCoordinates(tip,m),
+    base=socket?socket.base.getAbsolutePosition().clone():V.TransformCoordinates(heel,m);
   if(history.length&&V.DistanceSquared(top,history[0].top)>80**2)history.length=0;
   history.unshift({top,base});if(history.length>n)history.pop();
   for(let i=0;i<n;i++){const p=history[Math.min(i,history.length-1)];p.base.toArray(data,i*6);p.top.toArray(data,i*6+3)}
