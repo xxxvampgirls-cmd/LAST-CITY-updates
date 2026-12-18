@@ -11,7 +11,7 @@ function world(){
  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
  const D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  const alive=h=>h.hp>0;
- const direct=(a,b)=>free(b.x,b.y);
+ const crossesWater=()=>false;
  let time=1,S=800,modernSerial=1,idx=0;
  const river={blocked:(x,y)=>x>350&&x<450&&(y<360||y>440)};
  const rocks=[],towers=[],bases=[],bush=[],camps=[],bosses=[];
@@ -20,7 +20,7 @@ function world(){
  const paths=[200,400,600];
  const along=(lane,f)=>({x:100+600*f,y:lane});
  const pathlen=()=>0;
- `+section('function obstacleRadius','// Grid A*')+`
+ `+section('function obstacleRadius','function inCover')+`
  function relax(dt){if(typeof separateHeroes==='function')separateHeroes(dt);else {
  ${separation??''}
  }}
@@ -73,4 +73,17 @@ test('separation uses body width and does not push a hero into a wall or third b
  assert.ok(result[0]>=33.97,'broad heroes still overlap');
  assert.ok(result[1]>=30,'separation pushed into a third hero');
  assert.ok(result[2]>=125,'separation pushed into a rock');
+});
+
+test('path planning does not send a wide hero through a gap its body cannot use',()=>{
+ const w=world();
+ const r=w(`build();const a=heroes[2],b={x:300,y:400};
+ Object.assign(a,{x:150,y:400});
+ rocks.push({x:224,y:429,r:10});modernSerial++;
+ const heavyDirect=direct(a,b);
+ const route=findRoute(a,b);
+ [heavyDirect,route.length,route.at(-1)?.x]`);
+ assert.equal(r[0],false);
+ assert.ok(r[1]>1);
+ assert.equal(r[2],300);
 });
