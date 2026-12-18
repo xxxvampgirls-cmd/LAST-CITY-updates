@@ -1,3 +1,4 @@
+import {createFoxRenderer} from './classic-fox-render.mjs?v=cast1';
 import {bindFeet,floorContact} from './classic-feet.mjs?v=172';
 import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=172strike';
 window.classicImpactDelay=impactDelay;
@@ -406,12 +407,23 @@ if(g){
   g.pause();g.goToFrame(g.from+u.phase*(g.to-g.from))
  }else g.speedRatio=1;
 }hide.add('monster:'+z.kind+':'+(z.name||'')+':'+(z.type||''))}for(let i=debris.length-1;i>=0;i--){const d=debris[i];d.life-=dt;d.vy-=dt*130;d.m.position.x+=d.vx*dt;d.m.position.z+=d.vz*dt;d.m.position.y=Math.max(classic.height(d.m.position.x,d.m.position.z)+2,d.m.position.y+d.vy*dt);d.m.rotation.x+=dt*4;d.m.rotation.z+=dt*3;if(d.life<.4)d.m.scaling.setAll(Math.max(.01,d.life/.4));if(d.life<=0){d.m.dispose();d.mat.dispose();debris.splice(i,1)}}return hide}
+ let partyFoxRenderer=null,partyLastRender=null;
+ function updatePartyFoxRender(v){
+  if(!rigEnabled){partyFoxRenderer?.hide();return;}
+  const dt=partyLastRender===null?1/60:Math.max(0,v.time-partyLastRender);
+  partyLastRender=v.time;
+  if(!partyFoxRenderer&&v.partyFoxes?.length){
+   partyFoxRenderer=createFoxRenderer({B,scene,max:mobile?6:10,visibleDistance:450,groundY:classic.height});
+   scene.onDisposeObservable.addOnce(()=>partyFoxRenderer.dispose());
+  }
+  partyFoxRenderer?.sync(v.partyFoxes||[],{x:v.cam.x,z:v.cam.y},dt||1/60);
+ }
  function render(w,v,data){let now=performance.now();if(last&&now-last<500){let dt=now-last;avg=avg*.92+dt*.08;samples.push(dt);if(samples.length>180)samples.shift()}last=now;if(worldId!==w.id)setup(w);if(frame%30===0&&samples.length){calls=meter.drawCallsCounter?.current||0;meanFPS=Math.round(1000*samples.length/samples.reduce((a,b)=>a+b,0));let a=samples.slice().sort((x,y)=>x-y);p95=a[Math.min(a.length-1,Math.floor(a.length*.95))];p99=a[Math.min(a.length-1,Math.floor(a.length*.99))];let slow=a.slice(-Math.max(1,Math.ceil(a.length*.01)));fps1low=1000/(slow.reduce((x,y)=>x+y,0)/slow.length)}
   if(frame>30&&now-lastChange>1800){const budget=1000/(window.classicHUD?.limit||120);if(avg>budget*1.23&&cpu<avg*.85)scale=Math.max(fast?.52:mobile?.60:.72,scale-.04);else if(avg<budget*1.05)scale=Math.min(fast?.88:1,scale+.02);if(shadowGen){if(avg>24)scene.shadowsEnabled=false;else if(avg<17.4)scene.shadowsEnabled=true}if(post){if(avg>23)post.bloomEnabled=false;else if(avg<17.4)post.bloomEnabled=true}lastChange=now}
   const res=settings.get('native')==='1'?1:Math.min(scale,({Low:.58,Medium:.78,High:.92,Ultra:1})[window.classicHUD?.quality]||1);const full=settings.get('native')==='1';
   let rw=Math.max(1,Math.round((full?canvas.clientWidth*devicePixelRatio:v.width*res)/2)*2),rh=Math.max(1,Math.round((full?canvas.clientHeight*devicePixelRatio:v.height*res)/2)*2);if(canvas.width!==rw||canvas.height!==rh)engine.setSize(rw,rh,true);
   let W=v.cw/v.scale,H=v.ch/v.scale,offset=H*.045,cx=v.cam.x,cy=-v.cam.y,d=5500;camera.orthoLeft=-W/2;camera.orthoRight=W/2;camera.orthoTop=H/2+offset;camera.orthoBottom=-H/2+offset;camera.position.set(cx-v.sa*v.cos*d,v.sin*d,-cy+v.ca*v.cos*d);camera.setTarget(new B.Vector3(cx,0,-cy));camera.getProjectionMatrix(true);
-  if(waterTex){waterTex.uOffset=v.time*.023;waterTex.vOffset=v.time*.011}if(shadowGen&&frame%2===0){sun.position.set(v.cam.x-450,900,v.cam.y+350)}if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y)}if(w.index===0&&settings.get("legacyWorld")!=="1")classic.update(v);atmosphere.update(v,w,classic.height);updateContacts(v.contacts||[]);updateEffects(v.effects||[]);let newPet=fox&&rigEnabled?v.fox:null;if(newPet){fox.update(newPet,v.time,(x,y)=>classic.height(x,y));fox.root.position.y+=classic.height(newPet.x,newPet.y)}else fox?.hide();const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!jungleHidden.has(p.key));updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time));updateRigs(v.heroes||[],v.time);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
+  if(waterTex){waterTex.uOffset=v.time*.023;waterTex.vOffset=v.time*.011}if(shadowGen&&frame%2===0){sun.position.set(v.cam.x-450,900,v.cam.y+350)}if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y)}if(w.index===0&&settings.get("legacyWorld")!=="1")classic.update(v);atmosphere.update(v,w,classic.height);updateContacts(v.contacts||[]);updateEffects(v.effects||[]);let newPet=fox&&rigEnabled?v.fox:null;if(newPet){fox.update(newPet,v.time,(x,y)=>classic.height(x,y));fox.root.position.y+=classic.height(newPet.x,newPet.y)}else fox?.hide();const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!jungleHidden.has(p.key));updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time));updateRigs(v.heroes||[],v.time);updatePartyFoxRender(v);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
  }
  async function prepare(w,templates,progress,specs){
   const tick=()=>new Promise(r=>setTimeout(r,0));

@@ -16,7 +16,7 @@ export function makeFoxPrototype(B,scene){
  return {root,update(p,t){root.setEnabled(true);root.position.set(p.x,p.walk?Math.abs(Math.sin(p.gait||0))*.9:0,p.y);root.rotation.y=-(p.angle||0);let k=p.scale||1;root.scaling.setAll(k);for(let a of legs)a.leg.rotation.z=p.walk?Math.sin((p.gait||0)+a.phase)*.56:.025*Math.sin(t*2+a.phase);for(let a of tails){a.t.rotation.y=Math.sin(t*3+a.i*.85)*.16;a.t.rotation.z=Math.sin(t*2.4+a.i*.5)*.09}},hide(){root.setEnabled(false)},dispose(){root.dispose(false,true)}}
 }
 
-export async function loadAnimatedFox(B,scene){
+async function fetchFoxBytes(){
  const res=await fetch('./Cute-Pets-Wildlife-FREE-Sample-CC0.zip');if(!res.ok)throw Error('Pet ZIP '+res.status);
  const buf=await res.arrayBuffer(),d=new DataView(buf),u=new Uint8Array(buf);let end=-1;
  for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--)if(d.getUint32(i,true)===0x06054b50){end=i;break}
@@ -24,6 +24,11 @@ export async function loadAnimatedFox(B,scene){
  for(let j=0;j<d.getUint16(end+10,true);j++){if(d.getUint32(p,true)!==0x02014b50)throw Error('Invalid ZIP');let n=d.getUint16(p+28,true),name=new TextDecoder().decode(u.subarray(p+46,p+46+n));if(/fox/i.test(name)&&/\.glb$/i.test(name))entries.push({name,p});p+=46+n+d.getUint16(p+30,true)+d.getUint16(p+32,true)}
  entries.sort((a,b)=>Number(/lod[1-9]/i.test(a.name))-Number(/lod[1-9]/i.test(b.name)));if(!entries.length)throw Error('Fox GLB missing');p=entries[0].p;
  let off=d.getUint32(p+42,true),start=off+30+d.getUint16(off+26,true)+d.getUint16(off+28,true),bytes=u.slice(start,start+d.getUint32(p+20,true)),method=d.getUint16(p+10,true);if(method===8){try{bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}catch(err){const {inflateSync}=await import('https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js');bytes=inflateSync(bytes)}}else if(method!==0)throw Error('Unsupported ZIP compression');
+ return bytes;
+}
+let foxBytes;
+export async function loadAnimatedFox(B,scene){
+ const bytes=await (foxBytes??=fetchFoxBytes().catch(error=>{foxBytes=undefined;throw error}));
  let url=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'})),a;try{a=await B.SceneLoader.LoadAssetContainerAsync('',url,scene,undefined,'.glb')}finally{URL.revokeObjectURL(url)}
  a.addAllToScene();const root=new B.TransformNode('fox-world',scene),offset=new B.TransformNode('fox-offset',scene);offset.parent=root;let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity);for(let m of a.meshes){if(!m.getTotalVertices())continue;if(/LOD1/i.test(m.name)){m.setEnabled(false);continue}m.alwaysSelectAsActiveMesh=true;m.computeWorldMatrix(true);let b=m.getBoundingInfo().boundingBox;min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld);m.isPickable=false}if(!Number.isFinite(min.y)||max.y-min.y<.001){a.dispose();root.dispose();throw Error('Invalid fox bounds')}for(let n of a.rootNodes)n.parent=offset;offset.position.set(-(min.x+max.x)/2,-min.y,-(min.z+max.z)/2);offset.scaling.setAll(1);let base=20/(max.y-min.y),groups=a.animationGroups;groups.forEach(g=>g.stop());let find=re=>groups.find(g=>re.test(g.name)),idle=find(/idle|stand|breath/i),walk=find(/walk/i),run=find(/run|trot/i)||walk,attack=find(/attack|bite/i),jump=find(/jump/i),sit=find(/^sit$/i),idleAlt=find(/^idle_alt$/i);if(!idle||!walk){a.dispose();root.dispose();throw Error('Fox locomotion clips missing: '+groups.map(g=>g.name).join(', '))}let active=null;root.setEnabled(false);console.info('Fox animations',groups.map(g=>g.name));
 
