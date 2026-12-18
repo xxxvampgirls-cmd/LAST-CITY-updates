@@ -1,0 +1,92 @@
+{
+  "asset": "Original Cyberwolf \u2022 Aoi",
+  "version": 1,
+  "unit": "Blender meters",
+  "forwardBlender": "-Y",
+  "forwardBabylon": "+Z",
+  "bones": [
+    "Root",
+    "Pelvis",
+    "Spine",
+    "Chest",
+    "Neck",
+    "Head",
+    "Jaw",
+    "Ear.L",
+    "Ear.R",
+    "Tail.01",
+    "Tail.02",
+    "Tail.03",
+    "ForeUpper.L",
+    "ForeLower.L",
+    "ForePaw.L",
+    "HindUpper.L",
+    "HindLower.L",
+    "HindPaw.L",
+    "ForeUpper.R",
+    "ForeLower.R",
+    "ForePaw.R",
+    "HindUpper.R",
+    "HindLower.R",
+    "HindPaw.R"
+  ],
+  "vertices": 3408,
+  "faces": 2403,
+  "clips": {
+    "Idle": 3.2,
+    "Sniff": 2.05,
+    "LookLeft": 1.32,
+    "LookRight": 1.3,
+    "Listen": 1.52,
+    "Stalk": 1.52,
+    "Walk": 1.11,
+    "Run": 0.68,
+    "TurnLeft": 0.79,
+    "TurnRight": 0.79,
+    "Backstep": 0.79,
+    "Crouch": 0.86,
+    "Alert": 1.02,
+    "Warning": 1.31,
+    "Howl": 2.29,
+    "Lunge": 0.97,
+    "Bite": 0.69,
+    "SwipeLeft": 0.83,
+    "SwipeRight": 0.83,
+    "Hit": 0.52,
+    "HeavyHit": 0.86,
+    "Recover": 1.64,
+    "Recall": 1.23,
+    "Death": 1.76,
+    "Respawn": 1.31,
+    "Scan": 2.07,
+    "Stretch": 2.1,
+    "Yawn": 1.56,
+    "IdleAlert": 2.27,
+    "IdleRelax": 3.68,
+    "Circle": 1.35,
+    "Return": 1.28,
+    "Stagger": 0.89
+  },
+  "movement": {
+    "Stalk": {
+      "speed": 0.25,
+      "planted": 0.72
+    },
+    "Walk": {
+      "speed": 0.52,
+      "planted": 0.62
+    },
+    "Run": {
+      "speed": 1.46,
+      "planted": 0.46
+    }
+  },
+  "impact": {
+    "Bite": 0.24,
+    "Lunge": 0.62
+  },
+  "poseSafety": {
+    "Death": "floor sampled in authoring, world capsule unchanged",
+    "Lunge": "visual leap; runtime controls position and impact"
+  }
+}
