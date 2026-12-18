@@ -1,0 +1,2 @@
+# Frost Foundry · stage checks
+Select only an existing mirrored rock pair, excluding the Scarab anchors. Keep the player's floor in its old height map and let the renderer fade the upper monument if it is in the camera's way. Make a bespoke broadside silhouette with a turbine and recognizable ground markings. Compare a fixed camera in the ordinary match with the feature on and off; check the opposite site, 40 gold, 24-second timer and resurrection in a touch viewport. Publish only if the real browser, model fallback regression, and the base-lease check pass.

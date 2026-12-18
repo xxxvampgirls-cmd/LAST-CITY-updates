@@ -85,6 +85,20 @@ const server=http.createServer((req,res)=>{
      fail([paths[1][1],paths[1].at(-2)].map(start=>findRoute(start,c).at(-1)).every(p=>p&&D(p,c)<32),'Scarab approaches restricted');
     }
     result.scarabRuins=sites.size;
+    const {foundryAnchors,buildFoundry}=await import('/classic-cyberwolf-foundry.mjs');
+    const foundries=foundryAnchors(worldForRender(),new Set(sites.values()));
+    fail(foundries.size===2,'two mirrored Cyberwolf anchors required');
+    for(const [site,anchor] of foundries){
+     const c=site.home??site, data=buildFoundry(site,{height:testTerrain.height,entryAngle:.69,anchor});
+     fail(!free(anchor.x,anchor.y,10)&&free(c.x,c.y,10),'foundry misplaced');
+     fail([paths[1][1],paths[1].at(-2)].map(start=>findRoute(start,c).at(-1)).every(p=>p&&D(p,c)<32),'Cyberwolf route restricted');
+     for(let i=0;i<data.details.positions.length;i+=3){
+      const [x,h,y]=data.details.positions.slice(i,i+3);
+      if(h-testTerrain.height(x,y)>1.1)fail(!free(x,y,0),'tall foundry vertex inside walkable land');
+     }
+    }
+    result.cyberwolfFoundries=foundries.size;
+
 
 
     const world=worldForRender(),old=makeValley(world,false),map=makeValley(world,false,'full');

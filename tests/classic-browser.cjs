@@ -2,7 +2,7 @@
 if(process.env.CI){
  const {spawnSync}=require('node:child_process');
  const cases=[
-  ['--test','tests/classic-battleground.cjs','tests/classic-fortress.mjs','tests/classic-lord-sanctuary.mjs','tests/classic-scarab-ruins.mjs','tests/classic-tutorial.cjs','tests/classic-living-camps.mjs','tests/classic-living-respawn.cjs','tests/classic-hunter-drone.cjs','tests/classic-sakura-asset.cjs'],
+  ['--test','tests/classic-battleground.cjs','tests/classic-fortress.mjs','tests/classic-lord-sanctuary.mjs','tests/classic-scarab-ruins.mjs','tests/classic-cyberwolf-foundry.mjs','tests/classic-tutorial.cjs','tests/classic-living-camps.mjs','tests/classic-living-respawn.cjs','tests/classic-hunter-drone.cjs','tests/classic-sakura-asset.cjs'],
   ['tests/classic-living-browser-regression.cjs'],
   ['tests/classic-melee-keep.cjs'],
   ['tests/classic-first-match.cjs']
@@ -35,6 +35,7 @@ const server=require('http').createServer((req,res)=>{
   await p.evaluate(()=>{selected=ROSTER.findIndex(h=>h.name==='Ронин');begin('classic',1)});
   await p.waitForFunction(()=>player?.spec?.name==='Ронин');
   await p.waitForFunction(()=>time>1&&modernRenderer?.info().roninMetrics?.clips===26,null,{timeout:90000});
+  assert.equal(await p.evaluate(()=>modernRenderer.info().campArt.cyberwolfFoundries),2,'both Cyberwolf foundries must be submitted to Babylon');
   assert.equal(await p.evaluate(()=>modernRenderer.info().campArt.scarabRuins),2,'both Scarab ruins must be submitted to Babylon');
   assert.equal(await p.evaluate(()=>modernRenderer.info().campArt.sanctuaries),1,'Sakura shrine not submitted to Babylon');
   console.log(id,await p.evaluate(()=>[player.name,player.lane,idx,modernRenderer.info()]));
