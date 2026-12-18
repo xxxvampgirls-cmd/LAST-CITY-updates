@@ -16,10 +16,12 @@ section{margin:12px 0;padding:15px;border:1px solid var(--line);border-radius:13
 <section id="settings"><h2>Микшер</h2><div id="levels" class="controls"></div><div id="played" role="status">Выберите звук для прослушивания.</div></section>
 <section><h2>Шаги по поверхностям</h2><p>У каждой поверхности шесть вариантов. Выбор героя меняет вес шага и тембр.</p><select id="hero" aria-label="Герой"></select><div id="steps" class="group"></div></section>
 <section><h2>Атмосфера карт</h2><div id="maps" class="group"></div></section>
+<section><h2>Контакт оружия и щита</h2><div class="group" id="contacts"></div></section>
 <div id="cues"></div>
 <section><h2>Лесные монстры</h2><select id="monster" aria-label="Вид монстра"></select><div class="group" id="neutral"></div></section>
 </main>
 <script src="classic-premium-mixer.js?v=1"></script>
+<script src="classic-recorded-contacts.js?v=1"></script>
 <script src="classic-quiet-audio.js?v=4"></script>
 <script src="classic-monster-spawn-audio.js?v=mix1-1"></script>
 <script type="module">
@@ -30,6 +32,7 @@ const values={music:.12,ambience:.32,fx:.20,ui:.25};
 let mixer,spawn;
 const behaviors=new Map();
 const audio=window.createClassicQuietAudio(()=>state);
+const contacts=window.ClassicRecordedContacts.create(()=>({on:true,ctx:state.ctx,output:mixer?.input('fx')}));
 async function unlock(){
   if(!state.ctx){
     state.ctx=new (window.AudioContext||window.webkitAudioContext)();
@@ -61,6 +64,15 @@ cues.forEach(([title,items],group)=>{
   heading.textContent=title;controls.className='group';section.append(heading,controls);$('cues').append(section);
   items.forEach((label,i)=>button(controls,label,()=>audio.cue(group,i)));
 });
+for(const [label,event] of [
+  ['Взмах',{kind:'swing',style:5}],['Клинок',{style:0}],['Тяжёлый удар',{style:8,hard:true}],
+  ['Щит',{style:2,blocked:true}],['Удар по башне',{style:6,target:'tower'}]
+]){
+  button($('contacts'),label,async()=>{
+    await window.ClassicRecordedContacts.preload(state.ctx);
+    if(!contacts.play({...event,local:true}))throw Error('recording unavailable');
+  });
+}
 const beasts=[['cyberwolf','Киберволк','wolf'],['scarab','Скарабей','scarab'],['plasmabeast','Плазмозверь','plasma'],['golem','Энергоголем'],['drone','Дрон-охотник','drone'],['orebeetle','Рудный жук'],['lord','Лорд','lord'],['guardian','Хранитель']];
 beasts.forEach(([id,label])=>$('monster').add(new Option(label,id)));
 for(const [kind,title] of [['warning','Предупреждение'],['respawn','Возрождение'],['step','Движение'],['attack','Атака'],['death','Гибель']]){
