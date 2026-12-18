@@ -11,10 +11,12 @@ function testTrack(){
  for(let i=0;i<n;i++)b.writeInt16LE(Math.round(800*Math.sin(2*Math.PI*220*i/8000)),44+i*2);
  return b;
 }
-const tester=testTrack();
+const originalTrack=path.join(root,'dance_free.mp3');
+const hasOriginal=fs.existsSync(originalTrack);
+const tester=hasOriginal?fs.readFileSync(originalTrack):testTrack();
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost');
- if(u.pathname==='/dance_free.mp3'){res.setHeader('Content-Type','audio/wav');return res.end(tester);}
+ if(u.pathname==='/dance_free.mp3'){res.setHeader('Content-Type',hasOriginal?'audio/mpeg':'audio/wav');return res.end(tester);}
  const f=path.resolve(root,'.'+u.pathname.replace(/^\/$/,'/index.html'));
  if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);return res.end();}
  res.setHeader('content-type',mime[path.extname(f)]||'application/octet-stream');
