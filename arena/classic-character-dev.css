@@ -15,3 +15,6 @@
 
 .lc-dev-shell .lc-character-dev{position:static;display:block;width:100%;margin-top:.5rem}
 .lc-dev-shell .lc-character-dev>div:not([hidden]){max-height:none}
+
+.lc-character-dev input[type=search]{box-sizing:border-box;width:100%;min-height:44px;padding:.45rem .65rem;border-radius:.5rem;border:1px solid #537b96;background:#172736;color:#f4f9ff;font:inherit}
+.lc-character-dev small{color:#afccdf}.lc-character-dev small:empty{display:none}
