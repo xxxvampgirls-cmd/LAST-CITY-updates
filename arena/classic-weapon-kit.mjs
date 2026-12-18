@@ -123,3 +123,70 @@ export function makeClassicWeapon(B,scene,heroSpec,{heroMesh,handBone,material,r
  const secondary=spec.secondary?new B.Vector3(...spec.secondary):null,primary=B.Vector3.Zero(), idle=spec.vertical?new B.Vector3(0,-8,0):new B.Vector3(-4,0,0);
  return {mesh,spec,triangles:data.indices.length/3,grip:{primary,secondary,idle},update(h){mesh.setEnabled(!!h&&!h.dead&&(h.hp==null||h.hp>0))},hide(){mesh.setEnabled(false)},getGripToRef(which,out){const p=which==='secondary'?secondary:which==='idle'?idle:primary;if(!p)return false;B.Vector3.TransformCoordinatesToRef(p,mesh.computeWorldMatrix(true),out);return true;},dispose(){mesh.detachFromBone();mesh.dispose()}};
 }
+
+// Runs only on drawn melee rigs during a close swing. Aim the free arm using
+// the same skull/body-safe pole as the animated elbow, not a second prop.
+export function supportClassicGrip(B,scene,weapon,rig,owner,id){
+ const chain=rig.bones.slice(5,8),sk=rig.sk,V=B.Vector3,Q=B.Quaternion;
+ const target=V.Zero(),local=V.Zero(),inv=B.Matrix.Identity();
+ let input=null;
+ const onFrame=scene.onBeforeRenderObservable.add(()=>{
+  if(!input||!owner.isEnabled()||!(input.strike>0)||input.dead)return;
+  const n=((input.sequence||1)-1)%3;
+  if(id===5&&n>1||id===6&&n!==0)return;
+  sk.computeAbsoluteMatrices(true);
+  if(!weapon.getGripToRef('secondary',target))return;
+  owner.computeWorldMatrix(true).invertToRef(inv);
+  V.TransformCoordinatesToRef(target,inv,local);
+  const [a,b,c]=chain,origin=a.getAbsolutePosition(),elbow=b.getAbsolutePosition(),wrist=c.getAbsolutePosition();
+  const arm=b.position.length(),fore=c.position.length(),dir=local.subtract(origin),distance=dir.length();
+  if(distance<.0001||distance>(arm+fore)*.98||V.DistanceSquared(local,wrist)>(arm+fore)**2*.7)return;
+  dir.scaleInPlace(1/distance);
+  const pole=elbow.subtract(origin),bend=pole.subtract(dir.scale(V.Dot(dir,pole)));
+  if(bend.lengthSquared()<1e-7)return;
+  const along=(arm*arm-fore*fore+distance*distance)/(2*distance);
+  const joint=origin.add(dir.scale(along)).add(bend.normalize().scale(Math.sqrt(Math.max(0,arm*arm-along*along))));
+  for(const [bone,child,goal] of [[a,b,joint],[b,c,local]]){
+   const p=bone.getAbsolutePosition(),from=child.getAbsolutePosition().subtract(p).normalize(),to=goal.subtract(p).normalize();
+   const q=Q.Identity(),before=bone.getRotationQuaternion(B.Space.WORLD);
+   Q.FromUnitVectorsToRef(from,to,q);
+   bone.setRotationQuaternion(Q.Slerp(before,q.multiply(before),.78),B.Space.WORLD);
+   sk.computeAbsoluteMatrices(true);
+  }
+ });
+ owner.onDisposeObservable.addOnce(()=>scene.onBeforeRenderObservable.remove(onFrame));
+ return h=>{input=h;};
+}
+
+export function installClassicWeaponTrail(B,scene,weapon,owner){
+ const n=6,V=B.Vector3,history=[],ribbon=new B.Mesh('edge-'+weapon.spec.id,scene);
+ const data=new Float32Array(n*6),colors=[],indices=[];
+ const color=B.Color3.FromHexString(weapon.spec.accent);
+ for(let i=0;i<n;i++){
+  colors.push(color.r,color.g,color.b,.05,1,1,1,.74*(1-i/n));
+  if(i){const k=i*2;indices.push(k-2,k-1,k,k,k-1,k+1)}
+ }
+ ribbon.setVerticesData('position',data,true);
+ ribbon.setVerticesData('color',colors);ribbon.setIndices(indices);
+ ribbon.hasVertexAlpha=true;ribbon.isPickable=false;ribbon.alwaysSelectAsActiveMesh=true;
+ const material=new B.StandardMaterial('edge light '+weapon.spec.id,scene);
+ material.disableLighting=true;material.emissiveColor=color;material.backFaceCulling=false;
+ material.alphaMode=B.Engine.ALPHA_ADD;material.disableDepthWrite=true;
+ ribbon.material=material;ribbon.setEnabled(false);
+ const tip=new V(weapon.spec.id==='nexia'?31:36,2,0),heel=new V(16,0,0);
+ let state=null,last=-1;
+ const obs=scene.onBeforeRenderObservable.add(()=>{
+  if(!state||state.dead||!(state.strike>0)||!owner.isEnabled()||!weapon.mesh.isEnabled()){
+   history.length=0;if(ribbon.isEnabled())ribbon.setEnabled(false);return;
+  }
+  const t=performance.now();
+  if(t-last<13)return;last=t;
+  const m=weapon.mesh.computeWorldMatrix(true),top=V.TransformCoordinates(tip,m),base=V.TransformCoordinates(heel,m);
+  if(history.length&&V.DistanceSquared(top,history[0].top)>80**2)history.length=0;
+  history.unshift({top,base});if(history.length>n)history.pop();
+  for(let i=0;i<n;i++){const p=history[Math.min(i,history.length-1)];p.base.toArray(data,i*6);p.top.toArray(data,i*6+3)}
+  ribbon.updateVerticesData('position',data);ribbon.setEnabled(history.length>1);
+ });
+ owner.onDisposeObservable.addOnce(()=>{scene.onBeforeRenderObservable.remove(obs);ribbon.dispose();material.dispose();});
+ return h=>{state=h;};
+}

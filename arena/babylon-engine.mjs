@@ -1,4 +1,4 @@
-import {makeClassicWeapon} from './classic-weapon-kit.mjs?v=cast1';
+import {makeClassicWeapon,supportClassicGrip,installClassicWeaponTrail} from './classic-weapon-kit.mjs?v=cast1';
 import {createFoxRenderer} from './classic-fox-render.mjs?v=cast1';
 import {bindFeet,floorContact} from './classic-feet.mjs?v=cast1';
 import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=cast2';
@@ -75,8 +75,11 @@ function create(canvas,providedEngine=null){
   const mesh=model.a.meshes.find(m=>m.skeleton===rig.sk),hand=rig.bones.find(b=>b.name===(id===3?'hand-1':'hand1'));
   if(!mesh||!hand)return null;
   const turn=[0,id===3?Math.PI/2:-Math.PI/2,0];
-  return makeClassicWeapon(B,scene,{side:Math.floor(id/5),i:id%5},
+  const weapon=makeClassicWeapon(B,scene,{side:Math.floor(id/5),i:id%5},
    {heroMesh:mesh,handBone:hand,material:rigMaterial,scale:scaleByID[id]/rig.unit,rotation:turn});
+  const grip=id===5||id===6?supportClassicGrip(B,scene,weapon,rig,mesh,id):null;
+  const trace=[5,6,7].includes(id)?installClassicWeaponTrail(B,scene,weapon,mesh):null;
+  return {...weapon,update(h){weapon.update(h);grip?.(h);trace?.(h)}};
  }
  async function prepareCustomHeroes(){if(customAttempt)return;customAttempt=true;const files={...(window.axeNinja?{1:'mayk'}:{}),2:'magnific_image-to-3d_WD4HkERcXe',3:'voron',4:'iskra',5:'oni',6:'zhbec',7:'nexia',8:'magnific_image-to-3d_lJQ0Xsfgv9',9:'krayn'};await Promise.all(Object.entries(files).map(async ([id,file])=>{let a,root;try{a=await B.SceneLoader.LoadAssetContainerAsync('./',file+'.glb',scene);a.addAllToScene();root=new B.TransformNode('custom-hero-'+id,scene);const offset=new B.TransformNode('custom-offset-'+id,scene);offset.parent=root;let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity),tri=0;for(const m of a.meshes){if(!m.getTotalVertices())continue;m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld);tri+=m.getTotalIndices()/3;m.isPickable=false}if(!Number.isFinite(min.y)||max.y-min.y<.001)throw Error('bounds');const rigs=a.animationGroups.length?[]:bindCast(B,scene,a,min,max,await loadLibrary(),file);for(const n of a.rootNodes)n.parent=offset;offset.position.set(-(min.x+max.x)/2,-min.y,-(min.z+max.z)/2);root.scaling.setAll(48/(max.y-min.y));a.animationGroups.forEach(g=>g.stop());root.setEnabled(false);const u={a,root,offset,tri,rigs,active:null};
  try{u.weapon=mountCastWeapon(u,+id);if(u.weapon)root.onDisposeObservable.addOnce(()=>u.weapon.dispose());}catch(e){console.warn("Classic prop was skipped",id,e)}
