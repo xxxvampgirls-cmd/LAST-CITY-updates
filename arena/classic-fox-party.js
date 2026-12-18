@@ -5,10 +5,9 @@
  * outcome may be {winnerTeam}. reset() starts a new match. No gameplay side effects.
  */
 (function(root, factory) {
-  const api=factory();
-  if(typeof module==='object'&&module.exports)module.exports=api;
-  else root.ClassicFoxParty=api;
-})(globalThis, function(){
+  if(typeof module==='object'&&module.exports)module.exports=factory(()=>require('./classic-fox-pose.js'));
+  else root.ClassicFoxParty=factory(()=>root.ClassicFoxPose);
+})(globalThis, function(getPose){
   'use strict';
   const TAU=Math.PI*2, clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
   const point=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y);
@@ -21,6 +20,7 @@
     'Убийца':[28,46], 'Боец':[38,39], 'Поддержка':[58,34], 'Лесник':[27,44]
   };
   const STEER=[0,.26,-.26,.66,-.66,1.12,-1.12];
+  const REST=new Set(['sit','lie','sleep','groom','scratch','yawn','stretch','play-bow','ear-twitch']);
   function mix(n){n=Math.imul((n^(n>>>16))>>>0,0x45d9f3b);n=Math.imul((n^(n>>>16))>>>0,0x45d9f3b);return ((n^(n>>>16))>>>0)/4294967296}
   function idNumber(id){if(Number.isFinite(id))return id|0;let a=0;for(const c of String(id))a=Math.imul(a,31)+c.charCodeAt(0)|0;return a}
   function create({walkable=()=>true,route,home,seed=741}={}){
@@ -86,6 +86,19 @@
         const a=Math.PI+h.team*Math.PI+f.style.offset*.46;
         return place(polar(base,a,18),h)||place(base,h)||f.goal;
       }
+      if(f.state==='follow'&&!h.danger&&f.ownerSpeed<21&&dist(f,h)<125){
+        if(REST.has(f.pose)&&legal(f,h))return {x:f.x,y:f.y};
+        if(f.pose==='wander'||f.pose==='sniff'){
+          if(f.habitGoalPose!==f.pose){
+            const yaw=Number.isFinite(h.angle)?h.angle:0, offset=yaw+f.style.offset*.38+(f.style.side>0?1.2:-1.2);
+            const q=polar(f,offset,f.pose==='wander'?32+f.style.curiosity:18);
+            f.habitGoal=dist(q,h)<105&&!crowd(heroes,h,q.x,q.y,28)&&clear(f,q,h)?q:{x:f.x,y:f.y};
+            f.habitGoalPose=f.pose;
+          }
+          return f.habitGoal;
+        }
+      }
+      f.habitGoalPose=null;
       const wish=anchor(h,f,f.state,now),sameSide=clear(h,wish,h);
       if(sameSide&&!crowd(heroes,h,wish.x,wish.y,24))return wish;
       const yaw=Number.isFinite(h.angle)?h.angle:0,p=f.style;
@@ -157,7 +170,7 @@
       }
       f.terminal=terminal;
       alterState(f,state,dt);
-      if(terminal){f.goal=null;f.moving=false;f.speed=0;f.gait='idle';return;}
+      if(terminal){f.goal=null;f.moving=false;f.speed=0;f.gait='idle';getPose()?.advance(f,h,dt,now);return;}
       if(!f.goal||now>=f.nextDecision){
         f.goal=pickGoal(f,h,heroes);f.nextDecision=now+.125+f.style.offset*.009;
       }
@@ -192,6 +205,7 @@
       f.speed+=(speed-f.speed)*Math.min(1,dt*16);f.moving=advanced>.022;
       f.gait=f.moving?(f.speed>151?'run':'walk'):'idle';
       f.phase=(f.phase+advanced/(f.gait==='run'?39:27))%1;
+      getPose()?.advance(f,h,dt,now);
     }
     return {
       foxes,

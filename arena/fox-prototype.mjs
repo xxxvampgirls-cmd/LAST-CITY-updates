@@ -41,11 +41,11 @@ export async function loadAnimatedFox(B,scene,{lod1=false}={}){
  for(const g of groups)for(const {target} of g.targetedAnimations)
    if(target?.rotationQuaternion)poseTargets.set(target.name,target);
  const layers=[['Head','headPitch','headYaw','headRoll'],['Spine','torsoPitch',null,'torsoRoll'],
-   ['Tail_1','tailPitch','tailYaw'],['Ear_L',null,null,'earL'],['Ear_R',null,null,'earR'],
+   ['Tail_1','tailPitch','tailYaw'],['Jaw','jaw'],['Ear_L',null,null,'earL'],['Ear_R',null,null,'earR'],
    ['FrontUpperLeg_L','pawL'],['FrontUpperLeg_R','pawR'],['BackUpperLeg_L','hindL'],['BackUpperLeg_R','hindR']]
    .flatMap(([name,x,y,z])=>{const target=poseTargets.get(name);return target?[{target,x,y,z,base:new B.Quaternion(),delta:new B.Quaternion(),dirty:false}]:[]});
  function clearPose(){for(const l of layers)if(l.dirty){l.target.rotationQuaternion.copyFrom(l.base);l.dirty=false}}
- function extraPose(p){
+ function extraPose(p,grounded){
    if(!p)return;
    for(const l of layers){
      const x=p[l.x]||0,y=p[l.y]||0,z=p[l.z]||0;if(!x&&!y&&!z)continue;
@@ -53,11 +53,12 @@ export async function loadAnimatedFox(B,scene,{lod1=false}={}){
      B.Quaternion.RotationYawPitchRollToRef(y,x,z,l.delta);
      l.base.multiplyToRef(l.delta,l.target.rotationQuaternion);l.dirty=true;
    }
-   if(p.bodyY)root.position.y+=p.bodyY*20;
+   if(p.bodyY>0&&!grounded)root.position.y+=p.bodyY*20;
  }
  const clips=new Map(groups.map(g=>[g.name.toLowerCase(),g]));
  const contact=bindFeet(B,scene,root,a.skeletons[0],'fox');
- let fade,changed=0,prev,yaw,lastX,lastY,gait=0;
+ const blendNodes=Array.from(poseTargets.values(),target=>({target,quaternion:new B.Quaternion(),position:new B.Vector3()}));
+ let changed=0,prev,yaw,lastX,lastY,gait=0,transition=false;
  return {root,clips,setVariant,get action(){return active?.name},update(p,t,height){
    clearPose();
    const dt=Math.max(0,Math.min(.12,t-(prev??t)));prev=t;
@@ -65,18 +66,18 @@ export async function loadAnimatedFox(B,scene,{lod1=false}={}){
    const angle=Math.PI/2-(p.angle||0);yaw??=angle;
    yaw+=Math.atan2(Math.sin(angle-yaw),Math.cos(angle-yaw))*(1-Math.exp(-dt*15));
    root.rotation.y=yaw;root.scaling.setAll(base*(p.scale||1));
-   const rest={combat:'assist',victory:'jump',look:'idle_alt',sit:'sit',sniff:'eat',sleep:'sleep',guard:'assist',rebound:'jump'};
+   const rest={combat:'assist',victory:'jump',look:'idle_alt',sit:'sit',sniff:'eat',sleep:'sleep',guard:'assist',rebound:'jump',sleep:'sleep',eat:'eat',assist:'assist',jump:'jump'};
    const distance=Math.hypot(p.x-(lastX??p.x),p.y-(lastY??p.y));
    lastX=p.x;lastY=p.y;
    const key=p.testClip||(p.state==='rebound'?'jump':p.attack?'attack':p.summon?'jump':p.speed>3?(p.speed>(active===run?67:84)?'run':'walk'):rest[p.state]||'idle');
    const g=clips.get(key)||idle;
    if(g!==active){
-     fade?.stop();fade=active;active=g;changed=t;
-     g.start(!['attack','jump','hit','death'].includes(key),1,g.from,g.to);g.pause()
+     transition=!!active;
+     if(transition)for(const n of blendNodes){n.quaternion.copyFrom(n.target.rotationQuaternion);n.position.copyFrom(n.target.position);}
+     active?.stop();active=g;changed=t;
+     g.start(!['attack','jump','hit','death'].includes(key),1,g.from,g.to);g.pause();
    }
-   const w=Math.min(1,Math.max(0,(t-changed)/.14));
-   if(fade){fade.setWeightForAllAnimatables(1-w);if(w>=1){fade.stop();fade=null}}
-   g.setWeightForAllAnimatables(fade?w:1);
+   const alpha=Math.min(1,Math.max(0,(t-changed)/.16));
    const duration=(g.to-g.from)/g.targetedAnimations[0].animation.framePerSecond;
    const rate=g===walk||g===run?Math.max(.55,Math.min(1.8,p.speed/((g===run?165:76)*(p.scale||1)))):1;
    if(t===changed)g.elapsed=0;else g.elapsed=(g.elapsed||0)+dt*rate;
@@ -86,6 +87,14 @@ export async function loadAnimatedFox(B,scene,{lod1=false}={}){
    if(contact)Object.assign(contact,{on:locomotion,phase:gait,stride,run:g===run,height});
    const phase=locomotion?gait:g.elapsed/(key==='attack'?.64:key==='jump'?.68:duration);
    g.goToFrame(g.from+(g.to-g.from)*(g.loopAnimation?phase%1:Math.min(1,phase)));
-   extraPose(p.extraPose);
- },hide(){clearPose();root.setEnabled(false);active?.stop();fade?.stop();active=fade=null;prev=yaw=lastX=lastY=undefined;gait=0},dispose(){a.dispose();root.dispose()}};
+   if(transition&&alpha<1){
+    const w=alpha*alpha*(3-2*alpha);
+    for(const n of blendNodes){
+     B.Quaternion.SlerpToRef(n.quaternion,n.target.rotationQuaternion,w,n.target.rotationQuaternion);
+     B.Vector3.LerpToRef(n.position,n.target.position,w,n.target.position);
+    }
+   }else transition=false;
+   extraPose(p.extraPose,key!=='idle'&&key!=='idle_alt');
+
+ },hide(){clearPose();root.setEnabled(false);active?.stop();active=null;transition=false;prev=yaw=lastX=lastY=undefined;gait=0},dispose(){a.dispose();root.dispose()}};
 }
