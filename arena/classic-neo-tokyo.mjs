@@ -10,6 +10,16 @@ export function neoCoverage(w,p,mode){
  const d=Math.hypot(p.x-w.size/2,p.y-w.size/2);
  return Math.max(0,Math.min(1,(550-d)/140));
 }
+export const neoPad=(w,z,mode)=>neoCoverage(w,z,mode)>.31;
+export function neoStationSites(w){
+ const center=w.size/2,res=new Set();
+ const pool=(w.rocks??[]).filter(z=>z.x+z.y<=w.size&&Math.hypot(z.x-center,z.y-center)<405);
+ pool.sort((a,b)=>Math.hypot(a.x-center,a.y-center)-Math.hypot(b.x-center,b.y-center));
+ const z=pool[0];if(!z)return res;
+ const twin=w.rocks.find(q=>q!==z&&q.r===z.r&&Math.hypot(q.x+z.x-w.size,q.y+z.y-w.size)<.1);
+ if(twin){res.add(z);res.add(twin)}
+ return res;
+}
 const C={foot:'#293b50',stucco:'#a4bac6',steel:'#587c97',roof:'#263c53',
   window:'#577c8f',teal:'#57e7ff',brass:'#bc9456',red:'#d477a6',garden:'#527c80'};
 export function neoSite(w,z){
@@ -24,7 +34,22 @@ export function neoTransit(kind,tone='teal'){
  part('box',C.steel,0,0,.14,1.20,1.08,.08);
  const slab=(h,w,d,c=C.roof)=>part('box',c,0,0,h,w,d,.07);
  const eaves=(h,sz,w,d)=>part('roof',roofTone,0,0,h,w,d,sz);
- if(kind==='market'){
+ if(kind==='station'){
+  part('box','#b0a999',0,0,.25,1.20,.96,.19);
+  for(const x of [-.39,.39])for(const y of [-.33,.33]){
+    part('box','#4a5766',x,y,.98,.16,.14,1.48);
+    part('box',lights,x,y,.77,.17,.15,.23);
+    part('box',C.brass,x,y,1.55,.22,.19,.11);
+  }
+  part('box',C.stucco,0,.29,.86,.60,.15,1.03);
+  part('box',C.window,0,.20,.94,.38,.04,.48);
+  part('box',C.foot,0,-.40,1.48,1.02,.12,.17);
+  part('box',lights,0,-.468,1.52,.61,.032,.057);
+  slab(1.76,1.21,1.00,roofTone);
+  eaves(1.99,.49,.82,.70);
+  part('box',C.brass,0,0,2.29,.54,.08,.10);
+  part('pillar',C.steel,0,0,2.44,.068,.068,.28);
+ }else if(kind==='market'){
   part('box','#b6a897',0,0,.57,1.03,.82,.86);
   for(const s of [-1,1])for(const v of [-1,1]){
    part('box',C.foot,s*.49,v*.38,.57,.055,.065,.89);
@@ -81,14 +106,6 @@ export function neoTransit(kind,tone='teal'){
  }
  return a;
 }
-// Marks tactical cover without making a visually solid wall.
-export function neoCover(seed,tone='teal'){
- const a=[],c=tone==='amber'?C.red:C.teal,v=seed%2?.16:-.16;
- a.push(['box',C.foot,0,0,.034,1.18,.68,.069],['box',C.steel,0,0,.071,1.05,.56,.034]);
- for(let i=-3;i<=3;i++)a.push(['box',C.foot,i*.131,v,.091,.078,.2,.008]);
- for(const s of [-1,1])a.push(['box',c,s*.40,-v,.09,.18,.025,.008]);
- return a;
-}
 // The urban treatment is painted once into the existing atlas. A feathered
 // mask lets the verified central pilot blend into unmodified districts.
 export function paintNeoCrossing(g,w,mode){
@@ -134,6 +151,18 @@ export function paintNeoCrossing(g,w,mode){
     h.fillStyle='#80948e';for(let k=0;k<6;k++)h.fillRect(x-w0/3+(k*13%w0*.7),y-d0/3+(k*5%d0*.65),3,3);}
  }
  for(const z of w.rocks)junction(z);
+ for(let i=0;i<10;i++){
+   const a=i*TAU/10+.2,dist=244+(i%3)*44,x=center+Math.cos(a)*dist,y=center+Math.sin(a)*dist;
+   if(Math.min(...lines.map(p=>pathDistance(x,y,p)-(w.paths.includes(p)?90:43)))<40)continue;
+   h.save();h.translate(x,y);h.rotate(-Math.PI/4);const warm=i%2===0;
+   h.fillStyle=warm?'#988a7855':'#81949c72';h.fillRect(-36,-28,72,56);
+   h.strokeStyle=warm?'#bca98c70':'#9ca9a67b';h.lineWidth=1.8;h.strokeRect(-35,-27,70,54);
+   for(let row=-2;row<=2;row++){
+    h.strokeStyle='#4c5b6575';h.lineWidth=.7;h.beginPath();h.moveTo(-34,9.8*row);h.lineTo(34,9.8*row);h.stroke();
+    for(let j=-1;j<=1;j++){const u=j*19+(row%2)*8;h.beginPath();h.moveTo(u,row*9.8);h.lineTo(u,(row+1)*9.8);h.stroke();}
+   }
+   h.restore();
+ }
  for(let i=0;i<span*span/210;i++){
    const x=origin+((i*7519+81)%130127)/130127*span,y=origin+((i*15451+163)%121623)/121623*span;
    h.fillStyle=i%3===0?'#c3b8a62a':'#23384628';h.fillRect(x,y,i%7===0?2.2:1.15,i%7===0?2.15:1.12);
@@ -159,6 +188,39 @@ export function paintNeoCrossing(g,w,mode){
     for(let x=36;x<len-28;x+=64){const X=a.x+dx/len*x,Y=a.y+dy/len*x;if(!lines.some(q=>q!==p&&pathDistance(X,Y,q)<(w.paths.includes(q)?68:31)))h.fillRect(x,-.8,22,1.6);}
     h.restore();
    }
+ }
+
+
+ for(const z of w.bush){
+  if(neoCoverage(w,z,mode)<=.34)continue;
+  const info=neoSite(w,z);h.save();h.translate(z.x,z.y);h.rotate(info.rot);
+  h.fillStyle='#354b60';h.fillRect(-z.r*.47,-z.r*.25,z.r*.94,z.r*.50);
+  h.fillStyle='#597176';h.fillRect(-z.r*.42,-z.r*.19,z.r*.84,z.r*.38);
+  h.fillStyle=info.tone==='teal'?'#91b4ad':'#ba908d';
+  for(const edge of [-1,1])h.fillRect(edge*z.r*.32-3,-z.r*.25,6,1.8);
+  h.fillStyle='#91a398';
+  for(let i=0;i<8;i++){
+    const x=(((i*37)%105)/105-.5)*z.r*.71,y=(((i*67)%109)/109-.5)*z.r*.29;
+    h.beginPath();h.ellipse(x,y,2.1,1.1,(i+1)*.8,0,TAU);h.fill();
+  }
+  h.restore();
+ }
+ // The physical camp remains at the old coordinates. Its lower foundation is
+ // part of the atlas, so the game timer and real camp geometry stay visible.
+ for(const z of w.camps.concat(w.bosses)){
+  if(!neoPad(w,z,mode))continue;
+  const major=z.kind!=='camp',r=major?97:55, o=Math.atan2(center-z.y,center-z.x);
+  const fill=(radius,color)=>{h.beginPath();for(let i=0;i<8;i++){const a=i*TAU/8+TAU/16;
+   const x=Math.cos(a)*radius,y=Math.sin(a)*radius;i?h.lineTo(x,y):h.moveTo(x,y)}
+   h.closePath();h.fillStyle=color;h.fill();};
+  h.save();h.translate(z.x,z.y);h.rotate(o);
+  fill(r+8,'#384653');fill(r+3,major?'#98918c':'#7c8992');fill(r-3,'#575d6b');
+  h.strokeStyle=major?(z.kind==='lord'?'#af9da6':'#8fa9ad'):'#aeb6ab';h.lineWidth=2.2;
+  h.beginPath();h.arc(0,0,r-11,-Math.PI*.76,Math.PI*.76);h.stroke();
+  for(const side of [-1,1])for(let i=0;i<6;i++){
+   h.fillStyle=i%3?'#c2b29b':'#849d9b';h.fillRect(-r*.53+i*r*.20,side*r*.76,6.5,2.4);
+  }
+  h.restore();
  }
  // Station mark shares the actual lane center; no object or trigger is added.
  const c=w.paths[1]?.[2]??{x:center,y:center};

@@ -98,6 +98,24 @@ const server=http.createServer((req,res)=>{
      }
     }
     result.cyberwolfFoundries=foundries.size;
+    reset(1);
+    const {neoMode,neoCoverage,neoPad}=await import('/classic-neo-tokyo.mjs');
+    const neo=worldForRender(), district=neoMode(neo,new URLSearchParams());
+    fail(district==='pilot','Neo Tokyo central district must be enabled on map one');
+    fail(neoCoverage(neo,{x:1000,y:1000},district)===1&&neoCoverage(neo,{x:200,y:1800},district)===0,'pilot scope');
+    const goals=[...towers,...bases,...camps,...bosses];
+    for(const side of [0,1]){
+     const start=paths[1][side?paths[1].length-2:1];
+     for(const goal of goals){
+      const p=nearestFree(goal.home??goal,19);
+      const route=findRoute(start,p),end=route.at(-1);
+      fail(end&&D(end,p)<32||(D(start,p)<15&&free(start.x,start.y,10)),'Neo route not found '+goal.kind+' '+side);
+     }
+    }
+    fail(bosses.filter(z=>neoPad(neo,z,district)).length===2,'both central platforms should receive the district palette');
+    result.neoTokyo={overview:goals.length,approachCount:goals.length*2};
+    reset(0);
+
 
 
 

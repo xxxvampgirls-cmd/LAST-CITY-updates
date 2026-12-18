@@ -1,4 +1,4 @@
-import {neoCoverage,neoSite,neoTransit,neoCover} from './classic-neo-tokyo.mjs?v=1';
+import {neoCoverage,neoSite,neoTransit,neoStationSites} from './classic-neo-tokyo.mjs?v=3';
 // Original LAST CITY environment kit. All large props stay within the simulation's rock sites.
 import * as T from './vendor/three.module.js';
 const TAU=Math.PI*2;
@@ -22,6 +22,25 @@ export function createWorldArt(w,surface,mobile=false,neo='off'){
  function reactorBody(){let g=new T.LatheGeometry([new T.Vector2(0,-.5),new T.Vector2(.38,-.5),new T.Vector2(.49,-.38),new T.Vector2(.49,-.22),new T.Vector2(.40,-.16),new T.Vector2(.40,.26),new T.Vector2(.48,.32),new T.Vector2(.43,.45),new T.Vector2(.31,.5),new T.Vector2(0,.5)],mobile?12:20);g.rotateX(Math.PI/2);return g}
  const root=new T.Group(),geos={box:new T.BoxGeometry(1,1,1),panel:bevelPanel(),reactor:reactorBody(),pipe:new T.CylinderGeometry(.5,.5,1,mobile?8:12),ball:new T.IcosahedronGeometry(1,mobile?1:2),canopy:leafCluster(),rock:new T.IcosahedronGeometry(1,1),leaf:new T.IcosahedronGeometry(1,0),crystal:new T.OctahedronGeometry(1,0),tile:new T.BoxGeometry(1,1,1),pillar:new T.CylinderGeometry(.42,.5,1,8),cone:new T.CylinderGeometry(.05,.5,1,8),roof:illustratedRoof(),ring:new T.TorusGeometry(1,.045,4,20)};
  const mats=new Map(),batches=new Map(),q=new T.Quaternion(),o=new T.Object3D(),random=rng(14271+w.index);
+ const neoSectors=new Map(), stations=neo==='off'?new Set():neoStationSites(w), worldPos=new T.Vector3(), worldN=new T.Vector3(), normMatrix=new T.Matrix3();
+ function neoPlace(z,type,col,dx,dy,alt,sx,sy,sz,rot){
+  const geo=geos[type], p=geo.getAttribute('position'),n=geo.getAttribute('normal');
+  const key=neo==='pilot'?0:(z.x>w.size/2?1:0)+(z.y>w.size/2?2:0);
+  if(!neoSectors.has(key))neoSectors.set(key,{positions:[],normals:[],colors:[],indices:[]});
+  const target=neoSectors.get(key),point=local(z,dx,dy,rot), v0=target.positions.length/3;
+  o.position.set(point.x,-point.y,alt);o.scale.set(sx,sy,sz);o.rotation.set(0,0,-rot);o.updateMatrix();
+  normMatrix.getNormalMatrix(o.matrix);
+  const rgb=parseInt(col.slice(1),16),rgbA=[(rgb>>16)/255,((rgb>>8)&255)/255,(rgb&255)/255,1];
+  for(let i=0;i<p.count;i++){
+   worldPos.fromBufferAttribute(p,i).applyMatrix4(o.matrix);
+   worldN.fromBufferAttribute(n,i).applyMatrix3(normMatrix).normalize();
+   target.positions.push(worldPos.x,worldPos.z,-worldPos.y);
+   target.normals.push(worldN.x,worldN.z,-worldN.y);target.colors.push(...rgbA);
+  }
+  if(geo.index){for(let i=0;i<geo.index.count;i++)target.indices.push(v0+geo.index.getX(i));}
+  else for(let i=0;i<p.count;i++)target.indices.push(v0+i);
+ }
+
  for(let g of [geos.pillar,geos.cone,geos.pipe])g.rotateX(Math.PI/2);
  function put(type,col,x,y,z,sx,sy,sz,rot=0,quat=null){
   const key=type+'|'+col;let b=batches.get(key);if(!b){b={geo:geos[type],col,transforms:[]};batches.set(key,b)}
@@ -109,17 +128,17 @@ export function createWorldArt(w,surface,mobile=false,neo='off'){
  at(z,'pillar',palette.dark,0,0,h*1.20,r*.15,r*.15,r*.37,t);at(z,'crystal',palette.blue,0,0,h*1.36,r*.12,r*.12,r*.19,t);if(ruined){for(let j=0;j<7;j++){let a=j*2.4;at(z,'leaf',j%2?palette.leaf:palette.leaf3,Math.cos(a)*r*.43,Math.sin(a)*r*.43,r*(.23+(j%3)*.28),r*.3,r*.22,r*.24,t+a)}}
  }
  function keep(z,k){let r=z.r,t=k*.618;at(z,'box',palette.stone,0,0,r*.12,r*1.35,r*1.25,r*.24,t);at(z,'box',palette.limestone,0,0,r*.75,r*.92,r*.86,r*1.25,t);at(z,'box',palette.edge,0,0,r*1.4,r*1.12,r*1.05,r*.15,t);for(let a of [-1,1])for(let b of [-1,1]){at(z,'pillar',palette.stone,a*r*.43,b*r*.40,r*.86,r*.32,r*.32,r*1.7,t);at(z,'cone',palette.roof,a*r*.43,b*r*.40,r*1.92,r*.40,r*.40,r*.48,t)}for(let j=-1;j<=1;j++){at(z,'box',palette.edge,j*r*.35,-r*.48,r*1.55,r*.17,r*.18,r*.22,t);at(z,'box',palette.dark,j*r*.28,-r*.44,r*.94,r*.09,2,r*.27,t)}at(z,'box',palette.dark,0,-r*.44,r*.29,r*.25,2,r*.48,t)}
- function neoPieces(z,cover=false){
-   const {rot,scale,tone,kind}=neoSite(w,z), pieces=cover?neoCover(Math.round(z.x+z.y),tone):neoTransit(kind,tone);
-   const near=Math.min(...w.paths.map(path=>pathDist(z,path))),limit=cover?z.r:Math.min(near<87?31:42,z.r);
-   for(const [type,c,x,y,alt,sx,sy,sz] of pieces)at(z,type,c,x*z.r*scale,y*z.r*scale,alt*limit,sx*z.r*scale,sy*z.r*scale,sz*limit,rot);
+ function neoPieces(z){
+   const {rot,scale,tone,kind}=neoSite(w,z), pieces=neoTransit(stations.has(z)?'station':kind,tone);
+   const near=Math.min(...w.paths.map(path=>pathDist(z,path))),limit=Math.min(near<87?31:42,z.r);
+   for(const [type,c,x,y,alt,sx,sy,sz] of pieces)neoPlace(z,type,c,x*z.r*scale,y*z.r*scale,alt*limit,sx*z.r*scale,sy*z.r*scale,sz*limit,rot);
  }
  for(let z of w.rocks){if(neoCoverage(w,z,neo)>.34){neoPieces(z);continue}let k=Math.abs(Math.round(z.x+z.y));if(w.index===0){if(k%5<3)tree(z,k);else if(k%11===0)keep(z,k);else shrine(z,k)}else if(w.index===3){k%3===0?tree(z,k):tech(z,k)}else if(w.index===4){k%4===0?tree(z,k):tech(z,k)}else tech(z,k)}
  function cover(z,k){let r=z.r,rot=k*.618;
  if(w.index===3){for(let i=0;i<11;i++){let a=i*2.39996,d=r*.66*Math.sqrt((i+.5)/11),x=z.x+Math.cos(a)*d,y=z.y+Math.sin(a)*d,h=8+random()*17;put('rock','#b6ced6',x,y,h*.3,r*.25,r*.22,h*.65,a);put('cone',i%3?'#a9dce5':'#628da7',x,y,h*.72,r*.18,r*.15,h*1.45,a);if(i%3===0)put('rock','#edf4f6',x-2,y-1,h*.55,r*.19,r*.16,h*.35,a)}return true}
  if(w.index===2||w.index===1){let c=w.index===2?'#d4a15a':'#65c6d6',metal=w.index===2?'#77868e':'#648799';for(let i=0;i<3;i++){let a=rot+i*TAU/3,d=r*.39,x=z.x+Math.cos(a)*d,y=z.y+Math.sin(a)*d,h=r*(.23+i*.04);put('panel',palette.dark,x,y,h*.4,r*.65,r*.38,h*.8,a);put('panel',metal,x,y,h*.85,r*.60,r*.35,h*.26,a);for(let j=-2;j<=2;j++){let off=j*r*.095;put('panel',palette.dark,x+Math.cos(a)*off,y+Math.sin(a)*off,h,r*.045,r*.27,1.1,a)}put('panel',c,x+Math.cos(a+Math.PI/2)*r*.12,y+Math.sin(a+Math.PI/2)*r*.12,h+.65,r*.42,r*.025,1,a);for(let side of [-1,1])put('panel',palette.edge,x+Math.cos(a)*r*.27*side,y+Math.sin(a)*r*.27*side,h*.65,r*.08,r*.39,h*.6,a)}return true}
  return false}
- for(let z of w.bush){if(neoCoverage(w,z,neo)>.34){neoPieces(z,true);continue}if(cover(z,Math.round(z.x+z.y)))continue;garden(z,Math.round(z.x+z.y));for(let i=0;i<(mobile?12:19);i++){let a=i*2.39996,d=z.r*.69*Math.sqrt((i+.5)/(mobile?12:19)),x=z.x+Math.cos(a)*d,y=z.y+Math.sin(a)*d;put('leaf',[palette.leaf3,palette.leaf,palette.leaf2][i%3],x,y,7+random()*7,z.r*.29,z.r*.19,10+random()*9,a);if(w.index===0&&i%4===0)put('leaf',palette.pink,x,y,18,z.r*.13,z.r*.10,4,a);put('leaf',[palette.leaf,palette.leaf2,palette.leaf3][i%3],x+2,y-3,14+random()*6,z.r*.21,z.r*.10,z.r*.12,a)}}
+ for(let z of w.bush){if(neoCoverage(w,z,neo)>.34)continue;if(cover(z,Math.round(z.x+z.y)))continue;garden(z,Math.round(z.x+z.y));for(let i=0;i<(mobile?12:19);i++){let a=i*2.39996,d=z.r*.69*Math.sqrt((i+.5)/(mobile?12:19)),x=z.x+Math.cos(a)*d,y=z.y+Math.sin(a)*d;put('leaf',[palette.leaf3,palette.leaf,palette.leaf2][i%3],x,y,7+random()*7,z.r*.29,z.r*.19,10+random()*9,a);if(w.index===0&&i%4===0)put('leaf',palette.pink,x,y,18,z.r*.13,z.r*.10,4,a);put('leaf',[palette.leaf,palette.leaf2,palette.leaf3][i%3],x+2,y-3,14+random()*6,z.r*.21,z.r*.10,z.r*.12,a)}}
  // Distinct objective scenery, low ornaments stay inside existing objective pads.
  for(let z of w.camps.concat(w.bosses)){let big=z.kind!=='camp',rr=big?83:46,c=z.kind==='lord'?'#b799e8':z.kind==='guardian'?'#99d8d7':z.type==='red'?'#d98765':z.type==='blue'?'#73bcd9':'#d3ba78';for(let j=0;j<(big?12:6);j++){let a=j*TAU/(big?12:6),x=z.x+Math.cos(a)*rr,y=z.y+Math.sin(a)*rr;put('box',palette.dark,x,y,2.5,9,6,5,a);put('box',c,x,y,5.2,6,3,1.2,a);if(big&&j%3===0)put('crystal',c,x,y,11,3,3,6,a)}}
  // Gateways outside the battlefield give the whole map a coherent silhouette, not isolated floating objects.
@@ -136,5 +155,6 @@ export function createWorldArt(w,surface,mobile=false,neo='off'){
  const all=w.paths.concat(w.cross),objectives=w.bases.concat(w.camps,w.bosses);
  for(let p of w.paths){for(let i=1;i<p.length;i++){let a=p[i-1],b=p[i],dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(!L)continue;for(let d=76;d<L-76;d+=125){for(let sign of [-1,1]){let x=a.x+dx*d/L-dy/L*91*sign,y=a.y+dy*d/L+dx/L*91*sign;let pt={x,y};if(x<30||y<30||x>S-30||y>S-30||all.some(l=>pathDist(pt,l)<(w.paths.includes(l)?82:43))||w.rocks.some(z=>Math.hypot(x-z.x,y-z.y)<z.r+15)||w.bush.some(z=>Math.hypot(x-z.x,y-z.y)<z.r+10)||objectives.some(z=>Math.hypot(x-z.x,y-z.y)<110))continue;put('box',palette.limestone,x,y,.65,18,8,1.3,Math.atan2(dy,dx));put('box',palette.gold,x,y,1.4,11,3,1.2,Math.atan2(dy,dx))}}}}
  for(let b of batches.values()){let m=mats.get(b.col);if(!m){m=surface?surface.material([palette.wood,palette.trunk].includes(b.col)?'wood': [palette.gold,palette.blue,palette.roof,palette.roofLight].includes(b.col)?'metal':'stone',{color:b.col}):new T.MeshLambertMaterial({color:b.col});mats.set(b.col,m)}let mesh=new T.InstancedMesh(b.geo,m,b.transforms.length);mesh.userData.surfaceKind=[palette.wood,palette.trunk].includes(b.col)?'wood':[palette.leaf,palette.leaf2,palette.leaf3,palette.pink,palette.pink2,palette.pink3].includes(b.col)?'foliage':b.col===palette.blue?'energy':w.index===3&&['#b6ced6','#a9dce5','#628da7','#edf4f6','#b5e9ed','#6caccb'].includes(b.col)?'ice':[palette.gold,palette.roof,palette.roofLight,palette.dark,'#77868e','#648799'].includes(b.col)?'metal':'stone';for(let i=0;i<b.transforms.length;i++)mesh.setMatrixAt(i,b.transforms[i]);mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.castShadow=!mobile;mesh.receiveShadow=!mobile;root.add(mesh)}
+ root.userData.neoSectors=[...neoSectors.values()];
  root.userData.dispose=()=>{for(let g of Object.values(geos))g.dispose();for(let m of mats.values())m.dispose();for(let o of root.children)o.dispose?.()};return root
 }

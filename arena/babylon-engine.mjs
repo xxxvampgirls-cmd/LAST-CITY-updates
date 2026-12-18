@@ -1,4 +1,4 @@
-import {neoMode} from './classic-neo-tokyo.mjs?v=1';
+import {neoMode,neoPad} from './classic-neo-tokyo.mjs?v=3';
 import {foundryOn} from './classic-cyberwolf-foundry.mjs?v=1';
 import {scarabRuinsOn} from './classic-scarab-ruins.mjs?v=1';
 import {sanctuaryOn} from './classic-lord-sanctuary.mjs?v=1';
@@ -25,9 +25,9 @@ import {makeStudioMaterials} from './studio-materials.mjs?v=91';
 import {makeRoninPrototype} from './ronin-prototype.mjs?v=101';
 import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=fox-shapes-2';
 import {makeHeroRig} from './hero-rig.mjs?v=living1';
-import {terrainCanvas} from './terrain-canvas.mjs?v=neo1';
-import {preparedTerrain} from './asset-cache.mjs?v=neo1';
-import {createWorldArt} from './world-art.mjs?v=neo1';
+import {terrainCanvas} from './terrain-canvas.mjs?v=neo3';
+import {preparedTerrain} from './asset-cache.mjs?v=neo3';
+import {createWorldArt} from './world-art.mjs?v=neo3';
 // The simulation retains its existing world coordinates. Babylon is the actual renderer;
 // the old environment kit supplies CPU-side mesh and instance data during migration.
 function create(canvas,providedEngine=null){
@@ -393,8 +393,19 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  }window.LCTowerStatus='original '+seen.size;return out}
  function setup(w,readyGround=null){clearWorld();if(!readyGround){worldId=w.id;classic.setup(w);return}const ambient=['#eef2e0','#aacbdf','#ead6b8','#c4e5ff','#dae5ce'][w.index],direct=['#ffe6cb','#cceaff','#ffe0b4','#e1f4ff','#e5ddc0'][w.index];hemi.diffuse=B.Color3.FromHexString(ambient);sun.diffuse=B.Color3.FromHexString(direct);worldId=w.id;let S=w.size,ext=material('exterior',w.index===3?'#8faab0':w.index===2?'#3e4d54':'#506e59',false);mats.push(ext);plane('exterior',-260,260,S+260,-S-260,-5,ext);scene.clearColor=B.Color4.FromColor3(ext.diffuseColor,1);
   let ground=readyGround||terrainCanvas(w,neoMode(w,settings)),tx=new B.DynamicTexture('painted-terrain',{width:ground.width,height:ground.height},scene,true,B.Texture.TRILINEAR_SAMPLINGMODE);tx.getContext().drawImage(ground,0,0);tx.update(false);tx.anisotropicFilteringLevel=4;textures.push(tx);let gm=material('terrain','#ffffff',!!shadowGen);gm.emissiveColor=B.Color3.Black();if(shadowGen){gm.diffuseTexture=tx;gm.specularColor=B.Color3.Black()}else{gm.emissiveTexture=tx;gm.diffuseColor=B.Color3.Black()}mats.push(gm);let land=plane('terrain',0,0,S,-S,0,gm);land.receiveShadows=!!shadowGen;makeWater(ground.lcWater||[]);
+  const district=neoMode(w,settings);
+  if(district!=='off')w.neoPad=z=>neoPad(w,z,district);
   staticRaw(w.geometry);
-  let art=createWorldArt(sceneryWorld(w),null,mobile,neoMode(w,settings));try{for(let source of art.children){let geo=source.geometry,mesh=new B.Mesh('world-instance-batch',scene),vd=new B.VertexData(),p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;vd.positions=axes(p.array);if(n)vd.normals=axes(n.array);if(uv)vd.uvs=Float32Array.from(uv.array);if(paint&&vd.normals)vd.colors=paint.shade(vd.normals,vd.positions);vd.indices=geo.index?Uint32Array.from(geo.index.array):Uint32Array.from({length:p.count},(_,i)=>i);vd.applyToMesh(mesh);let hex='#'+source.material.color.getHexString(),kind=source.userData.surfaceKind||'stone',key=studio||paint?hex+':'+kind:hex,m=materialsByColor.get(key);if(!m){if(paint)m=paint.material('paint-'+key,hex,kind);else if(studio)m=studio.material('studio-'+key,hex,kind);else if(high&&B.PBRMetallicRoughnessMaterial){m=new B.PBRMetallicRoughnessMaterial('world-pbr-'+hex,scene);m.baseColor=color(hex);m.metallic=0.04;m.roughness=.88;m.backFaceCulling=false}else{m=material('world-art',hex);m.specularColor=kind==='metal'?new B.Color3(.23,.26,.28):new B.Color3(.04,.04,.04);if(kind==='metal')m.specularPower=55;if(kind==='energy')m.emissiveColor=color(hex).scale(.18)}materialsByColor.set(key,m);mats.push(m)}mesh.material=m;mesh.isPickable=false;mesh.useVertexColors=!!paint;if(paint&&settings.get('ink')==='all')paint.outline(mesh,.018);let matricesAll=matrices(source.instanceMatrix.array,source.count);// Independent mesh per batch, no cloned thin-instance state or stale bounds.
+  let art=createWorldArt(sceneryWorld(w),null,mobile,neoMode(w,settings));try{
+   const sectors=art.userData.neoSectors||[];
+   if(sectors.length){
+    const mat=material('neo-district-pigment','#efeff0');mat.specularColor=new B.Color3(.035,.038,.045);mat.emissiveColor=new B.Color3(.085,.090,.097);mats.push(mat);
+    for(const [index,sector] of sectors.entries()){
+     const m=new B.Mesh('neo-district-sector-'+index,scene),data=new B.VertexData();
+     Object.assign(data,sector);data.applyToMesh(m,false);m.material=mat;m.isPickable=false;m.useVertexColors=true;m.receiveShadows=!!shadowGen;m.freezeWorldMatrix();objects.push(m);worldBatches++;
+    }
+   }
+   for(let source of art.children){let geo=source.geometry,mesh=new B.Mesh('world-instance-batch',scene),vd=new B.VertexData(),p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;vd.positions=axes(p.array);if(n)vd.normals=axes(n.array);if(uv)vd.uvs=Float32Array.from(uv.array);if(paint&&vd.normals)vd.colors=paint.shade(vd.normals,vd.positions);vd.indices=geo.index?Uint32Array.from(geo.index.array):Uint32Array.from({length:p.count},(_,i)=>i);vd.applyToMesh(mesh);let hex='#'+source.material.color.getHexString(),kind=source.userData.surfaceKind||'stone',key=studio||paint?hex+':'+kind:hex,m=materialsByColor.get(key);if(!m){if(paint)m=paint.material('paint-'+key,hex,kind);else if(studio)m=studio.material('studio-'+key,hex,kind);else if(high&&B.PBRMetallicRoughnessMaterial){m=new B.PBRMetallicRoughnessMaterial('world-pbr-'+hex,scene);m.baseColor=color(hex);m.metallic=0.04;m.roughness=.88;m.backFaceCulling=false}else{m=material('world-art',hex);m.specularColor=kind==='metal'?new B.Color3(.23,.26,.28):new B.Color3(.04,.04,.04);if(kind==='metal')m.specularPower=55;if(kind==='energy')m.emissiveColor=color(hex).scale(.18)}materialsByColor.set(key,m);mats.push(m)}mesh.material=m;mesh.isPickable=false;mesh.useVertexColors=!!paint;if(paint&&settings.get('ink')==='all')paint.outline(mesh,.018);let matricesAll=matrices(source.instanceMatrix.array,source.count);// Independent mesh per batch, no cloned thin-instance state or stale bounds.
  mesh.thinInstanceSetBuffer('matrix',matricesAll,16,true);mesh.thinInstanceRefreshBoundingInfo(true);mesh.alwaysSelectAsActiveMesh=true;mesh.freezeWorldMatrix();objects.push(mesh);worldBatches++;worldInstances+=source.count}}finally{art.userData.dispose()}
  if(shadowGen){for(let m of objects){if(m.name.startsWith('world-')){m.receiveShadows=true;shadowGen.addShadowCaster(m,false)}}for(let rig of heroRigs.values())shadowGen.addShadowCaster(rig.mesh,false)}
  }
