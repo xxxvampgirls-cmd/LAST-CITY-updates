@@ -1,7 +1,7 @@
 """blender -b -t 4 cyberwolf.blend --python audit_cyberwolf.py"""
 import bpy, hashlib, struct, json, math
 from pathlib import Path
-d=Path(__file__).parent
+d=Path(bpy.data.filepath).parent
 raw=(d/'cyberwolf.glb').read_bytes()
 magic,version,total,size,typ=struct.unpack_from('<4sIIII',raw)
 assert (magic,version,total,typ)==(b'glTF',2,len(raw),0x4e4f534a)
@@ -12,7 +12,7 @@ assert set(required)<=anims.keys()
 rig=bpy.data.objects['CyberwolfRig'];mesh=bpy.data.objects['Cyberwolf']
 assert len(mesh.vertex_groups)==24
 assert all(abs(sum(g.weight for g in v.groups)-1.)<1e-6 for v in mesh.data.vertices)
-assert len([g for g in mesh.vertex_groups if any(g.index==w.group for v in mesh.data.vertices for w in v.groups)])>=21 
+assert len([g for g in mesh.vertex_groups if any(g.index==w.group for v in mesh.data.vertices for w in v.groups)])>=21
 scene=bpy.context.scene
 def current(clip,phase):
  a=bpy.data.actions[clip];rig.animation_data.action=a

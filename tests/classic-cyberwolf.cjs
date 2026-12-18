@@ -38,3 +38,11 @@ test('death cancels a lunge, respawn starts a distinct clip; home return heals a
  for(let n=0;n<180;n++)step(z,6+n/60,1/60,[],{walkable:()=>true,clear:()=>true,body:()=>true});
  assert.ok(Math.hypot(z.x-200,z.y-200)<45);assert.ok(z.hp>43);
 });
+test('the warning lane is authoritative, including late dodges before a scheduled hit',()=>{
+ const {laneHit}=require('../arena/classic-cyberwolf.js');
+ const lane={x:200,y:200,angle:0,reach:79,halfWidth:19},h=hero(262,200);
+ assert.ok(laneHit(lane,h));h.y+=21;assert.equal(laneHit(lane,h),false);
+ const z=wolf(),a=hero(264,200);let dodged=false;
+ const ev=run(z,[a],1.7,{before:()=>{if(z.attackTelegraph&&!dodged){a.y+=21;dodged=true;}}});
+ assert.ok(ev.some(x=>x[0]==='warning'));assert.equal(ev.some(x=>x[0]==='hit'),false);
+});

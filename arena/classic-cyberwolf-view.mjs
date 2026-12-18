@@ -92,7 +92,7 @@ export function createCyberwolfView(B,scene,height){
   const q=z.attackTelegraph;
   if(!q||t>=q.until||!z.hp){u.warning.setEnabled(false);return;}
   const p=[],i=[],co=Math.cos(q.angle),si=Math.sin(q.angle),len=q.reach;
-  function vertex(x,y){const a=z.x+x*co-y*si,b=z.y+x*si+y*co;return[a,height(a,b)+.39,b];}
+  function vertex(x,y){const a=q.x+x*co-y*si,b=q.y+x*si+y*co;return[a,height(a,b)+.39,b];}
   function tri(a,b,c){const k=p.length/3;p.push(...vertex(...a),...vertex(...b),...vertex(...c));i.push(k,k+2,k+1);}
   for(const s of [-1,1]){
    const w=q.halfWidth*s;tri([6,w*.48],[len-7,w],[len-4,w*.92]);tri([6,w*.48],[len-4,w*.92],[6,w*.36]);

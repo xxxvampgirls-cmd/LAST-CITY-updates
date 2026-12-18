@@ -8,6 +8,12 @@
  const face=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
  const point=(a,r,angle)=>({x:a.x+Math.cos(angle)*r,y:a.y+Math.sin(angle)*r});
  const live=x=>x&&x.hp>0;
+ function laneHit(lane,h){
+  if(!lane||!live(h))return false;
+  const dx=h.x-lane.x,dy=h.y-lane.y,c=Math.cos(lane.angle),s=Math.sin(lane.angle);
+  const forward=dx*c+dy*s,side=Math.abs(-dx*s+dy*c);
+  return forward>=4&&forward<=lane.reach&&side<=lane.halfWidth;
+ }
  const idle=Object.freeze(['Idle','Sniff','Listen','Scan','Stretch','Yawn','IdleAlert','IdleRelax']);
  function state(z,q,now){
   const w=z.wolf;
@@ -76,8 +82,8 @@
    const d=approach(z,w.aim,p.lungeSpeed,dt,api,true,true);
    const q=w.foe,gap=live(q)?distance(z,q):Infinity;
    const cone=gap<1||Math.abs(normal(face(z,q||z)-w.heading))<.59;
-   if(!w.hit&&age>=.11&&gap<=p.bite&&cone&&api.clear(z,q)){
-    w.hit=true;api.hit?.(q,z);state(z,'Bite',t);return;
+   if(!w.hit&&age>=.11&&gap<=p.bite&&cone&&laneHit(w.lane,q)&&api.clear(z,q)){
+    w.hit=true;api.hit?.(q,z,w.lane);state(z,'Bite',t);return;
    }
    if(age>=p.leap||(!d&&age>.15))state(z,'Recover',t);
    return;
@@ -106,7 +112,7 @@
    const r=distance(z,q);w.heading=face(z,q);
    if(r<=81&&t>=w.notice&&t>=(z.cd||0)&&api.clear(z,q)){
     z.cd=t+1.51;w.aim=point(z,Math.min(49,Math.max(18,r-30)),w.heading);state(z,'Warning',t);
-    z.attackTelegraph={angle:w.heading,started:t,until:t+p.windup,reach:Math.min(r+13,86),halfWidth:19};
+    z.attackTelegraph=w.lane={x:z.x,y:z.y,angle:w.heading,started:t,until:t+p.windup,reach:Math.min(r+13,86),halfWidth:19};
     api.event?.('warning',z);return;
    }
    const close=r<88,strafe=close&&r>41;
@@ -142,6 +148,6 @@
    state(z,idle[(n+w.seed)%idle.length],t);w.napAt=t+2.45+(n%4)*.62;
   } else if(!idle.includes(w.mode))state(z,'Idle',t);
  }
- const api={step,reset,PROFILE};
+ const api={step,reset,laneHit,PROFILE};
  if(typeof module==='object'&&module.exports)module.exports=api;else g.ClassicCyberwolf=Object.freeze(api);
 })(globalThis);

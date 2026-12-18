@@ -614,7 +614,7 @@ function resolveHits(){
  let n=0;dueHits.length=0;
  for(const p of pendingHits)if(p.at<=time)dueHits.push(p);else pendingHits[n++]=p;
  pendingHits.length=n;
- for(const p of dueHits){if(!alive(p.a)||!alive(p.b)||D(p.a,p.b)>p.range||!lineClear(p.a,p.b))continue;hit(p.a,p.b,p.amount);
+ for(const p of dueHits){if(!alive(p.a)||!alive(p.b)||D(p.a,p.b)>p.range||!lineClear(p.a,p.b))continue;if(p.wolfLane&&(!ClassicCyberwolf.laneHit(p.wolfLane,p.b)||crossesWater(p.a,p.b)))continue;hit(p.a,p.b,p.amount);
  if(p.crescent){
   const point={x:p.b.x,y:p.b.y};
   fx.push({a:point,radius:49,col:'#6beaff',life:.32,max:.32});
@@ -778,7 +778,7 @@ const wolfApi={
  clear:(z,h)=>!!h&&!crossesWater(z,h)&&lineClear(z,h),
  body:(x,y,r,z)=>heroes.every(h=>!alive(h)||outsideBody(z,x,y,h,r+heroRadius(h),true)),
  route:(z,home,r)=>findRoute(z,home,r),
- hit:(h,z)=>pendingHits.push({a:z,b:h,at:time+.091,amount:ClassicCyberwolf.PROFILE.damage,range:ClassicCyberwolf.PROFILE.bite+4}),
+ hit:(h,z,wolfLane)=>pendingHits.push({a:z,b:h,at:time+.148,amount:ClassicCyberwolf.PROFILE.damage,range:ClassicCyberwolf.PROFILE.bite+4,wolfLane}),
  event:wolfEvent
 };
 let wolfAudio=null;
