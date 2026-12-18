@@ -1,0 +1,93 @@
+{
+  "asset": "Original plasma salamander \u2022 Amethyst",
+  "version": 1,
+  "unit": "Blender meters",
+  "forwardBlender": "-Y",
+  "forwardBabylon": "+Z",
+  "bones": [
+    "Root",
+    "Pelvis",
+    "Spine",
+    "Ribcage",
+    "Neck",
+    "Crown",
+    "Jaw",
+    "Throat",
+    "Crest",
+    "Paddle",
+    "Tail.01",
+    "Tail.02",
+    "Tail.03",
+    "Tail.Fin",
+    "Frill.L",
+    "Horn.L",
+    "Frill.R",
+    "Horn.R",
+    "ForeArm.L",
+    "ForeShin.L",
+    "ForePaddle.L",
+    "HindArm.L",
+    "HindShin.L",
+    "HindPaddle.L",
+    "ForeArm.R",
+    "ForeShin.R",
+    "ForePaddle.R",
+    "HindArm.R",
+    "HindShin.R",
+    "HindPaddle.R"
+  ],
+  "vertices": 4302,
+  "faces": 3243,
+  "clips": {
+    "Idle": 3.11,
+    "IdleRelax": 3.42,
+    "IdleAlert": 2.24,
+    "Sniff": 1.89,
+    "Scan": 1.72,
+    "Listen": 1.21,
+    "Stretch": 2.01,
+    "Yawn": 1.63,
+    "Walk": 1.13,
+    "Run": 0.69,
+    "Stalk": 1.52,
+    "Circle": 1.38,
+    "Return": 1.27,
+    "TurnLeft": 0.89,
+    "TurnRight": 0.89,
+    "Alert": 0.94,
+    "Warning": 1.18,
+    "Discharge": 1.27,
+    "Bite": 0.66,
+    "Lunge": 0.83,
+    "TailSweep": 1.17,
+    "Recover": 1.58,
+    "Hit": 0.54,
+    "Stagger": 0.93,
+    "Death": 1.68,
+    "Respawn": 1.39
+  },
+  "movement": {
+    "Stalk": {
+      "speed": 0.17,
+      "planted": 0.76
+    },
+    "Walk": {
+      "speed": 0.38,
+      "planted": 0.65
+    },
+    "Run": {
+      "speed": 1.12,
+      "planted": 0.48
+    }
+  },
+  "impact": {
+    "Discharge": 0.55,
+    "Bite": 0.29,
+    "Lunge": 0.64,
+    "TailSweep": 0.5
+  },
+  "poseSafety": {
+    "Death": "low belly collapse with body surface contact",
+    "Discharge": "visual throat/gill and jaw actuation; FX and damage owned by gameplay"
+  }
+}
