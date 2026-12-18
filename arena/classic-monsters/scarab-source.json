@@ -1,0 +1,96 @@
+{
+  "asset": "Original scarab \u2022 Aket",
+  "version": 1,
+  "unit": "Blender meters",
+  "forwardBlender": "-Y",
+  "forwardBabylon": "+Z",
+  "bones": [
+    "Root",
+    "Abdomen",
+    "Thorax",
+    "Head",
+    "Horn",
+    "Wingcase.L",
+    "Wing.L",
+    "Mandible.L",
+    "Antenna.L",
+    "Wingcase.R",
+    "Wing.R",
+    "Mandible.R",
+    "Antenna.R",
+    "Coxa.1.L",
+    "Tibia.1.L",
+    "Tarsus.1.L",
+    "Coxa.2.L",
+    "Tibia.2.L",
+    "Tarsus.2.L",
+    "Coxa.3.L",
+    "Tibia.3.L",
+    "Tarsus.3.L",
+    "Coxa.1.R",
+    "Tibia.1.R",
+    "Tarsus.1.R",
+    "Coxa.2.R",
+    "Tibia.2.R",
+    "Tarsus.2.R",
+    "Coxa.3.R",
+    "Tibia.3.R",
+    "Tarsus.3.R"
+  ],
+  "vertices": 4417,
+  "faces": 3143,
+  "clips": {
+    "Idle": 2.8,
+    "IdleAlert": 1.92,
+    "IdleRelax": 3.1,
+    "Sniff": 1.66,
+    "Scan": 2.1,
+    "Listen": 1.3,
+    "Stretch": 1.73,
+    "Yawn": 1.42,
+    "Walk": 1.04,
+    "Run": 0.59,
+    "Stalk": 1.31,
+    "Circle": 1.27,
+    "Return": 1.19,
+    "TurnLeft": 0.73,
+    "TurnRight": 0.73,
+    "Alert": 0.98,
+    "Shell": 1.18,
+    "Unshell": 1.03,
+    "Warning": 1.03,
+    "Charge": 0.82,
+    "Lunge": 0.69,
+    "Bite": 0.6,
+    "SwipeLeft": 0.77,
+    "SwipeRight": 0.77,
+    "Recover": 1.41,
+    "Hit": 0.51,
+    "Stagger": 0.89,
+    "Death": 1.72,
+    "Respawn": 1.33
+  },
+  "movement": {
+    "Stalk": {
+      "speed": 0.2,
+      "planted": 0.76
+    },
+    "Walk": {
+      "speed": 0.45,
+      "planted": 0.62
+    },
+    "Run": {
+      "speed": 1.31,
+      "planted": 0.52
+    }
+  },
+  "impact": {
+    "Bite": 0.3,
+    "Charge": 0.64,
+    "Lunge": 0.646
+  },
+  "poseSafety": {
+    "Death": "post-collapse ground-corrected offline",
+    "Charge": "tripod plant pairs; travel and damage belong to gameplay"
+  }
+}
