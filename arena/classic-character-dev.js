@@ -37,6 +37,12 @@
    }
    for (const [id,label] of [["match","Игровая"],["front","Спереди"],["side","Сбоку"],["back","Сзади"],["close","Крупно"]]) option(camera,id,label);
    for (const v of [1,.75,.5,.25]) option(speed,String(v),v+"×");
+   const phaseLabel=el("label","Кадр клипа"),phase=el("input"),resume=el("button","Проиграть");
+   phase.type="range";phase.min="0";phase.max="100";phase.step="1";phase.value="0";phase.disabled=true;
+   resume.type="button";resume.disabled=true;phaseLabel.append(phase,resume);body.append(phaseLabel);
+   const foxClip=field("Движение лисёнка");
+   option(foxClip,"","Авто: спутник в матче");
+   for(const [id,name] of [["idle","Ожидание"],["idle_alt","Смотрит"],["walk","Шаг"],["run","Бег"],["attack","Атака"],["jump","Прыжок"],["sit","Сидит"],["assist","Внимание"]])option(foxClip,id,name);
    const toggles = el("div"), status = el("p");
    toggles.className = "lc-character-dev-toggles";
    status.setAttribute("role","status");
@@ -67,7 +73,7 @@
      ++request;
      hero = heroes.get(String(id));
      pick.value = String(hero.id);
-     clip.value = "";
+     clip.value = "";phase.disabled=true;resume.disabled=true;
      refreshClips();
      return true;
    }
@@ -92,7 +98,10 @@
      try { await c[callback]?.(...args()); }
      catch { notify("Параметр не применился."); }
    });
-   change(clip,"onClip",() => [clip.value || null, hero]);
+   change(clip,"onClip",() => {phase.value="0";phase.disabled=!clip.value;resume.disabled=!clip.value;return [clip.value||null,hero];});
+   phase.addEventListener("input",()=>{if(!dead&&clip.value)c.onPhase?.(Number(phase.value)/100,hero);});
+   resume.onclick=()=>{if(!dead&&clip.value){c.onPhase?.(undefined,hero);c.onClip?.(clip.value,hero);}};
+   change(foxClip,"onFoxClip",()=>[foxClip.value||null]);
    change(camera,"onCamera",() => [camera.value]);
    change(speed,"onSpeed",() => [Number(speed.value)]);
    for (const [key,label] of [["skeleton","Скелет"],["collision","Коллизии"],["fox","Лисёнок"]]) {

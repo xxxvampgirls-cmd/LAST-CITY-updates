@@ -68,7 +68,7 @@
   devButton.textContent = 'Разработчик · T';
   devButton.onclick = () => {
     toggleMenu(false);
-    devSection.hidden = !devSection.hidden;
+    toggleDevSection();
   };
   toolbar.append(devButton);
   el('menuTitle').textContent = 'CLASSIC  /  ' + version;

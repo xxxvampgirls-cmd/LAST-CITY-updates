@@ -88,7 +88,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, max=10,
       if (fresh) {slot.phase=0;slot.nextPose=0;}
       const p=slot.input;
       p.x=pet.x;p.y=pet.y;p.angle=pet.angle||0;p.scale=pet.scale||1;
-      p.speed=pet.speed||0;p.state=pet.state||'idle';p.attack=Boolean(pet.attack);
+      p.speed=pet.speed||0;p.state=pet.state||'idle';p.attack=Boolean(pet.attack);p.testClip=pet.testClip||null;
       p.summon=Boolean(pet.summon)||(p.state==='victory'&&pet.actionAge<.65);p.walk=p.speed>3;
       const h=groundY?.(p.x,p.y)||0;
       if (pet.lead||fresh||candidates[i].priority<radius2*.31||time>=slot.nextPose) {
