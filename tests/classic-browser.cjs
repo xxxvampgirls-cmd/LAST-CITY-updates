@@ -1,3 +1,17 @@
+// Release gate: supplementary tests start from the public UI and exercise actual hits.
+if(process.env.CI){
+ const {spawnSync}=require('node:child_process');
+ const cases=[
+  ['--test','tests/classic-tutorial.cjs','tests/classic-living-camps.mjs','tests/classic-living-respawn.cjs','tests/classic-hunter-drone.cjs','tests/classic-sakura-asset.cjs'],
+  ['tests/classic-living-browser-regression.cjs'],
+  ['tests/classic-melee-keep.cjs'],
+  ['tests/classic-first-match.cjs']
+ ];
+ for(const args of cases){
+  const r=spawnSync(process.execPath,args,{stdio:'inherit',cwd:require('node:path').resolve(__dirname,'..')});
+  if(r.status!==0){if(r.error)console.error(r.error);process.exit(r.status||1);}
+ }
+}
 const fs=require('fs'),{chromium}=require('playwright-core'),assert=require('node:assert/strict');
 const path=require('path'),root=path.resolve(__dirname,'../arena');
 const server=require('http').createServer((req,res)=>{

@@ -1,0 +1,24 @@
+#lcGuide[hidden]{display:none!important}
+#lcGuide{position:absolute;top:clamp(53px,10vh,78px);left:50%;transform:translateX(-50%);z-index:18;
+ width:min(384px,calc(100% - 260px));box-sizing:border-box;padding:10px 12px 9px;color:#fcf2da;
+ border:1px solid #d6a54e9e;border-radius:10px;background:#132631f7;box-shadow:0 6px 24px #050d19a6;
+ font:13px/1.26 system-ui,sans-serif;pointer-events:none;text-align:left}
+#lcGuide p,#lcGuide h3{margin:0}#lcGuide h3{font-size:15px;line-height:1.21;margin:2px 0 3px}
+#lcGuide p{color:#d9e7e7}#lcGuideStep{display:block;font-size:10px;letter-spacing:.11em;color:#f4cf81;font-weight:800}
+#lcGuide header{display:block!important;min-height:auto;padding:0 40px 0 0;background:none;border:0}
+#lcGuideDismiss{pointer-events:auto;position:absolute;top:2px;right:3px;width:38px;height:38px;min-height:0!important;
+ padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;color:#f2d289;font-size:22px}
+#lcGuideDismiss:focus-visible,#lcGuideShop:focus-visible{outline:2px solid #ffe29e}
+#lcGuidePath{display:flex;margin-top:7px;gap:4px}#lcGuidePath i{flex:1;height:3px;background:#4c6062;border-radius:4px}
+#lcGuidePath i.current{background:#83e5dd}#lcGuidePath i.was{background:#d8af66}
+#lcGuideShop{font-size:11px;padding:3px 8px;pointer-events:auto;margin-top:6px}
+#lcGuideShop[hidden]{display:none}
+#stage.lc-guide-move #stick,#stage.lc-guide-attack [data-skill="hit"],
+#stage.lc-guide-ability [data-skill="dash"],#stage.lc-guide-ability [data-skill="ult"]{
+ outline:2px solid #ffe2a0;outline-offset:3px}
+#lobby .lc-guide-entry{width:100%;color:#fae1aa;background:#1b2a35;
+ padding:7px 12px;min-height:36px;text-align:left;border:1px solid #9d805bc0;font-weight:650}
+@media (max-width:760px){#lcGuide{font-size:11px;top:47px;padding:7px 9px}#lcGuide h3{font-size:13px}#lcGuidePath{margin-top:5px}}
+@media (max-width:570px){#lcGuide{width:min(350px,calc(100% - 100px));top:48px}}
+#lobby #hub .lc-v2-menu .lc-guide-entry{color:#fae1aa!important;background:linear-gradient(100deg,#253440,#172631)!important;border:1px solid #ac906c!important}
+#lobby #hub .lc-v2-menu .lc-guide-entry:hover{border-color:#f1cca0!important;color:#fff1c7!important}
