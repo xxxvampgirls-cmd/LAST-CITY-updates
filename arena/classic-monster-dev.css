@@ -1,0 +1,15 @@
+.lc-monster-dev{position:fixed;z-index:121;inset-inline-start:max(.65rem,env(safe-area-inset-left));inset-block-start:max(4rem,env(safe-area-inset-top));width:min(19rem,calc(100vw - 1.3rem));color:#eaf6ff;font:600 .9rem/1.3 system-ui,sans-serif;pointer-events:none}
+.lc-monster-dev>summary,.lc-monster-dev>div{pointer-events:auto;background:#112331f5;border:1px solid #587b93;border-radius:.55rem}
+.lc-monster-dev>summary{display:list-item;width:max-content;padding:.75rem;min-height:44px;box-sizing:border-box;cursor:pointer}
+.lc-monster-dev>div{display:none}
+.lc-monster-dev[open]>div{display:grid;gap:.45rem;margin-top:.3rem;padding:.65rem;overflow:auto;overscroll-behavior:contain;max-height:min(64vh,390px);max-height:min(64dvh,390px)}
+.lc-monster-dev label{display:grid;gap:.15rem}
+.lc-monster-dev select{box-sizing:border-box;width:100%;min-height:44px;border:1px solid #587b93;border-radius:.4rem;background:#192e41;color:#fff;font:inherit;padding:.4rem}
+.lc-monster-dev label:has(input){display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.lc-monster-dev input{width:1.2rem;height:1.2rem}
+.lc-monster-dev :focus-visible{outline:2px solid #9cdfff;outline-offset:2px}
+.lc-monster-dev dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.25rem .5rem;margin:0}
+.lc-monster-dev dd{margin:0;color:#c6e6ff;overflow-wrap:anywhere}
+.lc-monster-dev p{margin:0;color:#ffd4a2}
+.lc-monster-dev p:empty{display:none}
+@media(orientation:landscape) and (max-height:480px){.lc-monster-dev{inset-block-start:max(2.8rem,env(safe-area-inset-top))}.lc-monster-dev[open]>div{max-height:calc(100dvh - 6rem - env(safe-area-inset-bottom))}}
