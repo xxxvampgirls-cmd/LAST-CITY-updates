@@ -1,10 +1,12 @@
+import {strikeVariation,contactPhase as alignContact} from './classic-combat-visual.mjs?v=1';
+import {bindPersonality} from './classic-personality.mjs?v=1';
 import {paint,landmarks} from './classic-skin.mjs';
-import {groundCast,strideMotion} from './classic-feet.mjs?v=classic-motion-1';
+import {groundCast,strideMotion} from './classic-feet.mjs?v=personality-1';
 // Quaternius Universal Animation Library, CC0. See tests/export-ual.py.
 // Source armature is Z-up, facing -Y. Store parent-relative deltas in +Z forward.
 let library;
 export function loadLibrary(){
- return library??=fetch(new URL('./classic-ual.bin?v=cast2',import.meta.url)).then(async r=>{
+ return library??=fetch(new URL('./classic-ual.bin?v=living1',import.meta.url)).then(async r=>{
   if(!r.ok)throw Error('UAL '+r.status);
   const data=await r.arrayBuffer(),n=new DataView(data).getUint32(0,true);
   return {clips:JSON.parse(new TextDecoder().decode(new Uint8Array(data,4,n))),data:new Int16Array(data,4+n)};
@@ -71,6 +73,25 @@ export function impactDelay(a){
  const clip=profiles[a.team*5+a.i]?.strikes[strikeIndex(a.sequence)];
  return reach[clip]*a.period||null;
 }
+// The authoritative hit still comes from the original match scheduler.
+const extraStrikes={
+ 1:['Sword_Regular_A','Sword_Regular_B','Sword_Regular_C','Sword_Heavy_A','Sword_Attack_Standing'],
+ 2:['Punch_Cross','Melee_Hook','OverhandThrow','Sword_Heavy_A','Sword_Heavy_C'],
+ 5:['Sword_Regular_B','Sword_Regular_C','Sword_Heavy_A','Sword_Heavy_B','Sword_Attack_Standing'],
+ 6:['Sword_Regular_A','Sword_Attack_Standing','Melee_Hook','Sword_Regular_C','Sword_Heavy_C'],
+ 7:['Punch_Jab','Punch_Cross','Melee_Hook','Shield_OneShot','Kick']
+};
+const clipContact={...reach,Bow_Shoot:.28,Pistol_Shoot:.26,Spell_Simple_Shoot:.39,
+ Spell_Double_Shoot_Loop:.39,Melee_Hook:.48,Shield_OneShot:.46,
+ Sword_Regular_A:.44,Sword_Regular_B:.49,Sword_Regular_C:.55,
+ Sword_Heavy_B:.52,Sword_Heavy_C:.60,Sword_Heavy_D:.67};
+const calmChoices=[
+ [],['Sword_Idle','Idle_FoldArms_Loop'],['Idle_Shield_Loop','Idle_FoldArms_Loop','Idle_Torch_Loop'],
+ ['Idle_Lantern_Loop','Idle_FoldArms_Loop'],['Spell_Simple_Idle_Loop','Idle_Lantern_Loop','Idle_Talking_Loop'],
+ ['Sword_Idle','Idle_FoldArms_Loop'],['Sword_Idle','Idle_Lantern_Loop'],
+ ['Idle_Shield_Loop','Idle_Talking_Loop'],['Pistol_Idle_Loop','Idle_FoldArms_Loop'],
+ ['Spell_Simple_Idle_Loop','Idle_Lantern_Loop']
+];
 export function playCast(u,h,t,height){
  const p=profiles[h.id];
  if(!p)return;
@@ -92,23 +113,36 @@ export function playCast(u,h,t,height){
     DodgeLeft:'Dodge_Left',DodgeRight:'Dodge_Right',DodgeBackward:'Dodge_Left'})[h.motion];
  const map=u.groupByName??=new Map(u.a.animationGroups.map(x=>[x.name,x]));
  const forced=typeof h.devClip==='string'?map.get(devName(h,p)):null;
+ const context=h.personality,variant=strikeVariation(h.id,h.sequence);
+ const alternate=strike&&Number.isFinite(h.visualContact)&&extraStrikes[h.id]?.[variant];
+ const strikeClip=alternate&&map.has(alternate)?alternate:p.strikes[strikeIndex(h.sequence)];
  let idle=p.idle;
  if(moving||h.attack||h.cast||h.hit||h.dash||h.dead||h.spawn)u.restAt=t;
  else if(u.restAt==null)u.restAt=t;
  const relaxed=Math.max(0,t-u.restAt);
- const variation={2:'Idle_Torch_Loop',4:'Spell_Simple_Idle_Loop',7:'Idle_Talking_Loop',9:'Spell_Simple_Idle_Loop'}[h.id];
- if(variation&&relaxed>4&&((relaxed+h.id*.57)%9)<3&&map.has(variation))idle=variation;
+ const quiet=calmChoices[h.id];
+ if(context?.intent==='guard')idle=({2:'Idle_Shield_Loop',4:'Spell_Simple_Idle_Loop',7:'Idle_Shield_Loop',9:'Spell_Simple_Idle_Loop'})[h.id]||p.idle;
+ else if(context?.intent==='alert')idle=quiet?.[0]||p.idle;
+ else if(quiet?.length&&relaxed>3.5&&((relaxed+h.id*.57)%7.3)<3.4)
+  idle=quiet[Math.floor(relaxed/7.3)%quiet.length];
+ if(!map.has(idle))idle=p.idle;
  const walk=(u.speed??pace)<36&&map.has('Walk_Formal_Loop')?'Walk_Formal_Loop':'Walk_Fwd_Loop';
  const celebrate=h.victory&&map.has('Dance_Loop');
- const clip=h.dead?p.death:h.spawn?'Crouch_Exit':celebrate?'Dance_Loop':command||(h.cast?p.cast:
-   strike?p.strikes[strikeIndex(h.sequence)]:h.hit?p.hit:
+ const clip=h.dead?p.death:h.spawn?'Crouch_Exit':celebrate?'Dance_Loop':(command&&(!strike||!/^Attack0/.test(h.motion)))?command:(h.cast?p.cast:
+   strike?strikeClip:h.hit?(context?.hitStrength>.75?'Hit_Knockback':p.hit):
    h.dash||burst?p.dash:moving?(u.running?'Jog_Fwd_Loop':walk):idle);
- const g=forced||map.get(clip)||map.get(p.idle);
+ const special=h.dash&&!h.dead&&!h.spawn&&!command&&!strike&&!h.cast?
+  (h.id===8?'Slide_Start':null):null;
+ const petBeat=!h.dead&&!h.spawn&&!moving&&!command&&!strike&&!h.cast&&!h.hit&&!h.dash&&!celebrate&&
+  context?.intent==='pet'&&[3,4,7].includes(h.id)&&((relaxed+h.id*.31)%8)<1.12;
+ const g=forced||(special&&map.get(special))||(petBeat&&map.get('Yes'))||map.get(clip)||map.get(p.idle);
  if(!g)return;
- const loop=forced?(h.devClipLoop??g.name.endsWith('_Loop')):(celebrate||!command&&!h.dead&&!h.spawn&&!h.cast&&!strike&&!h.hit);
+ const strikeAction=strike&&!h.dead&&!h.spawn&&!h.cast&&g.name===strikeClip;
+ const specialMove=!!special&&g.name===special,idleGesture=petBeat&&g.name==='Yes';
+ const loop=forced?(h.devClipLoop??g.name.endsWith('_Loop')):(celebrate||!specialMove&&!idleGesture&&!command&&!h.dead&&!h.spawn&&!h.cast&&!strike&&!h.hit);
  const serial=forced?(h.devClipSerial??h.devClip):
   h.dead?'death':h.spawn?'spawn':command?`move:${h.motionId??h.motion}`:
-  strike?`strike:${h.sequence}`:h.cast?'cast':h.hit?'hit':'neutral';
+  h.cast?'cast':strike?`strike:${h.sequence}`:h.hit?'hit':specialMove?'dash':idleGesture?'pet-yes':'neutral';
  const restarted=u.active!==g||u.loop!==loop||u.serial!==serial||u.forced!==!!forced;
  if(restarted){
   if(u.previous)u.previous.stop();
@@ -128,15 +162,17 @@ export function playCast(u,h,t,height){
  const cycle=Math.max(1,length*(p.strideWalk+(p.strideRun-p.strideWalk)*weight)*(ref?.unit??1));
  const scrub=Number.isFinite(h.devClipPhase)&&forced;
  const timed=!loop&&!forced;
+ let contactPhase=0;
  if(scrub||timed){
   const since=Math.max(0,t-u.began);
-  const duration=h.dead?p.deathTime:h.spawn?1:command?h.duration:h.cast?.5:strike?h.period:.24;
+  const duration=h.dead?p.deathTime:h.spawn?1:command?h.duration:h.cast?.5:strike?h.period:specialMove?.42:idleGesture?1.1:.24;
   const age=h.dead?(h.deathAge??since):h.spawn?(h.spawnAge??since):since;
-  const phase=scrub?clamp01(h.devClipPhase):
-    command&&Number.isFinite(h.left)&&h.duration>0?clamp01(1-h.left/h.duration):
+  let phase=scrub?clamp01(h.devClipPhase):
+    !strikeAction&&command&&Number.isFinite(h.left)&&h.duration>0?clamp01(1-h.left/h.duration):
     strike&&!h.cast&&!h.dead&&!h.spawn&&h.period>0?clamp01(1-h.strike/h.period):
     clamp01(age/Math.max(.01,duration||.24));
-  g.pause();g.goToFrame(g.from+phase*(g.to-g.from));u.sampled=g;
+  if(strikeAction&&!scrub)phase=alignContact(phase,h.visualContact,clipContact[g.name]);
+  contactPhase=phase;g.pause();g.goToFrame(g.from+phase*(g.to-g.from));u.sampled=g;
  }else if(travel){
   // One distance-driven phase across travel clips, preserved on jog/stride swaps.
   u.phase=((u.phase||0)+d/cycle)%1;
@@ -153,12 +189,20 @@ export function playCast(u,h,t,height){
    ?strideMotion({dx:h.speedX,dz:h.speedY,angle:forward}):direction;
   u.direction=actual;
  }
+ const personal=u.personalityLayer??={mode:'off',phase:0,weight:0,variant:0};
+ const mode=forced||h.dead||h.spawn||h.dash||h.hit||celebrate?'off':(strike||h.cast||/^Attack[0-9]|SpinAttack/.test(h.motion||''))?'attack':travel?'walk':'idle';
+ personal.mode=mode;personal.intent=context?.intent;
+ personal.phase=mode==='attack'?contactPhase:mode==='walk'?(u.phase||0):relaxed;
+ personal.weight=mode==='walk'?u.mix:mode==='idle'?['alert','guard'].includes(context?.intent)?.64:
+  context?.intent==='recover'?.72:context?.intent==='pet'?1:.82:mode==='attack'?Math.max(.38,u.fade):0;
+ personal.variant=h.cast?2:variant;
  for(const rig of u.rigs){
+  rig.personality=personal;rig.personalityId=h.id;
   if(!loop||h.dash||d>=45||!u.mix||forced)rig.anchors=null;
   rig.groundedStrike=!forced&&!h.dead&&!h.dash&&!h.spawn&&(strike||/^Attack[0-9]/.test(h.motion||''))&&h.motion!=='JumpAttack';
-  rig.slashing=h.id===1&&(forced?/Attack|Sword_Heavy|GroundPound/.test(g.name):!h.dead&&(strike||h.cast||/^Attack|SpinAttack|JumpAttack/.test(h.motion||'')));
+  rig.slashing=h.id===1&&(forced?/Attack|Sword_|GroundPound/.test(g.name):!h.dead&&(strike||h.cast||/^Attack|SpinAttack|JumpAttack/.test(h.motion||'')));
   rig.gait=loop&&!h.dash&&!forced&&!celebrate?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
-    height,x:h.x,z:h.y,angle:forward,travel,direction:u.direction,duty:p.duty}:null;
+    height,x:h.x,z:h.y,angle:forward,travel,direction:u.direction,duty:p.duty,personalityId:h.id}:null;
  }
  if(u.previous){
   u.fade=clamp01(u.fade+dt/(loop?.16:.085));
@@ -191,8 +235,10 @@ export function playCast(u,h,t,height){
  let bottom=Infinity;
  for(let j=1;j<p.length;j+=3)bottom=Math.min(bottom,p[j]);
  for(let i=0;i<p.length/3;i++)if(p[3*i+1]<bottom+H*.04)soles.push(i);
+ const style=bindPersonality(B,bones);
  const observer=scene.onBeforeRenderObservable.add(()=>{
   if(!m.isEnabled())return;
+  style.apply(rig.personalityId,rig.personality);
   if(rig.gait)groundCast(B,rig,rig.gait);
   else if(rig.groundedStrike){
    sk.computeAbsoluteMatrices(true);
@@ -214,7 +260,8 @@ export function playCast(u,h,t,height){
    }
   }
  });
- m.onDisposeObservable.addOnce(()=>scene.onBeforeRenderObservable.remove(observer));if(file==="mayk")equipNinja(B,scene,m,sk,H,rig);}return rigs}
+ const after=scene.onAfterRenderObservable.add(()=>style.restore());
+ m.onDisposeObservable.addOnce(()=>{scene.onBeforeRenderObservable.remove(observer);scene.onAfterRenderObservable.remove(after)});if(file==="mayk")equipNinja(B,scene,m,sk,H,rig);}return rigs}
 
 function equipNinja(B,scene,m,sk,H,rig){
  const V=B.Vector3,Q=B.Quaternion;
@@ -317,6 +364,7 @@ function equipNinja(B,scene,m,sk,H,rig){
    bones[i].setRotationQuaternion(Q.Slerp(old,grip,.52),B.Space.WORLD);
   }
   prop.rotationQuaternion.copyFrom(Q.RotationQuaternionFromAxis(right,axis,V.Cross(right,axis)));
+  if(rig.slashing)sk.prepare(true);
   sampleEdge();
   prop.metadata={gap:Math.max(V.Distance(at(7),a),V.Distance(at(13),b))/H};
  });

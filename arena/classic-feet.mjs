@@ -1,3 +1,4 @@
+import {soleStyle} from './classic-personality.mjs?v=1';
 // Contact solver in bind-mesh space. The torso and arm tracks come from UAL.
 // A planted ankle moves backwards by exactly the distance the root travelled.
 export function footPath(phase,stride,run,length,duty=.55-.19*run){
@@ -24,14 +25,15 @@ export function groundCast(B,rig,gait){
  const pelvis=bones[0],original=pelvis.position.clone();
  let level=rest[0].y+rig.clearance/unit;
  const direction=gait.direction??{fore:1,side:0};
+ const [liftScale,offsetStyle]=soleStyle[gait.personalityId]??[1,0];
  const duty=Math.max(.30,Math.min(.65,.55-.19*run+(gait.duty??0)));
  const goals=[];
  for(const [index,offset] of legs){
   const hip=abs(index),ankle=rest[index+2];
   const a=bones[index+1].position.length(),b=bones[index+2].position.length(),len=a+b;
-  const [fore,lift,plant]=footPath((phase+offset)%1,stride,run,len,duty);
+  const [fore,lift,plant]=footPath((phase+offset+(offset?offsetStyle:0)+1)%1,stride,run,len,duty);
   const target=ankle.clone();target.z+=fore*mix*direction.fore;
-  target.x+=fore*mix*direction.side;target.y+=lift*mix;
+  target.x+=fore*mix*direction.side;target.y+=lift*mix*liftScale;
   const cos=Math.cos(angle),sin=Math.sin(angle);
   const across=(target.x-rest[0].x)*unit,along=(target.z-rest[0].z)*unit;
   let wx=x+cos*along+sin*across,wz=z+sin*along-cos*across;

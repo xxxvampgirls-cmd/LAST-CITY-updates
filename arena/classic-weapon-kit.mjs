@@ -134,7 +134,7 @@ export function supportClassicGrip(B,scene,weapon,rig,owner,id){
   if(!input||!owner.isEnabled()||!(input.strike>0)||input.dead)return;
   const n=((input.sequence||1)-1)%3;
   if(id===5&&n>1||id===6&&n!==0)return;
-  sk.computeAbsoluteMatrices(true);
+  sk.computeAbsoluteMatrices(true);sk.prepare(true);
   if(!weapon.getGripToRef('secondary',target))return;
   owner.computeWorldMatrix(true).invertToRef(inv);
   V.TransformCoordinatesToRef(target,inv,local);
@@ -151,7 +151,7 @@ export function supportClassicGrip(B,scene,weapon,rig,owner,id){
    const q=Q.Identity(),before=bone.getRotationQuaternion(B.Space.WORLD);
    Q.FromUnitVectorsToRef(from,to,q);
    bone.setRotationQuaternion(Q.Slerp(before,q.multiply(before),.78),B.Space.WORLD);
-   sk.computeAbsoluteMatrices(true);
+   sk.computeAbsoluteMatrices(true);sk.prepare(true);
   }
  });
  owner.onDisposeObservable.addOnce(()=>scene.onBeforeRenderObservable.remove(onFrame));

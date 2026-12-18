@@ -1,4 +1,6 @@
-import {footPath,strideMotion} from './classic-feet.mjs?v=classic-motion-1';
+import {strikeVariation,contactPhase as alignContact} from './classic-combat-visual.mjs?v=1';
+import {samplePersonality,soleStyle} from './classic-personality.mjs?v=1';
+import {footPath,strideMotion} from './classic-feet.mjs?v=personality-1';
 // LAST CITY v60 original articulated armor kit. One skinned mesh per hero.
 export function makeHeroRig(B,scene,spec,material){
  const id=spec.side*5+spec.i,heavy=spec.role==='Танк',mage=spec.role==='Маг',gun=spec.role==='Стрелок',female=[0,4,7].includes(id);
@@ -57,13 +59,16 @@ export function makeHeroRig(B,scene,spec,material){
  if(mage){for(let j=0;j<6;j++){let a=j*Math.PI/3;rod([3+Math.cos(a)*5,55,arms[1]&& (heavy?14:12)+Math.sin(a)*5],[3+Math.cos(a)*6,61,(heavy?14:12)+Math.sin(a)*6],.7,.08,trim,arms[1][2],5)}}
  const mesh=new B.Mesh('hero-rig-'+id,scene),data=new B.VertexData();data.positions=new Float32Array(P);data.normals=new Float32Array(N);data.colors=new Float32Array(C);data.uvs=new Float32Array(UV);data.indices=new Uint16Array(indices);data.matricesIndices=new Float32Array(I);data.matricesWeights=new Float32Array(W);data.applyToMesh(mesh,false);mesh.skeleton=skeleton;mesh.numBoneInfluencers=4;mesh.computeBonesUsingShaders=true;mesh.material=material;mesh.isPickable=false;mesh.alwaysSelectAsActiveMesh=true;mesh.setEnabled(false);skeleton.prepare();
  const rot=bones.map(()=>new B.Vector3());
+ const accentPose=new Float32Array(9),personality={mode:'off',phase:0,weight:0,variant:0};
  let prevTime=null,blend=1,travel=0,lastX,lastZ,mix=0,runMix=0,yaw=0,action='Idle',began=0,serial;
  const clamp=n=>Math.min(1,Math.max(0,n)),smooth=n=>{const u=clamp(n);return u*u*(3-2*u)};
  const aliases={idle:'Idle',walk:'Walk_Fwd_Loop',run:'Jog_Fwd_Loop',sprint:'Sprint_Loop',attack:'Attack01',
   attack2:'Attack02',attack3:'Attack03',cast:'Skill',hit:'Hit',death:'Death',respawn:'Respawn',
   turnLeft:'Turn90_L',turnRight:'Turn90_R',block:'Block',roll:'Roll',dodgeLeft:'Dodge_Left',dodgeRight:'Dodge_Right'};
  const clips=['Idle','Walk_Fwd_Loop','Jog_Fwd_Loop','Sprint_Loop','Attack01','Attack02','Attack03','Skill','Hit',
-  'Death','Respawn','Turn90_L','Turn90_R','Block','Roll','Dodge_Left','Dodge_Right'];
+  'Death','Respawn','Turn90_L','Turn90_R','Block','Roll','Dodge_Left','Dodge_Right',
+  'Attack04','Attack05','Salute','Listen','TendFox','ResetGuard'];
+ const attacks=['Attack01','Attack02','Attack03','Attack04','Attack05'];
  function pose(i,x,y,z){let p=rot[i];p.set(p.x+(x-p.x)*blend,p.y+(y-p.y)*blend,p.z+(z-p.z)*blend);bones[i].setRotation(p,B.Space.LOCAL)}
  return {mesh,skeleton,triangles:indices.length/3,clips,get action(){return action},update(h,t,height=()=>0){
   const first=prevTime===null,dt=first?0:Math.max(0,Math.min(.1,t-prevTime));
@@ -72,11 +77,13 @@ export function makeHeroRig(B,scene,spec,material){
   lastX=h.x;lastZ=h.y;
   const pace=Number.isFinite(h.speed)?h.speed:dt?d/dt:0;
   const moving=!!h.walk&&(pace>3||d>.05)&&d<35;
-  const seq=((Math.trunc(h.sequence||1)-1)%3+3)%3;
+  const seq=strikeVariation(id,h.sequence),intent=h.personality?.intent;
   const candidate=Object.hasOwn(aliases,h.devClip)?aliases[h.devClip]:h.devClip;
   const forced=clips.includes(candidate);
   const next=forced?candidate:h.dead?'Death':h.spawn?'Respawn':h.cast?'Skill':
-   (h.strike>0||h.attack>.001)?clips[4+seq]:h.hit?'Hit':h.dash?'Roll':moving?(pace>65?'Jog_Fwd_Loop':'Walk_Fwd_Loop'):'Idle';
+   (h.strike>0||h.attack>.001)?attacks[seq]:h.hit?'Hit':h.dash?'Roll':
+   moving?(pace>125?'Sprint_Loop':pace>65?'Jog_Fwd_Loop':'Walk_Fwd_Loop'):
+   h.victory?'Salute':intent==='pet'?'TendFox':intent==='guard'?'ResetGuard':intent==='alert'?'Listen':'Idle';
   const restart=forced?h.devClipSerial:next.startsWith('Attack')?h.sequence:undefined;
   if(first||next!==action||restart!==serial){action=next;began=t;serial=restart}
   const desired=h.angle||0,delta=desired-yaw;
@@ -89,7 +96,7 @@ export function makeHeroRig(B,scene,spec,material){
   const dir=strideMotion({dx,dz,angle:yaw});
   const since=Math.max(0,t-began),held=forced&&Number.isFinite(h.devClipPhase)?clamp(h.devClipPhase):null;
   const phase=held??(action.startsWith('Attack')&&!forced&&h.period>0&&h.strike>0?
-   clamp(1-h.strike/h.period):clamp((action==='Death'?h.deathAge??since:action==='Respawn'?h.spawnAge??since:since)/
+   alignContact(clamp(1-h.strike/h.period),h.visualContact,.55):clamp((action==='Death'?h.deathAge??since:action==='Respawn'?h.spawnAge??since:since)/
     (action==='Death'?1.28:action==='Respawn'?1:action==='Skill'?.50:action==='Hit'?.28:.42)));
   const fall=action==='Death'?smooth((phase-.18)/.78):0;
   const recover=action==='Respawn'?1-smooth(phase):0;
@@ -99,32 +106,46 @@ export function makeHeroRig(B,scene,spec,material){
   const block=action==='Block'?Math.sin(phase*Math.PI):0;
   const turn=/^Turn90/.test(action)?smooth(phase)*(action.endsWith('_L')?-1:1)*Math.PI/2:0;
   const attacking=action.startsWith('Attack'),rawSwing=attacking?Math.sin(phase*Math.PI):0;
-  const variation=action==='Attack02'?-1:action==='Attack03'?1.35:1;
+  const v=attacks.indexOf(action);
+  const variation=[1,-1,1.35,-.67,.48][v]||1;
+  const salute=action==='Salute'?smooth(since/.65)*(1-.25*smooth((since-2.8)/.6)):0;
+  const listen=action==='Listen'?Math.sin(since*1.7)*.14:0;
+  const tend=action==='TendFox'?smooth(since/.35)*.19:0;
+  const ready=action==='ResetGuard'?smooth(since/.28)*.32:0;
   const load=attacking?Math.sin(Math.PI*clamp(phase/.38))*(phase<.38?1:0):0;
   const cut=attacking?Math.sin(Math.PI*clamp((phase-.25)/.66)):0;
+  personality.mode=forced||h.dead||h.spawn||h.hit||h.dash||h.victory?'off':
+   attacking||action==='Skill'?'attack':walkMode||runMode?'walk':'idle';
+  personality.intent=h.personality?.intent;
+  personality.phase=personality.mode==='attack'?phase:personality.mode==='walk'?travel:since;
+  personality.weight=personality.mode==='walk'?mix:h.personality?.intent==='alert'?.65:1;
+  personality.variant=attacking?v:0;
+  samplePersonality(id,personality,accentPose);
+  const [hipTilt,backPitch,backYaw,headYaw,headTilt,lShoulder,rShoulder,lElbow,rElbow]=accentPose;
   const walk=mix*Math.cos(travel*2*Math.PI);
   const floor=height(h.x,h.y)||0;
   mesh.position.set(h.x+.8*fall,floor+.18+11*fall,h.y);mesh.rotation.set(dash*.27,-yaw+turn,-fall*1.40);
   const k=heavy?1.12:1;mesh.scaling.set(k,k,k);
-  pose(pelvis,0,cut*.18*variation,-dash*.22+hit*.16-fall*.32);
-  pose(chest,walk*.06,walk*.08+load*-.34+cut*.62*variation,-dash*.30-load*.16+cut*.21+hit*.32+recover*.47);
-  pose(head,0,-cut*.15*variation,Math.sin(t*2.7+id)*.045+hit*.16-fall*.14);
+  pose(pelvis,hipTilt,cut*.18*variation,-dash*.22+hit*.16-fall*.32);
+  pose(chest,walk*.06-hipTilt*.4,backYaw+walk*.08+load*-.34+cut*.62*variation-listen,backPitch-tend+salute*.09-dash*.30-load*.16+cut*.21+hit*.32+recover*.47);
+  pose(head,headTilt,headYaw+listen-cut*.15*variation,Math.sin(t*2.7+id)*.045+tend*.85+hit*.16-fall*.14);
   pose(cape,walk*.14,walk*.22+cut*.38*variation,-.11-walk*.1-dash*.31-cut*.15);
   for(let i=0;i<2;i++){
    const side=i?1:-1,g=walk*side,[hi,kn,an]=legs[i],[sh,el,ha]=arms[i];
-   const [f,l]=footPath((travel+i*.5)%1,stride,runMix,22,.565-.19*runMix);
+   const [liftScale,opposite]=soleStyle[id]??[1,0];
+   const [f,l]=footPath((travel+i*(.5+opposite)+1)%1,stride,runMix,22,.565-.19*runMix);
    const fore=f*mix*dir.fore,across=f*mix*dir.side;
    const pointX=h.x+Math.cos(yaw)*fore+Math.sin(yaw)*across,pointZ=h.y+Math.sin(yaw)*fore-Math.cos(yaw)*across;
    const terrain=Math.max(-3,Math.min(3,(height(pointX,pointZ)||0)-floor));
-   const down=(22-l*mix-terrain-2.7*mix-7*recover-5*dash);
+   const down=(22-l*liftScale*mix-terrain-2.7*mix-7*recover-5*dash);
    const knee=Math.acos(Math.min(1,Math.max(-1,(fore*fore+down*down+across*across-244)/240)));
    const hip=Math.atan2(fore,down)+Math.atan2(10*Math.sin(knee),12+10*Math.cos(knee));
    bones[hi].setRotation(new B.Vector3(-Math.atan2(across,Math.max(10,down)),0,hip+fall*side*.27),B.Space.LOCAL);
    bones[kn].setRotation(new B.Vector3(0,0,-knee-fall*.28),B.Space.LOCAL);
    bones[an].setRotation(new B.Vector3(0,0,knee-hip),B.Space.LOCAL);
    pose(sh,side*(.085+cast*.6+block*.19),i?load*-.76+cut*1.05*variation:cut*-.36*variation,
-    -g*.43+(i?load*-.85+cut*(variation>1?1.58:1.05):rawSwing*.22)+cast*.92+block*.69-fall*.48);
-   pose(el,0,0,.12+(i?load*.66+rawSwing*.32:0)+block*.72+cast*.36+hit*.29);
+    -g*.43+(i?rShoulder:lShoulder)+(i?load*-.85+cut*(v===2?1.58:v===3?.75:v===4?1.28:1.05):rawSwing*.22)+cast*.92+tend*(i?.19:.8)+salute*(i?1.26:.32)+ready+block*.69-fall*.48);
+   pose(el,0,0,.12+(i?rElbow:lElbow)+(i?load*.66+rawSwing*.32:0)+block*.72+cast*.36+hit*.29);
    pose(ha,0,i?-rawSwing*.32*variation:0,i?cut*.45:0);
   }
   bones[pelvis].position=new B.Vector3(0,25-2.7*mix-7*recover-5*dash,0);
