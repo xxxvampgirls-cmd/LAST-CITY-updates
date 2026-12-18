@@ -23,10 +23,18 @@ const lord=Object.freeze({
   death:   [630,2.30,6,[[0,'noise',1300,120,.46,.150],[.08,'sawtooth',113,38,.61,.083],[.23,'triangle',411,388,.62,.092],[.40,'sine',712,688,.73,.063]]],
   respawn: [490,1.80,3,[[0,'triangle',92,153,.29,.100],[.16,'sawtooth',66,129,.43,.056],[.40,'triangle',294,288,.63,.096],[.45,'sine',672,661,.58,.069]]],
 });
+// Ionized short transients and upward sweeps, rather than an animal growl.
+const plasma=Object.freeze({
+  step:    [170,.14,1,[[0,'sine',690,332,.055,.061],[.018,'noise',4200,1350,.030,.060]]],
+  warning: [420,.69,4,[[0,'noise',2200,4850,.19,.091],[.062,'triangle',289,1280,.22,.084],[.16,'square',1040,3680,.082,.043],[.23,'noise',6100,2750,.095,.075]]],
+  attack:  [465,.35,5,[[0,'noise',5950,1400,.16,.142],[0,'sine',1760,275,.19,.099],[.018,'square',880,407,.11,.043],[.076,'triangle',2220,920,.26,.064]]],
+  death:   [480,1.8,6,[[0,'noise',5000,380,.25,.123],[.022,'triangle',1150,112,.28,.070],[.075,'sine',271,63,.26,.117],[.22,'noise',3700,600,.12,.076]]],
+  respawn: [405,1.4,3,[[0,'sine',286,820,.30,.086],[.104,'triangle',570,1480,.21,.075],[.24,'sine',1190,1990,.16,.064],[.27,'noise',3600,2100,.12,.050]]],
+});
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 
 export function createCyberwolfAudio({context,destination,volume=()=>1,motif='wolf'}={}) {
-  const cues=motif==='lord'?lord:motif==='scarab'?scarab:wolf;
+  const cues=motif==='plasma'?plasma:motif==='lord'?lord:motif==='scarab'?scarab:wolf;
   let ctx, owned=false, armed=false, dead=false, noise;
   const last = new Map(), events=new Set();
   const shared = () => typeof context==='function'?context():context;
@@ -116,3 +124,5 @@ export function createCyberwolfAudio({context,destination,volume=()=>1,motif='wo
 export const createScarabAudio=options=>createCyberwolfAudio({...options,motif:'scarab'});
 
 export const createLordAudio=options=>createCyberwolfAudio({...options,motif:'lord'});
+
+export const createPlasmaAudio=options=>createCyberwolfAudio({...options,motif:'plasma'});
