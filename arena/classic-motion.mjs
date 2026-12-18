@@ -1,5 +1,5 @@
 import {paint,landmarks} from './classic-skin.mjs';
-import {groundCast} from './classic-feet.mjs?v=172b';
+import {groundCast,strideMotion} from './classic-feet.mjs?v=classic-motion-1';
 // Quaternius Universal Animation Library, CC0. See tests/export-ual.py.
 // Source armature is Z-up, facing -Y. Store parent-relative deltas in +Z forward.
 let library;
@@ -33,90 +33,132 @@ export function bindCast(B,scene,a,min,max,{clips,data},file){
  }
  return rigs;
 }
+// Gameplay strike clips and timings are unchanged. Locomotion parameters are
+// visual offsets in fitted leg lengths, never movement multipliers.
+function motion(strikes,cast,idle,hit,death,dash,strideWalk,strideRun,jog,duty,deathTime){
+ return Object.freeze({strikes:Object.freeze(strikes),cast,idle,hit,death,dash,strideWalk,strideRun,jog,duty,deathTime});
+}
 const profiles={
- 1:['Sword_Attack_Standing','Sword_Heavy_A','Sword_Heavy_C','Sword_Heavy_D'],
- 2:['Punch_Cross','Punch_Jab','OverhandThrow','Kick'],
- 3:['Bow_Shoot','Bow_Shoot','Bow_Shoot','OverhandThrow'],
- 4:['Spell_Simple_Shoot','Spell_Double_Shoot_Loop','OverhandThrow','Spell_Double_Enter'],
- 5:['Sword_Heavy_A','Sword_Attack_Standing','OverhandThrow','Sword_Heavy_A'],
- 6:['Sword_Attack_Standing','Punch_Jab','Kick','Sword_Heavy_A'],
- 7:['Punch_Jab','Punch_Cross','Kick','Spell_Double_Enter'],
- 8:['Pistol_Shoot','Pistol_Shoot','Pistol_Shoot','OverhandThrow'],
- 9:['Spell_Double_Shoot_Loop','Spell_Simple_Shoot','OverhandThrow','Spell_Double_Enter']
+ 1:motion(['Sword_Attack_Standing','Sword_Heavy_A','Sword_Heavy_C'],'Sword_Heavy_D','Sword_Idle','Hit_Chest','Death01','Sprint_Loop',1.44,2.31,56,-.018,1.36),
+ 2:motion(['Punch_Cross','Punch_Jab','OverhandThrow'],'Kick','Idle_Loop','Hit_Stomach','Death02','Jog_Fwd_Loop',1.30,1.96,62,.035,1.56),
+ 3:motion(['Bow_Shoot','Bow_Shoot','Bow_Shoot'],'OverhandThrow','Idle_Loop','Hit_Chest','Death01','Sprint_Loop',1.42,2.22,54,-.006,1.42),
+ 4:motion(['Spell_Simple_Shoot','Spell_Double_Shoot_Loop','OverhandThrow'],'Spell_Double_Enter','Idle_Loop','Hit_Knockback','Death01','Sprint_Loop',1.34,2.12,55,.014,1.46),
+ 5:motion(['Sword_Heavy_A','Sword_Attack_Standing','OverhandThrow'],'Sword_Heavy_A','Sword_Idle','Hit_Stomach','Death02','Jog_Fwd_Loop',1.32,1.97,63,.043,1.58),
+ 6:motion(['Sword_Attack_Standing','Punch_Jab','Kick'],'Sword_Heavy_A','Sword_Idle','Hit_Chest','Death01','Sprint_Loop',1.48,2.36,51,-.031,1.32),
+ 7:motion(['Punch_Jab','Punch_Cross','Kick'],'Spell_Double_Enter','Idle_Loop','Hit_Knockback','Death02','Jog_Fwd_Loop',1.26,1.91,60,.026,1.54),
+ 8:motion(['Pistol_Shoot','Pistol_Shoot','Pistol_Shoot'],'OverhandThrow','Pistol_Idle_Loop','Hit_Chest','Death01','Sprint_Loop',1.39,2.18,57,.004,1.44),
+ 9:motion(['Spell_Double_Shoot_Loop','Spell_Simple_Shoot','OverhandThrow'],'Spell_Double_Enter','Idle_Loop','Hit_Stomach','Death02','Jog_Fwd_Loop',1.28,2.02,58,.031,1.5)
 };
-// Normalized peak reach from tests/contact.py. Ranged releases keep gameplay timing.
+export function motionProfile(id){return profiles[id]||null}
+const strikeIndex=n=>((Math.trunc(n||1)-1)%3+3)%3;
+const clamp01=n=>Math.max(0,Math.min(1,n));
+const locomotion=/^(Walk_Fwd|Jog_Fwd|Sprint)_Loop$/;
+const devAliases=Object.freeze({idle:'@idle',walk:'Walk_Fwd_Loop',run:'Jog_Fwd_Loop',sprint:'Sprint_Loop',
+ attack:'@attack',attack2:'@attack2',attack3:'@attack3',cast:'@cast',hit:'@hit',death:'@death',
+ respawn:'Crouch_Exit',turnLeft:'Turn90_L',turnRight:'Turn90_R',block:'Sword_Block',roll:'Roll',
+ dodgeLeft:'Dodge_Left',dodgeRight:'Dodge_Right'});
+function devName(h,p){
+ const n=Object.hasOwn(devAliases,h.devClip)?devAliases[h.devClip]:h.devClip;
+ switch(n){
+  case '@idle':return p.idle;case '@attack':return p.strikes[0];case '@attack2':return p.strikes[1];
+  case '@attack3':return p.strikes[2];case '@cast':return p.cast;case '@hit':return p.hit;case '@death':return p.death;
+  default:return n;
+ }
+}
+// Normalized peak reach audited from tests/contact.py; this still drives original gameplay events.
 const reach={Punch_Cross:.30,Punch_Jab:.231,Kick:.485,Sword_Attack_Standing:.283,Sword_Heavy_A:.773,OverhandThrow:.8};
 export function impactDelay(a){
- const clip=profiles[a.team*5+a.i]?.[(a.sequence-1)%3];
+ const clip=profiles[a.team*5+a.i]?.strikes[strikeIndex(a.sequence)];
  return reach[clip]*a.period||null;
 }
 export function playCast(u,h,t,height){
- const heavy=[2,5,7,9].includes(h.id),profile=profiles[h.id];
+ const p=profiles[h.id];
+ if(!p)return;
  const dt=Math.max(0,Math.min(.1,t-(u.time??t)));
- const d=Math.hypot(h.x-(u.x??h.x),h.y-(u.y??h.y));
+ const dx=h.x-(u.x??h.x),dz=h.y-(u.y??h.y),d=Math.hypot(dx,dz);
  u.x=h.x;u.y=h.y;u.time=t;
- const angle=Math.PI/2-h.angle,delta=angle-u.root.rotation.y;
- u.root.rotation.y+=u.active?Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-dt*(h.attack?32:16))):delta;
- if(dt)u.speed=(u.speed||0)+(Math.min(240,d/dt)-(u.speed||0))*(1-Math.exp(-dt*14));
- const moving=!!h.walk&&(u.speed>4||d>.15)&&d<45;
- if(moving)u.running=u.speed>(u.running?49:59);
- const strike=h.strike>0;
- const burst=moving&&u.speed>135&&!heavy;
- const command=h.id===1&&({Attack01:profile[0],Attack02:profile[1],Attack03:profile[2],
-   JumpAttack:'Sword_GroundPound_RM',SpinAttack:profile[3],Block:'Sword_Block',Roll:'Roll',
-   DodgeLeft:'Dodge_Left',DodgeRight:'Dodge_Right',DodgeBackward:'Dodge_Left'})[h.motion];
- const clip=h.dead?(heavy?'Death02':'Death01'):h.spawn?'Crouch_Exit':command|| (h.cast?profile[3]:
-  strike?profile[(h.sequence-1)%3]:h.hit?(heavy?'Hit_Stomach':'Hit_Chest'):
-  h.dash||burst?'Sprint_Loop':moving?(!u.running?'Walk_Fwd_Loop':'Jog_Fwd_Loop'):h.id===8?'Pistol_Idle_Loop':h.id===1?'Sword_Idle':'Idle_Loop');
- const g=u.a.animationGroups.find(x=>x.name===clip);
+ const angle=Math.PI/2-(h.angle||0),delta=angle-u.root.rotation.y;
+ const yaw=Math.atan2(Math.sin(delta),Math.cos(delta));
+ u.root.rotation.y+=u.active?yaw*(1-Math.exp(-dt*(h.attack?32:18))):yaw;
+ const pace=Number.isFinite(h.speed)?Math.max(0,h.speed):dt?Math.min(270,d/dt):0;
+ if(dt){
+  const old=u.speed??pace;u.speed=old+(pace-old)*(1-Math.exp(-dt*(pace>old?18:14)));
+ }
+ const moving=!!h.walk&&((u.speed??pace)>4||d>.15)&&d<45;
+ if(moving)u.running=(u.speed??pace)>(p.jog+(u.running?-7:3));
+ const strike=h.strike>0,burst=moving&&(u.speed??pace)>135;
+ const command=h.id===1&&({Attack01:p.strikes[0],Attack02:p.strikes[1],Attack03:p.strikes[2],
+    JumpAttack:'Sword_GroundPound_RM',SpinAttack:p.cast,Block:'Sword_Block',Roll:'Roll',
+    DodgeLeft:'Dodge_Left',DodgeRight:'Dodge_Right',DodgeBackward:'Dodge_Left'})[h.motion];
+ const map=u.groupByName??=new Map(u.a.animationGroups.map(x=>[x.name,x]));
+ const forced=typeof h.devClip==='string'?map.get(devName(h,p)):null;
+ const clip=h.dead?p.death:h.spawn?'Crouch_Exit':command||(h.cast?p.cast:
+   strike?p.strikes[strikeIndex(h.sequence)]:h.hit?p.hit:
+   h.dash||burst?p.dash:moving?(u.running?'Jog_Fwd_Loop':'Walk_Fwd_Loop'):p.idle);
+ const g=forced||map.get(clip)||map.get(p.idle);
  if(!g)return;
- const loop=!command&&!h.dead&&!h.spawn&&!h.cast&&!strike&&!h.hit;
- const rate=loop?(moving?Math.min(1.65,Math.max(.55,u.speed*(g.to-g.from)/30/(clip==='Walk_Fwd_Loop'?34:55))):heavy?.8:1):
-  (g.to-g.from)/30/(h.dead?1.5:h.spawn?1:command?h.duration:h.cast?.5:strike?h.period:.25);
- if(u.active!==g||(command&&h.motionId!==u.motionId)||u.loop!==loop||(strike&&u.serial!==h.sequence)){
-  u.previous?.stop();u.previous=u.active===g?null:u.active;
-  if(!u.previous)g.stop();
-  g.start(loop,rate);u.motionId=h.motionId;u.active=g;u.loop=loop;u.serial=h.sequence;u.fade=u.previous?0:1;
+ const loop=forced?(h.devClipLoop??g.name.endsWith('_Loop')):!command&&!h.dead&&!h.spawn&&!h.cast&&!strike&&!h.hit;
+ const serial=forced?(h.devClipSerial??h.devClip):
+  h.dead?'death':h.spawn?'spawn':command?`move:${h.motionId??h.motion}`:
+  strike?`strike:${h.sequence}`:h.cast?'cast':h.hit?'hit':'neutral';
+ const restarted=u.active!==g||u.loop!==loop||u.serial!==serial||u.forced!==!!forced;
+ if(restarted){
+  if(u.previous)u.previous.stop();
+  u.previous=u.active===g?null:u.active;
+  g.stop();g.start(loop,1);u.active=g;u.loop=loop;u.serial=serial;u.forced=!!forced;
+  u.fade=u.previous?0:1;u.began=t;u.sampled=null;
  }
- g.speedRatio=rate;
- // Match the pose to the simulation even when the renderer misses frames.
- if(!loop&&(command||strike&&!h.cast&&!h.dead&&!h.spawn)){
-  const remaining=command?h.left:h.strike,period=command?h.duration:h.period;
-  const phase=1-Math.max(0,Math.min(1,remaining/period));
-  g.pause();g.goToFrame(g.from+phase*(g.to-g.from));
- }
- const travel=moving&&loop&&!h.dash;
- const step=dt/(heavy?.155:.115);
- u.mix=Math.min(1,Math.max(0,(u.mix||0)+(travel?step:-step)));
+ const gaitClip=locomotion.test(g.name);
+ const travel=moving&&loop&&!h.dash&&!forced&&gaitClip;
+ const step=dt/(p.duty>.02?.155:.115);
+ u.mix=clamp01((u.mix||0)+(travel?step:-step));
  const old=u.runWeight??0;
- u.runWeight=travel?old+Math.max(-step,Math.min(step,Number(u.running)-old)):old;
+ u.runWeight=travel?clamp01(old+Math.max(-step,Math.min(step,Number(u.running)-old))):old;
  const weight=u.runWeight;
  const ref=u.rigs[0];
- if(ref){
-  const length=ref.bones[9].position.length()+ref.bones[10].position.length();
-  const cycle=length*(heavy?1.31+.68*weight:1.45+.88*weight)*ref.unit;
-  if(travel){
-   // One clock for every mesh, including both clips during gait transitions.
-   u.phase=((u.phase||0)+d/cycle)%1;
-   for(const track of [g,u.previous]){
-    if(!track||!/(Walk_Fwd|Jog_Fwd|Sprint)_Loop/.test(track.name))continue;
-    track.pause();track.goToFrame(track.from+u.phase*(track.to-track.from));
-   }
+ const length=ref?ref.bones[9].position.length()+ref.bones[10].position.length():24;
+ const cycle=Math.max(1,length*(p.strideWalk+(p.strideRun-p.strideWalk)*weight)*(ref?.unit??1));
+ const scrub=Number.isFinite(h.devClipPhase)&&forced;
+ const timed=!loop&&!forced;
+ if(scrub||timed){
+  const since=Math.max(0,t-u.began);
+  const duration=h.dead?p.deathTime:h.spawn?1:command?h.duration:h.cast?.5:strike?h.period:.24;
+  const age=h.dead?(h.deathAge??since):h.spawn?(h.spawnAge??since):since;
+  const phase=scrub?clamp01(h.devClipPhase):
+    command&&Number.isFinite(h.left)&&h.duration>0?clamp01(1-h.left/h.duration):
+    strike&&!h.cast&&!h.dead&&!h.spawn&&h.period>0?clamp01(1-h.strike/h.period):
+    clamp01(age/Math.max(.01,duration||.24));
+  g.pause();g.goToFrame(g.from+phase*(g.to-g.from));u.sampled=g;
+ }else if(travel){
+  // One distance-driven phase across travel clips, preserved on jog/stride swaps.
+  u.phase=((u.phase||0)+d/cycle)%1;
+  for(const track of [g,u.previous]){
+   if(!track||!locomotion.test(track.name))continue;
+   track.pause();track.goToFrame(track.from+u.phase*(track.to-track.from));
   }
-  for(const rig of u.rigs){
-   if(!loop||h.dash||d>=45||!u.mix)rig.anchors=null;
-   rig.groundedStrike=!h.dead&&!h.dash&&!h.spawn&&(strike||/^Attack[0-9]/.test(h.motion||''))&&h.motion!=='JumpAttack';
-   rig.slashing=h.id===1&&!h.dead&&(strike||h.cast||/^Attack|SpinAttack|JumpAttack/.test(h.motion||""));
-   rig.gait=loop&&!h.dash?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
-    height,x:h.x,z:h.y,angle:Math.PI/2-u.root.rotation.y,travel}:null;
-  }
+  u.sampled=g;
+ }else if(u.sampled===g){g.restart();u.sampled=null}
+ const forward=Math.PI/2-u.root.rotation.y;
+ const direction=strideMotion({dx,dz,angle:forward});
+ if((Number.isFinite(h.speedX)&&Number.isFinite(h.speedY)&&Math.hypot(h.speedX,h.speedY)>3)||d>.03){
+  const actual=Number.isFinite(h.speedX)&&Number.isFinite(h.speedY)&&Math.hypot(h.speedX,h.speedY)>3
+   ?strideMotion({dx:h.speedX,dz:h.speedY,angle:forward}):direction;
+  u.direction=actual;
+ }
+ for(const rig of u.rigs){
+  if(!loop||h.dash||d>=45||!u.mix||forced)rig.anchors=null;
+  rig.groundedStrike=!forced&&!h.dead&&!h.dash&&!h.spawn&&(strike||/^Attack[0-9]/.test(h.motion||''))&&h.motion!=='JumpAttack';
+  rig.slashing=h.id===1&&(forced?/Attack|Sword_Heavy|GroundPound/.test(g.name):!h.dead&&(strike||h.cast||/^Attack|SpinAttack|JumpAttack/.test(h.motion||'')));
+  rig.gait=loop&&!h.dash&&!forced?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
+    height,x:h.x,z:h.y,angle:forward,travel,direction:u.direction,duty:p.duty}:null;
  }
  if(u.previous){
-  u.fade=Math.min(1,u.fade+dt/(loop?.16:.08));
+  u.fade=clamp01(u.fade+dt/(loop?.16:.085));
   u.previous.setWeightForAllAnimatables(1-u.fade*u.fade*(3-2*u.fade));
   if(u.fade===1){u.previous.stop();u.previous=null}
  }
  g.setWeightForAllAnimatables(u.fade*u.fade*(3-2*u.fade));
+ return g.name;
 }
  function autoHeroSkin(a,min,max,B,scene,file){const H=max.y-min.y,W=max.x-min.x,cx=(min.x+max.x)/2,cz=(min.z+max.z)/2;const V=(x,y,z=0)=>new B.Vector3(cx+x*W,min.y+y*H,cz+z*H);// Normalized joint landmarks measured on the individual character silhouettes.
  const [ax,shoulder,ex,ey,wx,wrist,hx,waist,chin]=landmarks[file];

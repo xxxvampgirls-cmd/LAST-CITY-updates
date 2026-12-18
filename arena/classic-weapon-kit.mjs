@@ -123,4 +123,3 @@ export function makeClassicWeapon(B,scene,heroSpec,{heroMesh,handBone,material,r
  const secondary=spec.secondary?new B.Vector3(...spec.secondary):null,primary=B.Vector3.Zero(), idle=spec.vertical?new B.Vector3(0,-8,0):new B.Vector3(-4,0,0);
  return {mesh,spec,triangles:data.indices.length/3,grip:{primary,secondary,idle},update(h){mesh.setEnabled(!!h&&!h.dead&&(h.hp==null||h.hp>0))},hide(){mesh.setEnabled(false)},getGripToRef(which,out){const p=which==='secondary'?secondary:which==='idle'?idle:primary;if(!p)return false;B.Vector3.TransformCoordinatesToRef(p,mesh.computeWorldMatrix(true),out);return true;},dispose(){mesh.detachFromBone();mesh.dispose()}};
 }
-

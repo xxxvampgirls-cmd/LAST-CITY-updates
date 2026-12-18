@@ -41,7 +41,7 @@ export async function loadAnimatedFox(B,scene){
    const angle=Math.PI/2-(p.angle||0);yaw??=angle;
    yaw+=Math.atan2(Math.sin(angle-yaw),Math.cos(angle-yaw))*(1-Math.exp(-dt*15));
    root.rotation.y=yaw;root.scaling.setAll(base*(p.scale||1));
-   const rest={look:'idle_alt',sit:'sit',sniff:'eat',sleep:'sleep',guard:'assist',rebound:'jump'};
+   const rest={combat:'assist',victory:'jump',look:'idle_alt',sit:'sit',sniff:'eat',sleep:'sleep',guard:'assist',rebound:'jump'};
    const distance=Math.hypot(p.x-(lastX??p.x),p.y-(lastY??p.y));
    lastX=p.x;lastY=p.y;
    const key=p.testClip||(p.state==='rebound'?'jump':p.attack?'attack':p.summon?'jump':p.speed>3?(p.speed>(active===run?67:84)?'run':'walk'):rest[p.state]||'idle');

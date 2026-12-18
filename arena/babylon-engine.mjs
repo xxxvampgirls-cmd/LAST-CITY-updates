@@ -1,7 +1,7 @@
 import {makeClassicWeapon} from './classic-weapon-kit.mjs?v=cast1';
 import {createFoxRenderer} from './classic-fox-render.mjs?v=cast1';
-import {bindFeet,floorContact} from './classic-feet.mjs?v=172';
-import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=172strike';
+import {bindFeet,floorContact} from './classic-feet.mjs?v=cast1';
+import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=cast1';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
 import {createClassicWorld} from './classic-world.mjs?v=172w';
@@ -12,7 +12,7 @@ import {createAtmosphere} from './atmosphere.mjs?v=172fall';
 import {makeStudioMaterials} from './studio-materials.mjs?v=91';
 import {makeRoninPrototype} from './ronin-prototype.mjs?v=101';
 import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=172';
-import {makeHeroRig} from './hero-rig.mjs?v=172';
+import {makeHeroRig} from './hero-rig.mjs?v=cast1';
 import {terrainCanvas} from './terrain-canvas.mjs?v=101';
 import {preparedTerrain} from './asset-cache.mjs?v=101';
 import {createWorldArt} from './world-art.mjs?v=1101';
@@ -96,7 +96,7 @@ function create(canvas,providedEngine=null){
   if(!visible){u.active?.pause();u.previous?.pause()}
   else{u.active?.restart();u.previous?.restart();u.x=u.y=u.time=undefined}
  }
- if(!rigEnabled){roninGLB?.hide();return;}let roninSeen=false;let seen=new Set();rigTriangles=0;for(let h of list||[]){if(roninGLB&&h.id===1&&!customHeroes.has(1)){roninSeen=true;roninGLB.update(h,classic.height(h.x,h.y));rigTriangles+=roninGLB.triangles;continue}const custom=customHeroes.get(h.id);if(custom){customHeroUpdate(custom,h,time);rigTriangles+=custom.tri;continue}if(referenceHero&&h.player){referenceHero.update(h,time);rigTriangles+=4898;continue}let r=heroRigs.get(h.id);if(!r)continue;r.update(h,time,(x,z)=>classic.height(x,z));r.mesh.position.y+=classic.height(h.x,h.y);seen.add(h.id);rigTriangles+=r.triangles}if(!roninSeen)roninGLB?.hide();for(let [id,r] of heroRigs)if(!seen.has(id))r.hide()}
+ if(!rigEnabled){roninGLB?.hide();return;}let roninSeen=false;let seen=new Set();rigTriangles=0;for(let h of list||[]){if(roninGLB&&h.id===1&&!customHeroes.has(1)){roninSeen=true;roninGLB.update(h,classic.height(h.x,h.y));rigTriangles+=roninGLB.triangles;continue}const custom=customHeroes.get(h.id);if(custom){customHeroUpdate(custom,h,time);rigTriangles+=custom.tri;continue}if(referenceHero&&h.player){referenceHero.update(h,time);rigTriangles+=4898;continue}let r=heroRigs.get(h.id);if(!r)continue;r.update(h,time,(x,z)=>classic.height(x,z));seen.add(h.id);rigTriangles+=r.triangles}if(!roninSeen)roninGLB?.hide();for(let [id,r] of heroRigs)if(!seen.has(id))r.hide()}
  function updatePoses(entries){
   for(let p of activePoses)p.count=0;
   poseCount=0;poseTriangles=0;const used=new Set();

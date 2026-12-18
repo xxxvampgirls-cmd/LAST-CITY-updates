@@ -12,3 +12,6 @@
 .lc-character-dev p{margin:0;color:#f8cf9e}
 .lc-character-dev p:empty{display:none}
 @media(orientation:landscape) and (max-height:480px){.lc-character-dev{inset-block-start:max(2.8rem,env(safe-area-inset-top))}.lc-character-dev>div:not([hidden]){max-height:calc(100dvh - 6rem - env(safe-area-inset-bottom))}}
+
+.lc-dev-shell .lc-character-dev{position:static;display:block;width:100%;margin-top:.5rem}
+.lc-dev-shell .lc-character-dev>div:not([hidden]){max-height:none}

@@ -7,6 +7,15 @@ export function footPath(phase,stride,run,length,duty=.55-.19*run){
  // Match ground-relative velocity through toe-off and landing.
  return [stride*(s-.5*duty-u*(1-duty)),16*u*u*(1-u)*(1-u)*length*(.21+.15*run),false];
 }
+// Direction in heading space. Applies to visual feet only, so facing a target
+// while retreating no longer plays a forward gait in the opposite direction.
+export function strideMotion({dx,dz,angle}){
+ const n=Math.hypot(dx,dz);
+ if(!Number.isFinite(n)||n<.0001)return {fore:1,side:0};
+ const sin=Math.sin(angle),cos=Math.cos(angle);
+ return {fore:(dx*cos+dz*sin)/n,side:(dx*sin-dz*cos)/n};
+}
+
 export function groundCast(B,rig,gait){
  const {sk,bones,legs,rest,unit}=rig,{phase,stride,run,mix,height,x,z,angle}=gait;
  const V=B.Vector3,Q=B.Quaternion;
@@ -14,14 +23,17 @@ export function groundCast(B,rig,gait){
  sk.computeAbsoluteMatrices(true);
  const pelvis=bones[0],original=pelvis.position.clone();
  let level=rest[0].y+rig.clearance/unit;
+ const direction=gait.direction??{fore:1,side:0};
+ const duty=Math.max(.30,Math.min(.65,.55-.19*run+(gait.duty??0)));
  const goals=[];
  for(const [index,offset] of legs){
   const hip=abs(index),ankle=rest[index+2];
   const a=bones[index+1].position.length(),b=bones[index+2].position.length(),len=a+b;
-  const [fore,lift,plant]=footPath((phase+offset)%1,stride,run,len);
-  const target=ankle.clone();target.z+=fore*mix;target.y+=lift*mix;
+  const [fore,lift,plant]=footPath((phase+offset)%1,stride,run,len,duty);
+  const target=ankle.clone();target.z+=fore*mix*direction.fore;
+  target.x+=fore*mix*direction.side;target.y+=lift*mix;
   const cos=Math.cos(angle),sin=Math.sin(angle);
-  const across=(ankle.x-rest[0].x)*unit,along=(target.z-rest[0].z)*unit;
+  const across=(target.x-rest[0].x)*unit,along=(target.z-rest[0].z)*unit;
   let wx=x+cos*along+sin*across,wz=z+sin*along-cos*across;
   const anchors=rig.anchors??=new Map();
   const pin=anchors.get(index);
