@@ -8,9 +8,9 @@ const FALLBACK={Listen:'Scan',IdleRelax:'Idle',IdleAlert:'Idle',Scan:'Listen',St
 const polar=(x,y,r,a)=>[x+r*Math.cos(a),y+r*Math.sin(a)];
 export function selectWolfClip(name,names){return names.has(name)?name:names.has(FALLBACK[name])?FALLBACK[name]:names.has('Idle')?'Idle':names.keys().next().value;}
 export function createCyberwolfView(B,scene,height,species='cyberwolf'){
- const scarab=species==='scarab',lord=species==='lord',plasma=species==='plasmabeast',gait=plasma?PLASMA_GAIT:lord?LORD_GAIT:scarab?SCARAB_GAIT:GAIT,
- timing=plasma?{...TIME,Warning:.81,Discharge:.68,Recover:.49,Hit:.23,Death:1.73,Respawn:1.1}:lord?{...TIME,Slam:1.04,Sweep:1.08,Pulse:1.10,Stomp:.9,Enrage:.96,Recover:.70,Death:2.35,Respawn:1.35}:scarab?{...TIME,Warning:.78,Charge:.36,Bite:.61,Shell:.92,Recover:.65,Hit:.27,Death:1.71,Respawn:1}:TIME,
- model=plasma?'Плазмозверь · оригинальная GLB':lord?'Механический Лорд · оригинальная GLB':scarab?'Скарабей · оригинальная GLB':'Киберволк · оригинальная GLB',
+ const scarab=species==='scarab',lord=species==='lord',drone=species==='hunterdrone',plasma=species==='plasmabeast',gait=drone?{Walk:43,Run:50,Return:45}:plasma?PLASMA_GAIT:lord?LORD_GAIT:scarab?SCARAB_GAIT:GAIT,
+ timing=drone?{...TIME,Warning:.70,Discharge:.60,Recover:.53,Hit:.24,Death:1.63,Respawn:.97}:plasma?{...TIME,Warning:.81,Discharge:.68,Recover:.49,Hit:.23,Death:1.73,Respawn:1.1}:lord?{...TIME,Slam:1.04,Sweep:1.08,Pulse:1.10,Stomp:.9,Enrage:.96,Recover:.70,Death:2.35,Respawn:1.35}:scarab?{...TIME,Warning:.78,Charge:.36,Bite:.61,Shell:.92,Recover:.65,Hit:.27,Death:1.71,Respawn:1}:TIME,
+ model=drone?'Дрон-охотник · оригинальная GLB':plasma?'Плазмозверь · оригинальная GLB':lord?'Механический Лорд · оригинальная GLB':scarab?'Скарабей · оригинальная GLB':'Киберволк · оригинальная GLB',
  file=new URL('./classic-monsters/'+species+'.glb.gz?v=4',import.meta.url);
  let bank,pending,disposed=false,worldId;
  const wolves=new Map();
@@ -48,7 +48,7 @@ export function createCyberwolfView(B,scene,height,species='cyberwolf'){
    m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;lo=Math.min(lo,b.minimumWorld.y);hi=Math.max(hi,b.maximumWorld.y);
   }}
   if(!Number.isFinite(lo)||hi-lo<.001){a.animationGroups.forEach(g=>g.dispose());a.skeletons.forEach(s=>s.dispose());r.dispose();return null}
-  const scale=(plasma?34:lord?108:scarab?34:44)/(hi-lo);r.scaling.setAll(scale);
+  const scale=(drone?39:plasma?34:lord?108:scarab?34:44)/(hi-lo);r.scaling.setAll(scale);
   const names=new Map(a.animationGroups.map(g=>[g.name,g])),targets=new Map();
   for(const g of names.values()){
    g.stop();for(const {target} of g.targetedAnimations)
@@ -111,7 +111,7 @@ export function createCyberwolfView(B,scene,height,species='cyberwolf'){
      const s=(1-age/span)*(lord?2.8:e.kind==='death'?2.1:e.kind==='step'?1.2:1.5)*(1+j%3*.22),k=n*16,j4=n*4;
      matrices.fill(0,k,k+16);matrices[k]=s;matrices[k+5]=s;matrices[k+10]=s;matrices[k+12]=x;matrices[k+13]=height(x,y)+2+h;matrices[k+14]=y;matrices[k+15]=1;
      const cyan=!scarab&&j%3!==0&&e.kind!=='step';
-     colors[j4]=plasma?(cyan?.58:1):cyan?.17:.95;colors[j4+1]=plasma?(cyan?.84:.31):cyan?.76:.56;colors[j4+2]=plasma?1:cyan?.67:.26;colors[j4+3]=1;
+     colors[j4]=drone?(cyan?.36:1):plasma?(cyan?.58:1):cyan?.17:.95;colors[j4+1]=drone?(cyan?.82:.56):plasma?(cyan?.84:.31):cyan?.76:.56;colors[j4+2]=drone?(cyan?1:.19):plasma?1:cyan?.67:.26;colors[j4+3]=1;
     }
    }
   }
@@ -126,37 +126,39 @@ export function createCyberwolfView(B,scene,height,species='cyberwolf'){
    let u=wolves.get(z);
    if(!u&&!(u=instance(z)))continue;
    wolves.set(z,u);
-   const mind=z[plasma?'plasma':lord?'lordState':scarab?'scarab':'wolf'],mode=z.devMonsterClip||(!z.hp?'Death':z.monsterAction||'Idle'),age=Math.max(0,v.time-(mind?.since??mind?.at??v.time));
-   const gone=!z.hp&&(!mind||mind.mode==='Dormant'||age>(lord?3.08:scarab?2.37:2.18))&&!z.devMonsterClip,far=Math.hypot(z.x-v.cam.x,z.y-v.cam.y)>Math.max(650,1150/(v.zoom||.85));
+   const mind=z[drone?'drone':plasma?'plasma':lord?'lordState':scarab?'scarab':'wolf'],mode=z.devMonsterClip||(!z.hp?'Death':z.monsterAction||'Idle'),age=Math.max(0,v.time-(mind?.since??mind?.at??v.time));
+   const gone=!z.hp&&(!mind||mind.mode==='Dormant'||age>(drone?2.30:lord?3.08:scarab?2.37:2.18))&&!z.devMonsterClip,far=Math.hypot(z.x-v.cam.x,z.y-v.cam.y)>Math.max(650,1150/(v.zoom||.85));
    const serial=z.devMonsterClip?z.devMonsterSerial:mind?.serial;
    u.r.setEnabled(!gone&&!far);
    if(gone||far){u.warning.setEnabled(false);u.active?.stop();u.active=null;continue;}
    u.r.position.set(z.x,height(z.x,z.y)-u.lo*u.scale,z.y);
    u.r.rotation.y=Math.PI/2-(z.angle||0);
-   for(const m of u.meshes)m.visibility=z.hp||z.devMonsterClip?1:1-smooth(sat((age-(lord?2.33:scarab?1.69:1.47))/.67));
-   const clip=selectWolfClip(lord&&mode==='Guard'&&!u.names.has('Guard')?'Idle':mode,u.names),g=u.names.get(clip);
+   for(const m of u.meshes)m.visibility=z.hp||z.devMonsterClip?1:1-smooth(sat((age-(drone?1.63:lord?2.33:scarab?1.69:1.47))/.67));
+   const flight=drone&&!z.devMonsterClip&&((mode==='Walk'&&mind?.focus&&u.names.has('Fly_Orbit'))?'Fly_Orbit':
+    (mode==='Scan'&&!mind?.focus&&mind?.patrolIndex%2&&u.names.has('Hover'))?'Hover':null);
+   const clip=selectWolfClip(flight||(lord&&mode==='Guard'&&!u.names.has('Guard')?'Idle':mode),u.names),g=u.names.get(clip);
    if(!g)continue;
    if(g!==u.active||serial!==u.serial){
     u.blend=!!u.active;u.begin=v.time;
     if(u.blend)for(const k of u.targets.values()){k.p.copyFrom(k.target.position);k.q.copyFrom(k.target.rotationQuaternion);}
-    u.active?.stop();u.active=g;u.serial=serial;g.start(LOOPS.has(mode));g.pause();
+    u.active?.stop();u.active=g;u.serial=serial;g.start(LOOPS.has(mode)||drone&&['Hover','Fly_Orbit','Scan'].includes(clip));g.pause();
    }
    const src=(g.to-g.from)/(g.targetedAnimations[0]?.animation.framePerSecond||30)||1;
    let phase=(z.devMonsterClip?Math.max(0,v.time-u.begin):age)/(lord&&mode==='Warning'&&mind?.pattern?mind.pattern.wind:timing[mode]||src);
-   if(!z.devMonsterClip&&gait[mode])phase=u.phase=(u.phase+Math.max(0,Math.min(18,(z.visualTravel??z.travel??0)-u.travel))/gait[mode])%1;
-   else if(LOOPS.has(mode))phase%=1;
+   if(!z.devMonsterClip&&!flight&&gait[mode])phase=u.phase=(u.phase+Math.max(0,Math.min(18,(z.visualTravel??z.travel??0)-u.travel))/gait[mode])%1;
+   else if(LOOPS.has(mode)||drone&&['Hover','Fly_Orbit','Scan'].includes(clip))phase%=1;
    u.travel=z.visualTravel??z.travel??0;g.goToFrame(g.from+(g.to-g.from)*sat(phase));
    const alpha=sat((v.time-u.begin)/.13);
    if(u.blend&&alpha<1)for(const k of u.targets.values()){
     const p=k.target.position,q=k.target.rotationQuaternion;
     B.Vector3.LerpToRef(k.p,p,smooth(alpha),p);B.Quaternion.SlerpToRef(k.q,q,smooth(alpha),q);
    }else u.blend=false;
-   u.clip=clip;u.plant=!['Lunge','Charge','Death','Respawn'].includes(mode);warn(u,z,v.time);
+   u.clip=clip;u.plant=!drone&&!['Lunge','Charge','Death','Respawn'].includes(mode);warn(u,z,v.time);
   }
   motes(zs,v.time,v);
  }
  function info(z){
-  const u=wolves.get(z),w=z?.[plasma?'plasma':lord?'lordState':scarab?'scarab':'wolf'],foe=plasma?w?.focus:scarab||lord?w?.target:w?.foe;
+  const u=wolves.get(z),w=z?.[drone?'drone':plasma?'plasma':lord?'lordState':scarab?'scarab':'wolf'],foe=plasma||drone?w?.focus:scarab||lord?w?.target:w?.foe;
   return {model:bank?model:'Резервная модель',clip:u?.clip||null,clips:u?[...u.names.keys()]:[],
    behavior:plasma?(w?.mode||'Idle')+' · заряд '+Math.round((w?.charge||0)*100)+'%':lord?(w?.mode||'Idle')+' · фаза '+((w?.phase||0)+1)+'/3':w?.mode||z?.monsterAction||'Idle',threat:foe?Math.round(Math.hypot(foe.x-z.x,foe.y-z.y))+' ед.':'нет цели',
    bones:u?.a.skeletons[0]?.bones.length||0,triangles:u?u.meshes.reduce((s,m)=>s+m.getTotalIndices()/3,0):0};

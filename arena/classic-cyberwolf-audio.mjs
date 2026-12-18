@@ -31,10 +31,19 @@ const plasma=Object.freeze({
   death:   [480,1.8,6,[[0,'noise',5000,380,.25,.123],[.022,'triangle',1150,112,.28,.070],[.075,'sine',271,63,.26,.117],[.22,'noise',3700,600,.12,.076]]],
   respawn: [405,1.4,3,[[0,'sine',286,820,.30,.086],[.104,'triangle',570,1480,.21,.075],[.24,'sine',1190,1990,.16,.064],[.27,'noise',3600,2100,.12,.050]]],
 });
+// Clockwork quartz bird: bright paired chirps, hinged-wing clicks, a brief capacitor release.
+const drone=Object.freeze({
+ step:[153,.24,1,[[0,'sine',1520,1840,.065,.036],[.031,'triangle',1070,750,.040,.045]]],
+ warning:[390,.78,3,[[0,'sine',532,675,.12,.094],[.18,'triangle',860,1100,.12,.068],[.39,'sine',1250,1675,.18,.076]]],
+ attack:[421,.37,4,[[0,'triangle',1990,505,.13,.133],[.013,'noise',4900,670,.22,.103],[.045,'sine',820,265,.17,.058]]],
+ hit:[244,.19,2,[[0,'square',770,272,.065,.078],[.025,'triangle',1455,705,.041,.045]]],
+ death:[430,1.65,5,[[0,'sine',1540,350,.35,.082],[.115,'noise',2700,360,.27,.105],[.24,'triangle',480,89,.38,.064]]],
+ respawn:[365,1.2,2,[[0,'triangle',185,540,.22,.082],[.22,'sine',930,1330,.21,.063]]]
+});
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 
 export function createCyberwolfAudio({context,destination,volume=()=>1,motif='wolf'}={}) {
-  const cues=motif==='plasma'?plasma:motif==='lord'?lord:motif==='scarab'?scarab:wolf;
+  const cues=motif==='drone'?drone:motif==='plasma'?plasma:motif==='lord'?lord:motif==='scarab'?scarab:wolf;
   let ctx, owned=false, armed=false, dead=false, noise;
   const last = new Map(), events=new Set();
   const shared = () => typeof context==='function'?context():context;

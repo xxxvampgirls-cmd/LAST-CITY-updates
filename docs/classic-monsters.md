@@ -34,3 +34,7 @@ Fourth original model, a low crystal salamander with four independently weighted
 Raw GLB SHA-256 `964a679c211ea9d84facac49b70bdde530f0f0d7191aa8b2e05c7ac3d252e1dc`; test rig and floor contact with `tests/audit-plasma-beast.py`. Build renders native four-leg motion and a settled belly-down pose.
 
 The current Classic map review covered the six distinct camp labels and both bosses at two camera bearings/zoom levels. The Drone Hunter still uses a fallback body. The Energy Golem uses the older turtle rig, while the Ore Beetle and Guardian use pre-existing GLBs. None of those four has been represented as a completed remodel in this stage.
+
+## Дрон-охотник · Hunter Drone
+
+Original lacquer and copper clockwork crane automaton; no model marketplace or downloaded samples. Real 25-joint articulated native skeleton, 28 authored clips, 5,932 triangles, 423,835-byte deterministically compressed GLB. Source and headless pose audit are `tests/build-hunter-drone.py` and `tests/audit-hunter-drone.py`. Warning .70 sec, Discharge .60 sec with the contact at .55 of clip. The drone patrols its old 105-unit territory, probes around the player, and only damages once on the displayed line, with the old 14 attack. Obstructions, late dodges and leaving the territory negate a shot. Rewards remain five drops worth 40 gold, original XP, and a 24-second wait. Unique positional synthetic chirps, visible cyan beam, sparks and timed reassembly, using the already shipped living camp.
