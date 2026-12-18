@@ -23,7 +23,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, max=10,
     let rig;
     try {
       if (!fallback) {
-        try { rig=await source(B,scene); }
+        try { rig=await source(B,scene,{lod1:true}); }
         catch (err) {
           fallback=true;
           onError?.('Classic fox animation unavailable; using procedural fallback',err);
@@ -89,7 +89,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, max=10,
       const p=slot.input;
       p.x=pet.x;p.y=pet.y;p.angle=pet.angle||0;p.scale=pet.scale||1;
       p.speed=pet.speed||0;p.state=pet.state||'idle';p.attack=Boolean(pet.attack);
-      p.summon=Boolean(pet.summon);p.walk=p.speed>3;
+      p.summon=Boolean(pet.summon)||(p.state==='victory'&&pet.actionAge<.65);p.walk=p.speed>3;
       const h=groundY?.(p.x,p.y)||0;
       if (pet.lead||fresh||candidates[i].priority<radius2*.31||time>=slot.nextPose) {
         slot.nextPose=time+1/18;

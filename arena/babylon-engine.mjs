@@ -458,7 +458,7 @@ if(g){
   const dt=partyLastRender===null?1/60:Math.max(0,v.time-partyLastRender);
   partyLastRender=v.time;
   if(!partyFoxRenderer&&v.partyFoxes?.length){
-   partyFoxRenderer=createFoxRenderer({B,scene,max:mobile?6:10,visibleDistance:450,groundY:classic.height});
+   partyFoxRenderer=createFoxRenderer({B,scene,max:10,visibleDistance:450,groundY:classic.height});
    scene.onDisposeObservable.addOnce(()=>partyFoxRenderer.dispose());
   }
   partyFoxRenderer?.sync(v.partyFoxes||[],{x:v.cam.x,z:v.cam.y},dt||1/60);
