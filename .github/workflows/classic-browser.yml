@@ -10,6 +10,7 @@ on:
       - 'tests/classic-premium-*.cjs'
       - 'tests/classic-lobby-maprail*.cjs'
       - 'tests/classic-recorded-contact*.cjs'
+      - 'tests/classic-frontline-audio*.cjs'
       - 'arena/audio/classic/contact/**'
   workflow_dispatch:
 permissions:
@@ -31,6 +32,8 @@ jobs:
       - run: node tests/classic-lobby-maprail-browser.cjs
       - run: node --test tests/classic-recorded-contacts.cjs
       - run: node tests/classic-recorded-contact-browser.cjs
+      - run: node --test tests/classic-frontline-audio.cjs
+      - run: node tests/classic-frontline-audio-browser.cjs
       - run: node tests/classic-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()

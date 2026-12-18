@@ -17,11 +17,13 @@ section{margin:12px 0;padding:15px;border:1px solid var(--line);border-radius:13
 <section><h2>Шаги по поверхностям</h2><p>У каждой поверхности шесть вариантов. Выбор героя меняет вес шага и тембр.</p><select id="hero" aria-label="Герой"></select><div id="steps" class="group"></div></section>
 <section><h2>Атмосфера карт</h2><div id="maps" class="group"></div></section>
 <section><h2>Контакт оружия и щита</h2><div class="group" id="contacts"></div></section>
+<section><h2>Башни и роботы</h2><div class="group" id="frontline"></div></section>
 <div id="cues"></div>
 <section><h2>Лесные монстры</h2><select id="monster" aria-label="Вид монстра"></select><div class="group" id="neutral"></div></section>
 </main>
 <script src="classic-premium-mixer.js?v=1"></script>
 <script src="classic-recorded-contacts.js?v=1"></script>
+<script src="classic-frontline-audio.js?v=1"></script>
 <script src="classic-quiet-audio.js?v=4"></script>
 <script src="classic-monster-spawn-audio.js?v=mix1-1"></script>
 <script type="module">
@@ -33,6 +35,7 @@ let mixer,spawn;
 const behaviors=new Map();
 const audio=window.createClassicQuietAudio(()=>state);
 const contacts=window.ClassicRecordedContacts.create(()=>({on:true,ctx:state.ctx,output:mixer?.input('fx')}));
+const front=window.ClassicFrontlineAudio.create(()=>({on:true,ctx:state.ctx,output:mixer?.input('fx')}));
 async function unlock(){
   if(!state.ctx){
     state.ctx=new (window.AudioContext||window.webkitAudioContext)();
@@ -72,6 +75,12 @@ for(const [label,event] of [
     await window.ClassicRecordedContacts.preload(state.ctx);
     if(!contacts.play({...event,local:true}))throw Error('recording unavailable');
   });
+}
+for(const [label,kind] of [
+ ['Выстрел башни','towerShot'],['Разрушение башни','towerDown'],
+ ['Импульс робота','robotShot'],['Отключение робота','robotDown']
+]){
+  button($('frontline'),label,()=>{if(!front.play(kind,null,{local:true}))throw Error('audio unavailable');});
 }
 const beasts=[['cyberwolf','Киберволк','wolf'],['scarab','Скарабей','scarab'],['plasmabeast','Плазмозверь','plasma'],['golem','Энергоголем'],['drone','Дрон-охотник','drone'],['orebeetle','Рудный жук'],['lord','Лорд','lord'],['guardian','Хранитель']];
 beasts.forEach(([id,label])=>$('monster').add(new Option(label,id)));
