@@ -1,13 +1,16 @@
+import {buildBattleground, underpaintBattleground, stoneVerge} from "./classic-battleground.mjs?v=1";
+
 // The map is described in simulation XY. Babylon uses XZ and a positive Y elevation.
 const TAU = Math.PI*2, clamp = t=>Math.max(0,Math.min(1,t));
 const ease = t=>{ t=clamp(t);return t*t*(3-2*t); };
 const random = seed=>()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
 
-export function makeValley(w, mobile) {
+export function makeValley(w, mobile, artMode="off") {
   const S=w.size;
   // Anti-symmetric stream: distances and cover on opposite banks agree after a half turn.
   // The two boss platforms sit on raised banks, with a continuous channel around them.
   const {stream,bank,bridges}=window.riverLayout(w);
+  const battleground=buildBattleground(w,{bank},artMode);
   const sites=[...w.bosses,...w.camps,...w.bases,...(w.towers||[])].map(o=>({
     x:o.x,y:o.y,r:({base:92,camp:49,tower:36})[o.kind]||91,level:o.kind==='base'?8:2
   }));
@@ -19,6 +22,7 @@ export function makeValley(w, mobile) {
     let h=7.8+4.3*Math.cos((X+Y)/82)+3.8*Math.cos((X-Y)/57)+Math.cos(X/33)*Math.cos(Y/36);
     h+=22*ease(1-Math.min(x,S-x,y,S-y)/88);
     h=-3+ease((d-30)/37)*(h+3);
+    if(battleground)h+=battleground.relief(x,y);
     for(const p of sites){
       const dx=x-p.x,dy=y-p.y;
       if(Math.abs(dx)>p.r+44||Math.abs(dy)>p.r+44)continue;
@@ -44,7 +48,7 @@ export function makeValley(w, mobile) {
     }
     return h;
   }
-  return {S,n,step,samples,stream,bank,bridges,land,height};
+  return {S,n,step,samples,stream,bank,bridges,land,height,battleground};
 }
 
 function line(g,ps,width,c) {
@@ -61,7 +65,7 @@ function halo(g,x,y,w,h,c,angle=0){
   g.fillStyle=grad;g.fillRect(-1,-1,2,2);g.restore();
 }
 
-function flagstones(g,ps,rand){
+function flagstones(g,ps,rand,art){
   const colors=['#b4ae97','#bcb9a4','#b5b7a8','#babaa4','#c0b7a2','#bab19a','#bcbaa9'];
   for(let i=1;i<ps.length;i++){
     const p=ps[i-1],dx=ps[i].x-p.x,dy=ps[i].y-p.y,L=Math.hypot(dx,dy);
@@ -77,11 +81,21 @@ function flagstones(g,ps,rand){
       for(let row=0;row<5;row++){
         const y=-47.5+row*19,shift=row%2?.5:0;
         const left=Math.max(0,x-shift*len),right=Math.min(L,x+(1-shift)*len);
+        const s=Math.cos(Math.atan2(dy,dx)),t=Math.sin(Math.atan2(dy,dx));
+        const wx=p.x+(left+right)*.5*s-y*t,wy=p.y+(left+right)*.5*t+y*s;
+        const grade=art?.theme(wx,wy)||0,amount=art?.coverage(wx,wy)||0;
         function slab(u,v) {
+          if(art&&v-u<3)return;
           const a=.6+rand(),b=.7+rand();
           g.beginPath();g.moveTo(u+a,y+1);g.lineTo(v-2,y+.7);g.lineTo(v-.3,y+3);
           g.lineTo(v-b,y+17);g.lineTo(v-3,y+18.6);g.lineTo(u+1,y+18);g.lineTo(u+.3,y+15);g.closePath();
-          g.fillStyle=colors[Math.floor(rand()*colors.length)];g.fill();
+          const shade=Math.floor(rand()*colors.length);
+          g.fillStyle=colors[shade];g.fill();
+          if(amount>.02){
+            g.globalAlpha=amount*(.40+.28*Math.abs(grade));
+            g.fillStyle=(grade>0?['#a19283','#a8998b','#96887c','#ae9d8a','#9c8977','#93877d','#a49889']:
+              ['#c9c5ae','#c6c9b6','#bdc4ad','#d2c9ae','#c5c6b4','#c5c3b5','#b6bda8'])[shade];g.fill();g.globalAlpha=1;
+          }
           g.fillStyle='#e9dfbb77';g.fillRect(u+2,y+1,v-u-4,1.2);
           if(rand()<.22) {
             g.strokeStyle='#68786f4a';g.lineWidth=.8;g.beginPath();
@@ -162,6 +176,7 @@ export function paintValley(w,valley,layout,resolution){
     const r=45+rand()*94;
     halo(g,rand()*S,rand()*S,r,r*(.4+rand()*.67),pal[1+i%3]+'56',rand()*TAU);
   }
+  underpaintBattleground(g,S,valley,w,halo,random(993));
   // Clusters of short grass follow the soil color beneath the roads and river.
   for(let i=0;i<Math.min(6000,S*S/590);i++){
     const x=rand()*S,y=rand()*S;
@@ -178,7 +193,7 @@ export function paintValley(w,valley,layout,resolution){
     // Broad soil transitions are baked once. Never repaint the road or water layer.
     for(const o of w.rocks){
       const tone=({blossom:'#cc8d86',bamboo:'#237566',ruins:'#b99b65',canyon:'#926449',shrine:'#245050'})[o.zone];
-      halo(g,o.x,o.y,255,170,tone+'bb',-.67);
+      halo(g,o.x,o.y,255,170,tone+(valley.battleground?'57':'bb'),-.67);
       halo(g,o.x,o.y,110,91,'#223734b8');
     }
     for(const z of [...w.bosses,...w.camps,...w.bases]){
@@ -186,7 +201,7 @@ export function paintValley(w,valley,layout,resolution){
       const tone=base?(z.team?'#443650':'#e4a2ad'):boss?(z.kind==='lord'?'#684381':'#1b928e'):
         ({gold:'#cb9a4a',blue:'#bb5732',red:'#954570',xp:'#3a975b'})[z.type];
       const r=base?325:boss?162:102;
-      halo(g,z.x,z.y,r*1.5,r*1.3,tone+'ed');
+      halo(g,z.x,z.y,r*1.5,r*1.3,tone+(valley.battleground?'7b':'ed'));
       if(base)continue;
       g.save();g.translate(z.x,z.y);
       for(let i=0;i<3;i++){
@@ -203,8 +218,9 @@ export function paintValley(w,valley,layout,resolution){
   const river=Array.from({length:181},(_,i)=>valley.stream(S*i/180));
   for(const [d,col] of [[130,'#365f5d39'],[108,'#2c545859'],[91,'#d8bb7eaf'],[82,'#96bc99'],[74,'#518e87'],[62,'#276d73'],[42,'#185069']])line(g,river,d,col);
   for(const ps of w.paths){
+    stoneVerge(g,ps,valley.battleground,random(943+ps.length));
     for(const [width,col] of [[134,'#77895055'],[126,'#c7ab7659'],[116,'#646f61'],[110,'#9d9984'],[98,'#7f8579']])line(g,ps,width,col);
-    flagstones(g,ps,rand);
+    flagstones(g,ps,rand,valley.battleground);
     for(const p of ps.slice(1,-1)){
       disc(g,p.x,p.y,43,'#909484');disc(g,p.x,p.y,40,'#c1b59a');disc(g,p.x,p.y,37,'#b5b39d');
       g.save();g.translate(p.x,p.y);g.rotate(Math.PI/4);

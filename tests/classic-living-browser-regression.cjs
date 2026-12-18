@@ -22,7 +22,7 @@ const server=http.createServer((req,res)=>{
   await p.route('https://**/*',r=>r.abort());
   await p.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded'});
   await p.waitForFunction(()=>!!window.LAST_CITY_TEST,{polling:10});
-  const snapshot=await p.evaluate(({baseline})=>{
+  const snapshot=await p.evaluate(async ({baseline})=>{
    const fail=(v,s)=>{if(!v)throw new Error(s)};
    const coord=z=>({x:z.x,y:z.y});
    const result={maps:[],types:[],hasTimer:!!window.ClassicLivingRespawn};
@@ -55,6 +55,32 @@ const server=http.createServer((req,res)=>{
      const k=index(z);return ![-N-1,-N,-N+1,-1,0,1,N-1,N,N+1].some(offset=>seen[k+offset]===2);
     }).map(z=>z.name);
     result.maps.push({i,name:M.name,size:S,camps:camps.length,bosses:bosses.length,bridges:bridgeRows,unreachable,blockedCamps:allSites.filter(z=>!free(z.x,z.y,19)).map(z=>[z.name,Math.round(z.x),Math.round(z.y)])});
+   }
+   if(!baseline){
+    reset(0);
+    const {makeValley}=await import('/classic-terrain.mjs');
+    const {battlegroundBridge}=await import('/classic-battleground.mjs');
+    const world=worldForRender(),old=makeValley(world,false),map=makeValley(world,false,'full');
+    const same=(x,y)=>Math.abs(map.height(x,y)-old.height(x,y))<.03;
+    for(const line of paths)for(let f=0;f<=1;f+=.01){const q=along(line,f);fail(same(q.x,q.y),'lane grade changed');}
+    for(const a of camps.concat(bosses,towers,bases))fail(same(a.x,a.y),'objective grade changed');
+    for(const q of map.bridges){
+     const deck=battlegroundBridge(map,q);
+     fail(deck.positions.every(Number.isFinite)&&deck.indices.every(i=>i*3+2<deck.positions.length),'invalid bridge geometry');
+     for(let l=-70;l<=70;l+=10){
+      const x=q.x+q.c*l,y=q.y+q.s*l;
+      fail(!river.blocked(x,y)&&same(x,y),'bridge changed grade or walkability');
+     }
+    }
+    let raised=0,maxBump=0;
+    for(let y=36;y<S;y+=36)for(let x=36;x<S;x+=36){
+     const delta=map.land(x,y)-old.land(x,y);
+     if(delta>4)raised++;
+     maxBump=Math.max(maxBump,delta);
+    }
+    fail(raised>35&&maxBump>10,'terrain relief not installed');
+    result.battleground={unchangedLanes:3,unchangedObjectiveAnchors:camps.length+bosses.length+towers.length+bases.length,
+      bridges:map.bridges.length,raisedSamples:raised,largestRise:Math.round(maxBump)};
    }
    for(const name of expected){
     reset(0);inMatch=true;paused=over=menuOpen=exitOpen=rotateBlocked=false;
