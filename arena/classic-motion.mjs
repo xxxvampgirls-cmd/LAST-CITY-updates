@@ -4,7 +4,7 @@ import {groundCast,strideMotion} from './classic-feet.mjs?v=classic-motion-1';
 // Source armature is Z-up, facing -Y. Store parent-relative deltas in +Z forward.
 let library;
 export function loadLibrary(){
- return library??=fetch(new URL('./classic-ual.bin',import.meta.url)).then(async r=>{
+ return library??=fetch(new URL('./classic-ual.bin?v=cast2',import.meta.url)).then(async r=>{
   if(!r.ok)throw Error('UAL '+r.status);
   const data=await r.arrayBuffer(),n=new DataView(data).getUint32(0,true);
   return {clips:JSON.parse(new TextDecoder().decode(new Uint8Array(data,4,n))),data:new Int16Array(data,4+n)};
@@ -52,7 +52,7 @@ const profiles={
 export function motionProfile(id){return profiles[id]||null}
 const strikeIndex=n=>((Math.trunc(n||1)-1)%3+3)%3;
 const clamp01=n=>Math.max(0,Math.min(1,n));
-const locomotion=/^(Walk_Fwd|Jog_Fwd|Sprint)_Loop$/;
+const locomotion=/^(Walk_Fwd|Walk_Formal|Jog_Fwd|Sprint)_Loop$/;
 const devAliases=Object.freeze({idle:'@idle',walk:'Walk_Fwd_Loop',run:'Jog_Fwd_Loop',sprint:'Sprint_Loop',
  attack:'@attack',attack2:'@attack2',attack3:'@attack3',cast:'@cast',hit:'@hit',death:'@death',
  respawn:'Crouch_Exit',turnLeft:'Turn90_L',turnRight:'Turn90_R',block:'Sword_Block',roll:'Roll',
@@ -92,12 +92,20 @@ export function playCast(u,h,t,height){
     DodgeLeft:'Dodge_Left',DodgeRight:'Dodge_Right',DodgeBackward:'Dodge_Left'})[h.motion];
  const map=u.groupByName??=new Map(u.a.animationGroups.map(x=>[x.name,x]));
  const forced=typeof h.devClip==='string'?map.get(devName(h,p)):null;
- const clip=h.dead?p.death:h.spawn?'Crouch_Exit':command||(h.cast?p.cast:
+ let idle=p.idle;
+ if(moving||h.attack||h.cast||h.hit||h.dash||h.dead||h.spawn)u.restAt=t;
+ else if(u.restAt==null)u.restAt=t;
+ const relaxed=Math.max(0,t-u.restAt);
+ const variation={2:'Idle_Torch_Loop',4:'Spell_Simple_Idle_Loop',7:'Idle_Talking_Loop',9:'Spell_Simple_Idle_Loop'}[h.id];
+ if(variation&&relaxed>4&&((relaxed+h.id*.57)%9)<3&&map.has(variation))idle=variation;
+ const walk=(u.speed??pace)<36&&map.has('Walk_Formal_Loop')?'Walk_Formal_Loop':'Walk_Fwd_Loop';
+ const celebrate=h.victory&&map.has('Dance_Loop');
+ const clip=h.dead?p.death:h.spawn?'Crouch_Exit':celebrate?'Dance_Loop':command||(h.cast?p.cast:
    strike?p.strikes[strikeIndex(h.sequence)]:h.hit?p.hit:
-   h.dash||burst?p.dash:moving?(u.running?'Jog_Fwd_Loop':'Walk_Fwd_Loop'):p.idle);
+   h.dash||burst?p.dash:moving?(u.running?'Jog_Fwd_Loop':walk):idle);
  const g=forced||map.get(clip)||map.get(p.idle);
  if(!g)return;
- const loop=forced?(h.devClipLoop??g.name.endsWith('_Loop')):!command&&!h.dead&&!h.spawn&&!h.cast&&!strike&&!h.hit;
+ const loop=forced?(h.devClipLoop??g.name.endsWith('_Loop')):(celebrate||!command&&!h.dead&&!h.spawn&&!h.cast&&!strike&&!h.hit);
  const serial=forced?(h.devClipSerial??h.devClip):
   h.dead?'death':h.spawn?'spawn':command?`move:${h.motionId??h.motion}`:
   strike?`strike:${h.sequence}`:h.cast?'cast':h.hit?'hit':'neutral';
@@ -109,7 +117,7 @@ export function playCast(u,h,t,height){
   u.fade=u.previous?0:1;u.began=t;u.sampled=null;
  }
  const gaitClip=locomotion.test(g.name);
- const travel=moving&&loop&&!h.dash&&!forced&&gaitClip;
+ const travel=moving&&loop&&!h.dash&&!forced&&!celebrate&&gaitClip;
  const step=dt/(p.duty>.02?.155:.115);
  u.mix=clamp01((u.mix||0)+(travel?step:-step));
  const old=u.runWeight??0;
@@ -149,7 +157,7 @@ export function playCast(u,h,t,height){
   if(!loop||h.dash||d>=45||!u.mix||forced)rig.anchors=null;
   rig.groundedStrike=!forced&&!h.dead&&!h.dash&&!h.spawn&&(strike||/^Attack[0-9]/.test(h.motion||''))&&h.motion!=='JumpAttack';
   rig.slashing=h.id===1&&(forced?/Attack|Sword_Heavy|GroundPound/.test(g.name):!h.dead&&(strike||h.cast||/^Attack|SpinAttack|JumpAttack/.test(h.motion||'')));
-  rig.gait=loop&&!h.dash&&!forced?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
+  rig.gait=loop&&!h.dash&&!forced&&!celebrate?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
     height,x:h.x,z:h.y,angle:forward,travel,direction:u.direction,duty:p.duty}:null;
  }
  if(u.previous){
