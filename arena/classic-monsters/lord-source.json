@@ -1,0 +1,99 @@
+{
+  "asset": "Original Mechanical Lord \u2022 shrine sentinel",
+  "version": 1,
+  "unit": "Blender meters",
+  "forwardBlender": "-Y",
+  "forwardBabylon": "+Z",
+  "bones": [
+    "Root",
+    "Pelvis",
+    "Spine",
+    "Chest",
+    "Head",
+    "Crest",
+    "Faceplate",
+    "Reactor",
+    "Halo",
+    "Hip.L",
+    "Shin.L",
+    "Foot.L",
+    "Shoulder.L",
+    "Forearm.L",
+    "Gauntlet.L",
+    "Finger.L",
+    "Thumb.L",
+    "Pauldron.L",
+    "Flag.L",
+    "FlagTip.L",
+    "Skirt.L",
+    "Hip.R",
+    "Shin.R",
+    "Foot.R",
+    "Shoulder.R",
+    "Forearm.R",
+    "Gauntlet.R",
+    "Finger.R",
+    "Thumb.R",
+    "Pauldron.R",
+    "Flag.R",
+    "FlagTip.R",
+    "Skirt.R"
+  ],
+  "vertices": 4689,
+  "faces": 3172,
+  "clips": {
+    "Idle": 3.2,
+    "IdleRelax": 3.7,
+    "IdleAlert": 2.17,
+    "Scan": 2.34,
+    "Walk": 1.26,
+    "Run": 0.74,
+    "Stalk": 1.54,
+    "Circle": 1.36,
+    "Return": 1.41,
+    "TurnLeft": 0.85,
+    "TurnRight": 0.85,
+    "Alert": 0.91,
+    "Guard": 1.33,
+    "Warning": 1.36,
+    "Windup": 0.74,
+    "Slam": 1.23,
+    "Sweep": 1.17,
+    "Pulse": 1.43,
+    "Enrage": 2.08,
+    "Stomp": 0.94,
+    "Bite": 0.83,
+    "Lunge": 0.95,
+    "Recover": 1.51,
+    "Hit": 0.52,
+    "Stagger": 0.96,
+    "Death": 2.27,
+    "Respawn": 1.74
+  },
+  "movement": {
+    "Stalk": {
+      "speed": 0.312,
+      "planted": 0.75
+    },
+    "Walk": {
+      "speed": 0.706,
+      "planted": 0.65
+    },
+    "Run": {
+      "speed": 1.96,
+      "planted": 0.54
+    }
+  },
+  "impact": {
+    "Slam": 0.56,
+    "Sweep": 0.5,
+    "Pulse": 0.62,
+    "Stomp": 0.58,
+    "Bite": 0.36,
+    "Lunge": 0.64
+  },
+  "poseSafety": {
+    "Death": "kneeling structural collapse with sampled floor lock, no rollover",
+    "Pulse": "in-place animated reactor and body; gameplay owns hits and light VFX"
+  }
+}
