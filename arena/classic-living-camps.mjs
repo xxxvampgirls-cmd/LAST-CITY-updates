@@ -1,3 +1,4 @@
+import {scarabRuinAnchors,buildScarabRuins} from './classic-scarab-ruins.mjs?v=1';
 import {buildLordSanctuary,lordShrineOpacity} from './classic-lord-sanctuary.mjs?v=1';
 /* Original Sakura Citadel jungle architecture. Visual only: no water, physics,
  * pathfinder or simulation mutations. Positions are sampled against existing terrain.
@@ -210,7 +211,7 @@ export function buildLivingCampGeometry(z,{height=()=>0,entryAngle=0,river=null}
   return {style,center:{x,y},entryAngle:a0,floor,details};
 }
 
-export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=>false}={}){
+export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=>false,scarab=()=>false}={}){
   const sites=[];
   let material=null,worldId,worldRef,disposed=false,visible=0;
   function ensureMaterial(){
@@ -238,15 +239,19 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
       if(disposed||!w)return 0;
       if(worldId!==undefined?w.id===worldId:w===worldRef)return sites.length;
       clear();worldId=w.id;worldRef=w;
+      const ruins=scarab(w)?scarabRuinAnchors(w):new Map();
       const list=actors??[...(w.camps??[]),...(w.bosses??[])];
       for(const z of list){
         if(!finite(pin(z)))continue;
         const params={height,entryAngle:livingCampEntrance(w,z),river:worldRiver(w)};
         const style=livingCampStyle(z);
         const shrine=style.id==='lord'&&sanctuary(w)?buildLordSanctuary(pin(z),params):null;
-        const g=shrine?{...shrine,center:pin(z),style}:buildLivingCampGeometry(z,params);
+        const anchor=ruins.get(z);
+        const scarabArt=anchor?buildScarabRuins(z,{...params,anchor}):null;
+        const special=shrine||scarabArt;
+        const g=special?{...special,center:pin(z),style}:buildLivingCampGeometry(z,params);
         const id=g.style.id+' '+sites.length;
-        sites.push({...g.center,radius:shrine?165:g.style.radius,shrine:shrine?.anchor,opacity:1,visible:true,detailed:true,triangles:(g.floor.indices.length+g.details.indices.length)/3,
+        sites.push({...g.center,radius:scarabArt?255:shrine?165:g.style.radius,shrine:shrine?.anchor,ruin:anchor,opacity:1,visible:true,detailed:true,triangles:(g.floor.indices.length+g.details.indices.length)/3,
           floor:mesh('camp floor '+id,g.floor),details:mesh('camp trim '+id,g.details)});
       }
       visible=sites.length;return sites.length;
@@ -260,9 +265,9 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
         const detail=show&&(d<=Math.max(250,radius*.73+p.radius)**2);
         if(show!==p.visible){p.floor.setEnabled(show);p.visible=show;}
         if(detail!==p.detailed){p.details.setEnabled(detail);p.detailed=detail;}
-        if(detail&&p.shrine&&view){
-          const boss=view.bosses?.find(z=>z.kind==='lord'), focus=boss?.hp>0?boss:p;
-          const target=Math.min(lordShrineOpacity(p.shrine,focus,view),lordShrineOpacity(p.shrine,view.player,view));
+        if(detail&&(p.shrine||p.ruin)&&view){
+          const boss=p.shrine?view.bosses?.find(z=>z.kind==='lord'):null, focus=boss?.hp>0?boss:p;
+          const target=Math.min(lordShrineOpacity(p.shrine,focus,view),lordShrineOpacity(p.shrine||p.ruin,view.player,view));
           p.opacity+=(target-p.opacity)*(1-Math.exp(-14*dt));
           if(Math.abs(target-p.opacity)<.009)p.opacity=target;
           p.details.visibility=p.opacity;
@@ -270,7 +275,7 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
         if(show)visible++;
       }
     },
-    stats(){return {sites:sites.length,visible,sanctuaries:sites.filter(s=>s.shrine).length,batches:sites.length*2,materials:Number(Boolean(material)),triangles:sites.reduce((t,s)=>t+s.triangles,0)};},
+    stats(){return {sites:sites.length,visible,sanctuaries:sites.filter(s=>s.shrine).length,batches:sites.length*2,materials:Number(Boolean(material)),scarabRuins:sites.filter(s=>s.ruin).length,triangles:sites.reduce((t,s)=>t+s.triangles,0)};},
     clear,
     dispose(){if(disposed)return;disposed=true;clear();material?.dispose();material=null;}
   };

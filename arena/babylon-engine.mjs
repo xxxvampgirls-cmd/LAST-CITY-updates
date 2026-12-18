@@ -1,8 +1,9 @@
+import {scarabRuinsOn} from './classic-scarab-ruins.mjs?v=1';
 import {sanctuaryOn} from './classic-lord-sanctuary.mjs?v=1';
 import {fortressPlan,fortressOn} from './classic-fortress.mjs?v=1';
 import {createCyberwolfView} from './classic-cyberwolf-view.mjs?v=hunterdrone1';
 import {loadClassicSakura} from './classic-native-hero.mjs?v=1';
-import {createLivingCampArchitecture,livingCampStyle,livingCampPerimeter} from './classic-living-camps.mjs?v=3';
+import {createLivingCampArchitecture,livingCampStyle,livingCampPerimeter} from './classic-living-camps.mjs?v=scarab1';
 import {createCyberwolfAudio} from './classic-cyberwolf-audio.mjs?v=hunter1';
 window.createCyberwolfAudio=createCyberwolfAudio;
 import {createCastContext,updateCastContext} from './classic-cast-context.mjs?v=living1';
@@ -13,7 +14,7 @@ import {bindFeet,floorContact} from './classic-feet.mjs?v=classic-motion-living1
 import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=sakura1';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
-import {createClassicWorld} from './classic-world.mjs?v=sakura-battleground1';
+import {createClassicWorld} from './classic-world.mjs?v=scarab1';
 import {loadSamurai} from './samurai-pack.mjs?v=1';
 import {createPaintKit} from './paint-engine.mjs?v=100';
 import {loadReferenceHero} from './ftm-reference.mjs?v=100';
@@ -40,7 +41,7 @@ function create(canvas,providedEngine=null){
  const hemi=new B.HemisphericLight('sky',new B.Vector3(0,1,0),scene);hemi.intensity=.49;hemi.diffuse=new B.Color3(.92,.96,1);hemi.groundColor=new B.Color3(.35,.43,.36);
  const sun=new B.DirectionalLight('sun',new B.Vector3(.45,-.9,.35),scene);sun.diffuse=new B.Color3(1,.92,.80);sun.intensity=1.18;
  const classic=createClassicWorld({B,scene,hemi,sun,mobile,fast,high});
- const campArt=createLivingCampArchitecture(B,scene,{height:classic.height,sanctuary:w=>sanctuaryOn(w,settings)});
+ const campArt=createLivingCampArchitecture(B,scene,{height:classic.height,sanctuary:w=>sanctuaryOn(w,settings),scarab:w=>scarabRuinsOn(w,settings)});
  const campOutlines=new WeakMap();
  scene.onDisposeObservable.addOnce(()=>campArt.dispose());
  const wolfView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y)),scarabView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'scarab'),lordView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'lord'),plasmaView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'plasmabeast'),droneView=createCyberwolfView(B,scene,classic.height,'hunterdrone');

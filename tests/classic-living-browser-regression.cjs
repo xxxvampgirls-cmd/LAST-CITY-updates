@@ -76,6 +76,16 @@ const server=http.createServer((req,res)=>{
      }
     }
     result.sanctuary={triangles:art.details.indices.length/3,approaches:openApproaches.length};
+    const {scarabRuinAnchors}=await import('/classic-scarab-ruins.mjs');
+    const sites=scarabRuinAnchors(worldForRender());
+    fail(sites.size===2,'two mirrored Scarab anchors required');
+    for(const [site,anchor] of sites){
+     const c=site.home??site;
+     fail(!free(anchor.x,anchor.y,10)&&free(c.x,c.y,10),'ruin or camp changed obstacle footprint');
+     fail([paths[1][1],paths[1].at(-2)].map(start=>findRoute(start,c).at(-1)).every(p=>p&&D(p,c)<32),'Scarab approaches restricted');
+    }
+    result.scarabRuins=sites.size;
+
 
     const world=worldForRender(),old=makeValley(world,false),map=makeValley(world,false,'full');
     const same=(x,y)=>Math.abs(map.height(x,y)-old.height(x,y))<.03;

@@ -1,3 +1,4 @@
+import {scarabRuinsOn,scarabRuinAnchors} from './classic-scarab-ruins.mjs?v=1';
 import { battlegroundBridge } from './classic-battleground.mjs?v=1';
 import { makeValley, paintValley } from './classic-terrain.mjs?v=sakura-battleground1';
 
@@ -14,7 +15,8 @@ const WIND=new Set(['sakura','maple','pine','bamboo','bush','flower','grass']);
 const TAU=Math.PI*2, sq=x=>x*x;
 const seedGen=seed=>()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
 
-function layoutWorld(w,valley,library) {
+function layoutWorld(w,valley,library,settings) {
+  const ruins=new Set(scarabRuinsOn(w,settings)?scarabRuinAnchors(w).values():[]);
   const S=w.size,items=[],rand=seedGen(7223+w.index),art=valley.battleground;
   function put(asset,x,y,r,height,angle=0,opt={}){
     items.push({asset,x,y,r,height,angle,seed:x*.4+y*.25,...opt});
@@ -77,6 +79,7 @@ function layoutWorld(w,valley,library) {
     const z=w.rocks[i],s=2*(i%2)-1,r=z.r,angle=(i%2)*Math.PI;
     const place=(name,wid,h,a=0)=>put(name,z.x,z.y,r*wid,r*h,angle+a);
     if(z.zone){
+      const before=items.length;
       const pair=i>>1,west=i%2===0;
       let [core,canopy,accent]=({
         blossom:west?['crag','sakura','maple']:['crag','pine','maple'],
@@ -107,6 +110,7 @@ function layoutWorld(w,valley,library) {
           r*(cliff?1.12+rand():1.62+rand()*.91),a);
         put(j%3?'grass':'flower',z.x+1.21*d*Math.cos(a+.23),z.y+1.21*d*Math.sin(a+.23),9,11,a);
       }
+      if(ruins.has(z))items.length=before; // retain the same RNG sequence for the rest of the map
       continue;
     }
     // Exposed outcrops are the only collision props permitted in the shallows.
@@ -611,7 +615,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     scene.clearColor=new B.Color4(.24,.38,.38,1);
     const p=new URLSearchParams(location.search);
     valley=makeValley(w,mobile||fast||(p.get('battleground')!=='off'&&window.classicHUD?.quality==='Low'),p.get('battleground')||'full');
-    const layout=layoutWorld(w,valley,library);
+    const layout=layoutWorld(w,valley,library,p);
     makeLand(w,layout);makeRidges();makeRiver();makeBattlegroundBridges();populate(layout);
     if(w.rocks.some(o=>o.zone)){
       w.groves=layout.filter(a=>a.asset==='sakura'||a.asset==='bamboo')

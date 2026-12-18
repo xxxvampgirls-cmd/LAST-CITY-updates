@@ -31,7 +31,7 @@ window.addEventListener('keydown',e=>{
   const id={KeyB:'block',KeyV:'dodge',KeyX:'heavy'}[e.code];
   if(id&&!e.repeat&&!e.target.closest('input,select,textarea'))classicCommand(id);
 });
-const classicVolume={fx:1,music:.24};
+// Use the Classic mixer settings declared by the page.
 for(const [key,title] of [['fx','Эффекты'],['music','Музыка']]){
   const label=document.createElement('label'),slider=document.createElement('input');
   slider.type='range';slider.min=0;slider.max=1;slider.step=.01;slider.style.width='84px';
