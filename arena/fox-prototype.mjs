@@ -1,4 +1,4 @@
-import { bindFoxVariants } from './classic-fox-variants.mjs?v=1';
+import { bindFoxVariants } from './classic-fox-variants.mjs?v=2';
 import {bindFeet} from './classic-feet.mjs?v=172';
 // Original animated fox prototype; native Babylon geometry, no borrowed character asset.
 export function makeFoxPrototype(B,scene){

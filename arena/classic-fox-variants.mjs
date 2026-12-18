@@ -44,20 +44,32 @@ export function morphFoxVertices(original,index) {
   }
   return {pos,tints};
 }
+const coatTextures=new WeakMap();
+function coatAtlas(B,scene,index){
+ let variants=coatTextures.get(scene);
+ if(!variants){variants=new Map();coatTextures.set(scene,variants);}
+ if(variants.has(index))return variants.get(index);
+ const url=new URL('./classic-fox-coats.webp?v=1',import.meta.url).href;
+ const tex=new B.Texture(url,scene,false,false,B.Texture.TRILINEAR_SAMPLINGMODE);
+ tex.wrapU=tex.wrapV=B.Texture.CLAMP_ADDRESSMODE;
+ tex.uScale=tex.vScale=248/1024;
+ tex.uOffset=((index%4)*256+4)/1024;tex.vOffset=(Math.floor(index/4)*256+4)/1024;
+ variants.set(index,tex);return tex;
+}
 export function bindFoxVariants(B,meshes) {
   const entries=[];
   for(const mesh of meshes){
-    if(!mesh.isEnabled()||!mesh.getTotalVertices())continue;
+    if(!mesh.isEnabled(false)||!mesh.getTotalVertices())continue;
     const data=mesh.getVerticesData(B.VertexBuffer.PositionKind),indices=mesh.getIndices();
     if(!data||!indices)continue;
     mesh.makeGeometryUnique();
-    entries.push({mesh,original:Float32Array.from(data),indices});
+    entries.push({mesh,original:Float32Array.from(data),indices,originalTexture:mesh.material?.albedoTexture});
   }
   let last=-1;
   return function setVariant(index){
     if(index===last)return;
     last=index;
-    for(const {mesh,original,indices} of entries){
+    for(const {mesh,original,indices,originalTexture} of entries){
       const {pos,tints}=morphFoxVertices(original,index),normals=new Float32Array(pos.length);
       B.VertexData.ComputeNormals(pos,indices,normals);
       mesh.setVerticesData(B.VertexBuffer.PositionKind,pos,false,3);
@@ -65,6 +77,12 @@ export function bindFoxVariants(B,meshes) {
       mesh.setVerticesData(B.VertexBuffer.ColorKind,tints,false,4);
       mesh.useVertexColors=true;
       mesh.refreshBoundingInfo();
+      if(mesh.material&&originalTexture){
+        // Only apply once loaded. Original glTF texture remains a safe fallback.
+        const coat=coatAtlas(B,mesh.getScene(),index);
+        const set=()=>{if(last===index&&!mesh.isDisposed()){mesh.material.albedoTexture=coat;mesh.useVertexColors=false;}};
+        if(coat.isReady())set();else coat.onLoadObservable.addOnce(set);
+      }
     }
   };
 }

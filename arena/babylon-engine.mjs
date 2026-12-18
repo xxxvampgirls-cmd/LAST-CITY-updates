@@ -1,7 +1,7 @@
 import {createCastContext,updateCastContext} from './classic-cast-context.mjs?v=living1';
 window.ClassicCastContext={createCastContext,updateCastContext};
 import {makeClassicWeapon,supportClassicGrip,installClassicWeaponTrail} from './classic-weapon-kit.mjs?v=living1';
-import {createFoxRenderer} from './classic-fox-render.mjs?v=living1';
+import {createFoxRenderer} from './classic-fox-render.mjs?v=living2';
 import {bindFeet,floorContact} from './classic-feet.mjs?v=classic-motion-living1';
 import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=living1';
 window.classicImpactDelay=impactDelay;
@@ -13,7 +13,7 @@ import {loadReferenceHero} from './ftm-reference.mjs?v=100';
 import {createAtmosphere} from './atmosphere.mjs?v=172fall';
 import {makeStudioMaterials} from './studio-materials.mjs?v=91';
 import {makeRoninPrototype} from './ronin-prototype.mjs?v=101';
-import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=fox-shapes-1';
+import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=fox-shapes-2';
 import {makeHeroRig} from './hero-rig.mjs?v=living1';
 import {terrainCanvas} from './terrain-canvas.mjs?v=101';
 import {preparedTerrain} from './asset-cache.mjs?v=101';

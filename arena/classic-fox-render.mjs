@@ -1,5 +1,5 @@
 import { foxVariantIndex } from './classic-fox-variants.mjs?v=1';
-import { loadAnimatedFox, makeFoxPrototype } from './fox-prototype.mjs?v=fox-shapes-1';
+import { loadAnimatedFox, makeFoxPrototype } from './fox-prototype.mjs?v=fox-shapes-2';
 
 const POSE_BASE={sit:'sit',lie:'sleep',sleep:'sleep',sniff:'eat',alert:'assist',crouch:'assist',reunion:'jump',victory:'jump'};
 const PREVIEW_CLIP={walk:'walk',trot:'walk',run:'run',wander:'walk',...POSE_BASE};
