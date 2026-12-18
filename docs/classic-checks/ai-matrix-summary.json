@@ -1,0 +1,1112 @@
+{
+  "baseline": {
+    "total": 20,
+    "actualBaseDestructions": 20,
+    "medianSeconds": 1341.55,
+    "maxSeconds": 2652.45,
+    "lordHitsOnHero": 81,
+    "heroHitsOnLord": 524,
+    "scenarios": [
+      {
+        "seed": 1,
+        "map": 0,
+        "playerSide": 0,
+        "winner": 0,
+        "finished": true,
+        "seconds": 846.65,
+        "baseHP": [
+          1864,
+          0
+        ],
+        "towerHitsPerLane": [
+          90,
+          99,
+          74
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 0,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 1708.45,
+        "baseHP": [
+          1708,
+          0
+        ],
+        "towerHitsPerLane": [
+          116,
+          106,
+          90
+        ],
+        "lordHits": 5
+      },
+      {
+        "seed": 1,
+        "map": 1,
+        "playerSide": 0,
+        "winner": 1,
+        "finished": true,
+        "seconds": 569.35,
+        "baseHP": [
+          0,
+          1713.4
+        ],
+        "towerHitsPerLane": [
+          92,
+          86,
+          76
+        ],
+        "lordHits": 7
+      },
+      {
+        "seed": 1,
+        "map": 1,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 1060,
+        "baseHP": [
+          135.4,
+          0
+        ],
+        "towerHitsPerLane": [
+          94,
+          109,
+          79
+        ],
+        "lordHits": 9
+      },
+      {
+        "seed": 1,
+        "map": 2,
+        "playerSide": 0,
+        "winner": 1,
+        "finished": true,
+        "seconds": 1562.25,
+        "baseHP": [
+          0,
+          412.8
+        ],
+        "towerHitsPerLane": [
+          98,
+          81,
+          83
+        ],
+        "lordHits": 4
+      },
+      {
+        "seed": 1,
+        "map": 2,
+        "playerSide": 1,
+        "winner": 1,
+        "finished": true,
+        "seconds": 1371.5,
+        "baseHP": [
+          0,
+          1564
+        ],
+        "towerHitsPerLane": [
+          92,
+          91,
+          97
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 3,
+        "playerSide": 0,
+        "winner": 0,
+        "finished": true,
+        "seconds": 1319.35,
+        "baseHP": [
+          588.9,
+          0
+        ],
+        "towerHitsPerLane": [
+          122,
+          103,
+          69
+        ],
+        "lordHits": 4
+      },
+      {
+        "seed": 1,
+        "map": 3,
+        "playerSide": 1,
+        "winner": 1,
+        "finished": true,
+        "seconds": 1366.65,
+        "baseHP": [
+          0,
+          1176.2
+        ],
+        "towerHitsPerLane": [
+          79,
+          103,
+          80
+        ],
+        "lordHits": 3
+      },
+      {
+        "seed": 1,
+        "map": 4,
+        "playerSide": 0,
+        "winner": 1,
+        "finished": true,
+        "seconds": 995.4,
+        "baseHP": [
+          0,
+          1128.4
+        ],
+        "towerHitsPerLane": [
+          98,
+          85,
+          86
+        ],
+        "lordHits": 1
+      },
+      {
+        "seed": 1,
+        "map": 4,
+        "playerSide": 1,
+        "winner": 1,
+        "finished": true,
+        "seconds": 841.15,
+        "baseHP": [
+          0,
+          74.6
+        ],
+        "towerHitsPerLane": [
+          95,
+          101,
+          97
+        ],
+        "lordHits": 1
+      },
+      {
+        "seed": 137,
+        "map": 0,
+        "playerSide": 0,
+        "winner": 1,
+        "finished": true,
+        "seconds": 1233.8,
+        "baseHP": [
+          0,
+          1263.4
+        ],
+        "towerHitsPerLane": [
+          124,
+          108,
+          87
+        ],
+        "lordHits": 1
+      },
+      {
+        "seed": 137,
+        "map": 0,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 1576.65,
+        "baseHP": [
+          564.88,
+          0
+        ],
+        "towerHitsPerLane": [
+          91,
+          91,
+          79
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 1,
+        "playerSide": 0,
+        "winner": 0,
+        "finished": true,
+        "seconds": 1497.4,
+        "baseHP": [
+          389,
+          0
+        ],
+        "towerHitsPerLane": [
+          107,
+          103,
+          104
+        ],
+        "lordHits": 23
+      },
+      {
+        "seed": 137,
+        "map": 1,
+        "playerSide": 1,
+        "winner": 1,
+        "finished": true,
+        "seconds": 539.5,
+        "baseHP": [
+          0,
+          1900
+        ],
+        "towerHitsPerLane": [
+          87,
+          101,
+          50
+        ],
+        "lordHits": 4
+      },
+      {
+        "seed": 137,
+        "map": 2,
+        "playerSide": 0,
+        "winner": 1,
+        "finished": true,
+        "seconds": 1684.3,
+        "baseHP": [
+          0,
+          1255.4
+        ],
+        "towerHitsPerLane": [
+          100,
+          110,
+          76
+        ],
+        "lordHits": 5
+      },
+      {
+        "seed": 137,
+        "map": 2,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 1363.75,
+        "baseHP": [
+          299.1,
+          0
+        ],
+        "towerHitsPerLane": [
+          79,
+          96,
+          76
+        ],
+        "lordHits": 4
+      },
+      {
+        "seed": 137,
+        "map": 3,
+        "playerSide": 0,
+        "winner": 0,
+        "finished": true,
+        "seconds": 2652.45,
+        "baseHP": [
+          260.8,
+          0
+        ],
+        "towerHitsPerLane": [
+          111,
+          110,
+          75
+        ],
+        "lordHits": 5
+      },
+      {
+        "seed": 137,
+        "map": 3,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 1751.05,
+        "baseHP": [
+          1059,
+          0
+        ],
+        "towerHitsPerLane": [
+          86,
+          108,
+          106
+        ],
+        "lordHits": 4
+      },
+      {
+        "seed": 137,
+        "map": 4,
+        "playerSide": 0,
+        "winner": 1,
+        "finished": true,
+        "seconds": 1185.15,
+        "baseHP": [
+          0,
+          674.73
+        ],
+        "towerHitsPerLane": [
+          101,
+          112,
+          79
+        ],
+        "lordHits": 1
+      },
+      {
+        "seed": 137,
+        "map": 4,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 1069,
+        "baseHP": [
+          1111.6,
+          0
+        ],
+        "towerHitsPerLane": [
+          116,
+          108,
+          77
+        ],
+        "lordHits": 0
+      }
+    ]
+  },
+  "early": {
+    "total": 20,
+    "actualBaseDestructions": 20,
+    "medianSeconds": 1177.6999999999998,
+    "maxSeconds": 2510.1,
+    "lordHitsOnHero": 0,
+    "heroHitsOnLord": 586,
+    "scenarios": [
+      {
+        "seed": 1,
+        "map": 0,
+        "playerSide": 0,
+        "winner": 1,
+        "finished": true,
+        "seconds": 1915.5,
+        "baseHP": [
+          0,
+          924.45
+        ],
+        "towerHitsPerLane": [
+          95,
+          85,
+          102
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 0,
+        "playerSide": 1,
+        "winner": 1,
+        "finished": true,
+        "seconds": 2164.4,
+        "baseHP": [
+          0,
+          198.7
+        ],
+        "towerHitsPerLane": [
+          98,
+          92,
+          83
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 1,
+        "playerSide": 0,
+        "winner": 1,
+        "finished": true,
+        "seconds": 725.9,
+        "baseHP": [
+          0,
+          389
+        ],
+        "towerHitsPerLane": [
+          67,
+          82,
+          91
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 1,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 709.6,
+        "baseHP": [
+          335.8,
+          0
+        ],
+        "towerHitsPerLane": [
+          76,
+          98,
+          85
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 2,
+        "playerSide": 0,
+        "winner": 1,
+        "finished": true,
+        "seconds": 976.5,
+        "baseHP": [
+          0,
+          1900
+        ],
+        "towerHitsPerLane": [
+          95,
+          110,
+          65
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 2,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 914.1,
+        "baseHP": [
+          686.2,
+          0
+        ],
+        "towerHitsPerLane": [
+          117,
+          110,
+          84
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 3,
+        "playerSide": 0,
+        "winner": 0,
+        "finished": true,
+        "seconds": 645.6,
+        "baseHP": [
+          1720,
+          0
+        ],
+        "towerHitsPerLane": [
+          74,
+          116,
+          70
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 3,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 1706.9,
+        "baseHP": [
+          1795.4,
+          0
+        ],
+        "towerHitsPerLane": [
+          75,
+          102,
+          95
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 4,
+        "playerSide": 0,
+        "winner": 0,
+        "finished": true,
+        "seconds": 705.95,
+        "baseHP": [
+          1900,
+          0
+        ],
+        "towerHitsPerLane": [
+          102,
+          98,
+          87
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 4,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 925.2,
+        "baseHP": [
+          1382.9,
+          0
+        ],
+        "towerHitsPerLane": [
+          91,
+          96,
+          119
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 0,
+        "playerSide": 0,
+        "winner": 0,
+        "finished": true,
+        "seconds": 1383.15,
+        "baseHP": [
+          463.6,
+          0
+        ],
+        "towerHitsPerLane": [
+          92,
+          96,
+          93
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 0,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 2510.1,
+        "baseHP": [
+          924,
+          0
+        ],
+        "towerHitsPerLane": [
+          100,
+          100,
+          131
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 1,
+        "playerSide": 0,
+        "winner": 1,
+        "finished": true,
+        "seconds": 694.45,
+        "baseHP": [
+          0,
+          981
+        ],
+        "towerHitsPerLane": [
+          64,
+          74,
+          68
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 1,
+        "playerSide": 1,
+        "winner": 1,
+        "finished": true,
+        "seconds": 999.8,
+        "baseHP": [
+          0,
+          1038
+        ],
+        "towerHitsPerLane": [
+          82,
+          88,
+          76
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 2,
+        "playerSide": 0,
+        "winner": 0,
+        "finished": true,
+        "seconds": 1607.35,
+        "baseHP": [
+          11.8,
+          0
+        ],
+        "towerHitsPerLane": [
+          96,
+          97,
+          92
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 2,
+        "playerSide": 1,
+        "winner": 1,
+        "finished": true,
+        "seconds": 1600.65,
+        "baseHP": [
+          0,
+          1715.5
+        ],
+        "towerHitsPerLane": [
+          77,
+          110,
+          72
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 3,
+        "playerSide": 0,
+        "winner": 1,
+        "finished": true,
+        "seconds": 2059.8,
+        "baseHP": [
+          0,
+          1128
+        ],
+        "towerHitsPerLane": [
+          101,
+          106,
+          95
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 3,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 2327.3,
+        "baseHP": [
+          1247,
+          0
+        ],
+        "towerHitsPerLane": [
+          82,
+          105,
+          101
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 4,
+        "playerSide": 0,
+        "winner": 0,
+        "finished": true,
+        "seconds": 1049.85,
+        "baseHP": [
+          1115.2,
+          0
+        ],
+        "towerHitsPerLane": [
+          92,
+          108,
+          70
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 4,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 1305.55,
+        "baseHP": [
+          1888,
+          0
+        ],
+        "towerHitsPerLane": [
+          88,
+          115,
+          119
+        ],
+        "lordHits": 0
+      }
+    ]
+  },
+  "candidate": {
+    "total": 20,
+    "actualBaseDestructions": 20,
+    "medianSeconds": 1216.675,
+    "maxSeconds": 3168.3,
+    "lordHitsOnHero": 0,
+    "heroHitsOnLord": 467,
+    "scenarios": [
+      {
+        "seed": 1,
+        "map": 0,
+        "playerSide": 0,
+        "winner": 1,
+        "finished": true,
+        "seconds": 1915.5,
+        "baseHP": [
+          0,
+          924.45
+        ],
+        "towerHitsPerLane": [
+          95,
+          85,
+          102
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 0,
+        "playerSide": 1,
+        "winner": 1,
+        "finished": true,
+        "seconds": 3168.3,
+        "baseHP": [
+          0,
+          647
+        ],
+        "towerHitsPerLane": [
+          93,
+          105,
+          92
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 1,
+        "playerSide": 0,
+        "winner": 0,
+        "finished": true,
+        "seconds": 839.8,
+        "baseHP": [
+          89.2,
+          0
+        ],
+        "towerHitsPerLane": [
+          60,
+          81,
+          88
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 1,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 298.55,
+        "baseHP": [
+          1900,
+          0
+        ],
+        "towerHitsPerLane": [
+          48,
+          65,
+          64
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 2,
+        "playerSide": 0,
+        "winner": 1,
+        "finished": true,
+        "seconds": 1353.45,
+        "baseHP": [
+          0,
+          879.2
+        ],
+        "towerHitsPerLane": [
+          85,
+          103,
+          91
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 2,
+        "playerSide": 1,
+        "winner": 1,
+        "finished": true,
+        "seconds": 1234,
+        "baseHP": [
+          0,
+          1900
+        ],
+        "towerHitsPerLane": [
+          92,
+          82,
+          111
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 3,
+        "playerSide": 0,
+        "winner": 0,
+        "finished": true,
+        "seconds": 645.6,
+        "baseHP": [
+          1720,
+          0
+        ],
+        "towerHitsPerLane": [
+          74,
+          116,
+          70
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 3,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 3068.5,
+        "baseHP": [
+          175.4,
+          0
+        ],
+        "towerHitsPerLane": [
+          93,
+          99,
+          97
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 4,
+        "playerSide": 0,
+        "winner": 1,
+        "finished": true,
+        "seconds": 1562.95,
+        "baseHP": [
+          0,
+          691.4
+        ],
+        "towerHitsPerLane": [
+          115,
+          102,
+          102
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 1,
+        "map": 4,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 1024.5,
+        "baseHP": [
+          1630.8,
+          0
+        ],
+        "towerHitsPerLane": [
+          91,
+          98,
+          119
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 0,
+        "playerSide": 0,
+        "winner": 0,
+        "finished": true,
+        "seconds": 1997,
+        "baseHP": [
+          1325.8,
+          0
+        ],
+        "towerHitsPerLane": [
+          104,
+          95,
+          97
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 0,
+        "playerSide": 1,
+        "winner": 1,
+        "finished": true,
+        "seconds": 2516.4,
+        "baseHP": [
+          0,
+          1070.4
+        ],
+        "towerHitsPerLane": [
+          74,
+          118,
+          95
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 1,
+        "playerSide": 0,
+        "winner": 1,
+        "finished": true,
+        "seconds": 814.8,
+        "baseHP": [
+          0,
+          625.4
+        ],
+        "towerHitsPerLane": [
+          67,
+          91,
+          83
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 1,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 494.1,
+        "baseHP": [
+          1219.2,
+          0
+        ],
+        "towerHitsPerLane": [
+          67,
+          96,
+          79
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 2,
+        "playerSide": 0,
+        "winner": 1,
+        "finished": true,
+        "seconds": 1131.8,
+        "baseHP": [
+          0,
+          1369.6
+        ],
+        "towerHitsPerLane": [
+          72,
+          114,
+          79
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 2,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 999.3,
+        "baseHP": [
+          1595.4,
+          0
+        ],
+        "towerHitsPerLane": [
+          64,
+          89,
+          85
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 3,
+        "playerSide": 0,
+        "winner": 1,
+        "finished": true,
+        "seconds": 1600.4,
+        "baseHP": [
+          0,
+          405.73
+        ],
+        "towerHitsPerLane": [
+          66,
+          94,
+          75
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 3,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 2043.25,
+        "baseHP": [
+          127.6,
+          0
+        ],
+        "towerHitsPerLane": [
+          70,
+          114,
+          112
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 4,
+        "playerSide": 0,
+        "winner": 0,
+        "finished": true,
+        "seconds": 940.75,
+        "baseHP": [
+          1900,
+          0
+        ],
+        "towerHitsPerLane": [
+          114,
+          105,
+          69
+        ],
+        "lordHits": 0
+      },
+      {
+        "seed": 137,
+        "map": 4,
+        "playerSide": 1,
+        "winner": 0,
+        "finished": true,
+        "seconds": 1199.35,
+        "baseHP": [
+          1672,
+          0
+        ],
+        "towerHitsPerLane": [
+          87,
+          115,
+          114
+        ],
+        "lordHits": 0
+      }
+    ]
+  }
+}

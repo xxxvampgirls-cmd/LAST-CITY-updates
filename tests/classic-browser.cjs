@@ -2,9 +2,10 @@
 if(process.env.CI){
  const {spawnSync}=require('node:child_process');
  const cases=[
-  ['--test','tests/classic-tutorial.cjs','tests/classic-living-camps.mjs','tests/classic-living-respawn.cjs','tests/classic-hunter-drone.cjs','tests/classic-sakura-asset.cjs'],
+  ['--test','tests/classic-tutorial.cjs','tests/classic-bot-threat.cjs','tests/classic-living-camps.mjs','tests/classic-living-respawn.cjs','tests/classic-hunter-drone.cjs','tests/classic-sakura-asset.cjs'],
   ['tests/classic-living-browser-regression.cjs'],
   ['tests/classic-melee-keep.cjs'],
+  ['tests/classic-bot-dodge-browser.cjs'],
   ['tests/classic-first-match.cjs']
  ];
  for(const args of cases){
