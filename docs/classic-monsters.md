@@ -13,3 +13,10 @@ Authored forward +Z in match; use matching Blender -Y. `tests/audit-cyberwolf.py
 All two mirrored XP camps use the new model. Existing rewards (five coins worth 40 total, 40 XP when applicable), match geography and camp respawn duration are unchanged. An attack consists of a fixed warning lane, a bounded pounce, and a single distance- and line-of-sight checked bite. Woodland sound cues are original WebAudio synthesis.
 
 PR #12 was already merged (`5909429cdae297a7824de21d1b44a60240e7e7b7`); previous fall, reward and tower code remains in place. This change does not claim a revamp of every creature or performance on real Android/RTX 3060.
+
+## Scarlet bronze shrine Scarab
+
+Second original rig, separate from both the Cyberwolf and the existing Ore Beetle. Six independent articulated legs, opening mandibles and two hinged wing cases. **31** bones, **29** separately authored clips, **7,814** triangles and eight textureless PBR materials. Both mirrored Scarab gold camps use the new creature; the Ore Beetle is unchanged. The guard reflex reduces incoming damage only while the shell is shut. A fixed amber tell signals the charge, and a second collision check at the actual bite cancels late dodges. The kill still drops five coins worth 40 total.
+
+`blender -b --factory-startup -t 4 --python tests/build-scarab.py -- --out /tmp/scarab`
+Raw GLB SHA-256 `41e5151616c33aecd6ee569eb1d17b0ed5d8149046d0f0bc5c368dc97dba21af`. Use deterministic `gzip -9n` as with the wolf. The idle/ground/skin audit is in `tests/audit-scarab.py`; the terminal death pose is belly-down, not a rollover.

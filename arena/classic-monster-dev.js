@@ -22,7 +22,7 @@
       wrap.append(input);form.append(wrap);
       return input;
     };
-    const creatures=field('Существо'), pose=field('Анимация'), camera=field('Камера'), speed=field('Скорость анимации'), collision=field('Показать коллизии','input');
+    const creatures=field('Существо'), pose=field('Анимация'), camera=field('Камера'), speed=field('Скорость матча (DEV)'), collision=field('Показать коллизии','input');
     collision.type='checkbox';
     const formats=[['model','Модель'],['clip','Текущий клип'],['behavior','Поведение'],['threat','Угроза']];
     const status=node('p'), stats=node('dl'), values=new Map();
