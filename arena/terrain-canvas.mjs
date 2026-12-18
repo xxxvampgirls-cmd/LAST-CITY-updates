@@ -1,3 +1,4 @@
+import {paintNeoCrossing} from './classic-neo-tokyo.mjs?v=1';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function rng(seed){let n=seed>>>0;return()=>((n=Math.imul(1664525,n)+1013904223>>>0)/4294967296)}
 function path(g,ps){g.beginPath();ps.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y))}
@@ -5,7 +6,7 @@ function stroke(g,ps,w,c){path(g,ps);g.lineWidth=w;g.strokeStyle=c;g.stroke()}
 function distTo(p,a,b){let x=b.x-a.x,y=b.y-a.y,n=x*x+y*y||1,t=clamp(((p.x-a.x)*x+(p.y-a.y)*y)/n,0,1);return Math.hypot(p.x-a.x-t*x,p.y-a.y-t*y)}
 function distPath(p,ps){let n=Infinity;for(let i=1;i<ps.length;i++)n=Math.min(n,distTo(p,ps[i-1],ps[i]));return n}
 function rgba(hex,alpha){let n=parseInt(hex.slice(1),16);return 'rgba('+[(n>>16)&255,(n>>8)&255,n&255,alpha].join(',')+')'}
-export function terrainCanvas(w){
+export function terrainCanvas(w,neo='off'){
  const c=document.createElement('canvas');c.lcWater=[];c.width=c.height=w.size>2600?3072:2048;let g=c.getContext('2d'),S=w.size,k=c.width/S,r=rng(8261+w.index);
  g.scale(k,k);g.lineJoin='round';g.lineCap='round';g.fillStyle=['#72905e','#596d75','#535e62','#a7bec7','#637e6c'][w.index]||'#789a6b';g.fillRect(0,0,S,S);
  let palette=[['#b6bc79','#577b4e','#91ab69','#d0c78e'],['#7995a1','#40545e','#697d86','#8c9997'],['#68777b','#454e53','#7f8584','#74695b'],['#e3f0ee','#a1c2cb','#b2d0da','#8ea9bb'],['#a1ae7c','#4d7161','#7a8b73','#909e89']][w.index];
@@ -64,5 +65,5 @@ export function terrainCanvas(w){
  // Ink and pigment details in world units, baked once. No marks across combat lanes.
  g.globalAlpha=1;g.lineCap='round';
  for(let i=0;i<Math.round(S*S/3200);i++){let x=r()*S,y=r()*S,p={x,y};if(routes.some(l=>distPath(p,l)<(w.paths.includes(l)?82:44))||landmarks.some(z=>Math.hypot(x-z.x,y-z.y)<65))continue;let len=3+r()*9,ang=r()*6.28;g.save();g.translate(x,y);g.rotate(ang);g.strokeStyle=w.index===3?'rgba(47,78,103,.22)':w.index===2?'rgba(37,43,49,.30)':'rgba(64,55,57,.22)';g.lineWidth=.7;g.beginPath();g.moveTo(-len*.4,0);g.quadraticCurveTo(0,-len*.24,len*.5,0);g.stroke();g.strokeStyle=w.index===0?'rgba(245,219,193,.45)':'rgba(223,230,226,.35)';g.beginPath();g.moveTo(-len*.35,1.2);g.lineTo(len*.24,1.8);g.stroke();g.restore()}
- g.globalAlpha=1;return c;
+ g.globalAlpha=1;if(w.index===1&&neo!=='off')paintNeoCrossing(g,w,neo);return c;
 }
