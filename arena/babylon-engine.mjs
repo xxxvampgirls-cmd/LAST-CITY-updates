@@ -1,7 +1,8 @@
+import {sanctuaryOn} from './classic-lord-sanctuary.mjs?v=1';
 import {fortressPlan,fortressOn} from './classic-fortress.mjs?v=1';
 import {createCyberwolfView} from './classic-cyberwolf-view.mjs?v=hunterdrone1';
 import {loadClassicSakura} from './classic-native-hero.mjs?v=1';
-import {createLivingCampArchitecture,livingCampStyle,livingCampPerimeter} from './classic-living-camps.mjs?v=2';
+import {createLivingCampArchitecture,livingCampStyle,livingCampPerimeter} from './classic-living-camps.mjs?v=3';
 import {createCyberwolfAudio} from './classic-cyberwolf-audio.mjs?v=hunter1';
 window.createCyberwolfAudio=createCyberwolfAudio;
 import {createCastContext,updateCastContext} from './classic-cast-context.mjs?v=living1';
@@ -39,7 +40,7 @@ function create(canvas,providedEngine=null){
  const hemi=new B.HemisphericLight('sky',new B.Vector3(0,1,0),scene);hemi.intensity=.49;hemi.diffuse=new B.Color3(.92,.96,1);hemi.groundColor=new B.Color3(.35,.43,.36);
  const sun=new B.DirectionalLight('sun',new B.Vector3(.45,-.9,.35),scene);sun.diffuse=new B.Color3(1,.92,.80);sun.intensity=1.18;
  const classic=createClassicWorld({B,scene,hemi,sun,mobile,fast,high});
- const campArt=createLivingCampArchitecture(B,scene,{height:classic.height});
+ const campArt=createLivingCampArchitecture(B,scene,{height:classic.height,sanctuary:w=>sanctuaryOn(w,settings)});
  const campOutlines=new WeakMap();
  scene.onDisposeObservable.addOnce(()=>campArt.dispose());
  const wolfView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y)),scarabView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'scarab'),lordView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'lord'),plasmaView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'plasmabeast'),droneView=createCyberwolfView(B,scene,classic.height,'hunterdrone');
@@ -519,7 +520,7 @@ if(g){
   const res=settings.get('native')==='1'?1:Math.min(scale,({Low:.58,Medium:.78,High:.92,Ultra:1})[window.classicHUD?.quality]||1);const full=settings.get('native')==='1';
   let rw=Math.max(1,Math.round((full?canvas.clientWidth*devicePixelRatio:v.width*res)/2)*2),rh=Math.max(1,Math.round((full?canvas.clientHeight*devicePixelRatio:v.height*res)/2)*2);if(canvas.width!==rw||canvas.height!==rh)engine.setSize(rw,rh,true);
   let W=v.cw/v.scale,H=v.ch/v.scale,offset=H*.045,cx=v.cam.x,cy=-v.cam.y,d=5500;camera.orthoLeft=-W/2;camera.orthoRight=W/2;camera.orthoTop=H/2+offset;camera.orthoBottom=-H/2+offset;camera.position.set(cx-v.sa*v.cos*d,v.sin*d,-cy+v.ca*v.cos*d);camera.setTarget(new B.Vector3(cx,0,-cy));camera.getProjectionMatrix(true);
-  if(waterTex){waterTex.uOffset=v.time*.023;waterTex.vOffset=v.time*.011}if(shadowGen&&frame%2===0){sun.position.set(v.cam.x-450,900,v.cam.y+350)}if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y)}if(w.index===0&&settings.get("legacyWorld")!=="1")classic.update(v);campArt.sync(w);campArt.update({x:v.cam.x,z:v.cam.y},Math.hypot(W,H)*.72+105);atmosphere.update(v,w,classic.height);updateContacts(v.contacts||[]);updateEffects(v.effects||[]);let newPet=fox&&rigEnabled?v.fox:null;if(newPet){fox.setVariant?.(newPet.variant);fox.update(newPet,v.time,(x,y)=>classic.height(x,y));fox.root.position.y+=classic.height(newPet.x,newPet.y)}else fox?.hide();wolfView.sync(w,v);scarabView.sync(w,v);lordView.sync(w,v);plasmaView.sync(w,v);droneView.sync(w,v);const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!wolfView.has(p.neutral)&&!scarabView.has(p.neutral)&&!lordView.has(p.neutral)&&!plasmaView.has(p.neutral)&&!droneView.has(p.neutral)&&!jungleHidden.has(p.key));updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time,fortressOn(w.index,settings)));updateRigs(v.heroes||[],v.heroTime??v.time);updatePartyFoxRender(v);characterDebug(v.characterDebug);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
+  if(waterTex){waterTex.uOffset=v.time*.023;waterTex.vOffset=v.time*.011}if(shadowGen&&frame%2===0){sun.position.set(v.cam.x-450,900,v.cam.y+350)}if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y)}if(w.index===0&&settings.get("legacyWorld")!=="1")classic.update(v);campArt.sync(w);campArt.update({x:v.cam.x,z:v.cam.y},Math.hypot(W,H)*.72+105,v,Math.min(.1,avg*.001));atmosphere.update(v,w,classic.height);updateContacts(v.contacts||[]);updateEffects(v.effects||[]);let newPet=fox&&rigEnabled?v.fox:null;if(newPet){fox.setVariant?.(newPet.variant);fox.update(newPet,v.time,(x,y)=>classic.height(x,y));fox.root.position.y+=classic.height(newPet.x,newPet.y)}else fox?.hide();wolfView.sync(w,v);scarabView.sync(w,v);lordView.sync(w,v);plasmaView.sync(w,v);droneView.sync(w,v);const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!wolfView.has(p.neutral)&&!scarabView.has(p.neutral)&&!lordView.has(p.neutral)&&!plasmaView.has(p.neutral)&&!droneView.has(p.neutral)&&!jungleHidden.has(p.key));updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time,fortressOn(w.index,settings)));updateRigs(v.heroes||[],v.heroTime??v.time);updatePartyFoxRender(v);characterDebug(v.characterDebug);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
  }
  async function prepare(w,templates,progress,specs){
   const tick=()=>new Promise(r=>setTimeout(r,0));

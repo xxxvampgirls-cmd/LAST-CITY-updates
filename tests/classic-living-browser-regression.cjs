@@ -60,6 +60,23 @@ const server=http.createServer((req,res)=>{
     reset(0);
     const {makeValley}=await import('/classic-terrain.mjs');
     const {battlegroundBridge}=await import('/classic-battleground.mjs');
+    const {buildLordSanctuary,planLordSanctuary}=await import('/classic-lord-sanctuary.mjs');
+    const lord=bosses.find(a=>a.kind==='lord'),home=lord.home??lord;
+    const sanctuary=planLordSanctuary(home,river);
+    fail(sanctuary,'no shrine position on production river');
+    const testTerrain=makeValley(worldForRender(),false,'full');
+    const art=buildLordSanctuary(home,{height:testTerrain.height,river});
+    fail(art?.details?.indices.length>750,'no shrine art');
+    const openApproaches=[paths[1][1],paths[1].at(-2)].map(start=>findRoute(start,home).at(-1));
+    fail(openApproaches.every(p=>p&&D(p,home)<32),'Lord cannot be reached from both sides');
+    for(let u=-sanctuary.halfLength;u<=sanctuary.halfLength;u+=2){
+     for(let v=-sanctuary.halfDepth;v<=sanctuary.halfDepth;v+=2){
+      const [x,y]=sanctuary.point(u,v);
+      fail(!free(x,y,10),'walkable point inside raised art');
+     }
+    }
+    result.sanctuary={triangles:art.details.indices.length/3,approaches:openApproaches.length};
+
     const world=worldForRender(),old=makeValley(world,false),map=makeValley(world,false,'full');
     const same=(x,y)=>Math.abs(map.height(x,y)-old.height(x,y))<.03;
     for(const line of paths)for(let f=0;f<=1;f+=.01){const q=along(line,f);fail(same(q.x,q.y),'lane grade changed');}
