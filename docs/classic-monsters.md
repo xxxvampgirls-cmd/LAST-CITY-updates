@@ -20,3 +20,8 @@ Second original rig, separate from both the Cyberwolf and the existing Ore Beetl
 
 `blender -b --factory-startup -t 4 --python tests/build-scarab.py -- --out /tmp/scarab`
 Raw GLB SHA-256 `41e5151616c33aecd6ee569eb1d17b0ed5d8149046d0f0bc5c368dc97dba21af`. Use deterministic `gzip -9n` as with the wolf. The idle/ground/skin audit is in `tests/audit-scarab.py`; the terminal death pose is belly-down, not a rollover.
+
+## Mechanical Lord, keeper of the bronze shrine
+
+Third original textureless PBR rig: **33** joints, **27** distinct authored motions, **8,250** triangles, eight materials. It replaces only the Lord, not the Guardian or the heroes. His guarded stomp, frontal sweep and ring pulse have different fixed visual tells. Phases switch with the Lord's remaining HP; the pulse has a safe center. The original delayed spawn, original 200-gold / 10-drop reward and siege reinforcement remain. The new collapse ends with supported weight against the ground.
+Build: `blender -b --factory-startup -t 4 --python tests/build-mechanical-lord.py -- --out /tmp/mechanical-lord`. The corresponding audit is `tests/audit-mechanical-lord.py`; raw GLB SHA-256 `40b9011a8c5c13b623534d0ea947a7f4b0d69fdfae54b9d413ea1bd4c4617026`. Gzip is deterministic and self-contained. Five original WebAudio sound events; no third-party audio.
