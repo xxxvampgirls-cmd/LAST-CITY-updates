@@ -1,0 +1,100 @@
+/* Classic only. Four stable areas: maps, preview, actions, roster. */
+#lobby #hub .lc-roster-v5.lc-lobby-maprail.showhome{
+  grid-template-columns:minmax(0,1.35fr) minmax(280px,.84fr)!important;
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+  grid-template-areas:"arenas arenas" "stage actions" "roster roster";
+  gap:clamp(7px,1.5vh,16px) clamp(15px,3.5vw,66px)!important;
+  isolation:isolate;
+}
+.lc-lobby-maprail .lc-map-rail{
+  grid-area:arenas; min-width:0; display:flex; align-items:stretch; gap:clamp(8px,1.7vw,25px);
+  padding:6px; background:#17131de8; border:1px solid #bc986c58;
+  box-shadow:0 6px 18px #110e1966; border-radius:8px;
+}
+.lc-map-rail .lc-rail-caption{
+  flex:0 0 auto; display:flex; flex-direction:column; justify-content:center;
+  color:#bbab9d;padding:2px 11px;font-size:clamp(9px,.75vw,12px);line-height:1.3;
+}
+.lc-rail-caption .lc-rail-kicker{font-weight:800;letter-spacing:.16em;color:#f6d7a8;font-size:clamp(10px,.95vw,15px);padding-bottom:3px}
+.lc-map-rail .lc-map-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;min-width:0;gap:5px;}
+#lobby .lc-map-choices>button{
+  --biome:#f6cfaa; position:relative;display:grid;grid-template-columns:39px minmax(0,1fr);
+  align-items:center;text-align:left;justify-content:start;gap:5px;min-width:0;
+  min-height:45px;padding:4px 12px 4px 5px!important;border:1px solid #ab8d784a!important;
+  border-radius:5px!important;background:linear-gradient(130deg,color-mix(in srgb,var(--biome) 18%,#221a28),#292331 80%)!important;
+  box-shadow:none!important;color:#f8ebd6!important;line-height:1.15;white-space:normal;
+}
+#lobby .lc-map-choices>button:hover{border-color:var(--biome)!important;}
+#lobby .lc-map-choices>button[aria-pressed="true"]{
+  border-color:var(--biome)!important;background:linear-gradient(130deg,color-mix(in srgb,var(--biome) 29%,#291e2a),#312632 95%)!important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--biome) 56%,transparent)!important;
+}
+.lc-map-choices svg{width:100%;height:auto;fill:none;stroke:var(--biome);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.lc-map-name{font-size:clamp(10px,1.07vw,15px);font-weight:750;}
+.lc-map-short{display:none;font-size:10px;font-weight:750;}
+.lc-map-picked{position:absolute;color:var(--biome);font-size:8px;right:4px;top:3px;opacity:0;}
+.lc-map-choices [aria-pressed="true"] .lc-map-picked{opacity:1;}
+#lobby .lc-lobby-maprail .lc-v2-scene{grid-area:stage;min-height:0;min-width:0;align-self:stretch;}
+#lobby .lc-lobby-maprail .lc-v2-scene::before{
+ content:"";position:absolute;inset:4% 4% 0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 50% 68%,color-mix(in srgb,var(--lc-map-tint,#eaa1bb) 25%,transparent),transparent 62%);
+}
+#lobby .lc-roster-v5.lc-lobby-maprail .lc-v2-scene .lc-fullbody{inset:0 0 14%!important;height:86%!important;}
+#lobby .lc-roster-v5.lc-lobby-maprail .lc-v2-character{bottom:1.5%!important;}
+#lobby .lc-lobby-maprail .lc-v2-menu{grid-area:actions;min-height:0;align-self:center;max-height:100%;}
+#lobby .lc-lobby-maprail .lc-v2-links{padding-block:1px;}
+#lobby .lc-lobby-maprail .lc-v2-links button{min-height:clamp(30px,5.7vh,63px);}
+#lobby .lc-lobby-maprail .lc-v2-tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;}
+#lobby .lc-lobby-maprail .lc-v2-tools :is(a,button){min-width:0;}
+#lobby .lc-lobby-maprail .lc-roster-strip{
+ grid-area:roster;position:relative;bottom:auto;left:auto;transform:none;
+ width:min(100%,690px);justify-self:center;gap:clamp(3px,.7vw,8px);padding:0 3px;
+}
+#lobby .lc-lobby-maprail .lc-roster-strip button{min-height:30px;aspect-ratio:1.18;}
+@media(orientation:landscape) and (max-height:540px){
+ #lobby #hub .lc-roster-v5.lc-lobby-maprail.showhome{
+  grid-template-columns:minmax(0,1.08fr) minmax(240px,1fr)!important;
+  padding:0 12px max(7px,env(safe-area-inset-bottom))!important;gap:5px 13px!important;
+ }
+ .lc-lobby-maprail .lc-map-rail{padding:3px;gap:4px;}
+ .lc-map-rail .lc-rail-caption{padding:2px 7px;}
+ #lobby .lc-map-choices>button{min-height:40px;grid-template-columns:32px minmax(0,1fr);gap:3px;}
+ #lobby .lc-lobby-maprail .lc-v2-tools :is(a,button){min-height:23px;font-size:10px!important;}
+ #lobby .lc-lobby-maprail .lc-v2-menu{gap:3px;padding:0;}
+ #lobby .lc-lobby-maprail .lc-guide-entry{min-height:28px;margin:0;padding:3px 6px;}
+ #lobby .lc-lobby-maprail .lc-roster-strip{width:min(93%,560px);}
+ #lobby .lc-lobby-maprail .lc-roster-strip button{aspect-ratio:1.48;}
+}
+@media(orientation:portrait) and (max-width:900px){
+ body:not(.inmatch) #lobby{inset:0!important;width:100dvw!important;height:100dvh!important;max-height:100dvh!important;transform:none!important;}
+ #lobby #hub .lc-roster-v5.lc-lobby-maprail.showhome{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr) auto auto!important;
+  grid-template-areas:"arenas" "stage" "actions" "roster";
+  padding:0 9px max(12px,env(safe-area-inset-bottom))!important;gap:6px!important;
+ }
+ .lc-lobby-maprail .lc-map-rail{padding:4px;}
+ .lc-map-rail .lc-rail-caption{display:none;}
+ .lc-map-rail .lc-map-choices{gap:3px;}
+ #lobby .lc-map-choices>button{grid-template-columns:minmax(0,1fr);justify-items:center;gap:0;padding:2px 1px 4px!important;min-height:56px;text-align:center;}
+ .lc-map-choices button svg{width:31px;max-height:28px;}
+ .lc-map-name{display:none;}
+ .lc-map-short{display:block;}
+ #lobby .lc-lobby-maprail .lc-roster-strip{width:100%;gap:3px;}
+ #lobby .lc-lobby-maprail .lc-v2-menu{gap:5px;}
+ #lobby .lc-lobby-maprail .lc-v2-tools :is(a,button){min-height:29px;font-size:10px!important;}
+ #lobby .lc-lobby-maprail .lc-v2-links button{min-height:34px;font-size:11px!important;}
+ #lobby .lc-lobby-maprail .lc-v2-version{display:none;}
+}
+@media(prefers-reduced-motion:reduce){
+ #lobby .lc-lobby-maprail .lc-roster-strip button{transition:none!important;}
+}
+@media(orientation:portrait) and (max-width:900px){
+ #lobby:has(.lc-lobby-maprail)>header{gap:5px;padding:7px 8px 2px!important;}
+ #lobby:has(.lc-lobby-maprail)>header>div:first-child{gap:5px;flex:0 0 auto;}
+ #lobby:has(.lc-lobby-maprail)>header>div:last-child{display:flex;align-items:center;gap:3px;min-width:0;}
+ #lobby:has(.lc-lobby-maprail)>header h1{font-size:clamp(16px,4.8vw,23px)!important;}
+ #lobby:has(.lc-lobby-maprail) #wallet .lc-money{padding:3px 4px;gap:2px;margin-left:0;}
+ #lobby:has(.lc-lobby-maprail)>header #soundToggle{padding:4px!important;white-space:nowrap;}
+ #lobby:has(.lc-lobby-maprail)>header #lobbyFull{padding:4px!important;min-width:23px;}
+}

@@ -1,0 +1,60 @@
+/* Checks the real landing page + Babylon match plus an offline peak test. */
+const assert=require('node:assert/strict'),http=require('node:http'),path=require('node:path'),fs=require('node:fs');
+const {chromium}=require('playwright-core');
+const root=path.resolve(__dirname,'../arena');
+const mime={'.html':'text/html;charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.glb':'model/gltf-binary','.webp':'image/webp','.png':'image/png','.mp3':'audio/mpeg'};
+const server=http.createServer((req,res)=>{
+ const u=new URL(req.url,'http://localhost');
+ const f=path.resolve(root,'.'+u.pathname.replace(/^\/$/,'/index.html'));
+ if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);return res.end();}
+ res.setHeader('content-type',mime[path.extname(f)]||'application/octet-stream');
+ fs.createReadStream(f).pipe(res);
+});
+
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+ try{
+ const errors=[];
+ for(const [width,height,mobile] of [[360,640,true],[844,390,true],[1280,720,false]]){
+  const page=await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile});
+  page.on('pageerror',e=>errors.push(e.message));
+  if(process.env.CLASSIC_VENDOR)await page.route('https://**/*',r=>{
+    const f=path.join(process.env.CLASSIC_VENDOR,new URL(r.request().url()).pathname.split('/').pop());
+    return fs.existsSync(f)?r.fulfill({path:f,contentType:'text/javascript'}):r.abort();
+  });
+  await page.goto('http://127.0.0.1:'+server.address().port+'/?quality=low',{waitUntil:'domcontentloaded'});
+  const rail=page.locator('.lc-map-choices'),stage=page.locator('.lc-v2-scene'),roster=page.locator('.lc-roster-strip'),play=page.locator('#lobby [data-action="play"]');
+  await rail.waitFor();
+  const [a,b,c,d]=await Promise.all([rail.boundingBox(),stage.boundingBox(),roster.boundingBox(),play.boundingBox()]);
+  assert.equal(await rail.getByRole('button').count(),5);
+  assert.equal(await roster.getByRole('button').count(),10);
+  assert.ok(a&&b&&c&&d&&a.y+a.height<b.y+1&&c.y>b.y&&b.height>100&&d.y+d.height<height&&c.y+c.height<height,[width,height,JSON.stringify({a,b,c,d})].join(' '));
+  await page.evaluate(()=>{window.oldLobbyPreview=document.querySelector('.lc-v2-scene');});
+  if(!mobile){
+    await rail.getByRole('button',{name:'Сад сакуры',exact:true}).focus();
+    await page.keyboard.press('End');
+    assert.equal(await rail.getByRole('button',{name:'Последний город',exact:true}).getAttribute('aria-pressed'),'true');
+    await page.keyboard.press('Home');
+    assert.equal(await rail.getByRole('button',{name:'Сад сакуры',exact:true}).getAttribute('aria-pressed'),'true');
+  }
+  for(const [i,name] of [[1,'Нео-Токио'],[3,'Ледяная цитадель'],[4,'Последний город'],[1,'Нео-Токио']]){
+    await rail.getByRole('button',{name,exact:true}).click();
+    assert.equal(await rail.locator('[aria-pressed=true]').count(),1);
+    assert.ok(await page.evaluate(([k,title])=>mapPick===k&&profile.map===k&&document.querySelector('[data-selected-map]').textContent.includes(title)&&window.oldLobbyPreview===document.querySelector('.lc-v2-scene'),[i,name]));
+  }
+  await roster.getByRole('button',{name:'Кицунэ',exact:true}).click();
+  assert.equal(await roster.getByRole('button',{name:'Кицунэ',exact:true}).getAttribute('aria-pressed'),'true');
+  await page.reload({waitUntil:'domcontentloaded'});
+  assert.equal(await rail.getByRole('button',{name:'Нео-Токио',exact:true}).getAttribute('aria-pressed'),'true');
+  assert.equal(await roster.getByRole('button',{name:'Кицунэ',exact:true}).getAttribute('aria-pressed'),'true');
+  if(width===844){
+    await play.tap();
+    await page.waitForFunction(()=>inMatch&&idx===1&&player.spec.name==='Кицунэ'&&modernRenderer?.info().riggedHeroes===10,null,{timeout:90000});
+  }
+  console.log(width,height,'five maps, ten heroes, no clipping, map persistence');
+  await page.close();
+ }
+ assert.deepEqual(errors,[]);
+ }finally{await browser.close();server.close();}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

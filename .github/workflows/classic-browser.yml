@@ -8,6 +8,7 @@ on:
       - 'arena/classic/**'
       - 'tests/classic-browser.cjs'
       - 'tests/classic-premium-*.cjs'
+      - 'tests/classic-lobby-maprail*.cjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,6 +25,8 @@ jobs:
       - run: npx playwright-core install --with-deps chromium
       - run: node --test tests/classic-premium-mixer.cjs
       - run: node tests/classic-premium-browser.cjs
+      - run: node --test tests/classic-lobby-maprail.cjs
+      - run: node tests/classic-lobby-maprail-browser.cjs
       - run: node tests/classic-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
