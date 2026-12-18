@@ -1,3 +1,4 @@
+import {makeClassicWeapon} from './classic-weapon-kit.mjs?v=cast1';
 import {createFoxRenderer} from './classic-fox-render.mjs?v=cast1';
 import {bindFeet,floorContact} from './classic-feet.mjs?v=172';
 import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=172strike';
@@ -67,7 +68,18 @@ function create(canvas,providedEngine=null){
  function disableRigs(){fox?.hide();referenceHero?.hide();roninGLB?.hide();rigEnabled=false;rigTriangles=0;for(let r of heroRigs.values()){if(shadowGen)shadowGen.removeShadowCaster(r.mesh,false);r.hide()}}
  // First-pass geometry-derived humanoid skin; authored clips remain preferred.
  const customHeroes=new Map();let customAttempt=false;
+ function mountCastWeapon(model,id){
+  const scaleByID={2:.53,3:.66,4:.58,5:.66,6:.58,7:.61,8:.54,9:.62};
+  const rig=model.rigs[0];
+  if(!rig||!scaleByID[id])return null; // Keep Mayk's existing two-hand axe and legacy Ronin.
+  const mesh=model.a.meshes.find(m=>m.skeleton===rig.sk),hand=rig.bones.find(b=>b.name===(id===3?'hand-1':'hand1'));
+  if(!mesh||!hand)return null;
+  const turn=[0,id===3?Math.PI/2:-Math.PI/2,0];
+  return makeClassicWeapon(B,scene,{side:Math.floor(id/5),i:id%5},
+   {heroMesh:mesh,handBone:hand,material:rigMaterial,scale:scaleByID[id]/rig.unit,rotation:turn});
+ }
  async function prepareCustomHeroes(){if(customAttempt)return;customAttempt=true;const files={...(window.axeNinja?{1:'mayk'}:{}),2:'magnific_image-to-3d_WD4HkERcXe',3:'voron',4:'iskra',5:'oni',6:'zhbec',7:'nexia',8:'magnific_image-to-3d_lJQ0Xsfgv9',9:'krayn'};await Promise.all(Object.entries(files).map(async ([id,file])=>{let a,root;try{a=await B.SceneLoader.LoadAssetContainerAsync('./',file+'.glb',scene);a.addAllToScene();root=new B.TransformNode('custom-hero-'+id,scene);const offset=new B.TransformNode('custom-offset-'+id,scene);offset.parent=root;let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity),tri=0;for(const m of a.meshes){if(!m.getTotalVertices())continue;m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld);tri+=m.getTotalIndices()/3;m.isPickable=false}if(!Number.isFinite(min.y)||max.y-min.y<.001)throw Error('bounds');const rigs=a.animationGroups.length?[]:bindCast(B,scene,a,min,max,await loadLibrary(),file);for(const n of a.rootNodes)n.parent=offset;offset.position.set(-(min.x+max.x)/2,-min.y,-(min.z+max.z)/2);root.scaling.setAll(48/(max.y-min.y));a.animationGroups.forEach(g=>g.stop());root.setEnabled(false);const u={a,root,offset,tri,rigs,active:null};
+ try{u.weapon=mountCastWeapon(u,+id);if(u.weapon)root.onDisposeObservable.addOnce(()=>u.weapon.dispose());}catch(e){console.warn("Classic prop was skipped",id,e)}
  const m=a.meshes.find(m=>m.skeleton);
  if(m){
   const plant=floorContact(m,root,(x,z)=>classic.height(x,z),1.8);
@@ -75,7 +87,7 @@ function create(canvas,providedEngine=null){
   root.onDisposeObservable.addOnce(()=>scene.onBeforeRenderObservable.remove(obs));
  }
  customHeroes.set(+id,u)}catch(e){a?.dispose();root?.dispose();console.warn('Hero fallback',file,e)}}))}
- function customHeroUpdate(u,h,t){u.root.position.set(h.x,classic.height(h.x,h.y),h.y);playCast(u,h,t,(x,z)=>classic.height(x,z))}
+ function customHeroUpdate(u,h,t){u.root.position.set(h.x,classic.height(h.x,h.y),h.y);playCast(u,h,t,(x,z)=>classic.height(x,z));u.weapon?.update(h)}
  function updateRigs(list,time){referenceHero?.hide();// Suspend off-screen animation groups once per visibility transition.
  for(const [id,u] of customHeroes){
   const visible=rigEnabled&&list?.some(h=>h.id===id);
@@ -483,7 +495,7 @@ const legs=[];for(const name of ['thigh-1','thigh1','shin-1','shin1','foot-1','f
 let active=null,combo=0,wasAttack=false,lastAttack=0,prev=null,action='Idle',metrics={},started=0,phase=0,wasCast=false,wasDash=false,walking=false;root.setEnabled(false);
 function play(g,loop,restart=false){if(!g)return;if(g!==active||restart){active?.stop();active=g;g.start(loop);action=g.name;started=performance.now();}}
 function resetLegs(){for(const l of legs)l.n.rotationQuaternion.copyFrom(l.q);}
-return {triangles:tri,get action(){return action},get metrics(){return metrics},update(h){const now=performance.now();let dt=prev?Math.min(.1,(now-prev.t)/1000):0,speed=dt>0?Math.hypot(h.x-prev.x,h.y-prev.y)/dt:0;prev={x:h.x,y:h.y,t:now};root.setEnabled(true);root.position.set(h.x,0,h.y);root.rotation.y=-h.angle+Math.PI/2;
+return {triangles:tri,get action(){return action},get metrics(){return metrics},update(h,ground=0){const now=performance.now();let dt=prev?Math.min(.1,(now-prev.t)/1000):0,speed=dt>0?Math.hypot(h.x-prev.x,h.y-prev.y)/dt:0;prev={x:h.x,y:h.y,t:now};root.setEnabled(true);root.position.set(h.x,ground,h.y);root.rotation.y=-h.angle+Math.PI/2;
 let attacking=h.attack>.01,casting=h.cast>.05,dashing=!!h.dash,edge=attacking&&!wasAttack;if(edge){combo=now-lastAttack>1800?0:(combo+1)%3;lastAttack=now}let idx=((Number(h.combo)||combo)%3+3)%3+1;let strike=find(new RegExp('^Combo0'+idx+'$','i'))||find(new RegExp('^Attack0'+idx+'$','i'))||attack;
 let moving=(h.walk||speed>12)&&!attacking&&!casting&&!dashing;
 if(walking&&!moving){resetLegs();walking=false;}
