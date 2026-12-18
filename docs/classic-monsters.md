@@ -25,3 +25,12 @@ Raw GLB SHA-256 `41e5151616c33aecd6ee569eb1d17b0ed5d8149046d0f0bc5c368dc97dba21a
 
 Third original textureless PBR rig: **33** joints, **27** distinct authored motions, **8,250** triangles, eight materials. It replaces only the Lord, not the Guardian or the heroes. His guarded stomp, frontal sweep and ring pulse have different fixed visual tells. Phases switch with the Lord's remaining HP; the pulse has a safe center. The original delayed spawn, original 200-gold / 10-drop reward and siege reinforcement remain. The new collapse ends with supported weight against the ground.
 Build: `blender -b --factory-startup -t 4 --python tests/build-mechanical-lord.py -- --out /tmp/mechanical-lord`. The corresponding audit is `tests/audit-mechanical-lord.py`; raw GLB SHA-256 `40b9011a8c5c13b623534d0ea947a7f4b0d69fdfae54b9d413ea1bd4c4617026`. Gzip is deterministic and self-contained. Five original WebAudio sound events; no third-party audio.
+
+## Ion-plated Plasma Beast
+
+Fourth original model, a low crystal salamander with four independently weighted legs, a segmented flexible tail, a moving jaw and a swelling, luminous throat at discharge. **30** bones, **26** distinct sampled actions, **7,732** triangles, eight textureless materials. The two mirrored red camps use the new creature. It warns an aimed corridor, releases its charge at the matching .55 marker and recuperates; the victim can evade rather than taking a generic long-range hit. Original red buff, 40 XP and five coins worth 40 total remain.
+
+`blender -b --factory-startup -t 4 --python tests/build-plasma-beast.py -- --out /tmp/plasmabeast`
+Raw GLB SHA-256 `964a679c211ea9d84facac49b70bdde530f0f0d7191aa8b2e05c7ac3d252e1dc`; test rig and floor contact with `tests/audit-plasma-beast.py`. Build renders native four-leg motion and a settled belly-down pose.
+
+The current Classic map review covered the six distinct camp labels and both bosses at two camera bearings/zoom levels. The Drone Hunter still uses a fallback body. The Energy Golem uses the older turtle rig, while the Ore Beetle and Guardian use pre-existing GLBs. None of those four has been represented as a completed remodel in this stage.
