@@ -1,4 +1,5 @@
-import { loadAnimatedFox, makeFoxPrototype } from './fox-prototype.mjs?v=fox-pool-1';
+import { foxVariantIndex } from './classic-fox-variants.mjs?v=1';
+import { loadAnimatedFox, makeFoxPrototype } from './fox-prototype.mjs?v=fox-shapes-1';
 
 function byPriority(a,b) { return a.priority-b.priority; }
 
@@ -34,7 +35,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, max=10,
       if (!rig) return;
       rig.hide();
       slots.push({rig,id:undefined,active:false,seen:false,nextPose:0,
-        phase:0,input:{x:0,y:0,angle:0,scale:1,speed:0,state:'idle',
+        phase:0,pose:{},input:{x:0,y:0,angle:0,scale:1,speed:0,state:'idle',
           attack:false,summon:false,walk:false,gait:0}, animated:Boolean(rig.clips)});
     } catch (err) {
       retryAt=time+5;
@@ -87,6 +88,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, max=10,
       slot.id=pet.id;
       if (fresh) {slot.phase=0;slot.nextPose=0;}
       const p=slot.input;
+      slot.rig.setVariant?.(foxVariantIndex(pet.id,pet.variant));
       p.x=pet.x;p.y=pet.y;p.angle=pet.angle||0;p.scale=pet.scale||1;
       p.speed=pet.speed||0;p.state=pet.state||'idle';p.attack=Boolean(pet.attack);p.testClip=pet.testClip||null;
       p.summon=Boolean(pet.summon)||(p.state==='victory'&&pet.actionAge<.65);p.walk=p.speed>3;
@@ -97,6 +99,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, max=10,
           slot.phase+=Math.min(.3,Math.max(0,dt||0)*p.speed*.095);
           p.gait=slot.phase;
         }
+        p.extraPose=globalThis.ClassicFoxPose?.sample(pet,slot.pose)||null;
         slot.rig.update(p,time,groundY);
         slot.rig.root.position.y+=h;
       } else {
