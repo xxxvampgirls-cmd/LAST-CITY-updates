@@ -31,26 +31,20 @@ window.addEventListener('keydown',e=>{
   const id={KeyB:'block',KeyV:'dodge',KeyX:'heavy'}[e.code];
   if(id&&!e.repeat&&!e.target.closest('input,select,textarea'))classicCommand(id);
 });
-// Use the Classic mixer settings declared by the page.
-for(const [key,title] of [['fx','Эффекты'],['music','Музыка']]){
+// Use the single Classic mixer declared by the page. Preserve old FX/music keys.
+for(const [key,title] of [['fx','Боевые эффекты и шаги'],['music','Музыка'],['ambience','Окружение'],['ui','Интерфейс']]){
   const label=document.createElement('label'),slider=document.createElement('input');
   slider.type='range';slider.min=0;slider.max=1;slider.step=.01;slider.style.width='84px';
-  try{classicVolume[key]=clamp(Number(localStorage.getItem('lc.audio.'+key)??classicVolume[key]),0,1)}catch{}
+  slider.setAttribute('aria-label',title);slider.dataset.mixChannel=key;
+  try{const value=Number(localStorage.getItem('lc.audio.'+key)??classicVolume[key]);
+    if(Number.isFinite(value))classicVolume[key]=clamp(value,0,1);
+  }catch{}
   slider.value=classicVolume[key];slider.oninput=()=>{
-    classicVolume[key]=+slider.value;
+    classicVolume[key]=+slider.value;classicMixer?.setLevel(key,classicVolume[key]);
     try{localStorage.setItem('lc.audio.'+key,slider.value)}catch{}
   };
   label.append(title,slider);document.getElementById('resumeMenu').before(label);
 }
-let musicStep=0;
-setInterval(()=>{
-  if(!inMatch||paused||over||!soundOn||!classicVolume.music||audioCtx?.state!=='running'||document.hidden)return;
-  const notes=[146.83,220,293.66,329.63,392,0,329.63,220,130.81,196,293.66,0,261.63,220,196,0];
-  const hz=notes[musicStep++%notes.length];if(!hz)return;
-  const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();
-  o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045*classicVolume.music,t+.06);
-  g.gain.exponentialRampToValueAtTime(.0001,t+1.7);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(t+1.8);
-},630);
 
 function updateStance(h,manual){
   if(window.axeNinja)return;

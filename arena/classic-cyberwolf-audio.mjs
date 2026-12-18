@@ -89,11 +89,12 @@ export function createCyberwolfAudio({context,destination,volume=()=>1,motif='wo
       if(weakest.priority>=priority)return false;
       weakest.stop();
     }
+    const sink=(typeof destination==='function'?destination():destination)||c.destination;
     const level=loud*(1-distance/range)**1.6;
     const output=c.createGain();output.gain.value=level*(motif==='lord'?.82:1);
     const pan=c.createStereoPanner?.();
-    if(pan){pan.pan.value=clamp(dx/145,-.85,.85);output.connect(pan);pan.connect(destination||c.destination);}
-    else output.connect(destination||c.destination);
+    if(pan){pan.pan.value=clamp(dx/145,-.85,.85);output.connect(pan);pan.connect(sink);}
+    else output.connect(sink);
     const voices=[];
     const event={priority,stop(){
       events.delete(event);

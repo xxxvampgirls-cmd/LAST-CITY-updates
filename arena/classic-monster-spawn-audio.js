@@ -33,14 +33,15 @@
       if(!mix||!Number.isFinite(dist)||dist>=range||active.size>=3||now-last<.16)return false;
       const token=key+':'+kind;
       if(now-(per.get(token)??-Infinity)<.85)return false;
+      const sink=(typeof destination==='function'?destination():destination)||c.destination;
       const g=c.createGain(), pan=c.createStereoPanner?.(), notes=[];
       const listenerHeading=listener?.yaw||0;
       const stereoX=dx*Math.cos(listenerHeading)+dy*Math.sin(listenerHeading);
       g.gain.value=mix*(1-dist/range)**1.8*(kind==='warning'?.042:.075)/(1+active.size*.58);
       if(pan){
         pan.pan.value=Math.max(-.76,Math.min(.76,stereoX/155));
-        g.connect(pan);pan.connect(destination||c.destination);
-      }else g.connect(destination||c.destination);
+        g.connect(pan);pan.connect(sink);
+      }else g.connect(sink);
       const event={stop(){
         if(!active.delete(event))return;
         for(const note of notes){try{note.stop();}catch{}}
