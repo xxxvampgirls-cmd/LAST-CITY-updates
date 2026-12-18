@@ -747,8 +747,39 @@ function companionAI(h,p,dt){
 }
 function update(dt){if(paused||over||!inMatch||menuOpen||exitOpen||rotateBlocked)return;time+=dt;resolveHits();updateLoot();if(mode==='challenge'&&(deaths>=3||time>=300)){over=true;finish(false);return;}if(time>=nextWave){wave();if(stressTest){wave();if(time<1)wave()}nextWave=time+(stressTest?6:13)}for(let z of camps.concat(bosses)){if(!alive(z)&&time>=z.resp){z.hp=z.max;z.agg=0;z.attacker=null;z.patrol=null;z.returning=false;z.nextPatrol=time+2;z.cd=time+.5;if(z.home){z.x=z.home.x;z.y=z.home.y;}fx.push({a:{x:z.x,y:z.y},radius:z.kind==='camp'?48:85,col:'#9df5dc',life:1.1,max:1.1});if(z.kind==='lord'){say('Лорд пробудился!');fx.push({a:{x:z.x,y:z.y},radius:115,col:'#d6a5ff',life:1.2,max:1.2});playTone(75,.4)}}}
 for(let h of heroes){if(!alive(h)){if(time>=h.resp){const spawn=spawnPoint(h);if(!spawn){h.resp=time+.25;continue}burstAt(spawn,heroStyle(h),'rise',38,.86);motion(h,'Respawn',1);h.spawnEnd=time+1;Object.assign(h,spawn,{hp:h.max,navPath:null,botRoute:null,walk:0,avoidUntil:0});if(h===player){route=[];target=null;clearAttack();returnCamera();Object.assign(pet,nearestFree({x:h.x-30,y:h.y+30}));pet.state="return";pet.think=0;pet.check=null;pet.stuck=0;pet.goal=null;pet.enemy=null;pet.commandUntil=0;pet.follow=null;pet.nextDecision=0;pet.navPath=null;fx.push({a:{x:h.x,y:h.y},radius:55,col:'#83efff',life:.7,max:.7})}}continue}if(D(h,bases[h.team])<115)h.hp=Math.min(h.max,h.hp+95*dt);if(h!==player&&!devBots)bot(h,dt)}
-if(alive(player)){let vx=joy.x+(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0),vy=joy.y+(keys.s||keys.ArrowDown?1:0)-(keys.w||keys.ArrowUp?1:0);let manual=Math.hypot(vx,vy)>.1;if(manual||player.dashMotion?.end>time||route.length){if(cameraFree||overview){cameraFree=false;setView(false);updateCameraMode()}}if(player.dashMotion&&player.dashMotion.end>time){let d=player.dashMotion;move(player,{x:player.x+d.x*200,y:player.y+d.y*200},750*dt);if(d.face!=null)player.angle=d.face}else if(manual){route=[];target=null;if(!attackHeld){lockedTarget=null;chaseUntil=0}let v=moveVector(vx,vy),amount=clamp((Math.hypot(vx,vy)-.10)/.90,0,1);move(player,{x:player.x+v.x*100,y:player.y+v.y*100},190*dt*amount)}else if(route.length){let before={x:player.x,y:player.y};move(player,route[0],190*dt);if(D(player,route[0])<6)route.shift();else if(D(player,before)<.03&&lockedTarget)nextChase=0;if(!route.length)target=null}if(!(player.dashMotion?.end>time))combatStep(dt,manual);
- if(player.spec.name===window.classicLead)updateStance(player,manual);}if(pet.summoned)freePetAI(player,pet,dt)
+if(alive(player)){
+ const vx=joy.x+(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0);
+ const vy=joy.y+(keys.s||keys.ArrowDown?1:0)-(keys.w||keys.ArrowUp?1:0);
+ const manual=Math.hypot(vx,vy)>.10,dashing=player.dashMotion?.end>time;
+ if(manual||dashing||route.length){if(cameraFree||overview){cameraFree=false;setView(false);updateCameraMode()}}
+ if(dashing){
+  ClassicHeroDrive.reset(player);
+  const d=player.dashMotion;move(player,{x:player.x+d.x*200,y:player.y+d.y*200},750*dt);
+  if(d.face!=null)player.angle=d.face;
+ }else if(manual||(!route.length&&(player.driveX||player.driveY))){
+  if(manual){
+   route=[];target=null;
+   if(!attackHeld){lockedTarget=null;chaseUntil=0}
+  }
+  const v=moveVector(vx,vy),drive=ClassicHeroDrive.step(player,v.x,v.y,dt);
+  const speed=Math.hypot(drive.x,drive.y);
+  if(speed>.5){
+   const x=player.x,y=player.y;
+   move(player,{x:x+drive.x,y:y+drive.y},speed*dt);
+   if(D(player,{x,y})<.01)ClassicHeroDrive.reset(player);
+  }
+ }else if(route.length){
+  ClassicHeroDrive.reset(player);
+  const before={x:player.x,y:player.y};move(player,route[0],190*dt);
+  if(D(player,route[0])<6)route.shift();
+  else if(D(player,before)<.03&&lockedTarget)nextChase=0;
+  if(!route.length)target=null;
+ }
+ if(!(player.dashMotion?.end>time))combatStep(dt,manual);
+ if(player.spec.name===window.classicLead)updateStance(player,manual);
+}else ClassicHeroDrive.reset(player);
+if(pet.summoned)freePetAI(player,pet,dt)
+
 
 for(let u of minions){if(!alive(u))continue;let q=near(u,combatLists().legal[1-u.team],u.kind==='siege'?175:115,z=>lineClear(u,z)&&(z.kind!=='hero'||!hidden(z)||D(u,z)<55));if(q)attack(u,q,u.kind==='siege'?80:12);else{let path=paths[u.lane],ahead=along(path,clamp(u.f+(u.team?-.035:.035),0,1));navigate(u,ahead,u.speed*dt);let progress=closestF(u,path);u.f=u.team?Math.min(u.f,progress):Math.max(u.f,progress);if(D(u,nearestFree(ahead))<15)u.f=clamp(u.f+(u.team?-1:1)*.015,0,1)}}
 for(let z of towers){if(!alive(z))continue;let q=near(z,combatLists().m[1-z.team],190,u=>lineClear(z,u))||near(z,combatLists().h[1-z.team],190,h=>lineClear(z,h)&&(!hidden(h)||D(z,h)<70));if(q){const aim=Math.atan2(q.y-z.y,q.x-z.x);
@@ -1269,7 +1300,7 @@ async function enterFull(lockLandscape=false){try{if(!isFull()){let root=documen
 async function exitFull(){try{if(typeof screen!=='undefined')screen.orientation?.unlock?.();let fn=document.exitFullscreen||document.webkitExitFullscreen;if(isFull()&&fn)await fn.call(document)}catch(e){}syncFull();resizeGame();syncOrientation()}
 function syncFull(){let b=$('lobbyFull');b.textContent=isFull()?'×':'⛶';b.title=isFull()?'Выйти из полного экрана':'Полный экран';b.setAttribute?.('aria-label',b.title);$('matchFull').textContent=isFull()?'Оконный режим':'⛶ Полный экран'}
 function resizeGame(){if(!inMatch)return;let stage=$('stage'),r=stage.getBoundingClientRect(),w=r.width,h=r.height;if(!(w>0&&h>0))return;let aspect=w/h;CH=aspect>=1?720:Math.round(720/aspect);CW=aspect>=1?Math.round(720*aspect):720;let ratio=Math.min(1.4,Math.max(1,(typeof devicePixelRatio==='number'?devicePixelRatio:1)*w/CW),2000/Math.max(CW,CH));let bw=Math.round(CW*ratio),bh=Math.round(CH*ratio);if(C.width!==bw||C.height!==bh){C.width=bw;C.height=bh}let gc=$('glScene');if(gc.width!==bw||gc.height!==bh){gc.width=bw;gc.height=bh}g.setTransform(C.width/CW,0,0,C.height/CH,0,0);if(typeof getComputedStyle==='function'){let css=getComputedStyle(stage),sx=CW/w,sy=CH/h;uiSafe={left:(parseFloat(css.paddingLeft)||0)*sx,right:(parseFloat(css.paddingRight)||0)*sx,top:(parseFloat(css.paddingTop)||0)*sy,bottom:(parseFloat(css.paddingBottom)||0)*sy}}}
-function releaseControls(){joy={x:0,y:0};keys={};attackHeld=false;fieldPointers.clear();pinchStart=null;gesturePinched=false;if($('knob'))$('knob').style.transform=''}
+function releaseControls(){if(player)ClassicHeroDrive.reset(player);joy={x:0,y:0};keys={};attackHeld=false;fieldPointers.clear();pinchStart=null;gesturePinched=false;if($('knob'))$('knob').style.transform=''}
 function syncOrientation(){if(!inMatch){rotateBlocked=false;$('rotatePrompt').hidden=true;return}let r=$('stage').getBoundingClientRect(),portrait=r.height>r.width&&r.width>0;let block=portrait&&!portraitAllowed&&!over;if(block&&!rotateBlocked)releaseControls();rotateBlocked=block;$('rotatePrompt').hidden=!block}
 function toggleMenu(open){menuOpen=!!open;document.body.classList.toggle('matchmenu',menuOpen);if(open)releaseControls()}
 function openExit(){if(over){leave();return}exitOpen=true;$('confirmExit').hidden=false;releaseControls()}
@@ -1361,4 +1392,4 @@ function loop(now){
 if(new URLSearchParams(location.search).get('roninperf')==='1'){let panel=document.createElement('pre');panel.style.cssText='position:fixed;top:12%;left:8px;z-index:9999;background:#101923dd;color:#fff;padding:8px;font:11px monospace;pointer-events:none;max-width:55vw;white-space:pre-wrap';document.body.append(panel);setInterval(()=>{panel.hidden=!inMatch;if(!inMatch)return;let q=modernRenderer?.info()||{};panel.textContent=['RONIN v111 | '+(q.roninAction||'GLB loading / fallback'),'FPS '+(q.fps??'—')+' | GPU '+(q.gpuMs??'—')+' ms','CPU '+(q.cpu??'—')+' ms | frame '+(q.frameMs??'—')+' ms','Action | avg FPS | worst ms',...Object.entries(q.roninMetrics||{}).map(([k,m])=>k+' | '+Math.round(1000*m.n/m.ms)+' | '+m.max.toFixed(1))].join('\n')},400)}
 // Local diagnostic API for playtest and automated tests.
 window.LAST_CITY_TEST={version:'172-dev',reset,validate,update,state:()=>({map:M.name,world:S,towers:towers.map(t=>({...t})),camps:camps.map(t=>({...t})),heroes:heroes.map(h=>({...h})),bosses:bosses.map(b=>({...b})),time,valid,rocks:rocks.length,bush:bush.length,minions:minions.length,score}),route:(a,b)=>findRoute(a,b),free, direct, view:setView,performance:()=>({backend:modernBackend,babylonFailed,assetLoading,preparedSerial,navSearches,navExpanded,simMs,webgpuFailed,stats:modernRenderer?.info()||null})};
-</script><script src="classic-fox.js?v=171"></script><script src="classic-combat.js?v=169a"></script><script src="classic-hud.js?v=172combat"></script></body></html>
+</script><script src="classic-fox.js?v=171"></script><script src="classic-hero-drive.js?v=cast1"></script><script src="classic-combat.js?v=169a"></script><script src="classic-hud.js?v=172combat"></script></body></html>
