@@ -16,7 +16,7 @@ const server=http.createServer((req,res)=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
  try{
  const errors=[];
- for(const [width,height,mobile] of [[360,640,true],[844,390,true],[1280,720,false]]){
+ for(const [width,height,mobile] of [[320,568,true],[360,640,true],[844,390,true],[1280,720,false]]){
   const page=await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile});
   page.on('pageerror',e=>errors.push(e.message));
   if(process.env.CLASSIC_VENDOR)await page.route('https://**/*',r=>{
@@ -28,6 +28,7 @@ const server=http.createServer((req,res)=>{
   await rail.waitFor();
   const [a,b,c,d]=await Promise.all([rail.boundingBox(),stage.boundingBox(),roster.boundingBox(),play.boundingBox()]);
   assert.equal(await rail.getByRole('button').count(),5);
+  const expand=await page.locator('#lobbyFull').boundingBox();assert.ok(expand&&expand.x+expand.width<=width,'fullscreen control clipped');
   assert.equal(await roster.getByRole('button').count(),10);
   assert.ok(a&&b&&c&&d&&a.y+a.height<b.y+1&&c.y>b.y&&b.height>100&&d.y+d.height<height&&c.y+c.height<height,[width,height,JSON.stringify({a,b,c,d})].join(' '));
   await page.evaluate(()=>{window.oldLobbyPreview=document.querySelector('.lc-v2-scene');});
