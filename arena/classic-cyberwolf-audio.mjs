@@ -15,10 +15,18 @@ const scarab=Object.freeze({
   death:   [430,1.8,5,[[0,'square',460,67,.11,.091],[.065,'noise',1700,220,.42,.130],[.19,'triangle',200,37,.32,.082]]],
   respawn: [325,1.5,2,[[0,'noise',550,1800,.32,.092],[.20,'triangle',317,520,.13,.068],[.33,'square',710,270,.13,.067]]],
 });
+// Heavy bronze resonances plus midrange motor harmonics for phone speakers.
+const lord=Object.freeze({
+  step:    [300,.35,2,[[0,'sine',89,43,.24,.135],[.017,'triangle',181,79,.20,.088],[.025,'noise',390,112,.12,.085]]],
+  warning: [570,1.10,4,[[0,'triangle',304,298,.57,.085],[.045,'sine',693,688,.58,.052],[.06,'sawtooth',57,182,.52,.093],[.43,'triangle',771,752,.42,.055]]],
+  attack:  [540,.62,5,[[0,'sine',139,39,.43,.162],[.012,'triangle',310,81,.31,.116],[.04,'noise',2350,290,.40,.155],[.07,'sine',880,540,.48,.086]]],
+  death:   [630,2.30,6,[[0,'noise',1300,120,.46,.150],[.08,'sawtooth',113,38,.61,.083],[.23,'triangle',411,388,.62,.092],[.40,'sine',712,688,.73,.063]]],
+  respawn: [490,1.80,3,[[0,'triangle',92,153,.29,.100],[.16,'sawtooth',66,129,.43,.056],[.40,'triangle',294,288,.63,.096],[.45,'sine',672,661,.58,.069]]],
+});
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 
 export function createCyberwolfAudio({context,destination,volume=()=>1,motif='wolf'}={}) {
-  const cues=motif==='scarab'?scarab:wolf;
+  const cues=motif==='lord'?lord:motif==='scarab'?scarab:wolf;
   let ctx, owned=false, armed=false, dead=false, noise;
   const last = new Map(), events=new Set();
   const shared = () => typeof context==='function'?context():context;
@@ -37,7 +45,7 @@ export function createCyberwolfAudio({context,destination,volume=()=>1,motif='wo
   }
   function noiseBuffer(c){
     if(noise)return noise;
-    noise=c.createBuffer(1,Math.ceil(c.sampleRate*.48),c.sampleRate);
+    noise=c.createBuffer(1,Math.ceil(c.sampleRate*.56),c.sampleRate);
     const data=noise.getChannelData(0);
     let seed=78457;
     for(let i=0;i<data.length;i++){
@@ -65,7 +73,7 @@ export function createCyberwolfAudio({context,destination,volume=()=>1,motif='wo
       weakest.stop();
     }
     const level=loud*(1-distance/range)**1.6;
-    const output=c.createGain();output.gain.value=level;
+    const output=c.createGain();output.gain.value=level*(motif==='lord'?.82:1);
     const pan=c.createStereoPanner?.();
     if(pan){pan.pan.value=clamp(dx/145,-.85,.85);output.connect(pan);pan.connect(destination||c.destination);}
     else output.connect(destination||c.destination);
@@ -106,3 +114,5 @@ export function createCyberwolfAudio({context,destination,volume=()=>1,motif='wo
 }
 
 export const createScarabAudio=options=>createCyberwolfAudio({...options,motif:'scarab'});
+
+export const createLordAudio=options=>createCyberwolfAudio({...options,motif:'lord'});
