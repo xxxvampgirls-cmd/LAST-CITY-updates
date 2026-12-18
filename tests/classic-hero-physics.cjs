@@ -87,3 +87,12 @@ test('path planning does not send a wide hero through a gap its body cannot use'
  assert.ok(r[1]>1);
  assert.equal(r[2],300);
 });
+
+test('the largest hero can reach the existing healing ring around a base',()=>{
+ const w=world();
+ const r=w(`build();const h=heroes[2],b={x:500,y:400,kind:'base',hp:100};
+ heroes=[h];bases.push(b);modernSerial++;Object.assign(h,{x:655,y:400});
+ for(let i=0;i<25;i++)navigate(h,{x:610,y:400},4);
+ D(h,b)`);
+ assert.ok(r>=106&&r<115);
+});
