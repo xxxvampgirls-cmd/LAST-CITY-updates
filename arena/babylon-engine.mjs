@@ -5,6 +5,7 @@ import {foundryOn} from './classic-cyberwolf-foundry.mjs?v=1';
 import {scarabRuinsOn} from './classic-scarab-ruins.mjs?v=1';
 import {sanctuaryOn} from './classic-lord-sanctuary.mjs?v=1';
 import {fortressPlan,fortressOn} from './classic-fortress.mjs?v=1';
+import {guardianCastVisual,guardianLabelHeight} from './classic-guardian-view.mjs?v=1';
 import {isEnergyGolem,energyGolemClip,energyGolemPhase,ENERGY_GOLEM_HEIGHT,ENERGY_GOLEM_STRIDE} from './classic-energy-golem-view.mjs?v=1';
 import {createCyberwolfView} from './classic-cyberwolf-view.mjs?v=hunterdrone1';
 import {loadClassicSakura} from './classic-native-hero.mjs?v=1';
@@ -485,10 +486,10 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  }
  function spawnDebris(z,type){const colors={juk:[.7,.48,.15],lord:[.35,.48,.3],lord2:[.8,.25,.08],energygolem:[.18,.68,.53],cherepaha:[.3,.65,.75]};for(let i=0;i<10&&debris.length<80;i++){const m=B.MeshBuilder.CreateBox('jungle-fragment',{size:3+Math.random()*5},scene),mat=new B.StandardMaterial('fragment',scene);mat.diffuseColor=new B.Color3(...colors[type]);m.material=mat;m.position.set(z.x,classic.height(z.x,z.y)+12,z.y);debris.push({m,mat,vx:(Math.random()-.5)*85,vz:(Math.random()-.5)*85,vy:35+Math.random()*55,life:1.6})}}
  let jungleTime=0;
- function updateJungle(w,v){if(jungleWorld!==w.id){for(const u of jungleUnits.values()){u.root.dispose();u.groups.forEach(g=>g.dispose());u.skeletons.forEach(g=>g.dispose())}jungleUnits.clear();jungleWorld=w.id}const dt=Math.min(.05,Math.max(0,v.time-jungleTime));jungleTime=v.time;const hide=new Set();for(const z of [...(v.camps||[]),...(v.bosses||[])]){const type=jungleType(z),a=scarabView.has(z)||lordView.has(z)?null:jungleModels.get(type);if(!a)continue;let u=jungleUnits.get(z);if(!u&&z.hp>0){const root=new B.TransformNode('jungle-'+type,scene),inst=a.instantiateModelsToScene(n=>'jungle-'+n,false,{doNotInstantiate:true});let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity);for(const n of inst.rootNodes){n.parent=root;for(const m of n.getChildMeshes(false)){if(!m.getTotalVertices())continue;m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld)}}if(!Number.isFinite(min.y)){root.dispose();continue}const k=(type==='energygolem'?ENERGY_GOLEM_HEIGHT:type==='lord'?140:type==='lord2'?155:type==='cherepaha'?90:42)/Math.max(.01,max.x-min.x,max.y-min.y,max.z-min.z);for(const n of inst.rootNodes){n.position.subtractInPlace(new B.Vector3((min.x+max.x)/2,min.y,(min.z+max.z)/2))}root.scaling.setAll(k);u={root,type,groups:inst.animationGroups,skeletons:inst.skeletons,active:null,alive:true,x:z.x,y:z.y};u.contact=bindFeet(B,scene,root,inst.skeletons[0],type);jungleUnits.set(z,u)}if(!u)continue;if(u.contact)u.contact.on=false;if(z.hp<=0){
+ function updateJungle(w,v){if(jungleWorld!==w.id){for(const u of jungleUnits.values()){u.root.dispose();u.groups.forEach(g=>g.dispose());u.skeletons.forEach(g=>g.dispose())}jungleUnits.clear();jungleWorld=w.id}const dt=Math.min(.05,Math.max(0,v.time-jungleTime));jungleTime=v.time;const hide=new Set();for(const z of [...(v.camps||[]),...(v.bosses||[])]){const type=jungleType(z),a=scarabView.has(z)||lordView.has(z)?null:jungleModels.get(type);if(!a)continue;let u=jungleUnits.get(z);if(!u&&z.hp>0){const root=new B.TransformNode('jungle-'+type,scene),inst=a.instantiateModelsToScene(n=>'jungle-'+n,false,{doNotInstantiate:true});let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity);for(const n of inst.rootNodes){n.parent=root;for(const m of n.getChildMeshes(false)){if(!m.getTotalVertices())continue;m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld)}}if(!Number.isFinite(min.y)){root.dispose();continue}const k=(type==='energygolem'?ENERGY_GOLEM_HEIGHT:type==='lord'?140:type==='lord2'?155:type==='cherepaha'?90:42)/Math.max(.01,max.x-min.x,max.y-min.y,max.z-min.z);for(const n of inst.rootNodes){n.position.subtractInPlace(new B.Vector3((min.x+max.x)/2,min.y,(min.z+max.z)/2))}root.scaling.setAll(k);u={root,type,visualHeight:(max.y-min.y)*k,groups:inst.animationGroups,skeletons:inst.skeletons,active:null,alive:true,x:z.x,y:z.y};u.contact=bindFeet(B,scene,root,inst.skeletons[0],type);jungleUnits.set(z,u)}if(!u)continue;if(u.contact)u.contact.on=false;if(z.hp<=0){
  const boss=type==='lord'||type==='lord2';
  if(u.alive){
-  u.alive=false;u.fell=v.time;u.fade?.stop();u.fade=null;
+  u.guardianCast=null;u.alive=false;u.fell=v.time;u.fade?.stop();u.fade=null;
   u.prior=u.active;
   u.active=u.groups.find(g=>/death/i.test(g.name));
   u.duration=type==='juk'?1.38:boss?2.08:1.76;
@@ -525,11 +526,11 @@ if(spawn||u.spawnTint){
 }
 u.alive=true;u.root.setEnabled(true);u.root.position.set(z.x,classic.height(z.x,z.y),z.y);const targetYaw=-(z.angle||0)+Math.PI/2+(type==='energygolem'?Math.PI:0),delta=targetYaw-u.root.rotation.y;
  u.root.rotation.y+=u.active?Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-dt*10)):delta;
- const travelled=Math.hypot(z.x-u.x,z.y-u.y),moving=travelled>.1;u.x=z.x;u.y=z.y;const action=type==='energygolem'?energyGolemClip(z,v.time,spawn):z.flash>v.time?'HitReaction':z.swing>v.time-.6?'Attack':z.monsterAction||(moving?'Walk':'Idle');const g=u.groups.find(g=>g.name===z.devMonsterClip)||u.groups.find(g=>g.name.toLowerCase().includes(action.toLowerCase()))||u.groups.find(g=>/idle/i.test(g.name))||u.groups[0];if(g&&(g!==u.active||(action==='Attack'&&u.swing!==z.swing))){
+ const travelled=Math.hypot(z.x-u.x,z.y-u.y),moving=travelled>.1;u.x=z.x;u.y=z.y;const wasGuardianCast=u.guardianCast;const guardianCast=type==='lord2'&&!z.devMonsterClip?guardianCastVisual(wasGuardianCast,z,v.time):null;u.guardianCast=guardianCast;const action=guardianCast?'Attack':type==='energygolem'?energyGolemClip(z,v.time,spawn):z.flash>v.time?'HitReaction':z.swing>v.time-.6?'Attack':z.monsterAction||(moving?'Walk':'Idle');const g=u.groups.find(g=>g.name===z.devMonsterClip)||u.groups.find(g=>g.name.toLowerCase().includes(action.toLowerCase()))||u.groups.find(g=>/idle/i.test(g.name))||u.groups[0];if(g&&(g!==u.active||(action==='Attack'&&!guardianCast&&u.swing!==z.swing)||Boolean(guardianCast)!==Boolean(wasGuardianCast))){
  u.fade?.stop();u.fade=u.active===g?null:u.active;
  if(!u.fade)g.stop();
  u.active=g;u.swing=z.swing;u.changed=v.time;
- g.start(action!=='Attack'&&action!=='HitReaction');if(type==='energygolem')g.pause()
+ g.start(action!=='Attack'&&action!=='HitReaction');if(type==='energygolem'||guardianCast)g.pause()
 }
 if(g){
  if(u.fade){
@@ -537,7 +538,8 @@ if(g){
   u.fade.setWeightForAllAnimatables(1-mix);g.setWeightForAllAnimatables(mix);
   if(mix===1){u.fade.stop();u.fade=null}
  }else g.setWeightForAllAnimatables(1);
- if((action==='Walk'||action==='Run')&&!(type==='energygolem'&&z.devMonsterClip)){
+ if(guardianCast)g.goToFrame(g.from+guardianCast.frame*(g.to-g.from));
+ else if((action==='Walk'||action==='Run')&&!(type==='energygolem'&&z.devMonsterClip)){
   const stride=({lord:59,lord2:76,juk:14,cherepaha:26,energygolem:ENERGY_GOLEM_STRIDE})[type]*(action==='Run'?1.45:1);
   u.phase=((u.phase||0)+Math.min(travelled,8)/stride)%1;
   if(u.contact)Object.assign(u.contact,{on:true,phase:u.phase,stride,run:action==='Run',height:(x,y)=>classic.height(x,y)});
@@ -629,11 +631,12 @@ if(g){
    line={radius:p.radius,limits};campOutlines.set(z,line);
   }
   return line;
+ },monsterLabelHeight(z,fallback){return guardianLabelHeight(z,jungleUnits.get(z),fallback);
  },monsterInfo(z){
  if(!z)return null;if(z.species==='hunterdrone')return droneView.info(z);if(z.species==='cyberwolf')return wolfView.info(z);if(z.species==='scarab')return scarabView.info(z);if(z.species==='lord')return lordView.info(z);if(z.species==='plasmabeast')return plasmaView.info(z);
  const u=jungleUnits.get(z);
  return {model:u?.type==='energygolem'?'Энергоголем · оригинальная GLB':u?'Классическая GLB':'Резервная модель',bones:u?.skeletons[0]?.bones.length||0,clip:u?.active?.name||null,clips:u?u.groups.map(g=>g.name):[],
- behavior:z.monsterAction||'Idle',threat:z.attacker?Math.round(Math.hypot(z.attacker.x-z.x,z.attacker.y-z.y))+' ед.':'нет цели'};
+ behavior:u?.guardianCast?.action||z.monsterAction||'Idle',threat:z.attacker?Math.round(Math.hypot(z.attacker.x-z.x,z.attacker.y-z.y))+' ед.':'нет цели'};
  },info(){return {engine:'Babylon.js '+B.Engine.Version,api:engine.isWebGPU?'WebGPU':'WebGL',riggedHeroes:rigEnabled?heroRigs.size:0,customHeroAssets:customHeroes.size,classicJungleAssets:jungleModels.size-Number(jungleModels.has('energygolem')),energyGolemLoaded:jungleModels.has('energygolem'),fortresses:[...towerModels.values()].filter(o=>o.fortress).map(o=>({name:o.fortress,visible:o.root.isEnabled(),destroying:!!o.debris,sections:o.debris?.length||5})),rigTriangles,roninAction:customHeroes.get(1)?.active?.name||roninGLB?.action,renderedFrames:frame,sakuraNative:customHeroes.get(0)?.a.skeletons[0]?.bones.length||0,sakuraAction:customHeroes.get(0)?.active?.name||null,campArt:campArt.stats(),drawCalls:calls,meanFPS,resolution:canvas.width+'×'+canvas.height,animations:scene.animatables.length,partyFoxStats:partyFoxRenderer?.info?.(),foxAction:fox?.action,foxClips:fox?.clips?.size,foxVisible:fox?.root.isEnabled(),roninMetrics:roninGLB?.metrics,fps:Math.round(1000/avg),scale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),mobile,shadows:!!shadowGen&&scene.shadowsEnabled,art:paint?'hand-painted':studio?'studio':'classic',referenceStatus,surfaceTextures:paint?.textureCount||studio?.textureCount||0,terrainSource,waterCount,worldBatches,worldInstances,sceneryGLB:sceneryLibrary.size,sceneryPlaced,sceneryErrors:sceneryFailures.size,...(classic.info().worldInstances?classic.info():{}),particles:atmosphere.count(),bloom:!!post?.bloomEnabled,p95:Math.round(p95*10)/10,p99:Math.round(p99*10)/10,fps1low:Math.round(fps1low),samples:samples.length,cpu:Math.round(cpu*10)/10,gpuMs:instrumentation?Math.round(instrumentation.gpuFrameTimeCounter.average/1e5)/10:null,frameMs:Math.round(avg*10)/10,activeMeshes:scene.getActiveMeshes().length,quality:high?'high':fast?'performance':'balanced',activeIndices:scene.getActiveIndices(),cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){wolfView.dispose();scarabView.dispose();lordView.dispose();plasmaView.dispose();droneView.dispose();clearWorld();for(const a of sceneryLibrary.values())a.dispose();sceneryLibrary.clear();poses.clear();activePoses.clear();for(let r of heroRigs.values())r.dispose();heroRigs.clear();instrumentation?.dispose();atmosphere.dispose();fox?.dispose();referenceHero?.dispose();roninGLB?.dispose();armorTex.dispose();paint?.dispose();studio?.dispose();post?.dispose();shadowGen?.dispose();scene.dispose();engine.dispose()}};
 }
 async function createAsync(canvas,allowGpu=true){
