@@ -14,7 +14,7 @@ section{margin:12px 0;padding:15px;border:1px solid var(--line);border-radius:13
 <main>
 <header><small>LAST CITY CLASSIC</small><h1>Audio Studio</h1><p>Те же звуки и микшер, что в матче. Только музыка, эффекты и сигналы без речи.</p><a href="./">Вернуться в игру</a></header>
 <section id="settings"><h2>Микшер</h2><div id="levels" class="controls"></div><div id="played" role="status">Выберите звук для прослушивания.</div></section>
-<section><h2>Шаги по поверхностям</h2><p>У каждой поверхности шесть вариантов. Выбор героя меняет вес шага и тембр.</p><select id="hero" aria-label="Герой"></select><div id="steps" class="group"></div></section>
+<section><h2>Шаги по поверхностям</h2><p>У каждой поверхности шесть вариантов. Каблук, перекат, подошва и экипировка звучат по-разному у лёгких и тяжёлых героев. Здесь используется тот же тихий микс, что и в игре.</p><select id="hero" aria-label="Герой"></select><div id="steps" class="group"></div></section>
 <section><h2>Атмосфера карт</h2><div id="maps" class="group"></div></section>
 <section><h2>Контакт оружия и щита</h2><div class="group" id="contacts"></div></section>
 <section><h2>Башни и роботы</h2><div class="group" id="frontline"></div></section>
@@ -33,7 +33,8 @@ section{margin:12px 0;padding:15px;border:1px solid var(--line);border-radius:13
 <script src="classic-economy-audio.js?v=1"></script>
 <script src="classic-fox-audio.js?v=1"></script>
 <script src="classic-neutral-foley.js?v=1"></script>
-<script src="classic-quiet-audio.js?v=4"></script>
+<script src="classic-footsteps.js?v=1"></script>
+<script src="classic-quiet-audio.js?v=5"></script>
 <script src="classic-monster-spawn-audio.js?v=mix1-1"></script>
 <script type="module">
 import {createCyberwolfAudio} from './classic-cyberwolf-audio.mjs?v=classic-mix1';

@@ -2,11 +2,8 @@
 (function () {
   'use strict';
   const cueBank = [["Миньоны — электронный язык", [["Выход отряда", [440, 660, 880, 660]], ["Приветствие", [650, 950, 740]], ["Смех", [780, 580, 780, 580, 980]], ["Боевой клич", [300, 480, 960]], ["Атака", [220, 420, 180]], ["Получение удара", [900, 320]], ["Испуг", [1100, 1450, 400]], ["Побег", [800, 1100, 1350, 900]], ["Башня разрушена", [440, 550, 660, 880, 1100]], ["Радость", [700, 1050, 1400, 1050]], ["Грусть", [650, 440, 260]], ["Поломка", [400, 180, 80]], ["Возрождение", [180, 360, 720, 1080]], ["Переговоры", [520, 790, 420, 630, 840]], ["Недовольство", [260, 310, 220]], ["Шаги механические", [100, 160, 100, 160]], ["Марш отряда", [130, 200, 130, 200, 130, 200]], ["Поиск цели", [620, 625, 900]], ["Приказ атаковать", [330, 330, 660]], ["Победа отряда", [520, 780, 1040, 1560]]]], ["Меню — интерфейс", [["Открытие меню", [330, 440, 660]], ["Выбор героя", [440, 660, 880]], ["Смена героя", [660, 440, 550]], ["Выбор карты", [330, 495, 740]], ["Поворот карусели", [700, 500]], ["Нажатие кнопки", [650]], ["Назад", [550, 330]], ["Подтверждение", [520, 780]], ["Ошибка", [220, 180]], ["Начало поиска", [330, 440, 550, 660]], ["Матч найден", [440, 660, 880, 1320]], ["Вход в битву", [220, 330, 440, 880]], ["Открытие коллекции", [520, 780, 1040]], ["Получение награды", [660, 880, 1320]], ["Яйцо трескается", [180, 90, 240]], ["Питомец появился", [440, 880, 1100]], ["Покупка", [780, 1040]], ["Настройки", [440, 520]], ["Переключатель", [800, 400]], ["Повышение уровня", [330, 440, 660, 990]]]]];
-  const surfaces = {
-    stone:[.11,1050,2550,.57], grass:[.16,520,1650,.64],
-    sand:[.19,760,2950,.78], snow:[.16,1350,3900,.73],
-    wood:[.15,620,1450,.52], water:[.21,810,3320,.93]
-  };
+  const footsteps=window.ClassicFootsteps;
+  const surfaces=footsteps?.surfaces??['stone','grass','sand','snow','wood','water'];
   const palettes = [
     [146.83,220,293.66,329.63,392,440],
     [130.81,196,261.63,293.66,349.23,392],
@@ -15,37 +12,10 @@
     [98,146.83,196,233.08,261.63,293.66]
   ];
   const phrase=[0,2,3,null,4,2,null,1,0,2,5,null,3,1,null,null];
-  const samples=new WeakMap();
-  function stepBank(c,surface) {
-    if(!samples.has(c))samples.set(c,{});
-    const bank=samples.get(c);
-    if(bank[surface])return bank[surface];
-    let rng=123119+Object.keys(surfaces).indexOf(surface)*1297;
-    const rand=()=>((rng=(Math.imul(1664525,rng)+1013904223)>>>0)/4294967296)*2-1;
-    {
-      const [length,body,texture,density]=surfaces[surface];
-      bank[surface]=[];
-      for(let k=0;k<6;k++){
-        const rate=c.sampleRate, size=Math.ceil(rate*length), b=c.createBuffer(1,size,rate), x=b.getChannelData(0);
-        const soft=1-Math.exp(-6.283*body/rate), fast=1-Math.exp(-6.283*texture/rate);
-        let lo=0,hi=0;
-        for(let n=0;n<size;n++){
-          const t=n/rate, w=rand();lo+=(w-lo)*soft;hi+=(w-hi)*fast;
-          const rise=Math.min(1,t/.004), tail=Math.pow(1-n/size,2), toe=t>.033?Math.exp(-(t-.033)*41):0;
-          const bump=Math.sin(t*Math.PI*2*(85+8*k))*Math.exp(-t*(surface==='wood'?29:54));
-          const grit=surface==='water' ? .6+.4*Math.sin(t*(112+12*k)) : 1;
-          x[n]=rise*tail*(lo*.54*Math.exp(-t*37)+(hi-lo)*density*grit*(Math.exp(-t*23)+toe*.55)+bump*.13);
-        }
-        bank[surface].push(b);
-      }
-    }
-    return bank[surface];
-  }
-  const gait={
-    'Сакура':[.91,.88], 'Ниндзя':[1.18,.86], 'Ронин':[.95,1], 'Лесной голем':[.69,1.20], 'Они':[.87,.94],
-    'Тануки':[1.16,.82], 'Серебряный ниндзя':[1.11,.80],
-    'Хранитель леса':[.82,1.04], 'Кицунэ':[1.10,.88],
-    'Лавовый голем':[.71,1.20], 'Энергоголем':[.79,1.12]
+  const gaitMass={
+    'Сакура':.88, 'Ниндзя':.86, 'Ронин':1, 'Лесной голем':1.20, 'Они':.94,
+    'Тануки':.82, 'Серебряный ниндзя':.80, 'Хранитель леса':1.04, 'Кицунэ':.88,
+    'Лавовый голем':1.20, 'Энергоголем':1.12
   };
   function createClassicQuietAudio(get) {
     let lastRobot=-Infinity, active=0, pos=null, walked=0, lastStep=0, stepSide=0, musicAt=0, musicStep=0;
@@ -88,13 +58,14 @@
     }
     function step(surface='stone',hero='',source=null) {
       const s=get(),c=s.ctx,out=s.output?.('fx');
-      if(!s.on||!out||c.state!=='running'||document.hidden||active>=24)return;
-      const kind=Object.hasOwn(surfaces,surface)?surface:'stone', bank=stepBank(c,kind);
-      const prev=lastVariation.get(kind), choice=prev===undefined?Math.floor(Math.random()*6):(prev+1+Math.floor(Math.random()*5))%6;
-      lastVariation.set(kind,choice);
-      const [speed,mass]=gait[hero]??[.97,1];
+      if(!footsteps||!s.on||!out||c.state!=='running'||document.hidden||active>=24)return;
+      const kind=surfaces.includes(surface)?surface:'stone';
+      const voice=Object.hasOwn(gaitMass,hero)?hero:'Ронин',id=voice+':'+kind;
+      const prev=lastVariation.get(id),choice=prev===undefined?Math.floor(Math.random()*6):(prev+1+Math.floor(Math.random()*5))%6;
+      lastVariation.set(id,choice);
+      const mass=gaitMass[voice];
       const o=c.createBufferSource(),g=c.createGain(),pan=c.createStereoPanner?.();
-      o.buffer=bank[choice];o.playbackRate.value=speed*(.97+choice*.012);
+      o.buffer=footsteps.buffer(c,kind,voice,choice);o.playbackRate.value=.97+choice*.012;
       g.gain.value=.47*mass;
       o.connect(g);
       if(pan){pan.pan.value=source ? (s.pan?.(source)??0) : .12*(stepSide?1:-1);g.connect(pan).connect(out);handleEnd(o,g,pan);}
@@ -172,7 +143,7 @@
       const d=pos&&pos.hero===p?Math.hypot(p.x-pos.x,p.y-pos.y):0;
       pos={hero:p,x:p.x,y:p.y};
       if(d>48){walked=0;}else if(d>.45){walked+=d;}
-      const distance=17*(gait[p.spec?.name]?.[1]??1);
+      const distance=17*(gaitMass[p.spec?.name]??1);
       if(d>.45&&d<=48&&walked>=distance&&t-lastStep>=175){
         walked=0;lastStep=t;step(s.surface?.(p),p.spec?.name);
       }
@@ -198,6 +169,6 @@
   window.createClassicQuietAudio=createClassicQuietAudio;
   window.classicSoundCatalog=Object.freeze({
     cues:cueBank.map(([group,items])=>[group,items.map(([label])=>label)]),
-    surfaces:Object.keys(surfaces), heroes:Object.keys(gait)
+    surfaces, heroes:Object.keys(gaitMass)
   });
 })();
