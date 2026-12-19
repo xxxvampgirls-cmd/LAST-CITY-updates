@@ -42,6 +42,7 @@ const server=http.createServer((req,res)=>{
   for(const [i,name] of [[1,'Нео-Токио'],[3,'Ледяная цитадель'],[4,'Последний город'],[1,'Нео-Токио']]){
     await rail.getByRole('button',{name,exact:true}).click();
     assert.equal(await rail.locator('[aria-pressed=true]').count(),1);
+    assert.ok((await stage.evaluate(e=>getComputedStyle(e,'::before').backgroundImage)).includes('/lobby-art/'+['sakura','tokyo','chimera','citadel','last-city'][i]+'.svg'),'selected map art must remain visible under the lobby glow');
     assert.ok(await page.evaluate(([k,title])=>mapPick===k&&profile.map===k&&document.querySelector('[data-selected-map]').textContent.includes(title)&&window.oldLobbyPreview===document.querySelector('.lc-v2-scene'),[i,name]));
   }
   await roster.getByRole('button',{name:'Кицунэ',exact:true}).click();
