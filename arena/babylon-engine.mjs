@@ -1,3 +1,4 @@
+import {energyQuarryOn} from './classic-energy-quarry.mjs?v=1';
 import {addTanukiScoutFinish} from "./classic-tanuki-scout.mjs?v=1";
 import {addLavaIncandescence} from './classic-lava-material.mjs?v=1';
 import {addEnergyIncandescence} from './classic-energy-incandescence.mjs?v=1';
@@ -16,7 +17,7 @@ import {createCyberwolfView} from './classic-cyberwolf-view.mjs?v=hunterdrone1';
 import {loadClassicSakura} from './classic-native-hero.mjs?v=petal-guard1';
 import {loadClassicHeroAsset} from './classic-compact-heroes.mjs?v=tanuki-scout1';
 import {CLASSIC_JUNGLE_TYPES,JUNGLE_PACK_RANGE,fetchJungleRange,unpackJungleMember,jungleArchiveFallback} from './classic-jungle-loading.mjs?v=1';
-import {createLivingCampArchitecture,livingCampStyle,livingCampPerimeter} from './classic-living-camps.mjs?v=reactor1';
+import {createLivingCampArchitecture,livingCampStyle,livingCampPerimeter} from './classic-living-camps.mjs?v=reactor1-quarry1';
 import {createCyberwolfAudio} from './classic-cyberwolf-audio.mjs?v=classic-mix1';
 window.createCyberwolfAudio=createCyberwolfAudio;
 import {createCastContext,updateCastContext} from './classic-cast-context.mjs?v=living1';
@@ -27,7 +28,7 @@ import {bindFeet,floorContact} from './classic-feet.mjs?v=classic-motion-living1
 import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=ninja-forged1';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
-import {createClassicWorld} from './classic-world.mjs?v=reactor1';
+import {createClassicWorld} from './classic-world.mjs?v=reactor1-quarry1';
 import {loadSamurai} from './samurai-pack.mjs?v=1';
 import {createPaintKit} from './paint-engine.mjs?v=100';
 import {loadReferenceHero} from './ftm-reference.mjs?v=100';
@@ -54,7 +55,7 @@ function create(canvas,providedEngine=null){
  const hemi=new B.HemisphericLight('sky',new B.Vector3(0,1,0),scene);hemi.intensity=.49;hemi.diffuse=new B.Color3(.92,.96,1);hemi.groundColor=new B.Color3(.35,.43,.36);
  const sun=new B.DirectionalLight('sun',new B.Vector3(.45,-.9,.35),scene);sun.diffuse=new B.Color3(1,.92,.80);sun.intensity=1.18;
  const classic=createClassicWorld({B,scene,hemi,sun,mobile,fast,high});
- const campArt=createLivingCampArchitecture(B,scene,{height:classic.height,sanctuary:w=>sanctuaryOn(w,settings),scarab:w=>scarabRuinsOn(w,settings),foundry:w=>foundryOn(w,settings),reactor:w=>reactorOn(w,settings)});
+ const campArt=createLivingCampArchitecture(B,scene,{height:classic.height,sanctuary:w=>sanctuaryOn(w,settings),scarab:w=>scarabRuinsOn(w,settings),foundry:w=>foundryOn(w,settings),reactor:w=>reactorOn(w,settings),quarry:w=>energyQuarryOn(w,settings)});
  const campOutlines=new WeakMap();
  scene.onDisposeObservable.addOnce(()=>campArt.dispose());
  const wolfView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y)),scarabView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'scarab'),lordView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'lord'),plasmaView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'plasmabeast'),droneView=createCyberwolfView(B,scene,classic.height,'hunterdrone');

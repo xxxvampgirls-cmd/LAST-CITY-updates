@@ -1,3 +1,5 @@
+import {energyQuarryOn,energyQuarryAnchors} from './classic-energy-quarry.mjs?v=1';
+import {livingCampEntrance} from './classic-living-camps.mjs?v=reactor1-quarry1';
 import {reactorOn,reactorAnchors} from './classic-plasma-reactor.mjs?v=1';
 import {foundryOn,foundryAnchors} from './classic-cyberwolf-foundry.mjs?v=1';
 import {scarabRuinsOn,scarabRuinAnchors} from './classic-scarab-ruins.mjs?v=1';
@@ -23,6 +25,7 @@ function layoutWorld(w,valley,library,settings) {
   const foundryMarks=foundryAnchors(w,scarabMarks);
   if(foundryOn(w,settings))for(const anchor of foundryMarks.values())ruins.add(anchor);
   if(reactorOn(w,settings))for(const anchor of reactorAnchors(w,new Set([...scarabMarks,...foundryMarks.values()])).values())ruins.add(anchor);
+  const quarryMarks=new Set(energyQuarryOn(w,settings)?energyQuarryAnchors(w,ruins,livingCampEntrance).values():[]);
   const S=w.size,items=[],rand=seedGen(7223+w.index),art=valley.battleground;
   function put(asset,x,y,r,height,angle=0,opt={}){
     items.push({asset,x,y,r,height,angle,seed:x*.4+y*.25,...opt});
@@ -84,8 +87,8 @@ function layoutWorld(w,valley,library,settings) {
   for(let i=0;i<w.rocks.length;i++) {
     const z=w.rocks[i],s=2*(i%2)-1,r=z.r,angle=(i%2)*Math.PI;
     const place=(name,wid,h,a=0)=>put(name,z.x,z.y,r*wid,r*h,angle+a);
+    const before=items.length;
     if(z.zone){
-      const before=items.length;
       const pair=i>>1,west=i%2===0;
       let [core,canopy,accent]=({
         blossom:west?['crag','sakura','maple']:['crag','pine','maple'],
@@ -116,7 +119,7 @@ function layoutWorld(w,valley,library,settings) {
           r*(cliff?1.12+rand():1.62+rand()*.91),a);
         put(j%3?'grass':'flower',z.x+1.21*d*Math.cos(a+.23),z.y+1.21*d*Math.sin(a+.23),9,11,a);
       }
-      if(ruins.has(z))items.length=before; // retain the same RNG sequence for the rest of the map
+      if(ruins.has(z)||quarryMarks.has(z))items.length=before; // retain the same RNG sequence for the rest of the map
       continue;
     }
     // Exposed outcrops are the only collision props permitted in the shallows.
@@ -134,7 +137,7 @@ function layoutWorld(w,valley,library,settings) {
       const names=['maple','sakura','pine','bamboo','pine'];
       put(names[type],z.x+r*.72*s,z.y-r*.67*s,r*.72,r*1.88,i*.81);
     }
-    if(type===4)continue;
+    if(type===4){if(quarryMarks.has(z))items.length=before;continue;}
     if(type!==0&&type!==2)for(let k=0;k<4;k++){
       const a=k*1.571+i*.46;
       put(['bamboo','pine','sakura','maple'][(k+Math.floor(i/2))%4],z.x+Math.cos(a)*r*.86,z.y+Math.sin(a)*r*.86,r*.61,r*(1.35+.6*rand()),a);
@@ -143,6 +146,7 @@ function layoutWorld(w,valley,library,settings) {
       const a=j*1.6+i;
       put(j===0?'flower':'grass',z.x+Math.cos(a)*r,z.y+Math.sin(a)*r,7+rand()*5,6+rand()*6,a);
     }
+    if(quarryMarks.has(z))items.length=before;
   }
   // Thin cover preserves silhouettes of concealed heroes.
   for(let i=0;i<w.bush.length;i++){
