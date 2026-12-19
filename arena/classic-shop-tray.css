@@ -27,8 +27,12 @@ body.inmatch #shop{
  body.inmatch #shop{top:max(44px,calc(env(safe-area-inset-top) + 40px));width:min(276px,calc(100% - 16px));max-height:56.5%;padding:5px 6px;text-size-adjust:100%;-webkit-text-size-adjust:100%}
  #shop .lc-shop-header h2{font-size:14px}
  #shop .lc-shop-close{min-height:33px}
+ /* Reserve a small feedback area independently of the fallback font.
+    Very long feedback scrolls here rather than pushing an item offscreen. */
+ #shop .lc-shop-safety{max-block-size:44px;overflow:auto;overscroll-behavior:contain}
  #shop .lc-shop-list{gap:2px}
- #shop .lc-shop-item{min-height:34px;padding-block:3px}
+ #shop .lc-shop-item{box-sizing:border-box;grid-template-rows:14px 13px;block-size:36px;min-height:36px;padding-block:3px}
+ #shop .lc-shop-item>:is(b,span){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 @media(orientation:portrait) and (max-width:480px){
  body.inmatch #shop{width:min(260px,calc(100% - 80px));}

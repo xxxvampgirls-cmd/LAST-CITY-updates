@@ -26,7 +26,7 @@ const server=http.createServer((req,res)=>{
    if(width<height)await page.locator('#portraitPlay').click();
    const shop=page.locator('#shop'),launcher=page.locator('#quickShop'),close=shop.locator('[data-action=closeShop]');
    // Wide fallback glyphs can wrap the guidance on a short screen.
-   if(width===844)await page.addStyleTag({content:'#shop .lc-shop-safety{max-width:110px;min-block-size:44px}'});
+   if(width===844)await page.addStyleTag({content:'#shop .lc-shop-safety{max-width:100px;min-block-size:44px} #shop .lc-shop-safety,#shop .lc-shop-item b{font-family:monospace;letter-spacing:.55px}'});
    await launcher.click();
    await shop.waitFor();
    assert.equal(await shop.getAttribute('aria-labelledby'),'classicShopTitle');
@@ -38,6 +38,13 @@ const server=http.createServer((req,res)=>{
    assert.ok(bounds.width<=Math.min(340,width-12)&&bounds.height<height*.57,JSON.stringify(bounds));
    const dims=await shop.evaluate(e=>[e.scrollHeight,e.clientHeight]);
    assert.ok(dims[0]<=dims[1]+2,"initial shop content clipped at "+width+"×"+height+": "+dims);
+   const visibleRows=await shop.evaluate(e=>{
+    const bounds=e.getBoundingClientRect();
+    return Array.from(e.querySelectorAll('[data-buy]')).filter(row=>{
+     const r=row.getBoundingClientRect();return r.top>=bounds.top&&r.bottom<=bounds.bottom;
+    }).length;
+   });
+   assert.equal(visibleRows,3,'all purchases are fully visible without scrolling');
    assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width&&bounds.y+bounds.height<=height);
    const before=await page.evaluate(()=>({t:time,coins:profile.coins,gold:player.gold,n:inventory.length,hp:player.hp,max:player.max,atk:extraAtk}));
    const katana=shop.locator('[data-buy="0"]');
