@@ -424,19 +424,21 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  const jungleModels=new Map(),jungleUnits=new Map(),debris=[];let jungleWorld=null,jungleReady=false,jungleNativeOnly=false,jungleLordRecovery=null;
  const jungleRequest=new AbortController();scene.onDisposeObservable.addOnce(()=>jungleRequest.abort());
  function jungleType(z){return z.kind==='lord'?'lord':z.kind==='guardian'?'lord2':/черепаха|энергоголем/i.test(z.name)?'cherepaha':/жук|скарабей/i.test(z.name)?'juk':null}
+ const jungleCanceled=()=>scene.isDisposed||jungleRequest.signal.aborted;
  async function loadJungleContainer(type,raw){
-  if(scene.isDisposed)return;
+  if(jungleCanceled())return;
   const url=URL.createObjectURL(new Blob([raw],{type:'model/gltf-binary'}));
   try{
    const a=await B.SceneLoader.LoadAssetContainerAsync('',url,scene,undefined,'.glb');
-   if(scene.isDisposed){a.dispose();return}
+   if(jungleCanceled()){a.dispose();return}
    if(!a.meshes.some(m=>m.getTotalVertices()>0)||!a.animationGroups.length){a.dispose();throw Error('Invalid jungle GLB: '+type)}
    jungleModels.set(type,a);
   }finally{URL.revokeObjectURL(url)}
  }
  async function loadJungleArchive(types,bytes=null){
+  if(jungleCanceled())return;
   if(!window.JSZip)await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';el.onload=resolve;el.onerror=reject;document.head.append(el)});
-  if(scene.isDisposed)return;
+  if(jungleCanceled())return;
   if(!bytes){
    const response=await fetch('./LAST_CITY_anatomy_v2.zip',{signal:jungleRequest.signal});
    if(!response.ok)throw Error('ZIP '+response.status);
@@ -445,7 +447,7 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
   const zip=await window.JSZip.loadAsync(bytes);
   const entries=Object.values(zip.files);
   for(const type of types){
-   if(scene.isDisposed)return;
+   if(jungleCanceled())return;
    const entry=entries.find(e=>!e.dir&&e.name.split('/').pop().toLowerCase()===type+'_rigged.glb');
    if(entry)await loadJungleContainer(type,await entry.async('uint8array'));
   }
@@ -455,17 +457,17 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
   try{
    if(!rangeTask){await loadJungleArchive(CLASSIC_JUNGLE_TYPES);return}
    const [piece,nativeLord]=await Promise.all([rangeTask,nativeTask]);
-   if(scene.isDisposed)return;
+   if(jungleCanceled())return;
    if(piece?.kind==='range'){
     for(const type of JUNGLE_PACK_RANGE.types){
-     if(scene.isDisposed)return;
-     try{await loadJungleContainer(type,await unpackJungleMember(piece.bytes,type))}catch(e){if(!scene.isDisposed)console.warn('Jungle range fallback:',type,e)}
+     if(jungleCanceled())return;
+     try{await loadJungleContainer(type,await unpackJungleMember(piece.bytes,type))}catch(e){if(!jungleCanceled())console.warn('Jungle range fallback:',type,e)}
     }
    }
    jungleNativeOnly=Boolean(nativeLord);
    const missing=jungleArchiveFallback(jungleModels,nativeLord);
-   if(missing.length&&!scene.isDisposed)await loadJungleArchive(missing,piece?.kind==='full'?piece.bytes:null);
-  }catch(e){if(!scene.isDisposed)console.warn('Jungle GLB fallback',e)}
+   if(missing.length&&!jungleCanceled())await loadJungleArchive(missing,piece?.kind==='full'?piece.bytes:null);
+  }catch(e){if(!jungleCanceled())console.warn('Jungle GLB fallback',e)}
  }
  function spawnDebris(z,type){const colors={juk:[.7,.48,.15],lord:[.35,.48,.3],lord2:[.8,.25,.08],cherepaha:[.3,.65,.75]};for(let i=0;i<10&&debris.length<80;i++){const m=B.MeshBuilder.CreateBox('jungle-fragment',{size:3+Math.random()*5},scene),mat=new B.StandardMaterial('fragment',scene);mat.diffuseColor=new B.Color3(...colors[type]);m.material=mat;m.position.set(z.x,classic.height(z.x,z.y)+12,z.y);debris.push({m,mat,vx:(Math.random()-.5)*85,vz:(Math.random()-.5)*85,vy:35+Math.random()*55,life:1.6})}}
  let jungleTime=0;
@@ -589,13 +591,13 @@ if(g){
   progress(35,'Модели и кадры анимации');await tick();
   for(let i=0;i<templates.length;i++){let t=templates[i];if(!poses.has(t.key))addPose(t.key,t.build());if(i%3===0||i===templates.length-1){progress(35+Math.round(48*(i+1)/templates.length),'GPU-модели '+(i+1)+' / '+templates.length);await tick()}}
   const nativeLord=lordView.prepare();
-  await Promise.all([prepareJungle(range,nativeLord),wolfView.prepare(),scarabView.prepare(),nativeLord,plasmaView.prepare(),droneView.prepare()]);progress(83,'Подготовка скелетов героев');await tick();await prepareRigs(specs);await prepareCustomHeroes();if(rigEnabled&&!customHeroes.has(1)&&!roninAttempt){roninAttempt=true;try{progress(84,'Ronin v109');await loadClassicRonin(B,scene).catch(e=>{console.warn('v109',e);return loadRoninGLB(B,scene)}).then(model=>{if(scene.isDisposed)model.dispose();else roninGLB=model}).catch(e=>console.warn('Ronin GLB fallback',e))}catch(e){console.warn('Ronin GLB fallback',e)}}if(settings.get('ftmhero')==='1'&&rigEnabled&&!referenceHero&&referenceStatus==='off'){referenceStatus='loading';progress(85,'FTM: загрузка оригинального героя');let expired=false,timer;try{let task=loadReferenceHero(B,scene).then(x=>{if(expired){x.dispose();throw Error('FTM timeout')}return x});referenceHero=await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('FTM timeout')),20000)})]);referenceStatus='loaded'}catch(e){expired=true;referenceStatus='fallback';console.warn('FTM hero unavailable',e)}finally{clearTimeout(timer)}}progress(87,'Компиляция материалов и шейдеров');await tick();
+  await Promise.all([prepareJungle(range,nativeLord),wolfView.prepare(),scarabView.prepare(),nativeLord,plasmaView.prepare(),droneView.prepare()]);if(jungleCanceled())return;progress(83,'Подготовка скелетов героев');await tick();await prepareRigs(specs);await prepareCustomHeroes();if(rigEnabled&&!customHeroes.has(1)&&!roninAttempt){roninAttempt=true;try{progress(84,'Ronin v109');await loadClassicRonin(B,scene).catch(e=>{console.warn('v109',e);return loadRoninGLB(B,scene)}).then(model=>{if(scene.isDisposed)model.dispose();else roninGLB=model}).catch(e=>console.warn('Ronin GLB fallback',e))}catch(e){console.warn('Ronin GLB fallback',e)}}if(settings.get('ftmhero')==='1'&&rigEnabled&&!referenceHero&&referenceStatus==='off'){referenceStatus='loading';progress(85,'FTM: загрузка оригинального героя');let expired=false,timer;try{let task=loadReferenceHero(B,scene).then(x=>{if(expired){x.dispose();throw Error('FTM timeout')}return x});referenceHero=await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('FTM timeout')),20000)})]);referenceStatus='loaded'}catch(e){expired=true;referenceStatus='fallback';console.warn('FTM hero unavailable',e)}finally{clearTimeout(timer)}}progress(87,'Компиляция материалов и шейдеров');await tick();
   const first=poses.values().next().value;if(first){first.mesh.setEnabled(true);first.mesh.thinInstanceCount=1;try{await dynamic.material.forceCompilationAsync(first.mesh,{useInstances:true})}finally{first.mesh.setEnabled(false);first.mesh.thinInstanceCount=0}}
   const variants=new Map();for(let o of objects){if(!o.material)continue;let key=o.material.uniqueId+':'+!!o.hasThinInstances+':'+o.isVerticesDataPresent(K.ColorKind);if(!variants.has(key))variants.set(key,o)}await Promise.all([...variants.values()].map(o=>o.material.forceCompilationAsync(o,{useInstances:!!o.hasThinInstances})));await shadowMat.forceCompilationAsync(shadow,{useInstances:true});await fxMat.forceCompilationAsync(fxRing,{useInstances:true});await atmosphere.prepare();
   await scene.whenReadyAsync();
   progress(97,'Буферы подготовлены');await tick();last=0;frame=0;samples=[];p95=p99=fps1low=0;avg=mobile?22:16.7;
  }
- return {name:'Babylon.js',mobile,legacyUnits:true,cachedUnits:true,get riggedHeroes(){return rigEnabled},get renderedFrames(){return frame},height:classic.height,disableRigs,prepare,render,heroClips,campOutline(w,z){
+ return {name:'Babylon.js',mobile,legacyUnits:true,cachedUnits:true,cancelJungleLoading:()=>jungleRequest.abort(),get riggedHeroes(){return rigEnabled},get renderedFrames(){return frame},height:classic.height,disableRigs,prepare,render,heroClips,campOutline(w,z){
   let line=campOutlines.get(z);
   if(!line){
    const p=livingCampStyle(z),points=livingCampPerimeter(w,z),home=z.home||z,n=96,limits=new Float32Array(n);

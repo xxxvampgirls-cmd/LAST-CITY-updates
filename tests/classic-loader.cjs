@@ -23,6 +23,15 @@ if(process.env.CLASSIC_VENDOR_DIR){for(const file of ['babylon.js','babylonjs.lo
 await p.route('**/babylon-engine.mjs*' ,async r=>{await new Promise(k=>setTimeout(k,3500));return fail?r.abort():r.continue()});
 const heroRequests=[];p.on('request',req=>heroRequests.push(req.url()));
 const archiveStatuses=[];p.on('response',r=>{if(r.url().endsWith('LAST_CITY_anatomy_v2.zip'))archiveStatuses.push(r.status())});
+let firstRange=null,rangeAborted=false,releaseRange=null;
+if(name==='touch-range'){
+ const hold=new Promise(resolve=>{releaseRange=resolve});
+ p.on('requestfailed',r=>{if(r===firstRange&&r.failure()?.errorText.includes('ABORTED'))rangeAborted=true});
+ await p.route('**/LAST_CITY_anatomy_v2.zip',async r=>{
+  if(!firstRange&&r.request().headers().range){firstRange=r.request();await hold}
+  await r.continue().catch(()=>{});
+ });
+}
 if(name==='touch-fallback')await p.route('**/LAST_CITY_anatomy_v2.zip',r=>r.request().headers().range?r.fulfill({status:416,body:'test: byte ranges disabled'}):r.continue());
 if(name==='touch-fallback')await p.route(/\/classic-hero-mobile\/oni\.glb(?:\?|$)/,r=>r.fulfill({status:404,body:'test: compact Oni unavailable'}));
 await p.goto('http://127.0.0.1:'+server.address().port+'/?gpu=0',{waitUntil:'domcontentloaded'});
@@ -37,6 +46,18 @@ const paint=await loader.evaluate(async(el,art)=>{
 if(!paint.match||paint.width===0)throw Error('loader artwork not rendered '+JSON.stringify(paint));
 const rect=await p.locator('#assetExit').boundingBox();if(!rect||rect.height<44||rect.y<0||rect.y+rect.height>height)throw Error('CTA not fit '+name);
 await p.screenshot({path:'classic-loader-'+name+'.jpg'});console.log(name,'above fold',await p.locator('#assetMap').textContent(),await p.locator('#assetBar').getAttribute('aria-valuenow'));
+if(name==='touch-range'){
+ const deadline=Date.now()+45000;
+ while(!firstRange&&Date.now()<deadline)await p.waitForTimeout(50);
+ if(!firstRange)throw Error('Missing pending range for cancel');
+ await p.locator('#assetExit').click();
+ await p.locator('#lobby').waitFor({state:'visible'});
+ releaseRange();
+ await p.evaluate(()=>{mapPick=1});
+ await p.locator('button.lc-v2-play').click();
+ await p.waitForFunction(()=>inMatch&&!assetLoading&&!babylonFailed&&active3D&&idx===1&&modernRenderer?.info().classicJungleAssets===3,null,{timeout:90000});
+ if(!rangeAborted)throw Error('Cancelled match kept its jungle download');
+}
 if(name==='landscape'){await p.locator('#assetExit').click();await loader.waitFor({state:'hidden'});await p.waitForTimeout(4000);if(!await p.locator('#lobby').isVisible()||await loader.isVisible())throw Error('exit');}
 else {await loader.waitFor({state:'hidden',timeout:90000});if(!await p.evaluate(()=>inMatch&& !assetLoading))throw Error('match not ready');console.log(name,'fallback?',await p.evaluate(()=>babylonFailed));if(await p.evaluate(()=>babylonFailed)!==fail)throw Error('wrong fallback')}
 if(name==='desktop'&&heroRequests.some(url=>url.includes('/classic-hero-mobile/')))throw Error('Desktop downloaded compact hero assets');
