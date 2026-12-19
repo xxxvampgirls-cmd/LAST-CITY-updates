@@ -11,7 +11,7 @@ import {createCyberwolfAudio} from './classic-cyberwolf-audio.mjs?v=classic-mix1
 window.createCyberwolfAudio=createCyberwolfAudio;
 import {createCastContext,updateCastContext} from './classic-cast-context.mjs?v=living1';
 window.ClassicCastContext={createCastContext,updateCastContext};
-import {makeClassicWeapon,supportClassicGrip,installClassicWeaponTrail} from './classic-weapon-kit.mjs?v=sakura1';
+import {makeClassicWeapon,supportClassicGrip,installClassicWeaponTrail,classicGripOffset} from './classic-weapon-kit.mjs?v=kitsune-grip1';
 import {createFoxRenderer} from './classic-fox-render.mjs?v=living2';
 import {bindFeet,floorContact} from './classic-feet.mjs?v=classic-motion-living1';
 import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=sakura1';
@@ -93,7 +93,7 @@ function create(canvas,providedEngine=null){
   if(!mesh||!hand)return null;
   const turn=[0,id===3?Math.PI/2:-Math.PI/2,0];
   const weapon=makeClassicWeapon(B,scene,{side:Math.floor(id/5),i:id%5},
-   {heroMesh:mesh,handBone:hand,material:rigMaterial,scale:scaleByID[id]/rig.unit,rotation:turn});
+   {heroMesh:mesh,handBone:hand,material:rigMaterial,scale:scaleByID[id]/rig.unit,rotation:turn,offset:classicGripOffset(id,rig.unit)});
   const grip=id===5||id===6?supportClassicGrip(B,scene,weapon,rig,mesh,id):null;
   const trace=[5,6,7].includes(id)?installClassicWeaponTrail(B,scene,weapon,mesh):null;
   return {...weapon,update(h){weapon.update(h);grip?.(h);trace?.(h)}};

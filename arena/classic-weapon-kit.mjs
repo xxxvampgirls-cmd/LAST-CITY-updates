@@ -110,6 +110,12 @@ export function classicWeaponGeometry(id){
  if(spec.vertical){for(let i=0;i<P.length;i+=3){const x=P[i];P[i]=-P[i+1];P[i+1]=x;const n=N[i];N[i]=-N[i+1];N[i+1]=n}}
  return {positions:new Float32Array(P),normals:new Float32Array(N),colors:new Float32Array(C),uvs:new Float32Array(U),indices:new Uint16Array(I)};
 }
+// Kitsune (nexia.glb): the mesh's closed-palm patch sits beyond hand1's pivot.
+// Socket coordinates in world units at the Classic 48-unit fitted height.
+const KITSUNE_PALM_OFFSET=Object.freeze([-1.0,-1.12,-4.08]);
+export function classicGripOffset(id,rigUnit){
+ return id===7&&Number.isFinite(rigUnit)&&rigUnit>0?KITSUNE_PALM_OFFSET.map(v=>v/rigUnit):null;
+}
 export function makeClassicWeapon(B,scene,heroSpec,{heroMesh,handBone,material,rotation=null,scale=1,offset=null}={}){
  const id=heroSpec.side*5+heroSpec.i,spec=CLASSIC_WEAPONS[id];
  if(!spec||!heroMesh||!handBone||!material)throw new TypeError('Missing Classic weapon mount');
