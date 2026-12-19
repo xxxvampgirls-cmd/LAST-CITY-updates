@@ -1,0 +1,40 @@
+#assetLoading {
+ --arena-art:url(lobby-art/sakura-twilight.webp);
+ color-scheme:dark;
+ color:#fff2d9;
+ isolation:isolate;
+ place-items:center;
+ overflow:auto;
+ padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+ background:linear-gradient(170deg,#101b3269 0%,#0b183b84 46%,#080d1de8 96%),var(--arena-art) center / cover no-repeat,#111e35!important;
+}
+#assetLoading[data-arena="1"]{--arena-art:url(lobby-art/tokyo.svg)}
+#assetLoading[data-arena="2"]{--arena-art:url(lobby-art/chimera.svg)}
+#assetLoading[data-arena="3"]{--arena-art:url(lobby-art/citadel.svg)}
+#assetLoading[data-arena="4"]{--arena-art:url(lobby-art/last-city.svg)}
+#assetLoading .loadcard {
+ width:min(100%,520px);
+ padding:clamp(20px,4vh,40px);
+ background:linear-gradient(150deg,#1b2c47ee,#10182bf5)!important;
+ border:1px solid #c29e637f!important;
+ border-radius:18px;
+ box-shadow:0 22px 70px #040810aa,inset 0 1px 0 #f5d89833!important;
+}
+#assetLoading .loadcard h2 {margin:7px 0 11px}
+#assetLoading .classic-brand-mark {width:min(100%,278px);height:auto;margin:auto;animation:none}
+#assetLoading .load-kicker {color:#e5c491;font-size:11px;font-weight:750;letter-spacing:.19em}
+#assetLoading #assetMap {color:#fff4df!important;font-size:clamp(20px,4vw,30px);font-weight:700;line-height:1.14}
+#assetLoading .load-meta {display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:22px;text-align:left}
+#assetLoading #assetStep {color:#e1eafa!important;font-size:clamp(13px,2.1vw,16px)}
+#assetLoading #assetPct {color:#ffe0a9!important;font-size:16px;font-variant-numeric:tabular-nums}
+#assetLoading .loadbar {height:7px;background:#1a263d!important;border:1px solid #ad8e5c70;border-radius:5px;overflow:hidden;margin:8px 0 15px}
+#assetLoading #assetFill {background:linear-gradient(90deg,#9eacbe,#f6cf86)!important}
+#assetLoading .load-exit {min-height:44px;padding:9px 18px;background:#20314c;border:1px solid #8295b6;color:#fff2d9;border-radius:8px;font-weight:650}
+#assetLoading .load-exit:focus-visible {outline:2px solid #ffdb93;outline-offset:3px}
+@media(max-height:430px) and (orientation:landscape) {
+ #assetLoading .loadcard {padding:12px 22px;max-width:410px}
+ #assetLoading .classic-brand-mark {width:176px}
+ #assetLoading .load-meta {margin-top:12px}
+ #assetLoading .loadbar {margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce) {#assetLoading #assetFill {transition:none}}

@@ -1,0 +1,301 @@
+/* Cinematic home: actual canvases, selected companions, portraits and navigation. */
+#lobby:has(.lc-cinema-home){
+ --lc-gilt:#f9b761;--lc-gilt-edge:#ffe1a2;--lc-pink:#ff82c6;--lc-night:#160b20;
+ padding:0!important;gap:1px!important;
+}
+#lobby:has(.lc-cinema-home)::after{
+ background:linear-gradient(90deg,#260f2870 0%,transparent 43%,#18091844 54%,#130a20ac 100%),
+ linear-gradient(0deg,#180b24e6,transparent 26%,transparent 78%,#170c25ae)!important;
+}
+#lobby:has(.lc-cinema-home)>header{
+ width:100%;max-width:1540px;min-width:0;
+ min-height:clamp(83px,17vh,139px)!important;justify-content:flex-end!important;
+ padding:max(5px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 4px!important;
+ margin:0 auto!important;
+}
+#lobby:has(.lc-cinema-home)>header>div:first-child{
+ position:absolute;left:50%;top:0;transform:translateX(-50%);height:100%;align-content:center;
+ display:grid!important;justify-items:center;gap:0!important;
+}
+#lobby:has(.lc-cinema-home)>header h1{margin:0!important;line-height:0!important}
+#lobby:has(.lc-cinema-home)>header .classic-brand-mark{
+ width:clamp(194px,31vw,474px)!important;height:auto!important;max-height:calc(17vh - 13px)!important;
+ margin:0!important;filter:drop-shadow(0 5px 12px #10041c)!important;
+}
+.lc-cinema-subtitle,.lc-cinema-gear{display:none}
+#lobby:has(.lc-cinema-home) .lc-cinema-subtitle{
+ display:block;position:absolute;bottom:2px;left:50%;transform:translateX(-50%);white-space:nowrap;margin:0;
+ color:#fff2d6;font:700 clamp(9px,1.2vw,17px)/1.1 LCDisplay,system-ui,sans-serif;
+ letter-spacing:.15em;padding:4px 17px;border:1px solid #e6876e;border-radius:3px;
+ background:#630c28;box-shadow:0 2px 11px #ff4b4988,inset 0 1px #ffb67f44;
+}
+#lobby:has(.lc-cinema-home)>header>div:last-child{
+ display:flex!important;align-items:center;gap:clamp(3px,.55vw,9px)!important;
+}
+#lobby:has(.lc-cinema-home)>header :is(#soundToggle,#lobbyFull,.lc-cinema-gear),
+#lobby:has(.lc-cinema-home) #wallet .lc-money{
+ min-height:32px;color:#fff5dc;background:linear-gradient(150deg,#37172f,#161127)!important;
+ border:1px solid #f1ad69!important;border-radius:6px!important;
+ box-shadow:inset 0 0 0 1px #f5bb5e22,0 2px 7px #340a2f8a!important;
+}
+#lobby:has(.lc-cinema-home) .lc-cinema-gear{display:grid;place-items:center;padding:4px!important;min-width:32px}
+#lobby .lc-cinema-gear svg{width:20px;height:20px}
+#lobby #hub .lc-cinema-home.showhome{
+ max-width:1540px;grid-template-columns:minmax(0,1.10fr) minmax(0,1fr)!important;
+ grid-template-rows:auto minmax(0,1fr) auto!important;
+ grid-template-areas:"arenas arenas" "stage actions" "roster roster";
+ padding:0 clamp(12px,5.5vw,92px) max(13px,env(safe-area-inset-bottom))!important;
+ gap:clamp(5px,1.4vh,16px) clamp(6px,2vw,30px)!important;
+}
+#lobby .lc-cinema-home .lc-map-rail{
+ gap:6px;padding:4px 6px;background:#210e26b8;border:1px solid #efac6a70;
+ border-radius:7px;box-shadow:0 3px 14px #190721a8,inset 0 1px #ffc97a60;
+}
+#lobby .lc-cinema-home .lc-rail-caption{display:flex;flex-direction:row;align-items:center;gap:7px;padding:2px 10px;color:#fff1d6;font:700 11px LCText,system-ui,sans-serif}
+#lobby .lc-cinema-home .lc-rail-caption svg{width:31px;height:31px;color:#ffcf78}
+#lobby .lc-cinema-home .lc-rail-kicker{display:block;font-family:LCDisplay,system-ui,sans-serif;font-size:16px;color:#ffe3a0}
+#lobby .lc-cinema-home .lc-map-choices>button{
+ border:1px solid #c4969077!important;border-radius:7px!important;
+ background:linear-gradient(145deg,#42243e,#1b132c 72%)!important;
+ box-shadow:inset 0 0 0 1px #e9a3a132!important;color:#fff7ed!important;
+}
+#lobby .lc-cinema-home .lc-map-choices>button[aria-pressed="true"]{
+ border-color:#ffbdf0!important;background:linear-gradient(145deg,#aa2462,#612248 76%)!important;
+ box-shadow:0 0 8px #ff4baf70,inset 0 0 0 1px #ff88c0!important;
+}
+#lobby .lc-cinema-home .lc-map-choices>button svg{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--biome),transparent 39%))}
+#lobby .lc-cinema-home .lc-map-name{font:700 clamp(11px,1.29vw,19px)/1.05 LCDisplay,system-ui,sans-serif}
+#lobby .lc-cinema-home .lc-v2-scene{align-self:stretch;min-height:0!important}
+#lobby .lc-cinema-home[data-map-index="0"] .lc-v2-scene::before{
+ background:radial-gradient(ellipse at 49% 52%,#ff8cac24,transparent 67%)!important;
+}
+#lobby .lc-cinema-home:not([data-map-index="0"]) .lc-v2-scene::before{
+ background:linear-gradient(0deg,#240f24d0,transparent 53%),var(--lc-stage-art) center/cover no-repeat!important;
+ mask-image:radial-gradient(ellipse 76% 74% at 47% 45%,#000 50%,#000a 68%,transparent 91%)!important;
+}
+#lobby .lc-cinema-home .lc-v2-scene .lc-fullbody{
+ inset:0 0 12%!important;height:88%!important;overflow:visible!important;
+}
+#lobby .lc-cinema-home .lc-fullbody :is(.lc-model,.lc-roster-portrait){
+ transform:none!important;transform-origin:center!important;
+}
+#lobby .lc-cinema-home .lc-v2-character{
+ bottom:1%!important;left:4%!important;right:4%!important;
+ justify-content:space-between;gap:4px;
+}
+#lobby .lc-cinema-home .lc-v2-character h2{
+ color:#fff4dd!important;font-family:LCDisplay,system-ui,sans-serif!important;font-style:italic!important;
+ letter-spacing:.045em;text-transform:uppercase;line-height:1.04!important;
+ font-size:clamp(22px,4vw,57px)!important;margin:0!important;
+ padding:2px 17px 5px 8px;text-shadow:0 3px 0 #301125,0 0 8px #29091a;
+ background:linear-gradient(110deg,#b71331e0,#65072799 68%,transparent);
+ clip-path:polygon(3% 0,100% 0,91% 100%,0 100%);
+}
+#lobby .lc-cinema-home .lc-v2-role{font:700 clamp(9px,1.1vw,14px) LCDisplay,system-ui,sans-serif;letter-spacing:.09em;color:#ffe5a4}
+#lobby .lc-cinema-home .lc-v2-companion{border-color:#ffc779ad!important;background:#1d1026e8!important;color:#ffeacb!important}
+#lobby .lc-cinema-home :is(.hero-prev,.hero-next,.lc-cinema-cycle){
+ color:#fff5d7!important;background:linear-gradient(135deg,#722240,#231129 63%)!important;
+ border:1px solid #ffbb72!important;border-radius:8px!important;
+ box-shadow:0 0 10px #ff5d5f5e,inset 0 0 0 1px #ffc66e41!important;
+}
+#lobby .lc-cinema-home .lc-v2-menu{
+ align-self:center!important;justify-content:center!important;min-height:0!important;
+ overflow:visible!important;padding:0!important;gap:clamp(4px,1vh,10px)!important;
+}
+#lobby .lc-cinema-home :is(.lc-v2-play,.lc-v2-mode,.lc-v2-links button){
+ border:1px solid var(--lc-gilt-edge)!important;border-radius:8px!important;
+ color:#fff8e8!important;background:linear-gradient(150deg,#4c1b2d,#1b1429 70%)!important;
+ box-shadow:inset 0 0 0 2px #e9975551,0 2px 0 #bc674d,0 6px 13px #230923b0!important;
+ text-shadow:0 2px 1px #271322;
+}
+#lobby .lc-cinema-home .lc-v2-play{
+ min-height:clamp(50px,9vh,90px);
+ background:linear-gradient(149deg,#ae2936 0%,#620c23 62%,#3c091a)!important;
+ box-shadow:inset 0 0 0 2px #fbb34f74,0 2px 0 #eb8442,0 0 19px #f658395d!important;
+}
+#lobby .lc-cinema-home .lc-v2-mode{min-height:clamp(41px,6.7vh,70px)}
+#lobby .lc-cinema-home .lc-v2-mode.lc-skip-guide{min-height:clamp(31px,4.8vh,49px)}
+#lobby .lc-cinema-home :is(.lc-v2-play,.lc-v2-mode) b{
+ font-family:LCDisplay,system-ui,sans-serif!important;font-style:italic!important;line-height:1.08;
+ font-size:clamp(19px,3.5vw,44px)!important;letter-spacing:.03em;
+}
+#lobby .lc-cinema-home .lc-v2-mode b{font-size:clamp(16px,2.65vw,31px)!important}
+#lobby .lc-cinema-home .lc-skip-guide b{font-size:clamp(12px,1.8vw,21px)!important}
+#lobby .lc-cinema-home :is(.lc-v2-play,.lc-v2-mode) small{color:#f5dbb7!important}
+#lobby .lc-cinema-home :is(.lc-v2-play,.lc-v2-mode) svg{color:#ffe2a5;filter:drop-shadow(0 0 6px #fa73386e)}
+#lobby .lc-cinema-home .lc-v2-links{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(4px,.8vw,10px)!important}
+#lobby .lc-cinema-home .lc-v2-links button{
+ min-height:clamp(38px,6vh,55px);display:flex!important;flex-direction:row!important;
+ justify-content:flex-start!important;align-items:center;padding:5px 10px!important;gap:8px;
+ font:700 clamp(12px,1.42vw,20px)/1.1 LCDisplay,system-ui,sans-serif!important;
+ text-transform:uppercase;
+}
+#lobby .lc-cinema-home .lc-v2-links button svg{padding:0;width:24px;height:24px;color:#ffd389;flex:none;background:none;border:0}
+#lobby .lc-cinema-home .lc-v2-tools{border:0;gap:4px;margin:1px 0 0}
+#lobby .lc-cinema-home .lc-v2-tools :is(a,button){color:#f8dfc1!important}
+#lobby .lc-cinema-home .lc-cinema-roster{
+ grid-area:roster;z-index:4;min-width:0;width:min(100%,1020px);justify-self:center;
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(4px,.65vw,9px);
+}
+#lobby .lc-cinema-home .lc-cinema-cycle{
+ min-width:clamp(22px,3.1vw,45px);min-height:clamp(32px,5vh,51px);
+ font:700 clamp(20px,2.6vw,36px)/1 LCDisplay,system-ui,sans-serif;padding:0!important;
+}
+#lobby .lc-cinema-home .lc-roster-strip{
+ width:100%!important;max-height:none!important;display:grid!important;min-width:0!important;
+ grid-area:auto!important;justify-self:stretch!important;grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:clamp(3px,.52vw,8px)!important;margin:0!important;
+}
+#lobby .lc-cinema-home .lc-roster-strip button{
+ width:100%!important;height:clamp(35px,10vh,83px)!important;min-width:0!important;
+ border:1px solid #f8bd81!important;border-radius:7px!important;background:#211327!important;
+ box-shadow:inset 0 0 0 1px #f4ae6255,0 3px 6px #1c0628b5!important;
+}
+#lobby .lc-cinema-home .lc-roster-strip button[aria-pressed="true"]{
+ border-color:#ffdf91!important;background:#732147!important;
+ box-shadow:inset 0 0 0 1px #ffcf74,0 0 11px #ff8d4fed!important;
+}
+#lobby .lc-cinema-home .lc-roster-strip button img{width:100%!important;height:100%!important;object-fit:cover!important}
+#lobby .lc-cinema-home :is(button,a):focus-visible,#lobby:has(.lc-cinema-home)>header button:focus-visible{
+ outline:2px solid #fff1b6!important;outline-offset:2px;
+}
+#lobby .lc-cinema-tasks{max-width:760px;margin:12px auto}
+#lobby .lc-cinema-tasks article{margin:12px 0;padding:12px;background:#1c1428;border:1px solid #b08a6859;border-radius:7px}
+@media(orientation:landscape) and (max-height:540px){
+ #lobby:has(.lc-cinema-home)>header{min-height:60px!important;}
+ #lobby:has(.lc-cinema-home)>header .classic-brand-mark{width:clamp(160px,27vw,260px)!important;max-height:54px!important}
+ #lobby:has(.lc-cinema-home) .lc-cinema-subtitle{bottom:0;padding:2px 9px;font-size:9px}
+ #lobby #hub .lc-cinema-home.showhome{padding:0 12px 7px!important;gap:5px 10px!important}
+ #lobby .lc-cinema-home .lc-v2-menu{gap:4px!important}
+ #lobby .lc-cinema-home .lc-v2-play{min-height:38px!important}
+ #lobby .lc-cinema-home .lc-v2-mode{min-height:32px!important}
+ #lobby .lc-cinema-home .lc-skip-guide{min-height:25px!important}
+ #lobby .lc-cinema-home :is(.lc-v2-play,.lc-v2-mode){padding:3px 11px!important}
+ #lobby .lc-cinema-home .lc-v2-play b{font-size:22px!important}
+ #lobby .lc-cinema-home .lc-v2-mode b{font-size:17px!important}
+ #lobby .lc-cinema-home .lc-skip-guide b{font-size:13px!important}
+ #lobby .lc-cinema-home .lc-v2-links{gap:4px!important}
+ #lobby .lc-cinema-home .lc-v2-links button{min-height:26px!important;padding:2px 7px!important}
+ #lobby .lc-cinema-home .lc-v2-links button svg{width:17px;height:17px}
+ #lobby .lc-cinema-home .lc-v2-tools :is(a,button){min-height:20px!important;padding:2px 4px!important}
+ #lobby .lc-cinema-home .lc-roster-strip button{height:36px!important}
+ #lobby .lc-cinema-home .lc-v2-character{bottom:0!important;}
+}
+@media(orientation:portrait) and (max-width:900px){
+ #lobby:has(.lc-cinema-home)>header{justify-content:space-between!important;min-height:54px!important;padding:2px 6px 2px!important}
+ #lobby:has(.lc-cinema-home)>header>div:first-child{position:relative;left:auto;top:auto;transform:none;margin-right:auto;height:auto}
+ #lobby:has(.lc-cinema-home)>header .classic-brand-mark{width:clamp(104px,38vw,190px)!important;max-height:45px!important}
+ #lobby:has(.lc-cinema-home) .lc-cinema-subtitle{position:static;transform:none;margin-top:-9px;padding:2px 5px;font-size:7px}
+ #lobby:has(.lc-cinema-home) #wallet .lc-money{min-height:24px;padding:2px 3px!important}
+ #lobby:has(.lc-cinema-home)>header :is(#soundToggle,#lobbyFull,.lc-cinema-gear){min-height:29px;min-width:23px;margin:0!important}
+ #lobby:has(.lc-cinema-home) .lc-cinema-gear{display:none}
+ #lobby #hub .lc-cinema-home.showhome{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr) auto auto!important;
+  grid-template-areas:"arenas" "stage" "actions" "roster";padding:0 7px max(10px,env(safe-area-inset-bottom))!important;gap:5px!important;
+ }
+ #lobby .lc-cinema-home .lc-rail-caption{display:none}
+ #lobby .lc-cinema-home .lc-map-rail{padding:3px;}
+ #lobby .lc-cinema-home .lc-map-choices>button{min-height:42px;padding:2px 1px!important}
+ #lobby .lc-cinema-home .lc-map-choices>button svg{height:23px}
+ #lobby .lc-cinema-home .lc-map-short{font-size:9px}
+ #lobby .lc-cinema-home .lc-v2-menu{gap:4px!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lobby .lc-cinema-home .lc-v2-menu :is(.lc-v2-play,.lc-v2-links,.lc-v2-tools){grid-column:1/-1}
+ #lobby .lc-cinema-home .lc-v2-menu:not(.lc-first-time) .lc-v2-mode{grid-column:1/-1}
+ #lobby .lc-cinema-home .lc-v2-play{min-height:43px!important}
+ #lobby .lc-cinema-home .lc-v2-mode{min-height:36px!important}
+ #lobby .lc-cinema-home .lc-skip-guide{min-height:36px!important}
+ #lobby .lc-cinema-home :is(.lc-v2-play,.lc-v2-mode){padding:3px 7px!important;}
+ #lobby .lc-cinema-home .lc-v2-play b{font-size:20px!important}
+ #lobby .lc-cinema-home .lc-v2-mode b{font-size:15px!important}
+ #lobby .lc-cinema-home .lc-v2-links{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important}
+ #lobby .lc-cinema-home .lc-v2-links button{min-height:33px!important;padding:2px 4px!important;gap:3px;font-size:10px!important}
+ #lobby .lc-cinema-home .lc-v2-links button svg{width:14px;height:14px}
+ #lobby .lc-cinema-home .lc-v2-tools :is(a,button){min-height:26px!important;padding:3px 4px!important}
+ #lobby .lc-cinema-home .lc-cinema-roster{gap:3px}
+ #lobby .lc-cinema-home .lc-cinema-cycle{min-width:17px;min-height:29px}
+ #lobby .lc-cinema-home .lc-roster-strip{gap:2px!important}
+ #lobby .lc-cinema-home .lc-roster-strip button{height:35px!important}
+ #lobby .lc-cinema-home .lc-v2-character h2{font-size:clamp(19px,7vw,33px)!important}
+}
+/* Art-only stage sourced from the shared Classic cinematic environment plate. */
+#lobby:has(.lc-cinema-home[data-map-index="0"]){
+ background:url('lobby-art/sakura-twilight.webp') center/cover no-repeat,url('sakura-cinematic-v2.webp') center/cover no-repeat #1b1028!important;
+}
+@media(orientation:portrait) and (max-width:900px){
+ #lobby:has(.lc-cinema-home[data-map-index="0"]){background-position:33% center!important}
+}
+/* Use the original model portraits, reframed to show the faces at a glance. */
+#lobby .lc-cinema-home .lc-roster-strip button{overflow:hidden}
+#lobby .lc-cinema-home .lc-roster-strip button img{transform:scale(1.24);transform-origin:50% 14%}
+
+/* Override the earlier guided-preset framing, without changing its real action. */
+#lobby #hub .lc-cinema-home.lc-roster-v5 .lc-v2-menu.lc-first-time .lc-guide-entry{
+ background:linear-gradient(145deg,#ae2435,#720d26 64%,#3d0b20)!important;
+ box-shadow:inset 0 0 0 1px #f7b95a8a,0 2px #e78845,0 0 12px #ff623952!important;
+}
+#lobby .lc-cinema-home .lc-cinema-cycle{width:clamp(22px,3.1vw,45px)}
+@media(orientation:portrait) and (max-width:900px){#lobby .lc-cinema-home .lc-cinema-cycle{width:17px}}
+#lobby:has(.lc-cinema-home)>header>div:first-child::before{display:none!important}
+#lobby:has(.lc-cinema-home)>header h1{transform:translateY(-7px)}
+#lobby .lc-cinema-home .lc-roster-strip{max-width:none!important}
+#lobby .lc-cinema-home .lc-v2-tools button[data-page="settings"]{
+ border:1px solid #af796788!important;border-radius:6px!important;background:#241629c7!important;
+}
+@media(orientation:landscape) and (max-height:540px){
+ #lobby .lc-cinema-home .lc-v2-menu{align-self:stretch!important;justify-content:flex-start!important}
+ #lobby:has(.lc-cinema-home)>header h1{transform:translateY(-5px)}
+}
+@media(orientation:portrait) and (max-width:900px){
+ #lobby:has(.lc-cinema-home)>header h1{transform:none}
+}
+#lobby #hub .lc-cinema-home .lc-v2-menu :is(.lc-v2-play,.lc-v2-mode) .lc-action-text{
+ display:grid;align-content:center;gap:2px;min-width:0;line-height:1.08;
+}
+#lobby #hub .lc-cinema-home .lc-v2-menu :is(.lc-v2-play,.lc-v2-mode) small{
+ display:block;line-height:1.1!important;margin:0!important;letter-spacing:0!important;
+}
+@media(max-height:540px) and (orientation:landscape){
+ #lobby #hub .lc-cinema-home .lc-v2-menu :is(.lc-v2-play,.lc-v2-mode){
+  padding:3px 7px!important;gap:8px!important;align-items:center;line-height:1!important;
+ }
+ #lobby #hub .lc-cinema-home .lc-v2-menu :is(.lc-v2-play,.lc-v2-mode)::before{inset:2px;opacity:.35}
+ #lobby #hub .lc-cinema-home .lc-v2-menu :is(.lc-v2-play,.lc-v2-mode) small{font-size:9px!important;}
+ #lobby #hub .lc-cinema-home .lc-v2-menu .lc-v2-play b{font-size:19px!important}
+ #lobby #hub .lc-cinema-home .lc-v2-menu .lc-v2-mode b{font-size:15px!important}
+ #lobby #hub .lc-cinema-home .lc-v2-menu .lc-skip-guide b{font-size:13px!important}
+ #lobby #hub .lc-cinema-home .lc-v2-menu :is(.lc-v2-play,.lc-v2-mode)>svg{width:24px;height:24px}
+ #lobby #hub .lc-cinema-home .lc-v2-menu .lc-v2-arr{font-size:21px}
+}
+/* Reframe the illustration instead of vertically stretching it on a phone. */
+@media(orientation:portrait) and (max-width:900px){
+ #lobby:has(.lc-cinema-home[data-map-index="0"]){background-size:auto 134%,cover!important;background-position:29% bottom,33% center!important}
+}
+@media(orientation:portrait) and (max-height:660px){
+ #lobby:has(.lc-cinema-home[data-map-index="0"]){background-size:auto 156%,cover!important;background-position:27% bottom,33% center!important}
+ #lobby .lc-cinema-home .lc-v2-character .lc-v2-companion{min-height:34px;padding:2px 5px!important;grid-template-columns:25px minmax(0,1fr) 7px;gap:3px}
+ #lobby .lc-cinema-home .lc-v2-character .lc-v2-companion img{width:25px;height:25px}
+ #lobby .lc-cinema-home .lc-v2-character .lc-v2-companion small{font-size:8px}
+}
+@media(orientation:portrait) and (max-width:900px){
+ #lobby .lc-cinema-home .lc-roster-strip{
+  grid-template-columns:none!important;grid-auto-flow:column;
+  grid-auto-columns:44px;overflow-x:auto!important;overflow-y:hidden!important;
+  justify-content:start!important;scrollbar-width:none;touch-action:pan-x;
+ }
+ #lobby .lc-cinema-home .lc-roster-strip::-webkit-scrollbar{display:none}
+ #lobby .lc-cinema-home .lc-roster-strip button{height:44px!important}
+ #lobby .lc-cinema-home .lc-cinema-cycle{min-width:22px;width:22px;min-height:44px}
+}
+/* Keep existing submenu structure and controls; share the menu's warm frame. */
+#lobby:not(:has(.lc-cinema-home)) #hub .hubpanel{
+ border-color:#c28a666b!important;
+ box-shadow:0 9px 28px #12091f88,inset 0 1px #fff2c01a;
+}
+/* The previous home capped this column and rail independently. The cinematic
+   layout aligns the broad battle stack with its map and portrait controls. */
+#lobby #hub .lc-cinema-home .lc-v2-menu{width:100%!important;max-width:none!important;justify-self:stretch!important}
+#lobby #hub .lc-cinema-home .lc-cinema-roster .lc-roster-strip{width:100%!important;max-width:none!important}
+#lobby #hub .lc-cinema-home .lc-v2-menu .lc-v2-play{
+ background:linear-gradient(145deg,#b52d36,#740d26 70%,#3d0b20)!important;
+ box-shadow:inset 0 0 0 1px #f7b95a8a,0 2px #e78845,0 0 12px #ff623952!important;
+}

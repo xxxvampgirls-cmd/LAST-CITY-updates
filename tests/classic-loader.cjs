@@ -1,0 +1,65 @@
+const path=require('node:path'), fs=require('node:fs'), http=require('node:http');
+const root=path.resolve(__dirname,'../arena');
+const server=http.createServer((req,res)=>{
+ const filename=path.join(root,decodeURIComponent(req.url.split('?')[0]==='/'?'index.html':req.url.split('?')[0]));
+ if(!filename.startsWith(root+path.sep)||!fs.existsSync(filename)){res.writeHead(404);return res.end()}
+ const types={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.html':'text/html','.svg':'image/svg+xml','.webp':'image/webp','.glb':'model/gltf-binary'};
+ res.setHeader('Content-Type',types[path.extname(filename)]||'application/octet-stream');fs.createReadStream(filename).pipe(res);
+}).listen(0,'127.0.0.1');server.unref();
+const {chromium}=require('playwright-core');
+(async()=>{let b=await chromium.launch({headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader']});try{
+const cases=[['desktop',1280,720,0,false],['portrait',390,844,1,true],['landscape',844,390,3,false]];
+for(const [name,width,height,map,fail] of (process.argv.includes('--race-only')?[]:cases)){
+let p=await b.newPage({viewport:{width,height},hasTouch:name!=='desktop'}); await p.addInitScript(m=>localStorage.setItem('last-city-profile-v03',JSON.stringify({map:m})),map);
+p.on('console',m=>{if(m.type()==='error'&&m.text().includes('Asset preparation'))console.log(m.text())});
+if(process.env.CLASSIC_VENDOR_DIR){for(const file of ['babylon.js','babylonjs.loaders.min.js','jszip.min.js'])await p.route('**/'+file,r=>r.fulfill({path:path.join(process.env.CLASSIC_VENDOR_DIR,file),contentType:'text/javascript'}));}
+await p.route('**/babylon-engine.mjs*' ,async r=>{await new Promise(k=>setTimeout(k,3500));return fail?r.abort():r.continue()});
+await p.goto('http://127.0.0.1:'+server.address().port+'/?gpu=0',{waitUntil:'domcontentloaded'});
+await p.locator('#skipIntro').click({timeout:1800}).catch(()=>{});await p.locator('button.lc-v2-play').click();const loader=p.locator('#assetLoading');await loader.waitFor({state:'visible'});
+if(await loader.getAttribute('data-arena')!==String(map))throw Error('map');
+const art=['sakura-twilight.webp','tokyo.svg','chimera.svg','citadel.svg','last-city.svg'][map];
+const paint=await loader.evaluate(async(el,art)=>{
+ const style=getComputedStyle(el).backgroundImage;
+ const img=new Image();img.src='lobby-art/'+art;await img.decode();
+ return {match:style.includes(art),width:img.naturalWidth};
+},art);
+if(!paint.match||paint.width===0)throw Error('loader artwork not rendered '+JSON.stringify(paint));
+const rect=await p.locator('#assetExit').boundingBox();if(!rect||rect.height<44||rect.y<0||rect.y+rect.height>height)throw Error('CTA not fit '+name);
+await p.screenshot({path:'classic-loader-'+name+'.jpg'});console.log(name,'above fold',await p.locator('#assetMap').textContent(),await p.locator('#assetBar').getAttribute('aria-valuenow'));
+if(name==='landscape'){await p.locator('#assetExit').click();await loader.waitFor({state:'hidden'});await p.waitForTimeout(4000);if(!await p.locator('#lobby').isVisible()||await loader.isVisible())throw Error('exit');}
+else {await loader.waitFor({state:'hidden',timeout:90000});if(!await p.evaluate(()=>inMatch&& !assetLoading))throw Error('match not ready');console.log(name,'fallback?',await p.evaluate(()=>babylonFailed));if(await p.evaluate(()=>babylonFailed)!==fail)throw Error('wrong fallback')}
+await p.close()
+}
+const p=await b.newPage({viewport:{width:1280,height:720}});
+if(process.env.CLASSIC_VENDOR_DIR){for(const file of ['babylon.js','babylonjs.loaders.min.js','jszip.min.js'])await p.route('**/'+file,r=>r.fulfill({path:path.join(process.env.CLASSIC_VENDOR_DIR,file),contentType:'text/javascript'}));}
+await p.goto('http://127.0.0.1:'+server.address().port+'/?gpu=0',{waitUntil:'domcontentloaded'});
+await p.waitForFunction(()=>window.LCBabylon?.createAsync&&window.BABYLON);
+await p.evaluate(()=>{
+ const original=LCBabylon.createAsync;window.raceProbe={started:[],created:[],disposed:[]};
+ LCBabylon.createAsync=async(canvas,...args)=>{
+   const renderer=await original(canvas,...args),index=raceProbe.created.length;
+   raceProbe.created.push({canvas,renderer});
+   const prepare=renderer.prepare.bind(renderer),dispose=renderer.dispose.bind(renderer);
+   renderer.dispose=()=>{raceProbe.disposed.push(index);return dispose()};
+   renderer.prepare=async(world,...rest)=>{
+     raceProbe.started.push({index,map:world.index});
+     if(index===0&&raceProbe.started.length===1)await new Promise((_,reject)=>{raceProbe.rejectOld=()=>reject(new Error('Canceled old preparation probe'))});
+     return prepare(world,...rest);
+   };
+   return renderer;
+ };
+ mapPick=0;begin('classic',1);
+});
+await p.waitForFunction(()=>typeof raceProbe.rejectOld==='function');
+await p.locator('#assetExit').click();
+await p.evaluate(()=>{mapPick=1;begin('classic',1)});
+await p.waitForFunction(()=>raceProbe.started.length===2,null,{timeout:30000});
+const distinct=await p.evaluate(()=>raceProbe.created.length===2&&raceProbe.created[0].canvas!==raceProbe.created[1].canvas&&raceProbe.started[0].map===0&&raceProbe.started[1].map===1);
+if(!distinct)throw Error('Cancelled match renderer or canvas reused for new map');
+await p.evaluate(()=>raceProbe.rejectOld());
+await p.waitForFunction(()=>raceProbe.disposed.includes(0));
+await p.locator('#assetLoading').waitFor({state:'hidden',timeout:90000});
+if(!await p.evaluate(()=>inMatch&&!babylonFailed&&idx===1&&modernRenderer===raceProbe.created[1].renderer&&!raceProbe.disposed.includes(1)))throw Error('Cancelled preparation affected new renderer');
+console.log('race: old renderer disposed, different map finished on fresh renderer');
+await p.close();
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)})

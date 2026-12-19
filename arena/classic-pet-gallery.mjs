@@ -1,0 +1,79 @@
+/* One light, disposable Babylon scene for the equipped Classic companion. */
+const animals=new Set(['fox','cat','owl']);
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+export async function mountPetGallery(preview,{species,enabled,signal}){
+ const canvas=preview.querySelector('canvas'),status=preview.querySelector('[data-pet-preview-status]');
+ let engine=null,scene=null,rig=null,resize=null,visibility=null,timer=null;
+ function release(){
+  clearTimeout(timer);timer=null;
+  resize?.disconnect();visibility?.disconnect();resize=visibility=null;
+  rig?.dispose();rig=null;
+  engine?.stopRenderLoop();scene?.dispose();engine?.dispose();scene=engine=null;
+ }
+ function mark(state,label){
+  if(signal.aborted)return;
+  preview.dataset.state=state;
+  status.textContent=label;
+  canvas.hidden=state!=='ready';
+ }
+ function fallback(label='3D недоступно · изображение модели'){
+  release();mark('fallback',label);
+ }
+ if(signal.aborted)return;
+ signal.addEventListener('abort',release,{once:true});
+ if(!enabled){fallback('Режим 2D · изображение модели');return;}
+ try{
+  if(!animals.has(species))throw new Error('Unsupported pet');
+  for(let i=0;i<48&&!signal.aborted&&!globalThis.BABYLON?.SceneLoader?.IsPluginForExtensionAvailable('.glb');i++)await delay(125);
+  if(signal.aborted)return;
+  const B=globalThis.BABYLON;if(!B?.SceneLoader?.IsPluginForExtensionAvailable('.glb'))throw new Error('Babylon GLB loader not ready');
+  engine=new B.Engine(canvas,true,{alpha:true,stencil:false,adaptToDeviceRatio:false,preserveDrawingBuffer:false});
+  scene=new B.Scene(engine);scene.clearColor=new B.Color4(0,0,0,0);
+  scene.metadata={classicPetGallery:species};
+  const V=B.Vector3;
+  const camera=new B.ArcRotateCamera('pet-gallery-camera',.36,1.36,48,new V(0,10,0),scene);
+  camera.fov=.75;camera.minZ=.1;camera.maxZ=130;scene.activeCamera=camera;
+  const key=new B.HemisphericLight('pet-gallery-key',new V(.28,1,.44),scene);
+  key.intensity=1.22;key.groundColor=new B.Color3(.41,.36,.47);
+  const rim=new B.DirectionalLight('pet-gallery-rim',new V(-.67,-.33,.48),scene);
+  rim.intensity=.36;rim.diffuse=new B.Color3(.76,.86,1);
+  const sceneRef=scene;
+  const loaded=(async()=>{
+   const mod=await (species==='fox'?import('./fox-prototype.mjs?v=172'):import('./classic-companion-rig.mjs?v=1'));
+   if(signal.aborted||sceneRef.isDisposed)return null;
+   const pet=await (species==='fox'?mod.loadAnimatedFox(B,sceneRef,{lod1:true}):mod.loadCompanionRig(B,sceneRef,species,{lod1:true}));
+   if(signal.aborted||sceneRef.isDisposed){if(!sceneRef.isDisposed)pet.dispose();return null;}
+   return pet;
+  })();
+  rig=await Promise.race([loaded,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Pet model timed out')),18000);})]);
+  clearTimeout(timer);timer=null;
+  if(signal.aborted)return;
+  if(!rig)throw new Error('Pet model not loaded');
+  const pose={x:0,y:0,angle:0,scale:1,speed:0,state:'idle'};
+  rig.update(pose,0);
+  mark('ready','3D-модель');
+  engine.resize();scene.render();
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let inView=true,last=0,t=0;
+  const fit=()=>{if(scene&&!signal.aborted){engine.resize();scene.render();}};
+  resize=new ResizeObserver(fit);resize.observe(preview);
+  if(typeof IntersectionObserver==='function'){
+   visibility=new IntersectionObserver(([entry])=>{inView=!!entry?.isIntersecting;});
+   visibility.observe(preview);
+  }
+  canvas.addEventListener('webglcontextlost',()=>fallback(),{once:true,signal});
+  engine.runRenderLoop(()=>{
+   const now=performance.now();
+   if(!scene||signal.aborted||!inView||document.hidden||now-last<1000/24)return;
+   const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
+   if(reduced.matches)return;
+   try{
+    t+=dt;
+    camera.alpha=.36+Math.sin(t*.55)*.25;
+    pose.state=t%9>6?(species==='cat'?'eat':species==='owl'?'look':'sit'):'idle';
+    rig.update(pose,t);scene.render();
+   }catch{fallback();}
+  });
+ }catch{if(!signal.aborted)fallback();}
+}

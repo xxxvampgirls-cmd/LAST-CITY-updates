@@ -7,9 +7,12 @@ on:
       - 'arena/classic-*'
       - 'arena/classic/**'
       - 'tests/classic-browser.cjs'
+      - 'tests/classic-loader.cjs'
+      - 'tests/classic-pet-gallery-browser.cjs'
       - 'tests/classic-premium-*.cjs'
       - 'tests/classic-lobby-maprail*.cjs'
       - 'tests/classic-lobby-dance*'
+      - 'tests/classic-cinema-menu*.cjs'
       - 'tests/classic-lobby-companion-browser.cjs'
       - 'tests/classic-first-guide*'
       - 'tests/classic-lord-objective*'
@@ -55,6 +58,7 @@ jobs:
       - run: node tests/classic-recorded-contact-browser.cjs
       - run: node --test tests/classic-frontline-audio.cjs
       - run: node tests/classic-frontline-audio-browser.cjs
+      - run: node tests/classic-loader.cjs
       - run: node tests/classic-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
@@ -100,7 +104,10 @@ jobs:
         run: |
           node --test tests/classic-lobby-dance.test.mjs
           node tests/classic-lobby-dance-browser.cjs
+          node --test tests/classic-cinema-menu.cjs
+          node tests/classic-cinema-menu-browser.cjs
           node tests/classic-lobby-companion-browser.cjs
+          node tests/classic-pet-gallery-browser.cjs
           node tests/classic-first-guide-browser.cjs
           node tests/classic-shop-tray-browser.cjs
           node tests/classic-lord-objective-browser.cjs
