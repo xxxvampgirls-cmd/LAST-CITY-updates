@@ -21,6 +21,7 @@ section{margin:12px 0;padding:15px;border:1px solid var(--line);border-radius:13
 <section><h2>Дальние атаки героев</h2><p>Запуск слышен сразу, а попадание только после подтверждённого контакта. У лучника и мага по пять вариантов каждого эффекта.</p><div class="group" id="ranged"></div></section>
 <section><h2>Золото, покупки и награды</h2><div class="group" id="economy"></div></section>
 <section><h2>Ультимативные способности</h2><p>У каждой способности свой звук активации и подтверждённого попадания.</p><select id="ultimateCue" aria-label="Ультимативная способность"></select><div class="group" id="ultimateSounds"></div></section>
+<section><h2>Лисы-спутники</h2><p>Тихие сигналы и шорохи рядом с героем. Без речи.</p><div class="group" id="foxSounds"></div></section>
 <div id="cues"></div>
 <section><h2>Лесные монстры</h2><select id="monster" aria-label="Вид монстра"></select><div class="group" id="neutral"></div></section>
 </main>
@@ -30,6 +31,7 @@ section{margin:12px 0;padding:15px;border:1px solid var(--line);border-radius:13
 <script src="classic-ranged-audio.js?v=1"></script>
 <script src="classic-ultimate-audio.js?v=1"></script>
 <script src="classic-economy-audio.js?v=1"></script>
+<script src="classic-fox-audio.js?v=1"></script>
 <script src="classic-quiet-audio.js?v=4"></script>
 <script src="classic-monster-spawn-audio.js?v=mix1-1"></script>
 <script type="module">
@@ -39,6 +41,7 @@ const state={on:true,preview:true,paused:true,match:false};
 const values={music:.12,ambience:.32,fx:.20,ui:.25};
 let mixer,spawn;
 const behaviors=new Map();
+const foxSounds=window.ClassicFoxAudio.create(()=>({on:true,ctx:state.ctx,output:mixer?.input('fx')}));
 const audio=window.createClassicQuietAudio(()=>state);
 const contacts=window.ClassicRecordedContacts.create(()=>({on:true,ctx:state.ctx,output:mixer?.input('fx')}));
 const front=window.ClassicFrontlineAudio.create(()=>({on:true,ctx:state.ctx,output:mixer?.input('fx')}));
@@ -106,6 +109,12 @@ for(const [label,kind] of [
 window.ClassicUltimateAudio.profiles.forEach(([label],i)=>$('ultimateCue').add(new Option(label,i)));
 for(const [label,stage] of [['Ульта · активация','cast'],['Ульта · попадание','contact']]){
   button($('ultimateSounds'),label,()=>{if(!ultimate[stage]({index:Number($('ultimateCue').value)},null,{local:true}))throw Error('audio unavailable');});
+}
+for(const [label,kind] of [
+ ['Лиса · призыв','summon'],['Лиса · насторожилась','alert'],['Лиса · играет','play'],
+ ['Лиса · встреча','reunion'],['Лиса · победа','victory']
+]){
+  button($('foxSounds'),label,()=>{if(!foxSounds.play(kind,null,{local:true,preview:true}))throw Error('audio unavailable');});
 }
 const beasts=[['cyberwolf','Киберволк','wolf'],['scarab','Скарабей','scarab'],['plasmabeast','Плазмозверь','plasma'],['golem','Энергоголем'],['drone','Дрон-охотник','drone'],['orebeetle','Рудный жук'],['lord','Лорд','lord'],['guardian','Хранитель']];
 beasts.forEach(([id,label])=>$('monster').add(new Option(label,id)));
