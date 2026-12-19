@@ -1,11 +1,11 @@
-import { loadCompanionRig } from './classic-companion-rig.mjs?v=panda1';
+import { loadCompanionRig } from './classic-companion-rig.mjs?v=umka1';
 import { foxVariantIndex } from './classic-fox-variants.mjs?v=1';
 import { loadAnimatedFox, makeFoxPrototype } from './fox-prototype.mjs?v=fox-shapes-2';
 
 const POSE_BASE={sit:'sit',lie:'sleep',sleep:'sleep',sniff:'eat',alert:'assist',crouch:'assist',reunion:'jump',victory:'jump'};
 const PREVIEW_CLIP={walk:'walk',trot:'walk',run:'run',wander:'walk',...POSE_BASE};
 const PREVIEW_SPEED={walk:42,trot:70,run:112,wander:32};
-const speciesOf=p=>p?.species==='cat'||p?.species==='owl'||p?.species==='panda'?p.species:'fox';
+const speciesOf=p=>p?.species==='cat'||p?.species==='owl'||p?.species==='panda'||p?.species==='polar'?p.species:'fox';
 function byPriority(a,b) { return a.priority-b.priority; }
 
 // One rig per visible pet, reused by ID. Aim the budget at the player pet first.
@@ -119,8 +119,15 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
         else if(activePose==='groom')p.state='bamboo';
         else if(activePose==='stretch'||activePose==='yawn')p.state='look';
       }
+      if(species==='polar'){
+        if(social||activePose==='crouch')p.state='greet';
+        else if(activePose==='sniff')p.state='curious';
+        else if(activePose==='stretch')p.state='look';
+      }
       p.attack=!preview&&Boolean(pet.attack);
       p.testClip=preview?(PREVIEW_CLIP[preview]||'idle'):pet.testClip||null;
+      if(species==='polar'&&preview==='sniff')p.testClip='sniff';
+      if(species==='polar'&&preview==='crouch')p.testClip='shy';
       if(species==='panda'&&preview==='groom')p.testClip='eat';
       p.summon=Boolean(pet.summon)||(p.state==='victory'&&pet.actionAge<.65);p.walk=p.speed>3;
       const h=groundY?.(p.x,p.y)||0;

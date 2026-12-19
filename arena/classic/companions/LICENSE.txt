@@ -11,3 +11,6 @@ The work is provided "as is" without warranty of any kind.
 Ponchik (panda.glb and panda.webp) is an original LAST CITY Classic asset.
 Source generator, rig, and choreography: tools/classic-ponchik.py.
 No models, animations, or textures from the separate paid Vuena pack are included.
+
+Umka (polar.glb and polar.webp) is an original LAST CITY Classic asset.
+Source generator, rig and animation: tools/classic-umka.py.
