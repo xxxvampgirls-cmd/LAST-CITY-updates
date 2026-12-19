@@ -13,6 +13,11 @@ on:
       - 'arena/lobby-art/**'
       - 'tests/classic-recorded-contact*.cjs'
       - 'tests/classic-frontline-audio*.cjs'
+      - 'tests/classic-ranged-audio*'
+      - 'tests/classic-economy-audio*'
+      - 'tests/classic-bot-dodge-browser.cjs'
+      - 'tests/classic-fox-caution-browser.cjs'
+      - 'tests/classic-framebench*'
       - 'arena/audio/classic/contact/**'
   workflow_dispatch:
 permissions:
@@ -32,8 +37,6 @@ jobs:
       - run: node tests/classic-premium-browser.cjs
       - run: node --test tests/classic-lobby-maprail.cjs
       - run: node tests/classic-lobby-maprail-browser.cjs
-      - run: node --test tests/classic-lobby-dance.test.mjs
-      - run: node tests/classic-lobby-dance-browser.cjs
       - run: node --test tests/classic-recorded-contacts.cjs
       - run: node tests/classic-recorded-contact-browser.cjs
       - run: node --test tests/classic-frontline-audio.cjs
@@ -44,3 +47,35 @@ jobs:
         with:
           name: classic-screens
           path: '*.jpg'
+
+  classic-stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [audio, lobby, behavior]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright-core@1.55.1
+      - run: npx playwright-core install --with-deps chromium
+      - name: Combat and economy audio
+        if: matrix.suite == 'audio'
+        run: |
+          node --test tests/classic-ranged-audio.test.cjs tests/classic-economy-audio.cjs
+          node tests/classic-ranged-audio-browser.cjs
+          node tests/classic-economy-audio-browser.cjs
+      - name: Real lobby choreography
+        if: matrix.suite == 'lobby'
+        run: |
+          node --test tests/classic-lobby-dance.test.mjs
+          node tests/classic-lobby-dance-browser.cjs
+      - name: Companions and neutral encounters
+        if: matrix.suite == 'behavior'
+        run: |
+          node --test tests/classic-fox-party.cjs tests/classic-fox-pose.cjs tests/classic-plasma-reactor.mjs
+          node tests/classic-fox-caution-browser.cjs
+          node tests/classic-bot-dodge-browser.cjs
