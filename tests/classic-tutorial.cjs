@@ -18,3 +18,10 @@ test('dismissal is opt-in, can replay, and does not notify on every frame',()=>{
  t.emit('attack');a.equal(notifications,0);t.start();t.skip();const count=notifications;
  t.emit('move',{distance:12});t.skip();a.equal(notifications,count);a.equal(t.state.status,'dismissed');t.start();a.equal(t.state.stage,'move');
 });
+
+test('gold actually collected after the first hit is not requested twice',()=>{
+ const t=create();t.start();t.emit('gold');move(t);t.emit('attack');
+ t.emit('gold');a.equal(t.state.stage,'ability','the ability still needs to be taught');
+ t.emit('ability');a.equal(t.state.stage,'tower','already collected actual loot');
+ t.start();move(t);t.emit('attack');t.emit('ability');a.equal(t.state.stage,'gold','new match clears remembered loot');
+});

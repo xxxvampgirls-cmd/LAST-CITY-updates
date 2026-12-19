@@ -22,3 +22,16 @@
 @media (max-width:570px){#lcGuide{width:min(350px,calc(100% - 100px));top:48px}}
 #lobby #hub .lc-v2-menu .lc-guide-entry{color:#fae1aa!important;background:linear-gradient(100deg,#253440,#172631)!important;border:1px solid #ac906c!important}
 #lobby #hub .lc-v2-menu .lc-guide-entry:hover{border-color:#f1cca0!important;color:#fff1c7!important}
+
+#lobby #hub .lc-first-time .lc-guide-entry{
+ color:#fff4db!important;background:linear-gradient(125deg,#a7433e,#542b3d)!important;border-color:#f1bf8c!important
+}
+#lobby #hub .lc-first-time .lc-skip-guide{background:#24343f!important}
+#stage:has(#lcGuide:not([hidden])) #battleNotice{
+ top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);z-index:20;max-width:min(48%,365px)
+}
+#lcGuideTarget[hidden]{display:none}
+#lcGuideTarget{position:absolute;z-index:9;pointer-events:none;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:5px;min-width:0}
+#lcGuideTarget i{display:block;width:13px;height:13px;border:2px solid #f7ffcf;box-shadow:0 0 0 2px #253625,0 0 16px #18221ce0;background:#9ad4a8;transform:rotate(45deg)}
+#lcGuideTarget small{max-width:128px;padding:2px 5px;border-radius:3px;background:#142b34;color:#ffeeac;font:bold 11px/1.2 system-ui,sans-serif;text-align:center}
+#lcGuideTarget.off-field i{width:15px;height:15px;border:0;clip-path:polygon(0 0,100% 50%,0 100%,21% 50%);background:#ffedbb;transform:rotate(var(--guide-direction));filter:drop-shadow(0 0 2px #101b22)}
