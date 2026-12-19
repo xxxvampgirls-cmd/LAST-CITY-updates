@@ -10,7 +10,8 @@
   {id:'cat',name:'Пельмешек',kind:'Котёнок',text:'Любопытный непоседа. Обнюхивает тропы, играет и быстро догоняет.'},
   {id:'owl',name:'Лунь',kind:'Совёнок',text:'Тихий дозорный. Осматривается на привале и взлетает, чтобы догнать героя.'},
   {id:'panda',name:'Пончик',kind:'Панда',text:'Любит бамбук и короткий сон. Переваливается с лапы на лапу, а знакомым машет лапкой.'},
-  {id:'polar',name:'Умка',kind:'Белый медвежонок',text:'Робкий следопыт. Принюхивается к новым местам, осторожно выглядывает и при встрече застенчиво поднимает лапку.'}
+  {id:'polar',name:'Умка',kind:'Белый медвежонок',text:'Робкий следопыт. Принюхивается к новым местам, осторожно выглядывает и при встрече застенчиво поднимает лапку.'},
+  {id:'smile',name:'Улыбашка',kind:'Лесной зверёк',text:'Весело прыгает, бережёт цветок сакуры и протягивает его встретившемуся другу.'}
  ].map(Object.freeze);
  Object.freeze(entries);
  const validId=id=>Number.isInteger(id)&&id>=0&&id<10;
@@ -32,6 +33,8 @@
   if(kind==='panda'&&p.state==='greet')return 'wave';
   if(kind==='polar'&&p.state==='greet')return 'shy';
   if(kind==='polar'&&p.state==='curious')return 'sniff';
+  if(kind==='smile'&&p.state==='blossom')return 'blossom';
+  if(kind==='smile'&&p.state==='greet')return 'offer';
   if(p.state==='look')return 'idle_alt';
   if(p.state==='eat'&&kind==='owl')return 'idle_alt';
   if(['sleep','sit','eat','assist','jump'].includes(p.state))return p.state;

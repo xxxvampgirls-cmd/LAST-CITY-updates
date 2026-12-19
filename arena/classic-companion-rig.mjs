@@ -1,9 +1,9 @@
-import './classic-companion-species.js?v=umka1';
+import './classic-companion-species.js?v=smile1';
 
 // Vuena's CC0 sample supplies species-specific skins, skeletons and clips.
 // Model files stay local; the active 3D pool only loads species actually used.
-const modelFiles={cat:'cat.glb',owl:'owl.glb',panda:'panda.glb',polar:'polar.glb'};
-const fitHeight={cat:20,owl:23,panda:25,polar:25};
+const modelFiles={cat:'cat.glb',owl:'owl.glb',panda:'panda.glb',polar:'polar.glb',smile:'smile.glb'};
+const fitHeight={cat:20,owl:23,panda:25,polar:25,smile:23};
 export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
  const file=modelFiles[species];
  if(!file)throw new RangeError('Unknown companion model: '+species);
@@ -46,7 +46,7 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
     const wanted=globalThis.ClassicCompanionSpecies.clip(species,p);
     const next=clips.get(wanted)||clips.get('idle');
     const moving=!p.testClip&&(wanted==='walk'||wanted==='run'||wanted==='fly'&&p.speed>3&&!p.summon);
-    const stride=(species==='polar'?(wanted==='run'?22:15):species==='panda'?(wanted==='run'?19:13):wanted==='fly'?41:wanted==='run'?23:12)*k;
+    const stride=(species==='smile'?(wanted==='run'?18:12):species==='polar'?(wanted==='run'?22:15):species==='panda'?(wanted==='run'?19:13):wanted==='fly'?41:wanted==='run'?23:12)*k;
     const dist=Math.hypot(p.x-(lastX??p.x),p.y-(lastY??p.y));
     lastX=p.x;lastY=p.y;
     if(moving&&dist<40)phase=(phase+dist/stride)%1;
@@ -57,7 +57,7 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
      g.start(false,1,g.from,g.to);g.pause();
     }else elapsed+=dt;
     const duration=Math.max(.08,(g.to-g.from)/(g.targetedAnimations[0]?.animation.framePerSecond||30));
-    const cycle=moving?phase:['attack','jump','wave','shy'].includes(key)?Math.min(elapsed/duration,1):(elapsed/duration)%1;
+    const cycle=moving?phase:['attack','jump','wave','shy','offer'].includes(key)?Math.min(elapsed/duration,1):(elapsed/duration)%1;
     g.goToFrame(g.from+(g.to-g.from)*cycle);
     if(mix<1){
      mix=Math.min(1,mix+dt/.16);const b=mix*mix*(3-2*mix);

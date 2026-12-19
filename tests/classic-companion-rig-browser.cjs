@@ -30,11 +30,11 @@ const server=http.createServer((req,res)=>{
    const engine=new B.Engine(canvas,true,{preserveDrawingBuffer:true}),scene=new B.Scene(engine);
    const {loadCompanionRig}=await import('/classic-companion-rig.mjs');
    const {loadAnimatedFox}=await import('/fox-prototype.mjs');
-   for(const species of ['fox','cat','owl','panda','polar']){
+   for(const species of ['fox','cat','owl','panda','polar','smile']){
     let rig;
     const camera=new B.ArcRotateCamera('portrait',.33,1.34,41,new V(0,10,0),scene);
     scene.activeCamera=camera;
-    scene.clearColor=B.Color4.FromColor3(B.Color3.FromHexString({fox:'#223345',cat:'#3c2936',owl:'#1d3b41',panda:'#293b39',polar:'#283a55'}[species]));
+    scene.clearColor=B.Color4.FromColor3(B.Color3.FromHexString({fox:'#223345',cat:'#3c2936',owl:'#1d3b41',panda:'#293b39',polar:'#283a55',smile:'#433631'}[species]));
     const sky=new B.HemisphericLight('softbox',new V(.34,1,.2),scene);
     sky.intensity=1.2;sky.groundColor=new B.Color3(.42,.34,.51);
     const rim=new B.DirectionalLight('rim',new V(.7,-.34,.5),scene);rim.intensity=.42;rim.diffuse=new B.Color3(.72,.90,1);
@@ -67,6 +67,13 @@ const server=http.createServer((req,res)=>{
        if(!rig.clips.get(clip)?.targetedAnimations.length)throw Error('No skeleton track: '+clip);
       }
      }
+     if(species==='smile'){
+      treats=[];
+      for(const [i,[state,clip]] of [['blossom','blossom'],['greet','offer']].entries()){
+       model.state=state;rig.update(model,1.4+i*.3);treats.push(rig.action);
+       if(!rig.clips.get(clip)?.targetedAnimations.length)throw Error('No skeleton track: '+clip);
+      }
+     }
      out.push({species,idle,walk:walk[0],run,rise,sit,land,triangles:rig.triangles,image,treats});
     }finally{rig?.dispose();camera.dispose();sky.dispose();rim.dispose();}
    }
@@ -88,12 +95,14 @@ const server=http.createServer((req,res)=>{
    if(process.env.COMPANION_PORTRAITS)fs.writeFileSync(path.join(process.env.COMPANION_PORTRAITS,r.species+'.png'),Buffer.from(r.image.split(',')[1],'base64'));
    delete r.image;
   }
-  const [,cat,owl,panda,polar]=results.models;
+  const [,cat,owl,panda,polar,smile]=results.models;
   assert.deepEqual([cat.idle,cat.walk,cat.run,cat.sit],['idle','walk','run','sit']);
   assert.deepEqual([owl.idle,owl.walk,owl.run,owl.sit],['idle','walk','fly','sit']);
   assert.deepEqual([panda.idle,panda.walk,panda.run,panda.sit,...panda.treats],['idle','walk','run','sit','eat','wave','sleep']);
   assert.deepEqual([polar.idle,polar.walk,polar.run,polar.sit,...polar.treats],['idle','walk','run','sit','sniff','shy']);
   assert.equal(polar.rise,0);assert.ok(polar.triangles<5000,'mobile polar bear mesh budget');
+  assert.deepEqual([smile.idle,smile.walk,smile.run,smile.sit,...smile.treats],['idle','walk','run','sit','blossom','offer']);
+  assert.equal(smile.rise,0);assert.ok(smile.triangles<3500,'mobile smile mesh budget');
   assert.equal(panda.rise,0);assert.ok(panda.triangles<5000,'mobile panda mesh budget');
   assert.equal(cat.rise,0);assert.ok(owl.rise>8&&owl.land<.03);
   assert.ok([cat,owl].every(x=>x.triangles>2000&&x.triangles<3000));

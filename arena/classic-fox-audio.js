@@ -13,7 +13,8 @@ const profiles={
  owl:{summon:[294,.23,[0,.106]],alert:[241,.22,[0,.087]],play:[256,.17,[0,.092]],reunion:[281,.18,[0,.112]],victory:[367,.21,[0,.107,.212]]},
  panda:{summon:[252,.24,[0,.106]],alert:[205,.23,[0,.074]],play:[233,.17,[0,.112]],reunion:[263,.18,[0,.117]],victory:[355,.20,[0,.127,.241]],
   nibble:[244,.18,[0,.077,.163]],greet:[262,.16,[0,.127]]},
- polar:{summon:[278,.20,[0,.115]],alert:[227,.21,[0,.101]],play:[247,.15,[0,.091]],reunion:[302,.17,[0,.144]],victory:[389,.18,[0,.137,.267]]}
+ polar:{summon:[278,.20,[0,.115]],alert:[227,.21,[0,.101]],play:[247,.15,[0,.091]],reunion:[302,.17,[0,.144]],victory:[389,.18,[0,.137,.267]]},
+ smile:{summon:[234,.19,[0,.098]],alert:[176,.18,[0]],play:[247,.15,[0,.086]],reunion:[238,.16,[0,.117]],victory:[322,.18,[0,.115,.228]],greet:[229,.12,[0,.103]]}
 };
 const speciesId=k=>Object.hasOwn(profiles,k)?k:'fox';
 const entry=(species,kind)=>Object.hasOwn(species==='fox'?cues:profiles[species],kind)?(species==='fox'?cues:profiles[species])[kind]:null;
@@ -30,7 +31,7 @@ function watch(){
   if(local&&fox.state==='victory'&&old.phase!=='victory')return 'victory';
   if(local&&fox.state==='caution'&&old.phase!=='caution'&&old.phase!=='combat')return 'alert';
   if(local&&fox.pose==='reunion'&&old.pose!=='reunion')return 'reunion';
-  if(local&&species==='panda'&&greeting&&!old.greeting)return 'greet';
+  if(local&&(species==='panda'||species==='smile')&&greeting&&!old.greeting)return 'greet';
   if(local&&species==='panda'&&calm&&!fox.social&&fox.pose==='groom'&&old.pose!=='groom')return 'nibble';
   if(fox.state==='follow'&&fox.pose==='play-bow'&&old.pose!=='play-bow')return 'play';
   return null;
@@ -57,6 +58,10 @@ function renderFoley(species,kind,i,p){
     const wing=shape(u,.052)*(.98*lo+.46*(band-lo))*(.85+.14*Math.sin(tau*34*u));
     const hollow=shape(u-.032,.054)*Math.sin(tau*(416*p0*u-191*u*u))*.50;
     a+=(wing+hollow)*(1-j*.14);
+   }else if(species==='smile'){
+    const petals=shape(u,.038)*(.43*(w-band)+.57*(band-lo)+.35*lo);
+    const soft=shape(u-.012,.047)*(.40*Math.sin(tau*(285*p0*u-240*u*u))+.19*Math.sin(tau*611*p0*u));
+    a+=(petals+soft)*(1-j*.22);
    }else if(species==='polar'){
     const snow=shape(u,.037)*(.68*band+.54*(band-lo)+.22*(w-band));
     const cloth=shape(u-.022,.049)*(.64*lo+.27*(band-lo));

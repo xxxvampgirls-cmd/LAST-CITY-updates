@@ -2,7 +2,7 @@
 .lc-companion-picker h2{margin:0 0 7px;font-size:clamp(20px,3vw,29px);color:#f5e9ce}
 .lc-companion-picker>p{margin:7px 0 13px;color:#bfcccf}
 .lc-companion-picker [data-companion-picked]{font-weight:650;color:#f8d99f}
-.lc-pet-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(7px,1.8vw,15px)}
+.lc-pet-choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(7px,1.8vw,15px)}
 .lc-pet-choices button{display:flex;flex-direction:column;align-items:flex-start;min-height:100%;text-align:left;gap:3px;padding:clamp(7px,1.6vw,13px);border:1px solid #526675;border-radius:13px;color:#f4e7cf;background:linear-gradient(155deg,#263647,#101c2c);box-shadow:none}
 .lc-pet-choices button[aria-pressed=true]{border:2px solid #eac675;padding:calc(clamp(7px,1.6vw,13px) - 1px);box-shadow:inset 0 0 14px #e9b96226;color:#ffe0a6}
 .lc-pet-choices button:focus-visible{outline:2px solid #b4f3e8;outline-offset:3px}
