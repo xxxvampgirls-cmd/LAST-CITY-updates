@@ -27,10 +27,19 @@ const server=http.createServer((req,res)=>{
   const open=()=>click(page.locator('#lobby [data-page="pets"]:visible').last());
   await open();
   await click(page.locator('.lc-pet-hero [data-hero="1"]'));
-  await click(page.locator('[data-companion="cat"]'));
+  assert.deepEqual(modelRequests,[],'no new species downloads before picking one');
+  await Promise.all([
+    page.waitForRequest(r=>r.url().endsWith('/cat.glb')),
+    click(page.locator('[data-companion="cat"]'))
+  ]);
+  assert.deepEqual(modelRequests.map(u=>path.basename(u)),['cat.glb'],'the gallery only loads the cat just selected');
   assert.equal(await page.getAttribute('[data-companion="cat"]','aria-pressed'),'true');
   await click(page.locator('.lc-pet-hero [data-hero="0"]'));
-  await click(page.locator('[data-companion="owl"]'));
+  await Promise.all([
+    page.waitForRequest(r=>r.url().endsWith('/owl.glb')),
+    click(page.locator('[data-companion="owl"]'))
+  ]);
+  assert.deepEqual([...new Set(modelRequests.map(u=>path.basename(u)))],['cat.glb','owl.glb'],'owl downloads only after its explicit selection');
   assert.equal(await page.getAttribute('[data-companion="owl"]','aria-pressed'),'true');
   await page.reload({waitUntil:'domcontentloaded'});
   await open();
@@ -42,7 +51,7 @@ const server=http.createServer((req,res)=>{
    const b=x.getBoundingClientRect();return {ok:x.complete&&x.naturalWidth>0,bounds:b.right,ratio:b.width/b.height};
   }));
   assert.ok(choices.every(x=>x.ok&&x.bounds<=(config?390:1280)&&x.ratio>1.15),JSON.stringify(choices));
-  assert.ok(modelRequests.every(u=>path.basename(u)==='owl.glb'),'only the selected owl may load when returning briefly to the lobby');
+  assert.deepEqual([...new Set(modelRequests.map(u=>path.basename(u)))].sort(),['cat.glb','owl.glb'],'only explicitly selected new species load before battle');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('last-city-profile-v03')).companions),{'0':'owl','1':'cat'});
   if(process.env.COMPANION_QA)await page.screenshot({path:process.env.COMPANION_QA+'-lobby.jpg',quality:89});
   await click(page.locator('.lc-companion-picker [data-page="home"]'));
