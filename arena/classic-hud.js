@@ -295,7 +295,7 @@
       put('lcName', player.name);
       const face=el('lcFace');
       face.alt=player.name;
-      const customFace=player.spec?.name==='Тануки'?4:player.spec?.name==='Серебряный ниндзя'?5:player.spec?.name==='Хранитель леса'?6:player.spec?.name==='Кицунэ'?7:player.spec?.name==='Лавовый голем'?8:null;
+      const customFace=player.spec?.name==='Тануки'?4:player.spec?.name==='Серебряный ниндзя'?5:player.spec?.name==='Хранитель леса'?6:player.spec?.name==='Кицунэ'?7:player.spec?.name==='Лавовый голем'?8:player.spec?.name==='Энергоголем'?9:null;
       face.classList.toggle('concept',customFace==null&&player.name!==window.classicLead);
       face.src=customFace!=null?'hero-portraits/hero-'+customFace+'.webp':player.name===window.classicLead?(window.axeNinja?'classic-ninja.png':'classic-portrait.png?v=136'):window.LC_ART?.[String(selected)] || 'classic-portrait.png?v=136';
     }
