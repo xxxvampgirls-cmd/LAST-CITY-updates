@@ -20,6 +20,9 @@ rose2=mat('Mulberry embroidery','87274f',.03,.58); ivory=mat('Pale dawn ceramic'
 gold=mat('Brushed gold fittings','e7b567',.48,.32);navy=mat('Night indigo woven cloth','263448',.08,.64)
 hair=mat('Black-violet silk hair','261e33',.09,.49);steel=mat('Glazed blue steel','829ba8',.49,.34)
 blush=mat('Warm rose rouge','bd7471',0,.64);plum=mat('Plum-black lining','482840',.12,.62)
+hair_glint=mat('Violet lacquer sheen in hair','3f324f',.08,.46)
+plate=mat('Crimson lacquer armor','a73557',.12,.42); petal=mat('Pale petal lacquer','ef8ba2',.18,.38)
+iris=mat('Rosewood iris','844753',.02,.39); darktrim=mat('Black plum armor binding','34233c',.14,.47)
 ink=mat('Ink & leather','181d29',.14,.54);amber=mat('Chestnut iris','573334',0,.43)
 light=mat('Sakura bloom inlay','ff9abc',.12,.4,.12)
 verts=[];faces=[];mats=[];weights=[];smooths=[]
@@ -86,8 +89,6 @@ def torso(z):
 loft([(1.10,0,.036,.153,.121),(1.27,0,.018,.145,.107),(1.44,0,.012,.203,.141),(1.57,0,-.014,.226,.137),(1.68,0,.006,.213,.111),(1.731,0,.004,.086,.081)],torso,rose2,18,True)
 loft([(1.097,0,.018,.171,.14),(1.143,0,.012,.192,.15),(1.238,0,.010,.169,.139),(1.259,0,.013,.156,.126)],'Hips',rose,16,False,lambda j,i:gold if j!=1 else (ivory if i in [10,11] else rose2))
 for s,k in ((-1,'L'),(1,'R')):
- panel([(s*.055,-.130,1.69),(s*.158,-.135,1.642),(-s*.075,-.187,1.344),(-s*.121,-.142,1.344),(s*.058,-.140,1.588)],(0,-.025,.004),'Chest',ivory,gold)
- panel([(s*.194,-.11,1.59),(s*.213,-.131,1.478),(s*.105,-.185,1.324),(s*.054,-.177,1.348)],(0,-.033,0),'Chest',rose,gold)
  # Five folds in each skirt half are continuous fabric with actual root attachment.
  rows=[]
  for j in range(6):
@@ -106,48 +107,81 @@ for s,k in ((-1,'L'),(1,'R')):
    ids=[cloth(v) for v in p];poly(ids if s==1 else ids[::-1],gold if j==4 else rose if i%3 else rose2,True)
  for i in range(11):
   rod(rows[5][i],rows[5][i+1],.008,.008,'Skirt.'+k,ivory,6)
- # Petal-shaped ceramic shoulder armor with sleeve beneath, asymmetric shoulder charm.
- for j in range(3):
-  x=s*(.195+j*.035);z=1.683-j*.067
-  panel([(x-s*.041,-.127,z),(x+s*.111,-.105,z+.035),(x+s*.168,.012,z-.029),(x+s*.127,.151,z-.035),(x+s*.013,.129,z-.092)],(0,0,-.040),'Haori.'+k,ivory if j==0 else rose,gold)
+ # Rear sleeve below the laminated shoulder guards.
  panel([(s*.195,.101,1.644),(s*.326,.091,1.588),(s*.427,.130,1.314),(s*.397,.234,1.245),(s*.28,.225,1.336)],(0,.012,0),'Haori.'+k,rose2,gold)
  # Bow and forked trailing streamers, useful gait silhouettes from back camera.
  ribbon([(s*.042,.187,1.206),(s*.278,.303,1.262),(s*.321,.350,1.184),(s*.210,.28,1.144),(s*.067,.192,1.197)],.057,'Bow',ivory,10)
  panel([(s*.16,.228,1.202),(s*.209,.257,1.225),(s*.352,.344,.896),(s*.301,.35,.835),(s*.228,.32,.890)],(0,.014,0),'Stream.'+k,rose,gold)
-bloom(0,-.153,1.184,.071,'Hips',light);bloom(0,-.206,1.452,.09,'Chest',ivory)
-# Face planes, upper neck, cheekbones, almond gaze, sculpted brows and coiffure.
-rod((0,-.013,1.684),(0,-.026,1.84),.076,.071,'Neck',skin,14,1,True)
-loft([(1.799,0,-.032,.069,.069),(1.822,0,-.054,.084,.076),(1.865,0,-.043,.114,.094),(1.936,0,-.033,.132,.103),(2.007,0,-.025,.136,.107),(2.079,0,-.022,.126,.105),(2.118,0,-.017,.09,.08),(2.137,0,-.023,.035,.036)],'Head',skin,20,True)
-ball((0,-.141,1.941),(.024,.029,.040),'Head',skin,10,5)
-ball((0,-.161,1.922),(.025,.017,.016),'Head',skin,11,5)
-ribbon([(-.037,-.137,1.875),(-.012,-.152,1.877),(.014,-.152,1.876),(.037,-.135,1.879)],.009,'Head',rose2)
-ribbon([(-.023,-.145,1.867),(0,-.157,1.865),(.024,-.146,1.868)],.007,'Head',blush)
-for s,k in ((-1,'L'),(1,'R')):
- ball((s*.128,-.018,1.932),(.023,.044,.045),'Head',skin,10,5)
- ball((s*.076,-.112,1.950),(.039,.015,.017),'Head',ink,11,5)
- ball((s*.074,-.122,1.950),(.032,.008,.011),'Head',ivory,11,5)
- ball((s*.070,-.129,1.951),(.013,.004,.012),'Head',amber,12,5)
- ball((s*.069,-.133,1.952),(.007,.002,.009),'Head',ink,9,5)
- ball((s*.072,-.135,1.957),(.003,.002,.003),'Head',ivory,7,3)
- ribbon([(s*.037,-.133,1.98),(s*.071,-.137,1.989),(s*.106,-.113,1.984)],.008,'Head',hair)
- ball((s*.107,-.104,1.909),(.026,.012,.011),'Head',blush,8,4)
- rod((s*.131,-.041,1.928),(s*.147,-.060,1.871),.008,.004,'Head',gold,6)
- ball((s*.149,-.06,1.864),(.012,.013,.018),'Head',rose,8,4)
-# Sculpted dark cap leaves eyes foremost, tucked locks individually curved.
-loft([(1.941,0,.057,.111,.071),(2.003,0,.04,.142,.142),(2.073,0,.003,.151,.136),(2.132,0,.010,.115,.100),(2.149,0,.019,.059,.047)],'Head',hair,19,True)
-for i in range(5):
- s=(i-2)/2
- ribbon([(s*.108,.052,2.100),(s*.109,-.047,2.124),(s*.075-.021,-.132,2.069),(s*.073-.018,-.141,2.028+.033*abs(s))],.038,'Head',hair,8)
-for s,k in ((-1,'L'),(1,'R')):
- ribbon([(s*.102,.041,2.083),(s*.154,-.028,2.028),(s*.141,-.062,1.930),(s*.129,-.092,1.851),(s*.163,-.064,1.813)],.036,'Head',hair,9)
- ribbon([(s*.127,.095,2.021),(s*.135,.104,1.973),(s*.127,.111,1.904)],.047,'Head',plum,9)
-ball((0,.141,2.089),(.096,.099,.086),'Head',hair,14,7)
-for i in range(4):
- x=(i-1.5)*.023
- ribbon([(x,.144,2.057),(x*1.21,.244,1.989),(x*1.25,.292,1.842),(x*.81,.298,1.757)],.036,'Plait',hair,8)
- ribbon([(x*.81,.298,1.757),(x,.334,1.667),(x*.8,.346,1.614),(x*1.31,.36,1.57)],.027,'PlaitTip',plum,7)
-rod((-.057,.143,2.062),(.066,.166,2.083),.017,.017,'Head',gold,8)
-bloom(.133,-.045,2.078,.058,'Head',light);bloom(.177,.010,2.096,.031,'Head',ivory)
+bloom(0,-.169,1.184,.058,'Hips',light)
+# The shrine guard has the compact, large-eyed proportions of the Classic
+# roster. Facial layers are placed in front of the actual curved cheeks.
+rod((0,-.013,1.684),(0,-.026,1.849),.079,.087,'Neck',skin,16,1,True)
+loft([(1.795,0,-.057,.066,.074),(1.819,0,-.074,.102,.100),
+ (1.858,0,-.062,.144,.121),(1.919,0,-.046,.170,.143),
+ (1.982,0,-.030,.176,.149),(2.046,0,-.025,.165,.139),
+ (2.104,0,-.011,.137,.117),(2.147,0,.005,.081,.078),
+ (2.169,0,.008,.019,.021)],'Head',skin,24,True)
+ball((0,-.192,1.913),(.020,.024,.027),'Head',skin,10,5)
+ribbon([(-.031,-.187,1.866),(-.014,-.198,1.864),(.009,-.199,1.864),(.034,-.186,1.870)],.006,'Head',rose2,6)
+ribbon([(-.018,-.196,1.859),(.002,-.199,1.855),(.021,-.193,1.860)],.004,'Head',blush,6)
+for q in (-1,1):
+ ball((q*.170,-.017,1.921),(.027,.041,.045),'Head',skin,10,5)
+ # A layered optical shape: lash frame, sclera, colored iris, pupil and catchlight.
+ ball((q*.090,-.159,1.967),(.064,.021,.030),'Head',ink,12,5)
+ ball((q*.089,-.175,1.962),(.055,.014,.023),'Head',ivory,12,5)
+ ball((q*.080,-.188,1.963),(.025,.008,.021),'Head',iris,12,5)
+ ball((q*.078,-.194,1.963),(.012,.004,.017),'Head',ink,9,4)
+ ball((q*.085,-.199,1.973),(.008,.003,.006),'Head',ivory,7,3)
+ ribbon([(q*.041,-.170,2.006),(q*.080,-.177,2.020),(q*.112,-.163,2.022),(q*.137,-.146,2.012)],.009,'Head',hair,6)
+ ball((q*.128,-.142,1.916),(.027,.014,.010),'Head',blush,8,4)
+ rod((q*.171,-.039,1.927),(q*.184,-.063,1.860),.007,.006,'Head',gold,6)
+ panel([(q*.183,-.072,1.875),(q*.198,-.072,1.857),(q*.183,-.076,1.823),(q*.170,-.072,1.853)],(0,.011,0),'Head',petal,gold)
+# Asymmetric sweep, violet surface locks, lacquer pin and articulated braid.
+loft([(1.914,0,.085,.148,.086),(1.991,0,.062,.184,.128),
+ (2.056,0,.030,.194,.160),(2.125,0,.013,.174,.144),
+ (2.179,0,.032,.127,.109),(2.196,0,.046,.052,.049)],'Head',hair,22,True)
+for i in range(6):
+ q=(i-2.5)/2.5
+ pts=[(q*.115,.056,2.164),(q*.126-.020,-.051,2.167),
+   (q*.117-.037,-.132,2.121),(q*.101-.050,-.156,2.087+.025*q)]
+ ribbon(pts,.045,'Head',hair,9)
+ ribbon([(x,y-.012,z+.026) for x,y,z in pts[1:]],.009,'Head',hair_glint,6)
+for q in (-1,1):
+ ribbon([(q*.137,.036,2.107),(q*.181,-.025,2.047),(q*.173,-.076,1.974),
+   (q*.166,-.090,1.913),(q*.146,-.104,1.864)],.047,'Head',hair,9)
+ ribbon([(q*.164,.071,2.046),(q*.175,.050,1.982),(q*.163,.049,1.927)],.026,'Head',hair_glint,8)
+ball((.020,.141,2.105),(.114,.107,.092),'Head',hair,14,6)
+for i in range(3):
+ x=(i-1)*.037
+ ribbon([(x,.161,2.065),(x*1.20,.243,1.991),(x*1.25,.298,1.846),(x*.90,.304,1.756)],.042,'Plait',hair if i!=2 else hair_glint,8)
+ ribbon([(x*.90,.304,1.756),(x,.332,1.672),(x*.80,.348,1.614),(x*1.31,.363,1.57)],.030,'PlaitTip',hair,7)
+rod((-.022,.062,2.122),(.207,-.034,2.113),.015,.012,'Head',gold,8)
+bloom(.157,-.074,2.100,.072,'Head',petal);bloom(.212,-.025,2.124,.044,'Head',ivory)
+# A dark plum armor foundation and three faceted petals give the torso a
+# clear hierarchy at match zoom. Decorative seams are backed with geometry.
+for q,k in ((-1,'L'),(1,'R')):
+ for j in range(3):
+  x=q*(.210+j*.038); z=1.700-j*.069
+  p=[(x-q*.041,-.139,z-.020),(x+q*.090,-.167,z+.023),
+     (x+q*.172,-.100,z-.015),(x+q*.165,.066,z-.068),
+     (x+q*.088,.103,z-.091),(x-q*.026,.029,z-.076)]
+  panel(p,(0,0,-.034),'Haori.'+k,darktrim,gold)
+  center=sum((V(v) for v in p),V())/6
+  top=[tuple(center+(V(v)-center)*.82+V((0,-.009,.008))) for v in p]
+  panel(top,(0,0,-.016),'Haori.'+k,ivory if j==0 else petal if j==1 else plate,gold)
+  for t in (0,1):
+   x1=x+q*(.053+.03*t);ball((x1,-.153,z-.010),(.009,.007,.009),'Haori.'+k,gold,7,3)
+ p=[(q*.024,-.181,1.562),(q*.151,-.164,1.613),(q*.205,-.157,1.522),
+    (q*.148,-.192,1.412),(q*.047,-.204,1.373)]
+ panel(p,(0,-.018,0),'Chest',plate,gold)
+ ribbon([(q*.041,-.214,1.397),(q*.134,-.213,1.432),(q*.179,-.187,1.520)],.008,'Chest',petal,6)
+ # Split short armored tassets over the long silk folds, each on the skirt rig.
+ for j in range(2):
+  z=1.124-j*.117; x=q*(.061+j*.010)
+  panel([(x,-.158-j*.021,z),(x+q*.130,-.132-j*.021,z+.014),
+         (x+q*.151,-.149-j*.030,z-.104),(x+q*.058,-.198-j*.028,z-.130),
+         (x-q*.016,-.187-j*.024,z-.076)],(0,-.013,0),'Skirt.'+k,plate if j else darktrim,gold)
+bloom(0,-.245,1.462,.053,'Chest',petal)
 # Fitted sleeves, slim gauntlets and boots (sculpted vamps, not boxes).
 for k,(n,a,b,c,d,p) in arms.items():
  s=-1 if k=='L' else 1
@@ -163,8 +197,11 @@ for k,(n,a,b,c,d,p) in legs.items():
  s=-1 if k=='L' else 1;x=c.x
  rod(a,b,.107,.069,n[0],navy,11,1.15,True)
  rod(b,c,.072,.060,n[1],navy,12,1.1,True)
- panel([(x-.054,-.100,.561),(x+.055,-.100,.557),(x+.056,-.078,.252),(x-.048,-.079,.249)],(0,-.036,0),n[1],ivory,gold)
- for j in range(3):rod((x-.058,-.116,.276+j*.064),(x+.056,-.116,.298+j*.065),.012,.012,n[1],rose,7)
+ for j in range(2):
+  z=.572-j*.159; w=.066-j*.008
+  panel([(x-w,-.116,z-.030),(x,-.145,z+.016),(x+w,-.116,z-.030),
+         (x+w*.80,-.098,z-.123),(x,-.117,z-.160),(x-w*.80,-.099,z-.125)],(0,-.021,0),n[1],ivory if j==0 else plate,gold)
+  rod((x,-.154+j*.023,z-.013),(x,-.139+j*.013,z-.103),.009,.006,n[1],petal,6)
  loft([(.011,x,-.089,.076,.143),(.048,x,-.084,.092,.157),(.097,x,-.078,.090,.145),(.136,x,-.044,.071,.108),(.186,x,.003,.062,.070)],n[2],ivory,13,True,lambda j,i:ink if j==0 else rose if i in (8,9,10) else ivory)
 # Original naginata, rigid mounted to right palm. Geometry follows hand/tip marker.
 x=.342;y=-.115
@@ -186,7 +223,7 @@ bpy.ops.object.mode_set(mode='OBJECT');rig.show_in_front=True
 # Per-corner palette keeps each authored detail; three physically different
 # shader families cap material splitting without baking a texture or using a CDN.
 palette=[m.diffuse_color[:] for m in M]
-metalFamily={gold,ivory,steel}
+metalFamily={gold,ivory,steel,petal,plate}
 glowFamily={light}
 shader=[M[mat('Fabric and skin palette','ffffff',.06,.54)],
  M[mat('Metal and glazed tile palette','ffffff',.39,.36)],
@@ -350,4 +387,4 @@ bpy.ops.wm.save_as_mainfile(filepath=str(D/'sakura.blend'),compress=True)
 bpy.ops.export_scene.gltf(filepath=str(D/'sakura.glb'),export_format='GLB',use_selection=True,
  export_animations=True,export_animation_mode='ACTIONS',export_frame_range=False,export_force_sampling=True,
  export_optimize_animation_size=True,export_keep_originals=False,export_def_bones=False)
-(D/'sakura-source.json').write_text(json.dumps({'asset':'Original Sakura • shrine duelist','version':1,'unit':'Blender meters','forwardBlender':'-Y','forwardBabylon':'+Z','bones':list(bones),'normalizationMesh':'SakuraBody','weaponMesh':'SakuraGlaive','trailSockets':['GlaiveHeel','GlaiveTip'],'clips':{k:v[0] for k,v in A.items()},'strideMeters':{k:v[0] for k,v in {'Walk_Fwd_Loop':(.76,),'Walk_Formal_Loop':(.59,),'Jog_Fwd_Loop':(1.015,),'Sprint_Loop':(1.20,)}.items()},'impact':{'Attack01':.48,'Attack02':.52,'Attack03':.58,'PetalSweep':.56,'PetalWard':.44},'provenance':'Original mesh, materials, skin and all actions; no external assets.'},indent=2))
+(D/'sakura-source.json').write_text(json.dumps({'asset':'Original Sakura • shrine duelist','version':2,'unit':'Blender meters','forwardBlender':'-Y','forwardBabylon':'+Z','bones':list(bones),'normalizationMesh':'SakuraBody','weaponMesh':'SakuraGlaive','trailSockets':['GlaiveHeel','GlaiveTip'],'clips':{k:v[0] for k,v in A.items()},'strideMeters':{k:v[0] for k,v in {'Walk_Fwd_Loop':(.76,),'Walk_Formal_Loop':(.59,),'Jog_Fwd_Loop':(1.015,),'Sprint_Loop':(1.20,)}.items()},'impact':{'Attack01':.48,'Attack02':.52,'Attack03':.58,'PetalSweep':.56,'PetalWard':.44},'provenance':'Original mesh, materials, skin and all actions; no external assets.'},indent=2))
