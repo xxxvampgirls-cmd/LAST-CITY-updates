@@ -1,6 +1,7 @@
 /* Checks the real landing page + Babylon match plus an offline peak test. */
 const assert=require('node:assert/strict'),http=require('node:http'),path=require('node:path'),fs=require('node:fs');
 const {chromium}=require('playwright-core');
+const verifyRenderMode=require('./classic-premium-settings-browser.cjs');
 const root=path.resolve(__dirname,'../arena');
 const mime={'.html':'text/html;charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.glb':'model/gltf-binary','.webp':'image/webp','.png':'image/png'};
 function testTrack(){
@@ -113,5 +114,6 @@ const server=http.createServer((req,res)=>{
    await page.close();
   }
   assert.deepEqual(issues,[]);
+  await verifyRenderMode(browser,base);
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});
