@@ -369,7 +369,15 @@ function equipNinja(B,scene,m,sk,H,rig){
    const old=bones[i].getRotationQuaternion(B.Space.WORLD);
    bones[i].setRotationQuaternion(Q.Slerp(old,grip,.52),B.Space.WORLD);
   }
-  prop.rotationQuaternion.copyFrom(Q.RotationQuaternionFromAxis(right,axis,V.Cross(right,axis)));
+  const baseRoll=Q.RotationQuaternionFromAxis(right,axis,V.Cross(right,axis));
+  // In a sprint the retarget's low grip can turn the crescent nearly flat.
+  // Roll only around the round shaft: grip spacing and authored motion stay intact.
+  const carry=rig.slashing?0:(rig.gait?.mix??0)*clamp01((.98-Math.abs(axis.y))/.26);
+  if(carry){
+   const standingRight=V.Cross(axis,V.Up()).normalize();
+   const upright=Q.RotationQuaternionFromAxis(standingRight,axis,V.Cross(standingRight,axis));
+   Q.SlerpToRef(baseRoll,upright,carry,prop.rotationQuaternion);
+  }else prop.rotationQuaternion.copyFrom(baseRoll);
   if(rig.slashing)sk.prepare(true);
   sampleEdge();
   prop.metadata={gap:Math.max(V.Distance(at(7),a),V.Distance(at(13),b))/H};
