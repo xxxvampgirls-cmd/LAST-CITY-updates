@@ -10,11 +10,13 @@ on:
       - 'tests/classic-premium-*.cjs'
       - 'tests/classic-lobby-maprail*.cjs'
       - 'tests/classic-lobby-dance*'
+      - 'tests/classic-lobby-companion-browser.cjs'
       - 'tests/classic-first-guide*'
       - 'tests/classic-lord-objective*'
       - 'arena/lobby-art/**'
       - 'tests/classic-recorded-contact*.cjs'
       - 'tests/classic-frontline-audio*.cjs'
+      - 'tests/classic-minion-readability*.cjs'
       - 'tests/classic-ranged-audio*'
       - 'tests/classic-ultimate-audio*'
       - 'tests/classic-economy-audio*'
@@ -65,7 +67,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [audio, lobby, behavior, frame-pacing]
+        suite: [audio, lobby, behavior, frame-pacing, minion-readability]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -73,6 +75,11 @@ jobs:
           node-version: 22
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
+      - name: Readable minions in mobile Sakura combat
+        if: matrix.suite == 'minion-readability'
+        run: |
+          node --test tests/classic-minion-readability.cjs
+          node tests/classic-minion-readability-browser.cjs
       - name: Combat and economy audio
         if: matrix.suite == 'audio'
         run: |
@@ -92,6 +99,7 @@ jobs:
         run: |
           node --test tests/classic-lobby-dance.test.mjs
           node tests/classic-lobby-dance-browser.cjs
+          node tests/classic-lobby-companion-browser.cjs
           node tests/classic-first-guide-browser.cjs
           node tests/classic-shop-tray-browser.cjs
           node tests/classic-lord-objective-browser.cjs

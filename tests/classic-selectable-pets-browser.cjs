@@ -42,7 +42,7 @@ const server=http.createServer((req,res)=>{
    const b=x.getBoundingClientRect();return {ok:x.complete&&x.naturalWidth>0,bounds:b.right,ratio:b.width/b.height};
   }));
   assert.ok(choices.every(x=>x.ok&&x.bounds<=(config?390:1280)&&x.ratio>1.15),JSON.stringify(choices));
-  assert.deepEqual(modelRequests,[],'do not load unused animals in the lobby');
+  assert.ok(modelRequests.every(u=>path.basename(u)==='owl.glb'),'only the selected owl may load when returning briefly to the lobby');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('last-city-profile-v03')).companions),{'0':'owl','1':'cat'});
   if(process.env.COMPANION_QA)await page.screenshot({path:process.env.COMPANION_QA+'-lobby.jpg',quality:89});
   await click(page.locator('.lc-companion-picker [data-page="home"]'));

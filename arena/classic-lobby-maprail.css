@@ -125,3 +125,26 @@
  #lobby:has(.lc-lobby-maprail)>header #soundToggle{font-size:8px!important;padding:4px 2px!important;}
  #lobby:has(.lc-lobby-maprail)>header #lobbyFull{min-width:19px;padding:3px!important;}
 }
+
+/* The pet picker action belongs to the selected hero, not the action grid. */
+#lobby .lc-lobby-maprail .lc-v2-character{
+ display:grid;grid-template-columns:minmax(0,auto) minmax(0,auto);justify-content:center;
+ align-items:end;gap:clamp(6px,2vw,18px);padding-inline:5px;pointer-events:none;z-index:3;
+}
+#lobby .lc-lobby-maprail .lc-v2-character .lc-v2-hero-name{min-width:0;text-align:left}
+#lobby .lc-lobby-maprail .lc-v2-character .lc-v2-companion{
+ display:grid!important;grid-template-columns:32px minmax(0,1fr) 9px;gap:6px;align-items:center;min-height:44px;
+ max-width:150px;margin:0;padding:4px 7px!important;pointer-events:auto;
+ text-align:left;color:#ffecd0!important;background:#171e2ce8!important;border:1px solid #b99b63!important;
+ border-radius:8px!important;box-shadow:0 2px 12px #08080c80!important;line-height:1.1;
+}
+#lobby .lc-lobby-maprail .lc-v2-companion img{width:32px;height:32px;display:block;object-fit:cover;border-radius:4px}
+#lobby .lc-lobby-maprail .lc-v2-companion small{display:block;font-size:10px;color:#e2bf83}
+#lobby .lc-lobby-maprail .lc-v2-companion b{display:block;font-size:clamp(11px,1.6vw,14px);white-space:nowrap}
+#lobby .lc-lobby-maprail .lc-v2-companion .lc-pet-arrow{font-size:18px;color:#e2bf83}
+#lobby .lc-lobby-maprail .lc-v2-companion:focus-visible{outline:2px solid #b4f3e8;outline-offset:2px}
+@media(orientation:portrait) and (max-height:660px){
+ #lobby .lc-lobby-maprail .lc-v2-links{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #lobby .lc-lobby-maprail .lc-v2-character .lc-v2-hero-name .lc-v2-role{letter-spacing:.03em;}
+ #lobby .lc-roster-v5.lc-lobby-maprail .lc-v2-scene .lc-fullbody{inset:0 0 30%!important;height:70%!important;}
+}
