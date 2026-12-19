@@ -88,12 +88,39 @@ const server=http.createServer((req,res)=>{
   }
   await roster.getByRole('button',{name:'Кицунэ',exact:true}).click();
   assert.equal(await roster.getByRole('button',{name:'Кицунэ',exact:true}).getAttribute('aria-pressed'),'true');
+  if(width===844||width===1280){
+    const kitsune=stage.locator('.lc-fullbody.model-ready canvas[data-hero-id="7"]');
+    await kitsune.waitFor({state:'visible',timeout:90000});
+    assert.equal(await kitsune.evaluate(el=>getComputedStyle(el).transform),'none','Kitsune should be shown head to feet');
+    const hammer=await kitsune.evaluate(el=>{
+      const eng=BABYLON.EngineStore.Instances.find(e=>e.getRenderingCanvas()===el);
+      const scene=eng?.scenes[0], mesh=scene?.getMeshByName('classic-weapon-nexia');
+      if(!mesh?.isEnabled())return null;
+      const width=eng.getRenderWidth(),height=eng.getRenderHeight(),identity=BABYLON.Matrix.Identity();
+      const vp=scene.activeCamera.viewport.toGlobal(width,height);
+      mesh.computeWorldMatrix(true);
+      const points=mesh.getBoundingInfo().boundingBox.vectorsWorld.map(p=>BABYLON.Vector3.Project(p,identity,scene.getTransformMatrix(),vp));
+      return {hand:mesh.parent?.name,triangles:mesh.getTotalIndices()/3,
+        inFrame:points.every(p=>p.x>=0&&p.x<=width&&p.y>=0&&p.y<=height)};
+    });
+    assert.ok(hammer?.hand==='hand1'&&hammer.triangles>=300&&hammer.inFrame,
+      'Kitsune must show the actual prism hammer on her original main hand within the 3D canvas: '+JSON.stringify(hammer));
+    await page.screenshot({path:'kitsune-lobby-'+width+'.jpg',quality:91});
+  }
   await page.reload({waitUntil:'domcontentloaded'});
   assert.equal(await rail.getByRole('button',{name:'Нео-Токио',exact:true}).getAttribute('aria-pressed'),'true');
   assert.equal(await roster.getByRole('button',{name:'Кицунэ',exact:true}).getAttribute('aria-pressed'),'true');
   if(width===844){
     await play.tap();
-    await page.waitForFunction(()=>inMatch&&idx===1&&player.spec.name==='Кицунэ'&&modernRenderer?.info().riggedHeroes===10,null,{timeout:90000});
+    await page.waitForFunction(()=>inMatch&&!assetLoading&&idx===1&&player.spec.name==='Кицунэ'&&modernRenderer?.info().riggedHeroes===10,null,{timeout:90000});
+    const face=page.locator('#lcFace');
+    await face.waitFor({state:'visible'});
+    await page.waitForFunction(()=>{const face=document.querySelector('#lcFace');return face?.complete&&face.naturalWidth>0&&new URL(face.src).pathname.endsWith('/hero-portraits/hero-7.webp');});
+    assert.ok(await page.evaluate(()=>BABYLON.EngineStore.Instances.flatMap(e=>e.scenes).some(scene=>{
+      const weapon=scene.getMeshByName('classic-weapon-nexia');
+      return weapon?.parent?.name==='hand1'&&weapon.isEnabled()&&weapon.getTotalIndices()>300;
+    })),'Kitsune retains her actual combat hammer in a fully loaded 5×5');
+    await page.screenshot({path:'kitsune-match-844.jpg',quality:91});
   }
   console.log(width,height,'five maps, ten heroes, no clipping, map persistence');
   await page.close();
