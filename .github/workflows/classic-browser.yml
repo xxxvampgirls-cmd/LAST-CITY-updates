@@ -13,6 +13,7 @@ on:
       - 'tests/classic-lobby-companion-browser.cjs'
       - 'tests/classic-first-guide*'
       - 'tests/classic-lord-objective*'
+      - 'tests/classic-match-recap*'
       - 'arena/lobby-art/**'
       - 'tests/classic-recorded-contact*.cjs'
       - 'tests/classic-frontline-audio*.cjs'
@@ -103,6 +104,7 @@ jobs:
           node tests/classic-first-guide-browser.cjs
           node tests/classic-shop-tray-browser.cjs
           node tests/classic-lord-objective-browser.cjs
+          node tests/classic-match-recap-browser.cjs
       - name: Companions and neutral encounters
         if: matrix.suite == 'behavior'
         run: |
