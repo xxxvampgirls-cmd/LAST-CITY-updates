@@ -14,6 +14,7 @@ if(process.env.CI){
   ['--test','tests/classic-ore-beetle-view.mjs'],
   ['tests/classic-ore-beetle-browser.cjs'],
   ['tests/classic-ninja-carry-browser.cjs'],
+  ['--test','tests/classic-lava-material.mjs'],
   ['tests/classic-melee-keep.cjs'],
   ['tests/classic-first-match.cjs']
  ];
