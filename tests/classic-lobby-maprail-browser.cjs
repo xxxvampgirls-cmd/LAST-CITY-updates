@@ -69,6 +69,13 @@ const server=http.createServer((req,res)=>{
    })), 'Silver Ninja should display the real battle blade on the original main hand');
   }
   if(width===844){
+    await roster.locator('[data-hero="6"]').click();
+    const guardian=stage.locator('.lc-fullbody.model-ready canvas[data-hero-id="6"]');
+    await guardian.waitFor({state:'visible',timeout:90000});
+    assert.ok(await page.evaluate(()=>BABYLON.EngineStore.Instances.flatMap(e=>e.scenes).some(s=>{
+      const sickle=s.getMeshByName('classic-weapon-zhnec');
+      return sickle?.parent?.name==='hand1'&&sickle.isEnabled()&&sickle.getTotalIndices()>1100;
+    })), "Forest Guardian must show his actual battle sickle in the lobby");
     await roster.locator('[data-hero="3"]').click();
     const oni=stage.locator('.lc-fullbody.model-ready canvas[data-hero-id="3"]');
     await oni.waitFor({state:'visible',timeout:90000});

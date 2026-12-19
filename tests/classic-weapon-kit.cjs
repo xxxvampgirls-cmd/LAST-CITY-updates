@@ -27,3 +27,14 @@ test('Silver Ninja wields his own moonsteel blade, preserving two-hand support',
  assert.ok(detail.length>=8,'blade tip should be modeled, not just painted');
  assert.ok(detail.some(i=>g.colors[i*4+2]-g.colors[i*4]>.15),'moonsteel bevel should have a visible blue inlay');
 });
+
+test('Forest Guardian carries the jade antler sickle with its original two-hand support',async()=>{
+ const {CLASSIC_WEAPONS,classicWeaponGeometry}=await import('../arena/classic-weapon-kit.mjs');
+ const spec=CLASSIC_WEAPONS[6],g=classicWeaponGeometry(6);
+ assert.match(spec.name,/^Хранитель леса: /);
+ assert.equal(spec.id,'zhnec');
+ assert.deepEqual(spec.secondary,[-8,0,0]);
+ const tip=Array.from({length:g.positions.length/3},(_,i)=>i).filter(i=>g.positions[3*i]>38&&g.positions[3*i+1]<0);
+ assert.ok(tip.length>=5,'blade hooks back below the shaft');
+ assert.ok(Array.from({length:g.colors.length/4},(_,i)=>i).some(i=>g.colors[i*4+1]-g.colors[i*4]>.17&&g.colors[i*4+1]-g.colors[i*4+2]>.06),'visible jade spine inlay');
+});

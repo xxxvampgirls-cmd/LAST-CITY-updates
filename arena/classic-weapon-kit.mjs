@@ -7,7 +7,7 @@ export const CLASSIC_WEAPONS=Object.freeze([
  ['voron','Ворон: перьевой резонатор','#a7b4ff',false,0],
  ['iskra','Искра: жезл светляков','#ffb35e',true,0],
  ['oni','Серебряный ниндзя: клинок лунной стали','#79c8ff',false,8],
- ['zhnec','Жнец: лунный серп','#dc936a',false,8],
+ ['zhnec','Хранитель леса: нефритовый серп','#87d98e',false,8],
  ['nexia','Нексия: призматический молот','#b08bfa',false,8],
  ['sindikat','Синдикат: парная искра','#eeb968',false,0],
  ['krayt','Крайт: посох пурпурных звёзд','#ef91c7',true,0]
@@ -96,10 +96,19 @@ export function classicWeaponGeometry(id){
   }
   break;
  case 6:
-  stem(8,27);collars([12,25]);
-  plate([[23,0],[24,5],[30,9],[37,7],[34,5],[29,4],[27,0]],0,1.1,steel,light);
-  plate([[35,5],[38,6.8],[42,3],[39,2]],0,.87,edge,tint);
-  diamond(26,2,1.18,1.6,tint);break;
+  // A dark lacquer haft, bronze vine joints and a jade-veined antler hook.
+  rod(8,26,1.30,1.43,'#394a32',8);collars([10.5,25.3]);
+  for(const z of [-1.25,1.25]){
+   plate([[12,-.5],[18,.35],[21,1.03],[21.6,.66],[18,-.12],[12,-.92]],z,.10,'#b68b50');
+   petal(24,2.4,1.9,2.3,z*.63);
+  }
+  plate([[23,-.7],[24,3.5],[27,6.7],[31,8.9],[36,9.2],[40.5,7.6],[43,4.5],[43.5,.9],[42,-2.2],[39.5,-4.4],[40.2,-.9],[39.1,2.8],[36.8,4.8],[32.9,5.5],[28.6,4],[27.4,.25]],0,1.0,'#dae2ad','#756941');
+  for(const z of [-1.03,1.03]){
+   plate([[24.4,1.9],[28.7,6],[33.5,7.65],[38.1,7],[40.7,4.8],[41.1,2.25],[39.5,4.3],[35.3,6.0],[29.2,5.0]],z,.025,tint,'#435d3c');
+   plate([[26.6,2.25],[30.1,5.1],[33.3,5.42],[36.8,4.76],[39.1,2.78],[39.5,-4.4],[41.5,-2.15],[41.4,3.14],[39,5.12],[35.5,6.12],[32.55,6.43],[28.2,4.62]],z,.035,'#fff5d8','#a59c63');
+   diamond(26.8,2.05,z*1.23,1.4,'#aac658');
+  }
+  break;
  case 7:
   stem(8,25,1.5);collars([13,22]);rect(22,33,0,5,0,3.4,iron);
   rect(23,32,4.5,1.3,0,4.1,steel);rect(23,32,-4.5,1.3,0,4.1,steel);
@@ -185,7 +194,7 @@ export function installClassicWeaponTrail(B,scene,weapon,owner){
  material.disableLighting=true;material.emissiveColor=color;material.backFaceCulling=false;
  material.alphaMode=B.Engine.ALPHA_ADD;material.disableDepthWrite=true;
  ribbon.material=material;ribbon.setEnabled(false);
- const tip=weapon.spec.id==='oni'?new V(44,2.65,0):new V(weapon.spec.id==='nexia'?31:36,2,0),heel=new V(weapon.spec.id==='oni'?11:16,0,0);
+ const tip=weapon.spec.id==='oni'?new V(44,2.65,0):weapon.spec.id==='zhnec'?new V(39.5,-4.4,0):new V(weapon.spec.id==='nexia'?31:36,2,0),heel=new V(weapon.spec.id==='oni'?11:16,0,0);
  let state=null,last=-1;
  const obs=scene.onBeforeRenderObservable.add(()=>{
   if(!state||state.dead||!(state.strike>0||weapon.endpoints&&state.cast)||!owner.isEnabled()||!weapon.mesh.isEnabled()){
