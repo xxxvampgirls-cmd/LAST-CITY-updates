@@ -25,6 +25,19 @@ const server=http.createServer((req,res)=>{
   await chooser.first()[touch?'tap':'click']();
   await page.locator('#lcGuideTarget').waitFor({state:'visible'});
   assert.equal(await page.locator('#lcGuideTarget').getAttribute('data-label'),'Линия');
+  // Place the real projected target under the guide card as happens at Sakura's opening.
+  const overlap=await page.evaluate(()=>{
+   const card=$('lcGuide').getBoundingClientRect(),field=$('stage').getBoundingClientRect();
+   const u=((card.left+card.right)/2-field.left)*CW/field.width;
+   const v=((card.top+card.bottom)/2-field.top)*CH/field.height;
+   guideAimAt=time+1;
+   guideAim={at:{x:(u-proj.ox)/proj.s,y:(v+23-proj.oy)/proj.s},label:'Линия'};
+   placeGuideTarget(false);
+   const m=$('lcGuideTarget').getBoundingClientRect();
+   return {visible:m.top>=card.bottom||m.bottom<=card.top||m.left>=card.right||m.right<=card.left,
+    arrow:$('lcGuideTarget').classList.contains('off-field')};
+  });
+  assert.deepEqual(overlap,{visible:true,arrow:true});
   if(touch){
    const c=await page.context().newCDPSession(page),r=await page.locator('#stick').boundingBox(),x=r.x+r.width/2,y=r.y+r.height/2;
    await c.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1}]});
