@@ -1,3 +1,4 @@
+import {createPoseBatches} from './classic-pose-batch.mjs?v=1';
 import {neoMode,neoPad} from './classic-neo-tokyo.mjs?v=4';
 import {reactorOn} from './classic-plasma-reactor.mjs?v=1';
 import {foundryOn} from './classic-cyberwolf-foundry.mjs?v=1';
@@ -54,7 +55,7 @@ function create(canvas,providedEngine=null){
  let terrainSource='generated',waterTex=null,waterCount=0,worldBatches=0,worldInstances=0;let materialsByColor=new Map(),objects=[],mats=[],textures=[],worldId=null,frame=0,last=0,avg=mobile?22:16.7,scale=fast?.68:mobile?.78:1,lastChange=0,cpu=0,samples=[],p95=0,p99=0,fps1low=0;
  const paint=painted?createPaintKit(B,scene):null;
  const dynamic=new B.Mesh('battle-batch',scene);dynamic.alwaysSelectAsActiveMesh=true;dynamic.isPickable=false;dynamic.material=paint?paint.material('painted-battle'):material('battle-colors','#ffffff');dynamic.useVertexColors=true;dynamic.setEnabled(false);
- let capacity=0,bufP,bufN,bufC;const poses=new Map(),activePoses=new Set();let poseBytes=0,poseCount=0,poseTriangles=0,rawTriangles=0;
+ let capacity=0,bufP,bufN,bufC;const poses=new Map();let poseBytes=0,poseCount=0,poseTriangles=0,rawTriangles=0;
  const K=B.VertexBuffer;const studio=settings.get('art')==='studio'&&B.PBRMaterial?makeStudioMaterials(B,scene):null;
  let post=null;try{if(high&&!painted&&B.DefaultRenderingPipeline){post=new B.DefaultRenderingPipeline('cinematic',false,scene,[camera]);post.fxaaEnabled=true;post.bloomEnabled=true;post.bloomThreshold=.82;post.bloomWeight=.18;post.bloomKernel=32;post.imageProcessingEnabled=true;post.imageProcessing.contrast=1.12;post.imageProcessing.exposure=1.04;post.imageProcessing.vignetteEnabled=true;post.imageProcessing.vignetteWeight=.55}}catch(e){console.warn('Post effects unavailable',e);post?.dispose();post=null}
  const atmosphere=createAtmosphere(B,scene,mobile,fast);
@@ -122,14 +123,10 @@ function create(canvas,providedEngine=null){
   else{u.active?.restart();u.previous?.restart();u.x=u.y=u.time=undefined}
  }
  if(!rigEnabled){roninGLB?.hide();return;}let roninSeen=false;let seen=new Set();rigTriangles=0;for(let h of list||[]){if(roninGLB&&h.id===1&&!customHeroes.has(1)){roninSeen=true;roninGLB.update(h,classic.height(h.x,h.y));rigTriangles+=roninGLB.triangles;continue}const custom=customHeroes.get(h.id);if(custom){customHeroUpdate(custom,h,time);rigTriangles+=custom.tri;continue}if(referenceHero&&h.player){referenceHero.update(h,time);rigTriangles+=4898;continue}let r=heroRigs.get(h.id);if(!r)continue;r.update(h,time,(x,z)=>classic.height(x,z));seen.add(h.id);rigTriangles+=r.triangles}if(!roninSeen)roninGLB?.hide();for(let [id,r] of heroRigs)if(!seen.has(id))r.hide()}
+ const updatePoseBatches=createPoseBatches(poses,(x,y)=>classic.height(x,y),extra=>poseBytes+=extra);
  function updatePoses(entries){
-  for(let p of activePoses)p.count=0;
-  poseCount=0;poseTriangles=0;const used=new Set();
-  for(let e of entries||[]){let p=poses.get(e.key);if(!p)continue;used.add(p);if(p.count*16>=p.matrices.length){let a=new Float32Array(p.matrices.length*2);a.set(p.matrices);poseBytes+=a.byteLength-p.matrices.byteLength;p.matrices=a;p.mesh.thinInstanceSetBuffer('matrix',a,16,false)}
-   let k=p.count++*16,a=p.matrices,t=e.angle||0,s=e.scale||1,c=Math.cos(t)*s,n=Math.sin(t)*s;a.fill(0,k,k+16);a[k]=c;a[k+2]=n;a[k+5]=s;a[k+8]=-n;a[k+10]=c;a[k+12]=e.x;a[k+13]=(e.z||0)+classic.height(e.x,e.y);a[k+14]=e.y;a[k+15]=1;poseCount++;poseTriangles+=p.triangles;
-  }
-  for(let p of activePoses)if(!used.has(p)){p.mesh.thinInstanceCount=0;p.mesh.setEnabled(false)}
-  activePoses.clear();for(let p of used){p.mesh.setEnabled(true);p.mesh.thinInstanceCount=p.count;p.mesh.thinInstanceBufferUpdated('matrix');activePoses.add(p)}
+  const totals=updatePoseBatches(entries);
+  poseCount=totals.count;poseTriangles=totals.triangles;
  }
  function staticRaw(data){if(!data.length)return;let count=data.length/6,P=new Float32Array(count*3),N=new Float32Array(count*3),C=new Float32Array(count*4);writeRaw(data,P,N,C);let m=new B.Mesh('static-world',scene),vd=new B.VertexData();vd.positions=P;vd.normals=N;vd.colors=C;vd.indices=Uint32Array.from({length:count},(_,i)=>i);vd.applyToMesh(m);m.material=dynamic.material;m.isPickable=false;objects.push(m)}
  function updateRaw(data){let count=data.length/6;rawTriangles=count/3;dynamic.setEnabled(count>0);if(!count)return;
