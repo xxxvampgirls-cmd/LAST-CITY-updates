@@ -12,7 +12,11 @@ test('Sakura is a compressed native skin with separate polearm and 22 native gro
  for(const name of ['GlaiveHeel','GlaiveTip','Foot.L','Foot.R'])
   assert.ok(data.nodes.some(a=>a.name===name),name);
  assert.equal(data.meshes.length,2);
+ for(const family of ['Silk and skin','Hammered steel','Lacquer and enamel'])
+  assert.ok(data.materials.some(m=>m.name.includes(family)),family);
+ const tris=data.meshes.flatMap(m=>m.primitives).reduce((t,p)=>t+data.accessors[p.indices].count/3,0);
+ assert.ok(tris<=19000,'mobile triangle ceiling');
  assert.equal(data.meshes.flatMap(m=>m.primitives).length,6);
  assert.ok(data.meshes.flatMap(m=>m.primitives).every(p=>p.attributes.JOINTS_0>=0&&p.attributes.WEIGHTS_0>=0));
- assert.ok(fs.statSync(file).size<500000);
+ assert.ok(fs.statSync(file).size<=595000);
 });

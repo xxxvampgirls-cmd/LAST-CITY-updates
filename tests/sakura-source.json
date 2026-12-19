@@ -1,6 +1,6 @@
 {
-  "asset": "Original Sakura \u2022 shrine duelist",
-  "version": 2,
+  "asset": "Sakura \u2022 Petal Guard original rebuild",
+  "version": 3,
   "unit": "Blender meters",
   "forwardBlender": "-Y",
   "forwardBabylon": "+Z",
@@ -81,5 +81,5 @@
     "PetalSweep": 0.56,
     "PetalWard": 0.44
   },
-  "provenance": "Original mesh, materials, skin and all actions; no external assets."
+  "provenance": "New original sculpt and materials. Uses the prior native Classic rig and authored animation source as a compatibility basis, with new skin weights. No external assets."
 }
