@@ -1,3 +1,4 @@
+import {DRONE_CANOPY_ASSETS,chooseDroneFocus,chooseDroneCanopy} from './classic-drone-canopy.mjs?v=1';
 import {energyQuarryOn,energyQuarryAnchors} from './classic-energy-quarry.mjs?v=1';
 import {livingCampEntrance} from './classic-living-camps.mjs?v=reactor1-quarry1';
 import {reactorOn,reactorAnchors} from './classic-plasma-reactor.mjs?v=1';
@@ -315,6 +316,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
   const library=new Map(),failures=new Set(),pending=new Map();
   let valley=null,objects=[],materials=[],textures=[],batches=[],water=null,foam=null,disposed=false;
   let lastHX=NaN,lastHY=NaN;
+  let droneCanopies=new Map(),lastDroneX=null,lastDroneY=null,droneCanopyFaded=0;
   let source='painted',worldInstances=0,lastX=NaN,lastY=NaN,lastWidth=NaN,lastHeight=NaN,lastCa=NaN,lastSa=NaN,lastPitch=NaN,lastWind=-1;
   const color=h=>B.Color3.FromHexString(h);
   const rgb=(r,g,b)=>new B.Color3(r,g,b);
@@ -602,6 +604,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         const angle=a.angle,co=Math.cos(angle),si=Math.sin(angle);
         const centerX=info.cx*sx,centerZ=info.cz*sz;
         const ground=a.base??valley.land(a.x,a.y);
+        a.renderHeight=info.h*sy;a.renderRadius=info.span*Math.max(sx,sz)*.5;a.renderGround=ground;
         a.matrix=[sx*co,0,-sx*si,0, 0,sy,0,0, sz*si,0,sz*co,0,
           a.x-centerX*co-centerZ*si,ground-info.minY*sy-(a.base==null?.45:0),a.y+centerX*si-centerZ*co,1];
       }
@@ -616,6 +619,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     for(const m of materials)m.dispose();
     for(const t of textures)t.dispose();
     objects=[];materials=[];textures=[];batches=[];water=null;foam=null;
+    droneCanopies.clear();lastDroneX=lastDroneY=null;droneCanopyFaded=0;
     valley=null;worldInstances=0;lastX=lastY=lastWidth=NaN;lastWind=-1;
   }
   function setup(w){
@@ -627,6 +631,13 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     valley=makeValley(w,mobile||fast||(p.get('battleground')!=='off'&&window.classicHUD?.quality==='Low'),p.get('battleground')||'full');
     const layout=layoutWorld(w,valley,library,p);
     makeLand(w,layout);makeRidges();makeRiver();makeBattlegroundBridges();populate(layout);
+    if(w.index===0&&valley.battleground&&p.get('droneReadability')!=='off'){
+      const leaves=batches.filter(b=>b.ghost&&DRONE_CANOPY_ASSETS.has(b.key)).flatMap(b=>b.items);
+      for(const z of w.camps??[])if(z.species==='hunterdrone'&&z.kind==='camp'){
+        const h=z.home||z;
+        droneCanopies.set(z,leaves.filter(a=>(a.x-h.x)**2+(a.y-h.y)**2<225**2));
+      }
+    }
     if(w.rocks.some(o=>o.zone)){
       w.groves=layout.filter(a=>a.asset==='sakura'||a.asset==='bamboo')
         .map(a=>({x:a.x,z:a.y,y:valley.land(a.x,a.y),height:a.height,pink:a.asset==='sakura',seed:a.seed}));
@@ -640,10 +651,15 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     if(foam)foam.vOffset=-t*.85;
     const width=v.cw/v.scale,height=v.ch/v.scale,cx=v.cam.x,cy=v.cam.y;
     const hx=v.player?.x||0,hy=v.player?.y||0;
-    const visible=!(Math.abs(hx-lastHX)<9&&Math.abs(hy-lastHY)<9&&Math.abs(cx-lastX)<18&&Math.abs(cy-lastY)<18&&Math.abs(width-lastWidth)<22&&Math.abs(height-lastHeight)<22&&v.ca===lastCa&&v.sa===lastSa&&v.sin===lastPitch);
+    const focus=droneCanopies.size?chooseDroneFocus(v.camps||[],v.player,v.cameraFree,v.inspectedCamp):null;
+    const fx=focus?.x??null,fy=focus?.y??null;
+    const focusMoved=(fx===null)!==(lastDroneX===null)||fx!==null&&(Math.abs(fx-lastDroneX)>=5||Math.abs(fy-lastDroneY)>=5);
+    const visible=focusMoved||!(Math.abs(hx-lastHX)<9&&Math.abs(hy-lastHY)<9&&Math.abs(cx-lastX)<18&&Math.abs(cy-lastY)<18&&Math.abs(width-lastWidth)<22&&Math.abs(height-lastHeight)<22&&v.ca===lastCa&&v.sa===lastSa&&v.sin===lastPitch);
     const tick=Math.floor(t*(mobile?12:18)),wind=tick!==lastWind&&!fast;
     if(!visible&&!wind)return;
     const s=v.sin||.65,c=v.cos||.74;
+    const screened=visible&&focus&&width<valley.S?chooseDroneCanopy(droneCanopies.get(focus)||[],focus,v,valley.land(fx,fy)):null;
+    if(visible)droneCanopyFaded=Number(Boolean(screened));
     for(const b of batches){
       if(!visible&&(!wind||!b.wind))continue;
       if(visible){
@@ -652,6 +668,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
           const x=a.x-cx,y=a.y-cy,margin=Math.max(a.r*1.6,62)+58;
           if(Math.abs(x*v.ca+y*v.sa)>width*.5+margin)continue;
           if(Math.abs((x*v.sa-y*v.ca)*s)>height*.57+margin+a.height*c)continue;
+          if(a===screened){b.faded.set(a.matrix,ghosts++*16);continue}
           if(b.ghost&&a.height>32&&width<valley.S){
             const dx=a.x-hx,dy=a.y-hy;
             const front=dy*v.ca-dx*v.sa;
@@ -687,11 +704,11 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       }
       b.mesh.thinInstanceBufferUpdated('matrix');
     }
-    if(visible){lastX=cx;lastY=cy;lastHX=hx;lastHY=hy;lastWidth=width;lastHeight=height;lastCa=v.ca;lastSa=v.sa;lastPitch=v.sin}
+    if(visible){lastX=cx;lastY=cy;lastHX=hx;lastHY=hy;lastWidth=width;lastHeight=height;lastCa=v.ca;lastSa=v.sa;lastPitch=v.sin;lastDroneX=fx;lastDroneY=fy}
     lastWind=tick;
   }
   return {prepare,setup,update,clear,height:(x,y)=>valley?.height(x,y)||0,
-    info:()=>({terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,
+    info:()=>({terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,droneCanopyFocus:lastDroneX,droneCanopyFaded,
       sceneryGLB:Object.keys(KIT).filter(key=>library.has(key)).length,sceneryPlaced:worldInstances,sceneryErrors:failures.size,
       foliageLevels:batches.filter(b=>b.lods).map(b=>b.level),sceneryVisible:batches.reduce((n,b)=>n+b.shown.length,0)}),
     dispose(){disposed=true;clear();library.clear();failures.clear()}
