@@ -763,15 +763,35 @@ function siegeEscortPoint(h,siege){
  }
  return null;
 }
+// Return to the same per-hero fountain slot when it is legal. Unconstrained
+// nearestFree can land outside the healing ring when an obstacle blocks it.
+function botHealPoint(h,base){
+ const heading=(h.team?.75:-.25)*Math.PI+(h.i%5-2)*.36,radius=heroRadius(h);
+ const point=(a,r)=>({x:base.x+r*Math.cos(a),y:base.y+r*Math.sin(a)});
+ const legal=p=>p&&free(p.x,p.y,radius);
+ const preferred=point(heading,110);
+ if(legal(preferred)){h.aiHealTarget=null;return preferred;}
+ if(legal(h.aiHealTarget))return h.aiHealTarget;
+ if(time<(h.aiHealProbe??0))return null;
+ h.aiHealProbe=time+.5;
+ let alternate=null;
+ for(const offset of [.22,-.22,.44,-.44,.66,-.66,.88,-.88,1.10,-1.10,1.32,-1.32,1.54,-1.54,1.98,-1.98,2.42,-2.42,Math.PI]){
+  for(const r of [110,113,108]){
+   const p=point(heading+offset,r);
+   if(!legal(p))continue;
+   if(direct(h,p,radius))return h.aiHealTarget=p;
+   alternate??=p;
+  }
+ }
+ return h.aiHealTarget=alternate;
+}
 function bot(h,dt){
  for(const b of bosses)if(b.warning&&D(h,b)<b.warning.radius+5){const a=Math.atan2(h.y-b.y,h.x-b.x);navigate(h,{x:b.x+Math.cos(a)*145,y:b.y+Math.sin(a)*145},150*dt);return}
  if(!h.aiHeal&&h.hp/h.max>=.29&&evadeDroneShot(h,dt))return;
  const es=combatLists().legal[1-h.team],hp=h.hp/h.max,base=bases[h.team];
  if(h.aiHeal||hp<.29){h.aiHeal=true;h.aiPlan=null;if(hp<.88){if(D(h,base)>=115){
- // Spread out inside the healing ring, outside the solid keep.
- const angle=(h.team?.75:-.25)*Math.PI+(h.i%5-2)*.36;
- navigate(h,{x:base.x+110*Math.cos(angle),y:base.y+110*Math.sin(angle)},125*dt)
- }return}h.aiHeal=false}
+ navigate(h,botHealPoint(h,base),125*dt);
+ }return}h.aiHeal=false;h.aiHealTarget=null;h.aiHealProbe=0}
  const reserve=mode==='classic'&&botSiegeDefense?.current;
  const duty=reserve?.hero===h&&reserve.siege===lordSiege&&alive(lordSiege)?lordSiege:null;
  const escortRes=mode==='classic'&&botSiegeDefense?.escort;

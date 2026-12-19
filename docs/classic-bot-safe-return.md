@@ -1,0 +1,11 @@
+# Classic: safe healing returns for bots
+
+The low-health bot already returned to a personal fountain slot. If the slot was obstructed, generic `nearestFree` could put the return goal outside the strict healing radius (115). The bot stayed wounded at a valid standstill goal and would never resume its lane.
+
+Keep the original split fountain positions when free. For a blocked slot, choose a stable walkable alternative at radius 108–113, preferring unobstructed ingress. Retry briefly if there is no legal candidate; avoid an unconstrained target outside the fountain. The generic navigator still handles the path. Healing rate, retreat and resume thresholds, foe decisions, Lord escort/interception, balance, and Evolution are unchanged.
+
+The Chromium regression `tests/classic-bot-dodge-browser.cjs` creates a small reproducible blocker on each side of all five arenas. It uses the real bot and update functions, so the bot must walk inside the actual healing zone, recover from 20% to the original 88% release threshold, and resume without illegal terrain steps. The unmodified stage fails the first fixture (continues holding at distance 128.10, with 20% HP). The corrected stage passes all ten fixtures.
+
+All 50 unmodified fountain slots were checked against current arena geometry. All remain legal, so the release does not redirect any of those stock positions. In the induced blockage regression, bots recover and resume in 3.87–4.37 simulation seconds on both teams; none takes a step into blocked terrain. The same CI stage still verifies the Drone's aimed shot and all three native Lord hit fixtures (32/38/46 damage).
+
+Deterministic stock-vs-candidate Chromium comparison: one seed (137), five arenas, both sides, 0.05 s simulation steps. Rendering and wall-clock-dependent optional foley were disabled in both test runs only; all combat, movement, and economy rules were active. All 10/10 paired matches in each build finished by base destruction. Every paired record was identical: time, score, final base HP, neutral contacts, retreat starts, and healing ticks. Match durations 333.45–3281.70 simulation seconds, median 1496.17. Lord/guardian/camp hit calls on heroes 50/145/1398, retreat starts 3606, fountain-healing ticks 193674, zero blocked-anchor ticks on stock geometry in both versions.
