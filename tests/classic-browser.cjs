@@ -6,6 +6,9 @@ if(process.env.CI){
   ['tests/classic-living-browser-regression.cjs'],
   ['--test','tests/classic-energy-golem.mjs'],
   ['tests/classic-energy-golem-browser.cjs'],
+  ['--test','tests/classic-guardian-view.mjs'],
+  ['tests/classic-guardian-browser.cjs'],
+  ['tests/classic-shop-respawn-browser.cjs'],
   ['tests/classic-melee-keep.cjs'],
   ['tests/classic-first-match.cjs']
  ];
