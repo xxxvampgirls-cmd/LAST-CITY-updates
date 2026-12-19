@@ -324,6 +324,10 @@ function equipNinja(B,scene,m,sk,H,rig){
   if(!m.isEnabled()){sampleEdge();return;}
   sk.computeAbsoluteMatrices(true);
   const r=at(7),l=at(13),shoulder=at(5),other=at(11);
+  if(scene.metadata?.classicLobbyDance){
+   const back=at(2);prop.position.set(back.x,back.y-.14*H,back.z-.19*H);
+   prop.rotationQuaternion.copyFrom(Q.FromEulerAngles(0,0,-.39));sampleEdge();return;
+  }
   const center=V.Lerp(r,l,.32);
   center.z=Math.max(center.z,(shoulder.z+other.z)*.5+.13*H);
   const axis=r.subtract(l).scale(.5).add(new V(-.05,.21,.09).scale(H)).normalize();

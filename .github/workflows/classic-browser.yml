@@ -9,6 +9,8 @@ on:
       - 'tests/classic-browser.cjs'
       - 'tests/classic-premium-*.cjs'
       - 'tests/classic-lobby-maprail*.cjs'
+      - 'tests/classic-lobby-dance*'
+      - 'arena/lobby-art/**'
       - 'tests/classic-recorded-contact*.cjs'
       - 'tests/classic-frontline-audio*.cjs'
       - 'arena/audio/classic/contact/**'
@@ -30,6 +32,8 @@ jobs:
       - run: node tests/classic-premium-browser.cjs
       - run: node --test tests/classic-lobby-maprail.cjs
       - run: node tests/classic-lobby-maprail-browser.cjs
+      - run: node --test tests/classic-lobby-dance.test.mjs
+      - run: node tests/classic-lobby-dance-browser.cjs
       - run: node --test tests/classic-recorded-contacts.cjs
       - run: node tests/classic-recorded-contact-browser.cjs
       - run: node --test tests/classic-frontline-audio.cjs

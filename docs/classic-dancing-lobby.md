@@ -1,0 +1,8 @@
+# Classic: Dancing Heroes Lobby
+
+- The five maps stay in the top rail and the ten heroes stay in the bottom rail. Each map now has an original, lightweight vector backdrop in the stage, with no new network dependencies.
+- The original menu MP3 is unchanged. The real media playhead drives an eight-count skeletal phrase for each of the ten heroes. Choosing another hero retains the playhead; the new pose joins at that count. The previous rendered frame fades once the next model is ready.
+- The animation works on the game's existing rigs, including Sakura's original glTF skeleton, and uses the neck-area pose, shoulders, elbows, hands, hips, knees and feet rather than moving the mesh as one object. The separate Kitsune axe is stowed behind the shoulders during the dance. Existing fused weapons are untouched.
+- Enable sound to see the choreography. «Настройки» has independent «Танцы героев» and «Громкость музыки» controls. Reduced-motion preferences suppress the dance and hero transition. Match audio, the original two-second fade, game art and Evolution are unchanged.
+- Grid: 109.20 BPM with a 0.389 s phase reference. An independent low-frequency onset check across the full track peaked at 109.125 BPM and approximately 0.419 s. This is approximate beat alignment, not a claim that all musical downbeats were manually marked; actual time is read from the original MP3.
+- Automated coverage: deterministic beat phrasing, ten distinct full-body profiles, desktop and touch WebGL with actual rig quaternions, original playback continuity, music volume, view settings, and map art. No physical mobile device or RTX performance certification.
