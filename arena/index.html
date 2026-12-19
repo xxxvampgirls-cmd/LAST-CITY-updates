@@ -1806,7 +1806,7 @@ $('shop').addEventListener('click',e=>{
  const status=$('shop').querySelector('[role="status"]');
  if(inventory.length>=6){status.textContent='Все шесть ячеек заняты.';return}
  if(player.gold<x.price){status.textContent='Не хватает '+(x.price-player.gold)+' ◈';return}
- player.gold-=x.price;inventory.push(x);extraAtk+=x.atk;extraHp+=x.hp;player.max+=x.hp;player.hp+=x.hp;
+ player.gold-=x.price;inventory.push(x);extraAtk+=x.atk;extraHp+=x.hp;player.max+=x.hp;if(alive(player))player.hp+=x.hp;
  syncShop();economyAudio?.play('buy');status.textContent='Куплено: '+x.name+' · '+inventory.length+'/6';say('Куплено: '+x.name);
 });
 $('shop').addEventListener('focusout',e=>{
