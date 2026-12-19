@@ -364,6 +364,7 @@ body:not(.inmatch) #lobby{position:fixed!important;inset:auto!important;top:0!im
 #lobby .lc-roster-v5.lc-lobby-maprail .lc-v2-scene .lc-fullbody{inset:0 0 16%!important;height:84%!important;overflow:hidden!important}
 #lobby .lc-roster-v5.lc-lobby-maprail .lc-fullbody .lc-model,#lobby .lc-roster-v5.lc-lobby-maprail .lc-fullbody .lc-roster-portrait{transform:scale(1.45)!important;transform-origin:50% 65%!important}
 @media (orientation:portrait){#lobby .lc-roster-v5.lc-lobby-maprail .lc-v2-scene .lc-fullbody:has(canvas[data-file='mayk.glb']).model-ready .hero-prev{top:68%!important}}
+@media (orientation:portrait) and (max-height:640px){#lobby .lc-roster-v5.lc-lobby-maprail .lc-v2-scene .lc-fullbody:has(canvas[data-file='mayk.glb']).model-ready .hero-prev{top:55%!important;left:2%!important}}
 /* The banner crop works on taller displays; short landscape needs a full figure. */
 @media(orientation:landscape) and (max-height:540px){
 #lobby .lc-roster-v5.lc-lobby-maprail .lc-fullbody .lc-model,#lobby .lc-roster-v5.lc-lobby-maprail .lc-fullbody .lc-roster-portrait{transform:scale(1.12)!important}
