@@ -21,6 +21,7 @@ on:
       - 'tests/classic-fox-audio*'
       - 'tests/classic-kitsune-grip-browser.cjs'
       - 'tests/classic-frame-bench*'
+      - 'tests/classic-pose-batch*'
       - 'arena/audio/classic/contact/**'
   workflow_dispatch:
 permissions:
@@ -92,4 +93,6 @@ jobs:
         if: matrix.suite == 'frame-pacing'
         run: |
           node --test tests/classic-frame-bench.mjs
+          node --test tests/classic-pose-batch.mjs
+          node tests/classic-pose-batch-browser.cjs
           PERF_LIGHT=1 PERF_TOUCH_ONLY=1 node tests/classic-frame-bench-browser.cjs
