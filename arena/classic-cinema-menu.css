@@ -272,7 +272,7 @@
 }
 @media(orientation:portrait) and (max-height:660px){
  #lobby:has(.lc-cinema-home[data-map-index="0"]){background-size:auto 156%,cover!important;background-position:27% bottom,33% center!important}
- #lobby .lc-cinema-home .lc-v2-character .lc-v2-companion{min-height:34px;padding:2px 5px!important;grid-template-columns:25px minmax(0,1fr) 7px;gap:3px}
+ #lobby .lc-cinema-home .lc-v2-character .lc-v2-companion{min-height:44px;padding:2px 5px!important;grid-template-columns:25px minmax(0,1fr) 7px;gap:3px}
  #lobby .lc-cinema-home .lc-v2-character .lc-v2-companion img{width:25px;height:25px}
  #lobby .lc-cinema-home .lc-v2-character .lc-v2-companion small{font-size:8px}
 }

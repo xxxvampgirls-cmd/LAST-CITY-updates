@@ -30,7 +30,10 @@ const server=http.createServer((req,res)=>{
    const homePlay=page.locator('.lc-lobby-maprail [data-action="play"]');
    assert.ok((await fullBox(shortcut)).height>=44);
    await fullBox(homePlay);
-   assert.equal(await page.locator('.lc-lobby-maprail [data-page="pets"]').count(),1);
+   // The cinematic reference adds a section tile; the named hero shortcut remains unique and accessible.
+   assert.equal(await page.locator('.lc-lobby-maprail .lc-v2-links [data-page="pets"]').count(),1);
+   assert.equal(await page.locator('.lc-lobby-maprail [data-page="pets"]').count(),2);
+   await fullBox(page.locator('.lc-lobby-maprail .lc-v2-links [data-page="pets"]'));
    assert.match(await shortcut.innerText(),/Пельмешек/);
    await page.locator('.lc-lobby-maprail [data-page="settings"]').tap();
    await page.locator('#lobbyAudio').tap();
