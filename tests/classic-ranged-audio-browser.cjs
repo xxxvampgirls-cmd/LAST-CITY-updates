@@ -47,7 +47,9 @@ const server=http.createServer((req,res)=>{
   const play=page.locator('#lobby [data-action="play"]');
   if(touch)await play.tap();else await play.click();
   await page.waitForFunction(()=>time>1&&modernRenderer?.info().riggedHeroes===10&&!$('artScene').hidden,null,{timeout:90000}).catch(async e=>{ console.error('match state',issues,await page.evaluate(()=>({simTime:typeof time==='number'?time:null,graphics:typeof want3D!=='undefined'?want3D:null,webgl:!!document.createElement('canvas').getContext('webgl2'),rigs:typeof modernRenderer==='undefined'?null:modernRenderer?.info(),assetLoading:typeof assetLoading==='undefined'?null:assetLoading,artHidden:document.getElementById('artScene')?.hidden})));throw e;});
+  // Freeze unrelated bots after the real match renders; direct combat events still run.
   const results=await page.evaluate(()=>{
+    paused=true;
     const enemy=role=>heroes.find(h=>h.team!==side&&h.spec.role===role&&alive(h));
     const originalPlay=recordedContact.play, guards=[];
     recordedContact.play=function(event,src){if(event.blocked)guards.push(src===player);return originalPlay.call(this,event,src);};
@@ -63,11 +65,11 @@ const server=http.createServer((req,res)=>{
      return {launches,sounds:rangedProbe.slice(start),queued,damage:Math.round((hp-player.hp)*10)/10};
     }
     try{return {arrow:basic(enemy('Стрелок')),miss:basic(enemy('Маг'),{miss:true}),guards};}
-    finally{recordedContact.play=originalPlay;}
+    finally{recordedContact.play=originalPlay;window.rangedAfterFirst=audioCtx.currentTime;}
   });
   assert.deepEqual(results.arrow,{launches:[170],sounds:[170,195],queued:1,damage:20});
   assert.deepEqual(results.miss,{launches:[245],sounds:[245],queued:1,damage:0});
-  await page.waitForTimeout(390);
+  await page.waitForFunction(()=>audioCtx.currentTime-window.rangedAfterFirst>.38);
   const secondary=await page.evaluate(()=>{
     const enemy=role=>heroes.find(h=>h.team!==side&&h.spec.role===role&&alive(h));
     const originalPlay=recordedContact.play, guards=[];
