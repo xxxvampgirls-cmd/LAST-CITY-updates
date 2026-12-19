@@ -81,7 +81,8 @@ const server=http.createServer((req,res)=>{
    Object.assign(z,close,{home:close,cd:0});
    const basicHp=p.hp;
    attack(z,p,24);attack(z,p,24);
-   const attacks=pendingHits.length;time+=.22;resolveHits();
+   // The preceding match tick can queue attacks by other units. Only count the two explicit requests from this guardian.
+   const attacks=pendingHits.filter(hit=>hit.a===z&&hit.b===p).length;time+=.22;resolveHits();
    const basicDamage=basicHp-p.hp;z.cd=time+20;z.phaseCd=0;
    const hp=p.hp;
    update(0);const warningAt=z.warning?.at;
