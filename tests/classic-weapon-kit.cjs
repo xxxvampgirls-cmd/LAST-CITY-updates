@@ -14,3 +14,16 @@ test('each original Classic weapon is distinct, bounded and GPU-ready',async()=>
  }
  assert.equal(new Set(meshes).size,10);
 });
+
+test('Silver Ninja wields his own moonsteel blade, preserving two-hand support',async()=>{
+ const {CLASSIC_WEAPONS,classicWeaponGeometry}=await import('../arena/classic-weapon-kit.mjs');
+ const spec=CLASSIC_WEAPONS[5],g=classicWeaponGeometry(5);
+ assert.match(spec.name,/^Серебряный ниндзя: /);
+ assert.equal(spec.id,'oni','retain the Classic actor and mesh identifier');
+ assert.deepEqual(spec.secondary,[-8,0,0]);
+ const xs=Array.from(g.positions).filter((_,i)=>i%3===0);
+ assert.ok(Math.max(...xs)>=43&&Math.min(...xs)<=-10);
+ const detail=Array.from({length:g.positions.length/3},(_,i)=>i).filter(i=>xs[i]>37);
+ assert.ok(detail.length>=8,'blade tip should be modeled, not just painted');
+ assert.ok(detail.some(i=>g.colors[i*4+2]-g.colors[i*4]>.15),'moonsteel bevel should have a visible blue inlay');
+});

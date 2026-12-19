@@ -60,6 +60,13 @@ const server=http.createServer((req,res)=>{
     const css=getComputedStyle(h);
     return h.clientHeight<=parseFloat(css.lineHeight)+parseFloat(css.paddingTop)+parseFloat(css.paddingBottom)+1;
    }),true,'long hero title should not push into the preview');
+   const ninja=stage.locator('.lc-fullbody.model-ready canvas[data-hero-id="5"]');
+   await ninja.waitFor({state:'visible',timeout:90000});
+   assert.equal(await ninja.evaluate(el=>getComputedStyle(el).transform),'none','Silver Ninja should be framed from head to feet');
+   assert.ok(await page.evaluate(()=>BABYLON.EngineStore.Instances.flatMap(e=>e.scenes).some(s=>{
+    const blade=s.getMeshByName('classic-weapon-oni');
+    return blade?.parent?.name==='hand1'&&blade.isEnabled()&&blade.getTotalIndices()>300;
+   })), 'Silver Ninja should display the real battle blade on the original main hand');
   }
   if(width===844){
     await roster.locator('[data-hero="3"]').click();
