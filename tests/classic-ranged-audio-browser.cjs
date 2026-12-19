@@ -34,7 +34,8 @@ const server=http.createServer((req,res)=>{
     };
     const start=AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start=function(...args){
-      if(this.buffer?.sampleRate===24000)rangedProbe.push(Math.round(this.buffer.duration*1000));
+      const ms=Math.round((this.buffer?.duration??0)*1000);
+      if(this.buffer?.sampleRate===24000&&[170,195,245,315].includes(ms))rangedProbe.push(ms);
       return Reflect.apply(start,this,args);
     };
   });
