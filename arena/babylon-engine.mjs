@@ -20,7 +20,7 @@ import {createCyberwolfAudio} from './classic-cyberwolf-audio.mjs?v=classic-mix1
 window.createCyberwolfAudio=createCyberwolfAudio;
 import {createCastContext,updateCastContext} from './classic-cast-context.mjs?v=living1';
 window.ClassicCastContext={createCastContext,updateCastContext};
-import {makeClassicWeapon,supportClassicGrip,installClassicWeaponTrail,classicGripOffset} from './classic-weapon-kit.mjs?v=jade-sickle1';
+import {makeClassicWeapon,supportClassicGrip,installClassicWeaponTrail,classicGripOffset,LAVA_FOCUS_MOUNT} from './classic-weapon-kit.mjs?v=jade-sickle1-lava-focus1';
 import {createFoxRenderer} from './classic-fox-render.mjs?v=smile1';
 import {bindFeet,floorContact} from './classic-feet.mjs?v=classic-motion-living1';
 import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=ninja-forged1';
@@ -95,7 +95,7 @@ function create(canvas,providedEngine=null){
  // First-pass geometry-derived humanoid skin; authored clips remain preferred.
  const customHeroes=new Map();let customAttempt=false;
  function mountCastWeapon(model,id){
-  const scaleByID={2:.53,3:.66,4:.58,5:.66,6:.58,7:.61,8:.54,9:.62};
+  const scaleByID={2:.53,3:.66,4:.58,5:.66,6:.58,7:.61,8:LAVA_FOCUS_MOUNT.scale,9:.62};
   const rig=model.rigs[0];
   if(!rig||!scaleByID[id])return null; // Keep Mayk's existing two-hand axe and legacy Ronin.
   const mesh=model.a.meshes.find(m=>m.skeleton===rig.sk),hand=rig.bones.find(b=>b.name===(id===3?'hand-1':'hand1'));

@@ -9,7 +9,7 @@ export const CLASSIC_WEAPONS=Object.freeze([
  ['oni','Серебряный ниндзя: клинок лунной стали','#79c8ff',false,8],
  ['zhnec','Хранитель леса: нефритовый серп','#87d98e',false,8],
  ['nexia','Нексия: призматический молот','#b08bfa',false,8],
- ['sindikat','Синдикат: парная искра','#eeb968',false,0],
+ ['sindikat','Лавовый голем: Печать жаровни','#ffad42',false,0],
  ['krayt','Крайт: посох пурпурных звёзд','#ef91c7',true,0]
 ].map(([id,name,accent,vertical,off])=>Object.freeze({id,name,accent,vertical,secondary:off?Object.freeze([-off,0,0]):null})));
 const steel='#c4d7df', edge='#edf7f5', iron='#465964', light='#b69762', wrap='#263540';
@@ -114,9 +114,21 @@ export function classicWeaponGeometry(id){
   rect(23,32,4.5,1.3,0,4.1,steel);rect(23,32,-4.5,1.3,0,4.1,steel);
   diamond(28,0,3.65,3.8,tint);diamond(28,0,-3.65,3.8,tint);break;
  case 8:
-  stem(8,15);rect(10,21,0,2.4,0,2.6,light);
-  for(const z of [-2.2,2.2]){plate([[18,-2],[24,-2.5],[34,-.9],[30,.8],[18,1.1]],z,.9,iron,steel);diamond(26,.2,z*1.38,2,tint)}
-  diamond(22,0,0,2.1,tint);break;
+  // The Ember Seal: four obsidian fingers cage a faceted fire crystal.
+  // A short talisman with no conventional barrel, stock, or trigger.
+  const basalt='#332739',ridge='#68524b',bronze='#ab6136',ember='#ffad42',warm='#ffe183';
+  rod(6.5,14.5,2.25,3.35,basalt,8);rod(9,10,2.67,2.80,bronze,8);
+  rod(13,14.5,3.22,3.38,'#d88b53',8);
+  for(const s of [-1,1])for(const z of [-2.7,2.7]){
+   plate([[12,s*1],[16,s*3.4],[22,s*6.8],[31,s*8.1],[37,s*5.4],[33,s*3.2],[27,s*4.7],[20,s*4.0]],z,1.22,basalt,ridge);
+   plate([[19,s*4.1],[24,s*6.1],[30,s*7.15],[36,s*5.5],[32,s*4.0],[28,s*5.62],[23,s*4.9]],z+Math.sign(z)*1.25,.06,ember,bronze);
+  }
+  const ring=[[27,6.2,0],[27,0,4.65],[27,-6.2,0],[27,0,-4.65]];
+  for(let i=0;i<4;i++){
+   const a=ring[i],b=ring[(i+1)%4],col=i%2?ember:warm;
+   tri([36.5,0,0],b,a,col);tri([17.6,0,0],a,b,i%2?'#d95539':'#f28b4b');
+  }
+  break;
  case 9:
   stem(8,23);collars([12,22]);diamond(32,0,0,4.15,tint);
   for(const s of [-1,1]){plate([[23,0],[28,s*5.9],[36,s*7],[35,s*4],[29,s*2]],0,1,iron,light);diamond(33,s*5.2,0,1.75,steel)}
@@ -128,6 +140,7 @@ export function classicWeaponGeometry(id){
 // Kitsune (nexia.glb): the mesh's closed-palm patch sits beyond hand1's pivot.
 // Socket coordinates in world units at the Classic 48-unit fitted height.
 const KITSUNE_PALM_OFFSET=Object.freeze([-1.0,-1.12,-4.08]);
+export const LAVA_FOCUS_MOUNT=Object.freeze({scale:.66,lobbyTurn:Object.freeze([0,-.50,.26])});
 export function classicGripOffset(id,rigUnit){
  return id===7&&Number.isFinite(rigUnit)&&rigUnit>0?KITSUNE_PALM_OFFSET.map(v=>v/rigUnit):null;
 }
