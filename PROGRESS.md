@@ -1,5 +1,10 @@
 # LAST CITY Classic 137 DEV
 
+## Classic · Ember Seal projectile release
+
+The Lava Golem’s ordinary 3D shot now leaves the animated crystal after a 60 ms visual windup, instead of starting at his body on the input frame. The world-space launch stays fixed during recoil. The existing 200 ms hit, damage, cooldown, audio, model and grip are untouched. [Rendered regression and limits](docs/classic-ember-release.md).
+
+
 ## Classic · Читаемость Дрона-охотника в Саду сакуры
 
 При подходе к красному лагерю и повороте камеры примерно на 81° одна перекрывающая дрона крона становится полупрозрачной. В Chromium 844×390 пройдены подходы с двух сторон, штатный ракурс, DEV-осмотр и возврат кроны после отхода и гибели. Предупреждение, снаряд, 14 урона, 40 монет и таймер 24 с сохранились. [Проверка](docs/classic-drone-canopy.md).

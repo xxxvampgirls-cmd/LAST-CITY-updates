@@ -620,7 +620,14 @@ if(g){
   await scene.whenReadyAsync();
   progress(97,'Буферы подготовлены');await tick();last=0;frame=0;samples=[];p95=p99=fps1low=0;avg=mobile?22:16.7;
  }
- return {name:'Babylon.js',mobile,legacyUnits:true,cachedUnits:true,cancelJungleLoading:()=>jungleRequest.abort(),get riggedHeroes(){return rigEnabled},get renderedFrames(){return frame},height:classic.height,disableRigs,prepare,render,heroClips,campOutline(w,z){
+ return {name:'Babylon.js',mobile,legacyUnits:true,cachedUnits:true,cancelJungleLoading:()=>jungleRequest.abort(),get riggedHeroes(){return rigEnabled},get renderedFrames(){return frame},height:classic.height,disableRigs,prepare,render,heroClips,
+ emberShotOrigin(x,z){
+  const u=customHeroes.get(8),m=u?.weapon?.mesh;
+  if(!u?.visible||!m?.isEnabled()||Math.hypot(u.root.position.x-x,u.root.position.z-z)>28)return null;
+  const tip=B.Vector3.TransformCoordinates(new B.Vector3(36.5,0,0),m.computeWorldMatrix(true));
+  if(!Number.isFinite(tip.x+tip.y+tip.z))return null;
+  return {x:tip.x,y:tip.z,z:tip.y-classic.height(tip.x,tip.z)};
+ },campOutline(w,z){
   let line=campOutlines.get(z);
   if(!line){
    const p=livingCampStyle(z),points=livingCampPerimeter(w,z),home=z.home||z,n=96,limits=new Float32Array(n);
