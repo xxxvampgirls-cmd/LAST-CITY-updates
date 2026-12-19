@@ -45,6 +45,9 @@ const server=http.createServer((req,res)=>{
    const ground=B.MeshBuilder.CreateGround('ground',{width:140,height:140},scene);
    const mat=ground.material=new B.StandardMaterial('stone',scene);mat.diffuseColor=new B.Color3(.29,.34,.32);
    const prop=scene.getTransformNodeByName('Kitsune • crescent'),u={a,rigs,root},frames={};
+   const axe=scene.getMeshByName('ninja-forged-crescent');
+   if(!prop||!axe||axe.parent!==prop)throw new Error('Forged axe must mount to the original Ninja carry anchor');
+   if(prop.getChildMeshes().length!==1)throw new Error('Ninja prop must remain a single render mesh');
    let t=0,x=0,image=null;
    function draw(key,speed,command,iterations){
     const vals=[];

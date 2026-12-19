@@ -296,7 +296,8 @@ function equipNinja(B,scene,m,sk,H,rig){
   trail.updateVerticesData('position',xyz);trail.setEnabled(history.length>1);
  }
  m.onDisposeObservable.addOnce(()=>{trail.dispose();mat.dispose()});
- const prop=new B.TransformNode('Ninja • forged crescent',scene);
+ // Stable mount ID: the carry inspector resolves this transform by name.
+ const prop=new B.TransformNode('Kitsune • crescent',scene);
  prop.parent=m;prop.scaling.setAll(H);prop.rotationQuaternion=Q.Identity();
  const forged=createNinjaForgedAxe(B,scene);forged.parent=prop;
  const bones=sk.bones,at=i=>bones[i].getAbsolutePosition();
