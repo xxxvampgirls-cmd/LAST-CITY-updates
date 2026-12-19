@@ -20,7 +20,15 @@
     <section id="lcScores" aria-label="Счёт матча">
       <span id="lcBlue"></span><time id="lcClock"></time><span id="lcRed"></span>
     </section>
-    <div id="lcStatus"><span id="lcBoss"></span><span id="lcVersion"></span></div>
+    <div id="lcStatus">
+      <button id="lcLordObjective" type="button" hidden>
+        <span class="lcLordGlyph" aria-hidden="true">◆</span>
+        <span class="lcLordText"><strong id="lcLordTitle"></strong><small id="lcLordDetail"></small></span>
+        <span class="lcLordLook" aria-hidden="true">◎</span>
+      </button>
+      <span id="lcLordAnnouncement" role="status" aria-live="polite" aria-atomic="true"></span>
+      <span id="lcVersion"></span>
+    </div>
     <div id="lcRevive" hidden></div>
   `;
   stage.append(hud);
@@ -189,6 +197,12 @@
     }
     for (const p of bosses) {
       mark(brush,p,.03,alive(p)?'#d985ff':'#192431','#f8d9f6');
+      if(p.kind==='lord'){
+        const d=.017*S;
+        brush.beginPath();brush.moveTo(p.x,p.y-d);brush.lineTo(p.x+d,p.y);
+        brush.lineTo(p.x,p.y+d);brush.lineTo(p.x-d,p.y);brush.closePath();
+        brush.fillStyle=alive(p)?'#4b1e68':'#f3b9fc';brush.fill();
+      }
       if (!alive(p)) {
         const remaining=Math.max(0,p.resp-time);
         const previous=spawnWindow.get(p);
@@ -211,6 +225,39 @@
       brush.save();brush.translate(player.x,player.y);brush.rotate(player.angle||0);
       brush.fillStyle='#102734';brush.beginPath();brush.moveTo(.032*S,0);brush.lineTo(-.021*S,-.023*S);
       brush.lineTo(-.01*S,0);brush.lineTo(-.021*S,.023*S);brush.closePath();brush.fill();brush.restore();
+    }
+  }
+  const lordObjective=el('lcLordObjective');
+  const clock=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+  function objectiveTarget(boss){
+    return !alive(boss)&&lordSiege&&alive(lordSiege)?lordSiege:boss.home||boss;
+  }
+  lordObjective.onclick=()=>{
+    if (!cameraInputAllowed()||!el('shop').hidden||!bosses[0]) return;
+    const target=objectiveTarget(bosses[0]);
+    cameraFocus={x:target.x,y:target.y};
+    cameraFree=true;
+    updateCameraMode();
+    if (overview||cameraGoal<.15) setCameraGoal(.78);
+  };
+  function updateLordObjective(boss){
+    lordObjective.hidden=!boss||over||menuOpen||exitOpen||rotateBlocked||!el('shop').hidden;
+    if(!boss||over)return;
+    const siege=!alive(boss)&&lordSiege&&alive(lordSiege), ally=siege&&lordSiege.team===side;
+    const state=alive(boss)?'available':siege?(ally?'ally':'enemy'):'waiting';
+    const wait=Math.max(0,Math.ceil(boss.resp-time));
+    const title=state==='waiting'?'Лорд через '+clock(wait):
+      state==='available'?'Лорд на арене':ally?'Союзная осада':'Вражеская осада';
+    const detail=state==='waiting'?'Осадная волна за захват':
+      state==='available'?'Захватите с союзниками':ally?'Сопровождайте по центру':'Защитите центр';
+    const action=siege?'Показать осаду на карте':'Показать логово Лорда';
+    put('lcLordTitle',title);put('lcLordDetail',detail);
+    const label=title+'. '+detail+'. '+action+'.';
+    if(lordObjective.getAttribute('aria-label')!==label)lordObjective.setAttribute('aria-label',label);
+    if(lordObjective.title!==action)lordObjective.title=action;
+    if (lordObjective.dataset.state!==state) {
+      lordObjective.dataset.state=state;
+      put('lcLordAnnouncement',state==='waiting'?'':title+'. '+detail+'.');
     }
   }
   function pan(event) {
@@ -259,8 +306,7 @@
     el('lcGold').style.textShadow=player.gold-shownGold>.4?'0 0 8px #ffe376':'';
     el('lcGold').style.color=player.gold-shownGold>.4?'#fff6b9':'';put('lcBlue',score[0]);put('lcRed',score[1]);
     put('lcClock',Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0'));
-    const boss=bosses[0];
-    put('lcBoss',alive(boss)?'Лорд на арене':'Лорд · '+Math.max(0,Math.ceil(boss.resp-time))+' с');
+    updateLordObjective(bosses[0]);
     el('lcRevive').hidden=alive(player)||over;
     if(!alive(player))put('lcRevive','Возрождение · '+Math.max(0,Math.ceil(player.resp-time))+' с');
     for (const {id,button,prop,duration,extra,label} of slots) {
