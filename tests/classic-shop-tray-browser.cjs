@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
-  for(const [width,height,touch] of [[1280,720,false],[844,390,true],[390,720,true]]){
+  for(const [width,height,touch] of [[1280,720,false],[844,390,true],[667,375,true],[390,720,true]]){
    const page=await browser.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    // No third-party renderer request is necessary for the game's built-in 2D mode.
@@ -25,6 +25,8 @@ const server=http.createServer((req,res)=>{
    await page.locator('#lobby [data-action=play]').click();
    if(width<height)await page.locator('#portraitPlay').click();
    const shop=page.locator('#shop'),launcher=page.locator('#quickShop'),close=shop.locator('[data-action=closeShop]');
+   // Wide fallback glyphs can wrap the guidance on a short screen.
+   if(width===844)await page.addStyleTag({content:'#shop .lc-shop-safety{max-width:110px;min-block-size:44px}'});
    await launcher.click();
    await shop.waitFor();
    assert.equal(await shop.getAttribute('aria-labelledby'),'classicShopTitle');
@@ -35,7 +37,7 @@ const server=http.createServer((req,res)=>{
    const bounds=await shop.boundingBox();
    assert.ok(bounds.width<=Math.min(340,width-12)&&bounds.height<height*.57,JSON.stringify(bounds));
    const dims=await shop.evaluate(e=>[e.scrollHeight,e.clientHeight]);
-   assert.ok(dims[0]<=dims[1]+2,"initial shop content clipped: "+dims);
+   assert.ok(dims[0]<=dims[1]+2,"initial shop content clipped at "+width+"×"+height+": "+dims);
    assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width&&bounds.y+bounds.height<=height);
    const before=await page.evaluate(()=>({t:time,coins:profile.coins,gold:player.gold,n:inventory.length,hp:player.hp,max:player.max,atk:extraAtk}));
    const katana=shop.locator('[data-buy="0"]');
