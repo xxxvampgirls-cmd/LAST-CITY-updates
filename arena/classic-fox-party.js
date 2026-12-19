@@ -47,11 +47,17 @@
       const k=idNumber(id), f=mix(k+seed),r=ROLE[h.role]||ROLE['Боец'];
       return {name:(h.role||'Боец')+'/'+String(id),behind:r[0]+f*12,side:(Math.abs(k)%2?1:-1)*(r[1]+f*11),curiosity:5+f*11,offset:f*TAU};
     }
+    const shielding=mode=>mode==='combat'||mode==='caution';
+    function heading(h,mode){
+      // Never use a cursor/lock for an unattended fox: only react to a visible, nearby enemy.
+      const threat=mode==='caution'?h.danger:mode==='combat'?(h.target||h.danger):null;
+      return point(threat)&&dist(h,threat)>.001?angle(h,threat):Number.isFinite(h.angle)?h.angle:0;
+    }
     function anchor(h,f,mode,t){
-      const yaw=Number.isFinite(h.angle)?h.angle:0,p=f.style;let back=p.behind,right=p.side;
-      if(mode==='combat'){
-        const at=point(h.target)?angle(h,h.target):yaw;
-        return {x:h.x-Math.cos(at)*(back*.71+12)-Math.sin(at)*right*1.21,y:h.y-Math.sin(at)*(back*.71+12)+Math.cos(at)*right*1.21};
+      const yaw=heading(h,mode),p=f.style;let back=p.behind,right=p.side;
+      if(shielding(mode)){
+        back=mode==='caution'?back+14:back*.71+12;
+        return {x:h.x-Math.cos(yaw)*back-Math.sin(yaw)*right*1.21,y:h.y-Math.sin(yaw)*back+Math.cos(yaw)*right*1.21};
       }
       const sway=Math.sin(t*.85+p.offset)*p.curiosity;
       right+=sway*(f.ownerSpeed<25?1:.28);back+=Math.sin(t*1.15+p.offset)*4;
@@ -101,7 +107,7 @@
       f.habitGoalPose=null;
       const wish=anchor(h,f,f.state,now),sameSide=clear(h,wish,h);
       if(sameSide&&!crowd(heroes,h,wish.x,wish.y,24))return wish;
-      const yaw=Number.isFinite(h.angle)?h.angle:0,p=f.style;
+      const yaw=heading(h,f.state),p=f.style;
       for(const k of [-1,.55,-.55,0]){
         const q={x:h.x-Math.cos(yaw)*Math.max(28,p.behind*.85)-Math.sin(yaw)*p.side*k,
           y:h.y-Math.sin(yaw)*Math.max(28,p.behind*.85)+Math.cos(yaw)*p.side*k};
@@ -164,8 +170,8 @@
       const winner=outcome?.winnerTeam??(typeof outcome==='number'?outcome:null);
       const terminal=winner!==null||outcome?.finished===true;
       const state=terminal?(winner===h.team&&h.alive!==false?'victory':'idle'):
-        h.alive===false?'return':h.attacking?'combat':'follow';
-      if((state==='return')!==(f.state==='return')||terminal!==f.terminal||state==='combat'&&f.state!=='combat'){
+        h.alive===false?'return':h.attacking?'combat':point(h.danger)?'caution':'follow';
+      if((state==='return')!==(f.state==='return')||terminal!==f.terminal||(shielding(state)||shielding(f.state))&&state!==f.state){
         f.nextProbe=f.nextMove=f.nextDecision=now;f.nextRoute=Math.min(f.nextRoute,now);f.path=[];f.pathCursor=0;
       }
       f.terminal=terminal;
@@ -180,7 +186,7 @@
       if(q){
         const distGoal=dist(f,f.goal||q), d=dist(f,q), threshold=f.path.length?8:10;
         if(d>threshold&&now>=f.nextMove){
-          const cruise=state==='return'?220:state==='combat'?145:Math.max(84,f.ownerSpeed*.96);
+          const cruise=state==='return'?220:shielding(state)?145:Math.max(84,f.ownerSpeed*.96);
           const max=clamp(cruise+distGoal*.60,68,318),softStop=clamp((d-threshold)/22,.10,1);
           const wish=Math.min(d-threshold,max*softStop*dt), aim=angle(f,q);
           for(const ratio of [1,.44]){
@@ -195,8 +201,9 @@
           else{f.stuck+=.12;f.nextMove=now+.11+f.style.offset*.006;f.nextProbe=now;}
         }else if(d<=threshold){
           f.stuck=0;
-          if(state==='combat'){
-            const facing=point(h.target)?angle(f,h.target):h.angle;
+          if(shielding(state)){
+            const threat=state==='caution'?h.danger:h.target||h.danger;
+            const facing=point(threat)?angle(f,threat):h.angle;
             if(Number.isFinite(facing))f.angle+=clamp(rot(f.angle,facing),-dt*8,dt*8);
           }
         }

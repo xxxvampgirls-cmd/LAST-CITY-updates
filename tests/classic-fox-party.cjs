@@ -46,3 +46,35 @@ test('cached steering bounds terrain probes when ten foxes wait behind an impass
  calls=0;step(p,r,2);
  assert(calls<4000,`too many terrain probes: ${calls}`);
 });
+
+test('a visible nearby threat prompts an unengaged fox to take cover behind its owner',()=>{
+  const h={id:1,x:150,y:150,angle:0,team:0,role:'Боец'}, enemy={id:5,x:60,y:150,angle:0,team:1};
+  const party=create();
+  const [fox]=party.update(0,[h]);
+  assert.ok(fox.x<h.x);
+  h.danger=enemy;
+  for(let i=0;i<150;i++)party.update(1/30,[h,enemy]);
+  assert.ok(fox.x>h.x+25,`fox remained on threat side: ${fox.x}`);
+  assert.equal(fox.state,'caution');
+  delete h.danger;
+  party.update(1/30,[h,enemy]);
+  assert.equal(fox.state,'follow');
+});
+
+test('a companion takes an open lateral detour around a stationary hero',()=>{
+  const h={id:1,x:170,y:150,angle:0,team:0,role:'Боец'};
+  const party=create({walkable:(x,y)=>x>0&&x<500&&y>0&&y<350});
+  const [fox]=party.update(0,[h]);
+  const origin={x:fox.x,y:fox.y};
+  h.x=290;
+  const blocker={id:2,x:origin.x+29,y:origin.y,angle:0,team:0};
+  let widest=0, clashes=0;
+  for(let i=0;i<290;i++){
+    party.update(1/30,[h,blocker]);
+    widest=Math.max(widest,Math.abs(fox.y-origin.y));
+    if(Math.hypot(fox.x-blocker.x,fox.y-blocker.y)<21-.01)clashes++;
+  }
+  assert.equal(clashes,0);
+  assert.ok(widest>21);
+  assert.ok(fox.x>h.x-65,`fox remained behind blocker: ${fox.x}`);
+});
