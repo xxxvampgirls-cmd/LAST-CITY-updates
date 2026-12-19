@@ -8,12 +8,14 @@ const server=http.createServer((req,res)=>{
 }).listen(0,'127.0.0.1');server.unref();
 const {chromium}=require('playwright-core');
 (async()=>{let b=await chromium.launch({headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader']});try{
-const cases=[['desktop',1280,720,0,false],['portrait',390,844,1,true],['landscape',844,390,3,false]];
+const cases=[['desktop',1280,720,0,false],['portrait',390,844,1,true],['landscape',844,390,3,false],['touch-fallback',844,390,1,false]];
 for(const [name,width,height,map,fail] of (process.argv.includes('--race-only')?[]:cases)){
 let p=await b.newPage({viewport:{width,height},hasTouch:name!=='desktop'}); await p.addInitScript(m=>localStorage.setItem('last-city-profile-v03',JSON.stringify({map:m})),map);
 p.on('console',m=>{if(m.type()==='error'&&m.text().includes('Asset preparation'))console.log(m.text())});
 if(process.env.CLASSIC_VENDOR_DIR){for(const file of ['babylon.js','babylonjs.loaders.min.js','jszip.min.js'])await p.route('**/'+file,r=>r.fulfill({path:path.join(process.env.CLASSIC_VENDOR_DIR,file),contentType:'text/javascript'}));}
 await p.route('**/babylon-engine.mjs*' ,async r=>{await new Promise(k=>setTimeout(k,3500));return fail?r.abort():r.continue()});
+const heroRequests=[];p.on('request',req=>heroRequests.push(req.url()));
+if(name==='touch-fallback')await p.route(/\/classic-hero-mobile\/oni\.glb(?:\?|$)/,r=>r.fulfill({status:404,body:'test: compact Oni unavailable'}));
 await p.goto('http://127.0.0.1:'+server.address().port+'/?gpu=0',{waitUntil:'domcontentloaded'});
 await p.locator('#skipIntro').click({timeout:1800}).catch(()=>{});await p.locator('button.lc-v2-play').click();const loader=p.locator('#assetLoading');await loader.waitFor({state:'visible'});
 if(await loader.getAttribute('data-arena')!==String(map))throw Error('map');
@@ -28,6 +30,14 @@ const rect=await p.locator('#assetExit').boundingBox();if(!rect||rect.height<44|
 await p.screenshot({path:'classic-loader-'+name+'.jpg'});console.log(name,'above fold',await p.locator('#assetMap').textContent(),await p.locator('#assetBar').getAttribute('aria-valuenow'));
 if(name==='landscape'){await p.locator('#assetExit').click();await loader.waitFor({state:'hidden'});await p.waitForTimeout(4000);if(!await p.locator('#lobby').isVisible()||await loader.isVisible())throw Error('exit');}
 else {await loader.waitFor({state:'hidden',timeout:90000});if(!await p.evaluate(()=>inMatch&& !assetLoading))throw Error('match not ready');console.log(name,'fallback?',await p.evaluate(()=>babylonFailed));if(await p.evaluate(()=>babylonFailed)!==fail)throw Error('wrong fallback')}
+if(name==='desktop'&&heroRequests.some(url=>url.includes('/classic-hero-mobile/')))throw Error('Desktop downloaded compact hero assets');
+if(name==='touch-fallback'){
+ const originals=heroRequests.filter(url=>/\/oni\.glb(?:\?|$)/.test(url)&&!url.includes('/classic-hero-mobile/'));
+ const compact=new Set(heroRequests.filter(url=>url.includes('/classic-hero-mobile/')));
+ const models=await p.evaluate(()=>modernRenderer?.info().customHeroAssets);
+ if(compact.size!==9||!originals.length||models!==10)throw Error('Missing mobile model or fallback: '+JSON.stringify({compact:compact.size,original:originals.length,models}));
+ console.log('Mobile: all ten original hero rigs, missing compact Oni recovered');
+}
 await p.close()
 }
 const p=await b.newPage({viewport:{width:1280,height:720}});
