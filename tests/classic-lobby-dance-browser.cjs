@@ -39,19 +39,20 @@ const server=http.createServer((req,res)=>{
      const v=lobbyViewer[0],bones=v.scene.skeletons[0].bones;
      const sample=bones.filter(b=>/^(chest|head|shoulder|hip)/i.test(b.name)).slice(0,8)
       .map(b=>(b.getTransformNode?.()||b).rotationQuaternion?.asArray());
-     return [quietAudio.menuTime(),v.dance.phase,v.dance.tracks,sample];
+     return [quietAudio.menuTime(),v.dance.phase,v.dance.tracks,sample,v.dance.seconds];
     });
     const a=await get();
     await page.waitForTimeout(170);
     const b=await get();
     assert.ok(b[0]>=a[0]&&a[0]>t,'song should continue at hero swap');
     assert.ok(a[2]>=16,'missing skeletal tracks: '+id+' '+a[2]);
-    const want=((b[0]-.389)/(60/109.20))%8;
+    const want=((b[4]-.389)/(60/109.20))%8;
     const delta=Math.abs(b[1]-want);
-    assert.ok(Math.min(delta,8-delta)<.63,'animation does not follow audio: '+id+' phase='+b[1]+' expected='+want);
+    assert.ok(Math.min(delta,8-delta)<1e-8,'phase math drift: '+id);
+    assert.ok(Math.abs(b[0]-b[4])<1.0,'last rendered frame is stale: '+id+' lag='+Math.abs(b[0]-b[4]));
     assert.notDeepEqual(a[3],b[3],'skeletal quaternion is static: '+id);
     if(process.env.DANCE_SHOTS&&[0,1].includes(id))await page.screenshot({path:process.env.DANCE_SHOTS+'/'+(touch?'touch':'desktop')+'-'+id+'.png'});
-    console.log(touch?'touch':'desktop','hero',id,a[2],'tracks');
+    console.log(touch?'touch':'desktop','hero',id,a[2],'tracks','frame clock lag',Math.round(Math.abs(b[0]-b[4])*1000)+' ms');
    }
    const t=await page.evaluate(()=>quietAudio.menuTime());
    await page.locator('.lc-map-choices [data-map="1"]').click();

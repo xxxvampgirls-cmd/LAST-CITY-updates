@@ -78,12 +78,12 @@ export function createDance(B,skeletons,id){
   const get=()=>target.rotationQuaternion?.clone()??Q.FromEulerAngles(target.rotation?.x||0,target.rotation?.y||0,target.rotation?.z||0);
   tracks.push({target,get,base:get(),keys:poses.map(frame=>Q.FromEulerAngles(...frame[key]))});
  }
- let phase=0;
- return {tracks:tracks.length,get phase(){return phase},
+ let phase=0,seconds=0;
+ return {tracks:tracks.length,get phase(){return phase},get seconds(){return seconds},
  // Read the actual animated Idle pose after stopping its animation group.
  recapture(){for(const tr of tracks)tr.base=tr.get()},
- apply(seconds,weight){
-  phase=phaseAt(seconds);const frame=Math.floor(phase),next=(frame+1)%LEN;
+ apply(songTime,weight){
+  seconds=songTime;phase=phaseAt(seconds);const frame=Math.floor(phase),next=(frame+1)%LEN;
   const t=phase-frame,s=t*t*(3-2*t);
   for(const tr of tracks){
    const delta=Q.Slerp(tr.keys[frame],tr.keys[next],s);
