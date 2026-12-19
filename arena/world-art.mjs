@@ -1,4 +1,4 @@
-import {neoCoverage,neoSite,neoTransit,neoStationSites} from './classic-neo-tokyo.mjs?v=3';
+import {neoCoverage,neoSite,neoTransit,neoStationSites,neoOuterSites} from './classic-neo-tokyo.mjs?v=4';
 // Original LAST CITY environment kit. All large props stay within the simulation's rock sites.
 import * as T from './vendor/three.module.js';
 const TAU=Math.PI*2;
@@ -128,8 +128,9 @@ export function createWorldArt(w,surface,mobile=false,neo='off'){
  at(z,'pillar',palette.dark,0,0,h*1.20,r*.15,r*.15,r*.37,t);at(z,'crystal',palette.blue,0,0,h*1.36,r*.12,r*.12,r*.19,t);if(ruined){for(let j=0;j<7;j++){let a=j*2.4;at(z,'leaf',j%2?palette.leaf:palette.leaf3,Math.cos(a)*r*.43,Math.sin(a)*r*.43,r*(.23+(j%3)*.28),r*.3,r*.22,r*.24,t+a)}}
  }
  function keep(z,k){let r=z.r,t=k*.618;at(z,'box',palette.stone,0,0,r*.12,r*1.35,r*1.25,r*.24,t);at(z,'box',palette.limestone,0,0,r*.75,r*.92,r*.86,r*1.25,t);at(z,'box',palette.edge,0,0,r*1.4,r*1.12,r*1.05,r*.15,t);for(let a of [-1,1])for(let b of [-1,1]){at(z,'pillar',palette.stone,a*r*.43,b*r*.40,r*.86,r*.32,r*.32,r*1.7,t);at(z,'cone',palette.roof,a*r*.43,b*r*.40,r*1.92,r*.40,r*.40,r*.48,t)}for(let j=-1;j<=1;j++){at(z,'box',palette.edge,j*r*.35,-r*.48,r*1.55,r*.17,r*.18,r*.22,t);at(z,'box',palette.dark,j*r*.28,-r*.44,r*.94,r*.09,2,r*.27,t)}at(z,'box',palette.dark,0,-r*.44,r*.29,r*.25,2,r*.48,t)}
+ const terminals=neo==='districts'?neoOuterSites(w):new Set();
  function neoPieces(z){
-   const {rot,scale,tone,kind}=neoSite(w,z), pieces=neoTransit(stations.has(z)?'station':kind,tone);
+   const {rot,scale,tone,kind}=neoSite(w,z), pieces=neoTransit(terminals.has(z)?'terminal':stations.has(z)?'station':kind,tone);
    const near=Math.min(...w.paths.map(path=>pathDist(z,path))),limit=Math.min(near<87?31:42,z.r);
    for(const [type,c,x,y,alt,sx,sy,sz] of pieces)neoPlace(z,type,c,x*z.r*scale,y*z.r*scale,alt*limit,sx*z.r*scale,sy*z.r*scale,sz*limit,rot);
  }

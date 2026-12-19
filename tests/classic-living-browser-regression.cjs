@@ -114,9 +114,9 @@ const server=http.createServer((req,res)=>{
     result.plasmaReactors={sites:plasma.length,crystals:reactors.size,approaches:4};
 
     reset(1);
-    const {neoMode,neoCoverage,neoPad}=await import('/classic-neo-tokyo.mjs');
+    const {neoMode,neoCoverage,neoPad,neoOuterCenters,neoOuterSites}=await import('/classic-neo-tokyo.mjs');
     const neo=worldForRender(), district=neoMode(neo,new URLSearchParams());
-    fail(district==='pilot','Neo Tokyo central district must be enabled on map one');
+    fail(district==='districts','Neo Tokyo central and outer districts must be enabled on map one');
     fail(neoCoverage(neo,{x:1000,y:1000},district)===1&&neoCoverage(neo,{x:200,y:1800},district)===0,'pilot scope');
     const goals=[...towers,...bases,...camps,...bosses];
     for(const side of [0,1]){
@@ -128,7 +128,26 @@ const server=http.createServer((req,res)=>{
      }
     }
     fail(bosses.filter(z=>neoPad(neo,z,district)).length===2,'both central platforms should receive the district palette');
-    result.neoTokyo={overview:goals.length,approachCount:goals.length*2};
+    const terminals=neoOuterSites(neo);
+    fail(terminals.size===2&&[...terminals].every(z=>!free(z.x,z.y,0)),'terminals must use existing mirrored solids');
+    for(const focus of neoOuterCenters(neo)){
+     fail(neoCoverage(neo,focus,district)===1&&neoCoverage(neo,focus,'pilot')===0,'peripheral art boundary');
+     const target=nearestFree(focus,19);
+     for(const start of [paths[1][1],paths[1].at(-2)]){
+      const end=findRoute(start,target).at(-1);
+      fail((end&&D(end,target)<32)||D(start,target)<15,'peripheral route blocked');
+     }
+    }
+    const {terrainCanvas}=await import('/terrain-canvas.mjs');
+    const prev=terrainCanvas(neo,'pilot'),next=terrainCanvas(neo,district);
+    const at=(canvas,p)=>[...canvas.getContext('2d').getImageData(
+      Math.round(p.x*canvas.width/neo.size),Math.round(p.y*canvas.height/neo.size),1,1).data].join(',');
+    fail(neoOuterCenters(neo).every(c=>at(prev,c)!==at(next,c)),'both peripheral atlas blocks must visibly change');
+    for(const p of [{x:1000,y:1000},{x:200,y:1800},{x:1700,y:1700}]){
+     fail(at(prev,p)===at(next,p),'out-of-scope atlas sample repainted');
+    }
+    prev.width=next.width=1;
+    result.neoTokyo={overview:goals.length,approachCount:goals.length*2,terminals:terminals.size,peripheralApproaches:4};
     reset(0);
 
 

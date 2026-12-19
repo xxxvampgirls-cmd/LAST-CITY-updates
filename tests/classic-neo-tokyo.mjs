@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {neoMode,neoCoverage,neoSite,neoTransit,neoStationSites,neoPad} from '../arena/classic-neo-tokyo.mjs';
 const w={size:2000,index:1},r=36,site={x:910,y:1030,r};
 test('only map 1 can choose the Neo Tokyo pilot, off or full',()=>{
- assert.equal(neoMode(w,new URLSearchParams()),'pilot');
+ assert.equal(neoMode(w,new URLSearchParams()),'districts');
  assert.equal(neoMode(w,new URLSearchParams('neo=full')),'full');
  assert.equal(neoMode(w,new URLSearchParams('neo=off')),'off');
  assert.equal(neoMode({...w,index:0},new URLSearchParams('neo=full')),'off');
@@ -43,4 +43,26 @@ test('Neo Tokyo scenery is baked into at most four bounded vertex-color batches'
    assert(p.indices.every(i=>i>=0&&i*3+2<p.positions.length));
   }
  }finally{stage.userData.dispose();plain.userData.dispose();}
+});
+
+test('districts upgrade two bounded, mirrored peripheral sectors without widening the pilot',async()=>{
+ const {neoOuterCoverage,neoOuterSites,neoOuterCenters}=await import('../arena/classic-neo-tokyo.mjs');
+ const mode=neoMode(w,new URLSearchParams()),[a,b]=neoOuterCenters(w);
+ assert.equal(mode,'districts');
+ assert.equal(neoMode(w,new URLSearchParams('neo=pilot')),'pilot');
+ assert(Math.hypot(a.x+b.x-w.size,a.y+b.y-w.size)<1e-6);
+ assert.equal(neoCoverage(w,a,'pilot'),0);
+ assert.equal(neoOuterCoverage(w,a),1);
+ assert.equal(neoOuterCoverage(w,b),1);
+ assert.equal(neoCoverage(w,a,mode),1);
+ assert.equal(neoCoverage(w,{x:200,y:1800},mode),0);
+ assert.equal(neoOuterCoverage(w,{x:1000,y:1000}),0);
+ const left={x:a.x+42,y:a.y+12,r:31},right={x:w.size-left.x,y:w.size-left.y,r:left.r};
+ assert.deepEqual([...neoOuterSites({...w,rocks:[left,right]})],[left,right]);
+ assert.equal(neoOuterSites({...w,rocks:[left]}).size,0);
+ for(const [type,c,x,y,z,sx,sy,sz] of neoTransit('terminal')){
+   assert([x,y,z,sx,sy,sz].every(Number.isFinite));
+   const extent=type==='roof'?.72:.50;
+   assert(Math.hypot(Math.abs(x)+sx*extent,Math.abs(y)+sy*extent)<.93);
+ }
 });

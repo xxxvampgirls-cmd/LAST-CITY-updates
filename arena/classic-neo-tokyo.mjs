@@ -1,14 +1,36 @@
-// Classic: central district artwork. No navigation, battle or simulation state.
+// Classic Neo Tokyo environment. No navigation, battle or simulation state.
 const TAU=2*Math.PI;
 export function neoMode(w,p){
  if(w.index!==1||p.get('neo')==='off')return 'off';
- return p.get('neo')==='full'?'full':'pilot';
+ return p.get('neo')==='full'?'full':p.get('neo')==='pilot'?'pilot':'districts';
 }
 export function neoCoverage(w,p,mode){
  if(w.index!==1||mode==='off')return 0;
  if(mode==='full')return 1;
  const d=Math.hypot(p.x-w.size/2,p.y-w.size/2);
- return Math.max(0,Math.min(1,(550-d)/140));
+ return Math.max(Math.max(0,Math.min(1,(550-d)/140)),mode==='districts'?neoOuterCoverage(w,p):0);
+}
+// Mirrored station blocks straddle the two outer portions of the mid-lane.
+const survey=w=>w.size/2000;
+export function neoOuterCenters(w){
+ const x=w.size*.265,y=w.size*.735;
+ return [{x,y},{x:y,y:x}];
+}
+export function neoOuterCoverage(w,p){
+ if(w.index!==1)return 0;
+ const d=Math.min(...neoOuterCenters(w).map(z=>Math.hypot(z.x-p.x,z.y-p.y)))/survey(w);
+ return Math.max(0,Math.min(1,(291-d)/69));
+}
+export function neoOuterSites(w){
+ const out=new Set(),[a,b]=neoOuterCenters(w),rocks=w.rocks??[];
+ const d=(z,p)=>Math.hypot(z.x-p.x,z.y-p.y);
+ const candidates=rocks.filter(z=>z.r>=22&&d(z,a)<217*survey(w)).sort((u,v)=>d(u,a)-d(v,a));
+ for(const z of candidates){
+  const mate=rocks.find(q=>q!==z&&q.r===z.r&&d(q,b)<217*survey(w)&&
+   Math.hypot(q.x+z.x-w.size,q.y+z.y-w.size)<.1);
+  if(mate){out.add(z);out.add(mate);break}
+ }
+ return out;
 }
 export const neoPad=(w,z,mode)=>neoCoverage(w,z,mode)>.31;
 export function neoStationSites(w){
@@ -34,6 +56,29 @@ export function neoTransit(kind,tone='teal'){
  part('box',C.steel,0,0,.14,1.20,1.08,.08);
  const slab=(h,w,d,c=C.roof)=>part('box',c,0,0,h,w,d,.07);
  const eaves=(h,sz,w,d)=>part('roof',roofTone,0,0,h,w,d,sz);
+ if(kind==='terminal'){
+  // Twin roof decks over a low silhouette. No outer wall or additional pillar
+  // is placed on a route; all points are within the original solid obstacle.
+  part('box','#918a87',0,0,.27,1.17,.94,.16);
+  part('box','#7a959e',0,.31,.65,1.04,.17,.65);
+  for(const u of [-.44,-.15,.15,.44]){
+   part('box','#303e52',u,-.29,.68,.074,.075,.76);
+   part('box',C.brass,u,-.285,.93,.114,.11,.10);
+   part('box',C.window,u,.215,.64,.15,.025,.35);
+  }
+  slab(1.1,1.2,1.09,roofTone);
+  eaves(1.28,.34,.96,.71);
+  part('box',C.steel,0,.11,1.51,.62,.46,.25);
+  eaves(1.67,.26,.65,.52);
+  for(const side of [-1,1]){
+   part('box',lights,side*.349,-.43,.97,.29,.07,.065);
+   part('box','#aa9b76',side*.24,-.359,.28,.22,.20,.11);
+  }
+  part('box',C.foot,0,-.438,.78,.28,.12,.23);
+  part('box',lights,0,-.512,.79,.20,.036,.095);
+  part('pillar',C.brass,0,.13,1.93,.085,.085,.24);
+  return a;
+ }
  if(kind==='station'){
   part('box','#b0a999',0,0,.25,1.20,.96,.19);
   for(const x of [-.39,.39])for(const y of [-.33,.33]){
@@ -235,4 +280,94 @@ export function paintNeoCrossing(g,w,mode){
   const mask=h.createRadialGradient(center,center,406,center,center,550);
   mask.addColorStop(0,'#fff');mask.addColorStop(1,'#fff0');h.fillStyle=mask;h.fillRect(origin,origin,span,span);}
  g.drawImage(zone,origin,origin,span,span);
+ if(mode==='districts')paintNeoOuter(g,w);
+}
+
+
+// The two small atlas overlays share the same local station stencil, rotated
+// 180 degrees. Existing roads are retraced exactly; all new signals are paint.
+function paintNeoOuter(g,w){
+ const k=survey(w),centers=neoOuterCenters(w),span=584*k,half=span/2;
+ const paths=w.paths,all=paths.concat(w.cross);
+ const yard=(h,x,y,angle,tone)=>{
+   h.save();h.translate(x,y);h.rotate(angle);
+   h.fillStyle='#2e4752';h.fillRect(-25,-18,50,36);
+   h.fillStyle='#52716c';h.fillRect(-23,-15,46,31);
+   h.fillStyle=tone;for(let i=0;i<5;i++)h.fillRect(-20+i*8.5,-12,5,22);
+   h.strokeStyle='#aab5a076';h.lineWidth=1;h.strokeRect(-25,-18,50,36);
+   h.restore();
+ };
+ function distance(x,y,arr){
+  let best=Infinity;
+  for(const road of arr)for(let j=1;j<road.length;j++){
+   const a=road[j-1],b=road[j],dx=b.x-a.x,dy=b.y-a.y;
+   const t=Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy||1)));
+   best=Math.min(best,Math.hypot(x-a.x-t*dx,y-a.y-t*dy));
+  }
+  return best;
+ }
+ for(let side=0;side<2;side++){
+  const c=centers[side],ox=c.x-half,oy=c.y-half,accent=side?'#a1888e':'#7b9a98';
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=Math.ceil(span);
+  const h=canvas.getContext('2d');h.translate(-ox,-oy);
+  h.fillStyle=side?'#6b6070':'#556979';h.fillRect(ox,oy,span,span);
+  const thermal=h.createLinearGradient(ox,oy,ox+span,oy+span);
+  thermal.addColorStop(0,'#85948241');thermal.addColorStop(1,'#273a5866');
+  h.fillStyle=thermal;h.fillRect(ox,oy,span,span);
+  const flip=side?-1:1,angle=-Math.PI/4+side*Math.PI;
+  for(let row=-4;row<=4;row++)for(let col=-4;col<=4;col++){
+   const x=c.x+flip*(row*55+col*37)*k,
+    y=c.y+flip*(-row*55+col*37)*k;
+   if(Math.hypot(x-c.x,y-c.y)>half*.91||distance(x,y,all)<90*k||
+    [...w.bases,...w.camps,...w.bosses].some(z=>Math.hypot(z.x-x,z.y-y)<94*k))continue;
+   h.save();h.translate(x,y);h.rotate(angle);h.scale(k,k);
+   h.fillStyle=(row+col)%2?'#84919062':'#93897c58';
+   h.fillRect(-35,-21,70,42);h.strokeStyle='#c0b6a354';h.lineWidth=.85;h.strokeRect(-35,-21,70,42);
+   h.strokeStyle='#253e5350';for(let q=-1;q<=1;q++){h.beginPath();h.moveTo(11*q,-20);h.lineTo(11*q,20);h.stroke()}
+   h.restore();
+  }
+  for(const z of w.bush)if(Math.hypot(z.x-c.x,z.y-c.y)<=half*.89)yard(h,z.x,z.y,angle,accent);
+  for(const z of w.rocks){
+   if(Math.hypot(z.x-c.x,z.y-c.y)>half*.91)continue;
+   h.save();h.translate(z.x,z.y);h.rotate(angle);
+   h.fillStyle='#3b4852';h.fillRect(-z.r*.94,-z.r*.76,z.r*1.88,z.r*1.52);
+   h.strokeStyle='#a6aaa073';h.lineWidth=1;h.strokeRect(-z.r*.88,-z.r*.71,z.r*1.76,z.r*1.42);h.restore();
+  }
+  h.lineJoin=h.lineCap='round';
+  const stroke=(road,width,ink)=>{
+   h.strokeStyle=ink;h.lineWidth=width*k;h.beginPath();
+   road.forEach((p,i)=>i?h.lineTo(p.x,p.y):h.moveTo(p.x,p.y));h.stroke();
+  };
+  for(const road of w.cross){stroke(road,80,'#425262');stroke(road,71,'#969487');stroke(road,59,'#7c878b')}
+  for(const road of paths){stroke(road,169,'#3c4c5a');stroke(road,155,'#a89d8c');stroke(road,135,'#777e82');stroke(road,116,'#64727c')}
+  for(const road of all){
+   const main=paths.includes(road),offset=(main?71:31)*k,otherRoads=all.filter(q=>q!==road);
+   for(let i=1;i<road.length;i++){
+    const a=road[i-1],b=road[i],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
+    h.save();h.translate(a.x,a.y);h.rotate(Math.atan2(dy,dx));
+    for(let d=26*k;d<len-22*k;d+=38*k){
+     const X=a.x+dx*d/len,Y=a.y+dy*d/len;
+     if(Math.hypot(X-c.x,Y-c.y)>half+86*k||distance(X,Y,otherRoads)<(main?87:58)*k)continue;
+     h.fillStyle='#c1b398a3';
+     for(const s of [-1,1]){
+      h.fillRect(d-4*k,s*offset-1.1*k,12*k,2.2*k);
+      h.fillStyle='#5c6a767a';h.fillRect(d+12*k,s*offset-1.1*k,8*k,2.2*k);h.fillStyle='#c1b398a3';
+     }
+    }
+    h.restore();
+   }
+  }
+  // Thin, repeated transfer-sign bars follow the midpoint lane's true slope.
+  h.save();h.translate(c.x,c.y);h.rotate(angle);h.scale(k,k);
+  h.strokeStyle='#bdbaa278';h.lineWidth=1.4;h.setLineDash([18,13]);
+  for(const d of [-36,36]){h.beginPath();h.moveTo(-115,d);h.lineTo(115,d);h.stroke()}
+  h.setLineDash([]);h.fillStyle='#485d6d';h.fillRect(-25,-16,50,32);
+  h.strokeStyle=accent;h.strokeRect(-25,-16,50,32);
+  h.fillStyle='#adb5aa';for(let i=-2;i<=2;i++)h.fillRect(i*9-3,-8,6,16);h.restore();
+  h.globalCompositeOperation='destination-in';
+  const mask=h.createRadialGradient(c.x,c.y,222*k,c.x,c.y,291*k);
+  mask.addColorStop(0,'#fff');mask.addColorStop(1,'#fff0');
+  h.fillStyle=mask;h.fillRect(ox,oy,span,span);
+  g.drawImage(canvas,ox,oy,span,span);
+ }
 }
