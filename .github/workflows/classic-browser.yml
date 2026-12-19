@@ -32,6 +32,8 @@ on:
       - 'tests/classic-shop-tray-browser.cjs'
       - 'tests/classic-kitsune-grip-browser.cjs'
       - 'tests/classic-companion-rig*'
+      - 'tests/classic-companion-social*'
+      - 'tests/classic-pet-loot*'
       - 'tests/classic-selectable-pets*'
       - 'tests/classic-frame-bench*'
       - 'tests/classic-pose-batch*'
@@ -122,6 +124,10 @@ jobs:
           KITSUNE_MATCH=1 node tests/classic-kitsune-grip-browser.cjs
           node --test tests/classic-selectable-pets.cjs
           node tests/classic-companion-rig-browser.cjs
+          node --test tests/classic-companion-social.cjs
+          node --test tests/classic-pet-loot.cjs
+          node tests/classic-pet-loot-browser.cjs
+          node tests/classic-companion-social-browser.cjs
           node tests/classic-selectable-pets-browser.cjs --touch
       - name: Foreground frame timing
         if: matrix.suite == 'frame-pacing'

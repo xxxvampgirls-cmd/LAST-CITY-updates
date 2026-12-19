@@ -46,7 +46,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
       if (!rig) return;
       rig.hide();
       slots.push({rig,species,id:undefined,active:false,seen:false,nextPose:0,
-        phase:0,pose:{},preview:{},offsetY:0,input:{x:0,y:0,angle:0,scale:1,speed:0,state:'idle',
+        phase:0,pose:{},preview:{},socialPose:{},offsetY:0,input:{x:0,y:0,angle:0,scale:1,speed:0,state:'idle',
           attack:false,summon:false,walk:false,gait:0}, animated:Boolean(rig.clips)});
     } catch (err) {
       retryAt=time+5;
@@ -104,19 +104,22 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
       slot.rig.setVariant?.(foxVariantIndex(pet.id,pet.variant));
       p.x=pet.x;p.y=pet.y;p.angle=pet.angle||0;p.scale=pet.scale||1;
       const poseAPI=globalThis.ClassicFoxPose,preview=poseAPI?.poses.includes(pet.testClip)?pet.testClip:null;
-      const activePose=preview||pet.pose;
+      const social=!preview&&pet.social,activePose=preview||social?.pose||pet.pose;
+      if(social){const delta=social.angle-p.angle;
+        p.angle+=Math.atan2(Math.sin(delta),Math.cos(delta))*social.weight;}
       if(preview!==slot.previewClip){slot.previewClip=preview;slot.previewStarted=time;}
       const ages=preview?(time-slot.previewStarted)%poseAPI.duration(preview):pet.poseAge||0;
-      p.speed=preview?(PREVIEW_SPEED[preview]||0):pet.speed||0;
+      p.speed=preview?(PREVIEW_SPEED[preview]||0):social?0:pet.speed||0;
       p.state=POSE_BASE[activePose]||(activePose==='scan'?'look':pet.state||'idle');
       if (species==='cat'&&activePose==='groom')p.state='eat';
       if (species==='cat'&&activePose==='play-bow')p.state='assist';
+      if (species==='owl'&&social)p.state='look';
       p.attack=!preview&&Boolean(pet.attack);
       p.testClip=preview?(PREVIEW_CLIP[preview]||'idle'):pet.testClip||null;
       p.summon=Boolean(pet.summon)||(p.state==='victory'&&pet.actionAge<.65);p.walk=p.speed>3;
       const h=groundY?.(p.x,p.y)||0;
-      if (pet.lead||fresh||candidates[i].priority<radius2*.31||time>=slot.nextPose) {
-        slot.nextPose=time+1/18;
+      if (pet.lead||fresh||Boolean(social)!==slot.social||candidates[i].priority<radius2*.31||time>=slot.nextPose) {
+        slot.nextPose=time+1/18;slot.social=Boolean(social);
         if (!slot.animated) {
           slot.phase+=Math.min(.3,Math.max(0,dt||0)*p.speed*.095);
           p.gait=slot.phase;
@@ -124,6 +127,11 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
         const probe=slot.preview;
         if(preview){probe.pose=preview;probe.poseAge=ages;probe.phase=ages*10;probe.poseIntensity=1;probe.style=pet.style;}
         p.extraPose=species==='fox'?poseAPI?.sample(preview?probe:pet,slot.pose)||null:null;
+        if(social&&p.extraPose){
+          probe.pose=social.pose;probe.poseAge=social.age;probe.phase=pet.phase||0;probe.poseIntensity=.9;probe.style=pet.style;
+          const greeting=poseAPI.sample(probe,slot.socialPose);
+          for(const k of poseAPI.channels)p.extraPose[k]+=(greeting[k]-p.extraPose[k])*social.weight;
+        }
         slot.rig.update(p,time,groundY);
         slot.offsetY=slot.rig.root.position.y;slot.rig.root.position.y+=h;
       } else {
@@ -142,6 +150,6 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
   return {sync,hide:hideAll,dispose,info(){
     const visible=slots.filter(s=>s.active);
     return {active:visible.length,animated:visible.filter(s=>s.animated).length,pool:slots.length,fallback,
-      companions:visible.map(s=>({id:s.id,species:s.species,clip:s.rig.action||null}))};
+      companions:visible.map(s=>({id:s.id,species:s.species,clip:s.rig.action||null,social:s.social||false}))};
   }};
 }

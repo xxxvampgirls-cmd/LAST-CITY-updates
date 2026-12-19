@@ -5,9 +5,9 @@
  * outcome may be {winnerTeam}. reset() starts a new match. No gameplay side effects.
  */
 (function(root, factory) {
-  if(typeof module==='object'&&module.exports)module.exports=factory(()=>require('./classic-fox-pose.js'));
-  else root.ClassicFoxParty=factory(()=>root.ClassicFoxPose);
-})(globalThis, function(getPose){
+  if(typeof module==='object'&&module.exports)module.exports=factory(()=>require('./classic-fox-pose.js'),()=>require('./classic-companion-social.js'));
+  else root.ClassicFoxParty=factory(()=>root.ClassicFoxPose,()=>root.ClassicCompanionSocial);
+})(globalThis, function(getPose,getSocial){
   'use strict';
   const TAU=Math.PI*2, clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
   const point=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y);
@@ -24,7 +24,7 @@
   function mix(n){n=Math.imul((n^(n>>>16))>>>0,0x45d9f3b);n=Math.imul((n^(n>>>16))>>>0,0x45d9f3b);return ((n^(n>>>16))>>>0)/4294967296}
   function idNumber(id){if(Number.isFinite(id))return id|0;let a=0;for(const c of String(id))a=Math.imul(a,31)+c.charCodeAt(0)|0;return a}
   function create({walkable=()=>true,route,home,seed=741}={}){
-    const foxes=[],byId=new Map();
+    const foxes=[],byId=new Map(),social=getSocial()?.create({clear,seed});
     let now=0,budget=0;
     function legal(p,h){return point(p)&&walkable(p.x,p.y,h)}
     function clear(a,b,h){
@@ -94,6 +94,7 @@
         const a=Math.PI+h.team*Math.PI+f.style.offset*.46;
         return place(polar(base,a,18),h)||place(base,h)||f.goal;
       }
+      if(f.coinGoal&&legal(f.coinGoal,h)&&clear(f,f.coinGoal,h))return f.coinGoal;
       if(f.state==='follow'&&!h.danger&&f.ownerSpeed<21&&dist(f,h)<125){
         if(REST.has(f.pose)&&legal(f,h))return {x:f.x,y:f.y};
         if(f.pose==='wander'||f.pose==='sniff'){
@@ -180,6 +181,10 @@
       if((state==='return')!==(f.state==='return')||terminal!==f.terminal||(shielding(state)||shielding(f.state))&&state!==f.state){
         f.nextProbe=f.nextMove=f.nextDecision=now;f.nextRoute=Math.min(f.nextRoute,now);f.path=[];f.pathCursor=0;
       }
+      const coinGoal=state==='follow'&&f.ownerSpeed<26&&point(h.coinGoal)&&!h.coinGoal.claimed?h.coinGoal:null;
+      if(f.coinGoal!==coinGoal){
+        f.coinGoal=coinGoal;f.nextDecision=f.nextProbe=f.nextMove=now;f.waypoint=null;f.path=[];f.pathCursor=0;
+      }
       f.terminal=terminal;
       alterState(f,state,dt);
       if(terminal){f.goal=null;f.moving=false;f.speed=0;f.gait='idle';getPose()?.advance(f,h,dt,now);return;}
@@ -222,7 +227,7 @@
     }
     return {
       foxes,
-      reset(){foxes.length=0;byId.clear();now=0},
+      reset(){social?.reset();foxes.length=0;byId.clear();now=0},
       update(dt,heroes,{outcome}={}){
         const step=clamp(Number.isFinite(dt)?dt:0,0,.08);now+=step;budget=2;
         if(!heroes)return foxes;
@@ -232,6 +237,7 @@
           if(!f){f=make(h,h.id);byId.set(h.id,f);foxes.push(f);}
           act(f,h,heroes,step,outcome);
         }
+        social?.update(step,heroes,foxes,outcome);
         return foxes;
       }
     };
