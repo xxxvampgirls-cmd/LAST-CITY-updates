@@ -1,3 +1,4 @@
+import {createNinjaForgedAxe,NINJA_AXE_EDGE} from './classic-ninja-forged-axe.mjs?v=1';
 import {strikeVariation,contactPhase as alignContact} from './classic-combat-visual.mjs?v=1';
 import {bindPersonality} from './classic-personality.mjs?v=1';
 import {paint,landmarks} from './classic-skin.mjs';
@@ -267,7 +268,7 @@ export function playCast(u,h,t,height){
 
 function equipNinja(B,scene,m,sk,H,rig){
  const V=B.Vector3,Q=B.Quaternion;
- const history=[],trail=new B.Mesh('Kitsune blade trace',scene);
+ const history=[],trail=new B.Mesh('Ninja crescent trace',scene);
  trail.isPickable=false;trail.alwaysSelectAsActiveMesh=true;trail.hasVertexAlpha=true;
  const mat=trail.material=new B.StandardMaterial('Moon edge',scene);
  mat.disableLighting=true;mat.emissiveColor=new B.Color3(.19,.81,1);
@@ -284,9 +285,9 @@ function equipNinja(B,scene,m,sk,H,rig){
   if(!m.isEnabled()||!rig.slashing){history.length=0;trail.setEnabled(false);return}
   if(history.length&&now-history[0].t<10)return;
   const w=prop.computeWorldMatrix(true);
-  const tip=V.TransformCoordinates(new V(0,.37,.207),w);
+  const tip=V.TransformCoordinates(new V(...NINJA_AXE_EDGE.tip),w);
   if(history.length&&(now-history[0].t>100||V.Distance(tip,history[0].tip)>50))history.length=0;
-  history.unshift({t:now,tip,heel:V.TransformCoordinates(new V(0,.33,.056),w)});
+  history.unshift({t:now,tip,heel:V.TransformCoordinates(new V(...NINJA_AXE_EDGE.heel),w)});
   if(history.length>8)history.pop();
   for(let j=0;j<8;j++){
    const point=history[Math.min(j,history.length-1)];
@@ -295,30 +296,9 @@ function equipNinja(B,scene,m,sk,H,rig){
   trail.updateVerticesData('position',xyz);trail.setEnabled(history.length>1);
  }
  m.onDisposeObservable.addOnce(()=>{trail.dispose();mat.dispose()});
- const prop=new B.TransformNode('Kitsune • crescent',scene);
+ const prop=new B.TransformNode('Ninja • forged crescent',scene);
  prop.parent=m;prop.scaling.setAll(H);prop.rotationQuaternion=Q.Identity();
- function finish(mesh,color,glow=0){
-  mesh.parent=prop;mesh.isPickable=false;
-  const mat=mesh.material=new B.StandardMaterial(mesh.name,scene);
-  mat.diffuseColor=B.Color3.FromHexString(color);mat.emissiveColor=mat.diffuseColor.scale(glow);
-  mesh.onDisposeObservable.addOnce(()=>mat.dispose());
- }
- const band=(y,h,d,col)=>{const part=B.MeshBuilder.CreateCylinder('binding',{diameter:d,height:h,tessellation:10},scene);finish(part,col);part.position.y=y};
- band(.075,.68,.033,'#472744');
- for(const y of [-.256,-.115,.115,.31,.402])band(y,.024,.046,'#f6b344');
- function facet(points,color,depth,glow){
-  const mesh=new B.Mesh('moon',scene),v=new B.VertexData(),pos=[],idx=[],norm=[];
-  const n=points.length;
-  for(const x of [-depth,depth])for(const [z,y] of points)pos.push(x,y,z);
-  for(let i=1;i<n-1;i++)idx.push(0,i,i+1,n,n+i+1,n+i);
-  for(let i=0;i<n;i++){const j=(i+1)%n;idx.push(i,j,j+n,i,j+n,i+n)}
-  B.VertexData.ComputeNormals(pos,idx,norm);v.positions=pos;v.indices=idx;v.normals=norm;v.applyToMesh(mesh);
-  finish(mesh,color,glow);mesh.material.backFaceCulling=false;
- }
- facet([[-.095,.39],[.038,.405],[.15,.475],[.193,.356],[.158,.235],[.047,.302],[-.095,.32]],'#283556',.023);
- facet([[.15,.475],[.214,.368],[.158,.235],[.17,.35]],'#76eaff',.024,.55);
- facet([[0,.432],[.083,.36],[0,.288],[-.055,.36]],'#ffb446',.026);
- facet([[0,.401],[.044,.36],[0,.319],[-.029,.36]],'#ed4166',.028,.3);
+ const forged=createNinjaForgedAxe(B,scene);forged.parent=prop;
  const bones=sk.bones,at=i=>bones[i].getAbsolutePosition();
  const obs=scene.onBeforeRenderObservable.add(()=>{
   if(!m.isEnabled()){sampleEdge();return;}
@@ -328,9 +308,17 @@ function equipNinja(B,scene,m,sk,H,rig){
    const back=at(2);prop.position.set(back.x,back.y-.14*H,back.z-.19*H);
    prop.rotationQuaternion.copyFrom(Q.FromEulerAngles(0,0,-.39));sampleEdge();return;
   }
+  const showcase=scene.metadata?.classicNinjaShowcase===true;
   const center=V.Lerp(r,l,.32);
+  if(showcase){
+   center.y-=.157*H;
+   if(scene.activeCamera){
+    const screenRight=V.TransformNormal(scene.activeCamera.getDirection(V.Right()),m.computeWorldMatrix(true).clone().invert()).normalize();
+    center.addInPlace(screenRight.scale(.081*H));
+   }
+  }
   center.z=Math.max(center.z,(shoulder.z+other.z)*.5+.13*H);
-  const axis=r.subtract(l).scale(.5).add(new V(-.05,.21,.09).scale(H)).normalize();
+  const axis=r.subtract(l).scale(.5).add((showcase?new V(-.22,.113,.092):new V(-.05,.21,.09)).scale(H)).normalize();
   // Leave room between the head of the axe and the face during a close guard.
   const head=at(4);
   if(Math.abs(center.x-head.x)<.18*H&&center.y>head.y-.36*H)
@@ -369,7 +357,14 @@ function equipNinja(B,scene,m,sk,H,rig){
    const old=bones[i].getRotationQuaternion(B.Space.WORLD);
    bones[i].setRotationQuaternion(Q.Slerp(old,grip,.52),B.Space.WORLD);
   }
-  const baseRoll=Q.RotationQuaternionFromAxis(right,axis,V.Cross(right,axis));
+  let displayRight=right;
+  if(showcase&&scene.activeCamera){
+   const cameraHere=V.TransformCoordinates(scene.activeCamera.globalPosition,m.computeWorldMatrix(true).clone().invert());
+   const toward=cameraHere.subtract(prop.position);
+   const normal=toward.subtract(axis.scale(V.Dot(toward,axis)));
+   if(normal.lengthSquared()>.000001)displayRight=normal.normalize();
+  }
+  const baseRoll=Q.RotationQuaternionFromAxis(displayRight,axis,V.Cross(displayRight,axis));
   // In a sprint the retarget's low grip can turn the crescent nearly flat.
   // Roll only around the round shaft: grip spacing and authored motion stay intact.
   const carry=rig.slashing?0:(rig.gait?.mix??0)*clamp01((.98-Math.abs(axis.y))/.26);
