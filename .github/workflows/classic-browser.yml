@@ -14,6 +14,7 @@ on:
       - 'tests/classic-recorded-contact*.cjs'
       - 'tests/classic-frontline-audio*.cjs'
       - 'tests/classic-ranged-audio*'
+      - 'tests/classic-ultimate-audio*'
       - 'tests/classic-economy-audio*'
       - 'tests/classic-bot-dodge-browser.cjs'
       - 'tests/classic-fox-caution-browser.cjs'
@@ -68,6 +69,8 @@ jobs:
           node --test tests/classic-ranged-audio.test.cjs tests/classic-economy-audio.cjs
           node tests/classic-ranged-audio-browser.cjs
           node tests/classic-economy-audio-browser.cjs
+          node --test tests/classic-ultimate-audio.cjs
+          node tests/classic-ultimate-audio-browser.cjs
       - name: Real lobby choreography
         if: matrix.suite == 'lobby'
         run: |
