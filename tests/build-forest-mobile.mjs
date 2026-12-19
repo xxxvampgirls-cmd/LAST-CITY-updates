@@ -1,0 +1,13 @@
+import {NodeIO} from '@gltf-transform/core';
+import {simplify} from '@gltf-transform/functions';
+import {MeshoptSimplifier} from 'meshoptimizer';
+import fs from 'node:fs/promises';
+const io=new NodeIO(), [source,jpeg,out,err='0.004',ratio='0.64']=process.argv.slice(2);
+const doc=await io.read(source);
+let prim=doc.getRoot().listMeshes()[0].listPrimitives()[0];
+const before=prim.getIndices().getCount()/3;
+await doc.transform(simplify({simplifier:MeshoptSimplifier,ratio:Number(ratio),error:Number(err),lockBorder:true}));
+prim=doc.getRoot().listMeshes()[0].listPrimitives()[0];
+doc.getRoot().listTextures()[0].setImage(new Uint8Array(await fs.readFile(jpeg))).setMimeType('image/jpeg');
+await io.write(out,doc);
+console.log({trianglesBefore:before,trianglesAfter:prim.getIndices().getCount()/3,vertices:prim.getAttribute('POSITION').getCount(),bytes:(await fs.stat(out)).size});
