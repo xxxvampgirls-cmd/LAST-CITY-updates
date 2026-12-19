@@ -61,6 +61,17 @@ const server=http.createServer((req,res)=>{
     return h.clientHeight<=parseFloat(css.lineHeight)+parseFloat(css.paddingTop)+parseFloat(css.paddingBottom)+1;
    }),true,'long hero title should not push into the preview');
   }
+  if(width===844){
+    await roster.locator('[data-hero="3"]').click();
+    const oni=stage.locator('.lc-fullbody.model-ready canvas[data-hero-id="3"]');
+    await oni.waitFor({state:'visible',timeout:90000});
+    assert.equal(await oni.evaluate(el=>getComputedStyle(el).transform),'none','Oni must not use the generic crop');
+    const mounted=await page.evaluate(()=>BABYLON.EngineStore.Instances.flatMap(e=>e.scenes).some(s=>{
+      const prop=s.getMeshByName('classic-weapon-voron');
+      return prop?.parent?.name==='hand-1'&&prop.isEnabled()&&prop.getTotalIndices()>0;
+    }));
+    assert.ok(mounted,'Show the actual battle resonator, attached to Oni’s existing hand bone');
+  }
   await roster.getByRole('button',{name:'Кицунэ',exact:true}).click();
   assert.equal(await roster.getByRole('button',{name:'Кицунэ',exact:true}).getAttribute('aria-pressed'),'true');
   await page.reload({waitUntil:'domcontentloaded'});
