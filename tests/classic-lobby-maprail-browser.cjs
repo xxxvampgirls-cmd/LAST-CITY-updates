@@ -16,7 +16,7 @@ const server=http.createServer((req,res)=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
  try{
  const errors=[];
- for(const [width,height,mobile] of [[320,568,true],[360,640,true],[844,390,true],[1280,720,false]]){
+ for(const [width,height,mobile] of [[320,568,true],[360,640,true],[667,375,true],[844,390,true],[1280,720,false]]){
   const page=await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile});
   page.on('pageerror',e=>errors.push(e.message));
   if(process.env.CLASSIC_VENDOR)await page.route('https://**/*',r=>{
@@ -44,6 +44,22 @@ const server=http.createServer((req,res)=>{
     assert.equal(await rail.locator('[aria-pressed=true]').count(),1);
     assert.ok((await stage.evaluate(e=>getComputedStyle(e,'::before').backgroundImage)).includes('/lobby-art/'+['sakura','tokyo','chimera','citadel','last-city'][i]+'.svg'),'selected map art must remain visible under the lobby glow');
     assert.ok(await page.evaluate(([k,title])=>mapPick===k&&profile.map===k&&document.querySelector('[data-selected-map]').textContent.includes(title)&&window.oldLobbyPreview===document.querySelector('.lc-v2-scene'),[i,name]));
+  }
+  if(width===667||width===844){
+   await roster.locator('[data-hero="8"]').click();
+   const framing=await stage.evaluate(s=>{
+    const figure=s.querySelector('.lc-fullbody'),canvas=figure.querySelector('canvas');
+    const model=s.querySelector('h2'),style=getComputedStyle(model);
+    return {zoom:canvas.getBoundingClientRect().height/figure.clientHeight,line:parseFloat(style.lineHeight),
+     title:model.clientHeight,padding:parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)};
+   });
+   assert.ok(framing.zoom>=1&&framing.zoom<=1.16,'oversized preview cuts off the Lava Golem: '+JSON.stringify(framing));
+   assert.ok(framing.title<=framing.line+framing.padding+1,'title should leave space for the Lava Golem’s feet');
+   await roster.locator('[data-hero="5"]').click();
+   assert.equal(await stage.locator('h2').evaluate(h=>{
+    const css=getComputedStyle(h);
+    return h.clientHeight<=parseFloat(css.lineHeight)+parseFloat(css.paddingTop)+parseFloat(css.paddingBottom)+1;
+   }),true,'long hero title should not push into the preview');
   }
   await roster.getByRole('button',{name:'Кицунэ',exact:true}).click();
   assert.equal(await roster.getByRole('button',{name:'Кицунэ',exact:true}).getAttribute('aria-pressed'),'true');

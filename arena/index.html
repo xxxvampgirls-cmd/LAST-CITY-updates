@@ -363,6 +363,11 @@ body:not(.inmatch) #lobby{position:fixed!important;inset:auto!important;top:0!im
 #lobby .lc-roster-v5.lc-lobby-maprail .lc-v2-scene::before{background:radial-gradient(ellipse at 50% 70%,#f8c8a319,transparent 65%),var(--lc-stage-art,none) center / cover no-repeat!important;mask-image:none!important}
 #lobby .lc-roster-v5.lc-lobby-maprail .lc-v2-scene .lc-fullbody{inset:0 0 16%!important;height:84%!important;overflow:hidden!important}
 #lobby .lc-roster-v5.lc-lobby-maprail .lc-fullbody .lc-model,#lobby .lc-roster-v5.lc-lobby-maprail .lc-fullbody .lc-roster-portrait{transform:scale(1.45)!important;transform-origin:50% 65%!important}
+/* The banner crop works on taller displays; short landscape needs a full figure. */
+@media(orientation:landscape) and (max-height:540px){
+#lobby .lc-roster-v5.lc-lobby-maprail .lc-fullbody .lc-model,#lobby .lc-roster-v5.lc-lobby-maprail .lc-fullbody .lc-roster-portrait{transform:scale(1.12)!important}
+#lobby .lc-roster-v5.lc-lobby-maprail .lc-v2-scene .lc-v2-character .lc-v2-hero-name h2{font-size:clamp(16px,2.45vw,24px)!important;line-height:1!important}
+}
 #lobby .lc-roster-v5.lc-lobby-maprail .lc-roster-strip{position:relative!important;inset:auto!important;transform:none!important;align-self:end!important;width:min(100%,690px)!important;max-height:clamp(35px,9vh,70px)!important}
 #lobby .lc-roster-v5.lc-lobby-maprail .lc-roster-strip button{height:clamp(30px,8vh,64px)!important;aspect-ratio:auto!important}
 #lobby .lc-roster-v5.lc-lobby-maprail .lc-v2-menu{align-self:stretch!important;justify-content:center;overflow:auto;min-height:0!important}
