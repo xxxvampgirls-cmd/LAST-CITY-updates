@@ -39,9 +39,10 @@ test('summoned visual suppresses the hidden follower, allowing only an idle actu
 test('fetch plans only a nearby own coin in clear reach and cancel when danger or movement arrives',()=>{
  assert.ok(api);
  const {owner,other,party,passive,coin}=setup();
- const close={...coin,x:165,tx:165},far={...coin,x:290,tx:290},stolen={...coin,owner:other};
+ const close={...coin,x:165,tx:165},far={...coin,x:335,tx:335},stolen={...coin,owner:other};
  const goal=()=>api.target(owner,passive,[far,stolen,close],1.2,()=>true);
  assert.equal(goal(),close);
+ assert.equal(api.target(owner,passive,[far],1.2,()=>true),null);
  assert.equal(api.target(owner,passive,[close],1.2,()=>false),null);
  owner.walk=3;assert.equal(goal(),null);
  delete owner.walk;owner.visualEnemy={hp:1,x:160,y:100};assert.equal(goal(),null);
@@ -55,4 +56,17 @@ test('an unrelated allied or enemy pet touching the drop cannot collect it',()=>
  assert.equal(api.claim(coin,2,{heroes,party,clear:()=>true}),null);
  assert.equal(api.target(other,party[5],[coin],2,()=>true),null);
  assert.equal(coin.owner,owner);
+});
+test('a summoned pet can actively fetch the current drop when combat AI finds nothing to fight',()=>{
+ const {owner,heroes,party,coin}=setup();
+ coin.x=255;
+ const summon={summoned:true,state:'look',x:103,y:100,commandUntil:4};
+ const ctx={heroes,party,player:owner,summon,clear:()=>true};
+ assert.equal(api.summonedTarget(owner,summon,[coin],2,ctx.clear),coin);
+ assert.equal(api.claim(coin,2,ctx),null,'must make physical contact');
+ Object.assign(summon,{x:245,state:'loot',coinGoal:coin});
+ assert.equal(api.claim(coin,2,ctx)?.pet,summon);
+ summon.attackUntil=3;
+ assert.equal(api.summonedTarget(owner,summon,[coin],2,ctx.clear),null);
+ assert.equal(api.claim(coin,2,ctx),null);
 });

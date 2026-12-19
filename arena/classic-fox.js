@@ -5,6 +5,7 @@ function freePetAI(h,p,dt){
  const dist=D(p,origin),leash=low?82:155;
  const set=(state,goal=null)=>{
    if(p.state!==state){p.state=state;p.since=time;p.navPath=null}
+   if(state!=='loot')p.coinGoal=null;
    p.goal=goal;
  };
  const beside=()=>{
@@ -34,14 +35,19 @@ function freePetAI(h,p,dt){
    const command=p.commandUntil>time;
    const valid=z=>alive(z)&&z.kind!=='tower'&&z.kind!=='base'&&D(h,z)<(command?220:low?65:100)&&visibleTarget(z);
    const z=command&&p.enemy&&valid(p.enemy)?p.enemy:near(h,command?enemies(h.team).concat(camps,bosses):enemies(h.team),command?220:100,valid);
-   if(dist>(command?245:leash)||p.stuck>1.3){set('return',beside());p.nextDecision=0}
+   // Loot never overrides a live target, retreat, or actual bite animation.
+   const coin=!z&&!low&&!(h.walk>time)&&p.stuck<.65&&loot.length?
+     ClassicPetLoot.summonedTarget(h,p,loot,time,(a,b)=>direct(a,b)):null;
+   if((dist>(command?245:leash)&&!coin)||p.stuck>1.3){set('return',beside());p.nextDecision=0}
    else if(z){
      p.enemy=z;p.nextDecision=0;p.angle=Math.atan2(z.y-p.y,z.x-p.x);
      if(D(p,z)>36||!lineClear(p,z))set('hunt',nearestFree({x:z.x-24*Math.cos(p.angle),y:z.y-24*Math.sin(p.angle)}));
      else if(!(p.biteAt>time)){
        set('bite');p.bite=z;p.contact=time+.34;p.biteAt=time+1.35;p.attackUntil=time+.63;
      }else set('guard')
-   }else if(low||h.walk>time&&dist>78){set('guard',dist>49?beside():null);p.nextDecision=0}
+   }else if(coin){p.coinGoal=coin;set('loot',coin);p.nextDecision=0}
+   else if(p.state==='loot'){set('return',beside());p.nextDecision=0}
+   else if(low||h.walk>time&&dist>78){set('guard',dist>49?beside():null);p.nextDecision=0}
    else if(p.state==='follow'&&alive(p.follow)&&D(h,p.follow)<125&&time<p.nextDecision){
      const u=p.follow;set('follow',nearestFree({x:u.x-28*Math.cos(u.angle||0),y:u.y-28*Math.sin(u.angle||0)}))
    }else if(!(p.nextDecision>time)||['hunt','rebound','follow','home'].includes(p.state)){

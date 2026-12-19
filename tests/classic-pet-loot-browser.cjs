@@ -78,7 +78,26 @@ const server=http.createServer((req,res)=>{
    time+=.56;updateLoot();const hiddenTwin=origin()-paid;
    Object.assign(pet,finish);updateLoot();
    const actualSummon=origin()-paid;pet.summoned=false;
-   return {heroes:heroes.length,rigs:modernRenderer.info().riggedHeroes,credited,exactTotal,sum,initialDist,early,contactOnly,routed,remaining,once,firstPay,blocked,bigStep,flash,rival,unowned,hiddenTwin,actualSummon};
+   // Ordinary distance can exceed the old 68-unit pickup range when the pet follows behind.
+   clearLoot();settle(finish);paid=origin();
+   let far;
+   for(let n=0;n<24;n++){
+    const rad=n*Math.PI/12,q={x:at.x+155*Math.cos(rad),y:at.y+155*Math.sin(rad)};
+    if(D(finish,q)>83&&D(finish,q)<218&&clear(finish,q)&&free(q.x,q.y,11)&&direct(finish,q,10)){far=q;break;}
+   }
+   if(!far)throw Error('need an open longer-distance pickup target');
+   const distantBatch=makeDrop(h).map(c=>Object.assign(c,{tx:far.x,ty:far.y}));
+   let didFetch=false;
+   for(let n=0;n<210;n++){time+=1/30;updateLoot();stepPartyFox(1/30);didFetch ||= distantBatch.includes(f.coinGoal);}
+   const followerFetch=origin()-paid;
+   clearLoot();settle(start);paid=origin();
+   act('pet');combatIndex=null;minions=[];combatIndex=null;
+   Object.assign(pet,{state:'look',goal:null,think:0,nextDecision:time+9,commandUntil:time+4,attackUntil:0,bite:null,stuck:0});
+   makeDrop(h);
+   let seeking=false,nTeleports=pet.teleports||0;
+   for(let n=0;n<120;n++){time+=1/30;updateLoot();freePetAI(h,pet,1/30);stepPartyFox(1/30);seeking ||= pet.state==='loot';}
+   const summonFetch=origin()-paid, feedback=pet.coinText?.float;
+   return {didFetch,followerFetch,seeking,summonFetch,feedback,noLootTeleport:(pet.teleports||0)===nTeleports,heroes:heroes.length,rigs:modernRenderer.info().riggedHeroes,credited,exactTotal,sum,initialDist,early,contactOnly,routed,remaining,once,firstPay,blocked,bigStep,flash,rival,unowned,hiddenTwin,actualSummon};
   });
   assert.equal(actual.heroes,10);assert.equal(actual.rigs,10);
   assert.equal(actual.credited,true);
@@ -86,6 +105,8 @@ const server=http.createServer((req,res)=>{
   assert.ok(actual.firstPay>0&&actual.firstPay<120&&actual.blocked===0&&actual.bigStep<=11,JSON.stringify(actual));
   assert.equal(actual.flash,true);assert.deepEqual(actual.rival,[0,40]);assert.deepEqual(actual.unowned,[true,0,5]);
   assert.equal(actual.hiddenTwin,0);assert.equal(actual.actualSummon,40);
+  assert.deepEqual([actual.didFetch,actual.followerFetch,actual.seeking,actual.summonFetch,actual.noLootTeleport],[true,40,true,40,true],JSON.stringify(actual));
+  assert.equal(actual.feedback,"+40 · спутник");
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify(actual));
  }finally{await browser.close();server.close();}

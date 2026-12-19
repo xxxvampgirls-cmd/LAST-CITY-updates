@@ -5,7 +5,7 @@
  else root.ClassicPetLoot=api;
 })(globalThis,function(){
  'use strict';
- const LAND=.55,EXPIRE=45,CONTACT=14,LEASH=112,REACH=68;
+ const LAND=.55,EXPIRE=45,CONTACT=14,LEASH=212,REACH=216,SUMMON_LEASH=180;
  const IDLE_SUMMON=new Set(['idle','look','sit','sleep','sniff','explore','follow']);
  const point=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y);
  const sq=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
@@ -29,20 +29,31 @@
   let p=party[key(h)];
   if(h===player&&summon?.summoned){
    p=summon;
-   if(!point(p)||!IDLE_SUMMON.has(p.state)||p.bite||p.commandUntil>time||p.attackUntil>time)return null;
+   const fetching=p.state==='loot'&&p.coinGoal===c;
+   if(!point(p)||p.bite||p.attackUntil>time||(!fetching&&(!IDLE_SUMMON.has(p.state)||p.commandUntil>time)))return null;
   }else if(!passive(h,p))return null;
-  if(sq(h,c)>LEASH**2||sq(h,p)>LEASH**2||sq(p,c)>CONTACT**2||!clear(p,c))return null;
+  const leash=h===player&&summon?.summoned?SUMMON_LEASH:LEASH;
+  if(sq(h,c)>leash**2||sq(h,p)>leash**2||sq(p,c)>CONTACT**2||!clear(p,c))return null;
   return {hero:h,pet:p};
  }
- function target(h,p,coins,time,clear){
-  if(!safe(h,time)||h.walk>time||!passive(h,p)||p.ownerSpeed>24||sq(h,p)>LEASH**2)return null;
+ function nearest(h,p,coins,time,clear,leash,sticky){
+  const allowed=c=>c.owner===h&&landed(c,time)&&sq(h,c)<=leash**2&&sq(p,c)<REACH**2;
+  if(sticky&&allowed(sticky)&&clear(p,sticky))return sticky;
   let best=null,closest=REACH**2;
   for(const c of coins){
-   if(c.owner!==h||!landed(c,time)||sq(h,c)>LEASH**2)continue;
+   if(!allowed(c))continue;
    const d=sq(p,c);
    if(d<closest&&clear(p,c)){best=c;closest=d;}
   }
   return best;
  }
- return {credit,claim,target};
+ function target(h,p,coins,time,clear){
+  if(!safe(h,time)||h.walk>time||!passive(h,p)||p.ownerSpeed>24||sq(h,p)>LEASH**2)return null;
+  return nearest(h,p,coins,time,clear,LEASH,p.coinGoal);
+ }
+ function summonedTarget(h,p,coins,time,clear){
+  if(!p?.summoned||!point(p)||!safe(h,time)||p.bite||p.attackUntil>time||sq(h,p)>SUMMON_LEASH**2)return null;
+  return nearest(h,p,coins,time,clear,SUMMON_LEASH,p.coinGoal);
+ }
+ return {credit,claim,target,summonedTarget};
 });
