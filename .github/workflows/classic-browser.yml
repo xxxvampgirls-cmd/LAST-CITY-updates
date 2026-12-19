@@ -18,6 +18,7 @@ on:
       - 'tests/classic-economy-audio*'
       - 'tests/classic-bot-dodge-browser.cjs'
       - 'tests/classic-fox-caution-browser.cjs'
+      - 'tests/classic-fox-audio*'
       - 'tests/classic-kitsune-grip-browser.cjs'
       - 'tests/classic-frame-bench*'
       - 'arena/audio/classic/contact/**'
@@ -72,6 +73,8 @@ jobs:
           node tests/classic-economy-audio-browser.cjs
           node --test tests/classic-ultimate-audio.cjs
           node tests/classic-ultimate-audio-browser.cjs
+          node --test tests/classic-fox-audio.cjs
+          node tests/classic-fox-audio-browser.cjs
       - name: Real lobby choreography
         if: matrix.suite == 'lobby'
         run: |
