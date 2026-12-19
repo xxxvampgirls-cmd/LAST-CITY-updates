@@ -6,7 +6,7 @@ export const CLASSIC_WEAPONS=Object.freeze([
  ['mayak','Маяк: фонарь дозора','#e9ca86',false,0],
  ['voron','Ворон: перьевой резонатор','#a7b4ff',false,0],
  ['iskra','Искра: жезл светляков','#ffb35e',true,0],
- ['oni','Они: маска затмения','#ef795e',false,8],
+ ['oni','Серебряный ниндзя: клинок лунной стали','#79c8ff',false,8],
  ['zhnec','Жнец: лунный серп','#dc936a',false,8],
  ['nexia','Нексия: призматический молот','#b08bfa',false,8],
  ['sindikat','Синдикат: парная искра','#eeb968',false,0],
@@ -85,10 +85,16 @@ export function classicWeaponGeometry(id){
   for(const s of [-1,1])for(const z of [-2.2,2.2])plate([[22,0],[26,s*5.2],[33,s*5.7],[28,s*3.6]],z,.45,light);
   rod(-27,-25,2,.95,light,6);break;
  case 5:
-  stem(8,27,1.5);collars([14,25]);
-  plate([[21,0],[24,7],[31,9],[36,6],[35,1],[31,-1]],0,1.8,steel,light);
-  plate([[25,-.1],[27,-5],[34,-4],[32,-.3]],0,1.2,iron,light);
-  diamond(29,4,1.95,2,tint);diamond(29,4,-1.95,2,tint);break;
+  // Moonsteel, with a swept crescent guard and a thin, pale cutting bevel.
+  plate([[4,-3.8],[6,-4.2],[8,-2.3],[9,0],[8,2.7],[5,4],[4,3.1],[6,1.5],[6,-1.4]],0,1.12,'#7dacca','#263e62');
+  rect(8,11,.15,1.6,0,.86,'#6682a0');
+  plate([[10,-1.3],[29,-1.02],[37,-.45],[43,1.65],[44,2.65],[38,2.65],[29,1.73],[10,1.65]],0,.62,steel,'#455978');
+  for(const z of [-.65,.65]){
+   plate([[11,-1.27],[29,-1.0],[37,-.45],[43,1.62],[37,.17],[29,-.45],[11,-.62]],z,.034,'#f4fcff','#c0dcef');
+   plate([[12,.25],[29,.36],[37,.92],[43,2.04],[44,2.57],[37,1.31],[29,.66],[12,.54]],z,.02,tint,'#4778b1');
+   diamond(6.9,0,z*1.9,1.32,tint);
+  }
+  break;
  case 6:
   stem(8,27);collars([12,25]);
   plate([[23,0],[24,5],[30,9],[37,7],[34,5],[29,4],[27,0]],0,1.1,steel,light);
@@ -179,7 +185,7 @@ export function installClassicWeaponTrail(B,scene,weapon,owner){
  material.disableLighting=true;material.emissiveColor=color;material.backFaceCulling=false;
  material.alphaMode=B.Engine.ALPHA_ADD;material.disableDepthWrite=true;
  ribbon.material=material;ribbon.setEnabled(false);
- const tip=new V(weapon.spec.id==='nexia'?31:36,2,0),heel=new V(16,0,0);
+ const tip=weapon.spec.id==='oni'?new V(44,2.65,0):new V(weapon.spec.id==='nexia'?31:36,2,0),heel=new V(weapon.spec.id==='oni'?11:16,0,0);
  let state=null,last=-1;
  const obs=scene.onBeforeRenderObservable.add(()=>{
   if(!state||state.dead||!(state.strike>0||weapon.endpoints&&state.cast)||!owner.isEnabled()||!weapon.mesh.isEnabled()){
