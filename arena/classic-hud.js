@@ -295,8 +295,9 @@
       put('lcName', player.name);
       const face=el('lcFace');
       face.alt=player.name;
-      face.classList.toggle('concept',player.name!==window.classicLead);
-      face.src=player.name===window.classicLead?(window.axeNinja?'classic-ninja.png':'classic-portrait.png?v=136'):window.LC_ART?.[String(selected)] || 'classic-portrait.png?v=136';
+      const tanuki=player.spec?.name==='Тануки';
+      face.classList.toggle('concept',!tanuki&&player.name!==window.classicLead);
+      face.src=tanuki?'hero-portraits/hero-4.webp':player.name===window.classicLead?(window.axeNinja?'classic-ninja.png':'classic-portrait.png?v=136'):window.LC_ART?.[String(selected)] || 'classic-portrait.png?v=136';
     }
     const hp=clamp(player.hp/player.max,0,1), meter=el('lcHealth');
     meter.style.setProperty('--life',hp*100+'%');
