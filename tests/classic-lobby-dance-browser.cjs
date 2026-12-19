@@ -55,7 +55,7 @@ const server=http.createServer((req,res)=>{
    }
    const t=await page.evaluate(()=>quietAudio.menuTime());
    await page.locator('.lc-map-choices [data-map="1"]').click();
-   assert.ok(await page.evaluate(()=>quietAudio.menuTime()>=t));
+   assert.ok(await page.evaluate(t=>quietAudio.menuTime()>=t,t));
    assert.match(await page.locator('.lc-v2-scene').evaluate(el=>getComputedStyle(el,'::before').backgroundImage),/tokyo.svg/);
    await page.locator('#lobby [data-page=settings]:visible').first().click();
    await page.locator('#lobbyDance').uncheck();

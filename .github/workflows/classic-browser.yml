@@ -17,7 +17,7 @@ on:
       - 'tests/classic-economy-audio*'
       - 'tests/classic-bot-dodge-browser.cjs'
       - 'tests/classic-fox-caution-browser.cjs'
-      - 'tests/classic-framebench*'
+      - 'tests/classic-frame-bench*'
       - 'arena/audio/classic/contact/**'
   workflow_dispatch:
 permissions:
@@ -54,7 +54,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [audio, lobby, behavior]
+        suite: [audio, lobby, behavior, frame-pacing]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -79,3 +79,8 @@ jobs:
           node --test tests/classic-fox-party.cjs tests/classic-fox-pose.cjs tests/classic-plasma-reactor.mjs
           node tests/classic-fox-caution-browser.cjs
           node tests/classic-bot-dodge-browser.cjs
+      - name: Foreground frame timing
+        if: matrix.suite == 'frame-pacing'
+        run: |
+          node --test tests/classic-frame-bench.mjs
+          PERF_LIGHT=1 PERF_TOUCH_ONLY=1 node tests/classic-frame-bench-browser.cjs
