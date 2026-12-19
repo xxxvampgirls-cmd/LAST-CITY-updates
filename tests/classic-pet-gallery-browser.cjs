@@ -42,7 +42,7 @@ const server=http.createServer((req,res)=>{
     const engines=window.BABYLON?.EngineStore.Instances||[];
     const observed=engines.flatMap(e=>e.scenes).filter(x=>x.metadata?.classicPetGallery);
     return preview?.dataset.state==='ready'&&!c?.hidden&&observed.length===1&&observed[0].metadata.classicPetGallery===s&&
-      observed[0].skeletons.length===1&&observed[0].getActiveMeshes().data.some(m=>m?.isEnabled()&&new RegExp(s+'_LOD1','i').test(m.name))&&observed[0].getFrameId()>1;
+      observed[0].skeletons.length===1&&observed[0].getActiveMeshes().data.some(m=>m?.isEnabled()&&new RegExp(s+(s==='panda'?'(?:_mesh)?_LOD0':'_LOD1'),'i').test(m.name))&&observed[0].getFrameId()>1;
    },species,{timeout:45000});
    await actual('fox');
    assert.deepEqual(requests,[]);
@@ -54,6 +54,10 @@ const server=http.createServer((req,res)=>{
    await actual('owl');
    assert.deepEqual([...new Set(requests)],['cat.glb','owl.glb']);
    if(process.env.PET_GALLERY_SHOTS&&touch)await preview.screenshot({path:process.env.PET_GALLERY_SHOTS+'/pet-gallery-owl-'+width+'.jpg',quality:92});
+   await click(page.locator('[data-companion=panda]'));
+   await actual('panda');
+   assert.deepEqual([...new Set(requests)],['cat.glb','owl.glb','panda.glb']);
+   if(process.env.PET_GALLERY_SHOTS&&touch)await preview.screenshot({path:process.env.PET_GALLERY_SHOTS+'/pet-gallery-panda-'+width+'.jpg',quality:92});
    await click(page.locator('[data-companion=fox]'));
    await actual('fox');
    await page.route('**/classic/companions/owl.glb',route=>route.abort());

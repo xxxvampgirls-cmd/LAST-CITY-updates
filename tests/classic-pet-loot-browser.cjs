@@ -22,9 +22,16 @@ const server=http.createServer((req,res)=>{
   });
   await page.goto('http://127.0.0.1:'+server.address().port+'/?quality=low&gpu=0',{waitUntil:'domcontentloaded'});
   await page.locator('.lc-roster-strip [data-hero="0"]').tap();
+  await page.locator('#lobby [data-page="pets"]:visible').last().tap();
+  await page.locator('[data-companion="panda"]').tap();
+  await page.waitForFunction(()=>document.querySelector('[data-pet-preview]')?.dataset.state==='ready',null,{timeout:30000});
+  await page.locator('.lc-companion-picker [data-page="home"]').tap();
+  assert.match(await page.locator('.lc-v2-companion').innerText(),/Пончик/);
   await page.locator('.lc-map-choices [data-map="0"]').tap();
   await page.locator('#lobby [data-action="play"]').tap();
   await page.waitForFunction(()=>time>1&&modernRenderer?.info().riggedHeroes===10&&!$('artScene').hidden,null,{timeout:120000});
+  await page.waitForFunction(()=>modernRenderer?.info().partyFoxStats?.companions?.some(v=>v.id==='fox-0'&&v.species==='panda'),null,{timeout:45000});
+  if(process.env.PANDA_MATCH_SHOT)await page.screenshot({path:process.env.PANDA_MATCH_SHOT});
   const actual=await page.evaluate(()=>{
    const h=player,enemy=heroes.find(x=>x.team!==side),heroId=h.team*5+h.i;
    const at={x:h.x,y:h.y},type=()=>camps.find(z=>alive(z));

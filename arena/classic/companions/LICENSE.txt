@@ -7,3 +7,7 @@ all without asking permission and without attribution. Full legal text: https://
 
 This waiver applies only to the files in this sample archive. The full pack "Cute Pets & Wildlife" is licensed separately.
 The work is provided "as is" without warranty of any kind.
+
+Ponchik (panda.glb and panda.webp) is an original LAST CITY Classic asset.
+Source generator, rig, and choreography: tools/classic-ponchik.py.
+No models, animations, or textures from the separate paid Vuena pack are included.

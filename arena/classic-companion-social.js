@@ -28,6 +28,7 @@
    meeting.a.fox.social=null;meeting.b.fox.social=null;meeting=null;
   }
   function pose(f,initiator,bit){
+   if(f.species==='panda')return 'greet';
    if(f.species==='owl')return initiator?'scan':'ear-twitch';
    return initiator||bit?'play-bow':'sniff';
   }

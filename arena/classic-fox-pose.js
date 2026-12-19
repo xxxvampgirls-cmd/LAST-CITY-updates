@@ -27,7 +27,8 @@
  ];
  const otherTraits={
   cat:['любопытный',1.55,1.12,['sniff','play-bow','groom','wander','scratch','sit']],
-  owl:['дозорный',.83,.79,['scan','sit','ear-twitch','scan','sleep','alert']]
+  owl:['дозорный',.83,.79,['scan','sit','ear-twitch','scan','sleep','alert']],
+  panda:['лакомка',.88,.81,['groom','sit','sniff','yawn','sleep','sit','stretch','groom']]
  };
  const duration=pose=>durations[pose]||durations.idle;
  function empty(out){for(const k of channels)out[k]=0;return out;}

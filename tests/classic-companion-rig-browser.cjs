@@ -30,11 +30,11 @@ const server=http.createServer((req,res)=>{
    const engine=new B.Engine(canvas,true,{preserveDrawingBuffer:true}),scene=new B.Scene(engine);
    const {loadCompanionRig}=await import('/classic-companion-rig.mjs');
    const {loadAnimatedFox}=await import('/fox-prototype.mjs');
-   for(const species of ['fox','cat','owl']){
+   for(const species of ['fox','cat','owl','panda']){
     let rig;
     const camera=new B.ArcRotateCamera('portrait',.33,1.34,41,new V(0,10,0),scene);
     scene.activeCamera=camera;
-    scene.clearColor=B.Color4.FromColor3(B.Color3.FromHexString({fox:'#223345',cat:'#3c2936',owl:'#1d3b41'}[species]));
+    scene.clearColor=B.Color4.FromColor3(B.Color3.FromHexString({fox:'#223345',cat:'#3c2936',owl:'#1d3b41',panda:'#293b39'}[species]));
     const sky=new B.HemisphericLight('softbox',new V(.34,1,.2),scene);
     sky.intensity=1.2;sky.groundColor=new B.Color3(.42,.34,.51);
     const rim=new B.DirectionalLight('rim',new V(.7,-.34,.5),scene);rim.intensity=.42;rim.diffuse=new B.Color3(.72,.90,1);
@@ -51,7 +51,16 @@ const server=http.createServer((req,res)=>{
      const run=rig.action,rise=rig.root.position.y;
      model.state='sit';model.speed=0;
      for(let i=1;i<=24;i++)rig.update(model,.5+i/30);
-     out.push({species,idle,walk:walk[0],run,rise,sit:rig.action,land:rig.root.position.y,triangles:rig.triangles,image});
+     const sit=rig.action,land=rig.root.position.y;
+     let treats=null;
+     if(species==='panda'){
+      const expected=['eat','wave','sleep'],states=['bamboo','greet','sleep'];treats=[];
+      for(let i=0;i<3;i++){
+       model.state=states[i];rig.update(model,1.4+i*.3);treats.push(rig.action);
+       if(!rig.clips.get(expected[i])?.targetedAnimations.length)throw Error('No skeleton track: '+expected[i]);
+      }
+     }
+     out.push({species,idle,walk:walk[0],run,rise,sit,land,triangles:rig.triangles,image,treats});
     }finally{rig?.dispose();camera.dispose();sky.dispose();rim.dispose();}
    }
    const {createFoxRenderer}=await import('/classic-fox-render.mjs');
@@ -72,9 +81,11 @@ const server=http.createServer((req,res)=>{
    if(process.env.COMPANION_PORTRAITS)fs.writeFileSync(path.join(process.env.COMPANION_PORTRAITS,r.species+'.png'),Buffer.from(r.image.split(',')[1],'base64'));
    delete r.image;
   }
-  const [,cat,owl]=results.models;
+  const [,cat,owl,panda]=results.models;
   assert.deepEqual([cat.idle,cat.walk,cat.run,cat.sit],['idle','walk','run','sit']);
   assert.deepEqual([owl.idle,owl.walk,owl.run,owl.sit],['idle','walk','fly','sit']);
+  assert.deepEqual([panda.idle,panda.walk,panda.run,panda.sit,...panda.treats],['idle','walk','run','sit','eat','wave','sleep']);
+  assert.equal(panda.rise,0);assert.ok(panda.triangles<5000,'mobile panda mesh budget');
   assert.equal(cat.rise,0);assert.ok(owl.rise>8&&owl.land<.03);
   assert.ok([cat,owl].every(x=>x.triangles>2000&&x.triangles<3000));
   assert.equal(results.before.active,2);assert.equal(results.after.active,2);
