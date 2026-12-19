@@ -11,6 +11,9 @@ if(process.env.CI){
   ['tests/classic-shop-respawn-browser.cjs'],
   ['--test','tests/classic-smile.cjs'],
   ['tests/classic-smile-browser.cjs'],
+  ['--test','tests/classic-ore-beetle-view.mjs'],
+  ['tests/classic-ore-beetle-browser.cjs'],
+  ['tests/classic-ninja-carry-browser.cjs'],
   ['tests/classic-melee-keep.cjs'],
   ['tests/classic-first-match.cjs']
  ];
