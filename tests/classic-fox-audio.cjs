@@ -40,3 +40,43 @@ test('the FX switch is authoritative, distant cues and dense ambient repeats are
  ctx.currentTime+=1;bank.play('play',a);assert.deepEqual(started,[212*24]);
  bank.play('victory',a,{local:true});assert.deepEqual(started,[212*24,466*24]);
 });
+test('equipped species have distinct Foley; old fox bytes retain their behavior',()=>{
+ const api=g.ClassicFoxAudio;
+ const fox=api.render('summon',2),cat=api.render('summon',2,'cat'),owl=api.render('summon',2,'owl'),panda=api.render('summon',2,'panda');
+ assert.equal(fox.length,287*24);
+ assert.deepEqual([cat.length,owl.length,panda.length],[218*24,294*24,252*24]);
+ assert.deepEqual(api.render('summon',2,'unknown'),fox);
+ for(const [kind,ms] of [['nibble',244],['greet',262]]){
+  const a=api.render(kind,0,'panda'),b=api.render(kind,4,'panda');
+  assert.equal(a.length,ms*24);
+  assert.notDeepEqual(a,b);
+  assert.ok(a.every(Number.isFinite)&&Math.abs(a[0])<.001&&Math.abs(a.at(-1))<.001);
+  assert.equal(api.render(kind,0,'owl').length,0);
+ }
+});
+test('panda nibbling and greeting stay local and fire once per visible state edge',()=>{
+ const observe=g.ClassicFoxAudio.watch();
+ const panda={species:'panda',state:'follow',pose:'idle',visible:true,speed:0};
+ assert.equal(observe(panda,{local:true}),null);
+ panda.pose='groom';
+ assert.equal(observe(panda,{local:true}),'nibble');
+ assert.equal(observe(panda,{local:true}),null);
+ panda.social={pose:'greet'};
+ assert.equal(observe(panda,{local:true}),'greet');
+ panda.social.weight=.8;
+ assert.equal(observe(panda,{local:true}),null);
+ panda.social=null;panda.state='caution';panda.speed=120;
+ assert.equal(observe(panda,{local:true}),'alert');
+ panda.state='follow';
+ assert.equal(observe(panda,{local:true}),null);
+ panda.pose='idle';observe(panda,{local:false});panda.pose='groom';
+ assert.equal(observe(panda,{local:false}),null);
+});
+
+test('polar has a restrained snow and cloth bank independent of whether Umka is equipped',()=>{
+ const bank=g.ClassicFoxAudio,a=bank.render('summon',2,'polar'),b=bank.render('summon',2,'panda');
+ assert.equal(a.length,278*24);
+ assert.notDeepEqual(a,b);
+ assert.ok(a.every(Number.isFinite)&&Math.max(...a)<.58&&Math.abs(a.at(-1))<.001);
+ assert.equal(bank.render('nibble',2,'polar').length,0);
+});
