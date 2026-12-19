@@ -22,6 +22,7 @@ p.on('console',m=>{if(m.type()==='error'&&m.text().includes('Asset preparation')
 if(process.env.CLASSIC_VENDOR_DIR){for(const file of ['babylon.js','babylonjs.loaders.min.js','jszip.min.js'])await p.route('**/'+file,r=>r.fulfill({path:path.join(process.env.CLASSIC_VENDOR_DIR,file),contentType:'text/javascript'}));}
 await p.route('**/babylon-engine.mjs*' ,async r=>{await new Promise(k=>setTimeout(k,3500));return fail?r.abort():r.continue()});
 const heroRequests=[];p.on('request',req=>heroRequests.push(req.url()));
+const isForestOath=url=>/\/classic-heroes\/forest-oath-mobile\.glb\.gz(?:\?|$)/.test(url);
 const archiveStatuses=[];p.on('response',r=>{if(r.url().endsWith('LAST_CITY_anatomy_v2.zip'))archiveStatuses.push(r.status())});
 let firstRange=null,rangeAborted=false,releaseRange=null;
 if(name==='touch-range'){
@@ -60,12 +61,13 @@ if(name==='touch-range'){
 }
 if(name==='landscape'){await p.locator('#assetExit').click();await loader.waitFor({state:'hidden'});await p.waitForTimeout(4000);if(!await p.locator('#lobby').isVisible()||await loader.isVisible())throw Error('exit');}
 else {await loader.waitFor({state:'hidden',timeout:90000});if(!await p.evaluate(()=>inMatch&& !assetLoading))throw Error('match not ready');console.log(name,'fallback?',await p.evaluate(()=>babylonFailed));if(await p.evaluate(()=>babylonFailed)!==fail)throw Error('wrong fallback')}
-if(name==='desktop'&&heroRequests.some(url=>url.includes('/classic-hero-mobile/')))throw Error('Desktop downloaded compact hero assets');
+if(name==='desktop'&&heroRequests.some(url=>url.includes('/classic-hero-mobile/')||isForestOath(url)))throw Error('Desktop downloaded compact hero assets');
 if(name==='touch-fallback'){
  const originals=heroRequests.filter(url=>/\/oni\.glb(?:\?|$)/.test(url)&&!url.includes('/classic-hero-mobile/'));
  const compact=new Set(heroRequests.filter(url=>url.includes('/classic-hero-mobile/')));
  const models=await p.evaluate(()=>modernRenderer?.info().customHeroAssets);
- if(compact.size!==9||!originals.length||models!==10)throw Error('Missing mobile model or fallback: '+JSON.stringify({compact:compact.size,original:originals.length,models}));
+ const oath=new Set(heroRequests.filter(isForestOath));
+ if(compact.size!==8||oath.size!==1||!originals.length||models!==10)throw Error('Missing mobile model or fallback: '+JSON.stringify({compact:compact.size,oath:oath.size,original:originals.length,models}));
  console.log('Mobile: all ten original hero rigs, missing compact Oni recovered');
  if(!archiveStatuses.includes(416)||!archiveStatuses.includes(200))throw Error('Range failure did not recover original archive: '+archiveStatuses);
 }
