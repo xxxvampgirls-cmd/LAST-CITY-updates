@@ -248,17 +248,21 @@
     const wait=Math.max(0,Math.ceil(boss.resp-time));
     const title=state==='waiting'?'Лорд через '+clock(wait):
       state==='available'?'Лорд на арене':ally?'Союзная осада':'Вражеская осада';
+    const defender=state==='enemy'&&typeof currentLordDefender==='function'?currentLordDefender(side):null;
+    const defenderName=defender?.spec?.name||'';
     const detail=state==='waiting'?'Осадная волна за захват':
-      state==='available'?'Захватите с союзниками':ally?'Сопровождайте по центру':'Защитите центр';
+      state==='available'?'Захватите с союзниками':ally?'Сопровождайте по центру':
+      defenderName?defenderName+' · перехват':'Защитите центр';
     const action=siege?'Показать осаду на карте':'Показать логово Лорда';
     put('lcLordTitle',title);put('lcLordDetail',detail);
     const label=title+'. '+detail+'. '+action+'.';
     if(lordObjective.getAttribute('aria-label')!==label)lordObjective.setAttribute('aria-label',label);
     if(lordObjective.title!==action)lordObjective.title=action;
-    if (lordObjective.dataset.state!==state) {
-      lordObjective.dataset.state=state;
+    if (lordObjective.dataset.state!==state||(defenderName&&lordObjective.dataset.defender!==defenderName)) {
       put('lcLordAnnouncement',state==='waiting'?'':title+'. '+detail+'.');
     }
+    if(lordObjective.dataset.state!==state)lordObjective.dataset.state=state;
+    if(lordObjective.dataset.defender!==defenderName)lordObjective.dataset.defender=defenderName;
   }
   function pan(event) {
     if (!cameraInputAllowed()) return;

@@ -67,6 +67,12 @@ const server=http.createServer((req,res)=>{
    await cap(false);
    await see('enemy',/Вражеская осада/);
    assert.match(await read(),/Защитите центр/);
+   // An ally appears only after the coordination system confirms an actual assignment.
+   await page.evaluate(()=>{window.currentLordDefender=team=>team===side?{spec:{name:'Хранитель леса'}}:null;});
+   await goal.locator('#lcLordDetail').getByText('Хранитель леса · перехват',{exact:true}).waitFor({timeout:3500});
+   assert.match(await goal.getAttribute('aria-label'),/Хранитель леса · перехват/);
+   await page.evaluate(()=>{window.currentLordDefender=()=>null;});
+   await goal.locator('#lcLordDetail').getByText('Защитите центр',{exact:true}).waitFor({timeout:3500});
    await page.evaluate(()=>{over=true;finish(false);});
    assert.match(await page.locator('#result').innerText(),/Захваты Лорда: 1 у нас · 1 у соперника/);
    await goal.waitFor({state:'hidden',timeout:3500});
