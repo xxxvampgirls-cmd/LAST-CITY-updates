@@ -19,6 +19,7 @@ section{margin:12px 0;padding:15px;border:1px solid var(--line);border-radius:13
 <section><h2>Контакт оружия и щита</h2><div class="group" id="contacts"></div></section>
 <section><h2>Башни и роботы</h2><div class="group" id="frontline"></div></section>
 <section><h2>Дальние атаки героев</h2><p>Запуск слышен сразу, а попадание только после подтверждённого контакта. У лучника и мага по пять вариантов каждого эффекта.</p><div class="group" id="ranged"></div></section>
+<section><h2>Золото, покупки и награды</h2><div class="group" id="economy"></div></section>
 <div id="cues"></div>
 <section><h2>Лесные монстры</h2><select id="monster" aria-label="Вид монстра"></select><div class="group" id="neutral"></div></section>
 </main>
@@ -26,6 +27,7 @@ section{margin:12px 0;padding:15px;border:1px solid var(--line);border-radius:13
 <script src="classic-recorded-contacts.js?v=1"></script>
 <script src="classic-frontline-audio.js?v=1"></script>
 <script src="classic-ranged-audio.js?v=1"></script>
+<script src="classic-economy-audio.js?v=1"></script>
 <script src="classic-quiet-audio.js?v=4"></script>
 <script src="classic-monster-spawn-audio.js?v=mix1-1"></script>
 <script type="module">
@@ -39,6 +41,7 @@ const audio=window.createClassicQuietAudio(()=>state);
 const contacts=window.ClassicRecordedContacts.create(()=>({on:true,ctx:state.ctx,output:mixer?.input('fx')}));
 const front=window.ClassicFrontlineAudio.create(()=>({on:true,ctx:state.ctx,output:mixer?.input('fx')}));
 const ranged=window.ClassicRangedAudio.create(()=>({on:true,ctx:state.ctx,output:mixer?.input('fx')}));
+const economy=window.ClassicEconomyAudio.create(()=>({on:true,ctx:state.ctx,level:values,output:state.output}));
 async function unlock(){
   if(!state.ctx){
     state.ctx=new (window.AudioContext||window.webkitAudioContext)();
@@ -68,7 +71,7 @@ button($('maps'),'Остановить атмосферу',()=>audio.stopAmbienc
 cues.forEach(([title,items],group)=>{
   const section=document.createElement('section'),heading=document.createElement('h2'),controls=document.createElement('div');
   heading.textContent=title;controls.className='group';section.append(heading,controls);$('cues').append(section);
-  items.forEach((label,i)=>button(controls,label,()=>audio.cue(group,i)));
+  items.forEach((label,i)=>{if(group!==1||![13,14,15,16,19].includes(i))button(controls,label,()=>audio.cue(group,i));});
 });
 for(const [label,event] of [
   ['Взмах',{kind:'swing',style:5}],['Клинок',{style:0}],['Тяжёлый удар',{style:8,hard:true}],
@@ -90,6 +93,12 @@ for(const [label,kind] of [
  ['Магия · запуск','spellLaunch'],['Магия · попадание','spellImpact']
 ]){
   button($('ranged'),label,()=>{if(!ranged.play(kind,null,{local:true}))throw Error('audio unavailable');});
+}
+for(const [label,kind] of [
+ ['Сбор монеты','coin'],['Покупка снаряжения','buy'],['Раскол скорлупы','crack'],
+ ['Появление спутника','hatch'],['Награда','reward'],['Уровень повышен','level']
+]){
+ button($('economy'),label,()=>{economy.play(kind);});
 }
 const beasts=[['cyberwolf','Киберволк','wolf'],['scarab','Скарабей','scarab'],['plasmabeast','Плазмозверь','plasma'],['golem','Энергоголем'],['drone','Дрон-охотник','drone'],['orebeetle','Рудный жук'],['lord','Лорд','lord'],['guardian','Хранитель']];
 beasts.forEach(([id,label])=>$('monster').add(new Option(label,id)));
