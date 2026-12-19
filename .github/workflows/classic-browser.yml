@@ -18,6 +18,7 @@ on:
       - 'tests/classic-economy-audio*'
       - 'tests/classic-bot-dodge-browser.cjs'
       - 'tests/classic-fox-caution-browser.cjs'
+      - 'tests/classic-kitsune-grip-browser.cjs'
       - 'tests/classic-frame-bench*'
       - 'arena/audio/classic/contact/**'
   workflow_dispatch:
@@ -82,6 +83,8 @@ jobs:
           node --test tests/classic-fox-party.cjs tests/classic-fox-pose.cjs tests/classic-plasma-reactor.mjs
           node tests/classic-fox-caution-browser.cjs
           node tests/classic-bot-dodge-browser.cjs
+          node --test tests/classic-weapon-kit.cjs
+          KITSUNE_MATCH=1 node tests/classic-kitsune-grip-browser.cjs
       - name: Foreground frame timing
         if: matrix.suite == 'frame-pacing'
         run: |
