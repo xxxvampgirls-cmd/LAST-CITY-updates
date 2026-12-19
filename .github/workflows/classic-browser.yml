@@ -26,6 +26,7 @@ on:
       - 'tests/classic-economy-audio*'
       - 'tests/classic-bot-dodge-browser.cjs'
       - 'tests/classic-siege-defense*'
+      - 'tests/classic-siege-escort*'
       - 'tests/classic-fox-caution-browser.cjs'
       - 'tests/classic-fox-audio*'
       - 'tests/classic-neutral-foley*'
@@ -123,6 +124,7 @@ jobs:
           node tests/classic-bot-dodge-browser.cjs
           node --test tests/classic-siege-defense.cjs
           node tests/classic-siege-defense-browser.cjs
+          node tests/classic-siege-escort-browser.cjs
           node --test tests/classic-weapon-kit.cjs
           KITSUNE_MATCH=1 node tests/classic-kitsune-grip-browser.cjs
           node --test tests/classic-selectable-pets.cjs

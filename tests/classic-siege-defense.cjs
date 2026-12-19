@@ -31,3 +31,24 @@ test('the base becomes the defended objective only once the central lane is brea
  assert.equal(s.update(1).objective,s.towers[0]);
  s.towers[0].hp=0;assert.equal(s.update(1.4).objective,s.bases[0]);
 });
+test('an allied siege past its home stretch draws one healthy nearby mid bot, not the player or a flank',()=>{
+ const s=scene();s.foe.team=0;s.siege.team=0;s.siege.x=380;s.siege.f=.28;s.flank.x=376;
+ s.a.x=172;s.b.x=100;s.foe.x=60;
+ assert.equal(s.update(1),null);
+ assert.equal(s.brain.escort?.hero,s.a);
+ assert.equal(s.brain.escort?.siege,s.siege);
+ s.a.hp=140;s.b.x=240;
+ s.update(1.01);
+ assert.equal(s.brain.escort?.hero,s.b);
+ s.siege.hp=0;s.update(1.02);
+ assert.equal(s.brain.escort,null);
+});
+test('no escort at spawn, critical siege HP, or a busy existing fighter; mirror progress for red',()=>{
+ const s=scene();
+ s.siege.x=550;s.foe.x=450;s.siege.f=.89;
+ s.update(1);assert.equal(s.brain.escort,null);
+ s.siege.f=.70;s.update(1.4,h=>h===s.foe);assert.equal(s.brain.escort,null);
+ s.update(1.8);assert.equal(s.brain.escort?.hero,s.foe);
+ s.siege.hp=90;s.update(1.81);assert.equal(s.brain.escort,null);
+ s.brain.reset();assert.equal(s.brain.escort,null);
+});
