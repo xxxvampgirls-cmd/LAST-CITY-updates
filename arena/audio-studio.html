@@ -32,6 +32,7 @@ section{margin:12px 0;padding:15px;border:1px solid var(--line);border-radius:13
 <script src="classic-ultimate-audio.js?v=1"></script>
 <script src="classic-economy-audio.js?v=1"></script>
 <script src="classic-fox-audio.js?v=1"></script>
+<script src="classic-neutral-foley.js?v=1"></script>
 <script src="classic-quiet-audio.js?v=4"></script>
 <script src="classic-monster-spawn-audio.js?v=mix1-1"></script>
 <script type="module">
@@ -41,6 +42,7 @@ const state={on:true,preview:true,paused:true,match:false};
 const values={music:.12,ambience:.32,fx:.20,ui:.25};
 let mixer,spawn;
 const behaviors=new Map();
+const neutralFoley=window.ClassicNeutralFoley.create(()=>({on:true,ctx:state.ctx,output:mixer?.input('fx')}));
 const foxSounds=window.ClassicFoxAudio.create(()=>({on:true,ctx:state.ctx,output:mixer?.input('fx')}));
 const audio=window.createClassicQuietAudio(()=>state);
 const contacts=window.ClassicRecordedContacts.create(()=>({on:true,ctx:state.ctx,output:mixer?.input('fx')}));
@@ -118,9 +120,13 @@ for(const [label,kind] of [
 }
 const beasts=[['cyberwolf','Киберволк','wolf'],['scarab','Скарабей','scarab'],['plasmabeast','Плазмозверь','plasma'],['golem','Энергоголем'],['drone','Дрон-охотник','drone'],['orebeetle','Рудный жук'],['lord','Лорд','lord'],['guardian','Хранитель']];
 beasts.forEach(([id,label])=>$('monster').add(new Option(label,id)));
-for(const [kind,title] of [['warning','Предупреждение'],['respawn','Возрождение'],['step','Движение'],['attack','Атака'],['death','Гибель']]){
+for(const [kind,title] of [['warning','Предупреждение'],['respawn','Возрождение'],['step','Движение'],['attack','Атака'],['death','Гибель'],['impact','Удар волной']]){
   button($('neutral'),title,async()=>{
     const id=$('monster').value,motif=beasts.find(b=>b[0]===id)?.[2];
+    if(window.ClassicNeutralFoley.supported(id,kind)){
+      if(!neutralFoley.play(id,kind,null,{local:true,preview:true}))throw Error('audio unavailable');
+      return;
+    }
     if(kind==='respawn'||(kind==='warning'&&!motif)){spawn.play(id,kind);return;}
     if(!behaviors.has(id)&&motif){
       const voice=createCyberwolfAudio({context:state.ctx,destination:mixer.input('fx'),motif});
@@ -128,10 +134,14 @@ for(const [kind,title] of [['warning','Предупреждение'],['respawn'
     }
     behaviors.get(id)?.play(kind);
   });
+  $('neutral').lastElementChild.dataset.cue=kind;
 }
 function filterMonster(){
-  const supported=Boolean(beasts.find(b=>b[0]===$('monster').value)?.[2]);
-  [...$('neutral').children].slice(2).forEach(b=>b.hidden=!supported);
+  const id=$('monster').value, motif=Boolean(beasts.find(b=>b[0]===id)?.[2]);
+  for(const b of $('neutral').children){
+    const kind=b.dataset.cue, shared=kind==='warning'||kind==='respawn'||motif&&kind!=='impact';
+    b.hidden=!shared&&!window.ClassicNeutralFoley.supported(id,kind);
+  }
 }
 $('monster').onchange=filterMonster;filterMonster();
 window.addEventListener('pagehide',()=>{audio.stopAmbience();});
