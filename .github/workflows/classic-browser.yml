@@ -22,6 +22,7 @@ on:
       - 'tests/classic-fox-audio*'
       - 'tests/classic-neutral-foley*'
       - 'tests/classic-footsteps*'
+      - 'tests/classic-shop-tray-browser.cjs'
       - 'tests/classic-kitsune-grip-browser.cjs'
       - 'tests/classic-companion-rig*'
       - 'tests/classic-selectable-pets*'
@@ -91,6 +92,7 @@ jobs:
           node --test tests/classic-lobby-dance.test.mjs
           node tests/classic-lobby-dance-browser.cjs
           node tests/classic-first-guide-browser.cjs
+          node tests/classic-shop-tray-browser.cjs
       - name: Companions and neutral encounters
         if: matrix.suite == 'behavior'
         run: |
