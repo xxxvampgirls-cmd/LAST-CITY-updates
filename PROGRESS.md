@@ -1,5 +1,9 @@
 # LAST CITY Classic 137 DEV
 
+## Classic · Быстрее загружается лисёнок
+
+Для оригинальной 3D-лисьей модели загружается 507 КБ из прежнего архива вместо 4,66 МБ. Геометрия, материалы, анимации, монеты и Evolution не менялись. При отсутствии поддержки диапазонов игра открывает прежний архив. [Замеры и проверка](docs/classic-fox-loading.md).
+
 ## Classic · Ember Seal projectile release
 
 The Lava Golem’s ordinary 3D shot now leaves the animated crystal after a 60 ms visual windup, instead of starting at his body on the input frame. The world-space launch stays fixed during recoil. The existing 200 ms hit, damage, cooldown, audio, model and grip are untouched. [Rendered regression and limits](docs/classic-ember-release.md).

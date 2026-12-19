@@ -17,9 +17,37 @@ export function makeFoxPrototype(B,scene){
  return {root,update(p,t){root.setEnabled(true);root.position.set(p.x,p.walk?Math.abs(Math.sin(p.gait||0))*.9:0,p.y);root.rotation.y=-(p.angle||0);let k=p.scale||1;root.scaling.setAll(k);for(let a of legs)a.leg.rotation.z=p.walk?Math.sin((p.gait||0)+a.phase)*.56:.025*Math.sin(t*2+a.phase);for(let a of tails){a.t.rotation.y=Math.sin(t*3+a.i*.85)*.16;a.t.rotation.z=Math.sin(t*2.4+a.i*.5)*.09}},hide(){root.setEnabled(false)},dispose(){root.dispose(false,true)}}
 }
 
+// Exact DEFLATE member GLB/animal_fox.glb from the shipped CC0 ZIP.
+const FOX_ARCHIVE='./Cute-Pets-Wildlife-FREE-Sample-CC0.zip';
+const FOX_RANGE='bytes=538940-1046155', FOX_CONTENT_RANGE='bytes 538940-1046155/4655836';
+async function fetchFoxRange(){
+ if(typeof DecompressionStream!=='function')return null;
+ try{
+  const res=await fetch(FOX_ARCHIVE,{headers:{Range:FOX_RANGE}});
+  if(res.status===200)return {zip:await res.arrayBuffer()};
+  if(res.status!==206||res.headers.get('content-range')!==FOX_CONTENT_RANGE){
+   await res.body?.cancel();return null;
+  }
+  const member=await res.arrayBuffer();
+  if(member.byteLength!==507216)return null;
+  // Wrap the existing DEFLATE payload in GZIP so the browser verifies CRC and size.
+  const header=new Uint8Array([31,139,8,0,0,0,0,0,0,255]), tail=new DataView(new ArrayBuffer(8));
+  tail.setUint32(0,0xd7c9f0bb,true);tail.setUint32(4,940392,true);
+  const bytes=await new Response(new Blob([header,member,tail.buffer]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  if(bytes.byteLength!==940392||new DataView(bytes).getUint32(0,true)!==0x46546c67)return null;
+  return {glb:new Uint8Array(bytes)};
+ }catch{return null;}
+}
+
 async function fetchFoxBytes(){
- const res=await fetch('./Cute-Pets-Wildlife-FREE-Sample-CC0.zip');if(!res.ok)throw Error('Pet ZIP '+res.status);
- const buf=await res.arrayBuffer(),d=new DataView(buf),u=new Uint8Array(buf);let end=-1;
+ const partial=await fetchFoxRange();
+ if(partial?.glb)return partial.glb;
+ let buf=partial?.zip;
+ if(!buf){
+  const res=await fetch(FOX_ARCHIVE);if(!res.ok)throw Error('Pet ZIP '+res.status);
+  buf=await res.arrayBuffer();
+ }
+ const d=new DataView(buf),u=new Uint8Array(buf);let end=-1;
  for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--)if(d.getUint32(i,true)===0x06054b50){end=i;break}
  if(end<0)throw Error('ZIP directory missing');let p=d.getUint32(end+16,true),entries=[];
  for(let j=0;j<d.getUint16(end+10,true);j++){if(d.getUint32(p,true)!==0x02014b50)throw Error('Invalid ZIP');let n=d.getUint16(p+28,true),name=new TextDecoder().decode(u.subarray(p+46,p+46+n));if(/fox/i.test(name)&&/\.glb$/i.test(name))entries.push({name,p});p+=46+n+d.getUint16(p+30,true)+d.getUint16(p+32,true)}

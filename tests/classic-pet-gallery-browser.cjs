@@ -6,6 +6,10 @@ const mime={html:'text/html',js:'text/javascript',mjs:'text/javascript',css:'tex
 const server=http.createServer((req,res)=>{
  const p=new URL(req.url,'http://localhost').pathname,f=path.resolve(root,'.'+(p==='/'?'/index.html':p));
  if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404).end();return}
+ if(p==='/Cute-Pets-Wildlife-FREE-Sample-CC0.zip' && req.headers.range==='bytes=538940-1046155'){
+  res.writeHead(206,{'content-type':'application/zip','content-range':'bytes 538940-1046155/'+fs.statSync(f).size,'content-length':507216});
+  fs.createReadStream(f,{start:538940,end:1046155}).pipe(res);return;
+ }
  res.setHeader('content-type',mime[f.split('.').at(-1)]||'application/octet-stream');
  fs.createReadStream(f).pipe(res);
 });
@@ -15,7 +19,8 @@ const server=http.createServer((req,res)=>{
   for(const [width,height,touch] of [[320,568,true],[390,720,true],[1280,800,false]]){
    const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
    try{
-   const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch}),errors=[],requests=[];
+   const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch}),errors=[],requests=[],foxDownloads=[];
+   page.on('response',r=>{if(r.url().endsWith('/Cute-Pets-Wildlife-FREE-Sample-CC0.zip'))foxDownloads.push([r.status(),r.headers()['content-length']])});
    page.on('pageerror',e=>errors.push(e.message));
    page.on('request',r=>{if(/\/companions\/\w+\.glb$/.test(r.url()))requests.push(r.url().split('/').at(-1))});
    if(vendor)await page.route('https://**/*',r=>{
@@ -45,6 +50,8 @@ const server=http.createServer((req,res)=>{
       observed[0].skeletons.length===1&&observed[0].getActiveMeshes().data.some(m=>m?.isEnabled()&&new RegExp(s+((s==='panda'||s==='polar'||s==='smile')?'(?:_mesh)?_LOD0':'_LOD1'),'i').test(m.name))&&observed[0].getFrameId()>1;
    },species,{timeout:45000});
    await actual('fox');
+   assert.ok(foxDownloads.length>0);
+   assert.ok(foxDownloads.every(([status,bytes])=>status===206&&bytes==='507216'),JSON.stringify(foxDownloads));
    assert.deepEqual(requests,[]);
    await click(page.locator('[data-companion=cat]'));
    await actual('cat');
