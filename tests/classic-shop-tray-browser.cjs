@@ -69,7 +69,13 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.evaluate(()=>menuOpen),false);
     await launcher.click();await page.keyboard.press('Shift+Tab');await shop.waitFor({state:'hidden'});
    }else{
-    await close.click();await shop.waitFor({state:'hidden'});
+    // A genuine touch must hit Close rather than a game/DEV overlay.
+    const hit=await close.evaluate(e=>{
+     const r=e.getBoundingClientRect(),target=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+     return {close:e.contains(target),blocker:target?.id};
+    });
+    assert.equal(hit.close,true,'Close covered at '+width+'x'+height+': '+hit.blocker);
+    await close.tap();await shop.waitFor({state:'hidden'});
    }
    assert.equal(await launcher.getAttribute('aria-expanded'),'false');
    assert.deepEqual(errors,[]);

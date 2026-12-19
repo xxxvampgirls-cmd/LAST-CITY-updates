@@ -37,3 +37,6 @@ body.inmatch #shop{
 @media(orientation:portrait) and (max-width:480px){
  body.inmatch #shop{width:min(260px,calc(100% - 80px));}
 }
+
+/* Do not let the fixed debug controls intercept shop taps. */
+body.inmatch.lc-shop-open .lc-dev-shell{visibility:hidden}
