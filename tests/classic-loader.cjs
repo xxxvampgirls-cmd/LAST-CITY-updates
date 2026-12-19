@@ -4,17 +4,26 @@ const server=http.createServer((req,res)=>{
  const filename=path.join(root,decodeURIComponent(req.url.split('?')[0]==='/'?'index.html':req.url.split('?')[0]));
  if(!filename.startsWith(root+path.sep)||!fs.existsSync(filename)){res.writeHead(404);return res.end()}
  const types={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.html':'text/html','.svg':'image/svg+xml','.webp':'image/webp','.glb':'model/gltf-binary'};
- res.setHeader('Content-Type',types[path.extname(filename)]||'application/octet-stream');fs.createReadStream(filename).pipe(res);
+ res.setHeader('Content-Type',types[path.extname(filename)]||'application/octet-stream');
+ const match=path.basename(filename)==='LAST_CITY_anatomy_v2.zip'&&/^bytes=(\d+)-(\d+)$/.exec(req.headers.range||'');
+ if(match){const size=fs.statSync(filename).size,start=+match[1],end=+match[2];
+  if(start>end||end>=size){res.writeHead(416);return res.end()}
+  res.writeHead(206,{'Content-Range':`bytes ${start}-${end}/${size}`,'Content-Length':end-start+1});
+  return fs.createReadStream(filename,{start,end}).pipe(res);
+ }
+ fs.createReadStream(filename).pipe(res);
 }).listen(0,'127.0.0.1');server.unref();
 const {chromium}=require('playwright-core');
 (async()=>{let b=await chromium.launch({headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader']});try{
-const cases=[['desktop',1280,720,0,false],['portrait',390,844,1,true],['landscape',844,390,3,false],['touch-fallback',844,390,1,false]];
+const cases=[['desktop',1280,720,0,false],['portrait',390,844,1,true],['landscape',844,390,3,false],['touch-fallback',844,390,1,false],['touch-range',844,390,0,false]];
 for(const [name,width,height,map,fail] of (process.argv.includes('--race-only')?[]:cases)){
 let p=await b.newPage({viewport:{width,height},hasTouch:name!=='desktop'}); await p.addInitScript(m=>localStorage.setItem('last-city-profile-v03',JSON.stringify({map:m})),map);
 p.on('console',m=>{if(m.type()==='error'&&m.text().includes('Asset preparation'))console.log(m.text())});
 if(process.env.CLASSIC_VENDOR_DIR){for(const file of ['babylon.js','babylonjs.loaders.min.js','jszip.min.js'])await p.route('**/'+file,r=>r.fulfill({path:path.join(process.env.CLASSIC_VENDOR_DIR,file),contentType:'text/javascript'}));}
 await p.route('**/babylon-engine.mjs*' ,async r=>{await new Promise(k=>setTimeout(k,3500));return fail?r.abort():r.continue()});
 const heroRequests=[];p.on('request',req=>heroRequests.push(req.url()));
+const archiveStatuses=[];p.on('response',r=>{if(r.url().endsWith('LAST_CITY_anatomy_v2.zip'))archiveStatuses.push(r.status())});
+if(name==='touch-fallback')await p.route('**/LAST_CITY_anatomy_v2.zip',r=>r.request().headers().range?r.fulfill({status:416,body:'test: byte ranges disabled'}):r.continue());
 if(name==='touch-fallback')await p.route(/\/classic-hero-mobile\/oni\.glb(?:\?|$)/,r=>r.fulfill({status:404,body:'test: compact Oni unavailable'}));
 await p.goto('http://127.0.0.1:'+server.address().port+'/?gpu=0',{waitUntil:'domcontentloaded'});
 await p.locator('#skipIntro').click({timeout:1800}).catch(()=>{});await p.locator('button.lc-v2-play').click();const loader=p.locator('#assetLoading');await loader.waitFor({state:'visible'});
@@ -37,6 +46,12 @@ if(name==='touch-fallback'){
  const models=await p.evaluate(()=>modernRenderer?.info().customHeroAssets);
  if(compact.size!==9||!originals.length||models!==10)throw Error('Missing mobile model or fallback: '+JSON.stringify({compact:compact.size,original:originals.length,models}));
  console.log('Mobile: all ten original hero rigs, missing compact Oni recovered');
+ if(!archiveStatuses.includes(416)||!archiveStatuses.includes(200))throw Error('Range failure did not recover original archive: '+archiveStatuses);
+}
+if(name==='touch-range'){
+ const models=await p.evaluate(()=>modernRenderer?.info().classicJungleAssets);
+ if(models!==3||archiveStatuses.length!==1||archiveStatuses[0]!==206)throw Error('Mobile jungle: '+JSON.stringify({models,archiveStatuses}));
+ console.log('Mobile: partial archive supplied all three legacy slots and native Lord was retained');
 }
 await p.close()
 }
