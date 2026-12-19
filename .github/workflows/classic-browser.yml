@@ -20,6 +20,7 @@ on:
       - 'tests/classic-fox-caution-browser.cjs'
       - 'tests/classic-fox-audio*'
       - 'tests/classic-neutral-foley*'
+      - 'tests/classic-footsteps*'
       - 'tests/classic-kitsune-grip-browser.cjs'
       - 'tests/classic-frame-bench*'
       - 'tests/classic-pose-batch*'
@@ -79,6 +80,8 @@ jobs:
           node tests/classic-fox-audio-browser.cjs
           node --test tests/classic-neutral-foley.cjs
           node tests/classic-neutral-foley-browser.cjs
+          node --test tests/classic-footsteps.cjs
+          node tests/classic-footsteps-browser.cjs
       - name: Real lobby choreography
         if: matrix.suite == 'lobby'
         run: |
