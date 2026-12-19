@@ -9,6 +9,8 @@ if(process.env.CI){
   ['--test','tests/classic-guardian-view.mjs'],
   ['tests/classic-guardian-browser.cjs'],
   ['tests/classic-shop-respawn-browser.cjs'],
+  ['--test','tests/classic-smile.cjs'],
+  ['tests/classic-smile-browser.cjs'],
   ['tests/classic-melee-keep.cjs'],
   ['tests/classic-first-match.cjs']
  ];

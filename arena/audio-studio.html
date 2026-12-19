@@ -31,7 +31,7 @@ section{margin:12px 0;padding:15px;border:1px solid var(--line);border-radius:13
 <script src="classic-ranged-audio.js?v=1"></script>
 <script src="classic-ultimate-audio.js?v=1"></script>
 <script src="classic-economy-audio.js?v=1"></script>
-<script src="classic-fox-audio.js?v=2"></script>
+<script src="classic-fox-audio.js?v=smile1"></script>
 <script src="classic-neutral-foley.js?v=1"></script>
 <script src="classic-footsteps.js?v=1"></script>
 <script src="classic-quiet-audio.js?v=5"></script>
@@ -117,7 +117,8 @@ for(const [label,kind,species] of [
  ['Лиса · призыв','summon'],['Лиса · насторожилась','alert'],['Лиса · играет','play'],
  ['Лиса · встреча','reunion'],['Лиса · победа','victory'],
  ['Кот · призыв','summon','cat'],['Сова · призыв','summon','owl'],['Пончик · призыв','summon','panda'],
- ['Пончик · грызёт бамбук','nibble','panda'],['Пончик · приветствие','greet','panda'],['Умка · призыв','summon','polar']
+ ['Пончик · грызёт бамбук','nibble','panda'],['Пончик · приветствие','greet','panda'],['Умка · призыв','summon','polar'],
+ ['Улыбашка · шорох цветка','greet','smile']
 ]){
   button($('foxSounds'),label,()=>{if(!foxSounds.play(kind,null,{local:true,preview:true,species}))throw Error('audio unavailable');});
 }
