@@ -6,7 +6,7 @@ const compactHeroes=new Set([
 ]);
 export function heroLoadFiles(file,compact){
  const original=file+'.glb';
- return compact&&compactHeroes.has(file)?['classic-hero-mobile/'+original+'?v=1',original]:[original];
+ return compact&&compactHeroes.has(file)?['classic-hero-mobile/'+original+(file==='iskra'?'?v=tanuki-scout1':'?v=1'),original]:[original];
 }
 export async function loadClassicHeroAsset(file,compact,load){
  const [first,original]=heroLoadFiles(file,compact);
