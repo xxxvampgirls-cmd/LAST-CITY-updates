@@ -22,6 +22,8 @@ on:
       - 'tests/classic-neutral-foley*'
       - 'tests/classic-footsteps*'
       - 'tests/classic-kitsune-grip-browser.cjs'
+      - 'tests/classic-companion-rig*'
+      - 'tests/classic-selectable-pets*'
       - 'tests/classic-frame-bench*'
       - 'tests/classic-pose-batch*'
       - 'arena/audio/classic/contact/**'
@@ -95,6 +97,9 @@ jobs:
           node tests/classic-bot-dodge-browser.cjs
           node --test tests/classic-weapon-kit.cjs
           KITSUNE_MATCH=1 node tests/classic-kitsune-grip-browser.cjs
+          node --test tests/classic-selectable-pets.cjs
+          node tests/classic-companion-rig-browser.cjs
+          node tests/classic-selectable-pets-browser.cjs --touch
       - name: Foreground frame timing
         if: matrix.suite == 'frame-pacing'
         run: |
