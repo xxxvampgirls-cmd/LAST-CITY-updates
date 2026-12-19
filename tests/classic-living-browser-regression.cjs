@@ -98,6 +98,21 @@ const server=http.createServer((req,res)=>{
      }
     }
     result.cyberwolfFoundries=foundries.size;
+    const {reactorAnchors,buildReactor}=await import('/classic-plasma-reactor.mjs');
+    const plasma=camps.filter(z=>z.species==='plasmabeast');
+    fail(plasma.length===2,'two Plasma Beast sites required');
+    const reactors=reactorAnchors(worldForRender(),new Set([...sites.values(),...foundries.values()]));
+    for(const z of plasma){
+     const c=z.home??z,anchor=reactors.get(z),g=buildReactor(z,{height:testTerrain.height,entryAngle:.69,anchor});
+     fail(free(c.x,c.y,10),'reactor center not walkable');
+     fail([paths[1][1],paths[1].at(-2)].map(start=>findRoute(start,c).at(-1)).every(p=>p&&D(p,c)<32),'plasma site approaches restricted');
+     for(let i=0;i<g.details.positions.length;i+=3){
+      const [x,h,y]=g.details.positions.slice(i,i+3);
+      if(h-testTerrain.height(x,y)>1.1)fail(anchor&&!free(x,y,0),'tall crystal inside walkable land');
+     }
+    }
+    result.plasmaReactors={sites:plasma.length,crystals:reactors.size,approaches:4};
+
     reset(1);
     const {neoMode,neoCoverage,neoPad}=await import('/classic-neo-tokyo.mjs');
     const neo=worldForRender(), district=neoMode(neo,new URLSearchParams());

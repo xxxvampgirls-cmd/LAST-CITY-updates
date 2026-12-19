@@ -1,3 +1,4 @@
+import {reactorOn,reactorAnchors} from './classic-plasma-reactor.mjs?v=1';
 import {foundryOn,foundryAnchors} from './classic-cyberwolf-foundry.mjs?v=1';
 import {scarabRuinsOn,scarabRuinAnchors} from './classic-scarab-ruins.mjs?v=1';
 import { battlegroundBridge } from './classic-battleground.mjs?v=1';
@@ -19,7 +20,9 @@ const seedGen=seed=>()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/429496729
 function layoutWorld(w,valley,library,settings) {
   const scarabMarks=new Set(scarabRuinAnchors(w).values());
   const ruins=new Set(scarabRuinsOn(w,settings)?scarabMarks:[]);
-  if(foundryOn(w,settings))for(const anchor of foundryAnchors(w,scarabMarks).values())ruins.add(anchor);
+  const foundryMarks=foundryAnchors(w,scarabMarks);
+  if(foundryOn(w,settings))for(const anchor of foundryMarks.values())ruins.add(anchor);
+  if(reactorOn(w,settings))for(const anchor of reactorAnchors(w,new Set([...scarabMarks,...foundryMarks.values()])).values())ruins.add(anchor);
   const S=w.size,items=[],rand=seedGen(7223+w.index),art=valley.battleground;
   function put(asset,x,y,r,height,angle=0,opt={}){
     items.push({asset,x,y,r,height,angle,seed:x*.4+y*.25,...opt});

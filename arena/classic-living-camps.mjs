@@ -1,3 +1,4 @@
+import {reactorAnchors,buildReactor} from './classic-plasma-reactor.mjs?v=1';
 import {foundryAnchors,buildFoundry} from './classic-cyberwolf-foundry.mjs?v=1';
 import {scarabRuinAnchors,buildScarabRuins} from './classic-scarab-ruins.mjs?v=1';
 import {buildLordSanctuary,lordShrineOpacity} from './classic-lord-sanctuary.mjs?v=1';
@@ -213,7 +214,7 @@ export function buildLivingCampGeometry(z,{height=()=>0,entryAngle=0,river=null}
   return {style,center:{x,y},entryAngle:a0,floor,details};
 }
 
-export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=>false,scarab=()=>false,foundry=()=>false}={}){
+export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=>false,scarab=()=>false,foundry=()=>false,reactor=()=>false}={}){
   const sites=[];
   let material=null,worldId,worldRef,disposed=false,visible=0;
   function ensureMaterial(){
@@ -244,6 +245,7 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
       const scarabMarks=scarabRuinAnchors(w);
       const ruins=scarab(w)?scarabMarks:new Map();
       const foundries=foundry(w)?foundryAnchors(w,new Set(scarabMarks.values())):new Map();
+      const reactors=reactor(w)?reactorAnchors(w,new Set([...scarabMarks.values(),...foundryAnchors(w,new Set(scarabMarks.values())).values()])):new Map();
       const list=actors??[...(w.camps??[]),...(w.bosses??[])];
       for(const z of list){
         if(!finite(pin(z)))continue;
@@ -254,10 +256,12 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
         const scarabArt=anchor?buildScarabRuins(z,{...params,anchor}):null;
         const machine=foundries.get(z);
         const foundryArt=machine?buildFoundry(z,{...params,anchor:machine}):null;
-        const special=shrine||scarabArt||foundryArt;
+        const crystal=reactors.get(z);
+        const reactorArt=style.id==='plasmabeast'&&reactor(w)?buildReactor(z,{...params,anchor:crystal}):null;
+        const special=shrine||scarabArt||foundryArt||reactorArt;
         const g=special?{...special,center:pin(z),style}:buildLivingCampGeometry(z,params);
         const id=g.style.id+' '+sites.length;
-        sites.push({...g.center,radius:machine?distTo(g.center,machine)+machine.r:scarabArt?255:shrine?165:g.style.radius,shrine:shrine?.anchor,ruin:anchor,machine,opacity:1,visible:true,detailed:true,triangles:(g.floor.indices.length+g.details.indices.length)/3,
+        sites.push({...g.center,radius:crystal?distTo(g.center,crystal)+crystal.r:machine?distTo(g.center,machine)+machine.r:scarabArt?255:shrine?165:g.style.radius,shrine:shrine?.anchor,ruin:anchor,machine,crystal,reactor:Boolean(reactorArt),opacity:1,visible:true,detailed:true,triangles:(g.floor.indices.length+g.details.indices.length)/3,
           floor:mesh('camp floor '+id,g.floor),details:mesh('camp trim '+id,g.details)});
       }
       visible=sites.length;return sites.length;
@@ -271,9 +275,9 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
         const detail=show&&(d<=Math.max(250,radius*.73+p.radius)**2);
         if(show!==p.visible){p.floor.setEnabled(show);p.visible=show;}
         if(detail!==p.detailed){p.details.setEnabled(detail);p.detailed=detail;}
-        if(detail&&(p.shrine||p.ruin||p.machine)&&view){
+        if(detail&&(p.shrine||p.ruin||p.machine||p.crystal)&&view){
           const boss=p.shrine?view.bosses?.find(z=>z.kind==='lord'):null, focus=boss?.hp>0?boss:p;
-          const target=Math.min(lordShrineOpacity(p.shrine,focus,view),lordShrineOpacity(p.shrine||p.ruin||p.machine,view.player,view));
+          const target=Math.min(lordShrineOpacity(p.shrine,focus,view),lordShrineOpacity(p.shrine||p.ruin||p.machine||p.crystal,view.player,view));
           p.opacity+=(target-p.opacity)*(1-Math.exp(-14*dt));
           if(Math.abs(target-p.opacity)<.009)p.opacity=target;
           p.details.visibility=p.opacity;
@@ -281,7 +285,7 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
         if(show)visible++;
       }
     },
-    stats(){return {sites:sites.length,visible,sanctuaries:sites.filter(s=>s.shrine).length,batches:sites.length*2,materials:Number(Boolean(material)),scarabRuins:sites.filter(s=>s.ruin).length,cyberwolfFoundries:sites.filter(s=>s.machine).length,triangles:sites.reduce((t,s)=>t+s.triangles,0)};},
+    stats(){return {sites:sites.length,visible,sanctuaries:sites.filter(s=>s.shrine).length,batches:sites.length*2,materials:Number(Boolean(material)),scarabRuins:sites.filter(s=>s.ruin).length,plasmaReactors:sites.filter(s=>s.reactor).length,plasmaCrystals:sites.filter(s=>s.crystal).length,cyberwolfFoundries:sites.filter(s=>s.machine).length,triangles:sites.reduce((t,s)=>t+s.triangles,0)};},
     clear,
     dispose(){if(disposed)return;disposed=true;clear();material?.dispose();material=null;}
   };
