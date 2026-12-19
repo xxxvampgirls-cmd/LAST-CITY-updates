@@ -5,6 +5,7 @@ import {foundryOn} from './classic-cyberwolf-foundry.mjs?v=1';
 import {scarabRuinsOn} from './classic-scarab-ruins.mjs?v=1';
 import {sanctuaryOn} from './classic-lord-sanctuary.mjs?v=1';
 import {fortressPlan,fortressOn} from './classic-fortress.mjs?v=1';
+import {isEnergyGolem,energyGolemClip,energyGolemPhase,ENERGY_GOLEM_HEIGHT,ENERGY_GOLEM_STRIDE} from './classic-energy-golem-view.mjs?v=1';
 import {createCyberwolfView} from './classic-cyberwolf-view.mjs?v=hunterdrone1';
 import {loadClassicSakura} from './classic-native-hero.mjs?v=1';
 import {loadClassicHeroAsset} from './classic-compact-heroes.mjs?v=1';
@@ -423,7 +424,7 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  function updateContacts(contacts){let count=Math.min(512,contacts.length);shadow.setEnabled(count>0);if(!count)return;for(let i=0;i<count;i++){let z=contacts[i],k=i*16;shadowMatrices.fill(0,k,k+16);shadowMatrices[k]=z.r*2.2;shadowMatrices[k+5]=1;shadowMatrices[k+10]=z.r*1.6;shadowMatrices[k+12]=z.x+2;shadowMatrices[k+13]=.045+(z.lift||0)+classic.height(z.x,z.y);shadowMatrices[k+14]=z.y+3;shadowMatrices[k+15]=1}shadow.thinInstanceCount=count;shadow.thinInstanceBufferUpdated('matrix')}
  const jungleModels=new Map(),jungleUnits=new Map(),debris=[];let jungleWorld=null,jungleReady=false,jungleNativeOnly=false,jungleLordRecovery=null;
  const jungleRequest=new AbortController();scene.onDisposeObservable.addOnce(()=>jungleRequest.abort());
- function jungleType(z){return z.kind==='lord'?'lord':z.kind==='guardian'?'lord2':/черепаха|энергоголем/i.test(z.name)?'cherepaha':/жук|скарабей/i.test(z.name)?'juk':null}
+ function jungleType(z){if(isEnergyGolem(z)&&jungleModels.has('energygolem'))return 'energygolem';return z.kind==='lord'?'lord':z.kind==='guardian'?'lord2':/черепаха|энергоголем/i.test(z.name)?'cherepaha':/жук|скарабей/i.test(z.name)?'juk':null}
  const jungleCanceled=()=>scene.isDisposed||jungleRequest.signal.aborted;
  async function loadJungleContainer(type,raw){
   if(jungleCanceled())return;
@@ -434,6 +435,19 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
    if(!a.meshes.some(m=>m.getTotalVertices()>0)||!a.animationGroups.length){a.dispose();throw Error('Invalid jungle GLB: '+type)}
    jungleModels.set(type,a);
   }finally{URL.revokeObjectURL(url)}
+ }
+ async function prepareEnergyGolem(w){
+  if(jungleCanceled()||!w.camps?.some(isEnergyGolem)||jungleModels.has('energygolem'))return;
+  try{
+   const file=new URL('./classic-monsters/energygolem.glb.gz?v=1',import.meta.url);
+   const response=await fetch(file,{signal:jungleRequest.signal});
+   if(!response.ok)throw Error('GLB '+response.status);
+   const bytes=new Uint8Array(await response.arrayBuffer());
+   if(jungleCanceled())return;
+   const data=bytes[0]===31&&bytes[1]===139?
+    await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():bytes;
+   await loadJungleContainer('energygolem',data);
+  }catch(e){if(!jungleCanceled())console.warn('Classic Energy Golem GLB fallback',e);}
  }
  async function loadJungleArchive(types,bytes=null){
   if(jungleCanceled())return;
@@ -469,9 +483,9 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
    if(missing.length&&!jungleCanceled())await loadJungleArchive(missing,piece?.kind==='full'?piece.bytes:null);
   }catch(e){if(!jungleCanceled())console.warn('Jungle GLB fallback',e)}
  }
- function spawnDebris(z,type){const colors={juk:[.7,.48,.15],lord:[.35,.48,.3],lord2:[.8,.25,.08],cherepaha:[.3,.65,.75]};for(let i=0;i<10&&debris.length<80;i++){const m=B.MeshBuilder.CreateBox('jungle-fragment',{size:3+Math.random()*5},scene),mat=new B.StandardMaterial('fragment',scene);mat.diffuseColor=new B.Color3(...colors[type]);m.material=mat;m.position.set(z.x,classic.height(z.x,z.y)+12,z.y);debris.push({m,mat,vx:(Math.random()-.5)*85,vz:(Math.random()-.5)*85,vy:35+Math.random()*55,life:1.6})}}
+ function spawnDebris(z,type){const colors={juk:[.7,.48,.15],lord:[.35,.48,.3],lord2:[.8,.25,.08],energygolem:[.18,.68,.53],cherepaha:[.3,.65,.75]};for(let i=0;i<10&&debris.length<80;i++){const m=B.MeshBuilder.CreateBox('jungle-fragment',{size:3+Math.random()*5},scene),mat=new B.StandardMaterial('fragment',scene);mat.diffuseColor=new B.Color3(...colors[type]);m.material=mat;m.position.set(z.x,classic.height(z.x,z.y)+12,z.y);debris.push({m,mat,vx:(Math.random()-.5)*85,vz:(Math.random()-.5)*85,vy:35+Math.random()*55,life:1.6})}}
  let jungleTime=0;
- function updateJungle(w,v){if(jungleWorld!==w.id){for(const u of jungleUnits.values()){u.root.dispose();u.groups.forEach(g=>g.dispose());u.skeletons.forEach(g=>g.dispose())}jungleUnits.clear();jungleWorld=w.id}const dt=Math.min(.05,Math.max(0,v.time-jungleTime));jungleTime=v.time;const hide=new Set();for(const z of [...(v.camps||[]),...(v.bosses||[])]){const type=jungleType(z),a=scarabView.has(z)||lordView.has(z)?null:jungleModels.get(type);if(!a)continue;let u=jungleUnits.get(z);if(!u&&z.hp>0){const root=new B.TransformNode('jungle-'+type,scene),inst=a.instantiateModelsToScene(n=>'jungle-'+n,false,{doNotInstantiate:true});let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity);for(const n of inst.rootNodes){n.parent=root;for(const m of n.getChildMeshes(false)){if(!m.getTotalVertices())continue;m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld)}}if(!Number.isFinite(min.y)){root.dispose();continue}const k=(type==='lord'?140:type==='lord2'?155:type==='cherepaha'?90:42)/Math.max(.01,max.x-min.x,max.y-min.y,max.z-min.z);for(const n of inst.rootNodes){n.position.subtractInPlace(new B.Vector3((min.x+max.x)/2,min.y,(min.z+max.z)/2))}root.scaling.setAll(k);u={root,groups:inst.animationGroups,skeletons:inst.skeletons,active:null,alive:true,x:z.x,y:z.y};u.contact=bindFeet(B,scene,root,inst.skeletons[0],type);jungleUnits.set(z,u)}if(!u)continue;if(u.contact)u.contact.on=false;if(z.hp<=0){
+ function updateJungle(w,v){if(jungleWorld!==w.id){for(const u of jungleUnits.values()){u.root.dispose();u.groups.forEach(g=>g.dispose());u.skeletons.forEach(g=>g.dispose())}jungleUnits.clear();jungleWorld=w.id}const dt=Math.min(.05,Math.max(0,v.time-jungleTime));jungleTime=v.time;const hide=new Set();for(const z of [...(v.camps||[]),...(v.bosses||[])]){const type=jungleType(z),a=scarabView.has(z)||lordView.has(z)?null:jungleModels.get(type);if(!a)continue;let u=jungleUnits.get(z);if(!u&&z.hp>0){const root=new B.TransformNode('jungle-'+type,scene),inst=a.instantiateModelsToScene(n=>'jungle-'+n,false,{doNotInstantiate:true});let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity);for(const n of inst.rootNodes){n.parent=root;for(const m of n.getChildMeshes(false)){if(!m.getTotalVertices())continue;m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld)}}if(!Number.isFinite(min.y)){root.dispose();continue}const k=(type==='energygolem'?ENERGY_GOLEM_HEIGHT:type==='lord'?140:type==='lord2'?155:type==='cherepaha'?90:42)/Math.max(.01,max.x-min.x,max.y-min.y,max.z-min.z);for(const n of inst.rootNodes){n.position.subtractInPlace(new B.Vector3((min.x+max.x)/2,min.y,(min.z+max.z)/2))}root.scaling.setAll(k);u={root,type,groups:inst.animationGroups,skeletons:inst.skeletons,active:null,alive:true,x:z.x,y:z.y};u.contact=bindFeet(B,scene,root,inst.skeletons[0],type);jungleUnits.set(z,u)}if(!u)continue;if(u.contact)u.contact.on=false;if(z.hp<=0){
  const boss=type==='lord'||type==='lord2';
  if(u.alive){
   u.alive=false;u.fell=v.time;u.fade?.stop();u.fade=null;
@@ -481,11 +495,11 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
   u.parts??=u.root.getChildMeshes().map(m=>[m,m.visibility]);
   u.shattered=false;
   if(u.active){
-   u.active.start(false,1.5/u.duration);
+   u.active.start(false,1.5/u.duration);if(type==='energygolem')u.active.pause();
    u.active.setWeightForAllAnimatables(0);
   }
  }
- const age=v.time-u.fell;
+ const age=v.time-u.fell;if(type==='energygolem'&&u.active)u.active.goToFrame(u.active.from+(u.active.to-u.active.from)*Math.min(1,age/u.duration));
  if(u.prior){
   const mix=Math.min(1,age/.14);
   u.prior.setWeightForAllAnimatables(1-mix);
@@ -509,13 +523,13 @@ if(spawn||u.spawnTint){
  const clarity=spawn?Math.min(1,.24+spawn.phase*3.1):1;
  for(const [m,original] of u.parts)m.visibility=original*clarity;u.spawnTint=clarity<1;
 }
-u.alive=true;u.root.setEnabled(true);u.root.position.set(z.x,classic.height(z.x,z.y),z.y);const targetYaw=-(z.angle||0)+Math.PI/2,delta=targetYaw-u.root.rotation.y;
+u.alive=true;u.root.setEnabled(true);u.root.position.set(z.x,classic.height(z.x,z.y),z.y);const targetYaw=-(z.angle||0)+Math.PI/2+(type==='energygolem'?Math.PI:0),delta=targetYaw-u.root.rotation.y;
  u.root.rotation.y+=u.active?Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-dt*10)):delta;
- const travelled=Math.hypot(z.x-u.x,z.y-u.y),moving=travelled>.1;u.x=z.x;u.y=z.y;const action=z.flash>v.time?'HitReaction':z.swing>v.time-.6?'Attack':z.monsterAction||(moving?'Walk':'Idle');const g=u.groups.find(g=>g.name===z.devMonsterClip)||u.groups.find(g=>g.name.toLowerCase().includes(action.toLowerCase()))||u.groups.find(g=>/idle/i.test(g.name))||u.groups[0];if(g&&(g!==u.active||(action==='Attack'&&u.swing!==z.swing))){
+ const travelled=Math.hypot(z.x-u.x,z.y-u.y),moving=travelled>.1;u.x=z.x;u.y=z.y;const action=type==='energygolem'?energyGolemClip(z,v.time,spawn):z.flash>v.time?'HitReaction':z.swing>v.time-.6?'Attack':z.monsterAction||(moving?'Walk':'Idle');const g=u.groups.find(g=>g.name===z.devMonsterClip)||u.groups.find(g=>g.name.toLowerCase().includes(action.toLowerCase()))||u.groups.find(g=>/idle/i.test(g.name))||u.groups[0];if(g&&(g!==u.active||(action==='Attack'&&u.swing!==z.swing))){
  u.fade?.stop();u.fade=u.active===g?null:u.active;
  if(!u.fade)g.stop();
  u.active=g;u.swing=z.swing;u.changed=v.time;
- g.start(action!=='Attack'&&action!=='HitReaction')
+ g.start(action!=='Attack'&&action!=='HitReaction');if(type==='energygolem')g.pause()
 }
 if(g){
  if(u.fade){
@@ -523,12 +537,13 @@ if(g){
   u.fade.setWeightForAllAnimatables(1-mix);g.setWeightForAllAnimatables(mix);
   if(mix===1){u.fade.stop();u.fade=null}
  }else g.setWeightForAllAnimatables(1);
- if(action==='Walk'||action==='Run'){
-  const stride=({lord:59,lord2:76,juk:14,cherepaha:26})[type]*(action==='Run'?1.45:1);
+ if((action==='Walk'||action==='Run')&&!(type==='energygolem'&&z.devMonsterClip)){
+  const stride=({lord:59,lord2:76,juk:14,cherepaha:26,energygolem:ENERGY_GOLEM_STRIDE})[type]*(action==='Run'?1.45:1);
   u.phase=((u.phase||0)+Math.min(travelled,8)/stride)%1;
   if(u.contact)Object.assign(u.contact,{on:true,phase:u.phase,stride,run:action==='Run',height:(x,y)=>classic.height(x,y)});
   g.pause();g.goToFrame(g.from+u.phase*(g.to-g.from))
- }else g.speedRatio=1;
+ }else if(type==='energygolem')g.goToFrame(g.from+energyGolemPhase(action,z,v.time,u.changed,spawn)*(g.to-g.from));
+ else g.speedRatio=1;
 }hide.add('monster:'+z.kind+':'+(z.name||'')+':'+(z.type||''))}for(let i=debris.length-1;i>=0;i--){const d=debris[i];d.life-=dt;d.vy-=dt*130;d.m.position.x+=d.vx*dt;d.m.position.z+=d.vz*dt;d.m.position.y=Math.max(classic.height(d.m.position.x,d.m.position.z)+2,d.m.position.y+d.vy*dt);d.m.rotation.x+=dt*4;d.m.rotation.z+=dt*3;if(d.life<.4)d.m.scaling.setAll(Math.max(.01,d.life/.4));if(d.life<=0){d.m.dispose();d.mat.dispose();debris.splice(i,1)}}return hide}
  let partyFoxRenderer=null,partyLastRender=null;
  let debugSkeleton=null,debugCollision=null,debugID=-1;
@@ -591,7 +606,7 @@ if(g){
   progress(35,'Модели и кадры анимации');await tick();
   for(let i=0;i<templates.length;i++){let t=templates[i];if(!poses.has(t.key))addPose(t.key,t.build());if(i%3===0||i===templates.length-1){progress(35+Math.round(48*(i+1)/templates.length),'GPU-модели '+(i+1)+' / '+templates.length);await tick()}}
   const nativeLord=lordView.prepare();
-  await Promise.all([prepareJungle(range,nativeLord),wolfView.prepare(),scarabView.prepare(),nativeLord,plasmaView.prepare(),droneView.prepare()]);if(jungleCanceled())return;progress(83,'Подготовка скелетов героев');await tick();await prepareRigs(specs);await prepareCustomHeroes();if(rigEnabled&&!customHeroes.has(1)&&!roninAttempt){roninAttempt=true;try{progress(84,'Ronin v109');await loadClassicRonin(B,scene).catch(e=>{console.warn('v109',e);return loadRoninGLB(B,scene)}).then(model=>{if(scene.isDisposed)model.dispose();else roninGLB=model}).catch(e=>console.warn('Ronin GLB fallback',e))}catch(e){console.warn('Ronin GLB fallback',e)}}if(settings.get('ftmhero')==='1'&&rigEnabled&&!referenceHero&&referenceStatus==='off'){referenceStatus='loading';progress(85,'FTM: загрузка оригинального героя');let expired=false,timer;try{let task=loadReferenceHero(B,scene).then(x=>{if(expired){x.dispose();throw Error('FTM timeout')}return x});referenceHero=await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('FTM timeout')),20000)})]);referenceStatus='loaded'}catch(e){expired=true;referenceStatus='fallback';console.warn('FTM hero unavailable',e)}finally{clearTimeout(timer)}}progress(87,'Компиляция материалов и шейдеров');await tick();
+  await Promise.all([prepareJungle(range,nativeLord),prepareEnergyGolem(w),wolfView.prepare(),scarabView.prepare(),nativeLord,plasmaView.prepare(),droneView.prepare()]);if(jungleCanceled())return;progress(83,'Подготовка скелетов героев');await tick();await prepareRigs(specs);await prepareCustomHeroes();if(rigEnabled&&!customHeroes.has(1)&&!roninAttempt){roninAttempt=true;try{progress(84,'Ronin v109');await loadClassicRonin(B,scene).catch(e=>{console.warn('v109',e);return loadRoninGLB(B,scene)}).then(model=>{if(scene.isDisposed)model.dispose();else roninGLB=model}).catch(e=>console.warn('Ronin GLB fallback',e))}catch(e){console.warn('Ronin GLB fallback',e)}}if(settings.get('ftmhero')==='1'&&rigEnabled&&!referenceHero&&referenceStatus==='off'){referenceStatus='loading';progress(85,'FTM: загрузка оригинального героя');let expired=false,timer;try{let task=loadReferenceHero(B,scene).then(x=>{if(expired){x.dispose();throw Error('FTM timeout')}return x});referenceHero=await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('FTM timeout')),20000)})]);referenceStatus='loaded'}catch(e){expired=true;referenceStatus='fallback';console.warn('FTM hero unavailable',e)}finally{clearTimeout(timer)}}progress(87,'Компиляция материалов и шейдеров');await tick();
   const first=poses.values().next().value;if(first){first.mesh.setEnabled(true);first.mesh.thinInstanceCount=1;try{await dynamic.material.forceCompilationAsync(first.mesh,{useInstances:true})}finally{first.mesh.setEnabled(false);first.mesh.thinInstanceCount=0}}
   const variants=new Map();for(let o of objects){if(!o.material)continue;let key=o.material.uniqueId+':'+!!o.hasThinInstances+':'+o.isVerticesDataPresent(K.ColorKind);if(!variants.has(key))variants.set(key,o)}await Promise.all([...variants.values()].map(o=>o.material.forceCompilationAsync(o,{useInstances:!!o.hasThinInstances})));await shadowMat.forceCompilationAsync(shadow,{useInstances:true});await fxMat.forceCompilationAsync(fxRing,{useInstances:true});await atmosphere.prepare();
   await scene.whenReadyAsync();
@@ -617,9 +632,9 @@ if(g){
  },monsterInfo(z){
  if(!z)return null;if(z.species==='hunterdrone')return droneView.info(z);if(z.species==='cyberwolf')return wolfView.info(z);if(z.species==='scarab')return scarabView.info(z);if(z.species==='lord')return lordView.info(z);if(z.species==='plasmabeast')return plasmaView.info(z);
  const u=jungleUnits.get(z);
- return {model:u?'Классическая GLB':'Резервная модель',clip:u?.active?.name||null,clips:u?u.groups.map(g=>g.name):[],
+ return {model:u?.type==='energygolem'?'Энергоголем · оригинальная GLB':u?'Классическая GLB':'Резервная модель',bones:u?.skeletons[0]?.bones.length||0,clip:u?.active?.name||null,clips:u?u.groups.map(g=>g.name):[],
  behavior:z.monsterAction||'Idle',threat:z.attacker?Math.round(Math.hypot(z.attacker.x-z.x,z.attacker.y-z.y))+' ед.':'нет цели'};
- },info(){return {engine:'Babylon.js '+B.Engine.Version,api:engine.isWebGPU?'WebGPU':'WebGL',riggedHeroes:rigEnabled?heroRigs.size:0,customHeroAssets:customHeroes.size,classicJungleAssets:jungleModels.size,fortresses:[...towerModels.values()].filter(o=>o.fortress).map(o=>({name:o.fortress,visible:o.root.isEnabled(),destroying:!!o.debris,sections:o.debris?.length||5})),rigTriangles,roninAction:customHeroes.get(1)?.active?.name||roninGLB?.action,renderedFrames:frame,sakuraNative:customHeroes.get(0)?.a.skeletons[0]?.bones.length||0,sakuraAction:customHeroes.get(0)?.active?.name||null,campArt:campArt.stats(),drawCalls:calls,meanFPS,resolution:canvas.width+'×'+canvas.height,animations:scene.animatables.length,partyFoxStats:partyFoxRenderer?.info?.(),foxAction:fox?.action,foxClips:fox?.clips?.size,foxVisible:fox?.root.isEnabled(),roninMetrics:roninGLB?.metrics,fps:Math.round(1000/avg),scale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),mobile,shadows:!!shadowGen&&scene.shadowsEnabled,art:paint?'hand-painted':studio?'studio':'classic',referenceStatus,surfaceTextures:paint?.textureCount||studio?.textureCount||0,terrainSource,waterCount,worldBatches,worldInstances,sceneryGLB:sceneryLibrary.size,sceneryPlaced,sceneryErrors:sceneryFailures.size,...(classic.info().worldInstances?classic.info():{}),particles:atmosphere.count(),bloom:!!post?.bloomEnabled,p95:Math.round(p95*10)/10,p99:Math.round(p99*10)/10,fps1low:Math.round(fps1low),samples:samples.length,cpu:Math.round(cpu*10)/10,gpuMs:instrumentation?Math.round(instrumentation.gpuFrameTimeCounter.average/1e5)/10:null,frameMs:Math.round(avg*10)/10,activeMeshes:scene.getActiveMeshes().length,quality:high?'high':fast?'performance':'balanced',activeIndices:scene.getActiveIndices(),cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){wolfView.dispose();scarabView.dispose();lordView.dispose();plasmaView.dispose();droneView.dispose();clearWorld();for(const a of sceneryLibrary.values())a.dispose();sceneryLibrary.clear();poses.clear();activePoses.clear();for(let r of heroRigs.values())r.dispose();heroRigs.clear();instrumentation?.dispose();atmosphere.dispose();fox?.dispose();referenceHero?.dispose();roninGLB?.dispose();armorTex.dispose();paint?.dispose();studio?.dispose();post?.dispose();shadowGen?.dispose();scene.dispose();engine.dispose()}};
+ },info(){return {engine:'Babylon.js '+B.Engine.Version,api:engine.isWebGPU?'WebGPU':'WebGL',riggedHeroes:rigEnabled?heroRigs.size:0,customHeroAssets:customHeroes.size,classicJungleAssets:jungleModels.size-Number(jungleModels.has('energygolem')),energyGolemLoaded:jungleModels.has('energygolem'),fortresses:[...towerModels.values()].filter(o=>o.fortress).map(o=>({name:o.fortress,visible:o.root.isEnabled(),destroying:!!o.debris,sections:o.debris?.length||5})),rigTriangles,roninAction:customHeroes.get(1)?.active?.name||roninGLB?.action,renderedFrames:frame,sakuraNative:customHeroes.get(0)?.a.skeletons[0]?.bones.length||0,sakuraAction:customHeroes.get(0)?.active?.name||null,campArt:campArt.stats(),drawCalls:calls,meanFPS,resolution:canvas.width+'×'+canvas.height,animations:scene.animatables.length,partyFoxStats:partyFoxRenderer?.info?.(),foxAction:fox?.action,foxClips:fox?.clips?.size,foxVisible:fox?.root.isEnabled(),roninMetrics:roninGLB?.metrics,fps:Math.round(1000/avg),scale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),mobile,shadows:!!shadowGen&&scene.shadowsEnabled,art:paint?'hand-painted':studio?'studio':'classic',referenceStatus,surfaceTextures:paint?.textureCount||studio?.textureCount||0,terrainSource,waterCount,worldBatches,worldInstances,sceneryGLB:sceneryLibrary.size,sceneryPlaced,sceneryErrors:sceneryFailures.size,...(classic.info().worldInstances?classic.info():{}),particles:atmosphere.count(),bloom:!!post?.bloomEnabled,p95:Math.round(p95*10)/10,p99:Math.round(p99*10)/10,fps1low:Math.round(fps1low),samples:samples.length,cpu:Math.round(cpu*10)/10,gpuMs:instrumentation?Math.round(instrumentation.gpuFrameTimeCounter.average/1e5)/10:null,frameMs:Math.round(avg*10)/10,activeMeshes:scene.getActiveMeshes().length,quality:high?'high':fast?'performance':'balanced',activeIndices:scene.getActiveIndices(),cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){wolfView.dispose();scarabView.dispose();lordView.dispose();plasmaView.dispose();droneView.dispose();clearWorld();for(const a of sceneryLibrary.values())a.dispose();sceneryLibrary.clear();poses.clear();activePoses.clear();for(let r of heroRigs.values())r.dispose();heroRigs.clear();instrumentation?.dispose();atmosphere.dispose();fox?.dispose();referenceHero?.dispose();roninGLB?.dispose();armorTex.dispose();paint?.dispose();studio?.dispose();post?.dispose();shadowGen?.dispose();scene.dispose();engine.dispose()}};
 }
 async function createAsync(canvas,allowGpu=true){
  const B=window.BABYLON,p=new URLSearchParams(location.search);if(allowGpu&&p.get('gpu')!=='0'&&B.WebGPUEngine&&await B.WebGPUEngine.IsSupportedAsync){let e;try{e=new B.WebGPUEngine(canvas,{antialias:false,adaptToDeviceRatio:false});await e.initAsync();return create(canvas,e)}catch(err){console.warn('WebGPU initialization failed',err);e?.dispose();const replacement=canvas.cloneNode();canvas.replaceWith(replacement);return create(replacement)}}
