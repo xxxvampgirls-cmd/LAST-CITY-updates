@@ -1,0 +1,35 @@
+/* Cosmetic per-hero choices for Classic. Eggs, combat stats and rewards stay separate. */
+(function (root,factory){
+ const api=factory();
+ if(typeof module==='object'&&module.exports)module.exports=api;
+ else root.ClassicCompanionSpecies=api;
+})(globalThis,function(){
+ 'use strict';
+ const entries=[
+  {id:'fox',name:'Кицунэ',kind:'Лисёнок',text:'Верный и настороженный. Держится рядом с героем.'},
+  {id:'cat',name:'Пельмешек',kind:'Котёнок',text:'Любопытный непоседа. Обнюхивает тропы, играет и быстро догоняет.'},
+  {id:'owl',name:'Лунь',kind:'Совёнок',text:'Тихий дозорный. Осматривается на привале и взлетает, чтобы догнать героя.'}
+ ].map(Object.freeze);
+ Object.freeze(entries);
+ const validId=id=>Number.isInteger(id)&&id>=0&&id<10;
+ const byId=id=>entries.find(x=>x.id===id)||entries[0];
+ const selected=(prefs,id)=>byId(validId(id)&&prefs&&Object.hasOwn(prefs,id)?prefs[id]:null);
+ function equip(prefs,id,kind){
+  if(!validId(id)||!entries.some(x=>x.id===kind))return prefs;
+  const next={};
+  for(let i=0;i<10;i++){const current=selected(prefs,i);if(current.id!=='fox')next[i]=current.id;}
+  if(kind==='fox')delete next[id];else next[id]=kind;
+  return next;
+ }
+ function clip(kind,p){
+  if(p.testClip)return p.testClip==='run'&&kind==='owl'?'fly':p.testClip;
+  if(p.attack)return 'attack';
+  if(p.summon)return kind==='owl'?'fly':'jump';
+  if(p.speed>3)return p.speed>(kind==='owl'?76:70)?(kind==='owl'?'fly':'run'):'walk';
+  if(p.state==='look')return 'idle_alt';
+  if(p.state==='eat'&&kind==='owl')return 'idle_alt';
+  if(['sleep','sit','eat','assist','jump'].includes(p.state))return p.state;
+  return p.state==='combat'||p.state==='alert'||p.state==='caution'?'assist':'idle';
+ }
+ return {entries,selected,equip,clip};
+});

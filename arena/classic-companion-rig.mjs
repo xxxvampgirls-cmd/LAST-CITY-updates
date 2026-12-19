@@ -1,0 +1,78 @@
+import './classic-companion-species.js?v=1';
+
+// Vuena's CC0 sample supplies species-specific skins, skeletons and clips.
+// Model files stay local; the active 3D pool only loads species actually used.
+const modelFiles={cat:'cat.glb',owl:'owl.glb'};
+const fitHeight={cat:20,owl:23};
+export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
+ const file=modelFiles[species];
+ if(!file)throw new RangeError('Unknown companion model: '+species);
+ const baseURL=new URL('./classic/companions/',import.meta.url).href;
+ const a=await B.SceneLoader.LoadAssetContainerAsync(baseURL,file,scene);
+ const root=new B.TransformNode('companion-'+species,scene),offset=new B.TransformNode('companion-offset-'+species,scene);
+ try{
+  a.addAllToScene();offset.parent=root;
+  const V=B.Vector3;
+  let min=new V(Infinity,Infinity,Infinity),max=new V(-Infinity,-Infinity,-Infinity);
+  const lod=lod1&&a.meshes.some(m=>/LOD1/i.test(m.name)&&m.getTotalVertices())?'LOD1':'LOD0';
+  let triangles=0;
+  for(const m of a.meshes){
+   if(!m.getTotalVertices())continue;
+   if(!m.name.includes(lod)){m.setEnabled(false);continue;}
+   m.computeWorldMatrix(true);m.isPickable=false;
+   triangles+=m.getTotalIndices()/3;
+   const b=m.getBoundingInfo().boundingBox;
+   min=V.Minimize(min,b.minimumWorld);max=V.Maximize(max,b.maximumWorld);
+  }
+  if(!triangles||!(max.y-min.y>.001))throw new Error('Invalid companion LOD bounds');
+  for(const n of a.rootNodes)n.parent=offset;
+  offset.position.set(-(min.x+max.x)/2,-min.y,-(min.z+max.z)/2);
+  const scale=fitHeight[species]/(max.y-min.y);
+  const clips=new Map(a.animationGroups.map(g=>[g.name.toLowerCase(),g]));
+  if(!clips.has('idle')||!clips.has('walk'))throw new Error('Missing companion skeleton clips');
+  a.animationGroups.forEach(g=>g.stop());
+  const targets=[...new Set(a.animationGroups.flatMap(g=>g.targetedAnimations.map(s=>s.target)))].filter(n=>n.rotationQuaternion&&n.position)
+   .map(target=>({target,rotation:new B.Quaternion(),position:new V()}));
+  root.setEnabled(false);
+  let g=null,key,lastX,lastY,prev,yaw,elapsed=0,mix=1,phase=0,altitude=0;
+  return {
+   root,clips,triangles,get action(){return key},
+   update(p,t){
+    const dt=Math.max(0,Math.min(.12,t-(prev??t)));prev=t;
+    const facing=Math.PI/2-(p.angle||0);yaw??=facing;
+    yaw+=Math.atan2(Math.sin(facing-yaw),Math.cos(facing-yaw))*(1-Math.exp(-dt*14));
+    root.rotation.y=yaw;
+    const k=p.scale||1;root.scaling.setAll(scale*k);
+    const wanted=globalThis.ClassicCompanionSpecies.clip(species,p);
+    const next=clips.get(wanted)||clips.get('idle');
+    const moving=!p.testClip&&(wanted==='walk'||wanted==='run'||wanted==='fly'&&p.speed>3&&!p.summon);
+    const stride=(wanted==='fly'?41:wanted==='run'?23:12)*k;
+    const dist=Math.hypot(p.x-(lastX??p.x),p.y-(lastY??p.y));
+    lastX=p.x;lastY=p.y;
+    if(moving&&dist<40)phase=(phase+dist/stride)%1;
+    if(g!==next){
+     mix=g?0:1;
+     if(g)for(const n of targets){n.rotation.copyFrom(n.target.rotationQuaternion);n.position.copyFrom(n.target.position);}
+     g?.stop();g=next;key=g.name.toLowerCase();elapsed=0;
+     g.start(false,1,g.from,g.to);g.pause();
+    }else elapsed+=dt;
+    const duration=Math.max(.08,(g.to-g.from)/(g.targetedAnimations[0]?.animation.framePerSecond||30));
+    const cycle=moving?phase:['attack','jump'].includes(key)?Math.min(elapsed/duration,1):(elapsed/duration)%1;
+    g.goToFrame(g.from+(g.to-g.from)*cycle);
+    if(mix<1){
+     mix=Math.min(1,mix+dt/.16);const b=mix*mix*(3-2*mix);
+     for(const n of targets){
+      B.Quaternion.SlerpToRef(n.rotation,n.target.rotationQuaternion,b,n.target.rotationQuaternion);
+      V.LerpToRef(n.position,n.target.position,b,n.target.position);
+     }
+    }
+    const lift=key==='fly'?11*k:0;
+    altitude+=(lift-altitude)*(1-Math.exp(-dt*8));
+    if(key!=='fly'&&altitude<.03)altitude=0;
+    root.position.set(p.x,altitude,p.y);root.setEnabled(true);
+   },
+   hide(){root.setEnabled(false);g?.stop();g=null;prev=yaw=lastX=lastY=undefined;elapsed=phase=altitude=0;},
+   dispose(){a.dispose();root.dispose();}
+  };
+ }catch(e){a.dispose();root.dispose();throw e;}
+}

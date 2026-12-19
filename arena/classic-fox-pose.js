@@ -25,6 +25,10 @@
   ['чистюля',.85,.9,['scratch','groom','shake','sit','yawn','stretch','lie']],
   ['дружелюбный',1.09,1.12,['tail-wag','play-bow','groom','sit','wander','sniff','sleep']]
  ];
+ const otherTraits={
+  cat:['любопытный',1.55,1.12,['sniff','play-bow','groom','wander','scratch','sit']],
+  owl:['дозорный',.83,.79,['scan','sit','ear-twitch','scan','sleep','alert']]
+ };
  const duration=pose=>durations[pose]||durations.idle;
  function empty(out){for(const k of channels)out[k]=0;return out;}
  const previousBuffer={};
@@ -108,7 +112,7 @@
  }
  function advance(f,h,dt,time){
   const n=Number(f.ownerId),role=Number.isFinite(n)?Math.abs(n)%10:0;
-  const [name,tempo,intensity,habits]=traits[role];
+  const [name,tempo,intensity,habits]=Object.hasOwn(otherTraits,f.species)?otherTraits[f.species]:traits[role];
   f.temperament=name;f.poseIntensity??=intensity;
   if(f.pose==null){f.pose='idle';f.nextHabit=time+1.05+(role%5)*.22;f.habitIndex=0;f.poseSide=role%2?1:-1;f.poseAge=0;}
   f.poseAge+=dt;

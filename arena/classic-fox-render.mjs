@@ -1,13 +1,15 @@
+import { loadCompanionRig } from './classic-companion-rig.mjs?v=1';
 import { foxVariantIndex } from './classic-fox-variants.mjs?v=1';
 import { loadAnimatedFox, makeFoxPrototype } from './fox-prototype.mjs?v=fox-shapes-2';
 
 const POSE_BASE={sit:'sit',lie:'sleep',sleep:'sleep',sniff:'eat',alert:'assist',crouch:'assist',reunion:'jump',victory:'jump'};
 const PREVIEW_CLIP={walk:'walk',trot:'walk',run:'run',wander:'walk',...POSE_BASE};
 const PREVIEW_SPEED={walk:42,trot:70,run:112,wander:32};
+const speciesOf=p=>p?.species==='cat'||p?.species==='owl'?p.species:'fox';
 function byPriority(a,b) { return a.priority-b.priority; }
 
 // One rig per visible pet, reused by ID. Aim the budget at the player pet first.
-export function createFoxRenderer({B, scene, source=loadAnimatedFox, max=10,
+export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource=loadCompanionRig, max=10,
   visibleDistance=450, groundY, onError=console.warn}={}) {
   const cap=Math.min(10,Math.max(1,Math.floor(max)||1));
   const candidates=Array.from({length:cap},()=>({pet:null,priority:Infinity}));
@@ -20,13 +22,19 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, max=10,
     slot.active=false;
     slot.id=undefined;
   };
-  async function grow() {
-    if (disposed||pending||time<retryAt||slots.length>=count||
-        (fallback&&slots.length>=Math.min(cap,3))) return;
+  async function grow(species) {
+    if (disposed||pending||time<retryAt) return;
+    if (species==='fox'&&fallback&&slots.filter(s=>s.species==='fox').length>=Math.min(cap,3)) return;
+    if (slots.length>=cap) {
+      const old=slots.findIndex(s=>!s.active&&s.species!==species);
+      if(old<0)return;
+      slots.splice(old,1)[0].rig.dispose();
+    }
     pending=true;
     let rig;
     try {
-      if (!fallback) {
+      if (species!=='fox')rig=await otherSource(B,scene,species,{lod1:true});
+      else if (!fallback) {
         try { rig=await source(B,scene,{lod1:true}); }
         catch (err) {
           fallback=true;
@@ -34,15 +42,15 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, max=10,
         }
       }
       if (disposed) { rig?.dispose(); return; }
-      if (!rig&&slots.length<Math.min(cap,3)) rig=makeFoxPrototype(B,scene);
+      if (!rig&&species==='fox') rig=makeFoxPrototype(B,scene);
       if (!rig) return;
       rig.hide();
-      slots.push({rig,id:undefined,active:false,seen:false,nextPose:0,
+      slots.push({rig,species,id:undefined,active:false,seen:false,nextPose:0,
         phase:0,pose:{},preview:{},offsetY:0,input:{x:0,y:0,angle:0,scale:1,speed:0,state:'idle',
           attack:false,summon:false,walk:false,gait:0}, animated:Boolean(rig.clips)});
     } catch (err) {
       retryAt=time+5;
-      onError?.('Classic fox display unavailable',err);
+      onError?.('Classic companion display unavailable: '+species,err);
     } finally { pending=false; }
   }
   function sync(foxes,camera,dt) {
@@ -70,22 +78,24 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, max=10,
     }
     for (let i=count;i<cap;i++) {candidates[i].priority=Infinity;candidates[i].pet=null;}
     candidates.sort(byPriority);
-    const visible=Math.min(count,slots.length);
+    let missing=null;
     for (const slot of slots) {
       slot.seen=false;
       if (!slot.active) continue;
       let retained=false;
-      for (let i=0;i<visible;i++) if (candidates[i].pet.id===slot.id) {retained=true;break;}
+      for (let i=0;i<count;i++) if (candidates[i].pet.id===slot.id&&speciesOf(candidates[i].pet)===slot.species) {retained=true;break;}
       if (!retained) hide(slot);
     }
-    for (let i=0;i<visible;i++) {
-      const pet=candidates[i].pet;
+    for (let i=0;i<count;i++) {
+      const pet=candidates[i].pet,species=speciesOf(pet);
       let slot;
       for (const probe of slots) {
+        if(probe.species!==species)continue;
         if (probe.id===pet.id&&probe.active) {slot=probe;break;}
         if (!probe.active&&!slot) slot=probe;
       }
-      if (!slot||slot.seen) continue;
+      if (!slot){missing??=species;continue;}
+      if(slot.seen)continue;
       const fresh=!slot.active;
       slot.active=slot.seen=true;
       slot.id=pet.id;
@@ -99,6 +109,8 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, max=10,
       const ages=preview?(time-slot.previewStarted)%poseAPI.duration(preview):pet.poseAge||0;
       p.speed=preview?(PREVIEW_SPEED[preview]||0):pet.speed||0;
       p.state=POSE_BASE[activePose]||(activePose==='scan'?'look':pet.state||'idle');
+      if (species==='cat'&&activePose==='groom')p.state='eat';
+      if (species==='cat'&&activePose==='play-bow')p.state='assist';
       p.attack=!preview&&Boolean(pet.attack);
       p.testClip=preview?(PREVIEW_CLIP[preview]||'idle'):pet.testClip||null;
       p.summon=Boolean(pet.summon)||(p.state==='victory'&&pet.actionAge<.65);p.walk=p.speed>3;
@@ -111,7 +123,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, max=10,
         }
         const probe=slot.preview;
         if(preview){probe.pose=preview;probe.poseAge=ages;probe.phase=ages*10;probe.poseIntensity=1;probe.style=pet.style;}
-        p.extraPose=poseAPI?.sample(preview?probe:pet,slot.pose)||null;
+        p.extraPose=species==='fox'?poseAPI?.sample(preview?probe:pet,slot.pose)||null:null;
         slot.rig.update(p,time,groundY);
         slot.offsetY=slot.rig.root.position.y;slot.rig.root.position.y+=h;
       } else {
@@ -119,7 +131,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, max=10,
         slot.rig.root.position.set(p.x,h+slot.offsetY,p.y);
       }
     }
-    if (!pending&&slots.length<count) void grow();
+    if (missing&&!pending) void grow(missing);
   }
   function hideAll() { for (const slot of slots) hide(slot); }
   function dispose() {
@@ -127,5 +139,9 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, max=10,
     for (const slot of slots) slot.rig.dispose();
     slots.length=0;
   }
-  return {sync,hide:hideAll,dispose,info:()=>({active:slots.filter(s=>s.active).length,animated:slots.filter(s=>s.active&&s.animated).length,pool:slots.length,fallback})};
+  return {sync,hide:hideAll,dispose,info(){
+    const visible=slots.filter(s=>s.active);
+    return {active:visible.length,animated:visible.filter(s=>s.animated).length,pool:slots.length,fallback,
+      companions:visible.map(s=>({id:s.id,species:s.species,clip:s.rig.action||null}))};
+  }};
 }

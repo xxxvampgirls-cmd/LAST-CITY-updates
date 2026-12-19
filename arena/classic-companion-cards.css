@@ -1,0 +1,23 @@
+.lc-companion-picker{max-width:940px;margin:0 auto 14px;padding:clamp(14px,3vw,25px)}
+.lc-companion-picker h2{margin:0 0 7px;font-size:clamp(20px,3vw,29px);color:#f5e9ce}
+.lc-companion-picker>p{margin:7px 0 13px;color:#bfcccf}
+.lc-companion-picker [data-companion-picked]{font-weight:650;color:#f8d99f}
+.lc-pet-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(7px,1.8vw,15px)}
+.lc-pet-choices button{display:flex;flex-direction:column;align-items:flex-start;min-height:100%;text-align:left;gap:3px;padding:clamp(7px,1.6vw,13px);border:1px solid #526675;border-radius:13px;color:#f4e7cf;background:linear-gradient(155deg,#263647,#101c2c);box-shadow:none}
+.lc-pet-choices button[aria-pressed=true]{border:2px solid #eac675;padding:calc(clamp(7px,1.6vw,13px) - 1px);box-shadow:inset 0 0 14px #e9b96226;color:#ffe0a6}
+.lc-pet-choices button:focus-visible{outline:2px solid #b4f3e8;outline-offset:3px}
+.lc-pet-choices img{aspect-ratio:1.22;width:100%;height:auto;object-fit:contain;border-radius:7px;background:#101927}
+.lc-pet-choices small{color:#afc8ca;font-size:clamp(9px,1.8vw,12px)}
+.lc-pet-choices b{font-size:clamp(13px,2.1vw,18px);letter-spacing:0;overflow-wrap:anywhere}
+.lc-companion-picker .lc-companion-copy{font-size:clamp(12px,2.5vw,14px);min-height:2.3em;margin:10px 0 7px;color:#e6d8bd}
+.lc-companion-picker .lc-pet-note{margin:.45em 0;color:#abc0c6;font-size:12px}
+.lc-companion-picker .lc-pet-hero{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-bottom:13px}
+.lc-companion-picker .lc-pet-hero button{min-width:0;padding:0;border-radius:6px;overflow:hidden;border:1px solid #607789;background:#1a2437;aspect-ratio:1}
+.lc-companion-picker .lc-pet-hero button[aria-pressed=true]{border:2px solid #f0cd83;box-shadow:0 0 7px #f6ce7840}
+.lc-companion-picker .lc-pet-hero img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+@media (max-width:540px){.lc-companion-picker .lc-pet-hero{grid-template-columns:repeat(5,minmax(0,1fr))}.lc-companion-picker .lc-pet-hero button{min-height:44px;max-height:62px}}
+#hub .lc-pet-choices button{position:relative}
+#hub .lc-pet-choices button[aria-pressed=true]{outline:1px solid #eac675;outline-offset:-2px;background:linear-gradient(155deg,#44404b,#1b293b)}
+#hub .lc-pet-choices button:focus-visible{outline:2px solid #b4f3e8;outline-offset:2px}
+.lc-pet-badge{position:absolute;top:11px;right:11px;padding:2px 5px;border-radius:5px;background:#f2d181;color:#362618;font-size:clamp(9px,1.6vw,12px);line-height:1.35;font-weight:750}
+@media(max-width:540px){.lc-pet-badge{top:7px;right:7px}}

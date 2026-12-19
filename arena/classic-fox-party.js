@@ -45,6 +45,8 @@
     }
     function profile(h,id){
       const k=idNumber(id), f=mix(k+seed),r=ROLE[h.role]||ROLE['Боец'];
+      if(h.species==='cat')return {name:'Пельмешек/'+id,behind:31+f*8,side:(k%2?1:-1)*(37+f*8),curiosity:17+f*6,offset:f*TAU};
+      if(h.species==='owl')return {name:'Лунь/'+id,behind:58+f*8,side:(k%2?1:-1)*(30+f*7),curiosity:2+f*4,offset:f*TAU};
       return {name:(h.role||'Боец')+'/'+String(id),behind:r[0]+f*12,side:(Math.abs(k)%2?1:-1)*(r[1]+f*11),curiosity:5+f*11,offset:f*TAU};
     }
     const shielding=mode=>mode==='combat'||mode==='caution';
@@ -65,7 +67,7 @@
     }
     function make(h,id){
       const style=profile(h,id);
-      const f={id:'fox-'+id,ownerId:id,profile:style.name,style,team:h.team,x:h.x,y:h.y,angle:Number.isFinite(h.angle)?h.angle:0,
+      const f={id:'fox-'+id,ownerId:id,profile:style.name,style,team:h.team,species:h.species||'fox',x:h.x,y:h.y,angle:Number.isFinite(h.angle)?h.angle:0,
         state:'idle',gait:'idle',visible:false,moving:false,speed:0,phase:style.offset/TAU,actionAge:0,
         ownerX:h.x,ownerY:h.y,ownerSpeed:0,ownerAlive:h.alive!==false,nextDecision:now+(style.offset/TAU)*.18,
         nextRoute:now,nextProbe:now,nextMove:now,waypoint:null,goal:null,path:[],pathTo:null,pathCursor:0,trail:[],stuck:0,terminal:false};
@@ -161,6 +163,10 @@
       return q;
     }
     function act(f,h,heroes,dt,outcome){
+      if(f.species!==(h.species||'fox')){
+        f.species=h.species||'fox';f.style=profile(h,f.ownerId);f.profile=f.style.name;
+        f.nextDecision=f.nextProbe=now;f.habitGoalPose=null;f.pose=null;f.previousPose=null;
+      }
       maybeTrail(f,h,dt);
       if(!f.visible){
         const p=place(anchor(h,f,'idle',now),h,h)||place(h,h);

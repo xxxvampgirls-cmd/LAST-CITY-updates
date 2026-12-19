@@ -1,0 +1,71 @@
+/* Exercise the shipped Classic lobby and a true WebGL 5×5 match with both new pets. */
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{chromium}=require('playwright-core');
+const root=path.resolve(__dirname,'../arena'),vendor=process.env.CLASSIC_VENDOR;
+const config=process.argv.includes('--touch');
+const mime={'.html':'text/html;charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.glb':'model/gltf-binary','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
+const server=http.createServer((req,res)=>{
+ const u=new URL(req.url,'http://127.0.0.1');
+ const f=path.resolve(root,'.'+u.pathname.replace(/^\/$/,'/index.html'));
+ if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404).end();return;}
+ res.setHeader('content-type',mime[path.extname(f)]||'application/octet-stream');
+ fs.createReadStream(f).pipe(res);
+});
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox','--enable-unsafe-swiftshader']});
+ try{
+  const page=await browser.newPage({viewport:config?{width:390,height:844}:{width:1280,height:720},hasTouch:config,isMobile:config});
+  const modelRequests=[];page.on('request',r=>{if(/\/classic\/companions\/.+\.glb$/.test(r.url()))modelRequests.push(r.url())});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('crash',()=>console.error('Classic Chromium page crashed'));
+  if(vendor)await page.route('https://**/*',r=>{
+   const f=path.join(vendor,new URL(r.request().url()).pathname.split('/').pop());
+   return fs.existsSync(f)?r.fulfill({path:f,contentType:'text/javascript'}):r.abort();
+  });
+  const click=el=>config?el.tap():el.click();
+  await page.goto('http://127.0.0.1:'+server.address().port+'/?quality=low&gpu=0',{waitUntil:'domcontentloaded'});
+  const open=()=>click(page.locator('#lobby [data-page="pets"]:visible').last());
+  await open();
+  await click(page.locator('.lc-pet-hero [data-hero="1"]'));
+  await click(page.locator('[data-companion="cat"]'));
+  assert.equal(await page.getAttribute('[data-companion="cat"]','aria-pressed'),'true');
+  await click(page.locator('.lc-pet-hero [data-hero="0"]'));
+  await click(page.locator('[data-companion="owl"]'));
+  assert.equal(await page.getAttribute('[data-companion="owl"]','aria-pressed'),'true');
+  await page.reload({waitUntil:'domcontentloaded'});
+  await open();
+  assert.equal(await page.getAttribute('[data-companion="owl"]','aria-pressed'),'true');
+  await click(page.locator('.lc-pet-hero [data-hero="1"]'));
+  assert.equal(await page.getAttribute('[data-companion="cat"]','aria-pressed'),'true');
+  await page.waitForFunction(()=>[...document.querySelectorAll('.lc-pet-choices img')].every(x=>x.complete&&x.naturalWidth));
+  const choices=await page.evaluate(()=>[...document.querySelectorAll('.lc-pet-choices img')].map(x=>{
+   const b=x.getBoundingClientRect();return {ok:x.complete&&x.naturalWidth>0,bounds:b.right,ratio:b.width/b.height};
+  }));
+  assert.ok(choices.every(x=>x.ok&&x.bounds<=(config?390:1280)&&x.ratio>1.15),JSON.stringify(choices));
+  assert.deepEqual(modelRequests,[],'do not load unused animals in the lobby');
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('last-city-profile-v03')).companions),{'0':'owl','1':'cat'});
+  if(process.env.COMPANION_QA)await page.screenshot({path:process.env.COMPANION_QA+'-lobby.jpg',quality:89});
+  await click(page.locator('.lc-companion-picker [data-page="home"]'));
+  if(config)await page.setViewportSize({width:844,height:390});
+  await click(page.locator('#lobby [data-action="play"]'));
+  await page.waitForFunction(()=>time>1&&modernRenderer?.info().riggedHeroes===10&&!$('artScene').hidden,null,{timeout:120000});
+  const visible=(id,species)=>page.waitForFunction(({id,species})=>modernRenderer?.info().partyFoxStats?.companions?.some(v=>v.id==='fox-'+id&&v.species===species),{id,species},{timeout:45000});
+  await visible(1,'cat');
+  assert.equal(await page.evaluate(()=>classicFoxParty.foxes[1].species),'cat');
+  if(process.env.COMPANION_QA)await page.screenshot({path:process.env.COMPANION_QA+'-cat-match.jpg',quality:89});
+  if(config)await click(page.locator('#stage [data-skill="pet"]'));else await page.keyboard.press('e');
+  await page.waitForFunction(()=>pet.summoned);
+  await visible(1,'cat');
+  assert.deepEqual(await page.evaluate(()=>visiblePartyFoxes.filter(x=>x.id==='fox-1').map(x=>[x.species,Boolean(x.summon)||x.x===pet.x])),[['cat',true]]);
+  await page.evaluate(()=>devSwitchHero(0,true));
+  await visible(0,'owl');
+  assert.equal(await page.evaluate(()=>classicFoxParty.foxes[0].species),'owl');
+  if(process.env.COMPANION_QA)await page.screenshot({path:process.env.COMPANION_QA+'-owl-match.jpg',quality:89});
+  const match=await page.evaluate(()=>({heroes:heroes.length,rigs:modernRenderer.info().riggedHeroes,pets:modernRenderer.info().partyFoxStats}));
+  assert.equal(match.heroes,10);assert.equal(match.rigs,10);
+  assert.ok(match.pets.pool<=10);
+  assert.deepEqual([...new Set(modelRequests.map(u=>path.basename(u)))].sort(),['cat.glb','owl.glb']);
+  assert.deepEqual(errors,[]);
+  console.log(JSON.stringify({test:'Classic selectable companion real match',touch:config,...match}));
+ }finally{await browser.close();server.close();}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1});

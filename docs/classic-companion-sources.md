@@ -1,0 +1,7 @@
+# Classic selectable companions: source and scope
+
+- **Пельмешек** uses Vuena's original `GLB/animal_cat.glb` and **Лунь** uses `GLB/animal_owl.glb` from the repository's `arena/Cute-Pets-Wildlife-FREE-Sample-CC0.zip`. The original sample's included CC0 1.0 Universal dedication covers these exact models, their 13 stock skeletal clips per animal, and their textures; it does not cover the author's paid pack. `arena/classic/companions/LICENSE.txt` reproduces that notice. The GLBs are unmodified. The thumbnails are renders of those models and the retained fox.
+- Classic selects the original LOD1 meshes in the match (cat: 2,452 triangles; owl: 2,700); the three species reuse a bounded total of ten rendering slots. No third-party service is called at runtime to load these two animals.
+- The choice is per hero, browser-local, free and cosmetic. The cat sniffs and explores while the owl perches and scans, with its own fly/landing behavior. In Babylon, the selected appearance also accompanies the existing summon, replacing rather than doubling the cosmetic follower. The effects, damage, rewards, collection levels/eggs, and Evolution are unchanged. The existing alternate 2D/Three fallback is not a new animated cat/owl renderer.
+
+QA: [portrait selection and two genuine 5×5 captures](classic-checks/selectable-companions.webp). Local browser cases: two heroes with different selections, reload, actual touch summon retaining the same cat, and switching to the hero with the owl. Real Chromium WebGL, touch emulation, not a physical Android measurement.
