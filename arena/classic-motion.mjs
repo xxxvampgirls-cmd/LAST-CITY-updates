@@ -19,8 +19,11 @@ const silverClips=Object.freeze({Sword_Heavy_A:'Sword_Regular_A',Sword_Heavy_B:'
 // Iskra's exported knockback and overhand tracks each contain one pose.
 const iskraClips=Object.freeze({Hit_Knockback:'Hit_Chest',OverhandThrow:'Spell_Simple_Shoot'});
 const oniClips=Object.freeze({Bow_Shoot:'Oni_Resonator_Shot',OverhandThrow:'Oni_Resonator_Burst'});
+// Forest Golem strikes unarmed. Replace only its frozen presentation clips;
+// the original profiles and impact scheduler still own the gameplay timing.
+const forestGolemClips=Object.freeze({OverhandThrow:'Punch_Jab',Sword_Heavy_C:'Punch_Cross',Sword_Heavy_A:'Punch_Cross'});
 export function presentationClip(id,name){
- const aliases=id===5?silverClips:id===3?oniClips:id===4?iskraClips:null;
+ const aliases=id===5?silverClips:id===3?oniClips:id===4?iskraClips:id===2?forestGolemClips:null;
  return aliases&&Object.hasOwn(aliases,name)?aliases[name]:name;
 }
 // Oni carries a left-hand resonator, not the bow named by the legacy clip.
