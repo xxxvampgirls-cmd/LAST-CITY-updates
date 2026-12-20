@@ -1404,7 +1404,12 @@ function renderModern3D(){
  other.hidden=true;
  let a=(pitches[pitchChoice]+tilt)*Math.PI/180;pv=cameraFrame(Math.sin(a),Math.cos(a));
  worldForRender();
- let v=[],contacts=[],units=[],poses=[],rigHeroes=[],foxVisual=null,cached=modernRenderer.cachedUnits&&preparedSerial===modernSerial,nearScreen=o=>{let p=project3(o.x,o.y);return p.x>-200&&p.x<CW+200&&p.y>-250&&p.y<CH+250};
+ let v=[],contacts=[],units=[],poses=[],rigHeroes=[],foxVisual=null,cached=modernRenderer.cachedUnits&&preparedSerial===modernSerial,nearScreen=o=>{
+  const c=pv.cam||cam,dx=o.x-c.x,dy=o.y-c.y,x=CW/2+(dx*ca+dy*sa)*pv.scale;
+  if(!(x>-200&&x<CW+200))return false;
+  const z=modernRenderer?.height?.(o.x,o.y)||0,y=CH/2+CH*.045+((-dx*sa+dy*ca)*pv.sin-z*pv.cos)*pv.scale;
+  return y>-250&&y<CH+250;
+ };
  for(let z of bases)if(nearScreen(z)){if(cached)poses.push({key:'base:'+z.team+':'+Number(alive(z)),x:z.x,y:z.y,destroyedAt:z.destroyedAt,hp:z.hp/(z.max||z.hp||1)});else base3(v,z);contacts.push({x:z.x,y:z.y,r:71})}for(let z of towers)if(nearScreen(z)){if(cached){let live=Number(alive(z)),k=live?(Math.round((z.angle||0)/(Math.PI/4))%8+8)%8:0;poses.push({key:'tower:'+z.team+':'+live+':'+k,x:z.x,y:z.y,angle:z.angle,destroyedAt:z.destroyedAt,tier:Math.min(5,1+Math.floor(time/120)),shotAge:time-(z.shotAt??-100),shotCount:z.shotCount||0,hp:z.hp/(z.max||z.hp||1)})}else tower3(v,z);contacts.push({x:z.x,y:z.y,r:36})}for(let z of camps.concat(bosses))if(nearScreen(z)&&(alive(z)||campVariants(z)&&z.fallen+.85>time)){
  if(cached&&campVariants(z)){const p=campPose(z);if(z.species)p.neutral=z;poses.push(p);}else if(cached)poses.push({key:'monster:'+z.kind+':'+(z.name||'')+':'+(z.type||''),x:z.x,y:z.y,z:Math.sin(time*2.5+z.x*.03)*.7,neutral:z.species?z:null});else monster3(v,z);contacts.push({x:z.x,y:z.y,r:z.kind==='camp'?19:35,lift:.65})}
  for(let u of minions)if(alive(u)&&nearScreen(u)){if(cached)poses.push({key:minionPose(u),x:u.x,y:u.y,angle:u.angle,scale:u.kind==='siege'?40/27:1});else drawModernUnit(v,u);contacts.push({x:u.x,y:u.y,r:14})}
