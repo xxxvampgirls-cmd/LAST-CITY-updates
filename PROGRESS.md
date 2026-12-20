@@ -347,3 +347,5 @@ Edge simulation, tests/classic-lanes.cjs, 50 ms ticks without graphics: over at 
 - Classic: repaired the axe Ninja's five repeated-pose combat groups (combo 2/3, Storm, Split and block) on MAYK only; retained his crescent, grip, impact timing, damage and cooldowns. Added a bound-rig regression. Evolution unchanged.
 
 - Classic: an unresponsive optional legacy monster archive now times out without blocking the Babylon match. Normal download, HTTP range recovery and fresh-match retry still work. No combat or asset changes.
+
+- Classic: match replay preserves the selected tutorial mode and already accepted portrait play. Rewards and progress remain once per completed match.
