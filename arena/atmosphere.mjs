@@ -38,5 +38,5 @@ export function createAtmosphere(B,scene,mobile,fast){
   }
  }
  for(let b of groups){b.mesh.setEnabled(b.n>0);b.mesh.thinInstanceCount=b.n;if(b.n)b.mesh.thinInstanceBufferUpdated('matrix')}}
- return {update,count:()=>groups.reduce((n,b)=>n+b.n,0),async prepare(){for(let b of groups){b.mesh.setEnabled(true);b.mesh.thinInstanceCount=1;await b.mat.forceCompilationAsync(b.mesh,{useInstances:true});b.mat.freeze();b.mesh.thinInstanceCount=0;b.mesh.setEnabled(false)}},dispose(){for(let b of groups){b.mesh.dispose();b.mat.dispose()}}}
+ return {update,count:()=>groups.reduce((n,b)=>n+b.n,0),async prepare(){for(let b of groups){b.mesh.setEnabled(true);b.mesh.thinInstanceCount=1;await b.mat.forceCompilationAsync(b.mesh,{useInstances:true});if(b===sparks||b===blue||b===red||b===debris||b===petals)b.mat.freeze();b.mesh.thinInstanceCount=0;b.mesh.setEnabled(false)}},dispose(){for(let b of groups){b.mesh.dispose();b.mat.dispose()}}}
 }
