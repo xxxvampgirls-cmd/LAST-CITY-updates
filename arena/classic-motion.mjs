@@ -22,8 +22,10 @@ const oniClips=Object.freeze({Bow_Shoot:'Oni_Resonator_Shot',OverhandThrow:'Oni_
 // Forest Golem strikes unarmed. Replace only its frozen presentation clips;
 // the original profiles and impact scheduler still own the gameplay timing.
 const forestGolemClips=Object.freeze({OverhandThrow:'Punch_Jab',Sword_Heavy_C:'Punch_Cross',Sword_Heavy_A:'Punch_Cross'});
+// Guardian's library aliases are single-pose placeholders. Rebind the visual tracks only.
+const guardianClips=Object.freeze({Sword_Heavy_C:'Sword_Regular_B',Sword_Heavy_A:'Sword_Attack'});
 export function presentationClip(id,name){
- const aliases=id===5?silverClips:id===3?oniClips:id===4?iskraClips:id===2?forestGolemClips:null;
+ const aliases=id===5?silverClips:id===3?oniClips:id===4?iskraClips:id===2?forestGolemClips:id===6?guardianClips:null;
  return aliases&&Object.hasOwn(aliases,name)?aliases[name]:name;
 }
 // Oni carries a left-hand resonator, not the bow named by the legacy clip.
@@ -266,6 +268,8 @@ export function playCast(u,h,t,height){
     strike&&!h.cast&&!h.dead&&!h.spawn&&h.period>0?clamp01(1-h.strike/h.period):
     clamp01(age/Math.max(.01,duration||.24));
   if(strikeAction&&!scrub)phase=alignContact(phase,h.visualContact,clipContact[g.name]);
+  else if(h.id===6&&h.cast&&!scrub&&!h.dead&&!h.spawn&&g.name==='Sword_Attack')
+   phase=alignContact(phase,.18/.5,clipContact[g.name]);
   contactPhase=phase;g.pause();g.goToFrame(g.from+phase*(g.to-g.from));u.sampled=g;
  }else if(travel){
   // One distance-driven phase across travel clips, preserved on jog/stride swaps.
