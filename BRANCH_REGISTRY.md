@@ -289,3 +289,7 @@ PR #115, #112, #106, #105, #102, #93: head уже входит в историю
 - `classic/perf-navigation-scratch`, PR #119, head `93114f96d0b3fa8f3cfeefd35b5844fc83f180bc`: проверка производительности поиска пути, без моделей и сервисов; не опубликовано.
 - `classic/performance-172-2`, #120 вместе с #119 вошёл в main как `7a93162dd5dc38617b0273ecc8e134f7cd253fa9` и опубликован (`dep-dcjuo24s728c739lqgl0`). Не сливать и не публиковать повторно. Независимый теневой эксперимент пока не в игровых исходниках.
 - `classic/render-performance-172-3`, #121, вошёл в main и опубликован: `502e454457516e0ba90bbe1f1a30772270c5531a`, Render `dep-dcjv5e3ncjis73ba8spg`. Проверки завершены. Новый эксперимент видимости не смешивать с подтверждённым релизом.
+
+## Classic · PET-SCALE (20.12.2026)
+
+- `classic/pet-fixed-size` — [PR #124](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/pull/124), head `0eca968280a878600cea045d1df190cd5ae6a048`, только `arena/index.html`. Правка размера питомцев; браузерное сравнение пройдено, кандидат до CI/Render, не удалять. Не смешивать с 3D-ветками Codex и последующими PET-ABILITIES.
