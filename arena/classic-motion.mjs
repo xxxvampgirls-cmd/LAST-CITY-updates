@@ -16,9 +16,11 @@ export function loadLibrary(){
 // The legacy samples of these aliases consist of one repeated pose. Keep the
 // combat scheduler's original names/timings, but select real keyed clips for Oni.glb.
 const silverClips=Object.freeze({Sword_Heavy_A:'Sword_Regular_A',Sword_Heavy_B:'Sword_Attack',OverhandThrow:'Sword_Regular_C'});
+// Iskra's exported knockback and overhand tracks each contain one pose.
+const iskraClips=Object.freeze({Hit_Knockback:'Hit_Chest',OverhandThrow:'Spell_Simple_Shoot'});
 const oniClips=Object.freeze({Bow_Shoot:'Oni_Resonator_Shot',OverhandThrow:'Oni_Resonator_Burst'});
 export function presentationClip(id,name){
- const aliases=id===5?silverClips:id===3?oniClips:null;
+ const aliases=id===5?silverClips:id===3?oniClips:id===4?iskraClips:null;
  return aliases&&Object.hasOwn(aliases,name)?aliases[name]:name;
 }
 // Oni carries a left-hand resonator, not the bow named by the legacy clip.
@@ -217,7 +219,7 @@ export function playCast(u,h,t,height){
  const walk=(u.speed??pace)<36&&map.has('Walk_Formal_Loop')?'Walk_Formal_Loop':'Walk_Fwd_Loop';
  const victory=h.id===0?'Victory':'Dance_Loop',celebrate=h.victory&&map.has(victory);
  const clip=h.dead?p.death:h.spawn?'Crouch_Exit':celebrate?victory:(command&&(!strike||!/^Attack0/.test(h.motion)))?command:(h.cast?presentationClip(h.id,p.cast):
-   strike?strikeClip:h.hit?(context?.hitStrength>.75?'Hit_Knockback':p.hit):
+   strike?strikeClip:h.hit?presentationClip(h.id,context?.hitStrength>.75?'Hit_Knockback':p.hit):
    airSwing?presentationClip(h.id,p.strikes[0]):h.dash||burst?p.dash:moving?(u.running?'Jog_Fwd_Loop':walk):idle);
  const special=h.dash&&!h.dead&&!h.spawn&&!command&&!strike&&!h.cast?
   (h.id===8?'Slide_Start':null):null;
