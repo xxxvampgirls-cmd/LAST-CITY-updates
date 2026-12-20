@@ -84,6 +84,9 @@ const server=http.createServer((req,res)=>{
    // The preceding match tick can queue attacks by other units. Only count the two explicit requests from this guardian.
    const attacks=pendingHits.filter(hit=>hit.a===z&&hit.b===p).length;time+=.22;resolveHits();
    const basicDamage=basicHp-p.hp;z.cd=time+20;z.phaseCd=0;
+   // Allied hits can steal aggro during the basic strike. Start the warning phase
+   // from its intended target independently of the surrounding real bot tick.
+   z.attacker=p;z.agg=time+20;pendingHits.length=0;
    const hp=p.hp;
    update(0);const warningAt=z.warning?.at;
    if(!warningAt)throw Error('Guardian did not issue the actual warning');
