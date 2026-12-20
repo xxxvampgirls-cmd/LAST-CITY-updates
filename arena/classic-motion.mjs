@@ -28,8 +28,10 @@ const guardianClips=Object.freeze({Sword_Heavy_C:'Sword_Regular_B',Sword_Heavy_A
 const energyGolemClips=Object.freeze({OverhandThrow:'Spell_Simple_Shoot'});
 // Kitsune needs a keyed torso recoil, not the static knockback placeholder.
 const kitsuneClips=Object.freeze({Hit_Knockback:'Hit_Chest'});
+// Use the keyed one-handed release for Lava Golem's stationary special shot.
+const lavaGolemClips=Object.freeze({OverhandThrow:'Lava_Ember_Burst'});
 export function presentationClip(id,name){
- const aliases=id===5?silverClips:id===3?oniClips:id===4?iskraClips:id===2?forestGolemClips:id===6?guardianClips:id===9?energyGolemClips:id===7?kitsuneClips:null;
+ const aliases=id===5?silverClips:id===3?oniClips:id===4?iskraClips:id===2?forestGolemClips:id===6?guardianClips:id===9?energyGolemClips:id===7?kitsuneClips:id===8?lavaGolemClips:null;
  return aliases&&Object.hasOwn(aliases,name)?aliases[name]:name;
 }
 // Oni carries a left-hand resonator, not the bow named by the legacy clip.
@@ -39,6 +41,7 @@ const oniBias={
  Oni_Resonator_Shot:[[2,.04,-.13,0],[5,-.19,.12,.13],[6,.13,0,.05],[7,.09,-.17,.04],[11,.10,-.10,.10],[12,-.14,0,0]],
  Oni_Resonator_Burst:[[2,.13,-.23,-.08],[4,-.10,.08,0],[5,-.26,.17,.12],[6,.24,0,.10],[7,.16,-.20,.04],[11,.13,-.14,.08],[12,-.23,0,0]]
 };
+const lavaBurstBias=[[0,-.10,.05,0],[1,-.10,-.05,0],[2,.10,-.10,-.05],[4,-.12,0,0],[5,-.15,-.04,.10],[6,-.16,0,.03]];
 function oniKey(B,base,axis,t){
  const v=t<=.29?t/.29:Math.max(0,(.79-t)/.50),pulse=v*v*(3-2*v);
  const recoil=t>.29?Math.sin(Math.PI*Math.min(1,(t-.29)/.35))*.22:0;
@@ -97,6 +100,7 @@ export function bindCast(B,scene,a,min,max,{clips,data},file){
   if(clips.Spell_Simple_Shoot)sources.push(['Oni_Resonator_Shot',clips.Spell_Simple_Shoot]);
   if(clips.Spell_Double_Shoot_Loop)sources.push(['Oni_Resonator_Burst',clips.Spell_Double_Shoot_Loop]);
  }
+ if(file==='magnific_image-to-3d_lJQ0Xsfgv9'&&clips.Pistol_Shoot)sources.push(['Lava_Ember_Burst',clips.Pistol_Shoot]);
  for(const [name,[offset,start,end]] of sources){
   const group=new B.AnimationGroup(name,scene);
   const axe=file==='mayk'&&Object.hasOwn(axeTimeline,name)&&axeTimeline[name].every(([,source])=>clips[source]);
@@ -112,7 +116,7 @@ export function bindCast(B,scene,a,min,max,{clips,data},file){
     const bone=bones[Math.max(0,j)],keys=[];
     const anim=new B.Animation(name,j<0?'position':'rotationQuaternion',30,
      j<0?B.Animation.ANIMATIONTYPE_VECTOR3:B.Animation.ANIMATIONTYPE_QUATERNION,B.Animation.ANIMATIONLOOPMODE_CYCLE);
-    const axis=oniBias[name]?.find(v=>v[0]===j);
+    const axis=(name==='Lava_Ember_Burst'?lavaBurstBias:oniBias[name])?.find(v=>v[0]===j);
     for(let k=0;k<=Math.ceil((end-start)/2);k++){
      const i=offset+k*69,p=i+1+j*4;
      const value=j<0?bone.position.add(new B.Vector3(0,data[i]*(max.y-min.y)/32767,0)):
@@ -175,7 +179,7 @@ const extraStrikes={
  6:['Sword_Regular_A','Sword_Attack_Standing','Melee_Hook','Sword_Regular_C','Sword_Heavy_C'],
  7:['Punch_Jab','Punch_Cross','Melee_Hook','Shield_OneShot','Kick']
 };
-const clipContact={...reach,Attack01:.48,Attack02:.52,Attack03:.58,Bow_Shoot:.28,Pistol_Shoot:.26,Spell_Simple_Shoot:.39,
+const clipContact={...reach,Attack01:.48,Attack02:.52,Attack03:.58,Bow_Shoot:.28,Pistol_Shoot:.26,Lava_Ember_Burst:.26,Spell_Simple_Shoot:.39,
  Spell_Double_Shoot_Loop:.39,Melee_Hook:.48,Shield_OneShot:.46,
  Sword_Regular_A:.44,Sword_Regular_B:.49,Sword_Regular_C:.55,
  Sword_Heavy_B:.52,Sword_Heavy_C:.60,Sword_Heavy_D:.67,Sword_Attack:.50,Oni_Resonator_Shot:.39};
@@ -272,7 +276,7 @@ export function playCast(u,h,t,height){
     strike&&!h.cast&&!h.dead&&!h.spawn&&h.period>0?clamp01(1-h.strike/h.period):
     clamp01(age/Math.max(.01,duration||.24));
   if(strikeAction&&!scrub)phase=alignContact(phase,h.visualContact,clipContact[g.name]);
-  else if(h.id===6&&h.cast&&!scrub&&!h.dead&&!h.spawn&&g.name==='Sword_Attack')
+  else if(h.cast&&!scrub&&!h.dead&&!h.spawn&&((h.id===6&&g.name==='Sword_Attack')||(h.id===8&&g.name==='Lava_Ember_Burst')))
    phase=alignContact(phase,.18/.5,clipContact[g.name]);
   contactPhase=phase;g.pause();g.goToFrame(g.from+phase*(g.to-g.from));u.sampled=g;
  }else if(travel){
