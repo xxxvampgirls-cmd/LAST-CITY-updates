@@ -26,7 +26,7 @@ test('Silver Ninja does not play frozen arm clips; other heroes keep their curre
   assert.ok(armVariation(clip)<.001,clip+' sample documents the shipped frozen placeholder');
   const chosen=choose(5,clip);
   assert.ok(armVariation(chosen)>.25,`Silver Ninja's ${clip} -> ${chosen} must animate real arm joints`);
-  for(const id of [0,1,2,3,4,6,7,8,9])assert.equal(choose(id,clip),clip);
+  for(const id of [0,1,2,3,4,6,7,8,9])assert.equal(choose(id,clip),id===3&&clip==='OverhandThrow'?'Oni_Resonator_Burst':clip);
  }
  assert.equal(choose(5,'Sword_Regular_B'),'Sword_Regular_B');
  assert.deepEqual(motion.motionProfile(5).strikes,['Sword_Heavy_A','Sword_Attack_Standing','OverhandThrow']);

@@ -16,11 +16,33 @@ export function loadLibrary(){
 // The legacy samples of these aliases consist of one repeated pose. Keep the
 // combat scheduler's original names/timings, but select real keyed clips for Oni.glb.
 const silverClips=Object.freeze({Sword_Heavy_A:'Sword_Regular_A',Sword_Heavy_B:'Sword_Attack',OverhandThrow:'Sword_Regular_C'});
-export const presentationClip=(id,name)=>id===5&&Object.hasOwn(silverClips,name)?silverClips[name]:name;
+const oniClips=Object.freeze({Bow_Shoot:'Oni_Resonator_Shot',OverhandThrow:'Oni_Resonator_Burst'});
+export function presentationClip(id,name){
+ const aliases=id===5?silverClips:id===3?oniClips:null;
+ return aliases&&Object.hasOwn(aliases,name)?aliases[name]:name;
+}
+// Oni carries a left-hand resonator, not the bow named by the legacy clip.
+// Preserve the source full-body spell motion and bias the chest, wrists and
+// elbows into a one-handed release. The burst winds up wider and recoils more.
+const oniBias={
+ Oni_Resonator_Shot:[[2,.04,-.13,0],[5,-.19,.12,.13],[6,.13,0,.05],[7,.09,-.17,.04],[11,.10,-.10,.10],[12,-.14,0,0]],
+ Oni_Resonator_Burst:[[2,.13,-.23,-.08],[4,-.10,.08,0],[5,-.26,.17,.12],[6,.24,0,.10],[7,.16,-.20,.04],[11,.13,-.14,.08],[12,-.23,0,0]]
+};
+function oniKey(B,base,axis,t){
+ const v=t<=.29?t/.29:Math.max(0,(.79-t)/.50),pulse=v*v*(3-2*v);
+ const recoil=t>.29?Math.sin(Math.PI*Math.min(1,(t-.29)/.35))*.22:0;
+ const q=B.Quaternion.FromEulerAngles(axis[1]*pulse-axis[1]*recoil,axis[2]*pulse,axis[3]*pulse);
+ return q.multiply(base).normalize();
+}
 export function bindCast(B,scene,a,min,max,{clips,data},file){
  const rigs=autoHeroSkin(a,min,max,B,scene,file);
  for(const {sk} of rigs)a.skeletons.push(sk);
- for(const [name,[offset,start,end]] of Object.entries(clips)){
+ const sources=Object.entries(clips);
+ if(file==='voron'){
+  if(clips.Spell_Simple_Shoot)sources.push(['Oni_Resonator_Shot',clips.Spell_Simple_Shoot]);
+  if(clips.Spell_Double_Shoot_Loop)sources.push(['Oni_Resonator_Burst',clips.Spell_Double_Shoot_Loop]);
+ }
+ for(const [name,[offset,start,end]] of sources){
   const group=new B.AnimationGroup(name,scene);
   const silverGuard=file==='oni'&&name==='Sword_Idle';
   const guard=silverGuard?new Map([
@@ -34,12 +56,14 @@ export function bindCast(B,scene,a,min,max,{clips,data},file){
     const bone=bones[Math.max(0,j)],keys=[];
     const anim=new B.Animation(name,j<0?'position':'rotationQuaternion',30,
      j<0?B.Animation.ANIMATIONTYPE_VECTOR3:B.Animation.ANIMATIONTYPE_QUATERNION,B.Animation.ANIMATIONLOOPMODE_CYCLE);
+    const axis=oniBias[name]?.find(v=>v[0]===j);
     for(let k=0;k<=Math.ceil((end-start)/2);k++){
      const i=offset+k*69,p=i+1+j*4;
      const value=j<0?bone.position.add(new B.Vector3(0,data[i]*(max.y-min.y)/32767,0)):
       new B.Quaternion(data[p],data[p+1],data[p+2],data[p+3]).normalize();
      const relaxedGuard=guard?.get(j);
-     keys.push({frame:Math.min(end-start,k*2),value:relaxedGuard?relaxedGuard.multiply(value).normalize():value});
+     const frame=Math.min(end-start,k*2);
+     keys.push({frame,value:relaxedGuard?relaxedGuard.multiply(value).normalize():axis?oniKey(B,value,axis,frame/Math.max(1,end-start)):value});
     }
     anim.setKeys(keys);group.addTargetedAnimation(anim,bone);
    }
@@ -98,7 +122,7 @@ const extraStrikes={
 const clipContact={...reach,Attack01:.48,Attack02:.52,Attack03:.58,Bow_Shoot:.28,Pistol_Shoot:.26,Spell_Simple_Shoot:.39,
  Spell_Double_Shoot_Loop:.39,Melee_Hook:.48,Shield_OneShot:.46,
  Sword_Regular_A:.44,Sword_Regular_B:.49,Sword_Regular_C:.55,
- Sword_Heavy_B:.52,Sword_Heavy_C:.60,Sword_Heavy_D:.67,Sword_Attack:.50};
+ Sword_Heavy_B:.52,Sword_Heavy_C:.60,Sword_Heavy_D:.67,Sword_Attack:.50,Oni_Resonator_Shot:.39};
 const calmChoices=[
  ['Ready_Loop','Inspect_Loop','PetalIdle_Loop'],['Sword_Idle','Idle_FoldArms_Loop'],['Idle_Shield_Loop','Idle_FoldArms_Loop','Idle_Torch_Loop'],
  ['Idle_Lantern_Loop','Idle_FoldArms_Loop'],['Spell_Simple_Idle_Loop','Idle_Lantern_Loop','Idle_Talking_Loop'],

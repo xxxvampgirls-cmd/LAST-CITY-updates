@@ -4,6 +4,8 @@ import {playCast,impactDelay,motionProfile,presentationClip} from '../arena/clas
 import {strideMotion} from '../arena/classic-feet.mjs';
 const raw=fs.readFileSync(new URL('../arena/classic-ual.bin',import.meta.url));
 const clips=JSON.parse(raw.subarray(4,4+raw.readUInt32LE(0)));
+clips.Oni_Resonator_Shot=clips.Spell_Simple_Shoot;
+clips.Oni_Resonator_Burst=clips.Spell_Double_Shoot_Loop;
 const state=()=>({root:{rotation:{y:Math.PI/2}},rigs:[{unit:1,bones:Array.from({length:17},()=>({position:{length:()=>12}}))}],a:{animationGroups:Object.keys(clips).map(name=>({
  name,from:0,to:clips[name][2],started:0,stopped:0,weight:0,start(){this.started++},stop(){this.stopped++},pause(){},goToFrame(frame){this.frame=frame},setWeightForAllAnimatables(w){this.weight=w}
 }))}});
