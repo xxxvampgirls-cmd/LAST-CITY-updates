@@ -719,7 +719,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     }
     return 0;
   }
-  return {prepare,setup,update,clear,minionDeckOffset,height:(x,y)=>valley?.height(x,y)||0,
+  return {prepare,setup,update,clear,minionDeckOffset,get terrainActive(){return !!valley},height:(x,y)=>valley?.height(x,y)||0,
     info:()=>({terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,droneCanopyFocus:lastDroneX,droneCanopyFaded,
       sceneryGLB:Object.keys(KIT).filter(key=>library.has(key)).length,sceneryPlaced:worldInstances,sceneryErrors:failures.size,
       foliageLevels:batches.filter(b=>b.lods).map(b=>b.level),sceneryVisible:batches.reduce((n,b)=>n+b.shown.length,0)}),

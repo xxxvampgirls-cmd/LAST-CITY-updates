@@ -28,7 +28,7 @@ import {bindFeet,floorContact} from './classic-feet.mjs?v=classic-motion-living1
 import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=classic-stride1723';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
-import {createClassicWorld} from './classic-world.mjs?v=minion-ground1';
+import {createClassicWorld} from './classic-world.mjs?v=minion-ground2';
 import {loadSamurai} from './samurai-pack.mjs?v=1';
 import {createPaintKit} from './paint-engine.mjs?v=100';
 import {loadReferenceHero} from './ftm-reference.mjs?v=100';
@@ -108,7 +108,20 @@ function create(canvas,providedEngine=null){
  let mesh=new B.Mesh('cached-'+key,scene),vd=new B.VertexData();vd.positions=P;vd.normals=N;vd.colors=C;vd.indices=count<65536?Uint16Array.from({length:count},(_,i)=>i):Uint32Array.from({length:count},(_,i)=>i);
  vd.applyToMesh(mesh,false);mesh.material=dynamic.material;mesh.useVertexColors=true;mesh.isPickable=false;mesh.alwaysSelectAsActiveMesh=true;mesh.freezeWorldMatrix();
  let matrices=new Float32Array(32*16);mesh.thinInstanceSetBuffer('matrix',matrices,16,false);mesh.thinInstanceCount=0;mesh.setEnabled(false);
- poses.set(key,{mesh,matrices,count:0,triangles:count/3});poseBytes+=P.byteLength+N.byteLength+C.byteLength+vd.indices.byteLength+matrices.byteLength
+ // Cache the low sole envelope once per baked robot pose, not per minion or frame.
+ let sole=null;
+ if(/^m[01]:/.test(key)){
+  const starts=[-1,-1,-1,-1,-1,-1,-1,-1],scores=new Float32Array(8).fill(-Infinity);
+  for(let i=0;i<P.length;i+=3){
+   const x=P[i],y=P[i+1],z=P[i+2];if(y<-.01||y>1.35)continue;
+   for(let d=0;d<8;d++){
+    const q=([x,z,-x,-z,(x+z)*.7071,(z-x)*.7071,(-x-z)*.7071,(x-z)*.7071][d])*.28-y;
+    if(q>scores[d]){starts[d]=i;scores[d]=q}
+   }
+  }
+  const a=[...new Set(starts)].filter(i=>i>=0);if(a.length)sole=Float32Array.from(a.flatMap(i=>[P[i],P[i+1],P[i+2]]));
+ }
+ poses.set(key,{mesh,matrices,count:0,triangles:count/3,sole});poseBytes+=P.byteLength+N.byteLength+C.byteLength+vd.indices.byteLength+matrices.byteLength+(sole?.byteLength||0)
  }
  async function prepareRigs(specs){if(rigEnabled||!specs?.length||settings.get('rig')==='off')return;
  try{for(let spec of specs){let id=spec.side*5+spec.i,rig=(prototype?makeRoninPrototype:makeHeroRig)(B,scene,spec,rigMaterial);if(paint){let mesh=rig.mesh,p=mesh.getVerticesData(K.PositionKind),n=mesh.getVerticesData(K.NormalKind),c=mesh.getVerticesData(K.ColorKind);let colors=paint.shade(n,p,c);if(prototype){for(let i=0;i<colors.length;i+=4){let l=colors[i]*.22+colors[i+1]*.70+colors[i+2]*.08;for(let j=0;j<3;j++)colors[i+j]=Math.max(0,Math.min(1,(colors[i+j]-l)*1.25+(l-.43)*1.16+.43))}}mesh.setVerticesData(K.ColorKind,colors,false);if(!fast)paint.outline(mesh,prototype?.85:.55)}heroRigs.set(id,rig)}
@@ -451,20 +464,31 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  function updateEffects(effects){let n=Math.min(32,effects.length);fxRing.setEnabled(n>0);if(!n)return;for(let i=0;i<n;i++){let e=effects[i],k=i*16;fxMatrices[k]=e.r;fxMatrices[k+5]=.8;fxMatrices[k+10]=e.r;fxMatrices[k+12]=e.x;fxMatrices[k+13]=1.7+classic.height(e.x,e.y);fxMatrices[k+14]=e.y;fxMatrices[k+15]=1}fxRing.thinInstanceCount=n;fxRing.thinInstanceBufferUpdated('matrix')}
  function minionSurface(x,y){return classic.height(x,y)+classic.minionDeckOffset(x,y)}
  function updateContacts(contacts){
-  const count=Math.min(512,contacts.length),m=shadowMatrices;shadow.setEnabled(count>0);if(!count)return;
+  const count=Math.min(512,contacts.length),m=shadowMatrices,relief=classic.terrainActive;shadow.setEnabled(count>0);if(!count)return;
   for(let i=0;i<count;i++){
    const z=contacts[i],k=i*16,p=z.minion;
    m[k+5]=1;m[k+15]=1;
    if(p){
     const x=z.x,y=z.y,scale=p.scale,c=Math.cos(p.angle||0),s=Math.sin(p.angle||0);
     const ax=c*26*scale,az=s*26*scale,bx=-s*21*scale,bz=c*21*scale;
-    const h=minionSurface(x,y),cell=.42;
-    const f=minionSurface(x+ax*cell,y+az*cell),b=minionSurface(x-ax*cell,y-az*cell);
-    const l=minionSurface(x+bx*cell,y+bz*cell),r=minionSurface(x-bx*cell,y-bz*cell);
-    m[k]=ax;m[k+1]=(f-b)/(2*cell);m[k+2]=az;
-    m[k+8]=bx;m[k+9]=(l-r)/(2*cell);m[k+10]=bz;
-    m[k+12]=x;m[k+13]=Math.max(h,(f+b)*.5,(l+r)*.5)+.14;m[k+14]=y;
-    p.floorY=h;
+    let h=0,level=0,fx=0,fz=0,lift=0;
+    if(relief){
+     h=minionSurface(x,y);const cell=.42;
+     const f=minionSurface(x+ax*cell,y+az*cell),b=minionSurface(x-ax*cell,y-az*cell);
+     const l=minionSurface(x+bx*cell,y+bz*cell),r=minionSurface(x-bx*cell,y-bz*cell);
+     fx=(f-b)/(2*cell);fz=(l-r)/(2*cell);
+     level=Math.max(h,(f+b)*.5,(l+r)*.5);
+     if(Math.abs(fx)+Math.abs(fz)>.4){
+      const sole=poses.get(p.key)?.sole;
+      if(sole)for(let j=0;j<sole.length;j+=3)
+       lift=Math.max(lift,fx*sole[j]/26+fz*sole[j+2]/21-scale*sole[j+1]);
+      lift=Math.min(3*scale,lift);
+     }
+    }
+    m[k]=ax;m[k+1]=fx;m[k+2]=az;
+    m[k+8]=bx;m[k+9]=fz;m[k+10]=bz;
+    m[k+12]=x;m[k+13]=level+.14;m[k+14]=y;
+    p.floorY=h+lift;
    }else{
     m[k]=z.r*2.2;m[k+1]=m[k+2]=m[k+8]=m[k+9]=0;m[k+10]=z.r*1.6;
     m[k+12]=z.x+2;m[k+13]=.045+(z.lift||0)+classic.height(z.x,z.y);m[k+14]=z.y+3;
