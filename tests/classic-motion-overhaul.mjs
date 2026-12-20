@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {playCast,impactDelay,motionProfile} from '../arena/classic-motion.mjs';
+import {playCast,impactDelay,motionProfile,presentationClip} from '../arena/classic-motion.mjs';
 import {strideMotion} from '../arena/classic-feet.mjs';
 const raw=fs.readFileSync(new URL('../arena/classic-ual.bin',import.meta.url));
 const clips=JSON.parse(raw.subarray(4,4+raw.readUInt32LE(0)));
@@ -18,7 +18,7 @@ for(let id=1;id<10;id++){
  assert.equal(u.active.name,'Jog_Fwd_Loop');const gait=u.rigs[0].gait;
  assert(gait.phase>0&&gait.travel&&gait.run>0);
  playCast(u,{...h,x:2,strike:.3},2/60,heights);
- assert.equal(u.active.name,p.strikes[0]);assert(Math.abs(u.active.frame-u.active.to*.25)<1e-7);
+ assert.equal(u.active.name,presentationClip(id,p.strikes[0]));assert(Math.abs(u.active.frame-u.active.to*.25)<1e-7);
  for(let j=0;j<12;j++)playCast(u,{...h,dead:true,deathAge:.8+j/60},(3+j)/60,heights);
  assert.equal(u.active.name,p.death);assert(u.active.frame>u.active.to*.5&&u.active.frame<=u.active.to);
  playCast(u,{...h,spawn:true,spawnAge:.4},.3,heights);
@@ -29,6 +29,13 @@ for(let id=1;id<10;id++){
  playCast(u,{...h,devClip:'turnLeft',devClipSerial:8,devClipPhase:.15},.5,heights);
  assert.equal(u.active.started,starts+1);assert(Math.abs(u.active.frame-u.active.to*.15)<1e-7);
 }
+const air=state(),silver=base(5);
+playCast(air,silver,0,heights);
+playCast(air,{...silver,attack:.6},.1,heights);
+assert.equal(air.active.name,'Sword_Regular_A','empty-space tap still moves Silver Ninja’s arm');
+assert.equal(air.loop,false);
+playCast(air,silver,.5,heights);
+assert.equal(air.active.name,motionProfile(5).idle);
 assert.equal(strands.size,9);
 const forward=strideMotion({dx:1,dz:0,angle:0});
 assert.equal(forward.fore,1);assert.equal(forward.side,0);
