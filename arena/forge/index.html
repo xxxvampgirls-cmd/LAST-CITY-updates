@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>LAST CITY · Кузница</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #101924;
+      color: #eef4ff;
+      font: 15px system-ui;
+      display: grid;
+      grid-template-columns: 1fr min(410px, 45vw);
+      height: 100dvh;
+    }
+    main {
+      position: relative;
+      background: radial-gradient(ellipse at 50% 65%, #446270, #111d31 75%);
+      min-height: 0;
+      min-width: 0;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    aside {
+      padding: 18px;
+      overflow: auto;
+    }
+    a,
+    small {
+      color: #83e4d1;
+      letter-spacing: 2px;
+    }
+    h1 {
+      margin: 6px 0;
+      font-size: 25px;
+    }
+    section {
+      padding: 12px 0;
+      border-bottom: 1px solid #334455;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    label {
+      display: grid;
+      gap: 4px;
+      color: #b6cbdf;
+      font-size: 13px;
+    }
+    input,
+    select,
+    button {
+      width: 100%;
+      min-width: 0;
+      font: inherit;
+      background: #203144;
+      color: white;
+      border: 1px solid #3a5066;
+      border-radius: 9px;
+      padding: 10px;
+      accent-color: #71dec9;
+    }
+    button {
+      cursor: pointer;
+      touch-action: none;
+    }
+    button:hover {
+      border-color: #71dec9;
+    }
+    .gold {
+      background: #ffcf79;
+      color: #182231;
+      font-weight: bold;
+    }
+    .wide {
+      grid-column: 1/-1;
+    }
+    output,
+    #pad {
+      position: absolute;
+      left: 4%;
+      width: 92%;
+      text-align: center;
+    }
+    output {
+      top: 4%;
+      text-shadow: 0 1px 4px black;
+      pointer-events: none;
+    }
+    #pad {
+      bottom: 3%;
+      display: flex;
+      gap: 4px;
+    }
+    #pad button {
+      padding: 10px 3px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 720px) {
+      body {
+        grid-template-columns: 100%;
+        grid-template-rows: 44dvh 56dvh;
+      }
+      aside {
+        padding: 10px 14px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+  <main>
+    <canvas></canvas><output>Загрузка мастерской…</output>
+    <div id="pad" hidden>
+      <button id="left">←</button><button id="right">→</button
+      ><button id="run">Бег</button
+      ><button id="strike" class="gold">Удар</button>
+    </div>
+  </main>
+  <aside>
+    <a href="../monster-studio.html">← STUDIO</a>
+    <h1>Кузница героев</h1>
+    <div id="editor" hidden>
+      <section>
+        <label>Seed<input id="seed" value="Last City" /></label
+        ><button class="gold" id="roll">Собрать</button
+        ><button id="randomHero">Новый герой</button
+        ><button id="randomPet">Другой питомец</button>
+      </section>
+      <section id="slots"></section>
+      <section id="shapes"></section>
+      <section>
+        <label>Герой<select id="heroClip"></select></label
+        ><label>Питомец<select id="petClip"></select></label
+        ><label
+          >Темп<input
+            id="speed"
+            type="range"
+            min=".2"
+            max="2"
+            value="1"
+            step=".1" /></label
+        ><label
+          >Масштаб<input
+            id="zoom"
+            type="range"
+            min=".7"
+            max="2"
+            step=".05"
+            value="1" /></label
+        ><button id="turn">Поворот 90°</button
+        ><button id="randomWeapon">Смена оружия</button>
+      </section>
+      <section id="points"></section>
+      <section>
+        <button id="save">Сохранить</button
+        ><button class="gold" id="fight">Испытание</button
+        ><button id="download">Рецепт ↓</button
+        ><button id="upload">Рецепт ↑</button
+        ><input hidden type="file" id="file" accept=".json" /><button
+          id="glb"
+          class="wide"
+        >
+          Герой · GLB ↓
+        </button>
+      </section>
+    </div>
+    <section hidden id="commands">
+      <button id="block">Блок · B</button><button id="dodge">Уворот · V</button
+      ><button id="heavy" class="wide">Сильный удар · X</button>
+    </section>
+    <button hidden id="back">Вернуться в кузницу</button>
+  </aside>
+  <script type="importmap">
+    { "imports": { "three": "../vendor/three.module.js" } }
+  </script>
+  <script type="module" src="lab.js"></script>
+</html>
