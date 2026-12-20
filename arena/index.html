@@ -1813,10 +1813,15 @@ function placeGuideTarget(use3D){
  if(guideAimAt<=time){
   guideAimAt=time+.15;
   const lane=paths[player.lane??1]||paths[1],way=()=>along(lane,side?.87:.13);
+  // The first waypoint remains near spawn; a missing target must lead up the lane.
+  const forward=()=>{
+   const step=144/Math.max(1,pathlen(lane)),f=closestF(player,lane);
+   return along(lane,side?Math.min(.87,Math.max(.04,f-step)):Math.max(.13,Math.min(.96,f+step)));
+  };
   const aimed=()=>near(player,minions,440,e=>e.kind==='minion'&&targetLegal(e))||near(player,camps,350,e=>targetLegal(e));
   const coin=()=>near(player,loot.filter(c=>!c.claimed&&time-c.born>.52).map(c=>({x:c.x,y:c.y,hp:1})),340);
   if(stage==='move')guideAim={at:way(),label:'Линия'};
-  if(stage==='attack'){const at=aimed();guideAim={at:at||way(),label:at?'Первая цель':'За миньонами'};}
+  if(stage==='attack'){const at=aimed();guideAim={at:at||forward(),label:at?'Первая цель':'Вперёд по линии'};}
   if(stage==='gold'){const drop=coin();const at=drop||near(player,camps,450,e=>targetLegal(e));guideAim={at:at||way(),label:drop?'Золото':at?'Лесной лагерь':'Ищи золото на линии'};}
   if(stage==='tower'){const at=near(player,towers,S*2,e=>e.team!==side&&!towerProtected(e));guideAim=at?{at,label:'Вражеская башня'}:null;}
  }
