@@ -49,13 +49,20 @@ const server=http.createServer((req,res)=>{
    await page.waitForFunction(()=>$('stage').dataset.guideStage==='attack');
    await page.keyboard.up('w');
   }
+  await page.waitForFunction(()=>['Вперёд по линии','Первая цель'].includes($('lcGuideTarget').dataset.label));
+  const fallbackAhead=await page.evaluate(()=>{
+   if($('lcGuideTarget').dataset.label!=='Вперёд по линии')return null;
+   const lane=paths[player.lane??1]||paths[1];
+   return (closestF(guideAim.at,lane)-closestF(player,lane))*(side?-1:1)*pathlen(lane);
+  });
+  if(fallbackAhead!==null)assert.ok(fallbackAhead>28,'first target fallback should point up the lane');
   const separation=await page.evaluate(()=>{
    say('Нет цели рядом · подойди к врагу');
    const g=$('lcGuide').getBoundingClientRect(),n=$('battleNotice').getBoundingClientRect();
    return {guideBottom:g.bottom,noticeTop:n.top,marker:$('lcGuideTarget').dataset.label};
   });
   assert.ok(separation.guideBottom<separation.noticeTop,JSON.stringify(separation));
-  assert.match(separation.marker,/За миньонами|Первая цель|Линия/);
+  assert.match(separation.marker,/^(Вперёд по линии|Первая цель)$/);
   await page.locator('#lcGuideDismiss').click();
   assert.equal(await page.locator('#lcGuideTarget').isVisible(),false);
   await page.reload({waitUntil:'domcontentloaded'});
