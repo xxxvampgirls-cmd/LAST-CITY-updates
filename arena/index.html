@@ -1463,7 +1463,26 @@ C.addEventListener('pointermove',e=>{let p=fieldPointers.get(e.pointerId);if(!p)
 function finishField(e,cancel=false){let p=fieldPointers.get(e.pointerId);if(!p)return;fieldPointers.delete(e.pointerId);if(fieldPointers.size<2)pinchStart=null;if(!cancel&&!gesturePinched&&!gestureMoved&&!fieldPointers.size&&cameraInputAllowed()&&Math.hypot(e.clientX-p.sx,e.clientY-p.sy)<12){let r=C.getBoundingClientRect(),x=(e.clientX-r.left)*CW/r.width,y=(e.clientY-r.top)*CH/r.height;if(minimapPoint(e.clientX,e.clientY)){focusMinimap(e.clientX,e.clientY)}else if(overview){setView(false);returnCamera()}else if(e.pointerType==='mouse'){let q=screenGround(x,y);returnCamera();clearAttack();target=nearestFree({x:clamp(q.x,25,S-25),y:clamp(q.y,25,S-25)});route=findRoute(player,target)}else {returnCamera()}}}
 C.addEventListener('pointerup',e=>finishField(e));C.addEventListener('pointercancel',e=>finishField(e,true));C.addEventListener('lostpointercapture',e=>finishField(e,true));C.addEventListener('wheel',e=>{if(cameraInputAllowed()){e.preventDefault();setCameraGoal(cameraGoal-e.deltaY*.0015)}},{passive:false});
 
-let stick=$('stick'),knob=$('knob');function joystick(e){let r=stick.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.4),y=(e.clientY-r.top-r.height/2)/(r.height*.4),d=Math.max(1,Math.hypot(x,y));joy={x:x/d,y:y/d};knob.style.transform=`translate(${joy.x*75}%,${joy.y*75}%)`}stick.addEventListener('pointerdown',e=>{e.preventDefault();stick.setPointerCapture(e.pointerId);joystick(e)});stick.addEventListener('pointermove',e=>{if(stick.hasPointerCapture(e.pointerId))joystick(e)});for(let s of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(s,()=>{joy={x:0,y:0};knob.style.transform=''})
+let stick=$('stick'),knob=$('knob');function joystick(e){let r=stick.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.4),y=(e.clientY-r.top-r.height/2)/(r.height*.4),d=Math.max(1,Math.hypot(x,y));joy={x:x/d,y:y/d};knob.style.transform=`translate(${joy.x*75}%,${joy.y*75}%)`}
+let stickPointer=null;
+stick.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  if(stickPointer!==null)return;
+  stick.setPointerCapture(e.pointerId);
+  stickPointer=e.pointerId;
+  joystick(e);
+});
+stick.addEventListener('pointermove',e=>{
+  if(e.pointerId===stickPointer&&stick.hasPointerCapture(e.pointerId))joystick(e);
+});
+function resetStick(){
+  stickPointer=null;
+  joy={x:0,y:0};
+  knob.style.transform='';
+}
+for(let s of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(s,e=>{
+  if(e.pointerId===stickPointer)resetStick();
+});
 window.addEventListener('keydown',e=>{if(!inMatch||e.target.tagName==='SELECT')return;if(e.key==='Escape'){if(!$('shop').hidden){e.preventDefault();closeShop();return}if(exitOpen)closeExit();else toggleMenu(!menuOpen);return}if(!$('shop').hidden&&$('shop').contains(e.target)&&(e.key===' '||e.key==='Enter'))return;if(menuOpen||exitOpen||rotateBlocked)return;let k=({KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyQ:'q',KeyE:'e',KeyR:'r',KeyF:'f',Space:' ',KeyC:'c'})[e.code]||e.key;keys[k]=true;if(['w','a','s','d','q','e','r','f','c',' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k))e.preventDefault();if(k===' ')attackHeld=true;if(!e.repeat){let a={q:'dash',e:'pet',r:'ult',' ':'hit'}[k];if(a)act(a);if(k==='c')returnCamera();if(k==='f')spell()}});window.addEventListener('keyup',e=>{let k=({KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',Space:' '})[e.code]||e.key;keys[k]=false;if(e.code==='Space')attackHeld=false});window.addEventListener('blur',()=>releaseControls());
 
 // The lobby is a separate local progression layer. Match combat starts at level one.
@@ -1946,7 +1965,7 @@ async function enterFull(lockLandscape=false){try{if(!isFull()){let root=documen
 async function exitFull(){try{if(typeof screen!=='undefined')screen.orientation?.unlock?.();let fn=document.exitFullscreen||document.webkitExitFullscreen;if(isFull()&&fn)await fn.call(document)}catch(e){}syncFull();resizeGame();syncOrientation()}
 function syncFull(){let b=$('lobbyFull');b.textContent=isFull()?'×':'⛶';b.title=isFull()?'Выйти из полного экрана':'Полный экран';b.setAttribute?.('aria-label',b.title);$('matchFull').textContent=isFull()?'Оконный режим':'⛶ Полный экран'}
 function resizeGame(){if(!inMatch)return;let stage=$('stage'),r=stage.getBoundingClientRect(),w=r.width,h=r.height;if(!(w>0&&h>0))return;let aspect=w/h;CH=aspect>=1?720:Math.round(720/aspect);CW=aspect>=1?Math.round(720*aspect):720;let ratio=Math.min(1.4,Math.max(1,(typeof devicePixelRatio==='number'?devicePixelRatio:1)*w/CW),2000/Math.max(CW,CH));let bw=Math.round(CW*ratio),bh=Math.round(CH*ratio);if(C.width!==bw||C.height!==bh){C.width=bw;C.height=bh}let gc=$('glScene');if(gc.width!==bw||gc.height!==bh){gc.width=bw;gc.height=bh}g.setTransform(C.width/CW,0,0,C.height/CH,0,0);if(typeof getComputedStyle==='function'){let css=getComputedStyle(stage),sx=CW/w,sy=CH/h;uiSafe={left:(parseFloat(css.paddingLeft)||0)*sx,right:(parseFloat(css.paddingRight)||0)*sx,top:(parseFloat(css.paddingTop)||0)*sy,bottom:(parseFloat(css.paddingBottom)||0)*sy}}}
-function releaseControls(){if(player)ClassicHeroDrive.reset(player);joy={x:0,y:0};keys={};attackHeld=false;fieldPointers.clear();pinchStart=null;gesturePinched=false;if($('knob'))$('knob').style.transform=''}
+function releaseControls(){if(player)ClassicHeroDrive.reset(player);resetStick();keys={};attackHeld=false;fieldPointers.clear();pinchStart=null;gesturePinched=false}
 function syncOrientation(){if(!inMatch){rotateBlocked=false;$('rotatePrompt').hidden=true;return}let r=$('stage').getBoundingClientRect(),portrait=r.height>r.width&&r.width>0;let block=portrait&&!portraitAllowed&&!over;if(block&&!rotateBlocked)releaseControls();rotateBlocked=block;$('rotatePrompt').hidden=!block}
 function toggleMenu(open){menuOpen=!!open;document.body.classList.toggle('matchmenu',menuOpen);if(open){closeShop(false);releaseControls()}}
 function openExit(){if(over){leave();return}closeShop(false);exitOpen=true;$('confirmExit').hidden=false;releaseControls()}
