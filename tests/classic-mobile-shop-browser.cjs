@@ -11,11 +11,12 @@ await p.evaluate(()=>{want3D=true;});await p.locator('#lobby [data-action="play"
 await p.waitForFunction(()=>inMatch&&!assetLoading&&active3D&&modernRenderer?.info().riggedHeroes===10&&time>.25,null,{timeout:120000});
 await p.locator('#quickShop').tap();await p.locator('#shop').waitFor({state:'visible'});
 const dots=await p.evaluate(()=>[...document.querySelectorAll('[data-skill]')].map(el=>{const r=el.getBoundingClientRect();return {skill:el.dataset.skill,rect:{x:r.x,y:r.y,w:r.width,h:r.height}}}).filter(({rect:r})=>r.w&&r.h));
-const box=await p.evaluate(()=>{let panel=$('shop').getBoundingClientRect();return Array.from(document.querySelectorAll('[data-skill]')).filter(e=>e.getClientRects().length).map(btn=>{const r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+9,el=document.elementFromPoint(x,y);return {skill:btn.dataset.skill,panelBottom:panel.bottom,top:r.top,x,y,target:el?.closest('button')?.dataset?.skill||el?.closest('button')?.innerText||el?.id}})});
+const box=await p.evaluate(()=>{let panel=$('shop').getBoundingClientRect();return Array.from(document.querySelectorAll('[data-skill]')).filter(e=>e.getClientRects().length).map(btn=>{const r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+9,el=document.elementFromPoint(x,y);return {skill:btn.dataset.skill,panelBottom:panel.bottom,panelRight:panel.right,top:r.top,left:r.left,x,y,target:el?.closest('button')?.dataset?.skill||el?.closest('button')?.innerText||el?.id}})});
 const sample=box.find(o=>Math.abs(o.x-710)<8&&Math.abs(o.y-216)<8)??box.sort((a,b)=>a.top-b.top)[0];assert.ok(sample);
 console.log(mode,width,JSON.stringify({box,dots,sample}));
 if(mode==='baseline'&&width===800){assert.notEqual(sample.target,sample.skill);assert.ok(sample.panelBottom>sample.y);return}
-assert.equal(sample.target,sample.skill);assert.ok(sample.top-sample.panelBottom>=5);
+assert.equal(sample.target,sample.skill);assert.ok(box.every(o=>o.top-o.panelBottom>=5||o.left-o.panelRight>=4),'shop needs a gap from every combat button');
+const listFits=await p.locator('#shop').evaluate(e=>e.scrollHeight<=e.clientHeight+2);assert.ok(listFits,'all shop contents must remain visible');
 await p.evaluate(()=>{const e=$('shop');e.scrollTop=e.scrollHeight;});
 const last=p.locator('#shop [data-buy]').last();await last.scrollIntoViewIfNeeded();assert.ok(await last.isVisible());const before=await p.evaluate(()=>({lobby:profile.coins,items:inventory.length,gold:player.gold}));
 await p.evaluate(()=>window.testSkillEvents=[],null);await p.evaluate(()=>document.addEventListener('pointerdown',e=>{window.testSkillEvents.push(e.target.closest('[data-skill]')?.dataset.skill||null)},true));
