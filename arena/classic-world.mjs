@@ -719,7 +719,15 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     }
     return 0;
   }
-  return {prepare,setup,update,clear,minionDeckOffset,get terrainActive(){return !!valley},height:(x,y)=>valley?.height(x,y)||0,
+  // A crossing fits inside an axis-aligned box of radius 142 (86 + 56).
+  // Use the identical land sampler when the entire contact footprint misses it.
+  function minionSurfaceAt(x,y,extent){
+    if(!valley)return null;
+    for(const b of valley.bridges)
+      if(Math.abs(x-b.x)<142+extent&&Math.abs(y-b.y)<142+extent)return null;
+    return valley.land;
+  }
+  return {prepare,setup,update,clear,minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>valley?.height(x,y)||0,
     info:()=>({terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,droneCanopyFocus:lastDroneX,droneCanopyFaded,
       sceneryGLB:Object.keys(KIT).filter(key=>library.has(key)).length,sceneryPlaced:worldInstances,sceneryErrors:failures.size,
       foliageLevels:batches.filter(b=>b.lods).map(b=>b.level),sceneryVisible:batches.reduce((n,b)=>n+b.shown.length,0)}),

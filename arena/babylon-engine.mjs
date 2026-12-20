@@ -28,7 +28,7 @@ import {bindFeet,floorContact} from './classic-feet.mjs?v=classic-motion-living1
 import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=classic-stride1723';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
-import {createClassicWorld} from './classic-world.mjs?v=minion-ground2';
+import {createClassicWorld} from './classic-world.mjs?v=classic-minion-contact3';
 import {loadSamurai} from './samurai-pack.mjs?v=1';
 import {createPaintKit} from './paint-engine.mjs?v=100';
 import {loadReferenceHero} from './ftm-reference.mjs?v=100';
@@ -473,9 +473,10 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
     const ax=c*26*scale,az=s*26*scale,bx=-s*21*scale,bz=c*21*scale;
     let h=0,level=0,fx=0,fz=0,lift=0;
     if(relief){
-     h=minionSurface(x,y);const cell=.42;
-     const f=minionSurface(x+ax*cell,y+az*cell),b=minionSurface(x-ax*cell,y-az*cell);
-     const l=minionSurface(x+bx*cell,y+bz*cell),r=minionSurface(x-bx*cell,y-bz*cell);
+     const cell=.42,surface=classic.minionSurfaceAt(x,y,26*scale*cell)||minionSurface;
+     h=surface(x,y);
+     const f=surface(x+ax*cell,y+az*cell),b=surface(x-ax*cell,y-az*cell);
+     const l=surface(x+bx*cell,y+bz*cell),r=surface(x-bx*cell,y-bz*cell);
      fx=(f-b)/(2*cell);fz=(l-r)/(2*cell);
      level=Math.max(h,(f+b)*.5,(l+r)*.5);
      if(Math.abs(fx)+Math.abs(fz)>.4){
