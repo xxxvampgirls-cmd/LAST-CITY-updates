@@ -314,7 +314,7 @@ function guardianData(B) {
 
 export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,high=false}){
   const library=new Map(),failures=new Set(),pending=new Map();
-  let valley=null,objects=[],materials=[],textures=[],batches=[],water=null,foam=null,disposed=false;
+  let valley=null,deckBridges=[],objects=[],materials=[],textures=[],batches=[],water=null,foam=null,disposed=false;
   let lastHX=NaN,lastHY=NaN;
   let droneCanopies=new Map(),lastDroneX=null,lastDroneY=null,droneCanopyFaded=0;
   let source='painted',worldInstances=0,lastX=NaN,lastY=NaN,lastWidth=NaN,lastHeight=NaN,lastCa=NaN,lastSa=NaN,lastPitch=NaN,lastWind=-1;
@@ -538,6 +538,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
   }
   function makeBattlegroundBridges(){
     const p=valley.bridges.filter(o=>valley.battleground?.coverage(o.x,o.y)>.94);
+    deckBridges=p;
     if(!p.length)return;
     const mat=surface('river crossings: stone and vermilion');
     mat.specularColor=rgb(.025,.02,.012);
@@ -615,6 +616,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     }
   }
   function clear(){
+    deckBridges=[];
     for(const o of objects)o.dispose();
     for(const m of materials)m.dispose();
     for(const t of textures)t.dispose();
@@ -707,7 +709,17 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     if(visible){lastX=cx;lastY=cy;lastHX=hx;lastHY=hy;lastWidth=width;lastHeight=height;lastCa=v.ca;lastSa=v.sa;lastPitch=v.sin;lastDroneX=fx;lastDroneY=fy}
     lastWind=tick;
   }
-  return {prepare,setup,update,clear,height:(x,y)=>valley?.height(x,y)||0,
+  // The rendered Sakura crossing has a stone cap .55 above the navigation surface.
+  function minionDeckOffset(x,y){
+    for(const b of deckBridges){
+      const dx=x-b.x,dy=y-b.y;
+      if(Math.abs(dx)>122||Math.abs(dy)>122)continue;
+      const l=Math.abs(dx*b.c+dy*b.s),r=Math.abs(dx*b.s-dy*b.c);
+      if(l<84&&r<34)return .55;
+    }
+    return 0;
+  }
+  return {prepare,setup,update,clear,minionDeckOffset,height:(x,y)=>valley?.height(x,y)||0,
     info:()=>({terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,droneCanopyFocus:lastDroneX,droneCanopyFaded,
       sceneryGLB:Object.keys(KIT).filter(key=>library.has(key)).length,sceneryPlaced:worldInstances,sceneryErrors:failures.size,
       foliageLevels:batches.filter(b=>b.lods).map(b=>b.level),sceneryVisible:batches.reduce((n,b)=>n+b.shown.length,0)}),

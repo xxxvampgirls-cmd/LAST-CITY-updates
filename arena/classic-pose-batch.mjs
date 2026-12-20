@@ -20,7 +20,7 @@ export function createPoseBatches(poses, height, bufferGrew) {
       const k = p.count++ * 16, a = p.matrices;
       const t = e.angle || 0, scale = e.scale || 1, s = f32(scale);
       const c = f32(Math.cos(t) * scale), n = f32(Math.sin(t) * scale);
-      const x = f32(e.x), y = f32(e.y), z = f32((e.z || 0) + height(e.x, e.y));
+      const x = f32(e.x), y = f32(e.y), z = f32((e.z || 0) + (e.floorY ?? height(e.x, e.y)));
       if (!same(a[k], c) || !same(a[k+2], n) || !same(a[k+5], s) || !same(a[k+8], -n) ||
           !same(a[k+10], c) || !same(a[k+12], x) || !same(a[k+13], z) ||
           !same(a[k+14], y) || a[k+15] !== 1) {

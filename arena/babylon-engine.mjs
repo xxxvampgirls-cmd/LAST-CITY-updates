@@ -3,7 +3,7 @@ import {addTanukiScoutFinish} from "./classic-tanuki-scout.mjs?v=1";
 import {addLavaIncandescence} from './classic-lava-material.mjs?v=1';
 import {addEnergyIncandescence} from './classic-energy-incandescence.mjs?v=1';
 import {loadForestOathMobile,addForestOathFinish} from './classic-forest-oath.mjs?v=1';
-import {createPoseBatches} from './classic-pose-batch.mjs?v=1';
+import {createPoseBatches} from './classic-pose-batch.mjs?v=minion-ground1';
 import {neoMode,neoPad} from './classic-neo-tokyo.mjs?v=4';
 import {reactorOn} from './classic-plasma-reactor.mjs?v=1';
 import {foundryOn} from './classic-cyberwolf-foundry.mjs?v=1';
@@ -28,7 +28,7 @@ import {bindFeet,floorContact} from './classic-feet.mjs?v=classic-motion-living1
 import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=classic-stride1723';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
-import {createClassicWorld} from './classic-world.mjs?v=reactor1-quarry1-drone1';
+import {createClassicWorld} from './classic-world.mjs?v=minion-ground1';
 import {loadSamurai} from './samurai-pack.mjs?v=1';
 import {createPaintKit} from './paint-engine.mjs?v=100';
 import {loadReferenceHero} from './ftm-reference.mjs?v=100';
@@ -449,7 +449,29 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  const shadow=new B.Mesh('contact-instances',scene),sv=new B.VertexData();sv.positions=[-.5,0,-.5,.5,0,-.5,.5,0,.5,-.5,0,.5];sv.indices=[0,1,2,0,2,3];sv.uvs=[0,0,1,0,1,1,0,1];sv.normals=[0,1,0,0,1,0,0,1,0,0,1,0];sv.applyToMesh(shadow);shadow.material=shadowMat;shadow.isPickable=false;shadow.alwaysSelectAsActiveMesh=true;const shadowMatrices=new Float32Array(512*16);shadow.thinInstanceSetBuffer('matrix',shadowMatrices,16,false);shadow.thinInstanceCount=0;shadow.setEnabled(false);
  const fxRing=B.MeshBuilder.CreateTorus('area-energy',{diameter:2,thickness:.025,tessellation:32},scene),fxMat=new B.StandardMaterial('area-energy',scene),fxMatrices=new Float32Array(32*16);fxMat.disableLighting=true;fxMat.emissiveColor=new B.Color3(.42,.72,1);fxMat.diffuseColor=B.Color3.Black();fxMat.alpha=.48;fxMat.disableDepthWrite=true;fxRing.material=fxMat;fxRing.isPickable=false;fxRing.alwaysSelectAsActiveMesh=true;fxRing.thinInstanceSetBuffer('matrix',fxMatrices,16,false);fxRing.thinInstanceCount=0;fxRing.setEnabled(false);
  function updateEffects(effects){let n=Math.min(32,effects.length);fxRing.setEnabled(n>0);if(!n)return;for(let i=0;i<n;i++){let e=effects[i],k=i*16;fxMatrices[k]=e.r;fxMatrices[k+5]=.8;fxMatrices[k+10]=e.r;fxMatrices[k+12]=e.x;fxMatrices[k+13]=1.7+classic.height(e.x,e.y);fxMatrices[k+14]=e.y;fxMatrices[k+15]=1}fxRing.thinInstanceCount=n;fxRing.thinInstanceBufferUpdated('matrix')}
- function updateContacts(contacts){let count=Math.min(512,contacts.length);shadow.setEnabled(count>0);if(!count)return;for(let i=0;i<count;i++){let z=contacts[i],k=i*16;shadowMatrices[k]=z.r*2.2;shadowMatrices[k+5]=1;shadowMatrices[k+10]=z.r*1.6;shadowMatrices[k+12]=z.x+2;shadowMatrices[k+13]=.045+(z.lift||0)+classic.height(z.x,z.y);shadowMatrices[k+14]=z.y+3;shadowMatrices[k+15]=1}shadow.thinInstanceCount=count;shadow.thinInstanceBufferUpdated('matrix')}
+ function minionSurface(x,y){return classic.height(x,y)+classic.minionDeckOffset(x,y)}
+ function updateContacts(contacts){
+  const count=Math.min(512,contacts.length),m=shadowMatrices;shadow.setEnabled(count>0);if(!count)return;
+  for(let i=0;i<count;i++){
+   const z=contacts[i],k=i*16,p=z.minion;
+   m[k+5]=1;m[k+15]=1;
+   if(p){
+    const x=z.x,y=z.y,scale=p.scale,c=Math.cos(p.angle||0),s=Math.sin(p.angle||0);
+    const ax=c*26*scale,az=s*26*scale,bx=-s*21*scale,bz=c*21*scale;
+    const h=minionSurface(x,y),cell=.42;
+    const f=minionSurface(x+ax*cell,y+az*cell),b=minionSurface(x-ax*cell,y-az*cell);
+    const l=minionSurface(x+bx*cell,y+bz*cell),r=minionSurface(x-bx*cell,y-bz*cell);
+    m[k]=ax;m[k+1]=(f-b)/(2*cell);m[k+2]=az;
+    m[k+8]=bx;m[k+9]=(l-r)/(2*cell);m[k+10]=bz;
+    m[k+12]=x;m[k+13]=Math.max(h,(f+b)*.5,(l+r)*.5)+.14;m[k+14]=y;
+    p.floorY=h;
+   }else{
+    m[k]=z.r*2.2;m[k+1]=m[k+2]=m[k+8]=m[k+9]=0;m[k+10]=z.r*1.6;
+    m[k+12]=z.x+2;m[k+13]=.045+(z.lift||0)+classic.height(z.x,z.y);m[k+14]=z.y+3;
+   }
+  }
+  shadow.thinInstanceCount=count;shadow.thinInstanceBufferUpdated('matrix');
+ }
  const jungleModels=new Map(),jungleUnits=new Map(),debris=[];let jungleWorld=null,jungleReady=false,jungleNativeOnly=false,jungleLordRecovery=null;
  const jungleRequest=new AbortController();let archiveRequest=new AbortController();
  jungleRequest.signal.addEventListener('abort',()=>archiveRequest.abort(jungleRequest.signal.reason),{once:true});
