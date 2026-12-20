@@ -16,7 +16,7 @@ const server=http.createServer((req,res)=>{
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  try{
-  for(const [width,height,touch] of [[320,568,true],[390,720,true],[1280,800,false]]){
+  for(const [width,height,touch] of [[320,568,true],[390,720,true],[844,390,true],[1280,800,false]]){
    const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
    try{
    const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch}),errors=[],requests=[],foxDownloads=[];
@@ -42,6 +42,19 @@ const server=http.createServer((req,res)=>{
    await click(page.locator('.lc-v2-companion'));
    const preview=page.locator('[data-pet-preview]');
    assert.equal(await preview.count(),1,'the selected pet needs a dedicated real gallery');
+   const pickerInView=async phase=>{
+    const bounds=await page.evaluate(()=>{
+     const rect=selector=>{
+      const element=document.querySelector(selector),r=element?.getBoundingClientRect();
+      return r&&{left:r.left,top:r.top,right:r.right,bottom:r.bottom,height:r.height};
+     };
+     return {preview:rect('[data-pet-preview]'),back:rect('.lc-companion-picker [data-page=home]'),width:innerWidth,height:innerHeight};
+    });
+    const visible=r=>r&&r.left>=-1&&r.top>=-1&&r.right<=bounds.width+1&&r.bottom<=bounds.height+1;
+    assert.ok(visible(bounds.preview)&&visible(bounds.back)&&bounds.back.height>=44,
+     phase+' preview and back must fit without scrolling: '+JSON.stringify(bounds));
+   };
+   if(touch)await pickerInView('On opening');
    const actual=species=>page.waitForFunction(s=>{
     const preview=document.querySelector('[data-pet-preview]'),c=preview?.querySelector('canvas');
     const engines=window.BABYLON?.EngineStore.Instances||[];
@@ -76,6 +89,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('[data-companion]').count(),7);
    await click(page.locator('[data-companion=shustrik]'));
    await actual('shustrik');
+   if(touch)await pickerInView('After selecting Shustrik');
    assert.deepEqual([...new Set(requests)],['cat.glb','owl.glb','panda.glb','polar.glb','smile.glb','shustrik.glb']);
    assert.equal(await page.locator('[data-companion=shustrik]').getAttribute('aria-pressed'),'true');
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('last-city-profile-v03')).companions[0]),'shustrik');

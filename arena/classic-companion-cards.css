@@ -21,3 +21,31 @@
 #hub .lc-pet-choices button:focus-visible{outline:2px solid #b4f3e8;outline-offset:2px}
 .lc-pet-badge{position:absolute;top:11px;right:11px;padding:2px 5px;border-radius:5px;background:#f2d181;color:#362618;font-size:clamp(9px,1.6vw,12px);line-height:1.35;font-weight:750}
 @media(max-width:540px){.lc-pet-badge{top:7px;right:7px}}
+
+/* Keep the selected companion and the way back visible before the catalogue. */
+#hub .lc-pet-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+#hub .lc-pet-header h2{margin:0;line-height:1.2}
+#hub .lc-pet-back{flex:none;min-height:44px;white-space:nowrap}
+#hub .lc-companion-picker .lc-pet-preview{margin:0 0 9px}
+@media(max-width:540px){
+ #hub .lc-pet-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #hub .lc-pet-choices button{padding:5px;gap:2px;min-width:0}
+ #hub .lc-pet-choices button[aria-pressed=true]{padding:4px}
+ #hub .lc-pet-choices b{font-size:clamp(11px,3vw,14px)}
+ #hub .lc-pet-badge{top:5px;right:5px;font-size:9px}
+}
+@media(orientation:landscape) and (max-height:460px){
+ #hub .lc-companion-picker{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2.6fr);column-gap:10px;padding:9px 11px;align-items:start}
+ #hub .lc-pet-header,#hub .lc-pet-hero,#hub .lc-companion-copy,#hub .lc-pet-note{grid-column:1/-1}
+ #hub .lc-pet-header{margin-bottom:4px}
+ #hub .lc-pet-hero{grid-template-columns:repeat(10,minmax(0,1fr));margin-bottom:6px}
+ #hub .lc-pet-hero button{min-height:0;height:46px;aspect-ratio:auto}
+ #hub .lc-pet-hero img{height:100%;object-fit:contain}
+ #hub .lc-companion-picker .lc-pet-preview{height:108px}
+ #hub .lc-pet-choices{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ #hub .lc-pet-choices button{padding:4px;gap:1px;min-width:0}
+ #hub .lc-pet-choices button[aria-pressed=true]{padding:3px}
+ #hub .lc-pet-choices img{height:40px}
+ #hub .lc-pet-choices b{font-size:12px}
+ #hub .lc-pet-badge{top:4px;right:4px;font-size:9px}
+}
