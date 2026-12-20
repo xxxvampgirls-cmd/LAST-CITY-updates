@@ -24,8 +24,10 @@ const oniClips=Object.freeze({Bow_Shoot:'Oni_Resonator_Shot',OverhandThrow:'Oni_
 const forestGolemClips=Object.freeze({OverhandThrow:'Punch_Jab',Sword_Heavy_C:'Punch_Cross',Sword_Heavy_A:'Punch_Cross'});
 // Guardian's library aliases are single-pose placeholders. Rebind the visual tracks only.
 const guardianClips=Object.freeze({Sword_Heavy_C:'Sword_Regular_B',Sword_Heavy_A:'Sword_Attack'});
+// The mage's legacy third cast is a repeated pose; retain the original hit scheduler.
+const energyGolemClips=Object.freeze({OverhandThrow:'Spell_Simple_Shoot'});
 export function presentationClip(id,name){
- const aliases=id===5?silverClips:id===3?oniClips:id===4?iskraClips:id===2?forestGolemClips:id===6?guardianClips:null;
+ const aliases=id===5?silverClips:id===3?oniClips:id===4?iskraClips:id===2?forestGolemClips:id===6?guardianClips:id===9?energyGolemClips:null;
  return aliases&&Object.hasOwn(aliases,name)?aliases[name]:name;
 }
 // Oni carries a left-hand resonator, not the bow named by the legacy clip.
