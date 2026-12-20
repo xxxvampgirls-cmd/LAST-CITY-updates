@@ -34,6 +34,50 @@ function oniKey(B,base,axis,t){
  const q=B.Quaternion.FromEulerAngles(axis[1]*pulse-axis[1]*recoil,axis[2]*pulse,axis[3]*pulse);
  return q.multiply(base).normalize();
 }
+// The shared UAL bank contains repeated-pose placeholders for these five IDs.
+// Rebind only MAYK, retaining the public names and every gameplay timing.
+const axeTimeline={
+ Sword_Heavy_A:[[0,'Sword_Regular_A',0],[.56,'Sword_Regular_A',.28],[.773,'Sword_Regular_A',.53],[1,'Sword_Regular_A',1]],
+ Sword_Heavy_C:[[0,'Sword_Heavy_Combo',.34],[.32,'Sword_Heavy_Combo',.42],[.60,'Sword_Heavy_Combo',.56],[1,'Sword_Heavy_Combo',.69]],
+ Sword_Heavy_D:[[0,'Sword_Idle',.13],[.18,'Sword_Heavy_Combo',.07],[.46,'Sword_Heavy_Combo',.22],[.80,'Sword_Heavy_Combo',.35],[1,'Sword_Idle',.13]],
+ Sword_GroundPound_RM:[[0,'Sword_Idle',.16],[.20,'NinjaJump_Start',.52],[.40,'NinjaJump_Start',.91],[.63,'Sword_Attack_Standing',.25],[.80,'Sword_Attack_Standing',.38],[.92,'NinjaJump_Land',.52],[1,'Sword_Idle',.16]],
+ Sword_Block:[[0,'Sword_Idle',.16],[.18,'Shield_OneShot',.44],[.50,'Shield_OneShot',.50],[.73,'Shield_OneShot',.57],[1,'Sword_Idle',.16]]
+};
+function axePose(B,clips,data,clip,phase,j){
+ const timeline=axeTimeline[clip];
+ let a=0;
+ while(a<timeline.length-2&&timeline[a+1][0]<phase)a++;
+ const [t0,left,p0]=timeline[a],[t1,right,p1]=timeline[a+1];
+ const f=Math.max(0,Math.min(1,(phase-t0)/(t1-t0)));
+ function sample(name,u){
+  const [offset,start,end]=clips[name],x=u*Math.ceil((end-start)/2),lo=Math.floor(x),hi=Math.ceil(x),v=x-lo;
+  const k=offset+lo*69,e=offset+hi*69;
+  if(j<0)return (data[k]+(data[e]-data[k])*v)/32767;
+  const quat=i=>new B.Quaternion(data[i+1+j*4],data[i+2+j*4],data[i+3+j*4],data[i+4+j*4]).normalize();
+  return B.Quaternion.Slerp(quat(k),quat(e),v).normalize();
+ }
+ if(left===right)return sample(left,p0+(p1-p0)*f);
+ const lo=sample(left,p0),hi=sample(right,p1),blend=f*f*(3-2*f);
+ return j<0?lo+(hi-lo)*blend:B.Quaternion.Slerp(lo,hi,blend).normalize();
+}
+// Keep the brace visibly distinct from relaxed aim while the shield is active.
+const axeBrace={2:[.14,0,0],5:[-.34,.12,-.09],6:[-.27,0,0],11:[-.29,-.12,.11],12:[-.21,0,0],8:[-.12,0,0],14:[-.08,0,0]};
+function axeValue(B,clips,data,bone,unit,name,phase,j){
+ const v=axePose(B,clips,data,name,phase,j);
+ if(j<0){
+  const lift=name==='Sword_GroundPound_RM'?.10*Math.sin(Math.PI*phase)**2:0;
+  return bone.position.add(new B.Vector3(0,(Math.max(-.09,Math.min(.09,v))+lift)*unit,0));
+ }
+ if(name==='Sword_Block'&&axeBrace[j]){
+  const k=Math.sin(Math.PI*phase)**.75,[x,y,z]=axeBrace[j];
+  return B.Quaternion.FromEulerAngles(x*k,y*k,z*k).multiply(v).normalize();
+ }
+ if(name==='Sword_Heavy_D'&&j===0){
+  const turn=Math.max(0,Math.min(1,(phase-.14)/.78));
+  return B.Quaternion.RotationAxis(B.Axis.Y,2*Math.PI*turn*turn*(3-2*turn)).multiply(v).normalize();
+ }
+ return v;
+}
 export function bindCast(B,scene,a,min,max,{clips,data},file){
  const rigs=autoHeroSkin(a,min,max,B,scene,file);
  for(const {sk} of rigs)a.skeletons.push(sk);
@@ -44,6 +88,7 @@ export function bindCast(B,scene,a,min,max,{clips,data},file){
  }
  for(const [name,[offset,start,end]] of sources){
   const group=new B.AnimationGroup(name,scene);
+  const axe=file==='mayk'&&Object.hasOwn(axeTimeline,name)&&axeTimeline[name].every(([,source])=>clips[source]);
   const silverGuard=file==='oni'&&name==='Sword_Idle';
   const guard=silverGuard?new Map([
    [5,B.Quaternion.FromEulerAngles(0,0,.18)],
@@ -63,7 +108,7 @@ export function bindCast(B,scene,a,min,max,{clips,data},file){
       new B.Quaternion(data[p],data[p+1],data[p+2],data[p+3]).normalize();
      const relaxedGuard=guard?.get(j);
      const frame=Math.min(end-start,k*2);
-     keys.push({frame,value:relaxedGuard?relaxedGuard.multiply(value).normalize():axis?oniKey(B,value,axis,frame/Math.max(1,end-start)):value});
+     keys.push({frame,value:axe?axeValue(B,clips,data,bone,max.y-min.y,name,frame/Math.max(1,end-start),j):relaxedGuard?relaxedGuard.multiply(value).normalize():axis?oniKey(B,value,axis,frame/Math.max(1,end-start)):value});
     }
     anim.setKeys(keys);group.addTargetedAnimation(anim,bone);
    }
@@ -155,7 +200,10 @@ export function playCast(u,h,t,height){
  const context=h.personality,variant=strikeVariation(h.id,h.sequence);
  const alternate=strike&&Number.isFinite(h.visualContact)&&extraStrikes[h.id]?.[variant];
  const alternateClip=alternate&&presentationClip(h.id,alternate);
- const strikeClip=alternateClip&&map.has(alternateClip)?alternateClip:presentationClip(h.id,p.strikes[strikeIndex(h.sequence)]);
+ // The lead's two combo follow-ups already have authoritative action IDs.
+ // Do not substitute a random light swing for the axe combo finisher.
+ const comboFollow=command&&/^Attack0[23]$/.test(h.motion)&&map.has(command);
+ const strikeClip=comboFollow?command:alternateClip&&map.has(alternateClip)?alternateClip:presentationClip(h.id,p.strikes[strikeIndex(h.sequence)]);
  let idle=p.idle;
  if(moving||h.attack||h.cast||h.hit||h.dash||h.dead||h.spawn)u.restAt=t;
  else if(u.restAt==null)u.restAt=t;
@@ -240,7 +288,7 @@ export function playCast(u,h,t,height){
  for(const rig of u.rigs){
   rig.personality=personal;rig.personalityId=h.id;
   if(!loop||h.dash||d>=45||!u.mix||forced)rig.anchors=null;
-  rig.groundedStrike=!forced&&!h.dead&&!h.dash&&!h.spawn&&(strike||airSwing||/^Attack[0-9]/.test(h.motion||''))&&h.motion!=='JumpAttack';
+  rig.groundedStrike=!forced&&!h.dead&&!h.dash&&!h.spawn&&(strike||airSwing||/^Attack[0-9]/.test(h.motion||'')||h.id===1&&/^(SpinAttack|Block)$/.test(h.motion||''))&&h.motion!=='JumpAttack';
   rig.slashing=h.id===1&&(forced?/Attack|Sword_|GroundPound/.test(g.name):!h.dead&&(strike||h.cast||/^Attack|SpinAttack|JumpAttack/.test(h.motion||'')));
   rig.gait=loop&&!h.dash&&!forced&&!celebrate?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
     height,x:h.x,z:h.y,angle:forward,travel,direction:u.direction,duty:p.duty,personalityId:h.id}:null;

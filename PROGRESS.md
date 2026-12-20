@@ -343,3 +343,5 @@ GitHub Actions 50150898375 failed twice at tests/classic-browser.cjs line 72 aft
 ## Classic — automatic match stall
 Before: 9/10 bots retreating at 480 s, both bases 1900. Lane fallback points outside the 115 healing radius caused permanent retreat. Assigned separate recovery targets at radius 110 (solid clearance 106). Bots use full existing attack range when approaching the enemy base. No changes to victory, building stats or damage.
 Edge simulation, tests/classic-lanes.cjs, 50 ms ticks without graphics: over at 1971.25 s, score 64–59, bases 0/615.8. Minions hit towers 210 times, towers hit minions 225 times, heroes and minions hit bases 36 and 75 times. Single run only. Follow up on short range melee (76 vs 106 clearance) and repeat across seeds.
+
+- Classic: repaired the axe Ninja's five repeated-pose combat groups (combo 2/3, Storm, Split and block) on MAYK only; retained his crescent, grip, impact timing, damage and cooldowns. Added a bound-rig regression. Evolution unchanged.
