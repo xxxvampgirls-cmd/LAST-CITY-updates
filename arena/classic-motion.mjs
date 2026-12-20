@@ -293,11 +293,10 @@ export function playCast(u,h,t,height){
   u.sampled=g;
  }else if(u.sampled===g){g.restart();u.sampled=null}
  const forward=Math.PI/2-u.root.rotation.y;
- const direction=strideMotion({dx,dz,angle:forward});
- if((Number.isFinite(h.speedX)&&Number.isFinite(h.speedY)&&Math.hypot(h.speedX,h.speedY)>3)||d>.03){
-  const actual=Number.isFinite(h.speedX)&&Number.isFinite(h.speedY)&&Math.hypot(h.speedX,h.speedY)>3
-   ?strideMotion({dx:h.speedX,dz:h.speedY,angle:forward}):direction;
-  u.direction=actual;
+ const movingBySpeed=Number.isFinite(h.speedX)&&Number.isFinite(h.speedY)&&Math.hypot(h.speedX,h.speedY)>3;
+ if(movingBySpeed||d>.03){
+  u.direction=movingBySpeed?strideMotion({dx:h.speedX,dz:h.speedY,angle:forward})
+   :strideMotion({dx,dz,angle:forward});
  }
  const personal=u.personalityLayer??={mode:'off',phase:0,weight:0,variant:0};
  const mode=forced||h.dead||h.spawn||h.dash||h.hit||celebrate?'off':(strike||h.cast||airSwing||/^Attack[0-9]|SpinAttack/.test(h.motion||''))?'attack':travel?'walk':'idle';

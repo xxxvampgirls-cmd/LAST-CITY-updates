@@ -25,14 +25,14 @@ window.ClassicCastContext={createCastContext,updateCastContext};
 import {makeClassicWeapon,supportClassicGrip,installClassicWeaponTrail,classicGripOffset,LAVA_FOCUS_MOUNT} from './classic-weapon-kit.mjs?v=jade-sickle1-lava-focus1';
 import {createFoxRenderer} from './classic-fox-render.mjs?v=raccoon1';
 import {bindFeet,floorContact} from './classic-feet.mjs?v=classic-motion-living1';
-import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=sakura-recoil1';
+import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=classic-stride1723';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
 import {createClassicWorld} from './classic-world.mjs?v=reactor1-quarry1-drone1';
 import {loadSamurai} from './samurai-pack.mjs?v=1';
 import {createPaintKit} from './paint-engine.mjs?v=100';
 import {loadReferenceHero} from './ftm-reference.mjs?v=100';
-import {createAtmosphere} from './atmosphere.mjs?v=172fall';
+import {createAtmosphere} from './atmosphere.mjs?v=classic-perf1723';
 import {makeStudioMaterials} from './studio-materials.mjs?v=91';
 import {makeRoninPrototype} from './ronin-prototype.mjs?v=101';
 import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=fox-shapes-2';
@@ -60,6 +60,27 @@ function create(canvas,providedEngine=null){
  scene.onDisposeObservable.addOnce(()=>campArt.dispose());
  const wolfView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y)),scarabView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'scarab'),lordView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'lord'),plasmaView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'plasmabeast'),droneView=createCyberwolfView(B,scene,classic.height,'hunterdrone');
  let shadowGen=null,localLight=null;try{if(!painted&&high&&settings.get('shadows')!=='off'&&B.ShadowGenerator){sun.shadowFrustumSize=1250;sun.shadowMinZ=1;sun.shadowMaxZ=2500;sun.autoUpdateExtends=false;shadowGen=new B.ShadowGenerator(1024,sun);shadowGen.usePercentageCloserFiltering=true;shadowGen.bias=.001;shadowGen.normalBias=.04;shadowGen.getShadowMap().refreshRate=2}if(!painted&&high){localLight=new B.PointLight('ability-light',new B.Vector3(0,40,0),scene);localLight.diffuse=new B.Color3(.4,.7,1);localLight.range=160;localLight.intensity=0}}catch(e){console.warn('Optional lighting',e);shadowGen?.dispose();shadowGen=null}
+ // The fixed orthographic light clips these casters even if they are submitted.
+ // Keep animated/instanced meshes and a margin around the clip edges for PCF.
+ const shadowBoundsSafe=new WeakSet(),shadowVisible=[];
+ if(shadowGen&&!engine.isWebGPU){
+  shadowGen.getShadowMap().getCustomRenderList=(_face,list,count)=>{
+   if(frame<2)return null;
+   const m=shadowGen.getTransformMatrix().m;
+   if(m[3]||m[7]||m[11]||m[15]!==1)return null;
+   shadowVisible.length=0;
+   const outside=(c,e,i)=>Math.abs(c.x*m[i]+c.y*m[i+4]+c.z*m[i+8]+m[i+12])>
+    1+(e.x+24)*Math.abs(m[i])+(e.y+24)*Math.abs(m[i+4])+(e.z+24)*Math.abs(m[i+8]);
+   for(let i=0;i<count;i++){
+    const mesh=list[i];
+    if(!shadowBoundsSafe.has(mesh)||mesh.skeleton||mesh.morphTargetManager||mesh.hasThinInstances||mesh.hasInstances){shadowVisible.push(mesh);continue}
+    mesh.computeWorldMatrix();
+    const box=mesh.getBoundingInfo().boundingBox;
+    if(!outside(box.centerWorld,box.extendSizeWorld,0)&&!outside(box.centerWorld,box.extendSizeWorld,1))shadowVisible.push(mesh);
+   }
+   return shadowVisible;
+  };
+ }
  const color=(hex)=>B.Color3.FromHexString(hex);
  function material(name,col,lit=true){const m=new B.StandardMaterial(name,scene);m.diffuseColor=color(col);m.specularColor=new B.Color3(.10,.10,.10);m.specularPower=28;m.backFaceCulling=false;if(!lit){m.disableLighting=true;m.emissiveColor=color(col)}return m}
  let terrainSource='generated',waterTex=null,waterCount=0,worldBatches=0,worldInstances=0;let materialsByColor=new Map(),objects=[],mats=[],textures=[],worldId=null,frame=0,last=0,avg=mobile?22:16.7,scale=fast?.68:mobile?.78:1,lastChange=0,cpu=0,samples=[],p95=0,p99=0,fps1low=0;
@@ -385,7 +406,7 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
        if(age<.6)continue
      }
    }
-   out.push(p);continue}let key=m[1]+':'+m[2]+':'+p.x+':'+p.y,model=towerModels.get(key);if(!model){model=withFortresses&&m[1]==='base'?sakuraFort(key,Number(m[2])):makeFort(key,Number(m[2]),m[1]==='base');towerModels.set(key,model);for(let u of model.upgrades)u.group.setEnabled(false);model.label.setEnabled(false);for(let mesh of model.root.getChildMeshes()){mesh.isPickable=false;if(shadowGen){mesh.receiveShadows=true;shadowGen.addShadowCaster(mesh,false)}}}seen.add(key);
+   out.push(p);continue}let key=m[1]+':'+m[2]+':'+p.x+':'+p.y,model=towerModels.get(key);if(!model){model=withFortresses&&m[1]==='base'?sakuraFort(key,Number(m[2])):makeFort(key,Number(m[2]),m[1]==='base');towerModels.set(key,model);for(let u of model.upgrades)u.group.setEnabled(false);model.label.setEnabled(false);for(let mesh of model.root.getChildMeshes()){mesh.isPickable=false;if(shadowGen){mesh.receiveShadows=true;shadowBoundsSafe.add(mesh);shadowGen.addShadowCaster(mesh,false)}}}seen.add(key);
  if(!model.root.isEnabled())model.root.setEnabled(true);
  if(!model.placed){model.root.position.set(p.x,classic.height(p.x,p.y),p.y);model.root.freezeWorldMatrix();model.placed=true}
  if(model.lastLevel!==(p.tier||1))for(const u of model.upgrades)u.group.setEnabled(u.l<=(p.tier||1));model.gem.rotation.y=t;let hp=Math.max(0,Math.min(1,p.hp??1));
@@ -415,7 +436,7 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
    }
    for(let source of art.children){let geo=source.geometry,mesh=new B.Mesh('world-instance-batch',scene),vd=new B.VertexData(),p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;vd.positions=axes(p.array);if(n)vd.normals=axes(n.array);if(uv)vd.uvs=Float32Array.from(uv.array);if(paint&&vd.normals)vd.colors=paint.shade(vd.normals,vd.positions);vd.indices=geo.index?Uint32Array.from(geo.index.array):Uint32Array.from({length:p.count},(_,i)=>i);vd.applyToMesh(mesh);let hex='#'+source.material.color.getHexString(),kind=source.userData.surfaceKind||'stone',key=studio||paint?hex+':'+kind:hex,m=materialsByColor.get(key);if(!m){if(paint)m=paint.material('paint-'+key,hex,kind);else if(studio)m=studio.material('studio-'+key,hex,kind);else if(high&&B.PBRMetallicRoughnessMaterial){m=new B.PBRMetallicRoughnessMaterial('world-pbr-'+hex,scene);m.baseColor=color(hex);m.metallic=0.04;m.roughness=.88;m.backFaceCulling=false}else{m=material('world-art',hex);m.specularColor=kind==='metal'?new B.Color3(.23,.26,.28):new B.Color3(.04,.04,.04);if(kind==='metal')m.specularPower=55;if(kind==='energy')m.emissiveColor=color(hex).scale(.18)}materialsByColor.set(key,m);mats.push(m)}mesh.material=m;mesh.isPickable=false;mesh.useVertexColors=!!paint;if(paint&&settings.get('ink')==='all')paint.outline(mesh,.018);let matricesAll=matrices(source.instanceMatrix.array,source.count);// Independent mesh per batch, no cloned thin-instance state or stale bounds.
  mesh.thinInstanceSetBuffer('matrix',matricesAll,16,true);mesh.thinInstanceRefreshBoundingInfo(true);mesh.alwaysSelectAsActiveMesh=true;mesh.freezeWorldMatrix();objects.push(mesh);worldBatches++;worldInstances+=source.count}}finally{art.userData.dispose()}
- if(shadowGen){for(let m of objects){if(m.name.startsWith('world-')){m.receiveShadows=true;shadowGen.addShadowCaster(m,false)}}for(let rig of heroRigs.values())shadowGen.addShadowCaster(rig.mesh,false)}
+ if(shadowGen){for(let m of objects){if(m.name.startsWith('world-')){m.receiveShadows=true;shadowBoundsSafe.add(m);shadowGen.addShadowCaster(m,false)}}for(let rig of heroRigs.values())shadowGen.addShadowCaster(rig.mesh,false)}
  }
  function makeWater(sites){if(!sites.length)return;waterCount=sites.length;waterTex=new B.DynamicTexture('water-ripples',128,scene,true);let c=waterTex.getContext();c.fillStyle='#6d9b99';c.fillRect(0,0,128,128);for(let i=0;i<18;i++){c.strokeStyle=i%3===0?'rgba(221,249,224,.50)':'rgba(41,101,112,.22)';c.lineWidth=i%3===0?1.5:1;c.beginPath();for(let x=0;x<=128;x+=4){let y=i*8+2*Math.sin(x*.098+i*1.7);if(x)c.lineTo(x,y);else c.moveTo(x,y)}c.stroke()}waterTex.update(false);waterTex.wrapU=B.Texture.WRAP_ADDRESSMODE;waterTex.wrapV=B.Texture.WRAP_ADDRESSMODE;textures.push(waterTex);
  let mat=material('water','#b3d7cc',true);mat.diffuseTexture=waterTex;mat.specularColor=new B.Color3(.45,.55,.55);mat.specularPower=90;mat.emissiveColor=new B.Color3(.06,.11,.12);mat.alpha=.88;mat.disableDepthWrite=true;mats.push(mat);
@@ -427,8 +448,8 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  const shadowMat=new B.StandardMaterial('contact',scene);shadowMat.disableLighting=true;shadowMat.diffuseTexture=shadowTex;shadowMat.emissiveColor=B.Color3.Black();shadowMat.emissiveTexture=shadowTex;shadowMat.useAlphaFromDiffuseTexture=true;shadowMat.disableDepthWrite=true;shadowMat.backFaceCulling=false;shadowMat.zOffset=-1;
  const shadow=new B.Mesh('contact-instances',scene),sv=new B.VertexData();sv.positions=[-.5,0,-.5,.5,0,-.5,.5,0,.5,-.5,0,.5];sv.indices=[0,1,2,0,2,3];sv.uvs=[0,0,1,0,1,1,0,1];sv.normals=[0,1,0,0,1,0,0,1,0,0,1,0];sv.applyToMesh(shadow);shadow.material=shadowMat;shadow.isPickable=false;shadow.alwaysSelectAsActiveMesh=true;const shadowMatrices=new Float32Array(512*16);shadow.thinInstanceSetBuffer('matrix',shadowMatrices,16,false);shadow.thinInstanceCount=0;shadow.setEnabled(false);
  const fxRing=B.MeshBuilder.CreateTorus('area-energy',{diameter:2,thickness:.025,tessellation:32},scene),fxMat=new B.StandardMaterial('area-energy',scene),fxMatrices=new Float32Array(32*16);fxMat.disableLighting=true;fxMat.emissiveColor=new B.Color3(.42,.72,1);fxMat.diffuseColor=B.Color3.Black();fxMat.alpha=.48;fxMat.disableDepthWrite=true;fxRing.material=fxMat;fxRing.isPickable=false;fxRing.alwaysSelectAsActiveMesh=true;fxRing.thinInstanceSetBuffer('matrix',fxMatrices,16,false);fxRing.thinInstanceCount=0;fxRing.setEnabled(false);
- function updateEffects(effects){let n=Math.min(32,effects.length);fxRing.setEnabled(n>0);if(!n)return;for(let i=0;i<n;i++){let e=effects[i],k=i*16;fxMatrices.fill(0,k,k+16);fxMatrices[k]=e.r;fxMatrices[k+5]=.8;fxMatrices[k+10]=e.r;fxMatrices[k+12]=e.x;fxMatrices[k+13]=1.7+classic.height(e.x,e.y);fxMatrices[k+14]=e.y;fxMatrices[k+15]=1}fxRing.thinInstanceCount=n;fxRing.thinInstanceBufferUpdated('matrix')}
- function updateContacts(contacts){let count=Math.min(512,contacts.length);shadow.setEnabled(count>0);if(!count)return;for(let i=0;i<count;i++){let z=contacts[i],k=i*16;shadowMatrices.fill(0,k,k+16);shadowMatrices[k]=z.r*2.2;shadowMatrices[k+5]=1;shadowMatrices[k+10]=z.r*1.6;shadowMatrices[k+12]=z.x+2;shadowMatrices[k+13]=.045+(z.lift||0)+classic.height(z.x,z.y);shadowMatrices[k+14]=z.y+3;shadowMatrices[k+15]=1}shadow.thinInstanceCount=count;shadow.thinInstanceBufferUpdated('matrix')}
+ function updateEffects(effects){let n=Math.min(32,effects.length);fxRing.setEnabled(n>0);if(!n)return;for(let i=0;i<n;i++){let e=effects[i],k=i*16;fxMatrices[k]=e.r;fxMatrices[k+5]=.8;fxMatrices[k+10]=e.r;fxMatrices[k+12]=e.x;fxMatrices[k+13]=1.7+classic.height(e.x,e.y);fxMatrices[k+14]=e.y;fxMatrices[k+15]=1}fxRing.thinInstanceCount=n;fxRing.thinInstanceBufferUpdated('matrix')}
+ function updateContacts(contacts){let count=Math.min(512,contacts.length);shadow.setEnabled(count>0);if(!count)return;for(let i=0;i<count;i++){let z=contacts[i],k=i*16;shadowMatrices[k]=z.r*2.2;shadowMatrices[k+5]=1;shadowMatrices[k+10]=z.r*1.6;shadowMatrices[k+12]=z.x+2;shadowMatrices[k+13]=.045+(z.lift||0)+classic.height(z.x,z.y);shadowMatrices[k+14]=z.y+3;shadowMatrices[k+15]=1}shadow.thinInstanceCount=count;shadow.thinInstanceBufferUpdated('matrix')}
  const jungleModels=new Map(),jungleUnits=new Map(),debris=[];let jungleWorld=null,jungleReady=false,jungleNativeOnly=false,jungleLordRecovery=null;
  const jungleRequest=new AbortController();let archiveRequest=new AbortController();
  jungleRequest.signal.addEventListener('abort',()=>archiveRequest.abort(jungleRequest.signal.reason),{once:true});
