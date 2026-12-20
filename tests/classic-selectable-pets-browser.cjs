@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{chromium}=require('playwright-core');
 const root=path.resolve(__dirname,'../arena'),vendor=process.env.CLASSIC_VENDOR;
 const config=process.argv.includes('--touch');
-const selectedSpecies=['shustrik','tigritsa'].includes(process.env.CLASSIC_TEST_PET)?process.env.CLASSIC_TEST_PET:'cat';
+const selectedSpecies=['shustrik','tigritsa','polosatik'].includes(process.env.CLASSIC_TEST_PET)?process.env.CLASSIC_TEST_PET:'cat';
 const selectedFile=selectedSpecies+'.glb';
 const selectPet='[data-companion="'+selectedSpecies+'"]';
 const mime={'.html':'text/html;charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.glb':'model/gltf-binary','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};

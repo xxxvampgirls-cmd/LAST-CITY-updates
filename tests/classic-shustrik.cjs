@@ -7,7 +7,7 @@ test('Shustrik is a saved cosmetic choice alongside fox and the other companions
  let equipped=api.equip(null,2,'shustrik');equipped=api.equip(equipped,3,'fox');
  a.equal(api.selected(JSON.parse(JSON.stringify(equipped)),2).id,'shustrik');
  a.equal(api.selected(equipped,3).id,'fox');
- a.equal(api.entries.length,8);
+ a.equal(api.entries.length,9);
 });
 test('Scout uses a native lookout and greeting without interrupting action',()=>{
  const clip=o=>api.clip('shustrik',o);

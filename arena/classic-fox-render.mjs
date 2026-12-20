@@ -1,11 +1,11 @@
-import { loadCompanionRig } from './classic-companion-rig.mjs?v=tiger1';
+import { loadCompanionRig } from './classic-companion-rig.mjs?v=raccoon1';
 import { foxVariantIndex } from './classic-fox-variants.mjs?v=1';
 import { loadAnimatedFox, makeFoxPrototype } from './fox-prototype.mjs?v=fox-shapes-2';
 
 const POSE_BASE={sit:'sit',lie:'sleep',sleep:'sleep',sniff:'eat',alert:'assist',crouch:'assist',reunion:'jump',victory:'jump'};
 const PREVIEW_CLIP={walk:'walk',trot:'walk',run:'run',wander:'walk',...POSE_BASE};
 const PREVIEW_SPEED={walk:42,trot:70,run:112,wander:32};
-const speciesOf=p=>p?.species==='cat'||p?.species==='owl'||p?.species==='panda'||p?.species==='polar'||p?.species==='smile'||p?.species==='shustrik'||p?.species==='tigritsa'?p.species:'fox';
+const speciesOf=p=>p?.species==='cat'||p?.species==='owl'||p?.species==='panda'||p?.species==='polar'||p?.species==='smile'||p?.species==='shustrik'||p?.species==='tigritsa'||p?.species==='polosatik'?p.species:'fox';
 function byPriority(a,b) { return a.priority-b.priority; }
 
 // One rig per visible pet, reused by ID. Aim the budget at the player pet first.
@@ -128,6 +128,11 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
         if(social||activePose==='play-bow')p.state='greet';
         else if(activePose==='groom')p.state='blossom';
       }
+      if(species==='polosatik'){
+        if(social)p.state='greet';
+        else if(activePose==='groom')p.state='wash';
+        else if(activePose==='sniff')p.state='nosy';
+      }
       if(species==='tigritsa'){
         if(social||activePose==='play-bow')p.state='greet';
         else if(activePose==='stretch')p.state='stretch';
@@ -138,6 +143,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
       p.testClip=preview?(PREVIEW_CLIP[preview]||'idle'):pet.testClip||null;
       if(species==='smile'&&preview==='groom')p.testClip='blossom';
       if(species==='smile'&&preview==='play-bow')p.testClip='offer';
+      if(species==='polosatik'&&['groom','sniff','play-bow'].includes(preview))p.testClip=preview==='groom'?'wash':preview==='play-bow'?'greet':'sniff';
       if(species==='tigritsa'&&['stretch','sniff','play-bow'].includes(preview))p.testClip=preview==='play-bow'?'greet':preview;
       if(species==='shustrik'&&preview==='scan')p.testClip='lookout';
       if(species==='polar'&&preview==='sniff')p.testClip='sniff';

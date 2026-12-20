@@ -24,3 +24,7 @@ Source generator, rig and animation: tools/classic-shustrik.py.
 Tigritsa (tigritsa.glb and tigritsa.webp) is an original LAST CITY Classic asset.
 Source generator, skin and animation: tools/classic-tigritsa.py.
 The approved character sheet served as visual reference only; no external 3D assets are included.
+
+Polosatik (polosatik.glb and polosatik.webp) is an original LAST CITY Classic asset.
+Source generator, skin and animations: tools/classic-polosatik.py.
+The approved character sheet served as visual reference only; no external 3D assets are included.

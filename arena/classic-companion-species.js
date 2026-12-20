@@ -13,7 +13,8 @@
   {id:'polar',name:'Умка',kind:'Белый медвежонок',text:'Робкий следопыт. Принюхивается к новым местам, осторожно выглядывает и при встрече застенчиво поднимает лапку.'},
   {id:'smile',name:'Улыбашка',kind:'Лесной зверёк',text:'Весело прыгает, бережёт цветок сакуры и протягивает его встретившемуся другу.'},
   {id:'shustrik',name:'Шустрик',kind:'Сурикат',text:'Любопытный разведчик. Встаёт столбиком, осматривает тропы и салютует соседу лапкой.'},
-  {id:'tigritsa',name:'Тигрица',kind:'Белая тигрица',text:'Любопытная и смелая. Потягивается перед прогулкой, изучает следы и приветствует других поднятой лапой.'}
+  {id:'tigritsa',name:'Тигрица',kind:'Белая тигрица',text:'Любопытная и смелая. Потягивается перед прогулкой, изучает следы и приветствует других поднятой лапой.'},
+  {id:'polosatik',name:'Полосатик',kind:'Енот',text:'Дотошный следопыт: принюхивается, моет лапы на привале и здоровается коротким поклоном.'}
  ].map(Object.freeze);
  Object.freeze(entries);
  const validId=id=>Number.isInteger(id)&&id>=0&&id<10;
@@ -37,6 +38,11 @@
   if(kind==='polar'&&p.state==='curious')return 'sniff';
   if(kind==='smile'&&p.state==='blossom')return 'blossom';
   if(kind==='smile'&&p.state==='greet')return 'offer';
+  if(kind==='polosatik'){
+   if(p.state==='wash'||p.state==='groom')return 'wash';
+   if(p.state==='greet')return 'greet';
+   if(p.state==='nosy')return 'sniff';
+  }
   if(kind==='tigritsa'){
    if(p.state==='greet'||p.state==='play-bow')return 'greet';
    if(p.state==='stretch')return 'stretch';

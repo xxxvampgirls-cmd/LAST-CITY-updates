@@ -28,7 +28,7 @@
    meeting.a.fox.social=null;meeting.b.fox.social=null;meeting=null;
   }
   function pose(f,initiator,bit){
-   if(f.species==='panda'||f.species==='polar'||f.species==='smile'||f.species==='shustrik'||f.species==='tigritsa')return 'greet';
+   if(f.species==='panda'||f.species==='polar'||f.species==='smile'||f.species==='shustrik'||f.species==='tigritsa'||f.species==='polosatik')return 'greet';
    if(f.species==='owl')return initiator?'scan':'ear-twitch';
    return initiator||bit?'play-bow':'sniff';
   }

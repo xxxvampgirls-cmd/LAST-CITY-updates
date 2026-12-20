@@ -1,9 +1,9 @@
-import './classic-companion-species.js?v=tiger1';
+import './classic-companion-species.js?v=raccoon1';
 
 // Vuena's CC0 sample supplies species-specific skins, skeletons and clips.
 // Model files stay local; the active 3D pool only loads species actually used.
-const modelFiles={cat:'cat.glb',owl:'owl.glb',panda:'panda.glb',polar:'polar.glb',smile:'smile.glb',shustrik:'shustrik.glb',tigritsa:'tigritsa.glb'};
-const fitHeight={cat:20,owl:23,panda:25,polar:25,smile:23,shustrik:24,tigritsa:23};
+const modelFiles={cat:'cat.glb',owl:'owl.glb',panda:'panda.glb',polar:'polar.glb',smile:'smile.glb',shustrik:'shustrik.glb',tigritsa:'tigritsa.glb',polosatik:'polosatik.glb'};
+const fitHeight={cat:20,owl:23,panda:25,polar:25,smile:23,shustrik:24,tigritsa:23,polosatik:22};
 export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
  const file=modelFiles[species];
  if(!file)throw new RangeError('Unknown companion model: '+species);
@@ -46,7 +46,7 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
     const wanted=globalThis.ClassicCompanionSpecies.clip(species,p);
     const next=clips.get(wanted)||clips.get('idle');
     const moving=!p.testClip&&(wanted==='walk'||wanted==='run'||wanted==='fly'&&p.speed>3&&!p.summon);
-    const stride=(species==='tigritsa'?(wanted==='run'?24:16):species==='shustrik'?(wanted==='run'?20:14):species==='smile'?(wanted==='run'?18:12):species==='polar'?(wanted==='run'?22:15):species==='panda'?(wanted==='run'?19:13):wanted==='fly'?41:wanted==='run'?23:12)*k;
+    const stride=(species==='polosatik'?(wanted==='run'?22:14):species==='tigritsa'?(wanted==='run'?24:16):species==='shustrik'?(wanted==='run'?20:14):species==='smile'?(wanted==='run'?18:12):species==='polar'?(wanted==='run'?22:15):species==='panda'?(wanted==='run'?19:13):wanted==='fly'?41:wanted==='run'?23:12)*k;
     const dist=Math.hypot(p.x-(lastX??p.x),p.y-(lastY??p.y));
     lastX=p.x;lastY=p.y;
     if(moving&&dist<40)phase=(phase+dist/stride)%1;

@@ -32,7 +32,8 @@
   polar:['робкий следопыт',.91,.86,['sniff','crouch','scan','sniff','sit','stretch','crouch','sleep']],
   smile:['весельчак',1.18,.91,['groom','play-bow','scan','groom','sit','stretch','play-bow','sleep']],
   shustrik:['разведчик',1.26,1.23,['scan','wander','sniff','scan','sit','ear-twitch','stretch']],
-  tigritsa:['смелая следопытка',1.12,1.16,['stretch','sniff','play-bow','scan','stretch','sit','tail-wag']]
+  tigritsa:['смелая следопытка',1.12,1.16,['stretch','sniff','play-bow','scan','stretch','sit','tail-wag']],
+  polosatik:['дотошный',1.18,1.09,['groom','sniff','groom','scan','sit','tail-wag','sleep']]
  };
  const duration=pose=>durations[pose]||durations.idle;
  function empty(out){for(const k of channels)out[k]=0;return out;}
