@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-20",
+  "completeness": "initial_partial_inventory",
+  "rules": [
+    "Before new downloads, inventory local project, donor archives and relevant remote branches.",
+    "Confirm exact path, sha/hash, actual rig/animations and license from file/source; avoid duplicate files.",
+    "Reported items are not verified by this documentation commit."
+  ],
+  "locations": {
+    "repository": "xxxvampgirls-cmd/LAST-CITY-updates",
+    "local_ready": "C:\\Users\\mangust\\Downloads\\LAST_CITY_READY",
+    "local_donors": "C:\\Users\\mangust\\Downloads\\LAST_CITY_READY\\Donors"
+  },
+  "assets": [
+    {
+      "id": "boar-source",
+      "kind": "mesh",
+      "path": "arena/kaban_optimized.glb",
+      "ref": "main",
+      "bytes": 6899048,
+      "status": "reported_on_github",
+      "rig": "none in optimized source"
+    },
+    {
+      "id": "sakura-source",
+      "kind": "mesh",
+      "path": "arena/sakura_optimized.glb",
+      "ref": "main",
+      "bytes": 16458392,
+      "status": "reported_on_github",
+      "rig": "none in optimized source"
+    },
+    {
+      "id": "boar-rig",
+      "kind": "local_candidate",
+      "files": [
+        "WildBoar_Studio.blend",
+        "WildBoar_Final.glb"
+      ],
+      "joints": 18,
+      "animations": [
+        "Boar_Attack",
+        "Boar_Death",
+        "Boar_Hit",
+        "Boar_Idle",
+        "Boar_Run",
+        "Boar_Walk"
+      ],
+      "bytes": 11817728,
+      "status": "reported_export_import_ok_visual_quality_rejected_or_unverified"
+    },
+    {
+      "id": "sakura-rig",
+      "kind": "local_candidate",
+      "files": [
+        "Sakura_Studio.blend",
+        "Sakura_Final.glb",
+        "Sakura_Walk_Retarget_Test.glb"
+      ],
+      "joints": 29,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Attack_1",
+        "Attack_2",
+        "Skill",
+        "Ultimate",
+        "Hit",
+        "Death",
+        "Respawn",
+        "Lobby_Dance"
+      ],
+      "status": "reported_export_import_ok_visual_quality_rejected",
+      "notes": "Zombie walk rejected; candidate Walk_Carry_Loop not approved."
+    },
+    {
+      "id": "studio",
+      "kind": "tool",
+      "path": "arena/monster-studio.html",
+      "ref": "main",
+      "status": "verified_file_exists"
+    },
+    {
+      "id": "test-studio",
+      "kind": "tool",
+      "path": "arena/monster-studio.html",
+      "ref": "feature/animation-lab",
+      "status": "verified_file_exists; local GLB preview reported"
+    },
+    {
+      "id": "animation-lab",
+      "kind": "tool",
+      "path": "arena/animation-lab.html",
+      "ref": "feature/animation-lab",
+      "status": "verified_diff; do not develop duplicate lab"
+    },
+    {
+      "kind": "pack",
+      "name": "LowPolySamuraiTrialPack_v1.1.1",
+      "notes": "humanoid samurai donor",
+      "status": "candidate_or_previously_reported; locate existing local/GitHub copies before download",
+      "path": null,
+      "license": "verify exact package/license file"
+    },
+    {
+      "kind": "pack",
+      "name": "Quaternius Universal Animation Library 1/2",
+      "notes": "humanoid; UAL2_Standard.glb reported local",
+      "status": "candidate_or_previously_reported; locate existing local/GitHub copies before download",
+      "path": null,
+      "license": "verify exact package/license file"
+    },
+    {
+      "kind": "pack",
+      "name": "KayKit Character Animations",
+      "notes": "humanoid locomotion and combat",
+      "status": "candidate_or_previously_reported; locate existing local/GitHub copies before download",
+      "path": null,
+      "license": "verify exact package/license file"
+    },
+    {
+      "kind": "pack",
+      "name": "KinemIQ Free Game Animations",
+      "notes": "humanoid",
+      "status": "candidate_or_previously_reported; locate existing local/GitHub copies before download",
+      "path": null,
+      "license": "verify exact package/license file"
+    },
+    {
+      "kind": "pack",
+      "name": "MoCap Online Sword Animation Pack",
+      "notes": "humanoid sword",
+      "status": "candidate_or_previously_reported; locate existing local/GitHub copies before download",
+      "path": null,
+      "license": "verify exact package/license file"
+    },
+    {
+      "kind": "pack",
+      "name": "Quaternius Farm Animal Pack / LowPoly Animated Animals",
+      "notes": "quadruped pig donor",
+      "status": "candidate_or_previously_reported; locate existing local/GitHub copies before download",
+      "path": null,
+      "license": "verify exact package/license file"
+    },
+    {
+      "kind": "pack",
+      "name": "Quaternius Ultimate Animated Animals",
+      "notes": "quadrupeds",
+      "status": "candidate_or_previously_reported; locate existing local/GitHub copies before download",
+      "path": null,
+      "license": "verify exact package/license file"
+    },
+    {
+      "kind": "pack",
+      "name": "EH98 Low Poly Farm Animals Free Sample",
+      "notes": "pig donor",
+      "status": "candidate_or_previously_reported; locate existing local/GitHub copies before download",
+      "path": null,
+      "license": "verify exact package/license file"
+    },
+    {
+      "kind": "pack",
+      "name": "Quaternius Ultimate Monsters",
+      "notes": "monster donors",
+      "status": "candidate_or_previously_reported; locate existing local/GitHub copies before download",
+      "path": null,
+      "license": "verify exact package/license file"
+    },
+    {
+      "kind": "pack",
+      "name": "Cute-Pets-Wildlife-FREE-Farm-Sample-CC0 / FREE-Sample-CC0",
+      "notes": "pet donors",
+      "status": "candidate_or_previously_reported; locate existing local/GitHub copies before download",
+      "path": null,
+      "license": "verify exact package/license file"
+    },
+    {
+      "kind": "pack",
+      "name": "LowPoly_Tower_Defense_Pack_v1.1 / kenney_tower-defense-kit",
+      "notes": "world and tower assets",
+      "status": "candidate_or_previously_reported; locate existing local/GitHub copies before download",
+      "path": null,
+      "license": "verify exact package/license file"
+    }
+  ]
+}
