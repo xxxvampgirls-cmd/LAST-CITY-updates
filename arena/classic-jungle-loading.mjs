@@ -39,3 +39,15 @@ export async function unpackJungleMember(bytes,type){
 export function jungleArchiveFallback(loaded,nativeLord){
  return CLASSIC_JUNGLE_TYPES.filter(type=>!loaded.has(type)&&!(type==='lord'&&nativeLord));
 }
+
+// The old optional pack must not keep a playable 3D match behind the loader.
+export const LEGACY_JUNGLE_BUDGET_MS=24000;
+export async function withJungleArchiveBudget(controller,work,limit=LEGACY_JUNGLE_BUDGET_MS){
+ const {signal}=controller;
+ if(signal.aborted)return;
+ let done;
+ const interrupted=new Promise(resolve=>{done=()=>resolve(undefined);signal.addEventListener('abort',done,{once:true});});
+ const timer=setTimeout(()=>controller.abort(new DOMException('Legacy jungle archive deadline','TimeoutError')),limit);
+ try{return await Promise.race([Promise.resolve().then(()=>signal.aborted?undefined:work(signal)),interrupted]);}
+ finally{clearTimeout(timer);signal.removeEventListener('abort',done);}
+}

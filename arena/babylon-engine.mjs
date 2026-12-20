@@ -16,7 +16,7 @@ import {isEnergyGolem,energyGolemClip,energyGolemPhase,ENERGY_GOLEM_HEIGHT,ENERG
 import {createCyberwolfView} from './classic-cyberwolf-view.mjs?v=hunterdrone1';
 import {loadClassicSakura} from './classic-native-hero.mjs?v=petal-guard1';
 import {loadClassicHeroAsset} from './classic-compact-heroes.mjs?v=tanuki-scout1';
-import {CLASSIC_JUNGLE_TYPES,JUNGLE_PACK_RANGE,fetchJungleRange,unpackJungleMember,jungleArchiveFallback} from './classic-jungle-loading.mjs?v=1';
+import {CLASSIC_JUNGLE_TYPES,JUNGLE_PACK_RANGE,fetchJungleRange,unpackJungleMember,jungleArchiveFallback,withJungleArchiveBudget} from './classic-jungle-loading.mjs?v=deadline1';
 import {createLivingCampArchitecture,livingCampStyle,livingCampPerimeter} from './classic-living-camps.mjs?v=reactor1-quarry1';
 import {createCyberwolfAudio} from './classic-cyberwolf-audio.mjs?v=classic-mix1';
 window.createCyberwolfAudio=createCyberwolfAudio;
@@ -430,15 +430,18 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  function updateEffects(effects){let n=Math.min(32,effects.length);fxRing.setEnabled(n>0);if(!n)return;for(let i=0;i<n;i++){let e=effects[i],k=i*16;fxMatrices.fill(0,k,k+16);fxMatrices[k]=e.r;fxMatrices[k+5]=.8;fxMatrices[k+10]=e.r;fxMatrices[k+12]=e.x;fxMatrices[k+13]=1.7+classic.height(e.x,e.y);fxMatrices[k+14]=e.y;fxMatrices[k+15]=1}fxRing.thinInstanceCount=n;fxRing.thinInstanceBufferUpdated('matrix')}
  function updateContacts(contacts){let count=Math.min(512,contacts.length);shadow.setEnabled(count>0);if(!count)return;for(let i=0;i<count;i++){let z=contacts[i],k=i*16;shadowMatrices.fill(0,k,k+16);shadowMatrices[k]=z.r*2.2;shadowMatrices[k+5]=1;shadowMatrices[k+10]=z.r*1.6;shadowMatrices[k+12]=z.x+2;shadowMatrices[k+13]=.045+(z.lift||0)+classic.height(z.x,z.y);shadowMatrices[k+14]=z.y+3;shadowMatrices[k+15]=1}shadow.thinInstanceCount=count;shadow.thinInstanceBufferUpdated('matrix')}
  const jungleModels=new Map(),jungleUnits=new Map(),debris=[];let jungleWorld=null,jungleReady=false,jungleNativeOnly=false,jungleLordRecovery=null;
- const jungleRequest=new AbortController();scene.onDisposeObservable.addOnce(()=>jungleRequest.abort());
+ const jungleRequest=new AbortController();let archiveRequest=new AbortController();
+ jungleRequest.signal.addEventListener('abort',()=>archiveRequest.abort(jungleRequest.signal.reason),{once:true});
+ scene.onDisposeObservable.addOnce(()=>jungleRequest.abort());
  function jungleType(z){if(isEnergyGolem(z)&&jungleModels.has('energygolem'))return 'energygolem';return z.kind==='lord'?'lord':z.kind==='guardian'?'lord2':/черепаха|энергоголем/i.test(z.name)?'cherepaha':/жук|скарабей/i.test(z.name)?'juk':null}
  const jungleCanceled=()=>scene.isDisposed||jungleRequest.signal.aborted;
- async function loadJungleContainer(type,raw){
-  if(jungleCanceled())return;
+ const archiveCanceled=signal=>jungleCanceled()||signal.aborted;
+ async function loadJungleContainer(type,raw,signal=jungleRequest.signal){
+  if(jungleCanceled()||signal.aborted)return;
   const url=URL.createObjectURL(new Blob([raw],{type:'model/gltf-binary'}));
   try{
    const a=await B.SceneLoader.LoadAssetContainerAsync('',url,scene,undefined,'.glb');
-   if(jungleCanceled()){a.dispose();return}
+   if(jungleCanceled()||signal.aborted){a.dispose();return}
    if(!a.meshes.some(m=>m.getTotalVertices()>0)||!a.animationGroups.length){a.dispose();throw Error('Invalid jungle GLB: '+type)}
    jungleModels.set(type,a);
   }finally{URL.revokeObjectURL(url)}
@@ -456,39 +459,49 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
    await loadJungleContainer('energygolem',data);
   }catch(e){if(!jungleCanceled())console.warn('Classic Energy Golem GLB fallback',e);}
  }
- async function loadJungleArchive(types,bytes=null){
-  if(jungleCanceled())return;
-  if(!window.JSZip)await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';el.onload=resolve;el.onerror=reject;document.head.append(el)});
-  if(jungleCanceled())return;
+ async function loadJungleArchive(types,bytes=null,signal=archiveRequest.signal){
+  if(archiveCanceled(signal))return;
+  if(!window.JSZip)await new Promise((resolve,reject)=>{
+   const el=document.createElement('script');
+   const clean=()=>{signal.removeEventListener('abort',abort);el.onload=el.onerror=null;};
+   const abort=()=>{clean();el.remove();resolve();};
+   el.src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';
+   el.onload=()=>{clean();resolve();};
+   el.onerror=()=>{clean();el.remove();reject(new Error('JSZip unavailable'));};
+   signal.addEventListener('abort',abort,{once:true});document.head.append(el);
+  });
+  if(archiveCanceled(signal))return;
   if(!bytes){
-   const response=await fetch('./LAST_CITY_anatomy_v2.zip',{signal:jungleRequest.signal});
+   const response=await fetch('./LAST_CITY_anatomy_v2.zip',{signal});
    if(!response.ok)throw Error('ZIP '+response.status);
    bytes=await response.arrayBuffer();
   }
+  if(archiveCanceled(signal))return;
   const zip=await window.JSZip.loadAsync(bytes);
   const entries=Object.values(zip.files);
   for(const type of types){
-   if(jungleCanceled())return;
+   if(archiveCanceled(signal))return;
    const entry=entries.find(e=>!e.dir&&e.name.split('/').pop().toLowerCase()===type+'_rigged.glb');
-   if(entry)await loadJungleContainer(type,await entry.async('uint8array'));
+   if(entry)await loadJungleContainer(type,await entry.async('uint8array'),signal);
   }
  }
- async function prepareJungle(rangeTask,nativeTask){
+ async function prepareJungle(rangeTask,nativeTask,signal){
   if(jungleReady)return;jungleReady=true;
   try{
-   if(!rangeTask){await loadJungleArchive(CLASSIC_JUNGLE_TYPES);return}
+   if(!rangeTask){await loadJungleArchive(CLASSIC_JUNGLE_TYPES,null,signal);return}
    const [piece,nativeLord]=await Promise.all([rangeTask,nativeTask]);
-   if(jungleCanceled())return;
+   if(archiveCanceled(signal))return;
    if(piece?.kind==='range'){
     for(const type of JUNGLE_PACK_RANGE.types){
-     if(jungleCanceled())return;
-     try{await loadJungleContainer(type,await unpackJungleMember(piece.bytes,type))}catch(e){if(!jungleCanceled())console.warn('Jungle range fallback:',type,e)}
+     if(archiveCanceled(signal))return;
+     try{await loadJungleContainer(type,await unpackJungleMember(piece.bytes,type),signal)}catch(e){if(!archiveCanceled(signal))console.warn('Jungle range fallback:',type,e)}
     }
    }
+   if(archiveCanceled(signal))return;
    jungleNativeOnly=Boolean(nativeLord);
    const missing=jungleArchiveFallback(jungleModels,nativeLord);
-   if(missing.length&&!jungleCanceled())await loadJungleArchive(missing,piece?.kind==='full'?piece.bytes:null);
-  }catch(e){if(!jungleCanceled())console.warn('Jungle GLB fallback',e)}
+   if(missing.length&&!archiveCanceled(signal))await loadJungleArchive(missing,piece?.kind==='full'?piece.bytes:null,signal);
+  }catch(e){if(!archiveCanceled(signal))console.warn('Jungle GLB fallback',e)}
  }
  function spawnDebris(z,type){const colors={juk:[.7,.48,.15],lord:[.35,.48,.3],lord2:[.8,.25,.08],energygolem:[.18,.68,.53],cherepaha:[.3,.65,.75]};for(let i=0;i<10&&debris.length<80;i++){const m=B.MeshBuilder.CreateBox('jungle-fragment',{size:3+Math.random()*5},scene),mat=new B.StandardMaterial('fragment',scene);mat.diffuseColor=new B.Color3(...colors[type]);m.material=mat;m.position.set(z.x,classic.height(z.x,z.y)+12,z.y);debris.push({m,mat,vx:(Math.random()-.5)*85,vz:(Math.random()-.5)*85,vy:35+Math.random()*55,life:1.6})}}
  let jungleTime=0;
@@ -603,18 +616,23 @@ if(g){
   let rw=Math.max(1,Math.round((full?canvas.clientWidth*devicePixelRatio:v.width*res)/2)*2),rh=Math.max(1,Math.round((full?canvas.clientHeight*devicePixelRatio:v.height*res)/2)*2);if(canvas.width!==rw||canvas.height!==rh)engine.setSize(rw,rh,true);
   let W=v.cw/v.scale,H=v.ch/v.scale,offset=H*.045,cx=v.cam.x,cy=-v.cam.y,d=5500;camera.orthoLeft=-W/2;camera.orthoRight=W/2;camera.orthoTop=H/2+offset;camera.orthoBottom=-H/2+offset;camera.position.set(cx-v.sa*v.cos*d,v.sin*d,-cy+v.ca*v.cos*d);camera.setTarget(new B.Vector3(cx,0,-cy));camera.getProjectionMatrix(true);
   if(waterTex){waterTex.uOffset=v.time*.023;waterTex.vOffset=v.time*.011}if(shadowGen&&frame%2===0){sun.position.set(v.cam.x-450,900,v.cam.y+350)}if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y)}if(w.index===0&&settings.get("legacyWorld")!=="1")classic.update(v);campArt.sync(w);campArt.update({x:v.cam.x,z:v.cam.y},Math.hypot(W,H)*.72+105,v,Math.min(.1,avg*.001));atmosphere.update(v,w,classic.height);updateContacts(v.contacts||[]);updateEffects(v.effects||[]);let newPet=fox&&rigEnabled?v.fox:null;if(newPet){fox.setVariant?.(newPet.variant);fox.update(newPet,v.time,(x,y)=>classic.height(x,y));fox.root.position.y+=classic.height(newPet.x,newPet.y)}else fox?.hide();wolfView.sync(w,v);scarabView.sync(w,v);lordView.sync(w,v);if(jungleNativeOnly&&!jungleLordRecovery&&!jungleModels.has('lord')&&(v.bosses||[]).some(z=>z.kind==='lord'&&z.hp>0&&!lordView.has(z))){
-   jungleLordRecovery=loadJungleArchive(['lord']).catch(e=>{if(!scene.isDisposed)console.warn('Jungle Lord recovery',e)});
+   jungleLordRecovery=withJungleArchiveBudget(archiveRequest,signal=>loadJungleArchive(['lord'],null,signal)).catch(e=>{if(!scene.isDisposed)console.warn('Jungle Lord recovery',e)});
   }plasmaView.sync(w,v);droneView.sync(w,v);const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!wolfView.has(p.neutral)&&!scarabView.has(p.neutral)&&!lordView.has(p.neutral)&&!plasmaView.has(p.neutral)&&!droneView.has(p.neutral)&&!jungleHidden.has(p.key));updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time,fortressOn(w.index,settings)));updateRigs(v.heroes||[],v.heroTime??v.time);updatePartyFoxRender(v);characterDebug(v.characterDebug);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
  }
  async function prepare(w,templates,progress,specs){
   const tick=()=>new Promise(r=>setTimeout(r,0));
-  const range=mobile&&settings.get('classicJungleAssets')!=='original'&&typeof DecompressionStream==='function'?
-   fetchJungleRange(headers=>fetch('./LAST_CITY_anatomy_v2.zip',{headers,priority:'low',signal:jungleRequest.signal})):null;
+  if(archiveRequest.signal.aborted&&!jungleCanceled()){
+   // A deadline affects this match only. A fresh match may have a healthy connection.
+   archiveRequest=new AbortController();jungleReady=false;jungleLordRecovery=null;
+  }
+  const archive=archiveRequest;
+  const range=!jungleReady&&mobile&&settings.get('classicJungleAssets')!=='original'&&typeof DecompressionStream==='function'?
+   fetchJungleRange(headers=>fetch('./LAST_CITY_anatomy_v2.zip',{headers,priority:'low',signal:archive.signal})):null;
   progress(18,'Карта и текстуры');await tick();if(worldId!==w.id){if(settings.get('legacyWorld')!=='1'&&w.index===0){await classic.prepare(w);setup(w)}else{if(w.index===0||w.index===4)await prepareScenery();let asset=await preparedTerrain(w,neoMode(w,settings));terrainSource=asset.source;setup(w,asset.canvas)}}
   progress(35,'Модели и кадры анимации');await tick();
   for(let i=0;i<templates.length;i++){let t=templates[i];if(!poses.has(t.key))addPose(t.key,t.build());if(i%3===0||i===templates.length-1){progress(35+Math.round(48*(i+1)/templates.length),'GPU-модели '+(i+1)+' / '+templates.length);await tick()}}
   const nativeLord=lordView.prepare();
-  await Promise.all([prepareJungle(range,nativeLord),prepareEnergyGolem(w),wolfView.prepare(),scarabView.prepare(),nativeLord,plasmaView.prepare(),droneView.prepare()]);if(jungleCanceled())return;progress(83,'Подготовка скелетов героев');await tick();await prepareRigs(specs);await prepareCustomHeroes();if(rigEnabled&&!customHeroes.has(1)&&!roninAttempt){roninAttempt=true;try{progress(84,'Ronin v109');await loadClassicRonin(B,scene).catch(e=>{console.warn('v109',e);return loadRoninGLB(B,scene)}).then(model=>{if(scene.isDisposed)model.dispose();else roninGLB=model}).catch(e=>console.warn('Ronin GLB fallback',e))}catch(e){console.warn('Ronin GLB fallback',e)}}if(settings.get('ftmhero')==='1'&&rigEnabled&&!referenceHero&&referenceStatus==='off'){referenceStatus='loading';progress(85,'FTM: загрузка оригинального героя');let expired=false,timer;try{let task=loadReferenceHero(B,scene).then(x=>{if(expired){x.dispose();throw Error('FTM timeout')}return x});referenceHero=await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('FTM timeout')),20000)})]);referenceStatus='loaded'}catch(e){expired=true;referenceStatus='fallback';console.warn('FTM hero unavailable',e)}finally{clearTimeout(timer)}}progress(87,'Компиляция материалов и шейдеров');await tick();
+  await Promise.all([withJungleArchiveBudget(archive,signal=>prepareJungle(range,nativeLord,signal)),prepareEnergyGolem(w),wolfView.prepare(),scarabView.prepare(),nativeLord,plasmaView.prepare(),droneView.prepare()]);if(jungleCanceled())return;progress(83,'Подготовка скелетов героев');await tick();await prepareRigs(specs);await prepareCustomHeroes();if(rigEnabled&&!customHeroes.has(1)&&!roninAttempt){roninAttempt=true;try{progress(84,'Ronin v109');await loadClassicRonin(B,scene).catch(e=>{console.warn('v109',e);return loadRoninGLB(B,scene)}).then(model=>{if(scene.isDisposed)model.dispose();else roninGLB=model}).catch(e=>console.warn('Ronin GLB fallback',e))}catch(e){console.warn('Ronin GLB fallback',e)}}if(settings.get('ftmhero')==='1'&&rigEnabled&&!referenceHero&&referenceStatus==='off'){referenceStatus='loading';progress(85,'FTM: загрузка оригинального героя');let expired=false,timer;try{let task=loadReferenceHero(B,scene).then(x=>{if(expired){x.dispose();throw Error('FTM timeout')}return x});referenceHero=await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('FTM timeout')),20000)})]);referenceStatus='loaded'}catch(e){expired=true;referenceStatus='fallback';console.warn('FTM hero unavailable',e)}finally{clearTimeout(timer)}}progress(87,'Компиляция материалов и шейдеров');await tick();
   const first=poses.values().next().value;if(first){first.mesh.setEnabled(true);first.mesh.thinInstanceCount=1;try{await dynamic.material.forceCompilationAsync(first.mesh,{useInstances:true})}finally{first.mesh.setEnabled(false);first.mesh.thinInstanceCount=0}}
   const variants=new Map();for(let o of objects){if(!o.material)continue;let key=o.material.uniqueId+':'+!!o.hasThinInstances+':'+o.isVerticesDataPresent(K.ColorKind);if(!variants.has(key))variants.set(key,o)}await Promise.all([...variants.values()].map(o=>o.material.forceCompilationAsync(o,{useInstances:!!o.hasThinInstances})));await shadowMat.forceCompilationAsync(shadow,{useInstances:true});await fxMat.forceCompilationAsync(fxRing,{useInstances:true});await atmosphere.prepare();
   await scene.whenReadyAsync();
