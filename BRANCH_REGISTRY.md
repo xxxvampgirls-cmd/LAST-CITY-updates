@@ -138,3 +138,144 @@
 
 ## Перед работой
 Проверить текущий HEAD, историю, список веток и ближайшие изменения. Ищите по ассетам и функционалу по всей релевантной истории. Не выполнять force push, удаление веток или автоматическое слияние устаревших веток. Обновляйте этот файл после изменений.
+
+## Ревизия всех веток (сравнение с main 284f6c940e4dfe7eb47b18b3ae7b793543f801c4)
+123 ветки: main (1), позади main (111), расходящиеся с main (11). 95 первичных кандидатов на очистку после исключения стабильных веток, Evolution и всех head/base открытых PR. Отсутствие уникальных коммитов не доказывает отсутствие локальных незакоммиченных работ; проверить перед удалением. Снимок не является разрешением на удаление.
+
+### Первичные кандидаты (95)
+- `check/classic-audio-dec20b`
+- `check/classic-footstep-mix-dec20`
+- `check/classic-routes-dec20b`
+- `classic/axe-combat-motion`
+- `classic/character-overhaul`
+- `classic/cinematic-lobby-loader`
+- `classic/cinematic-lobby-touch`
+- `classic/cinematic-lobby-verified`
+- `classic/clear-first-match-responsive-shop`
+- `classic/clear-first-match-team-companions`
+- `classic/compact-companion-picker`
+- `classic/companion-lobby-minion-readability`
+- `classic/cyberwolf-foundry-current`
+- `classic/dance-menu-track`
+- `classic/dec19-playable`
+- `classic/dec19-ults-neo`
+- `classic/energy-golem-graphics-choice`
+- `classic/energy-golem-strike-motion`
+- `classic/energy-runes`
+- `classic/first-match-forward-guide`
+- `classic/first-match-shop-lord-brand`
+- `classic/first-match-shop-lord-clarity`
+- `classic/first-match-shop-lord-verified`
+- `classic/forest-golem-strike-motion`
+- `classic/forest-guardian-jade`
+- `classic/forest-oath-mobile`
+- `classic/fortress-silhouettes`
+- `classic/fox-archive-range`
+- `classic/full-hero-short-landscape-lobby`
+- `classic/golem-and-guardian-foley`
+- `classic/guardian-shop-first-fight`
+- `classic/guardian-strike-motion`
+- `classic/heal-ring-return`
+- `classic/hunter-drone`
+- `classic/kitsune-hammer-grip`
+- `classic/kitsune-hit-motion`
+- `classic/kitsune-prism`
+- `classic/lava-ember-release`
+- `classic/lava-ember-seal`
+- `classic/lava-golem-hot-fissures`
+- `classic/living-arenas`
+- `classic/living-cast`
+- `classic/living-monsters`
+- `classic/lobby-map-rail`
+- `classic/lord-escort-release`
+- `classic/lord-sanctuary`
+- `classic/lossless-jungle-loading`
+- `classic/master-onboarding`
+- `classic/match-recap`
+- `classic/mechanical-lord`
+- `classic/mobile-hero-loading`
+- `classic/neo-tokyo-crossing`
+- `classic/ninja-forged-crescent`
+- `classic/oni-resonator-motion`
+- `classic/oni-showcase`
+- `classic/ore-beetle-ninja-movement`
+- `classic/pet-coin-fetch-fix`
+- `classic/pet-single-summon-mesh`
+- `classic/pet-world-coins-greetings`
+- `classic/plasma-beast`
+- `classic/polosatik-companion`
+- `classic/ponchik-panda`
+- `classic/premium-mixer`
+- `classic/profile-recovery-energy`
+- `classic/quiet-foxes-and-pose-uploads`
+- `classic/quieter-distinct-footsteps`
+- `classic/recorded-contact-sound`
+- `classic/sakura-battleground`
+- `classic/sakura-drone-canopy`
+- `classic/sakura-energy-quarry`
+- `classic/sakura-petal-guard-rebuild`
+- `classic/sakura-sculpt-and-lacquer`
+- `classic/scarab`
+- `classic/scarab-ruins`
+- `classic/selectable-animal-companions`
+- `classic/shustrik-companion`
+- `classic/siege-defense-roles`
+- `classic/silver-ninja`
+- `classic/tanuki-scout`
+- `classic/tower-and-robot-sound`
+- `classic/ulybashka-companion`
+- `classic/umka-and-companion-foley`
+- `codex/classic-137`
+- `codex/classic-character-combat`
+- `codex/classic-coins`
+- `codex/classic-combat-fx`
+- `codex/classic-contact-rigs`
+- `codex/classic-fall-fx`
+- `codex/classic-gait-172`
+- `codex/classic-ninja-171`
+- `codex/classic-polish`
+- `codex/classic-tower-visibility`
+- `codex/sakura-citadel-world`
+- `fix/classic-hero-physics`
+- `fix/classic-mobile-touch-dec20`
+
+### Разошедшиеся ветки — сохранить / не сливать целиком
+| Ветка | Своих | Позади | Решение |
+|---|---:|---:|---|
+| character-forge | 1 | 42 | Заморозить прототип |
+| chatgpt/classic-immersive-audio | 4 | 166 | Проверить отдельные изменения и заменить устаревшие, не сливать вслепую |
+| check/classic-hud-dec20b | 1 | 20 | Проверить отдельные изменения и заменить устаревшие, не сливать вслепую |
+| check/classic-motion-dec20b | 1 | 20 | Проверить отдельные изменения и заменить устаревшие, не сливать вслепую |
+| classic/ai-readable-dodge | 1 | 171 | Проверить отдельные изменения и заменить устаревшие, не сливать вслепую |
+| classic/animation-lab-rig-inspection | 5 | 6 | Архивировать; полезное сверить с основным Studio |
+| classic/cyberwolf-foundry | 1 | 145 | Проверить отдельные изменения и заменить устаревшие, не сливать вслепую |
+| classic/sakura-native-recoil | 1 | 1 | Сохранить как резервное исправление текущей Сакуры |
+| feature/animation-lab | 4 | 6 | Архивировать; полезное сверить с основным Studio |
+| fix/classic-sakura-mid-base | 2 | 20 | Проверить отдельные изменения и заменить устаревшие, не сливать вслепую |
+| forge-lab-v1 | 2 | 42 | Заморозить прототип |
+
+### Открытые PR (15)
+| PR | Head → base | Состояние head относительно main |
+|---|---|---|
+| #117 | classic/sakura-native-recoil → main | diverged |
+| #116 | classic/animation-lab-rig-inspection → feature/animation-lab | diverged |
+| #115 | classic/first-match-tower-target → classic/first-match-gold-route | behind |
+| #112 | classic/roster-strong-hit-motion → classic/lava-ultimate-motion | behind |
+| #106 | classic/siege-cover-only → classic/iskra-motion-touch | behind |
+| #105 | classic/iskra-motion-touch → classic/mobile-shop-touch | behind |
+| #103 | forge-lab-v1 → character-forge | diverged |
+| #102 | classic/match-retry-context → classic/optional-archive-budget | behind |
+| #101 | check/classic-motion-dec20b → main | diverged |
+| #99 | check/classic-hud-dec20b → main | diverged |
+| #98 | fix/classic-sakura-mid-base → main | diverged |
+| #93 | classic/silver-ninja-arms → classic/tigritsa-companion | behind |
+| #31 | classic/cyberwolf-foundry → main | diverged |
+| #29 | chatgpt/classic-immersive-audio → main | diverged |
+| #25 | classic/ai-readable-dodge → main | diverged |
+PR #115, #112, #106, #105, #102, #93: head уже входит в историю main, не повторять слияние; сверить перед закрытием. #98 и #101: более узкие альтернативы #106 и #105 уже входят в main, проверить и архивировать, не возвращать старые дефекты. #103 и #116: отложить; #117: отдельный кандидат исправления старой Сакуры, сохранить.
+
+### Render
+- last-city-arena: main, основной сайт; оставить.
+- last-city-animation-lab: feature/animation-lab, второй сайт; кандидат на обратимое отключение. В main уже есть загрузка локального GLB в arena/monster-studio.html; тестовый файл добавил варианты выбора кабана и Сакуры через этот же диалог. Не требуется новый движок/сайт. Состояние сервиса сверять отдельно.
+
+Проверка удалённых refs выполнена; локальные файлы/активные терминалы Codex и dot непосредственно недоступны из текущего чата. Удаления пока не выполнялись.
