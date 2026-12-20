@@ -26,8 +26,10 @@ const forestGolemClips=Object.freeze({OverhandThrow:'Punch_Jab',Sword_Heavy_C:'P
 const guardianClips=Object.freeze({Sword_Heavy_C:'Sword_Regular_B',Sword_Heavy_A:'Sword_Attack'});
 // The mage's legacy third cast is a repeated pose; retain the original hit scheduler.
 const energyGolemClips=Object.freeze({OverhandThrow:'Spell_Simple_Shoot'});
+// Kitsune needs a keyed torso recoil, not the static knockback placeholder.
+const kitsuneClips=Object.freeze({Hit_Knockback:'Hit_Chest'});
 export function presentationClip(id,name){
- const aliases=id===5?silverClips:id===3?oniClips:id===4?iskraClips:id===2?forestGolemClips:id===6?guardianClips:id===9?energyGolemClips:null;
+ const aliases=id===5?silverClips:id===3?oniClips:id===4?iskraClips:id===2?forestGolemClips:id===6?guardianClips:id===9?energyGolemClips:id===7?kitsuneClips:null;
  return aliases&&Object.hasOwn(aliases,name)?aliases[name]:name;
 }
 // Oni carries a left-hand resonator, not the bow named by the legacy clip.
