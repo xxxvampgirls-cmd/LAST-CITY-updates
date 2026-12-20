@@ -822,7 +822,13 @@ function bot(h,dt){
  if(!h.aiPlan||time>=h.aiNext||reassigned){h.aiNext=time+.24+h.i*.035;let choices=[],add=(type,target,score)=>{if(target)choices.push({type,target,score})};
  let foes=heroes.filter(z=>z.team!==h.team&&alive(z)&&D(h,z)<230&&(!hidden(z)||D(h,z)<70)),friends=heroes.filter(z=>z!==h&&z.team===h.team&&alive(z)&&D(h,z)<230);
  let role=h.spec.role,jungle=role==='Убийца',ranged=['Маг','Стрелок'].includes(role);
- for(let z of es){if(!alive(z)||D(h,z)>420||towerProtected(z)||(z.kind==='hero'&&hidden(z)&&D(h,z)>70))continue;let d=D(h,z),score=42-d*.085;if(z.kind==='hero')score+=20+(1-z.hp/z.max)*25+(friends.length-foes.length)*9;if(z.kind==='tower')score+=friends.length*5-foes.length*12;if(hp<.5&&z.kind==='hero')score-=25;add('fight',z,score)}
+ const keep=bases[1-h.team];
+ const holdingKeep=mode==='classic'&&h.aiPlan?.type==='fight'&&h.aiPlan.target===keep&&
+  alive(keep)&&!towerProtected(keep)&&D(h,keep)<=basicAttackRange(h,keep)&&lineClear(h,keep);
+ for(let z of es){if(!alive(z)||D(h,z)>420||towerProtected(z)||(z.kind==='hero'&&hidden(z)&&D(h,z)>70))continue;
+ // Keep firing from the current position rather than chasing a defender behind cover.
+ if(holdingKeep&&z.kind==='hero'&&!lineClear(h,z))continue;
+ let d=D(h,z),score=42-d*.085;if(z.kind==='hero')score+=20+(1-z.hp/z.max)*25+(friends.length-foes.length)*9;if(z.kind==='tower')score+=friends.length*5-foes.length*12;if(hp<.5&&z.kind==='hero')score-=25;add('fight',z,score)}
  for(let c of loot){let d=D(h,c);if(time-c.born>.55&&d<380)add('gold',c,67-d*.09-foes.length*19)}
  if(hp>.55)for(let z of camps){if(alive(z)&&D(h,z)<(jungle?850:350))add('fight',z,(jungle?75:45)-D(h,z)*.045-foes.length*18)}
  if(hp>.7)for(let z of bosses){if(alive(z)&&D(h,z)<550&&heroes.some(a=>a!==h&&a.team===h.team&&alive(a)&&D(a,z)<240))add('fight',z,80-D(h,z)*.07-foes.length*15)}
