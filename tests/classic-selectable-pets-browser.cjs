@@ -3,6 +3,9 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{chromium}=require('playwright-core');
 const root=path.resolve(__dirname,'../arena'),vendor=process.env.CLASSIC_VENDOR;
 const config=process.argv.includes('--touch');
+const selectedSpecies=process.env.CLASSIC_TEST_PET==='shustrik'?'shustrik':'cat';
+const selectedFile=selectedSpecies+'.glb';
+const selectPet='[data-companion="'+selectedSpecies+'"]';
 const mime={'.html':'text/html;charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.glb':'model/gltf-binary','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://127.0.0.1');
@@ -29,43 +32,59 @@ const server=http.createServer((req,res)=>{
   await click(page.locator('.lc-pet-hero [data-hero="1"]'));
   assert.deepEqual(modelRequests,[],'no new species downloads before picking one');
   await Promise.all([
-    page.waitForRequest(r=>r.url().endsWith('/cat.glb')),
-    click(page.locator('[data-companion="cat"]'))
+    page.waitForRequest(r=>r.url().endsWith('/'+selectedFile)),
+    click(page.locator(selectPet))
   ]);
-  assert.deepEqual(modelRequests.map(u=>path.basename(u)),['cat.glb'],'the gallery only loads the cat just selected');
-  assert.equal(await page.getAttribute('[data-companion="cat"]','aria-pressed'),'true');
+  assert.deepEqual(modelRequests.map(u=>path.basename(u)),[selectedFile],'the gallery only loads the cat just selected');
+  assert.equal(await page.getAttribute(selectPet,'aria-pressed'),'true');
   await click(page.locator('.lc-pet-hero [data-hero="0"]'));
   await Promise.all([
     page.waitForRequest(r=>r.url().endsWith('/owl.glb')),
     click(page.locator('[data-companion="owl"]'))
   ]);
-  assert.deepEqual([...new Set(modelRequests.map(u=>path.basename(u)))],['cat.glb','owl.glb'],'owl downloads only after its explicit selection');
+  assert.deepEqual([...new Set(modelRequests.map(u=>path.basename(u)))],[selectedFile,'owl.glb'],'owl downloads only after its explicit selection');
   assert.equal(await page.getAttribute('[data-companion="owl"]','aria-pressed'),'true');
   await page.reload({waitUntil:'domcontentloaded'});
   await open();
   assert.equal(await page.getAttribute('[data-companion="owl"]','aria-pressed'),'true');
   await click(page.locator('.lc-pet-hero [data-hero="1"]'));
-  assert.equal(await page.getAttribute('[data-companion="cat"]','aria-pressed'),'true');
+  assert.equal(await page.getAttribute(selectPet,'aria-pressed'),'true');
   await page.waitForFunction(()=>[...document.querySelectorAll('.lc-pet-choices img')].every(x=>x.complete&&x.naturalWidth));
   const choices=await page.evaluate(()=>[...document.querySelectorAll('.lc-pet-choices img')].map(x=>{
    const b=x.getBoundingClientRect();return {ok:x.complete&&x.naturalWidth>0,bounds:b.right,ratio:b.width/b.height};
   }));
   assert.ok(choices.every(x=>x.ok&&x.bounds<=(config?390:1280)&&x.ratio>1.15),JSON.stringify(choices));
-  assert.deepEqual([...new Set(modelRequests.map(u=>path.basename(u)))].sort(),['cat.glb','owl.glb'],'only explicitly selected new species load before battle');
-  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('last-city-profile-v03')).companions),{'0':'owl','1':'cat'});
+  assert.deepEqual([...new Set(modelRequests.map(u=>path.basename(u)))].sort(),[selectedFile,'owl.glb'].sort(),'only explicitly selected new species load before battle');
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('last-city-profile-v03')).companions),{'0':'owl','1':selectedSpecies});
   if(process.env.COMPANION_QA)await page.screenshot({path:process.env.COMPANION_QA+'-lobby.jpg',quality:89});
   await click(page.locator('.lc-companion-picker [data-page="home"]'));
   if(config)await page.setViewportSize({width:844,height:390});
   await click(page.locator('#lobby [data-action="play"]'));
   await page.waitForFunction(()=>time>1&&modernRenderer?.info().riggedHeroes===10&&!$('artScene').hidden,null,{timeout:120000});
   const visible=(id,species)=>page.waitForFunction(({id,species})=>modernRenderer?.info().partyFoxStats?.companions?.some(v=>v.id==='fox-'+id&&v.species===species),{id,species},{timeout:45000});
-  await visible(1,'cat');
-  assert.equal(await page.evaluate(()=>classicFoxParty.foxes[1].species),'cat');
-  if(process.env.COMPANION_QA)await page.screenshot({path:process.env.COMPANION_QA+'-cat-match.jpg',quality:89});
+  await visible(1,selectedSpecies);
+  assert.equal(await page.evaluate(()=>classicFoxParty.foxes[1].species),selectedSpecies);
+  if(process.env.COMPANION_QA)await page.screenshot({path:process.env.COMPANION_QA+'-selected-match.jpg',quality:89});
+  await page.evaluate(()=>{
+   const original=modernRenderer.render;
+   window.summonRenderProbe=null;
+   modernRenderer.render=function(world,v,...args){
+    const expected='fox-'+(player.team*5+player.i);
+    if(pet.summoned&&v.partyFoxes?.some(x=>x.id===expected&&x.x===pet.x&&x.y===pet.y)){
+     window.summonRenderProbe={native:v.partyFoxes.filter(x=>x.id===expected).map(x=>x.species),
+      legacy:v.poses.filter(x=>x.key?.startsWith('p'+(player.team*5+player.i)+':')).map(x=>x.key),
+      singleton:!!v.fox};
+    }
+    return original.call(this,world,v,...args);
+   };
+  });
   if(config)await click(page.locator('#stage [data-skill="pet"]'));else await page.keyboard.press('e');
   await page.waitForFunction(()=>pet.summoned);
-  await visible(1,'cat');
-  assert.deepEqual(await page.evaluate(()=>visiblePartyFoxes.filter(x=>x.id==='fox-1').map(x=>[x.species,Boolean(x.summon)||x.x===pet.x])),[['cat',true]]);
+  await visible(1,selectedSpecies);
+  assert.deepEqual(await page.evaluate(()=>visiblePartyFoxes.filter(x=>x.id==='fox-1').map(x=>[x.species,Boolean(x.summon)||x.x===pet.x])),[[selectedSpecies,true]]);
+  const frame=await page.waitForFunction(()=>window.summonRenderProbe);
+  if(process.env.COMPANION_QA)await page.screenshot({path:process.env.COMPANION_QA+'-summon.jpg',quality:92});
+  assert.deepEqual(await frame.jsonValue(),{native:[selectedSpecies],legacy:[],singleton:false},'the chosen native summon must not overlap with the old model');
   await page.evaluate(()=>devSwitchHero(0,true));
   await visible(0,'owl');
   assert.equal(await page.evaluate(()=>classicFoxParty.foxes[0].species),'owl');
@@ -73,7 +92,7 @@ const server=http.createServer((req,res)=>{
   const match=await page.evaluate(()=>({heroes:heroes.length,rigs:modernRenderer.info().riggedHeroes,pets:modernRenderer.info().partyFoxStats}));
   assert.equal(match.heroes,10);assert.equal(match.rigs,10);
   assert.ok(match.pets.pool<=10);
-  assert.deepEqual([...new Set(modelRequests.map(u=>path.basename(u)))].sort(),['cat.glb','owl.glb']);
+  assert.deepEqual([...new Set(modelRequests.map(u=>path.basename(u)))].sort(),[selectedFile,'owl.glb'].sort());
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({test:'Classic selectable companion real match',touch:config,...match}));
  }finally{await browser.close();server.close();}
