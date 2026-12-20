@@ -206,6 +206,42 @@
       ],
       "status": "reported_roundtrip_and_five_frame_preview_not_accepted",
       "notes": "Pig donor CC0, 19 bones per Codex; exact path/license in local inventory; no repeated search."
+    },
+    {
+      "id": "sakura-marrow-pack-20261220",
+      "kind": "user_supplied_glb_candidate",
+      "filename": "sakura2-spell-lower-optimized-pack.glb",
+      "location": "user's private Library / local LAST_CITY_READY; not uploaded to repository",
+      "bytes": 21261892,
+      "sha256": "dbb316ea57f085a4572de4a52ea37d1525ad32a9b366abb29ec2556a8d99a425",
+      "triangles": 120764,
+      "joints": 22,
+      "meshes": 1,
+      "materials": 1,
+      "textures": 3,
+      "animations": [
+        "Jog",
+        "Walk",
+        "Sprint",
+        "Sword slash",
+        "Jab",
+        "Forward roll",
+        "Overhand throw",
+        "Shield break",
+        "Sword combo C",
+        "Sword full combo",
+        "Knockback",
+        "Knockback (travel)",
+        "Plant a seed",
+        "Salsa dance 3",
+        "Salsa dance 2",
+        "Puddle jump 2",
+        "Cartoon spell cast"
+      ],
+      "status": "structure_verified_by_ChatGPT; Blender_clip_review_reported_by_Codex; awaiting_Studio_and_Classic_QA; queued_after_minions_and_pets",
+      "credit": "Rigged and animated with Marrow by bxzex (marrowrig.com)",
+      "license": "Confirm applicable Marrow terms before integration; do not distribute as separate animation/asset pack.",
+      "notes": "Do not repeat geometry optimization or rigging. No Idle/Death/Respawn clips. Some clips have significant Hips translation; adapter/root motion and game QA required. Not production approved."
     }
   ]
 }
