@@ -13,11 +13,22 @@ export function loadLibrary(){
   return {clips:JSON.parse(new TextDecoder().decode(new Uint8Array(data,4,n))),data:new Int16Array(data,4+n)};
  }).catch(e=>{library=null;throw e});
 }
+// The legacy samples of these aliases consist of one repeated pose. Keep the
+// combat scheduler's original names/timings, but select real keyed clips for Oni.glb.
+const silverClips=Object.freeze({Sword_Heavy_A:'Sword_Regular_A',Sword_Heavy_B:'Sword_Attack',OverhandThrow:'Sword_Regular_C'});
+export const presentationClip=(id,name)=>id===5&&Object.hasOwn(silverClips,name)?silverClips[name]:name;
 export function bindCast(B,scene,a,min,max,{clips,data},file){
  const rigs=autoHeroSkin(a,min,max,B,scene,file);
  for(const {sk} of rigs)a.skeletons.push(sk);
  for(const [name,[offset,start,end]] of Object.entries(clips)){
   const group=new B.AnimationGroup(name,scene);
+  const silverGuard=file==='oni'&&name==='Sword_Idle';
+  const guard=silverGuard?new Map([
+   [5,B.Quaternion.FromEulerAngles(0,0,.18)],
+   [6,B.Quaternion.FromEulerAngles(-.30,0,0)],
+   [11,B.Quaternion.FromEulerAngles(0,0,-.27)],
+   [12,B.Quaternion.FromEulerAngles(-.40,0,0)]
+  ]):null;
   for(const {bones} of rigs){
    for(let j=-1;j<bones.length;j++){
     const bone=bones[Math.max(0,j)],keys=[];
@@ -27,7 +38,8 @@ export function bindCast(B,scene,a,min,max,{clips,data},file){
      const i=offset+k*69,p=i+1+j*4;
      const value=j<0?bone.position.add(new B.Vector3(0,data[i]*(max.y-min.y)/32767,0)):
       new B.Quaternion(data[p],data[p+1],data[p+2],data[p+3]).normalize();
-     keys.push({frame:Math.min(end-start,k*2),value});
+     const relaxedGuard=guard?.get(j);
+     keys.push({frame:Math.min(end-start,k*2),value:relaxedGuard?relaxedGuard.multiply(value).normalize():value});
     }
     anim.setKeys(keys);group.addTargetedAnimation(anim,bone);
    }
@@ -86,7 +98,7 @@ const extraStrikes={
 const clipContact={...reach,Attack01:.48,Attack02:.52,Attack03:.58,Bow_Shoot:.28,Pistol_Shoot:.26,Spell_Simple_Shoot:.39,
  Spell_Double_Shoot_Loop:.39,Melee_Hook:.48,Shield_OneShot:.46,
  Sword_Regular_A:.44,Sword_Regular_B:.49,Sword_Regular_C:.55,
- Sword_Heavy_B:.52,Sword_Heavy_C:.60,Sword_Heavy_D:.67};
+ Sword_Heavy_B:.52,Sword_Heavy_C:.60,Sword_Heavy_D:.67,Sword_Attack:.50};
 const calmChoices=[
  ['Ready_Loop','Inspect_Loop','PetalIdle_Loop'],['Sword_Idle','Idle_FoldArms_Loop'],['Idle_Shield_Loop','Idle_FoldArms_Loop','Idle_Torch_Loop'],
  ['Idle_Lantern_Loop','Idle_FoldArms_Loop'],['Spell_Simple_Idle_Loop','Idle_Lantern_Loop','Idle_Talking_Loop'],
@@ -110,14 +122,16 @@ export function playCast(u,h,t,height){
  const moving=!!h.walk&&((u.speed??pace)>4||d>.15)&&d<45;
  if(moving)u.running=(u.speed??pace)>(p.jog+(u.running?-7:3));
  const strike=h.strike>0,burst=moving&&(u.speed??pace)>135;
+ const airSwing=h.id===5&&!strike&&h.attack>0&&!h.cast&&!h.hit&&!h.dash&&!h.dead&&!h.spawn;
  const command=h.id===1&&({Attack01:p.strikes[0],Attack02:p.strikes[1],Attack03:p.strikes[2],
     JumpAttack:'Sword_GroundPound_RM',SpinAttack:p.cast,Block:'Sword_Block',Roll:'Roll',
     DodgeLeft:'Dodge_Left',DodgeRight:'Dodge_Right',DodgeBackward:'Dodge_Left'})[h.motion];
  const map=u.groupByName??=new Map(u.a.animationGroups.map(x=>[x.name,x]));
- const forced=typeof h.devClip==='string'?map.get(devName(h,p)):null;
+ const forced=typeof h.devClip==='string'?map.get(presentationClip(h.id,devName(h,p))):null;
  const context=h.personality,variant=strikeVariation(h.id,h.sequence);
  const alternate=strike&&Number.isFinite(h.visualContact)&&extraStrikes[h.id]?.[variant];
- const strikeClip=alternate&&map.has(alternate)?alternate:p.strikes[strikeIndex(h.sequence)];
+ const alternateClip=alternate&&presentationClip(h.id,alternate);
+ const strikeClip=alternateClip&&map.has(alternateClip)?alternateClip:presentationClip(h.id,p.strikes[strikeIndex(h.sequence)]);
  let idle=p.idle;
  if(moving||h.attack||h.cast||h.hit||h.dash||h.dead||h.spawn)u.restAt=t;
  else if(u.restAt==null)u.restAt=t;
@@ -130,9 +144,9 @@ export function playCast(u,h,t,height){
  if(!map.has(idle))idle=p.idle;
  const walk=(u.speed??pace)<36&&map.has('Walk_Formal_Loop')?'Walk_Formal_Loop':'Walk_Fwd_Loop';
  const victory=h.id===0?'Victory':'Dance_Loop',celebrate=h.victory&&map.has(victory);
- const clip=h.dead?p.death:h.spawn?'Crouch_Exit':celebrate?victory:(command&&(!strike||!/^Attack0/.test(h.motion)))?command:(h.cast?p.cast:
+ const clip=h.dead?p.death:h.spawn?'Crouch_Exit':celebrate?victory:(command&&(!strike||!/^Attack0/.test(h.motion)))?command:(h.cast?presentationClip(h.id,p.cast):
    strike?strikeClip:h.hit?(context?.hitStrength>.75?'Hit_Knockback':p.hit):
-   h.dash||burst?p.dash:moving?(u.running?'Jog_Fwd_Loop':walk):idle);
+   airSwing?presentationClip(h.id,p.strikes[0]):h.dash||burst?p.dash:moving?(u.running?'Jog_Fwd_Loop':walk):idle);
  const special=h.dash&&!h.dead&&!h.spawn&&!command&&!strike&&!h.cast?
   (h.id===8?'Slide_Start':null):null;
  const petBeat=!h.dead&&!h.spawn&&!moving&&!command&&!strike&&!h.cast&&!h.hit&&!h.dash&&!celebrate&&
@@ -141,10 +155,10 @@ export function playCast(u,h,t,height){
  if(!g)return;
  const strikeAction=strike&&!h.dead&&!h.spawn&&!h.cast&&g.name===strikeClip;
  const specialMove=!!special&&g.name===special,idleGesture=petBeat&&g.name==='Yes';
- const loop=forced?(h.devClipLoop??g.name.endsWith('_Loop')):(celebrate||!specialMove&&!idleGesture&&!command&&!h.dead&&!h.spawn&&!h.cast&&!strike&&!h.hit);
+ const loop=forced?(h.devClipLoop??g.name.endsWith('_Loop')):(celebrate||!specialMove&&!idleGesture&&!command&&!airSwing&&!h.dead&&!h.spawn&&!h.cast&&!strike&&!h.hit);
  const serial=forced?(h.devClipSerial??h.devClip):
   h.dead?'death':h.spawn?'spawn':command?`move:${h.motionId??h.motion}`:
-  h.cast?'cast':strike?`strike:${h.sequence}`:h.hit?'hit':specialMove?'dash':idleGesture?'pet-yes':'neutral';
+  h.cast?'cast':strike?`strike:${h.sequence}`:h.hit?'hit':airSwing?'air-swing':specialMove?'dash':idleGesture?'pet-yes':'neutral';
  const restarted=u.active!==g||u.loop!==loop||u.serial!==serial||u.forced!==!!forced;
  if(restarted){
   if(u.previous)u.previous.stop();
@@ -168,7 +182,7 @@ export function playCast(u,h,t,height){
  let contactPhase=0;
  if(scrub||timed){
   const since=Math.max(0,t-u.began);
-  const duration=h.dead?p.deathTime:h.spawn?1:command?h.duration:h.cast?.5:strike?h.period:specialMove?.42:idleGesture?1.1:.24;
+  const duration=h.dead?p.deathTime:h.spawn?1:command?h.duration:h.cast?.5:strike?h.period:airSwing?.34:specialMove?.42:idleGesture?1.1:.24;
   const age=h.dead?(h.deathAge??since):h.spawn?(h.spawnAge??since):since;
   let phase=scrub?clamp01(h.devClipPhase):
     !strikeAction&&command&&Number.isFinite(h.left)&&h.duration>0?clamp01(1-h.left/h.duration):
@@ -193,7 +207,7 @@ export function playCast(u,h,t,height){
   u.direction=actual;
  }
  const personal=u.personalityLayer??={mode:'off',phase:0,weight:0,variant:0};
- const mode=forced||h.dead||h.spawn||h.dash||h.hit||celebrate?'off':(strike||h.cast||/^Attack[0-9]|SpinAttack/.test(h.motion||''))?'attack':travel?'walk':'idle';
+ const mode=forced||h.dead||h.spawn||h.dash||h.hit||celebrate?'off':(strike||h.cast||airSwing||/^Attack[0-9]|SpinAttack/.test(h.motion||''))?'attack':travel?'walk':'idle';
  personal.mode=mode;personal.intent=context?.intent;
  personal.phase=mode==='attack'?contactPhase:mode==='walk'?(u.phase||0):relaxed;
  personal.weight=mode==='walk'?u.mix:mode==='idle'?['alert','guard'].includes(context?.intent)?.64:
@@ -202,7 +216,7 @@ export function playCast(u,h,t,height){
  for(const rig of u.rigs){
   rig.personality=personal;rig.personalityId=h.id;
   if(!loop||h.dash||d>=45||!u.mix||forced)rig.anchors=null;
-  rig.groundedStrike=!forced&&!h.dead&&!h.dash&&!h.spawn&&(strike||/^Attack[0-9]/.test(h.motion||''))&&h.motion!=='JumpAttack';
+  rig.groundedStrike=!forced&&!h.dead&&!h.dash&&!h.spawn&&(strike||airSwing||/^Attack[0-9]/.test(h.motion||''))&&h.motion!=='JumpAttack';
   rig.slashing=h.id===1&&(forced?/Attack|Sword_|GroundPound/.test(g.name):!h.dead&&(strike||h.cast||/^Attack|SpinAttack|JumpAttack/.test(h.motion||'')));
   rig.gait=loop&&!h.dash&&!forced&&!celebrate?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
     height,x:h.x,z:h.y,angle:forward,travel,direction:u.direction,duty:p.duty,personalityId:h.id}:null;
