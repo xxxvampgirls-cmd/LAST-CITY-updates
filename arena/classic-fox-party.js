@@ -46,6 +46,7 @@
     function profile(h,id){
       const k=idNumber(id), f=mix(k+seed),r=ROLE[h.role]||ROLE['Боец'];
       if(h.species==='cat')return {name:'Пельмешек/'+id,behind:31+f*8,side:(k%2?1:-1)*(37+f*8),curiosity:17+f*6,offset:f*TAU};
+      if(h.species==='tigritsa')return {name:'Тигрица/'+id,behind:37+f*7,side:(k%2?1:-1)*(36+f*8),curiosity:11+f*6,offset:f*TAU};
       if(h.species==='shustrik')return {name:'Шустрик/'+id,behind:34+f*7,side:(k%2?1:-1)*(39+f*7),curiosity:14+f*7,offset:f*TAU};
       if(h.species==='smile')return {name:'Улыбашка/'+id,behind:38+f*6,side:(k%2?1:-1)*(32+f*6),curiosity:10+f*5,offset:f*TAU};
       if(h.species==='polar')return {name:'Умка/'+id,behind:43+f*6,side:(k%2?1:-1)*(33+f*6),curiosity:9+f*5,offset:f*TAU};

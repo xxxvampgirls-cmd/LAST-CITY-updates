@@ -15,7 +15,7 @@ const server=http.createServer((req,res)=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox','--enable-unsafe-swiftshader']});
  try{
   const page=await browser.newPage({viewport:{width:844,height:390},isMobile:true,hasTouch:true});
-  const species=process.env.CLASSIC_LOOT_SPECIES==='shustrik'?'shustrik':'panda',name=species==='shustrik'?'Шустрик':'Пончик';
+  const species=['shustrik','tigritsa'].includes(process.env.CLASSIC_LOOT_SPECIES)?process.env.CLASSIC_LOOT_SPECIES:'panda',name={shustrik:'Шустрик',tigritsa:'Тигрица',panda:'Пончик'}[species];
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   if(vendor)await page.route('https://**/*',r=>{
    const f=path.join(vendor,new URL(r.request().url()).pathname.split('/').pop());

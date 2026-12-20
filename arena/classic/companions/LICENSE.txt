@@ -20,3 +20,7 @@ Source generator, rig and animation: tools/classic-smile.py.
 
 Shustrik (shustrik.glb and shustrik.webp) is an original LAST CITY Classic asset.
 Source generator, rig and animation: tools/classic-shustrik.py.
+
+Tigritsa (tigritsa.glb and tigritsa.webp) is an original LAST CITY Classic asset.
+Source generator, skin and animation: tools/classic-tigritsa.py.
+The approved character sheet served as visual reference only; no external 3D assets are included.

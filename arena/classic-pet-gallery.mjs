@@ -1,5 +1,5 @@
 /* One light, disposable Babylon scene for the equipped Classic companion. */
-const animals=new Set(['fox','cat','owl','panda','polar','smile','shustrik']);
+const animals=new Set(['fox','cat','owl','panda','polar','smile','shustrik','tigritsa']);
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
 export async function mountPetGallery(preview,{species,enabled,signal}){
@@ -40,9 +40,9 @@ export async function mountPetGallery(preview,{species,enabled,signal}){
   rim.intensity=.36;rim.diffuse=new B.Color3(.76,.86,1);
   const sceneRef=scene;
   const loaded=(async()=>{
-   const mod=await (species==='fox'?import('./fox-prototype.mjs?v=172'):import('./classic-companion-rig.mjs?v=scout1'));
+   const mod=await (species==='fox'?import('./fox-prototype.mjs?v=172'):import('./classic-companion-rig.mjs?v=tiger1'));
    if(signal.aborted||sceneRef.isDisposed)return null;
-   const pet=await (species==='fox'?mod.loadAnimatedFox(B,sceneRef,{lod1:true}):mod.loadCompanionRig(B,sceneRef,species,{lod1:species!=='panda'&&species!=='polar'&&species!=='smile'&&species!=='shustrik'}));
+   const pet=await (species==='fox'?mod.loadAnimatedFox(B,sceneRef,{lod1:true}):mod.loadCompanionRig(B,sceneRef,species,{lod1:species!=='panda'&&species!=='polar'&&species!=='smile'&&species!=='shustrik'&&species!=='tigritsa'}));
    if(signal.aborted||sceneRef.isDisposed){if(!sceneRef.isDisposed)pet.dispose();return null;}
    return pet;
   })();
@@ -71,7 +71,7 @@ export async function mountPetGallery(preview,{species,enabled,signal}){
    try{
     t+=dt;
     camera.alpha=.36+Math.sin(t*.55)*.25;
-    pose.state=species==='shustrik'?(t%12>8?'greet':t%12>4?'look':'idle'):species==='smile'?(t%11>8?'greet':t%11>4?'blossom':'idle'):species==='polar'?(t%11>8?'greet':t%11>4?'curious':'idle'):species==='panda'?(t%12>9?'greet':t%12>5?'bamboo':'idle'):t%9>6?(species==='cat'?'eat':species==='owl'?'look':'sit'):'idle';
+    pose.state=species==='tigritsa'?(t%12>8?'greet':t%12>4?'stretch':'idle'):species==='shustrik'?(t%12>8?'greet':t%12>4?'look':'idle'):species==='smile'?(t%11>8?'greet':t%11>4?'blossom':'idle'):species==='polar'?(t%11>8?'greet':t%11>4?'curious':'idle'):species==='panda'?(t%12>9?'greet':t%12>5?'bamboo':'idle'):t%9>6?(species==='cat'?'eat':species==='owl'?'look':'sit'):'idle';
     rig.update(pose,t);scene.render();
    }catch{fallback();}
   });

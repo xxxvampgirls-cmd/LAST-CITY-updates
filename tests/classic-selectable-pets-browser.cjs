@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{chromium}=require('playwright-core');
 const root=path.resolve(__dirname,'../arena'),vendor=process.env.CLASSIC_VENDOR;
 const config=process.argv.includes('--touch');
-const selectedSpecies=process.env.CLASSIC_TEST_PET==='shustrik'?'shustrik':'cat';
+const selectedSpecies=['shustrik','tigritsa'].includes(process.env.CLASSIC_TEST_PET)?process.env.CLASSIC_TEST_PET:'cat';
 const selectedFile=selectedSpecies+'.glb';
 const selectPet='[data-companion="'+selectedSpecies+'"]';
 const mime={'.html':'text/html;charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.glb':'model/gltf-binary','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
@@ -35,7 +35,7 @@ const server=http.createServer((req,res)=>{
     page.waitForRequest(r=>r.url().endsWith('/'+selectedFile)),
     click(page.locator(selectPet))
   ]);
-  assert.deepEqual(modelRequests.map(u=>path.basename(u)),[selectedFile],'the gallery only loads the cat just selected');
+  assert.deepEqual(modelRequests.map(u=>path.basename(u)),[selectedFile],'the gallery only loads the animal just selected');
   assert.equal(await page.getAttribute(selectPet,'aria-pressed'),'true');
   await click(page.locator('.lc-pet-hero [data-hero="0"]'));
   await Promise.all([
@@ -65,6 +65,23 @@ const server=http.createServer((req,res)=>{
   await visible(1,selectedSpecies);
   assert.equal(await page.evaluate(()=>classicFoxParty.foxes[1].species),selectedSpecies);
   if(process.env.COMPANION_QA)await page.screenshot({path:process.env.COMPANION_QA+'-selected-match.jpg',quality:89});
+  if(config&&process.argv.includes('--move-check')){
+   const box=await page.locator('#stick').boundingBox(),cdp=await page.context().newCDPSession(page);
+   assert.ok(box,'touch joystick visible');
+   const initial=await page.evaluate(()=>({hx:player.x,hy:player.y,px:classicFoxParty.foxes[1].x,py:classicFoxParty.foxes[1].y}));
+   const x=Math.round(box.x+box.width*.5),y=Math.round(box.y+box.height*.5);
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:5}]});
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+Math.round(box.width*.31),y:y-Math.round(box.height*.26),id:5}]});
+   try{
+    const moving=await page.waitForFunction(({hx,hy,px,py,species})=>{
+     const f=classicFoxParty.foxes[1],h=Math.hypot(player.x-hx,player.y-hy),p=Math.hypot(f.x-px,f.y-py);
+     const clip=modernRenderer.info().partyFoxStats.companions.find(a=>a.id==='fox-1'&&a.species===species)?.clip;
+     return h>65&&p>30&&['run','walk'].includes(clip)&&{hero:h,pet:p,clip};
+    },{...initial,species:selectedSpecies},{timeout:25000});
+    console.log('Touch locomotion',await moving.jsonValue());
+    if(process.env.COMPANION_QA)await page.screenshot({path:process.env.COMPANION_QA+'-moving.jpg',quality:91});
+   }finally{await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
+  }
   await page.evaluate(()=>{
    const original=modernRenderer.render;
    window.summonRenderProbe=null;
