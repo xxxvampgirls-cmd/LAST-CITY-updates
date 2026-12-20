@@ -47,7 +47,7 @@ const server=http.createServer((req,res)=>{
     const engines=window.BABYLON?.EngineStore.Instances||[];
     const observed=engines.flatMap(e=>e.scenes).filter(x=>x.metadata?.classicPetGallery);
     return preview?.dataset.state==='ready'&&!c?.hidden&&observed.length===1&&observed[0].metadata.classicPetGallery===s&&
-      observed[0].skeletons.length===1&&observed[0].getActiveMeshes().data.some(m=>m?.isEnabled()&&new RegExp(s+((s==='panda'||s==='polar'||s==='smile')?'(?:_mesh)?_LOD0':'_LOD1'),'i').test(m.name))&&observed[0].getFrameId()>1;
+      observed[0].skeletons.length===1&&observed[0].getActiveMeshes().data.some(m=>m?.isEnabled()&&new RegExp(s+((s==='panda'||s==='polar'||s==='smile'||s==='shustrik')?'(?:_mesh)?_LOD0':'_LOD1'),'i').test(m.name))&&observed[0].getFrameId()>1;
    },species,{timeout:45000});
    await actual('fox');
    assert.ok(foxDownloads.length>0);
@@ -73,6 +73,13 @@ const server=http.createServer((req,res)=>{
    await actual('smile');
    assert.deepEqual([...new Set(requests)],['cat.glb','owl.glb','panda.glb','polar.glb','smile.glb']);
    if(process.env.PET_GALLERY_SHOTS&&touch)await preview.screenshot({path:process.env.PET_GALLERY_SHOTS+'/pet-gallery-smile-'+width+'.jpg',quality:92});
+   assert.equal(await page.locator('[data-companion]').count(),7);
+   await click(page.locator('[data-companion=shustrik]'));
+   await actual('shustrik');
+   assert.deepEqual([...new Set(requests)],['cat.glb','owl.glb','panda.glb','polar.glb','smile.glb','shustrik.glb']);
+   assert.equal(await page.locator('[data-companion=shustrik]').getAttribute('aria-pressed'),'true');
+   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('last-city-profile-v03')).companions[0]),'shustrik');
+   if(process.env.PET_GALLERY_SHOTS)await preview.screenshot({path:process.env.PET_GALLERY_SHOTS+'/shustrik-gallery-'+width+'.jpg',quality:92});
    await click(page.locator('[data-companion=fox]'));
    await actual('fox');
    await page.route('**/classic/companions/owl.glb',route=>route.abort());
@@ -100,7 +107,7 @@ const server=http.createServer((req,res)=>{
    await click(page.locator('[data-companion=cat]'));
    assert.equal(await page.locator('[data-companion=cat]').getAttribute('aria-pressed'),'true');
    assert.deepEqual(errors,[]);
-   console.log(width,height,'six real companion rigs, model-error fallback, disposed route, 2D cards');
+   console.log(width,height,'seven real companion rigs, model-error fallback, disposed route, 2D cards');
    await page.close();
    }finally{await browser.close();}
   }

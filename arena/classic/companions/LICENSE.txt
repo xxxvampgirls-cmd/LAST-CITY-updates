@@ -17,3 +17,6 @@ Source generator, rig and animation: tools/classic-umka.py.
 
 Ulybashka (smile.glb and smile.webp) is an original LAST CITY Classic asset.
 Source generator, rig and animation: tools/classic-smile.py.
+
+Shustrik (shustrik.glb and shustrik.webp) is an original LAST CITY Classic asset.
+Source generator, rig and animation: tools/classic-shustrik.py.
