@@ -32,7 +32,7 @@ const kitsuneClips=Object.freeze({Hit_Knockback:'Hit_Chest'});
 const lavaGolemClips=Object.freeze({OverhandThrow:'Lava_Ember_Burst'});
 // The heavy-hit slot pointed to a single pose on these seven runtime rigs.
 // Use a keyed recoil distinct from each hero's existing light response.
-const strongRecoil=Object.freeze({1:'Hit_Stomach',2:'Hit_Chest',3:'Hit_Stomach',5:'Hit_Chest',6:'Hit_Stomach',8:'Hit_Stomach',9:'Hit_Chest'});
+const strongRecoil=Object.freeze({0:'Hit_Stomach',1:'Hit_Stomach',2:'Hit_Chest',3:'Hit_Stomach',5:'Hit_Chest',6:'Hit_Stomach',8:'Hit_Stomach',9:'Hit_Chest'});
 export function presentationClip(id,name){
  if(name==='Hit_Knockback'&&Object.hasOwn(strongRecoil,id))return strongRecoil[id];
  const aliases=id===5?silverClips:id===3?oniClips:id===4?iskraClips:id===2?forestGolemClips:id===6?guardianClips:id===9?energyGolemClips:id===7?kitsuneClips:id===8?lavaGolemClips:null;
