@@ -10,7 +10,8 @@
   "locations": {
     "repository": "xxxvampgirls-cmd/LAST-CITY-updates",
     "local_ready": "C:\\Users\\mangust\\Downloads\\LAST_CITY_READY",
-    "local_donors": "C:\\Users\\mangust\\Downloads\\LAST_CITY_READY\\Donors"
+    "local_donors": "C:\\Users\\mangust\\Downloads\\LAST_CITY_READY\\Donors",
+    "local_inventory": "C:\\Users\\mangust\\Documents\\ClassicWork\\polish\\ASSET_INVENTORY_LOCAL.csv"
   },
   "assets": [
     {
@@ -183,6 +184,28 @@
       "status": "candidate_or_previously_reported; locate existing local/GitHub copies before download",
       "path": null,
       "license": "verify exact package/license file"
+    },
+    {
+      "id": "sakura-footcontact-test-rejected",
+      "kind": "local_candidate",
+      "path": "C:\\Users\\mangust\\Downloads\\LAST_CITY_READY\\Sakura_Walk_UAL2_FootContact_Test.glb",
+      "joints": 29,
+      "animations": [
+        "Walk"
+      ],
+      "status": "reported_export_import_ok_not_accepted",
+      "notes": "Reported foot penetration 3.12 cm and contact displacement 8.43 cm per frame; no further iterations without changed method."
+    },
+    {
+      "id": "boar-pigcc0-test-v2-not-accepted",
+      "kind": "local_candidate",
+      "path": "C:\\Users\\mangust\\Downloads\\LAST_CITY_READY\\WildBoar_Walk_PigCC0_Retarget_Test_v2.glb",
+      "joints": 18,
+      "animations": [
+        "Walk"
+      ],
+      "status": "reported_roundtrip_and_five_frame_preview_not_accepted",
+      "notes": "Pig donor CC0, 19 bones per Codex; exact path/license in local inventory; no repeated search."
     }
   ]
 }
