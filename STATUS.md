@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 172.7 · Исправление шлейфа миньонов в Саду сакуры (#132) · Cloudflare Pages
 
-**Обновлено:** 21.12.2026, 20:19 (Израиль)
+**Обновлено:** 21.12.2026, 21:07 (Израиль)
 
 **Очередь:** 26,2% закрытых пунктов · 11 готово / 1 в работе / 30 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** TACTICAL-1 · Индивидуальный ИИ на карте «Сад сакуры». Командные сценарии прошли, но темп двух полных матчей сильно различался. После полной приёмки следующий этап: LIVING BATTLEFIELD только в Саду сакуры.
+**Сейчас:** TACTICAL-1 · Приёмка полного блока ИИ в Саду сакуры. Тестовая сборка: команды, питомцы ботов и пять уровней. В одной контрольной партии без команд новая логика не завершила матч за 30 минут; релиз отложен до проверки осады.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -25,7 +25,7 @@
 - Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot) · [SAKURA-MARROW-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L87) — готово · Проверено и выполнено.
 - После SAKURA-MARROW · MATCH EXPERIENCE + RECALL · [MATCH EXPERIENCE](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L93) — готово · Проверено и выполнено.
 - После SAKURA-MARROW · MATCH EXPERIENCE + RECALL · [RECALL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L94) — готово · Проверено и выполнено.
-- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-1 — индивидуальный ИИ](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L101) — в работе · Командные сценарии прошли, но темп двух полных матчей сильно различался. После полной приёмки следующий этап: LIVING BATTLEFIELD только в Саду сакуры.
+- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-1 — индивидуальный ИИ](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L101) — в работе · Тестовая сборка: команды, питомцы ботов и пять уровней. В одной контрольной партии без команд новая логика не завершила матч за 30 минут; релиз отложен до проверки осады.
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-2 — командный ИИ](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L102) — ожидает
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-3 — герой и питомец](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L103) — ожидает
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-4 — пять сложностей](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L104) — ожидает
@@ -73,6 +73,8 @@
 
 ## Проверки
 
+- Сад сакуры, одинаковый сценарий без команд: опубликованная 172.7 завершила один сложный матч за 28:46; кандидат не завершил его за 30:00. На другом сценарии кандидат завершил матч за 23:38, 172.7 за 22:05. Это ускоренные проверки логики, не замер FPS.
+- Черновик #133: на трёх размерах окна карточка Лорда не перекрыта, включая портретный 390×844. Команда «На Лорда» в учебном режиме проверена за обе стороны: к боссу идут два бота, одиночный выход запрещён.
 - В черновике #133 проверены реакция ботов на видимую групповую атаку, сохранение ульты за препятствием и новый мобильный интерфейс без перекрытия кнопок. Два ускоренных матча с командами завершились за 34:28 и 10:01. Из-за разброса темпа релиз удержан; сопоставимый сценарий без команд проверяется отдельно.
 - Первый объединённый ускоренный сценарий 5×5: победа на 24:56, у питомца бота достигнут 7-й уровень; проверка баланса и мобильного управления ещё не завершена.
 - TACTICAL-1 (Сад сакуры): 10/10 сценариев выбора цели танками; первый парный ускоренный матч завершился разрушением базы в обоих вариантах.
