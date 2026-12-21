@@ -1,0 +1,16 @@
+#classicKickoff[hidden]{display:none}
+#classicKickoff{position:absolute;top:max(66px,calc(env(safe-area-inset-top) + 52px));left:50%;transform:translateX(-50%);min-width:190px;text-align:center;color:#fff7df;z-index:12;pointer-events:none;text-shadow:0 2px 12px #071d23}
+#classicKickoff .lc-kickoff-mast{display:grid;justify-items:center;gap:3px;padding:8px 21px 10px;background:linear-gradient(100deg,#071a22d9,#1d3d3ae8,#071a22d9);border:1px solid #9fd9c29c;border-radius:5px;box-shadow:0 4px 24px #071f29a8,inset 0 0 18px #89d5a51c}
+#classicKickoff .lc-kickoff-overline{font-size:10px;letter-spacing:.2em;font-weight:800;color:#b6e5d3}
+#classicKickoff .lc-kickoff-count{font-size:clamp(27px,5vw,47px);line-height:.98;font-weight:800;font-variant-numeric:tabular-nums;color:#ffe3a1}
+#classicKickoff .lc-kickoff-tip{font-size:11px;font-weight:600;color:#f0f4ed}
+#classicKickoff .lc-kickoff-line{height:2px;width:100%;margin-top:4px;background:linear-gradient(90deg,transparent,#f4ce82,transparent);transform:scaleX(var(--prepare-progress,1));transition:transform .35s ease}
+body.lc-shop-open #classicKickoff .lc-kickoff-tip{display:none}
+.lc-shop-item.lc-planned-item{outline:1px solid #f3ce78;outline-offset:-2px}
+@media(max-height:460px){#classicKickoff{top:max(46px,calc(env(safe-area-inset-top) + 34px));min-width:154px}#classicKickoff .lc-kickoff-mast{padding:5px 12px}#classicKickoff .lc-kickoff-count{font-size:32px}}
+@media(prefers-reduced-motion:reduce){#classicKickoff .lc-kickoff-line{transition:none}}
+/* Keep the countdown clear of the shop tray at phone widths. */
+body.lc-shop-open #classicKickoff{left:40%;min-width:84px}
+body.lc-shop-open #classicKickoff .lc-kickoff-overline,
+body.lc-shop-open #classicKickoff .lc-kickoff-tip{display:none}
+body.lc-shop-open #classicKickoff .lc-kickoff-mast{padding:5px 12px}
