@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-arena.onrender.com/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 172.4 · Семь уровней питомца в Classic (#127)
+**Опубликовано:** Classic 172.5 · Новая Сакура с двуручной глефой (#128)
 
-**Обновлено:** 21.12.2026, 08:32 (Израиль)
+**Обновлено:** 21.12.2026, 11:10 (Израиль)
 
-**Очередь:** 13,2% закрытых пунктов · 5 готово / 2 в работе / 31 ждут. Это не оценка готовности всей игры.
+**Очередь:** 20% закрытых пунктов · 8 готово / 1 в работе / 31 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** SAKURA-MARROW · Проверка согласованного GLB. PET EVOLUTION опубликована. FAST AUTO QA дорабатывается в существующем тестовом контуре.
+**Сейчас:** MATCH EXPERIENCE + RECALL · Проверка существующего старта матча и точек интеграции. Сакура опубликована. Новые боевые механики пока не выпущены.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -19,42 +19,45 @@
 - Следом за текущей оптимизацией — Minion Fix & Pet Evolution · [PET-ABILITIES](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L74) — готово · Проверено и выполнено.
 - Следом за текущей оптимизацией — Minion Fix & Pet Evolution · [PET-AI](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L76) — готово · Проверено и выполнено.
 - Следом за текущей оптимизацией — Minion Fix & Pet Evolution · [PET-FX/QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L77) — готово · Проверено и выполнено.
-- Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot) · [SAKURA-MARROW-INTAKE](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L81) — в работе · Найден точный исходный GLB; начинается проверка файла и опубликованной модели.
-- Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot) · [SAKURA-MARROW-ADAPTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L82) — ожидает
-- Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot) · [SAKURA-MARROW-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L83) — ожидает
-- После SAKURA-MARROW · MATCH EXPERIENCE + RECALL · [MATCH EXPERIENCE](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L87) — ожидает
-- После SAKURA-MARROW · MATCH EXPERIENCE + RECALL · [RECALL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L88) — ожидает
-- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-1 — индивидуальный ИИ](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L92) — ожидает
-- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-2 — командный ИИ](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L93) — ожидает
-- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-3 — герой и питомец](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L94) — ожидает
-- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-4 — пять сложностей](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L95) — ожидает
-- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-5 — производительность и приёмка](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L96) — ожидает
-- После TACTICAL INTELLIGENCE · качество боя и прогресс · [COMBAT READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L101) — ожидает
-- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L102) — ожидает
-- После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L103) — ожидает
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L107) — ожидает
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L108) — ожидает
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L109) — ожидает
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-BOND](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L110) — ожидает
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-COLLECTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — ожидает
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-TACTICAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — ожидает
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L113) — ожидает
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-CAMPS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — ожидает
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-LORD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L119) — ожидает
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-MATCH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — ожидает
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-WORLD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L121) — ожидает
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L122) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [AUTO QA → общая приёмка Classic](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L129) — в работе · FAST AUTO QA расширяет существующий прогон с фиксированным шагом; не входит в публичную игру.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L131) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO PERSONALITY → существующие задачи движений героев](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO EVOLUTION → развитие героя внутри матча](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L133) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L134) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [DYNAMIC MAP EVENTS → LIVING BATTLEFIELD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L135) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L139) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L140) — ожидает
+- Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot) · [SAKURA-MARROW-INTAKE](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L81) — готово · Проверено и выполнено.
+- Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot) · [SAKURA-MARROW-ADAPTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L82) — готово · Проверено и выполнено.
+- Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot) · [SAKURA-MARROW-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L83) — готово · Проверено и выполнено.
+- После SAKURA-MARROW · MATCH EXPERIENCE + RECALL · [MATCH EXPERIENCE](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L89) — в работе · Аудит общего таймера, боевых действий и магазинного интерфейса до старта.
+- После SAKURA-MARROW · MATCH EXPERIENCE + RECALL · [RECALL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L90) — ожидает
+- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-1 — индивидуальный ИИ](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L94) — ожидает
+- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-2 — командный ИИ](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L95) — ожидает
+- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-3 — герой и питомец](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L96) — ожидает
+- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-4 — пять сложностей](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L97) — ожидает
+- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-5 — производительность и приёмка](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L98) — ожидает
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [COMBAT READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L103) — ожидает
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L104) — ожидает
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L105) — ожидает
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L109) — ожидает
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L110) — ожидает
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — ожидает
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-BOND](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — ожидает
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-COLLECTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L113) — ожидает
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-TACTICAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L114) — ожидает
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L115) — ожидает
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-CAMPS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — ожидает
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-LORD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L121) — ожидает
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-MATCH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L122) — ожидает
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-WORLD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L123) — ожидает
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DAY-NIGHT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L124) — ожидает
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DUEL-OF-HONOR](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L125) — ожидает
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L126) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [AUTO QA → общая приёмка Classic](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L133) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L135) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO PERSONALITY → существующие задачи движений героев](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L136) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO EVOLUTION → развитие героя внутри матча](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L137) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L138) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [DYNAMIC MAP EVENTS → LIVING BATTLEFIELD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L139) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L143) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L144) — ожидает
 
 ## История обновлений
 
+- Classic 172.5 (#128): двуручная глефа Сакуры, оптимизированный GLB и танец в лобби.
 - Classic 172.4 (#127): семь уровней питомца игрока, восемь индивидуальных умений.
 - 21 декабря · Classic 172.3 (#126): сова Лунь удалена; старый выбор переключается на Кицунэ.
 - 21 декабря · Classic 172.3 (#125): раздел «Обновления и разработка» в настройках лобби.
@@ -65,6 +68,7 @@
 
 ## Проверки
 
+- Classic 172.5: GitHub CI 6/6; бой 5×5, хват, урон, тайминги и 16 дорожек танца.
 - Удаление совы (#126): GitHub CI 6/6. Проверены список, сохранения и призыв в 3D-матче.
 - Опубликованный #125: GitHub CI 6/6, развёртывание подтверждено на Render.
 - Опубликованный #124: GitHub CI 6/6, проверка размера питомца в 3D.
@@ -73,5 +77,4 @@
 
 ## Блокеры и действия
 
-- Новая Сакура не публикуется до проверки движений и приёмки внешнего вида.
 - Разрушаемые мосты требуют визуального согласования. Онлайн пока только концепция.

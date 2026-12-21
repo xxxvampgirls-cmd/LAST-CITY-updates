@@ -349,3 +349,7 @@ Edge simulation, tests/classic-lanes.cjs, 50 ms ticks without graphics: over at 
 - Classic: an unresponsive optional legacy monster archive now times out without blocking the Babylon match. Normal download, HTTP range recovery and fresh-match retry still work. No combat or asset changes.
 
 - Classic: match replay preserves the selected tutorial mode and already accepted portrait play. Rewards and progress remain once per completed match.
+
+## Classic 172.5 · Сакура с двуручной глефой
+
+[Публичная игра](https://last-city-arena.onrender.com/?v=marrow1725) · [PR #128](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/pull/128) · commit `343fa8f6bf3e8307d06f2e6d9d860ce87a054874` · Render `dep-dckepuegekts7393m7jg`. GitHub CI 6/6. Мобильный GLB 2,93 МБ (2,35 МБ gzip), 22 кости, 20 клипов. Исходный экспорт сохранён без изменений, старый игровой ассет остаётся аварийным резервом. Локальные QA: двуручный хват, 39/126 урона, прежний тайминг 0,18 с и радиус коллизии 15; танец в лобби использует 16 костей. Декодеры загружаются с адреса игры. Размер и SHA-256 подтверждены на Render. Аппаратный FPS не измерялся. Право на использование меша и текстур подтвердил автор, атрибуция Marrow включена. Следующий этап: MATCH EXPERIENCE + RECALL.
