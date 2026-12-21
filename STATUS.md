@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 172.3 · Сова Лунь убрана из Classic (#126)
 
-**Обновлено:** 21.12.2026, 06:44 (Израиль)
+**Обновлено:** 21.12.2026, 06:59 (Израиль)
 
 **Очередь:** 5,3% закрытых пунктов · 2 готово / 3 в работе / 33 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** PET EVOLUTION · Личные умения готовы к общей приёмке. Проверены умения 8 из 8 активных питомцев. Боевая прокачка ещё не опубликована.
+**Сейчас:** PET EVOLUTION · Сравнение полных матчей 5×5. Проверены умения 8 из 8 активных питомцев. Боевая прокачка ещё не опубликована.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -18,7 +18,7 @@
 - Следом за текущей оптимизацией — Minion Fix & Pet Evolution · [PET-SCALE](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L72) — готово · Проверено и выполнено.
 - Следом за текущей оптимизацией — Minion Fix & Pet Evolution · [PET-ABILITIES](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L74) — в работе · Восемь активных питомцев прошли целевые проверки своих умений. Сова исключена из игры и пилота.
 - Следом за текущей оптимизацией — Minion Fix & Pet Evolution · [PET-AI](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L76) — в работе · Автовыбор цели и защита хозяина проверены в пилоте Кицунэ.
-- Следом за текущей оптимизацией — Minion Fix & Pet Evolution · [PET-FX/QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L77) — в работе · Проверены сенсорные кнопки, сценарии способностей и полный автоматический матч Кицунэ; общая проверка баланса и физических устройств впереди.
+- Следом за текущей оптимизацией — Minion Fix & Pet Evolution · [PET-FX/QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L77) — в работе · Пройдены целевые проверки с сенсорным управлением и тест разведки за препятствиями; идут сравнения полных матчей.
 - Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot) · [SAKURA-MARROW-INTAKE](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L81) — ожидает
 - Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot) · [SAKURA-MARROW-ADAPTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L82) — ожидает
 - Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot) · [SAKURA-MARROW-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L83) — ожидает
@@ -71,6 +71,7 @@
 - Тестовые Пончик и Умка: 14 модульных тестов и две 3D-сцены с сенсорными кнопками.
 - Пельмешек и Шустрик: проверены в браузерном 5×5 с сенсорной раскладкой; перехват одного удара и сбор монеты без повторной выплаты. 16 модульных тестов.
 - Оставшиеся питомцы: разведка без раскрытия другой команде, ограниченное лечение, удар Тигрицы после прыжка. 19 модульных проверок.
+- Тестовая разведка: противник сразу скрывается за препятствием. Проверено в 3D-матче с сенсорной раскладкой, модульные тесты 20/20.
 - 60/120 FPS на физических устройствах не подтверждены.
 
 ## Блокеры и действия
