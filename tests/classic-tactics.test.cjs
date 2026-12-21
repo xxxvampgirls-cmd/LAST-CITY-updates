@@ -1,5 +1,5 @@
 const {test}=require('node:test'),a=require('node:assert/strict');
-const api=require('../arena/classic-bot-siege-defense.js');
+const api=require('./classic-bot-siege-defense.js');
 const hero=(i,x,team=0)=>({kind:'hero',i,team,x,y:0,hp:100,max:100,spec:{range:130}});
 const you=hero(0,10),h1=hero(1,230),h2=hero(2,250),h3=hero(3,280),h4=hero(4,320),enemy=hero(0,375,1);
 const base={x:0,y:0,hp:1000,max:1000,kind:'base',team:0};
@@ -61,4 +61,11 @@ test('an open base under visible pressure has priority over a tower',()=>{
  const r=api.pressureResponse({...c,protected:()=>false},4);
  a.equal(r.target,base);a.equal(r.heroes.length,2);
  a.equal(api.pressureResponse({...c,protected:()=>false,busy:()=>true},4),null);
+});
+
+test('training can execute a Lord call as a safe pair, never send a single bot',()=>{
+ const c=tactics();a.ok(c.issue('lord',50,0,0));
+ a.equal(c.read(ctx({now:51})),null);
+ a.equal(c.read(ctx({now:52,heroes:[you,h1,enemy]})),null);
+ a.deepEqual(c.read(ctx({now:52})).heroes.map(h=>h.i),[4,3]);
 });
