@@ -67,6 +67,46 @@
   }
   return {update,get current(){return reservation;},get escort(){return escort;},reset(){reservation=tracked=escort=escortSiege=null;scanAt=escortScan=0;}};
  }
- const api=Object.freeze({create,PROFILE,ESCORT});
+ const DIFFICULTIES=Object.freeze([
+  {lag:1.6,maxBots:1},{lag:1.15,maxBots:2},{lag:.8,maxBots:3},{lag:.5,maxBots:3},{lag:.28,maxBots:4}
+ ].map(Object.freeze));
+ const TYPES=new Set(['rally','retreat','lord','defend','attack']);
+ function createOrders(){
+  let order=null;
+  function issue(type,now,team,level=2){
+   if(!TYPES.has(type)||!Number.isFinite(now)||(team!==0&&team!==1)||!DIFFICULTIES[level]||
+     (order&&now-order.at<.65))return false;
+   order={type,at:now,team,level};return true;
+  }
+  function read(c){
+   if(!order||order.team!==c.team)return null;
+   const {type,at,level,team}=order,profile=DIFFICULTIES[level];
+   if(c.now<at+profile.lag||c.now>=at+12)return null;
+   const foe=z=>alive(z)&&z.kind==='hero'&&z.team===1-team&&c.visible(z);
+   const danger=c.base?.hp>0&&c.heroes.some(z=>foe(z)&&d(z,c.base)<290);
+   if(danger&&type!=='defend'&&type!=='retreat')return null;
+   let target;
+   if(type==='rally')target=alive(c.player)?c.player:null;
+   if(type==='retreat')target=alive(c.base)?c.base:null;
+   if(type==='lord')target=alive(c.lord)&&c.lord.kind==='lord'?c.lord:null;
+   if(type==='attack')target=alive(c.focus)&&c.focus.team===1-team&&c.visible(c.focus)&&
+     !c.protected(c.focus)?c.focus:null;
+   if(type==='defend'){
+    const threats=c.heroes.filter(foe);
+    let best=Infinity;
+    for(const t of c.towers)if(alive(t)&&t.team===team)
+      for(const h of threats){const dist=d(h,t);if(dist<235&&dist<best){best=dist;target=t;}}
+    if(danger)target=c.base;
+   }
+   if(!target)return null;
+   const heroes=c.heroes.filter(h=>h.kind==='hero'&&h.team===team&&h!==c.player&&alive(h)&&
+     !h.aiHeal&&!c.busy(h)&&(type==='retreat'||h.hp>=h.max*.52)&&d(h,target)<(type==='retreat'?1800:770))
+     .sort((a,b)=>d(a,target)-d(b,target)||a.i-b.i).slice(0,profile.maxBots);
+   if(!heroes.length||type==='lord'&&heroes.length<2)return null;
+   return {type,target,heroes};
+  }
+  return {issue,read,reset(){order=null}};
+ }
+ const api=Object.freeze({create,PROFILE,ESCORT,createOrders,DIFFICULTIES});
  if(typeof module==='object'&&module.exports)module.exports=api;else root.ClassicBotSiegeDefense=api;
 })(globalThis);
