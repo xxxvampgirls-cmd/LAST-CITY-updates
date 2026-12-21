@@ -194,6 +194,13 @@ const calmChoices=[
  ['Idle_Shield_Loop','Idle_Talking_Loop'],['Pistol_Idle_Loop','Idle_FoldArms_Loop'],
  ['Spell_Simple_Idle_Loop','Idle_Lantern_Loop']
 ];
+const channelPoses=[
+ ['Idle_Loop'],['Sword_Idle','Sword_Block'],['Idle_Shield_Loop','Shield_Block'],
+ ['Rifle_Idle_Loop','Yes'],['Spell_Simple_Idle_Loop','Cast_Long'],
+ ['Idle_Battle_Loop','Yes'],['Sword_Idle_Loop','Crouch_Idle_Loop'],
+ ['Idle_Shield_Loop','Crouch_Idle_Loop'],['Pistol_Idle_Loop','Pistol_Aim_Loop'],
+ ['Spell_Simple_Idle_Loop','Yes'],
+];
 export function playCast(u,h,t,height){
  const p=profiles[h.id];
  if(!p)return;
@@ -216,6 +223,8 @@ export function playCast(u,h,t,height){
     DodgeLeft:'Dodge_Left',DodgeRight:'Dodge_Right',DodgeBackward:'Dodge_Left'})[h.motion];
  const map=u.groupByName??=new Map(u.a.animationGroups.map(x=>[x.name,x]));
  const forced=typeof h.devClip==='string'?map.get(presentationClip(h.id,devName(h,p))):null;
+ const channel=Number.isFinite(h.recall)&&!h.dead&&!h.spawn
+   ?(channelPoses[h.id]?.map(name=>map.get(name)).find(Boolean)||map.get(p.idle)):null;
  const context=h.personality,variant=strikeVariation(h.id,h.sequence);
  const alternate=strike&&Number.isFinite(h.visualContact)&&extraStrikes[h.id]?.[variant];
  const alternateClip=alternate&&presentationClip(h.id,alternate);
@@ -242,12 +251,12 @@ export function playCast(u,h,t,height){
   (h.id===8?'Slide_Start':null):null;
  const petBeat=!h.dead&&!h.spawn&&!moving&&!command&&!strike&&!h.cast&&!h.hit&&!h.dash&&!celebrate&&
   context?.intent==='pet'&&[3,4,7].includes(h.id)&&((relaxed+h.id*.31)%8)<1.12;
- const g=forced||(special&&map.get(special))||(petBeat&&map.get('Yes'))||map.get(clip)||map.get(p.idle);
+ const g=forced||channel||(special&&map.get(special))||(petBeat&&map.get('Yes'))||map.get(clip)||map.get(p.idle);
  if(!g)return;
  const strikeAction=strike&&!h.dead&&!h.spawn&&!h.cast&&g.name===strikeClip;
  const specialMove=!!special&&g.name===special,idleGesture=petBeat&&g.name==='Yes';
  const loop=forced?(h.devClipLoop??g.name.endsWith('_Loop')):(celebrate||!specialMove&&!idleGesture&&!command&&!airSwing&&!h.dead&&!h.spawn&&!h.cast&&!strike&&!h.hit);
- const serial=forced?(h.devClipSerial??h.devClip):
+ const serial=forced?(h.devClipSerial??h.devClip):channel?'recall':
   h.dead?'death':h.spawn?'spawn':command?`move:${h.motionId??h.motion}`:
   h.cast?'cast':strike?`strike:${h.sequence}`:h.hit?'hit':airSwing?'air-swing':specialMove?'dash':idleGesture?'pet-yes':'neutral';
  const restarted=u.active!==g||u.loop!==loop||u.serial!==serial||u.forced!==!!forced;
@@ -258,7 +267,7 @@ export function playCast(u,h,t,height){
   u.fade=u.previous?0:1;u.began=t;u.sampled=null;
  }
  const gaitClip=locomotion.test(g.name);
- const travel=moving&&loop&&!h.dash&&!forced&&!celebrate&&gaitClip;
+ const travel=moving&&loop&&!h.dash&&!forced&&!channel&&!celebrate&&gaitClip;
  const step=dt/(p.duty>.02?.155:.115);
  u.mix=clamp01((u.mix||0)+(travel?step:-step));
  const old=u.runWeight??0;
@@ -299,7 +308,7 @@ export function playCast(u,h,t,height){
    :strideMotion({dx,dz,angle:forward});
  }
  const personal=u.personalityLayer??={mode:'off',phase:0,weight:0,variant:0};
- const mode=forced||h.dead||h.spawn||h.dash||h.hit||celebrate?'off':(strike||h.cast||airSwing||/^Attack[0-9]|SpinAttack/.test(h.motion||''))?'attack':travel?'walk':'idle';
+ const mode=forced||channel||h.dead||h.spawn||h.dash||h.hit||celebrate?'off':(strike||h.cast||airSwing||/^Attack[0-9]|SpinAttack/.test(h.motion||''))?'attack':travel?'walk':'idle';
  personal.mode=mode;personal.intent=context?.intent;
  personal.phase=mode==='attack'?contactPhase:mode==='walk'?(u.phase||0):relaxed;
  personal.weight=mode==='walk'?u.mix:mode==='idle'?['alert','guard'].includes(context?.intent)?.64:
@@ -310,7 +319,7 @@ export function playCast(u,h,t,height){
   if(!loop||h.dash||d>=45||!u.mix||forced)rig.anchors=null;
   rig.groundedStrike=!forced&&!h.dead&&!h.dash&&!h.spawn&&(strike||airSwing||/^Attack[0-9]/.test(h.motion||'')||h.id===1&&/^(SpinAttack|Block)$/.test(h.motion||''))&&h.motion!=='JumpAttack';
   rig.slashing=h.id===1&&(forced?/Attack|Sword_|GroundPound/.test(g.name):!h.dead&&(strike||h.cast||/^Attack|SpinAttack|JumpAttack/.test(h.motion||'')));
-  rig.gait=loop&&!h.dash&&!forced&&!celebrate?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
+  rig.gait=loop&&!h.dash&&!forced&&!channel&&!celebrate?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
     height,x:h.x,z:h.y,angle:forward,travel,direction:u.direction,duty:p.duty,personalityId:h.id}:null;
  }
  if(u.previous){
@@ -486,3 +495,4 @@ function equipNinja(B,scene,m,sk,H,rig){
  });
  m.onDisposeObservable.addOnce(()=>scene.onBeforeRenderObservable.remove(obs));
 }
+
