@@ -997,6 +997,16 @@ function bot(h,dt){
  const escort=escortRes?.hero===h&&escortRes.siege===lordSiege&&alive(lordSiege)?lordSiege:null;
  const reassigned=(h.siegeDuty??null)!==duty||(h.escortedSiege??null)!==escort;
  h.siegeDuty=duty;h.escortedSiege=escort;
+ // An acknowledged retreat overrides an offensive plan, not healing or Lord duties.
+ const retreatOrder=tacticsEnabled()&&!duty&&!escort&&h.team===side&&
+   tacticOrder?.type==='retreat'&&tacticOrder.heroes.includes(h)&&tacticOrder;
+ if(retreatOrder){
+  if(h.aiPlan?.order!==retreatOrder.target){
+   const hold=tacticHoldPoint(h,retreatOrder);
+   if(hold)h.aiPlan={type:'retreat',target:hold,order:retreatOrder.target};
+  }
+  if(h.aiPlan?.order===retreatOrder.target){navigate(h,h.aiPlan.target,115*dt);return}
+ }else if(h.aiPlan?.order){h.aiPlan=null}
  if(!h.aiPlan||time>=h.aiNext||reassigned){h.aiNext=time+(tacticsEnabled()?[.43,.33,.24,.19,.14][tacticLevel]:.24)+h.i*.035;let choices=[],add=(type,target,score)=>{if(target)choices.push({type,target,score})};
  let foes=heroes.filter(z=>z.team!==h.team&&alive(z)&&D(h,z)<230&&(!hidden(z)||D(h,z)<70)),friends=heroes.filter(z=>z!==h&&z.team===h.team&&alive(z)&&D(h,z)<230);
  let role=h.spec.role,jungle=role==='Убийца',ranged=['Маг','Стрелок'].includes(role);

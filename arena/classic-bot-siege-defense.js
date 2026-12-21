@@ -100,8 +100,8 @@
    }
    if(!target)return null;
    const heroes=c.heroes.filter(h=>h.kind==='hero'&&h.team===team&&h!==c.player&&alive(h)&&
-     !h.aiHeal&&!c.busy(h)&&(type==='retreat'||h.hp>=h.max*.52)&&d(h,target)<(type==='retreat'?1800:770))
-     .sort((a,b)=>d(a,target)-d(b,target)||a.i-b.i).slice(0,type==='lord'?Math.max(2,profile.maxBots):profile.maxBots);
+     !h.aiHeal&&!c.busy(h)&&(type==='retreat'||h.hp>=h.max*.52)&&(type==='retreat'||d(h,target)<770))
+     .sort((a,b)=>(type==='retreat'?d(b,target)-d(a,target):d(a,target)-d(b,target))||a.i-b.i).slice(0,type==='lord'?Math.max(2,profile.maxBots):profile.maxBots);
    if(!heroes.length||type==='lord'&&heroes.length<2)return null;
    return {type,target,heroes};
   }
