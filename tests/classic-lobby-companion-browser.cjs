@@ -22,7 +22,7 @@ const server=http.createServer((req,res)=>{
     return fs.existsSync(f)?r.fulfill({path:f,contentType:'text/javascript'}):r.abort();
    });
    // Start with one non-default species scoped to hero 0, and no completed tutorial.
-   await page.addInitScript(()=>localStorage.setItem('last-city-profile-v03',JSON.stringify({hero:0,map:1,companions:{0:'cat'}})));
+   await page.addInitScript(()=>localStorage.setItem('last-city-profile-v03',JSON.stringify({hero:0,map:1,companions:{0:'cat',1:'owl'},pets:{1:4},coins:777})));
    await page.goto(base+'/?quality=low',{waitUntil:'domcontentloaded'});
    const shortcut=page.locator('.lc-v2-character .lc-v2-companion');
    assert.equal(await shortcut.count(),1,'existing lobby has no direct equipped companion shortcut at the hero');
@@ -49,22 +49,25 @@ const server=http.createServer((req,res)=>{
    await shortcut.tap();
    assert.match(await page.locator('.lc-companion-picker h2').innerText(),/Сакура/);
    assert.equal(await page.locator('[data-companion=cat]').getAttribute('aria-pressed'),'true');
-   await page.locator('[data-companion=owl]').tap();
+   assert.equal(await page.locator('button[data-companion]').count(),8);
+   assert.equal(await page.locator('[data-companion=owl]').count(),0);
+   assert.deepEqual(await page.evaluate(()=>[companionFor(1).id,profile.pets[1],profile.coins]),['fox',4,777]);
+   await page.locator('[data-companion=panda]').tap();
    const during=await page.evaluate(()=>quietAudio.menuTime());
    await page.locator('.lc-companion-picker [data-page=home]').tap();
-   await goodPreview('owl');
+   await goodPreview('panda');
    const after=await track();
-   assert.match(await shortcut.innerText(),/Лунь/);
+   assert.match(await shortcut.innerText(),/Пончик/);
    assert.ok(before.audio<=during&&during<=after.audio,'menu song was reset across pet picker');
    assert.deepEqual([before.hero,before.map,after.hero,after.map],[0,1,0,1]);
    const expected=((after.poseClock-.389)/(60/109.20))%8;
    assert.ok(Math.abs(after.beat-expected)<1e-8&&Math.abs(after.audio-after.poseClock)<1,'dance should follow the same live media clock after return');
-   assert.equal(await page.evaluate(()=>profile.companions[0]),'owl');
+   assert.equal(await page.evaluate(()=>profile.companions[0]),'panda');
    await fullBox(shortcut);await fullBox(homePlay);
    assert.equal(await homePlay.evaluate(b=>{const r=b.getBoundingClientRect();return b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}),true);
    assert.deepEqual(errors,[]);
    if(process.env.SHORTCUT_SHOTS)await page.screenshot({path:process.env.SHORTCUT_SHOTS+'/companion-home-'+width+'.jpg',quality:90});
-   console.log({width,height,before,during,after,companion:'owl'});
+   console.log({width,height,before,during,after,companion:'panda'});
    await page.close();
   }
  }finally{await browser.close();server.close()}
