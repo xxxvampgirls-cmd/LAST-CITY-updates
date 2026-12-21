@@ -37,16 +37,17 @@ const server=http.createServer((req,res)=>{
   ]);
   assert.deepEqual(modelRequests.map(u=>path.basename(u)),[selectedFile],'the gallery only loads the animal just selected');
   assert.equal(await page.getAttribute(selectPet,'aria-pressed'),'true');
-  await click(page.locator('.lc-pet-hero [data-hero="0"]'));
-  await Promise.all([
-    page.waitForRequest(r=>r.url().endsWith('/owl.glb')),
-    click(page.locator('[data-companion="owl"]'))
-  ]);
-  assert.deepEqual([...new Set(modelRequests.map(u=>path.basename(u)))],[selectedFile,'owl.glb'],'owl downloads only after its explicit selection');
-  assert.equal(await page.getAttribute('[data-companion="owl"]','aria-pressed'),'true');
+  assert.equal(await page.locator('button[data-companion="owl"]').count(),0);
+  await page.evaluate(()=>{
+   const key='last-city-profile-v03',profile=JSON.parse(localStorage.getItem(key));
+   profile.companions={...profile.companions,0:'owl'};
+   localStorage.setItem(key,JSON.stringify(profile));
+  });
   await page.reload({waitUntil:'domcontentloaded'});
   await open();
-  assert.equal(await page.getAttribute('[data-companion="owl"]','aria-pressed'),'true');
+  await click(page.locator('.lc-pet-hero [data-hero="0"]'));
+  assert.equal(await page.getAttribute('button[data-companion="fox"]','aria-pressed'),'true');
+  assert.equal(await page.locator('button[data-companion="owl"]').count(),0);
   await click(page.locator('.lc-pet-hero [data-hero="1"]'));
   assert.equal(await page.getAttribute(selectPet,'aria-pressed'),'true');
   await page.waitForFunction(()=>[...document.querySelectorAll('.lc-pet-choices img')].every(x=>x.complete&&x.naturalWidth));
@@ -54,7 +55,7 @@ const server=http.createServer((req,res)=>{
    const b=x.getBoundingClientRect();return {ok:x.complete&&x.naturalWidth>0,bounds:b.right,ratio:b.width/b.height};
   }));
   assert.ok(choices.every(x=>x.ok&&x.bounds<=(config?390:1280)&&x.ratio>1.15),JSON.stringify(choices));
-  assert.deepEqual([...new Set(modelRequests.map(u=>path.basename(u)))].sort(),[selectedFile,'owl.glb'].sort(),'only explicitly selected new species load before battle');
+  assert.deepEqual([...new Set(modelRequests.map(u=>path.basename(u)))].sort(),[selectedFile],'only explicitly selected new species load before battle');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('last-city-profile-v03')).companions),{'0':'owl','1':selectedSpecies});
   if(process.env.COMPANION_QA)await page.screenshot({path:process.env.COMPANION_QA+'-lobby.jpg',quality:89});
   await click(page.locator('.lc-companion-picker [data-page="home"]'));
@@ -103,13 +104,13 @@ const server=http.createServer((req,res)=>{
   if(process.env.COMPANION_QA)await page.screenshot({path:process.env.COMPANION_QA+'-summon.jpg',quality:92});
   assert.deepEqual(await frame.jsonValue(),{native:[selectedSpecies],legacy:[],singleton:false},'the chosen native summon must not overlap with the old model');
   await page.evaluate(()=>devSwitchHero(0,true));
-  await visible(0,'owl');
-  assert.equal(await page.evaluate(()=>classicFoxParty.foxes[0].species),'owl');
-  if(process.env.COMPANION_QA)await page.screenshot({path:process.env.COMPANION_QA+'-owl-match.jpg',quality:89});
+  await visible(0,'fox');
+  assert.equal(await page.evaluate(()=>classicFoxParty.foxes[0].species),'fox');
+  if(process.env.COMPANION_QA)await page.screenshot({path:process.env.COMPANION_QA+'-legacy-selection-match.jpg',quality:89});
   const match=await page.evaluate(()=>({heroes:heroes.length,rigs:modernRenderer.info().riggedHeroes,pets:modernRenderer.info().partyFoxStats}));
   assert.equal(match.heroes,10);assert.equal(match.rigs,10);
   assert.ok(match.pets.pool<=10);
-  assert.deepEqual([...new Set(modelRequests.map(u=>path.basename(u)))].sort(),[selectedFile,'owl.glb'].sort());
+  assert.deepEqual([...new Set(modelRequests.map(u=>path.basename(u)))].sort(),[selectedFile]);
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({test:'Classic selectable companion real match',touch:config,...match}));
  }finally{await browser.close();server.close();}
