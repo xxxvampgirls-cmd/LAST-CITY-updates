@@ -1006,6 +1006,12 @@ function bot(h,dt){
  for(let z of es){if(!alive(z)||D(h,z)>420||towerProtected(z)||(z.kind==='hero'&&hidden(z)&&D(h,z)>70&&!botPetVisible(h,botPetFor(h),z)))continue;
  // Keep firing from the current position rather than chasing a defender behind cover.
  if(holdingKeep&&z.kind==='hero'&&!lineClear(h,z))continue;
+ // Rotate off repeated shots erased by the fountain, not a new or dangerous defender.
+ const probe=h.fountainProbe;
+ if(tacticsEnabled()&&h!==player&&z.kind==='hero'&&probe?.target===z&&time-probe.at>=2.4&&
+    D(z,keep)<115&&D(h,z)>basicAttackRange(z,h)+12&&z.hp>=probe.hp-z.max*.04&&
+    z.hp>h.spec.atk*.7+h.lv*2&&!towerProtected(keep)&&
+    !friends.some(a=>a.aiPlan?.target===z&&D(a,z)<=a.spec.range*.82&&lineClear(a,z)))continue;
  let d=D(h,z),score=42-d*.085;if(z.kind==='hero')score+=20+(1-z.hp/z.max)*25+(friends.length-foes.length)*9;if(z.kind==='tower')score+=friends.length*5-foes.length*12;if(hp<.5&&z.kind==='hero')score-=25;
  // Sakura tanks hold a reachable close threat instead of chasing a finisher target.
  if(mode==='classic'&&idx===0&&h!==player&&role==='Танк'&&hp>=.5&&
@@ -1036,6 +1042,14 @@ function bot(h,dt){
  choices.sort((a,b)=>b.score-a.score);h.aiPlan=choices[0];
  }
  let plan=h.aiPlan;if(!plan)return;let q=plan.type==='fight'?plan.target:null;
+ if(tacticsEnabled()&&h!==player){
+  const keep=bases[1-h.team];
+  if(alive(q)&&q.kind==='hero'&&D(h,keep)<420&&D(q,keep)<115&&!towerProtected(keep)&&
+     D(h,q)<=h.spec.range*.82&&lineClear(h,q)){
+   if(h.fountainProbe?.target!==q||q.hp<h.fountainProbe.hp-q.max*.04)h.fountainProbe={target:q,at:time,hp:q.hp};
+  }else if(h.fountainProbe&&(!alive(h.fountainProbe.target)||D(h.fountainProbe.target,keep)>=115||
+    D(h,keep)>=420||time-h.fountainProbe.at>6))h.fountainProbe=null;
+ }
  if(plan.type==='gold'){if(loot.includes(plan.target))navigate(h,plan.target,125*dt);else h.aiPlan=null;return}
  if(plan.duty==='escort-siege'){
   if(!escort){h.aiPlan=null;return}
