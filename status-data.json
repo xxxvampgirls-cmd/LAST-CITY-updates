@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-21T16:10:32.420Z",
+  "updatedAt": "2026-12-21T17:06:18+00:00",
   "release": {
     "version": "172.7",
-    "label": "Возврат на базу (#130) · Cloudflare Pages",
-    "commit": "9a121865742b34ca0ef3a7c1bd189385f3f4570a"
+    "label": "Исправление шлейфа миньонов в Саду сакуры (#132) · Cloudflare Pages",
+    "commit": "fbe46ee493d530bafb7c2db776ef04030d2c972c"
   },
   "current": {
-    "title": "MINION-FLOOR-BADGE",
-    "stage": "Убрать шлейф миньонов в Саду сакуры.",
-    "progress": "Убирается только напольный значок позади миньона. Цвет команд и настоящие тени сохранены в кандидате; выпуск ожидает проверок."
+    "title": "TACTICAL-1",
+    "stage": "Индивидуальный ИИ на карте «Сад сакуры».",
+    "progress": "Проверка подхода к открытой базе вместе с союзными миньонами; кандидат ещё не опубликован."
   },
   "estimate": null,
   "tasks": [
@@ -23,8 +23,8 @@
     {
       "title": "MINION-FLOOR-BADGE",
       "group": "Следом за текущей оптимизацией — Minion Fix & Pet Evolution",
-      "state": "active",
-      "progress": "Убирается только напольный значок позади миньона. Цвет команд и настоящие тени сохранены в кандидате; выпуск ожидает проверок.",
+      "state": "done",
+      "progress": "Проверено и выполнено.",
       "line": 71
     },
     {
@@ -32,283 +32,284 @@
       "group": "Следом за текущей оптимизацией — Minion Fix & Pet Evolution",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 75
+      "line": 76
     },
     {
       "title": "PET-ABILITIES",
       "group": "Следом за текущей оптимизацией — Minion Fix & Pet Evolution",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 77
+      "line": 78
     },
     {
       "title": "PET-AI",
       "group": "Следом за текущей оптимизацией — Minion Fix & Pet Evolution",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 79
+      "line": 80
     },
     {
       "title": "PET-FX/QA",
       "group": "Следом за текущей оптимизацией — Minion Fix & Pet Evolution",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 80
+      "line": 81
     },
     {
       "title": "SAKURA-MARROW-INTAKE",
       "group": "Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 84
+      "line": 85
     },
     {
       "title": "SAKURA-MARROW-ADAPTER",
       "group": "Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 85
+      "line": 86
     },
     {
       "title": "SAKURA-MARROW-QA",
       "group": "Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 86
+      "line": 87
     },
     {
       "title": "MATCH EXPERIENCE",
       "group": "После SAKURA-MARROW · MATCH EXPERIENCE + RECALL",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 92
+      "line": 93
     },
     {
       "title": "RECALL",
       "group": "После SAKURA-MARROW · MATCH EXPERIENCE + RECALL",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 93
+      "line": 94
     },
     {
       "title": "TACTICAL-1 — индивидуальный ИИ",
       "group": "После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
-      "state": "waiting",
-      "progress": "",
-      "line": 98
+      "state": "active",
+      "progress": "Продолжается проверка осады в Саду сакуры. Другие карты без изменений.",
+      "line": 99
     },
     {
       "title": "TACTICAL-2 — командный ИИ",
       "group": "После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
       "state": "waiting",
       "progress": "",
-      "line": 99
+      "line": 100
     },
     {
       "title": "TACTICAL-3 — герой и питомец",
       "group": "После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
       "state": "waiting",
       "progress": "",
-      "line": 100
+      "line": 101
     },
     {
       "title": "TACTICAL-4 — пять сложностей",
       "group": "После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
       "state": "waiting",
       "progress": "",
-      "line": 101
+      "line": 102
     },
     {
       "title": "TACTICAL-5 — производительность и приёмка",
       "group": "После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
       "state": "waiting",
       "progress": "",
-      "line": 102
+      "line": 103
     },
     {
       "title": "COMBAT READABILITY",
       "group": "После TACTICAL INTELLIGENCE · качество боя и прогресс",
       "state": "waiting",
       "progress": "",
-      "line": 107
+      "line": 108
     },
     {
       "title": "HERO STRATEGY",
       "group": "После TACTICAL INTELLIGENCE · качество боя и прогресс",
       "state": "waiting",
       "progress": "",
-      "line": 108
+      "line": 109
     },
     {
       "title": "LONG-TERM PROGRESSION",
       "group": "После TACTICAL INTELLIGENCE · качество боя и прогресс",
       "state": "waiting",
       "progress": "",
-      "line": 109
+      "line": 110
     },
     {
       "title": "LIVING-PETS-FOX",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "waiting",
       "progress": "",
-      "line": 113
+      "line": 114
     },
     {
       "title": "LIVING-PETS-ROSTER",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "waiting",
       "progress": "",
-      "line": 114
+      "line": 115
     },
     {
       "title": "LIVING-PETS-EMOTIONS",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "waiting",
       "progress": "",
-      "line": 115
+      "line": 116
     },
     {
       "title": "LIVING-PETS-BOND",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "waiting",
       "progress": "",
-      "line": 116
+      "line": 117
     },
     {
       "title": "LIVING-PETS-COLLECTION",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "waiting",
       "progress": "",
-      "line": 117
+      "line": 118
     },
     {
       "title": "LIVING-PETS-TACTICAL",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "waiting",
       "progress": "",
-      "line": 118
+      "line": 119
     },
     {
       "title": "LIVING-PETS-QA",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "waiting",
       "progress": "",
-      "line": 119
+      "line": 120
     },
     {
       "title": "BATTLEFIELD-CAMPS",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
       "state": "waiting",
       "progress": "",
-      "line": 124
+      "line": 125
     },
     {
       "title": "BATTLEFIELD-LORD",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
       "state": "waiting",
       "progress": "",
-      "line": 125
+      "line": 126
     },
     {
       "title": "BATTLEFIELD-MATCH",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
       "state": "waiting",
       "progress": "",
-      "line": 126
+      "line": 127
     },
     {
       "title": "BATTLEFIELD-WORLD",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
       "state": "waiting",
       "progress": "",
-      "line": 127
+      "line": 128
     },
     {
       "title": "BATTLEFIELD-DAY-NIGHT",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
       "state": "waiting",
       "progress": "",
-      "line": 128
+      "line": 129
     },
     {
       "title": "BATTLEFIELD-DUEL-OF-HONOR",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
       "state": "waiting",
       "progress": "",
-      "line": 129
+      "line": 130
     },
     {
       "title": "BATTLEFIELD-QA",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
       "state": "waiting",
       "progress": "",
-      "line": 130
+      "line": 131
     },
     {
       "title": "AUTO QA → общая приёмка Classic",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 137
+      "line": 138
     },
     {
       "title": "PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 139
+      "line": 140
     },
     {
       "title": "HERO PERSONALITY → существующие задачи движений героев",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 140
+      "line": 141
     },
     {
       "title": "HERO EVOLUTION → развитие героя внутри матча",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 141
+      "line": 142
     },
     {
       "title": "COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 142
+      "line": 143
     },
     {
       "title": "DYNAMIC MAP EVENTS → LIVING BATTLEFIELD",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 143
+      "line": 144
     },
     {
       "title": "LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 147
+      "line": 148
     },
     {
       "title": "SMART REPLAY → после устойчивого журнала событий AUTO QA",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 148
+      "line": 149
     },
     {
       "title": "FINAL04-INTEGRATION",
       "group": "Интеграция готового комплекта Codex · Classic",
       "state": "waiting",
       "progress": "",
-      "line": 154
+      "line": 155
     }
   ],
   "history": [
+    "Classic 172.7 (#132): убраны лишние метки миньонов в Саду сакуры, без отключения теней.",
     "Classic 172.7 (#130): возврат на базу с питомцем; основной хостинг Cloudflare Pages.",
     "Classic 172.6 (#129): 10 секунд подготовки и симметричный выход первой волны.",
     "Classic 172.5 (#128): двуручная глефа Сакуры, оптимизированный GLB и танец в лобби.",
@@ -321,6 +322,7 @@
     "20 декабря · Classic 172.2: навигация и сенсорная камера."
   ],
   "tests": [
+    "Classic 172.7 (#132): CI 6/6, точные HTML и JS с Cloudflare, Babylon Chromium 844×390: нет меток обеих команд; четыре контактные тени, десять 3D-героев.",
     "TACTICAL-1: парные автоматические матчи на пяти картах, кандидат 5/5 до разрушения базы. На двух картах обнаружено существенное замедление темпа. Аппаратный FPS не измерялся.",
     "TACTICAL-1: в тестовой ветке 10/10 сценариев для танков и 16/16 для стрелков и магов. Парные матчи на «Химере» и в Саду сакуры завершились победой.",
     "TACTICAL-1, тестовая сборка: 8/8 сценариев открытой базы и парный автоматический 5×5 до победы. Эксперимент с увеличенной дистанцией атаки отложен после матча без победителя.",
