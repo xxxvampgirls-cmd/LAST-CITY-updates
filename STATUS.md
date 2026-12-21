@@ -4,19 +4,19 @@
 
 **Опубликовано:** Classic 172.3 · Раздел «Обновления и разработка» (#125)
 
-**Обновлено:** 21.12.2026, 05:07 (Израиль)
+**Обновлено:** 21.12.2026, 05:59 (Израиль)
 
 **Очередь:** 5,3% закрытых пунктов · 2 готово / 3 в работе / 33 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** PET EVOLUTION · Подключение существующих питомцев и общее тестирование. Проверено 3 из 9 моделей. Боевой пилот не опубликован.
+**Сейчас:** PET EVOLUTION · Подключение существующих питомцев и общее тестирование. Пять из девяти существующих питомцев проверены в тестовой сборке; боевой пилот не опубликован.
 
 **Оценка времени:** нет подтверждённой оценки
 
 ## Очередь задач
 
-- Следом за текущей оптимизацией — Minion Fix & Pet Evolution · [MINION-SHADOW](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L68) — готово · Проверено и опубликовано.
-- Следом за текущей оптимизацией — Minion Fix & Pet Evolution · [PET-SCALE](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L72) — готово · Проверено и опубликовано.
-- Следом за текущей оптимизацией — Minion Fix & Pet Evolution · [PET-ABILITIES](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L74) — в работе · 3 из 9 существующих моделей прошли игровые проверки: Кицунэ, Пончик и Умка.
+- Следом за текущей оптимизацией — Minion Fix & Pet Evolution · [MINION-SHADOW](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L68) — готово · Проверено и выполнено.
+- Следом за текущей оптимизацией — Minion Fix & Pet Evolution · [PET-SCALE](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L72) — готово · Проверено и выполнено.
+- Следом за текущей оптимизацией — Minion Fix & Pet Evolution · [PET-ABILITIES](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L74) — в работе · Тестовые профили: Кицунэ, Пончик, Умка, Пельмешек и Шустрик; четыре ещё не подключены.
 - Следом за текущей оптимизацией — Minion Fix & Pet Evolution · [PET-AI](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L76) — в работе · Автовыбор цели и защита хозяина проверены в пилоте Кицунэ.
 - Следом за текущей оптимизацией — Minion Fix & Pet Evolution · [PET-FX/QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L77) — в работе · Проверены касания, эффекты и полный автоматический матч Кицунэ; баланс, остальные питомцы и физические устройства впереди.
 - Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot) · [SAKURA-MARROW-INTAKE](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L81) — ожидает
@@ -67,6 +67,7 @@
 - Опубликованный #124: GitHub CI 6/6, проверка размера питомца в 3D.
 - Тестовый Кицунэ: полный автоматический 5×5, одна выдача монет, чистый перезапуск.
 - Тестовые Пончик и Умка: 14 модульных тестов и две 3D-сцены с сенсорными кнопками.
+- Пельмешек и Шустрик: проверены в браузерном 5×5 с сенсорной раскладкой; перехват одного удара и сбор монеты без повторной выплаты. 16 модульных тестов.
 - 60/120 FPS на физических устройствах не подтверждены.
 
 ## Блокеры и действия
