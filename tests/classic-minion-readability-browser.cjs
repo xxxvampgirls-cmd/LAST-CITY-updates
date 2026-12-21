@@ -73,8 +73,8 @@ const srv=http.createServer((req,res)=>{
   assert.deepEqual(on.clash,off.clash);
   assert.deepEqual(on.render.draws,off.render.draws);
   assert.deepEqual(on.render.instances,off.render.instances);
-  for(const [i,badge] of [6,8].entries()){
-   assert.equal(on.render.triangles[i]-off.render.triangles[i],on.render.instances[i]*badge);
-  }
+  // Sakura keeps team paint without adding detached floor geometry.
+  assert.deepEqual(on.render.triangles,off.render.triangles);
+  assert.deepEqual(on.render.vertices,off.render.vertices);
  }finally{srv.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

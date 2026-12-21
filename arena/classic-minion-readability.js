@@ -39,7 +39,7 @@
   return Object.freeze(data);
  });
  const mark=team=>badges[team===1?1:0];
- function appendPose(out,data,team,enabled=true){
+ function appendPose(out,data,team,enabled=true,showBadge=enabled){
   let sole=Infinity;
   for(let i=2;i<data.length;i+=6)sole=Math.min(sole,data[i]);
   const tint=oldTones[team===1?1:0],color=[0,0,0];
@@ -49,7 +49,7 @@
    else {color[0]=clamp(r*tint[0]);color[1]=clamp(g*tint[1]);color[2]=clamp(b*tint[2]);}
    out.push(data[i]*27,data[i+1]*27,(data[i+2]-sole)*27,color[0],color[1],color[2]);
   }
-  if(enabled)out.push(...mark(team));
+  if(showBadge)out.push(...mark(team));
   return out;
  }
  return Object.freeze({paint,mark,appendPose});
