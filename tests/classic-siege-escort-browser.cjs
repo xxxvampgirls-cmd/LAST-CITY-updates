@@ -28,6 +28,8 @@ const server=http.createServer((req,res)=>{
     for(const h of heroes.filter(h=>h.team!==team)){h.hp=0;h.resp=Infinity;}
 
     const lord=bosses[0],path=paths[1],dir=team?-1:1,span=pathlen(path);
+    // This fixture starts mid-match; fast-forward the real opening without wall-clock waits.
+    for(let i=0;i<601&&typeof kickoffActive==='function'&&kickoffActive();i++)update(1/60);
     time=lord.resp-.05;update(.06);hit(player,lord,lord.hp+10);
     nextWave=Infinity;minions=minions.filter(m=>m===lordSiege);
     const siege=lordSiege,mids=heroes.filter(h=>h.team===team&&h.lane===1&&h!==player),flanks=heroes.filter(h=>h.team===team&&h.lane!==1&&h!==player);

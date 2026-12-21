@@ -27,6 +27,8 @@ const server=http.createServer((req,res)=>{
     const mid=towers.find(t=>t.team===team&&t.lane===1&&t.rank===2);
     const midF=closestF(mid,paths[1]),lord=bosses[0],enemy=heroes.find(h=>h.team!==team);
     let hasDuty=()=>typeof currentLordDefender==='function'?currentLordDefender(team):null;
+    // This fixture starts mid-match; fast-forward the real opening without wall-clock waits.
+    for(let i=0;i<601&&typeof kickoffActive==='function'&&kickoffActive();i++)update(1/60);
     time=lord.resp-.05;update(.06);
     hit(enemy,lord,lord.hp+10);
     const siege=lordSiege, start={hp:siege.hp,resp:Math.round(lord.resp-time),captures:lordCaptures[enemy.team]};

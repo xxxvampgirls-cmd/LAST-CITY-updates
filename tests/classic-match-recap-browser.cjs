@@ -28,6 +28,8 @@ const server=http.createServer((req,res)=>{
     const ally=heroes.find(h=>h.team===side),enemy=heroes.find(h=>h.team!==side);
     const winner=win?ally:enemy,loser=win?enemy:ally,home=bases[loser.team],coins=profile.coins,eggs=profile.eggs;
     const lord=bosses.find(b=>b.kind==='lord');
+    // Jump to the recap scenario only after simulating the actual pre-match phase.
+    for(let i=0;i<601&&typeof kickoffActive==='function'&&kickoffActive();i++)update(1/60);
     time=lord.resp-.06;update(.07);
     if(challenge){
      if(win)hit(ally,lord,lord.hp+100);
