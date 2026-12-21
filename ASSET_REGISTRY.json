@@ -238,10 +238,24 @@
         "Puddle jump 2",
         "Cartoon spell cast"
       ],
-      "status": "structure_verified_by_ChatGPT; Blender_clip_review_reported_by_Codex; awaiting_Studio_and_Classic_QA; queued_after_minions_and_pets",
+      "status": "source_retained_unchanged_offline; approved_in_game_derivative_only",
       "credit": "Rigged and animated with Marrow by bxzex (marrowrig.com)",
-      "license": "Confirm applicable Marrow terms before integration; do not distribute as separate animation/asset pack.",
-      "notes": "Do not repeat geometry optimization or rigging. No Idle/Death/Respawn clips. Some clips have significant Hips translation; adapter/root motion and game QA required. Not production approved."
+      "license": "Project owner confirmed ownership of source mesh and textures; Marrow game-use terms apply to animations. Do not redistribute the source or individual animations.",
+      "notes": "Exact source retained unchanged. Separate mobile in-game derivative listed below."
+    },
+    {
+      "id": "sakura-marrow-classic-mobile",
+      "kind": "in_game_glb",
+      "location": "arena/classic-heroes/sakura-marrow-mobile.glb.gz",
+      "bytes": 2349354,
+      "uncompressedBytes": 2934132,
+      "sha256": "af3adc6bba979a25e4ad4df36fb6e58bed96ef2c00fd4fa5249fbdd30288855b",
+      "triangles": 64037,
+      "joints": 22,
+      "animations": 20,
+      "credit": "Rigged and animated with Marrow by bxzex (marrowrig.com)",
+      "license": "Original Classic weapon; source mesh and textures authorized by their owner for this game; incorporated Marrow rig and animations credited, no standalone asset distribution.",
+      "status": "verified_in_classic_release_candidate_172_5"
     }
   ]
 }

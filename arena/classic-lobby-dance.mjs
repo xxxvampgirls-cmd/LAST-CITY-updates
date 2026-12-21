@@ -68,6 +68,10 @@ const native={
  hips:'pelvis',spine:'spine',chest:'chest',head:'head',
  shoulderl:'shoulder-1',shoulderr:'shoulder1',forearml:'elbow-1',forearmr:'elbow1',
  handl:'hand-1',handr:'hand1',hipl:'hip-1',hipr:'hip1',shinl:'knee-1',shinr:'knee1',footl:'foot-1',footr:'foot1',
+ // Sakura's native Marrow rig. Upper arms animate, not the clavicle pivots.
+ leftupperarm:'shoulder-1',rightupperarm:'shoulder1',leftlowerarm:'elbow-1',rightlowerarm:'elbow1',
+ lefthand:'hand-1',righthand:'hand1',leftupperleg:'hip-1',rightupperleg:'hip1',
+ leftlowerleg:'knee-1',rightlowerleg:'knee1',leftfoot:'foot-1',rightfoot:'foot1',
 };
 export function createDance(B,skeletons,id){
  const Q=B.Quaternion,poses=profileFor(id), tracks=[];
