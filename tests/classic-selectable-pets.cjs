@@ -5,9 +5,9 @@ try{species=require('../arena/classic-companion-species.js')}catch(error){if(err
 const {create}=require('../arena/classic-fox-party.js');
 test('fox remains the default, with independent validated equipment per hero',()=>{
  assert.ok(species,'Classic does not yet support species selection');
- const a=species.equip(null,1,'cat'),b=species.equip(a,7,'owl'),stored=JSON.parse(JSON.stringify(b));
+ const a=species.equip(null,1,'cat'),b=species.equip(a,7,'polar'),stored=JSON.parse(JSON.stringify(b));
  assert.equal(species.selected(stored,1).id,'cat');
- assert.equal(species.selected(stored,7).id,'owl');
+ assert.equal(species.selected(stored,7).id,'polar');
  assert.equal(species.selected(stored,0).id,'fox');
  assert.equal(species.selected({1:'__proto__'},1).id,'fox');
  assert.equal(species.equip(stored,12,'owl'),stored);
@@ -27,4 +27,15 @@ test('a springy cat sniffs more, while a watchful owl perches and scans',()=>{
  assert.ok(owl.has('scan')&&owl.has('sit')&&!owl.has('play-bow'),'owl must perch and survey');
  assert.equal(species.clip('owl',{speed:100}),'fly');
  assert.equal(species.clip('cat',{speed:100}),'run');
+});
+
+test('Classic retires the owl, preserving fallback and independent choices on old saves',()=>{
+ const saved={0:'owl',1:'cat',2:'polosatik'};
+ assert.equal(species.entries.length,8);
+ assert.ok(!species.entries.some(x=>x.id==='owl'));
+ assert.equal(species.selected(saved,0).id,'fox');
+ assert.equal(species.selected(saved,1).id,'cat');
+ assert.equal(species.equip(saved,0,'owl'),saved);
+ assert.deepEqual(species.equip(saved,0,'polar'),{0:'polar',1:'cat',2:'polosatik'});
+ assert.equal(saved[0],'owl');
 });
