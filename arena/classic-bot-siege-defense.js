@@ -107,6 +107,31 @@
   }
   return {issue,read,reset(){order=null}};
  }
- const api=Object.freeze({create,PROFILE,ESCORT,createOrders,DIFFICULTIES});
+ // Counter a visible push rather than inspecting the opponent's command or hidden plans.
+ function pressureResponse(c,level=2){
+  if(!DIFFICULTIES[level])return null;
+  const foes=c.heroes.filter(h=>h.kind==='hero'&&h.team===1-c.team&&alive(h)&&c.visible(h));
+  if(foes.length<2)return null;
+  const threat=(q,range)=>foes.filter(h=>d(q,h)<range);
+  let target=alive(c.base)&&!c.protected(c.base)&&threat(c.base,275).length>=2?c.base:null;
+  if(!target){
+   let best=Infinity;
+   for(const t of c.towers)if(t.team===c.team&&alive(t)&&!c.protected(t)){
+    const enemies=threat(t,200);
+    if(enemies.length<2)continue;
+    const nearest=Math.min(...enemies.map(h=>d(h,t)));
+    if(nearest<best){best=nearest;target=t;}
+   }
+  }
+  if(!target)return null;
+  const rolePriority=h=>h.spec?.role==='Танк'?55:
+    ['Стрелок','Маг'].includes(h.spec?.role)?30:0;
+  const heroes=c.heroes.filter(h=>h.kind==='hero'&&h.team===c.team&&h!==c.player&&alive(h)&&
+    !h.aiHeal&&h.hp>=h.max*.55&&!c.busy(h)&&d(h,target)<(target===c.base?550:425))
+    .sort((a,b)=>(d(a,target)-rolePriority(a))-(d(b,target)-rolePriority(b))||a.i-b.i)
+    .slice(0,target===c.base&&level>=3?2:1);
+  return heroes.length?{type:'counter',target,heroes}:null;
+ }
+ const api=Object.freeze({create,PROFILE,ESCORT,createOrders,DIFFICULTIES,pressureResponse});
  if(typeof module==='object'&&module.exports)module.exports=api;else root.ClassicBotSiegeDefense=api;
 })(globalThis);
