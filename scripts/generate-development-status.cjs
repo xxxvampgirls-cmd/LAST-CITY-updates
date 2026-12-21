@@ -1,5 +1,5 @@
 // Usage: node generate-status.cjs TASK_QUEUE.md PROGRESS.md verified-facts.json output-directory
-// verified-facts.json is an allowlisted public snapshot of facts checked against GitHub/Render.
+// verified-facts.json is an allowlisted public snapshot of facts checked against GitHub and live Cloudflare Pages.
 const fs=require('node:fs'),path=require('node:path');
 const clean=x=>String(x??'').replace(/[\r\n<>]/g,' ').trim();
 function make(queue,progress,facts){
@@ -19,7 +19,7 @@ function markdown(d){
  const latest=f.format(new Date(d.updatedAt));
  const pct=d.tasks.length?(100*buckets.done/d.tasks.length).toLocaleString('ru',{maximumFractionDigits:1})+'%':'нет данных';
  const lines=(title,v)=>'\n## '+title+'\n\n'+v.map(x=>'- '+x).join('\n')+'\n';
- return '# LAST CITY Classic · статус разработки\n\n[Играть](https://last-city-arena.onrender.com/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)\n\n'+
+ return '# LAST CITY Classic · статус разработки\n\n[Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)\n\n'+
  '**Опубликовано:** Classic '+d.release.version+' · '+d.release.label+'\n\n**Обновлено:** '+latest+' (Израиль)\n\n'+
  '**Очередь:** '+pct+' закрытых пунктов · '+buckets.done+' готово / '+buckets.active+' в работе / '+buckets.waiting+' ждут. Это не оценка готовности всей игры.\n\n'+
  '**Сейчас:** '+d.current.title+' · '+d.current.stage+' '+d.current.progress+'\n\n**Оценка времени:** '+(d.estimate??'нет подтверждённой оценки')+'\n'+
