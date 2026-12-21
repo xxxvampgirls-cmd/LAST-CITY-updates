@@ -1,0 +1,303 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-21T02:51:22.948Z",
+  "release": {
+    "version": "172.3",
+    "label": "Исправление размера питомцев (#124)",
+    "commit": "b55fd9e8aa1880597f0c05df2048314f8ae339d4"
+  },
+  "current": {
+    "title": "PET EVOLUTION",
+    "stage": "Подключение существующих питомцев и общее тестирование.",
+    "progress": "Проверено 3 из 9 моделей. Боевой пилот не опубликован."
+  },
+  "estimate": null,
+  "tasks": [
+    {
+      "title": "MINION-SHADOW",
+      "group": "Следом за текущей оптимизацией — Minion Fix & Pet Evolution",
+      "state": "done",
+      "progress": "Проверено и опубликовано.",
+      "line": 68
+    },
+    {
+      "title": "PET-SCALE",
+      "group": "Следом за текущей оптимизацией — Minion Fix & Pet Evolution",
+      "state": "done",
+      "progress": "Проверено и опубликовано.",
+      "line": 72
+    },
+    {
+      "title": "PET-ABILITIES",
+      "group": "Следом за текущей оптимизацией — Minion Fix & Pet Evolution",
+      "state": "active",
+      "progress": "3 из 9 существующих моделей прошли игровые проверки: Кицунэ, Пончик и Умка.",
+      "line": 74
+    },
+    {
+      "title": "PET-AI",
+      "group": "Следом за текущей оптимизацией — Minion Fix & Pet Evolution",
+      "state": "active",
+      "progress": "Автовыбор цели и защита хозяина проверены в пилоте Кицунэ.",
+      "line": 76
+    },
+    {
+      "title": "PET-FX/QA",
+      "group": "Следом за текущей оптимизацией — Minion Fix & Pet Evolution",
+      "state": "active",
+      "progress": "Проверены касания, эффекты и полный автоматический матч Кицунэ; баланс, остальные питомцы и физические устройства впереди.",
+      "line": 77
+    },
+    {
+      "title": "SAKURA-MARROW-INTAKE",
+      "group": "Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot)",
+      "state": "waiting",
+      "progress": "",
+      "line": 81
+    },
+    {
+      "title": "SAKURA-MARROW-ADAPTER",
+      "group": "Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot)",
+      "state": "waiting",
+      "progress": "",
+      "line": 82
+    },
+    {
+      "title": "SAKURA-MARROW-QA",
+      "group": "Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot)",
+      "state": "waiting",
+      "progress": "",
+      "line": 83
+    },
+    {
+      "title": "MATCH EXPERIENCE",
+      "group": "После SAKURA-MARROW · MATCH EXPERIENCE + RECALL",
+      "state": "waiting",
+      "progress": "",
+      "line": 87
+    },
+    {
+      "title": "RECALL",
+      "group": "После SAKURA-MARROW · MATCH EXPERIENCE + RECALL",
+      "state": "waiting",
+      "progress": "",
+      "line": 88
+    },
+    {
+      "title": "TACTICAL-1 — индивидуальный ИИ",
+      "group": "После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
+      "state": "waiting",
+      "progress": "",
+      "line": 92
+    },
+    {
+      "title": "TACTICAL-2 — командный ИИ",
+      "group": "После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
+      "state": "waiting",
+      "progress": "",
+      "line": 93
+    },
+    {
+      "title": "TACTICAL-3 — герой и питомец",
+      "group": "После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
+      "state": "waiting",
+      "progress": "",
+      "line": 94
+    },
+    {
+      "title": "TACTICAL-4 — пять сложностей",
+      "group": "После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
+      "state": "waiting",
+      "progress": "",
+      "line": 95
+    },
+    {
+      "title": "TACTICAL-5 — производительность и приёмка",
+      "group": "После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
+      "state": "waiting",
+      "progress": "",
+      "line": 96
+    },
+    {
+      "title": "COMBAT READABILITY",
+      "group": "После TACTICAL INTELLIGENCE · качество боя и прогресс",
+      "state": "waiting",
+      "progress": "",
+      "line": 101
+    },
+    {
+      "title": "HERO STRATEGY",
+      "group": "После TACTICAL INTELLIGENCE · качество боя и прогресс",
+      "state": "waiting",
+      "progress": "",
+      "line": 102
+    },
+    {
+      "title": "LONG-TERM PROGRESSION",
+      "group": "После TACTICAL INTELLIGENCE · качество боя и прогресс",
+      "state": "waiting",
+      "progress": "",
+      "line": 103
+    },
+    {
+      "title": "LIVING-PETS-FOX",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "waiting",
+      "progress": "",
+      "line": 107
+    },
+    {
+      "title": "LIVING-PETS-ROSTER",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "waiting",
+      "progress": "",
+      "line": 108
+    },
+    {
+      "title": "LIVING-PETS-EMOTIONS",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "waiting",
+      "progress": "",
+      "line": 109
+    },
+    {
+      "title": "LIVING-PETS-BOND",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "waiting",
+      "progress": "",
+      "line": 110
+    },
+    {
+      "title": "LIVING-PETS-COLLECTION",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "waiting",
+      "progress": "",
+      "line": 111
+    },
+    {
+      "title": "LIVING-PETS-TACTICAL",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "waiting",
+      "progress": "",
+      "line": 112
+    },
+    {
+      "title": "LIVING-PETS-QA",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "waiting",
+      "progress": "",
+      "line": 113
+    },
+    {
+      "title": "BATTLEFIELD-CAMPS",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "waiting",
+      "progress": "",
+      "line": 118
+    },
+    {
+      "title": "BATTLEFIELD-LORD",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "waiting",
+      "progress": "",
+      "line": 119
+    },
+    {
+      "title": "BATTLEFIELD-MATCH",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "waiting",
+      "progress": "",
+      "line": 120
+    },
+    {
+      "title": "BATTLEFIELD-WORLD",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "waiting",
+      "progress": "",
+      "line": 121
+    },
+    {
+      "title": "BATTLEFIELD-QA",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "waiting",
+      "progress": "",
+      "line": 122
+    },
+    {
+      "title": "AUTO QA → общая приёмка Classic",
+      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
+      "state": "waiting",
+      "progress": "",
+      "line": 129
+    },
+    {
+      "title": "PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA",
+      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
+      "state": "waiting",
+      "progress": "",
+      "line": 130
+    },
+    {
+      "title": "HERO PERSONALITY → существующие задачи движений героев",
+      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
+      "state": "waiting",
+      "progress": "",
+      "line": 131
+    },
+    {
+      "title": "HERO EVOLUTION → развитие героя внутри матча",
+      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
+      "state": "waiting",
+      "progress": "",
+      "line": 132
+    },
+    {
+      "title": "COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION",
+      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
+      "state": "waiting",
+      "progress": "",
+      "line": 133
+    },
+    {
+      "title": "DYNAMIC MAP EVENTS → LIVING BATTLEFIELD",
+      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
+      "state": "waiting",
+      "progress": "",
+      "line": 134
+    },
+    {
+      "title": "LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции",
+      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
+      "state": "waiting",
+      "progress": "",
+      "line": 138
+    },
+    {
+      "title": "SMART REPLAY → после устойчивого журнала событий AUTO QA",
+      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
+      "state": "waiting",
+      "progress": "",
+      "line": 139
+    }
+  ],
+  "history": [
+    "20 декабря · Classic 172.3 (#124): размер прокачанных питомцев исправлен.",
+    "20 декабря · Classic 172.3 (#123): восстановлен контакт теней миньонов на мостах.",
+    "20 декабря · Classic 172.3: оптимизация теней и вызовов отрисовки.",
+    "20 декабря · Classic 172.2: навигация и сенсорная камера."
+  ],
+  "tests": [
+    "Опубликованный #124: GitHub CI 6/6, проверка размера питомца в 3D.",
+    "Тестовый Кицунэ: полный автоматический 5×5, одна выдача монет, чистый перезапуск.",
+    "Тестовые Пончик и Умка: 14 модульных тестов и две 3D-сцены с сенсорными кнопками.",
+    "60/120 FPS на физических устройствах не подтверждены."
+  ],
+  "blockers": [
+    "Для PET EVOLUTION действий от владельца сейчас не требуется. До выпуска: остальные профили, баланс и мобильная приёмка.",
+    "Разрушаемые мосты требуют последующего визуального согласования. Онлайн остаётся только концепцией."
+  ],
+  "sources": {
+    "queueBlob": "9e83ea3cea07e7732a32c6d86d5d57adeb36f603",
+    "progressBlob": "ce62d21e652a1a2ee60e0e6477cd95ecb193344f"
+  }
+}
