@@ -1,5 +1,5 @@
 const {test}=require('node:test'),a=require('node:assert/strict');
-const api=require('./classic-bot-siege-defense.js');
+const api=require('../arena/classic-bot-siege-defense.js');
 const hero=(i,x,team=0)=>({kind:'hero',i,team,x,y:0,hp:100,max:100,spec:{range:130}});
 const you=hero(0,10),h1=hero(1,230),h2=hero(2,250),h3=hero(3,280),h4=hero(4,320),enemy=hero(0,375,1);
 const base={x:0,y:0,hp:1000,max:1000,kind:'base',team:0};
@@ -68,4 +68,24 @@ test('training can execute a Lord call as a safe pair, never send a single bot',
  a.equal(c.read(ctx({now:51})),null);
  a.equal(c.read(ctx({now:52,heroes:[you,h1,enemy]})),null);
  a.deepEqual(c.read(ctx({now:52})).heroes.map(h=>h.i),[4,3]);
+});
+
+test('bot pet damage waits for contact and cancels when the target leaves',()=>{
+ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+ const html=fs.readFileSync(path.join(__dirname,'../arena/index.html'),'utf8');
+ const start=html.indexOf('function stepBotPet('),end=html.indexOf('function stepPartyFox(',start);
+ a.ok(start>=0&&end>start);
+ for(const team of [0,1]) {
+  const q={kind:'minion',hp:72,team:1-team,x:32,y:0};
+  const owner={team,hp:100,max:100,lv:1,x:0,y:0,aiPlan:{type:'fight',target:q}};
+  const pet={visible:true,x:0,y:0};
+  const context=vm.createContext({time:0,ClassicPetBattleProgress:{level:()=>2},D:(x,y)=>Math.hypot(x.x-y.x,x.y-y.y),
+   alive:o=>o?.hp>0,recallEngine:{progress:()=>null},lineClear:()=>true,hit:(h,z,n)=>{z.hp-=n},ray:()=>{}});
+  const step=vm.runInContext('('+html.slice(start,end).trim()+')',context);
+  step(owner,pet);a.equal(q.hp,72);
+  context.time=.2;step(owner,pet);a.equal(q.hp,72);
+  context.time=.35;step(owner,pet);a.equal(q.hp,47);
+  context.time=2;step(owner,pet);q.x=110;
+  context.time=2.35;step(owner,pet);a.equal(q.hp,47);
+ }
 });

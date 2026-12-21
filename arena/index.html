@@ -538,15 +538,29 @@ function botPetVisible(h,p,z){
  return !hidden(z)||D(h,z)<70||ClassicPetBattleProgress.sees(h,p,z,time,h.team,lineClear);
 }
 function stepBotPet(h,p){
- if(!p||!alive(h)||!p.visible||p.ownerAlive===false)return;
+ if(!p)return;
+ if(!alive(h)||!p.visible||p.ownerAlive===false){p.botBite=null;p.attackUntil=0;return;}
  p.summoned=true;h.petBattleLevel=ClassicPetBattleProgress.level(h);
+ const tier=h.petBattleLevel,z=h.aiPlan?.type==='fight'?h.aiPlan.target:null,nearOwner=D(h,p)<=110;
+ const visible=z=>botPetVisible(h,p,z);
+ const active=!h.aiHeal&&h.hp>=h.max*.35&&nearOwner&&recallEngine.progress(h,time)===null&&!(h.petStunUntil>time);
+ const legal=(q,reach)=>active&&alive(q)&&D(h,q)<100&&D(p,q)<reach&&lineClear(p,q)&&
+  ((q.kind==='hero'&&q.team===1-h.team&&tier>=4&&visible(q))||(q.kind==='minion'&&q.team===1-h.team&&tier>=2)||
+   (q.kind==='camp'&&q.team===2&&tier>=3));
+ if(p.botBite){
+  const bite=p.botBite;
+  if(bite.target!==z||!legal(z,49)){p.botBite=null;p.attackUntil=0;return;}
+  if(time<bite.at)return;
+  p.botBite=null;
+  if(z.kind==='hero'){
+   if(ClassicPetBattleProgress.slow(h,p,z,time))ray(p,z,'#8debf5',3);
+  }else{hit(h,z,22+h.lv*3,p);ray(p,z,'#ffca77',3);}
+  return;
+ }
  if(p.botThink>time)return;
  p.botThink=time+.20+h.i*.012;
- const tier=h.petBattleLevel, z=h.aiPlan?.type==='fight'?h.aiPlan.target:null;
- const nearOwner=D(h,p)<=110;
  if(tier>=6)ClassicPetBattleProgress.scan(h,p,heroes,time,hidden,lineClear);
- if(h.aiHeal||h.hp<h.max*.35||!nearOwner)return;
- const visible=z=>botPetVisible(h,p,z);
+ if(!active)return;
  const trace=(a,b)=>lineClear(a,b)&&(h.companionSpecies!=='tigritsa'||direct(a,b,12));
  if(p.pounceTarget){
   const impact=ClassicPetBattleProgress.pounce(h,p,time,visible,trace);
@@ -559,14 +573,8 @@ function stepBotPet(h,p){
    ClassicPetBattleProgress.status(result.profile,victim,time);ray(p,victim,result.profile.color,4);
   }
  }
- if(tier<2||!alive(z)||D(h,z)>=100||D(p,z)>=49||!lineClear(p,z))return;
- if(z.kind==='hero'&&tier>=4&&visible(z)&&ClassicPetBattleProgress.slow(h,p,z,time)){
-  ray(p,z,'#8debf5',3);return;
- }
- if(!(p.biteAt>time)&&((z.kind==='minion'&&z.team===1-h.team)||
-    (z.kind==='camp'&&z.team===2&&tier>=3))){
-  p.biteAt=time+1.35; p.attackUntil=time+.63;
-  hit(h,z,22+h.lv*3,p);ray(p,z,'#ffca77',3);
+ if(!(p.biteAt>time)&&!p.pounceTarget&&legal(z,37)&&!(z.kind==='hero'&&p.slowReadyAt>time)){
+  p.biteAt=time+1.35;p.attackUntil=time+.63;p.botBite={target:z,at:time+.34};
  }
 }
 function stepPartyFox(dt,outcome=null){
@@ -1623,7 +1631,7 @@ function renderModern3D(){
  if(partyFoxOn)for(const f of classicFoxParty.foxes){
   const owner=heroes[f.ownerId];
   if(!f.visible||!owner||owner===player&&pet.summoned&&!devFoxClip||!nearScreen(f)||owner.team!==side&&!visibleTarget(owner))continue;
-  f.lead=owner===player;f.variant=owner.team*5+owner.i;f.testClip=f.lead?devFoxClip:null;visiblePartyFoxes.push(f);
+  f.lead=owner===player;f.variant=owner.team*5+owner.i;f.testClip=f.lead?devFoxClip:null;f.attack=!f.lead&&tacticsEnabled()&&f.attackUntil>time;visiblePartyFoxes.push(f);
  }
  // Gather both lists with one visibility check; preserve effect order and the 48 newest combat events.
  const combatFx=[],effects=[];
