@@ -31,6 +31,19 @@ const server=http.createServer((req,res)=>{
    await shop.waitFor();
    assert.equal(await shop.getAttribute('aria-labelledby'),'classicShopTitle');
    assert.match(await shop.innerText(),/Золото матча/);
+   if(await page.evaluate(()=>typeof kickoffActive==='function'&&kickoffActive())){
+    const pendingGold=await page.evaluate(()=>player.gold);
+    const choice=shop.locator('[data-buy="0"]');
+    await choice.click();
+    assert.equal(await choice.getAttribute('aria-pressed'),'true');
+    assert.deepEqual(await page.evaluate(()=>[player.gold,inventory.length,time]),[pendingGold,0,0]);
+    await page.evaluate(()=>{
+     for(let i=0;i<601&&kickoffActive();i++)update(1/60);
+     syncShop();
+    });
+    assert.equal(await page.locator('#classicKickoff').isVisible(),false);
+    await close.focus();
+   }
    assert.match(await shop.innerText(),/Не хватает 120/);
    assert.equal(await close.evaluate(e=>e===document.activeElement),true);
    if(process.env.SHOP_SHOTS)await page.screenshot({path:process.env.SHOP_SHOTS+"/shop-"+width+".jpg",type:"jpeg",quality:76});
