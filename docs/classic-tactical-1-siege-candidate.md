@@ -9,3 +9,7 @@
 ## Close threats: tanks
 
 Both healthy tanks now prioritize an immediate visible threat in mutual attack range over chasing a farther weakened hero. Assassins and fighters retain their target rules. No range, damage, health, cooldown or movement stats changed. Ten role/side cases in rendered Chromium 844×390 passed. Paired fixed-step 5×5 on Chimera Factory, seed 242, reached red victory in both builds (1458.93 s before this change, 597.13 s after); no standard legality flags. These durations are observations from one condition, not a performance or balance generalization.
+
+## Ranged target choice
+
+In Classic field combat, archers and mages prefer a legal basic shot to a farther speculative pursuit. Reach and cooldown are unchanged; defended targets behind rock receive no bonus and exposed-base or reserved siege roles keep their rules. Rendered Chromium 844×390, ten rigs, 16/16 four-role cases: single legal shot, both available, cooldown, obstruction. Cached headless fixed-tick paired Sakura Garden map 0, seed 244, both completed as blue wins: 1718.35 s versus 1789.03 s, with no standard legality flags. No hardware FPS or across-seed balance claim.
