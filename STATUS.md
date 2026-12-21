@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-arena.onrender.com/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 172.5 · Новая Сакура с двуручной глефой (#128)
+**Опубликовано:** Classic 172.6 · Честное вступление в Саду сакуры (#129)
 
-**Обновлено:** 21.12.2026, 11:10 (Израиль)
+**Обновлено:** 21.12.2026, 11:53 (Израиль)
 
-**Очередь:** 20% закрытых пунктов · 8 готово / 1 в работе / 31 ждут. Это не оценка готовности всей игры.
+**Очередь:** 22,5% закрытых пунктов · 9 готово / 1 в работе / 30 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** MATCH EXPERIENCE + RECALL · Проверка существующего старта матча и точек интеграции. Сакура опубликована. Новые боевые механики пока не выпущены.
+**Сейчас:** RECALL · Проверки релизной сборки шестисекундного возврата. Старт матча уже опубликован. Возврат проверен локально и ещё не опубликован.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -22,8 +22,8 @@
 - Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot) · [SAKURA-MARROW-INTAKE](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L81) — готово · Проверено и выполнено.
 - Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot) · [SAKURA-MARROW-ADAPTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L82) — готово · Проверено и выполнено.
 - Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot) · [SAKURA-MARROW-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L83) — готово · Проверено и выполнено.
-- После SAKURA-MARROW · MATCH EXPERIENCE + RECALL · [MATCH EXPERIENCE](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L89) — в работе · Аудит общего таймера, боевых действий и магазинного интерфейса до старта.
-- После SAKURA-MARROW · MATCH EXPERIENCE + RECALL · [RECALL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L90) — ожидает
+- После SAKURA-MARROW · MATCH EXPERIENCE + RECALL · [MATCH EXPERIENCE](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L89) — готово · Проверено и выполнено.
+- После SAKURA-MARROW · MATCH EXPERIENCE + RECALL · [RECALL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L90) — в работе · Есть проверенный кандидат с отменой, переносом спутника и лечением.
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-1 — индивидуальный ИИ](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L94) — ожидает
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-2 — командный ИИ](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L95) — ожидает
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-3 — герой и питомец](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L96) — ожидает
@@ -57,6 +57,7 @@
 
 ## История обновлений
 
+- Classic 172.6 (#129): 10 секунд подготовки и симметричный выход первой волны.
 - Classic 172.5 (#128): двуручная глефа Сакуры, оптимизированный GLB и танец в лобби.
 - Classic 172.4 (#127): семь уровней питомца игрока, восемь индивидуальных умений.
 - 21 декабря · Classic 172.3 (#126): сова Лунь удалена; старый выбор переключается на Кицунэ.
@@ -68,6 +69,7 @@
 
 ## Проверки
 
+- Classic 172.6: GitHub CI 6/6, проверенный выпуск 5×5 в 844×390 и обе стороны в кандидате.
 - Classic 172.5: GitHub CI 6/6; бой 5×5, хват, урон, тайминги и 16 дорожек танца.
 - Удаление совы (#126): GitHub CI 6/6. Проверены список, сохранения и призыв в 3D-матче.
 - Опубликованный #125: GitHub CI 6/6, развёртывание подтверждено на Render.
