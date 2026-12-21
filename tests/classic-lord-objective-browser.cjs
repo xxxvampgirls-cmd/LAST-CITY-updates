@@ -34,6 +34,8 @@ const server=http.createServer((req,res)=>{
    }
    await see('waiting',/Лорд через/);
    assert.match(await read(),/Осадная волна за захват/);
+   // Objective camera behavior is checked after the opening owns the camera.
+   await page.evaluate(()=>{for(let i=0;i<601&&typeof kickoffActive==='function'&&kickoffActive();i++)update(1/60);});
    const before=await stageGrab();
    if(touch)await goal.tap();else await goal.focus(),await page.keyboard.press('Enter');
    const focus=await stageGrab();

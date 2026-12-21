@@ -18,6 +18,7 @@ await p.addInitScript(()=>{localStorage.setItem('last-city-profile-v03',JSON.str
 await p.goto(url,{waitUntil:'domcontentloaded',timeout:60000});
 await p.locator('#skipIntro').tap({timeout:1600}).catch(()=>{});await p.locator('button.lc-v2-play').tap({timeout:30000});
 await p.waitForFunction(()=>!assetLoading&&active3D&&modernRenderer?.info().customHeroAssets===10,null,{timeout:90000});
+await p.evaluate(()=>{for(let i=0;i<601&&typeof kickoffActive==='function'&&kickoffActive();i++)update(1/60);});
 const idle=await p.evaluate(async()=>{
  devMotionSpeed=0;partyFoxOn=false;guide=null;const z=jungleList().find(x=>x.kind==='camp'&&x.name==='Рудный жук');reviveJungle(z);time+=5;inspectCreatureCamera(z,'side');const focusScale=Number(new URLSearchParams(location.search).get('focus')||1);cameraZoom=focusScale;cam.x=z.x;cam.y=z.y;
  window.afterOreFrame=async()=>{let n=modernRenderer.renderedFrames;await new Promise(r=>{const f=()=>modernRenderer.renderedFrames>=n+2?r():requestAnimationFrame(f);requestAnimationFrame(f)})};await window.afterOreFrame();return modernRenderer.monsterInfo(z);

@@ -27,6 +27,8 @@ const server=http.createServer((req,res)=>{
    const shop=page.locator('#shop');
    // Death stays authoritative even if the hero buys max HP before the scheduled respawn.
    const dead=await page.evaluate(()=>{
+    // Test buying after combat has started, not the planning window.
+    for(let i=0;i<601&&typeof kickoffActive==='function'&&kickoffActive();i++)update(1/60);
     player.hp=0;player.resp=time+4;player.gold=200;
     return {hp:player.hp,max:player.max,resp:player.resp,n:inventory.length,coins:profile.coins,atk:extraAtk};
    });
