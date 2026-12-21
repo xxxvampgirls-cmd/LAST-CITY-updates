@@ -54,7 +54,7 @@ jobs:
           node-version: 22
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - run: node --test tests/classic-kickoff.test.cjs
+      - run: node --test tests/classic-kickoff.test.cjs tests/classic-recall.test.cjs
       - run: node --test tests/classic-premium-mixer.cjs
       - run: node tests/classic-premium-browser.cjs
       - run: node --test tests/classic-lobby-maprail.cjs

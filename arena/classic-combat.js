@@ -11,6 +11,7 @@ function classicCommand(id){
   if(!cameraInputAllowed()||!alive(player)||player.spec.name!==window.classicLead||player.dashMotion?.end>time)return;
   const h=player;
   if(h.cd>time)return;
+  cancelRecall(h);
   if(id==='block'&&!(h.blockCD>time)){
     h.blockCD=time+5;h.shield=Math.max(h.shield||0,time+1);h.cd=time+1;motion(h,'Block',1);
   }else if(id==='dodge'&&!(h.dodgeCD>time)){
@@ -64,3 +65,4 @@ function updateStance(h,manual){
     h.drawn=false;motion(h,'SheatheSword',.9);h.guardUntil=0
   }
 }
+
