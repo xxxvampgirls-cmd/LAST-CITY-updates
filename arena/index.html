@@ -875,6 +875,15 @@ function botHealPoint(h,base){
  }
  return h.aiHealTarget=alternate;
 }
+const TOWER_ACQUIRE_RANGE=190;
+function botRiskyMeleeFinish(h,z,d,jungle){
+ const minionScreen=combatLists().m[h.team];
+ const edgeFinish=jungle&&h.hp>=h.max*.60&&d<=h.spec.range*.82&&!(z.shield>time)&&
+  z.hp<=h.spec.atk*.7+h.lv*2&&lineClear(h,z);
+ return towers.some(t=>t.team!==h.team&&alive(t)&&D(t,z)<TOWER_ACQUIRE_RANGE&&lineClear(t,z)&&
+  !(edgeFinish&&(D(t,h)>=TOWER_ACQUIRE_RANGE||!lineClear(t,h)))&&
+  !minionScreen.some(m=>alive(m)&&D(t,m)<TOWER_ACQUIRE_RANGE&&lineClear(t,m)));
+}
 function botTargetHidden(h,z){return z?.kind==='hero'&&hidden(z)&&D(h,z)>70}
 function bot(h,dt){
  if(recallEngine.progress(h,time)!==null||h.petStunUntil>time)return;
@@ -906,6 +915,7 @@ function bot(h,dt){
  let d=D(h,z),score=42-d*.085;if(z.kind==='hero')score+=20+(1-z.hp/z.max)*25+(friends.length-foes.length)*9;if(z.kind==='tower')score+=friends.length*5-foes.length*12;if(mode==='classic'&&role==='Танк'&&hp>=.5&&z.kind==='hero'&&d<=90&&d<=basicAttackRange(z,h)&&lineClear(h,z))score+=25;
   // Prefer a legal ranged shot to a speculative chase, without changing reach.
   if(mode==='classic'&&ranged&&!canHitKeep&&!duty&&!escort&&z.kind==='hero'&&d<=h.spec.range*.82&&lineClear(h,z))score+=23;
+  if(mode==='classic'&&(jungle||role==='Боец')&&!canHitKeep&&!duty&&!escort&&z.kind==='hero'&&z.hp<z.max*.4&&botRiskyMeleeFinish(h,z,d,jungle)&&foes.some(other=>{const reach=D(h,other);return other!==z&&reach<=h.spec.range*.82&&lineClear(h,other)&&!botRiskyMeleeFinish(h,other,reach,false)}))score-=36;
   if(hp<.5&&z.kind==='hero')score-=25;add('fight',z,score)}
  if(!pushKeep)for(let c of loot){let d=D(h,c);if(time-c.born>.55&&d<380)add('gold',c,67-d*.09-foes.length*19)}
  if(!pushKeep&&hp>.55)for(let z of camps){if(alive(z)&&D(h,z)<(jungle?850:350))add('fight',z,(jungle?75:45)-D(h,z)*.045-foes.length*18)}
@@ -1118,7 +1128,7 @@ stepPartyFox(dt);
 
 
 for(let u of minions){if(!alive(u))continue;let q=near(u,combatLists().legal[1-u.team],u.kind==='siege'?175:115,z=>lineClear(u,z)&&(z.kind!=='hero'||!hidden(z)||D(u,z)<55));if(q)attack(u,q,u.kind==='siege'?80:12);else{let path=paths[u.lane],ahead=along(path,clamp(u.f+(u.team?-.035:.035),0,1));navigate(u,ahead,u.speed*dt);let progress=closestF(u,path);u.f=u.team?Math.min(u.f,progress):Math.max(u.f,progress);if(D(u,nearestFree(ahead))<15)u.f=clamp(u.f+(u.team?-1:1)*.015,0,1)}}
-for(let z of towers){if(!alive(z))continue;let q=near(z,combatLists().m[1-z.team],190,u=>lineClear(z,u))||near(z,combatLists().h[1-z.team],190,h=>lineClear(z,h)&&(!hidden(h)||D(z,h)<70));if(q){const aim=Math.atan2(q.y-z.y,q.x-z.x);
+for(let z of towers){if(!alive(z))continue;let q=near(z,combatLists().m[1-z.team],TOWER_ACQUIRE_RANGE,u=>lineClear(z,u))||near(z,combatLists().h[1-z.team],TOWER_ACQUIRE_RANGE,h=>lineClear(z,h)&&(!hidden(h)||D(z,h)<70));if(q){const aim=Math.atan2(q.y-z.y,q.x-z.x);
  if(z.lock!==q){z.lock=q;z.acquired=time}
  z.angle??=z.team?Math.PI:0;
  const turn=Math.atan2(Math.sin(aim-z.angle),Math.cos(aim-z.angle));

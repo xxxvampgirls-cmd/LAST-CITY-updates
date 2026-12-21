@@ -13,3 +13,7 @@ Both healthy tanks now prioritize an immediate visible threat in mutual attack r
 ## Ranged target choice
 
 In Classic field combat, archers and mages prefer a legal basic shot to a farther speculative pursuit. Reach and cooldown are unchanged; defended targets behind rock receive no bonus and exposed-base or reserved siege roles keep their rules. Rendered Chromium 844×390, ten rigs, 16/16 four-role cases: single legal shot, both available, cooldown, obstruction. Cached headless fixed-tick paired Sakura Garden map 0, seed 244, both completed as blue wins: 1718.35 s versus 1789.03 s, with no standard legality flags. No hardware FPS or across-seed balance claim.
+
+## Fighters and assassins: tower edge
+
+In Classic, a wounded enemy under an active tower is de-prioritized only if there is another immediately attackable, safer target. A minion screen still permits pursuit; healthy assassins can execute an unshielded target from outside the tower's shot range. No tower or hero stats changed. Rendered Chromium 844×390: 14/14 cases on both sides. The broad experimental penalty was rejected after a match reached the limit without a winner. The narrower variant and its prior baseline both ended Ice Citadel seed 247 at 1393.08 s with the same winner, score, and towers destroyed. This is not full balance or release coverage.
