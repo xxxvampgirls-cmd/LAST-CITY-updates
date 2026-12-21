@@ -4,9 +4,9 @@
 
 **Опубликовано:** Classic 172.7 · Возврат на базу (#130) · Cloudflare Pages
 
-**Обновлено:** 21.12.2026, 16:33 (Израиль)
+**Обновлено:** 21.12.2026, 16:45 (Израиль)
 
-**Очередь:** 25% закрытых пунктов · 10 готово / 1 в работе / 29 ждут. Это не оценка готовности всей игры.
+**Очередь:** 24,4% закрытых пунктов · 10 готово / 1 в работе / 30 ждут. Это не оценка готовности всей игры.
 
 **Сейчас:** TACTICAL-1 · Проверка решений отдельных ботов. Изолированные браузерные проверки: скрытая цель больше не захватывается через помощь башне; сценарии осады не изменились. Правка ещё не опубликована.
 
@@ -54,6 +54,7 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [DYNAMIC MAP EVENTS → LIVING BATTLEFIELD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L140) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L144) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L145) — ожидает
+- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L151) — ожидает
 
 ## История обновлений
 

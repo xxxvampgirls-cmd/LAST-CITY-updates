@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-21T14:33:19.655Z",
+  "updatedAt": "2026-12-21T14:45:15.715Z",
   "release": {
     "version": "172.7",
     "label": "Возврат на базу (#130) · Cloudflare Pages",
@@ -292,6 +292,13 @@
       "state": "waiting",
       "progress": "",
       "line": 145
+    },
+    {
+      "title": "FINAL04-INTEGRATION",
+      "group": "Интеграция готового комплекта Codex · Classic",
+      "state": "waiting",
+      "progress": "",
+      "line": 151
     }
   ],
   "history": [
@@ -322,7 +329,7 @@
     "Разрушаемые мосты требуют визуального согласования. Онлайн пока только концепция."
   ],
   "sources": {
-    "queueBlob": "e2b8aae4bb51af2090fdc2444d22838bb75e19ce",
+    "queueBlob": "74f62188a6fceb83b9bf2c1c82a653bb491a24fa",
     "progressBlob": "f3e7c6278eedf197ea2c832efe3f31712738af70"
   }
 }
