@@ -5,3 +5,7 @@
 - Chromium 844×390 with ten loaded 3D hero rigs: 8/8 controlled base scenarios for both teams, including defended and protected bases, no page errors.
 - Fixed-step 5×5, Last City, red player proxy, seed 241, cached exact gameplay scripts without 3D rendering: Classic 172.7 ended at 1017.02 s and candidate at 1094.13 s; both reached base destruction without illegal protected-structure damage. The winners differed, so this is not a balance or speed guarantee. No device FPS claim.
 - Do not merge or release this checkpoint until the remaining individual AI scope and release validation are complete.
+
+## Close threats: tanks
+
+Both healthy tanks now prioritize an immediate visible threat in mutual attack range over chasing a farther weakened hero. Assassins and fighters retain their target rules. No range, damage, health, cooldown or movement stats changed. Ten role/side cases in rendered Chromium 844×390 passed. Paired fixed-step 5×5 on Chimera Factory, seed 242, reached red victory in both builds (1458.93 s before this change, 597.13 s after); no standard legality flags. These durations are observations from one condition, not a performance or balance generalization.
