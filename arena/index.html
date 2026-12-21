@@ -1638,7 +1638,7 @@ async function startLobbyViewer(){
   const V=B.Vector3,camera=new B.ArcRotateCamera('full-body',Math.PI/2,1.39,6,new V(0,1,0),scene);
   camera.mode=B.Camera.ORTHOGRAPHIC_CAMERA;camera.minZ=.01;camera.maxZ=100;
   const home=page==='home',reduced=lobbyMotionPreference.matches;
-  const danceModule=home&&!reduced?import('./classic-lobby-dance.mjs?v=1').catch(e=>{console.warn('Lobby dance unavailable',e);return null}):null;
+  const danceModule=home&&!reduced?import('./classic-lobby-dance.mjs?v=marrow1725').catch(e=>{console.warn('Lobby dance unavailable',e);return null}):null;
   // The sun is behind the stage to the right. Warm silhouette, restrained front fill.
   scene.imageProcessingConfiguration.contrast=1.14;
   scene.imageProcessingConfiguration.exposure=.92;
@@ -1729,6 +1729,7 @@ async function startLobbyViewer(){
   const danceAPI=await danceModule;
   if(token!==lobbyGeneration||scene.isDisposed)return;
   const dance=danceAPI?.createDance(B,a.skeletons,+canvas.dataset.heroId);
+  const choreographyWeapon=previewHero===0?a.transformNodes.find(n=>n.name==='SakuraGlaiveMount'):null;
   const view=lobbyViewer.find(v=>v.scene===scene);if(view)view.dance=dance;
   let danceMix=0,wasDancing=false,danceTime=0;
   // No zoom: the complete model always remains inside its viewport. Detail supports horizontal drag.
@@ -1746,7 +1747,7 @@ async function startLobbyViewer(){
    if(active&&!wasDancing){idle?.stop();dance.recapture();wasDancing=true}
    if(wasDancing){
     danceMix=Math.max(0,Math.min(1,danceMix+dt*(active?4:-4)));
-    if(scene.metadata?.classicLobbyDance!==(danceMix>.08))(scene.metadata??={}).classicLobbyDance=danceMix>.08;
+    if(scene.metadata?.classicLobbyDance!==(danceMix>.08)){(scene.metadata??={}).classicLobbyDance=danceMix>.08;choreographyWeapon?.setEnabled(danceMix<=.08);}
     if(active)danceTime=song;
     dance.apply(danceTime,danceMix);
     if(view)view.danceMix=danceMix;
