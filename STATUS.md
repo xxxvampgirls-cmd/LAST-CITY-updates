@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 175.2 · Талисманы Сакуры, 24 косметические печати (#157) · Cloudflare Pages
+**Опубликовано:** Classic 175.3 · Тактическая поддержка спутников (#158) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 22:25 (Израиль)
+**Обновлено:** 22.12.2026, 22:48 (Израиль)
 
-**Очередь:** 71,4% закрытых пунктов · 40 готово / 5 в работе / 11 ждут. Это не оценка готовности всей игры.
+**Очередь:** 73,2% закрытых пунктов · 41 готово / 5 в работе / 10 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** LIVING-PETS-TACTICAL · 175.3 · разумная поддержка вне боя Талисманы 175.2 опубликованы, CI 6/6. Исправления Шустрика и Улыбашки проверены отдельно, 4 контрольных матча.
+**Сейчас:** LIVING-PETS-EMOTIONS · 175.4 · индивидуальные эмоции в бою 175.3 опубликована, CI 6/6. Кандидат победных эмоций и реакции на хозяина проверен в реальной 3D-сцене, ожидает CI.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -35,10 +35,10 @@
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · Мастерство, задания, титулы и коллекционные печати опубликованы; остальные косметические/совместные анимации остаются.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L116) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — в работе · Восемь существующих готовы; 8 недостающих из 14 требуют согласованных моделей, не подменять.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — ожидает
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — в работе · Кандидат 175.4: фактическая 3D-победа, 4 индивидуальных клипа, возврат к ожиданию и реакция на хозяина. CI предстоит.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-BOND](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L119) — в работе · 10 уровней и 3 эмоции на всех 8 существующих опубликованы. Дополнительные костюмы и совместные анимации требуют ассетов.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-COLLECTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-TACTICAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L121) — в работе · Пилот 175.3: контекстное лечение и легальный сбор, два парных матча, 4 unit и реальные ситуации.
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-TACTICAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L121) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L122) — ожидает
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-CAMPS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L127) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-LORD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L128) — готово · Проверено и выполнено.
@@ -73,6 +73,7 @@
 
 ## История обновлений
 
+- Classic 175.3 (#158): корректная поддержка Шустрика при сборе и Улыбашки при отступлении.
 - Classic 175.2 (#157): бесплатные Талисманы Сакуры после матчей, три редкости, раскрытие, коллекция и выбор печатей.
 - Classic 175.1 (#156): 10 уровней дружбы на всех восьми существующих спутниках, индивидуальные реальные эмоции, корректный номер версии.
 - Classic 175.0 (#155): дружба с Кицунэ, 10 косметических рангов и три эмоции в настоящей галерее.
@@ -111,6 +112,8 @@
 
 ## Проверки
 
+- Публичная 175.3: точные три файла, легальное ускорение 1,32 и лечение 45 HP, блокировка при recall, без ошибок.
+- Classic 175.3: CI 6/6, 4 unit, два парных полных 5×5 с одинаковыми исходами, длительностью и золотом.
 - Публичная 175.2: точные файлы, легендарный талисман в контролируемом сценарии, реальная анимация, экипировка, снятие и сохранение, мобильный UI.
 - Classic 175.2: CI 6/6, 4 unit, полный 5×5 427,98 с, один наградной талисман, редкое раскрытие, отдельная легендарная fixture, сохранение и 320×568.
 - Публичная 175.1: совпали три файла, выбор Пончика/Кицунэ, действительные клипы, только одна сцена, сохранение и мобильный UI.
