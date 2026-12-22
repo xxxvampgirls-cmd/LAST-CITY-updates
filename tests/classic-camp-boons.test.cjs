@@ -1,0 +1,12 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const B=require('../arena/classic-camp-boons.js');
+const hero=()=>({kind:'hero',hp:400,max:500,ult:20,dash:8,petCd:12});
+const camp=(name,species=null)=>({kind:'camp',team:2,name,species});
+const scarab=camp('Скарабей','scarab'),plasma=camp('Плазмозверь','plasmabeast'),golem=camp('Энергоголем'),wolf=camp('Киберволк','cyberwolf'),drone=camp('Дрон-охотник','hunterdrone'),ore=camp('Рудный жук');
+test('six real species, no fake species, gold remains coins',()=>{assert.equal(new Set([scarab,plasma,golem,wolf,drone,ore].map(c=>B.profile(c).id)).size,6);assert.equal(B.lootBonus(scarab),10);assert.equal(B.lootBonus(ore),0);assert.equal(B.profile({kind:'lord',name:'Лорд'}),null);});
+test('scarab does not erase a timed buff, no direct gold award',()=>{const h=hero();B.grant(h,wolf,0);assert.equal(B.grant(h,scarab,1).id,'gold');assert.equal(B.speed(h,1),1.08);assert.equal(h.gold,undefined);});
+test('one boon, no stacked movement, expiry and invalid holder',()=>{const h=hero();B.grant(h,wolf,0);B.grant(h,wolf,3);assert.equal(B.speed(h,4),1.08);assert.equal(B.speed(h,21),1);B.grant(h,ore,4);assert.equal(B.speed(h,5),1);assert.equal(B.attack(h,5),6);assert.equal(B.attack(h,22),0);assert.equal(B.grant({kind:'minion',hp:5},wolf,2),null);});
+test('plasma reduces outstanding skill cooldowns once, no cumulative refresh',()=>{const h=hero();B.grant(h,plasma,4);assert.equal(h.ult,18);assert.equal(h.dash,7.4);assert.equal(h.petCd,10.8);B.grant(h,plasma,5);assert.equal(h.ult,18);assert.equal(B.cooldown(h,16,5),13.6);assert.equal(B.cooldown(h,16,24),16);});
+test('energy shield limited by damage and lifetime, no stacking',()=>{const h=hero();B.grant(h,golem,1);assert.equal(B.absorb(h,30,2),30);assert.equal(B.absorb(h,40,2.1),15);assert.equal(B.absorb(h,30,3),0);B.grant(h,golem,4);assert.equal(B.absorb(h,10,5),0);assert.equal(B.active(h,20),null);B.grant(h,golem,20);assert.equal(B.absorb(h,60,21),45);});
+test('drone restoration 48 maximum and caps at max hp',()=>{const h=hero();B.grant(h,drone,0);for(let i=1;i<=360;i++)B.step(h,i/60,1/60);assert.ok(Math.abs(h.hp-448)<1e-7);B.step(h,6.5,.5);assert.ok(Math.abs(h.hp-448)<1e-7);h.hp=490;B.grant(h,drone,7);B.step(h,9,2);assert.equal(h.hp,500);});
+test('death removes boon, restart new hero clean',()=>{const h=hero();B.grant(h,ore,0);B.clear(h);assert.equal(B.attack(h,1),0);assert.equal(B.active(hero(),1),null);});

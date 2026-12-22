@@ -65,9 +65,10 @@ const server=http.createServer((req,res)=>{
    time+=.22;resolveHits();
    const damage=hp-p.hp, preLoot=loot.length;
    z.hp=1;hit(p,z,2);hit(p,z,2);
-   return {moved,queued,damage,reward:loot.length-preLoot,respawn:Math.round(z.resp-time),clips:neutralProbe.slice(start).filter(n=>[201,276,579].includes(n))};
+   const boon=ClassicCampBoons.active(p,time);
+   return {moved,queued,damage,boon:boon?.id,barrier:boon?.remaining,reward:loot.length-preLoot,respawn:Math.round(z.resp-time),clips:neutralProbe.slice(start).filter(n=>[201,276,579].includes(n))};
   });
-  assert.deepEqual(golem,{moved:true,queued:1,damage:22,reward:5,respawn:24,clips:[201,276,579]});
+  assert.deepEqual(golem,{moved:true,queued:1,damage:22,boon:'guard',barrier:45,reward:5,respawn:24,clips:[201,276,579]});
   const guardian=await page.evaluate(()=>{
    const z=bosses.find(x=>x.kind==='guardian'),p=player;
    const nearPoint=d=>Array.from({length:16},(_,i)=>({x:p.x+Math.cos(i*Math.PI/8)*d,y:p.y+Math.sin(i*Math.PI/8)*d})).find(o=>free(o.x,o.y,12)&&lineClear(o,p));
@@ -75,7 +76,8 @@ const server=http.createServer((req,res)=>{
    if(!start||!close)throw Error('No passable guardian test location');
    const before=neutralProbe.length;
    Object.assign(z,start,{hp:z.max,home:start,attacker:p,agg:time+20,cd:time+20,phaseCd:time+20,warning:null,travel:37.9});
-   p.shield=0;p.hp=p.max;pendingHits.length=0;
+   // Isolate the Guardian's native damage/audio from the previously earned golem barrier.
+   ClassicCampBoons.clear(p);p.shield=0;p.hp=p.max;pendingHits.length=0;
    update(.02);
    const moved=z.travel>37.9;
    Object.assign(z,close,{home:close,cd:0});

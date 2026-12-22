@@ -70,3 +70,6 @@ test('a summoned pet can actively fetch the current drop when combat AI finds no
  assert.equal(api.summonedTarget(owner,summon,[coin],2,ctx.clear),null);
  assert.equal(api.claim(coin,2,ctx),null);
 });
+
+// Existing behavior CI also exercises camp reward conservation and bounded boons.
+require("./classic-camp-boons.test.cjs");

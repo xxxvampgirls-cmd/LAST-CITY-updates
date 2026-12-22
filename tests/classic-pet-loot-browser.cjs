@@ -51,11 +51,14 @@ const server=http.createServer((req,res)=>{
    const origin=()=>h.gold,clearLoot=()=>{loot=[];flights=[];};
    function makeDrop(a){
     const z=type();if(!z)throw new Error('Need real neutral');
+    const expected=z.name==='Скарабей'?50:40;
     Object.assign(z,{...finish,hp:1});hit(a,z,20);
-    return loot.map(c=>Object.assign(c,{tx:finish.x,ty:finish.y}));
+    const coins=loot.map(c=>Object.assign(c,{tx:finish.x,ty:finish.y}));
+    if(coins.reduce((n,c)=>n+c.value,0)!==expected)throw new Error('Unexpected real camp reward '+z.name);
+    coins.expected=expected;return coins;
    }
-   const exactTotal=40;clearLoot();settle(start);
-   let paid=origin(),batch=makeDrop(h);
+   clearLoot();settle(start);
+   let paid=origin(),batch=makeDrop(h);const exactTotal=batch.expected;
    const credited=batch.every(c=>c.owner===h);
    const sum=batch.reduce((s,c)=>s+c.value,0),initialDist=D(f,finish);
    time+=.54;updateLoot();const early=origin()-paid;
@@ -74,7 +77,7 @@ const server=http.createServer((req,res)=>{
    clearLoot();settle(finish);paid=origin();batch=makeDrop(h);
    Object.assign(enemy,finish,{hp:enemy.max,lookAtThreatAt:0});h.visualEnemy=null;
    let rivalGold=enemy.gold;time+=.56;updateLoot();
-   const rival=[origin()-paid,enemy.gold-rivalGold];enemy.hp=0;
+   const rival=[origin()-paid,enemy.gold-rivalGold],rivalExpected=batch.expected;enemy.hp=0;
 
    clearLoot();settle(finish);paid=origin();
    batch=makeDrop({kind:'minion',team:h.team,i:h.i,x:h.x,y:h.y});
@@ -85,7 +88,7 @@ const server=http.createServer((req,res)=>{
    pet.summoned=true;pet.state='look';Object.assign(pet,at,{commandUntil:0,attackUntil:0,bite:null});
    time+=.56;updateLoot();const hiddenTwin=origin()-paid;
    Object.assign(pet,finish);updateLoot();
-   const actualSummon=origin()-paid;pet.summoned=false;
+   const actualSummon=origin()-paid,summonExpected=batch.expected;pet.summoned=false;
    // Ordinary distance can exceed the old 68-unit pickup range when the pet follows behind.
    clearLoot();settle(finish);paid=origin();
    let far;
@@ -94,27 +97,27 @@ const server=http.createServer((req,res)=>{
     if(D(finish,q)>83&&D(finish,q)<218&&clear(finish,q)&&free(q.x,q.y,11)&&direct(finish,q,10)){far=q;break;}
    }
    if(!far)throw Error('need an open longer-distance pickup target');
-   const distantBatch=makeDrop(h).map(c=>Object.assign(c,{tx:far.x,ty:far.y}));
+   const distantRaw=makeDrop(h),distantExpected=distantRaw.expected;const distantBatch=distantRaw.map(c=>Object.assign(c,{tx:far.x,ty:far.y}));
    let didFetch=false;
    for(let n=0;n<210;n++){time+=1/30;updateLoot();stepPartyFox(1/30);didFetch ||= distantBatch.includes(f.coinGoal);}
    const followerFetch=origin()-paid;
    clearLoot();settle(start);paid=origin();
    act('pet');combatIndex=null;minions=[];combatIndex=null;
    Object.assign(pet,{state:'look',goal:null,think:0,nextDecision:time+9,commandUntil:time+4,attackUntil:0,bite:null,stuck:0});
-   makeDrop(h);
+   const fetchExpected=makeDrop(h).expected;
    let seeking=false,nTeleports=pet.teleports||0;
    for(let n=0;n<120;n++){time+=1/30;updateLoot();freePetAI(h,pet,1/30);stepPartyFox(1/30);seeking ||= pet.state==='loot';}
    const summonFetch=origin()-paid, feedback=pet.coinText?.float;
-   return {didFetch,followerFetch,seeking,summonFetch,feedback,noLootTeleport:(pet.teleports||0)===nTeleports,heroes:heroes.length,rigs:modernRenderer.info().riggedHeroes,credited,exactTotal,sum,initialDist,early,contactOnly,routed,remaining,once,firstPay,blocked,bigStep,flash,rival,unowned,hiddenTwin,actualSummon};
+   return {didFetch,followerFetch,seeking,summonFetch,feedback,rivalExpected,summonExpected,distantExpected,fetchExpected,noLootTeleport:(pet.teleports||0)===nTeleports,heroes:heroes.length,rigs:modernRenderer.info().riggedHeroes,credited,exactTotal,sum,initialDist,early,contactOnly,routed,remaining,once,firstPay,blocked,bigStep,flash,rival,unowned,hiddenTwin,actualSummon};
   });
   assert.equal(actual.heroes,10);assert.equal(actual.rigs,10);
   assert.equal(actual.credited,true);
-  assert.deepEqual([actual.sum,actual.early,actual.contactOnly,actual.routed,actual.remaining,actual.once],[40,0,0,40,0,40]);
+  assert.equal(actual.exactTotal,50);assert.deepEqual([actual.sum,actual.early,actual.contactOnly,actual.routed,actual.remaining,actual.once],[actual.exactTotal,0,0,actual.exactTotal,0,actual.exactTotal]);
   assert.ok(actual.firstPay>0&&actual.firstPay<120&&actual.blocked===0&&actual.bigStep<=11,JSON.stringify(actual));
-  assert.equal(actual.flash,true);assert.deepEqual(actual.rival,[0,40]);assert.deepEqual(actual.unowned,[true,0,5]);
-  assert.equal(actual.hiddenTwin,0);assert.equal(actual.actualSummon,40);
-  assert.deepEqual([actual.didFetch,actual.followerFetch,actual.seeking,actual.summonFetch,actual.noLootTeleport],[true,40,true,40,true],JSON.stringify(actual));
-  assert.equal(actual.feedback,"+40 · спутник");
+  assert.equal(actual.flash,true);assert.deepEqual(actual.rival,[0,actual.rivalExpected]);assert.deepEqual(actual.unowned,[true,0,5]);
+  assert.equal(actual.hiddenTwin,0);assert.equal(actual.actualSummon,actual.summonExpected);
+  assert.deepEqual([actual.didFetch,actual.followerFetch,actual.seeking,actual.summonFetch,actual.noLootTeleport],[true,actual.distantExpected,true,actual.fetchExpected,true],JSON.stringify(actual));
+  assert.equal(actual.feedback,"+"+actual.fetchExpected+" · спутник");
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify(actual));
  }finally{await browser.close();server.close();}
