@@ -48,6 +48,17 @@
   const rates=[[30,'ECO 30'],[60,'Balanced 60'],[90,'Performance 90'],[120,'Ultra Performance 120'],[144,'144 FPS'],[0,'Unlimited']];
   for(const [f,label] of rates)rate.add(new Option(label,f));
   quality.append(rate);
+  const celestialLabel=document.createElement('label');
+  celestialLabel.innerHTML='Время суток <select id="classicDayNight" aria-label="Время суток · Сад сакуры"><option value="dynamic">Динамическое</option><option value="day">День</option><option value="night">Ночь</option></select>';
+  quality.after(celestialLabel);
+  const celestial=el('classicDayNight');
+  try{const saved=localStorage.getItem('classic.dayNight');if(['dynamic','day','night'].includes(saved))celestial.value=saved}catch{}
+  celestial.onchange=()=>{try{localStorage.setItem('classic.dayNight',celestial.value)}catch{}};
+  const shadowLabel=document.createElement('label'),longShadows=document.createElement('input');
+  longShadows.type='checkbox';longShadows.id='classicLongShadows';
+  try{longShadows.checked=localStorage.getItem('classic.longShadows')==='1'}catch{}
+  longShadows.onchange=()=>{try{localStorage.setItem('classic.longShadows',longShadows.checked?'1':'0')}catch{}};
+  shadowLabel.append(longShadows,'Длинные тени · следующий матч');celestialLabel.after(shadowLabel);
   const toggles=['Слабые вспышки','Без тряски'].map((title,i)=>{
     const label=document.createElement('label'),input=document.createElement('input');
     input.type='checkbox';
@@ -331,6 +342,6 @@
     put('foxStatus',pet.summoned&&player.spec.name===window.classicLead?'◆ '+state:'');
     paintMap();
   }
-  window.classicHUD={tick,get quietLight(){return toggles[0].checked},get quietMotion(){return toggles[1].checked},get limit(){return Number(rate.value)},get quality(){return select.value;}};
+  window.classicHUD={tick,get quietLight(){return toggles[0].checked},get quietMotion(){return toggles[1].checked},get limit(){return Number(rate.value)},get quality(){return select.value;},get dayNight(){return celestial.value;},get longShadows(){return longShadows.checked;}};
 })();
 
