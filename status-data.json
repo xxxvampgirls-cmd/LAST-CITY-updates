@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-22T19:25:13.294261+00:00",
+  "updatedAt": "2026-12-22T19:30:20.256979+00:00",
   "release": {
     "version": "175.0",
     "label": "Дружба Кицунэ: 10 рангов и эмоции в 3D-галерее (#155) · Cloudflare Pages",
@@ -177,8 +177,8 @@
     {
       "title": "LIVING-PETS-COLLECTION",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
-      "state": "waiting",
-      "progress": "",
+      "state": "active",
+      "progress": "Утверждены Талисманы Сакуры вместо новых яиц; подготовка отдельного косметического этапа, старые киберяйца остаются.",
       "line": 120
     },
     {
@@ -519,7 +519,7 @@
     "Отсутствуют готовые согласованные модели восьми запрошенных питомцев; не подменять их."
   ],
   "sources": {
-    "queueBlob": "46877ee96b8feade45e7ed80b53b328c64cde279",
-    "progressBlob": "64e47efe792c228f82c6802fdaad9bf0b46c4a8f"
+    "queueBlob": "cf55b72ec9b3a43c403592aaf4e21d15948278d7",
+    "progressBlob": "33ada9caeeb72382f61d11747a4e36c970001021"
   }
 }

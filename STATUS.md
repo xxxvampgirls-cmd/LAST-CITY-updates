@@ -4,9 +4,9 @@
 
 **Опубликовано:** Classic 175.0 · Дружба Кицунэ: 10 рангов и эмоции в 3D-галерее (#155) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 21:25 (Израиль)
+**Обновлено:** 22.12.2026, 21:30 (Израиль)
 
-**Очередь:** 69,6% закрытых пунктов · 39 готово / 4 в работе / 13 ждут. Это не оценка готовности всей игры.
+**Очередь:** 69,6% закрытых пунктов · 39 готово / 5 в работе / 12 ждут. Это не оценка готовности всей игры.
 
 **Сейчас:** LIVING-PETS-ROSTER / LIVING-PETS-BOND · 175.1 · существующие восемь спутников 175.0 опубликована, CI 6/6. Пилот расширения проверен в матче с Пончиком и на восьми реальных 3D-моделях.
 
@@ -37,7 +37,7 @@
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — в работе · Существующие 8 готовы; пилот 175.1 проверен, остальные 8 из 14 запрошенных требуют согласованных моделей.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-BOND](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L119) — в работе · Кицунэ опубликована; расширение на 8 существующих спутников готовится. Костюмы/цвета/совместные анимации ещё открыты.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-COLLECTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — ожидает
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-COLLECTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — в работе · Утверждены Талисманы Сакуры вместо новых яиц; подготовка отдельного косметического этапа, старые киберяйца остаются.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-TACTICAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L121) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L122) — ожидает
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-CAMPS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L127) — готово · Проверено и выполнено.
