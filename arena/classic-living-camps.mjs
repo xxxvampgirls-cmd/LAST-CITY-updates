@@ -2,7 +2,7 @@ import {energyQuarryAnchors,energyQuarryCamp,buildEnergyQuarry} from './classic-
 import {reactorAnchors,buildReactor} from './classic-plasma-reactor.mjs?v=1';
 import {foundryAnchors,buildFoundry} from './classic-cyberwolf-foundry.mjs?v=1';
 import {scarabRuinAnchors,buildScarabRuins} from './classic-scarab-ruins.mjs?v=1';
-import {buildLordSanctuary,lordShrineOpacity} from './classic-lord-sanctuary.mjs?v=1';
+import {buildLordSanctuary,lordShrineOpacity} from './classic-lord-sanctuary.mjs?v=sakura-inland1';
 /* Original Sakura Citadel jungle architecture. Visual only: no water, physics,
  * pathfinder or simulation mutations. Positions are sampled against existing terrain.
  */

@@ -7,7 +7,7 @@ export const sanctuaryOn=(w,q)=>w.index===0&&!!w.river?.blocked&&!q.has('legacyW
 export function planLordSanctuary(home,river){
   if(!river?.bank||!river?.blocked)return null;
   const d=river.bank(home.x,home.y),side=Math.sign(d);
-  if(Math.abs(d)<36||Math.abs(d)>115)return null;
+  if(Math.abs(d)<36||Math.abs(d)>155)return null;
   const halfLength=67,halfDepth=20;
   const grad=(x,z)=>{
     let dx=river.bank(x+1,z)-river.bank(x-1,z),
