@@ -28,7 +28,7 @@ import {bindFeet,floorContact} from './classic-feet.mjs?v=classic-motion-living1
 import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=classic-recall1';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
-import {createClassicWorld} from './classic-world.mjs?v=sakura-bridges1';
+import {createClassicWorld} from './classic-world.mjs?v=sakura-silhouette-river1';
 import {dayNightAt} from './classic-day-night.mjs?v=1';
 window.ClassicDayNight=Object.freeze({sample:dayNightAt});
 import {loadSamurai} from './samurai-pack.mjs?v=1';
@@ -76,7 +76,28 @@ function create(canvas,providedEngine=null){
  scene.onDisposeObservable.addOnce(()=>campArt.dispose());
  const wolfView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y)),scarabView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'scarab'),lordView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'lord'),plasmaView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'plasmabeast'),droneView=createCyberwolfView(B,scene,classic.height,'hunterdrone');
  let shadowGen=null,localLight=null,sakuraExtraShadow=false,sakuraExtraShadowUltra=false,sakuraExtraLight=false,sakuraPresetActive=false,sakuraPresetShadows=false,sakuraPresetUltra=false,sakuraPresetTier='Low';
- function makeShadowGenerator(ultra=false){sun.shadowFrustumSize=1250;sun.shadowMinZ=1;sun.shadowMaxZ=2500;sun.autoUpdateExtends=false;const size=ultra&&!mobile&&engine.getCaps().maxTextureSize>=2048?2048:1024;const generator=new B.ShadowGenerator(size,sun);generator.usePercentageCloserFiltering=true;generator.bias=.001;generator.normalBias=.04;generator.getShadowMap().refreshRate=ultra?1:2;return generator}
+ const heroCastOwners=new WeakMap();let heroCastScale=.86;
+ function configureHeroCast(generator){
+  const gl=B.Effect.ShadersStore, wg=B.ShaderStore.ShadersStoreWGSL,name='classicShortHeroShadow';
+  const vertex=gl.shadowMapVertexShader;
+  const declaration='uniform vec4 classicHeroCast;\n';
+  const transform='if (classicHeroCast.y < 0.999) { float h=worldPos.y-classicHeroCast.x; float w=1.0+clamp(h/48.0,0.0,1.0)*0.10; worldPos.xz=(worldPos.xz-classicHeroCast.zw)*w+classicHeroCast.zw; worldPos.y=classicHeroCast.x+h*classicHeroCast.y; }';
+  gl[name+'VertexShader']=declaration+vertex.replace('vec4 worldPos=finalWorld*vec4(positionUpdated,1.0);','vec4 worldPos=finalWorld*vec4(positionUpdated,1.0);'+transform);
+  gl[name+'PixelShader']=gl.shadowMapPixelShader;
+  if(wg?.shadowMapVertexShader){
+   wg[name+'VertexShader']='uniform classicHeroCast: vec4f;\n'+wg.shadowMapVertexShader.replace('var worldPos: vec4f=finalWorld* vec4f(positionUpdated,1.0);','var worldPos: vec4f=finalWorld* vec4f(positionUpdated,1.0); if (uniforms.classicHeroCast.y < 0.999) { let h=worldPos.y-uniforms.classicHeroCast.x; let w=1.0+clamp(h/48.0,0.0,1.0)*0.10; worldPos=vec4f((worldPos.x-uniforms.classicHeroCast.z)*w+uniforms.classicHeroCast.z,uniforms.classicHeroCast.x+h*uniforms.classicHeroCast.y,(worldPos.z-uniforms.classicHeroCast.w)*w+uniforms.classicHeroCast.w,worldPos.w); }');
+   wg[name+'PixelShader']=wg.shadowMapPixelShader;
+  }
+  generator.customShaderOptions={shaderName:name,uniforms:['classicHeroCast']};
+  let owner=null;
+  generator.onBeforeShadowMapRenderMeshObservable.add(mesh=>owner=heroCastOwners.get(mesh)||null);
+  generator.onBeforeShadowMapRenderObservable.add(effect=>{
+   const p=sakuraPresetActive&&sakuraPresetShadows&&owner?.getAbsolutePosition?.();
+   if(p)effect.setFloat4('classicHeroCast',classic.height(p.x,p.z),heroCastScale,p.x,p.z);
+   else effect.setFloat4('classicHeroCast',0,1,0,0);
+  });
+ }
+ function makeShadowGenerator(ultra=false){sun.shadowFrustumSize=1250;sun.shadowMinZ=1;sun.shadowMaxZ=2500;sun.autoUpdateExtends=false;const size=ultra&&!mobile&&engine.getCaps().maxTextureSize>=2048?2048:1024;const generator=new B.ShadowGenerator(size,sun);generator.usePercentageCloserFiltering=true;generator.bias=.001;generator.normalBias=.04;generator.getShadowMap().refreshRate=ultra?1:2;configureHeroCast(generator);return generator}
  try{if(!painted&&high&&settings.get('shadows')!=='off'&&B.ShadowGenerator){shadowGen=makeShadowGenerator()}if(!painted&&high){localLight=new B.PointLight('ability-light',new B.Vector3(0,40,0),scene);localLight.diffuse=new B.Color3(.4,.7,1);localLight.range=160;localLight.intensity=0}}catch(e){console.warn('Optional lighting',e);shadowGen?.dispose();shadowGen=null}
  // The fixed orthographic light clips these casters even if they are submitted.
  // Keep animated/instanced meshes and a margin around the clip edges for PCF.
@@ -146,12 +167,12 @@ function create(canvas,providedEngine=null){
  }
  async function prepareRigs(specs){if(rigEnabled||!specs?.length||settings.get('rig')==='off')return;
  try{for(let spec of specs){let id=spec.side*5+spec.i,rig=(prototype?makeRoninPrototype:makeHeroRig)(B,scene,spec,rigMaterial);if(paint){let mesh=rig.mesh,p=mesh.getVerticesData(K.PositionKind),n=mesh.getVerticesData(K.NormalKind),c=mesh.getVerticesData(K.ColorKind);let colors=paint.shade(n,p,c);if(prototype){for(let i=0;i<colors.length;i+=4){let l=colors[i]*.22+colors[i+1]*.70+colors[i+2]*.08;for(let j=0;j<3;j++)colors[i+j]=Math.max(0,Math.min(1,(colors[i+j]-l)*1.25+(l-.43)*1.16+.43))}}mesh.setVerticesData(K.ColorKind,colors,false);if(!fast)paint.outline(mesh,prototype?.85:.55)}heroRigs.set(id,rig)}
- const first=heroRigs.values().next().value;first.mesh.setEnabled(true);await rigMaterial.forceCompilationAsync(first.mesh);first.hide();try{fox=await loadAnimatedFox(B,scene)}catch(e){console.warn('Animated fox unavailable',e);fox=makeFoxPrototype(B,scene)}rigEnabled=true;if(shadowGen)for(let rig of heroRigs.values()){rig.mesh.receiveShadows=true;if(sakuraPresetActive)shadowGen.removeShadowCaster(rig.mesh,false);else shadowGen.addShadowCaster(rig.mesh,false)}
+ const first=heroRigs.values().next().value;first.mesh.setEnabled(true);await rigMaterial.forceCompilationAsync(first.mesh);first.hide();try{fox=await loadAnimatedFox(B,scene)}catch(e){console.warn('Animated fox unavailable',e);fox=makeFoxPrototype(B,scene)}rigEnabled=true;if(shadowGen)for(let rig of heroRigs.values()){rig.mesh.receiveShadows=true;if(sakuraPresetActive){heroCastOwners.set(rig.mesh,rig.mesh);shadowGen.addShadowCaster(rig.mesh,false)}else shadowGen.addShadowCaster(rig.mesh,false)}
  }catch(e){console.warn('Rig cache fallback',e);for(let r of heroRigs.values())r.dispose();heroRigs.clear();rigEnabled=false}}
  function disableRigs(){fox?.hide();referenceHero?.hide();roninGLB?.hide();rigEnabled=false;rigTriangles=0;for(let r of heroRigs.values()){if(shadowGen)shadowGen.removeShadowCaster(r.mesh,false);r.hide()}}
  // First-pass geometry-derived humanoid skin; authored clips remain preferred.
  const customHeroes=new Map();let customAttempt=false;
- function syncNativeHeroCasters(u){if(!sakuraPresetActive||!shadowGen||!u)return;for(const m of u.a.meshes)shadowGen.removeShadowCaster(m,false);if(u.weapon?.mesh)shadowGen.removeShadowCaster(u.weapon.mesh,false)}
+ function syncNativeHeroCasters(u){if(!shadowGen||!u)return;for(const m of [...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])])if(m.getTotalVertices?.()>0){if(sakuraPresetActive){heroCastOwners.set(m,u.root);shadowGen.addShadowCaster(m,false)}else if(heroCastOwners.has(m)){shadowGen.removeShadowCaster(m,false);heroCastOwners.delete(m)}}}
  function mountCastWeapon(model,id){
   const scaleByID={2:.53,3:.66,4:.58,5:.66,6:.58,7:.61,8:LAVA_FOCUS_MOUNT.scale,9:.62};
   const rig=model.rigs[0];
@@ -247,7 +268,7 @@ function create(canvas,providedEngine=null){
  return {...w,rocks};
  }
 
- function clearWorld(){heroShadow?.setEnabled(false);if(skySample){hemi.groundColor.set(.39,.43,.46);hemi.intensity=.74;sun.direction.set(.45,-.9,.35);sun.intensity=.82;}lastSkyKey='';skySample=null;if(shadowGen)for(const m of classic.shadowCasters())shadowGen.removeShadowCaster(m,false);classic.clear();
+ function clearWorld(){if(shadowGen)for(const u of customHeroes.values())for(const m of [...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])])if(heroCastOwners.has(m)){shadowGen.removeShadowCaster(m,false);heroCastOwners.delete(m)}heroShadow?.setEnabled(false);if(skySample){hemi.groundColor.set(.39,.43,.46);hemi.intensity=.74;sun.direction.set(.45,-.9,.35);sun.intensity=.82;}lastSkyKey='';skySample=null;if(shadowGen)for(const m of classic.shadowCasters())shadowGen.removeShadowCaster(m,false);classic.clear();
  for(const m of [...towerModels.values()].reverse()){
    m.fragments?.dispose(false,false);
    if(shadowGen)shadowGen.removeShadowCaster(m.root,true);
@@ -471,7 +492,7 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
   if(sakuraPresetUltra){scale=1;if(post){post.fxaaEnabled=true;post.bloomEnabled=true}}
 
   if(!readyGround){worldId=w.id;classic.setup(w);
-   if(shadowGen){for(const m of classic.shadowCasters())shadowGen.addShadowCaster(m,false);for(const rig of heroRigs.values()){if(sakuraPresetActive)shadowGen.removeShadowCaster(rig.mesh,false);else shadowGen.addShadowCaster(rig.mesh,false)}for(const u of customHeroes.values())syncNativeHeroCasters(u);}
+   if(shadowGen){for(const m of classic.shadowCasters())shadowGen.addShadowCaster(m,false);for(const rig of heroRigs.values()){if(sakuraPresetActive){heroCastOwners.set(rig.mesh,rig.mesh);shadowGen.addShadowCaster(rig.mesh,false)}else shadowGen.addShadowCaster(rig.mesh,false)}for(const u of customHeroes.values())syncNativeHeroCasters(u);}
    return}const ambient=['#eef2e0','#aacbdf','#ead6b8','#c4e5ff','#dae5ce'][w.index],direct=['#ffe6cb','#cceaff','#ffe0b4','#e1f4ff','#e5ddc0'][w.index];hemi.diffuse=B.Color3.FromHexString(ambient);sun.diffuse=B.Color3.FromHexString(direct);worldId=w.id;let S=w.size,ext=material('exterior',w.index===3?'#8faab0':w.index===2?'#3e4d54':'#506e59',false);mats.push(ext);plane('exterior',-260,260,S+260,-S-260,-5,ext);scene.clearColor=B.Color4.FromColor3(ext.diffuseColor,1);
   let ground=readyGround||terrainCanvas(w,neoMode(w,settings)),tx=new B.DynamicTexture('painted-terrain',{width:ground.width,height:ground.height},scene,true,B.Texture.TRILINEAR_SAMPLINGMODE);tx.getContext().drawImage(ground,0,0);tx.update(false);tx.anisotropicFilteringLevel=4;textures.push(tx);let gm=material('terrain','#ffffff',!!shadowGen);gm.emissiveColor=B.Color3.Black();if(shadowGen){gm.diffuseTexture=tx;gm.specularColor=B.Color3.Black()}else{gm.emissiveTexture=tx;gm.diffuseColor=B.Color3.Black()}mats.push(gm);let land=plane('terrain',0,0,S,-S,0,gm);land.receiveShadows=!!shadowGen;makeWater(ground.lcWater||[]);
   const district=neoMode(w,settings);
@@ -500,50 +521,16 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  const shadowMat=new B.StandardMaterial('contact',scene);shadowMat.disableLighting=true;shadowMat.diffuseTexture=shadowTex;shadowMat.emissiveColor=B.Color3.Black();shadowMat.emissiveTexture=shadowTex;shadowMat.useAlphaFromDiffuseTexture=true;shadowMat.disableDepthWrite=true;shadowMat.backFaceCulling=false;shadowMat.zOffset=-1;
  const shadow=new B.Mesh('contact-instances',scene),sv=new B.VertexData();sv.positions=[-.5,0,-.5,.5,0,-.5,.5,0,.5,-.5,0,.5];sv.indices=[0,1,2,0,2,3];sv.uvs=[0,0,1,0,1,1,0,1];sv.normals=[0,1,0,0,1,0,0,1,0,0,1,0];sv.applyToMesh(shadow);shadow.material=shadowMat;shadow.isPickable=false;shadow.alwaysSelectAsActiveMesh=true;const shadowMatrices=new Float32Array(512*16);shadow.thinInstanceSetBuffer('matrix',shadowMatrices,16,false);shadow.thinInstanceCount=0;shadow.setEnabled(false);
  const fxRing=B.MeshBuilder.CreateTorus('area-energy',{diameter:2,thickness:.025,tessellation:32},scene),fxMat=new B.StandardMaterial('area-energy',scene),fxMatrices=new Float32Array(32*16);fxMat.disableLighting=true;fxMat.emissiveColor=new B.Color3(.42,.72,1);fxMat.diffuseColor=B.Color3.Black();fxMat.alpha=.48;fxMat.disableDepthWrite=true;fxRing.material=fxMat;fxRing.isPickable=false;fxRing.alwaysSelectAsActiveMesh=true;fxRing.thinInstanceSetBuffer('matrix',fxMatrices,16,false);fxRing.thinInstanceCount=0;fxRing.setEnabled(false);
- // Short, soft cast projection for the readable Sakura hero silhouettes.
- // Environmental objects keep the native directional shadow map, including
- // the long dawn/sunset shadows. A single thin-instance batch replaces only
- // the hero's excessive full-height projection; the existing contact stays.
- let heroShadowStats={count:0,maxLength:0,farWidthRatio:1.30},heroShadow=null,heroShadowMatrices=null;
- function makeHeroShadowProjection(){
-  const tex=new B.DynamicTexture('hero-shadow-penumbra',{width:64,height:128},scene,false);
-  const ctx=tex.getContext(),im=ctx.createImageData(64,128);
-  const smooth=(a,b,x)=>{let t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
-  for(let y=0;y<128;y++)for(let x=0;x<64;x++){
-   const t=y/127,side=Math.abs(x/63-.5),width=.28+.084*t;
-   // The penumbra opens by 30% toward its far end, which fades gently.
-   const a=.38*smooth(0,.12,t)*(1-smooth(.55,1,t))*(1-smooth(width*.48,width,side));
-   const k=(y*64+x)*4;im.data[k]=25;im.data[k+1]=39;im.data[k+2]=34;im.data[k+3]=Math.round(255*a);
-  }
-  ctx.putImageData(im,0,0);tex.hasAlpha=true;tex.update(false);
-  const mat=new B.StandardMaterial('hero shadow projection',scene);mat.disableLighting=true;mat.diffuseTexture=tex;mat.emissiveColor=B.Color3.Black();mat.emissiveTexture=tex;mat.useAlphaFromDiffuseTexture=true;mat.disableDepthWrite=true;mat.backFaceCulling=false;mat.zOffset=-1.3;
-  const mesh=new B.Mesh('hero-directional-shadows',scene),data=new B.VertexData();
-  data.positions=[-.5,0,-.5,.5,0,-.5,.5,0,.5,-.5,0,.5];data.indices=[0,1,2,0,2,3];data.uvs=[0,0,1,0,1,1,0,1];data.normals=[0,1,0,0,1,0,0,1,0,0,1,0];data.applyToMesh(mesh);
-  mesh.material=mat;mesh.isPickable=false;mesh.alwaysSelectAsActiveMesh=true;heroShadowMatrices=new Float32Array(10*16);mesh.thinInstanceSetBuffer('matrix',heroShadowMatrices,16,false);mesh.thinInstanceCount=0;mesh.setEnabled(false);
-  scene.onDisposeObservable.addOnce(()=>{tex.dispose();mat.dispose()});
-  return mesh;
- }
+ // Actual skinned hero geometry is projected by the ordinary shadow map.
+ // Only shadow-pass world positions are compressed toward the foot plane.
+ // The environment, visible models, skinning and gameplay remain unchanged.
+ let heroShadowStats={count:0,maxLength:0,farWidthRatio:1.10,source:'skinned-native'},heroShadow=null;
  function updateHeroShadows(contacts,sky){
-  heroShadowStats.count=0;heroShadowStats.maxLength=0;
-  if(!sakuraPresetActive||!sakuraPresetShadows||!scene.shadowsEnabled){heroShadow?.setEnabled(false);if(heroShadow)heroShadow.thinInstanceCount=0;return;}
-  heroShadow??=makeHeroShadowProjection();
-  const [lx,ly,lz]=sky?.sunDirection||[sun.direction.x,sun.direction.y,sun.direction.z],n=Math.hypot(lx,lz)||1;
-  const dx=lx/n,dz=lz/n,nx=-dz,nz=dx,m=heroShadowMatrices;
-  let count=0;
-  for(const z of contacts){if(!z.hero||z.fallen||count===10)continue;
-   // Bound the visible shadow in world units even with the sun near the horizon.
-   let length=Math.min(52,29+16*Math.min(1.4,n/Math.max(.25,Math.abs(ly)))),width=39;
-   const near=classic.height(z.x,z.y),far=classic.height(z.x+dx*length,z.y+dz*length);
-   if(Math.abs(far-near)>9)length*=.7;let cx=z.x+dx*(length*.5-4),cy=z.y+dz*(length*.5-4);
-   const sample=(x,y)=>classic.height(x,y),hx=nx*width*.4,hz=nz*width*.4,sx=dx*length*.4,sz=dz*length*.4;
-   const l=sample(cx-hx,cy-hz),r=sample(cx+hx,cy+hz),a=sample(cx-sx,cy-sz),b=sample(cx+sx,cy+sz),h=Math.max(sample(cx,cy),(l+r)*.5,(a+b)*.5);
-   const k=count++*16;
-   m[k]=nx*width;m[k+1]=(r-l)/.8;m[k+2]=nz*width;m[k+5]=1;
-   m[k+8]=dx*length;m[k+9]=(b-a)/.8;m[k+10]=dz*length;
-   m[k+12]=cx;m[k+13]=h+.16;m[k+14]=cy;m[k+15]=1;
-   heroShadowStats.maxLength=Math.max(heroShadowStats.maxLength,length);
-  }
-  heroShadowStats.count=count;heroShadow.setEnabled(count>0);heroShadow.thinInstanceCount=count;if(count)heroShadow.thinInstanceBufferUpdated('matrix');
+  const light=sky?.sunDirection||[sun.direction.x,sun.direction.y,sun.direction.z];
+  const slope=Math.hypot(light[0],light[2])/Math.max(.035,Math.abs(light[1]));
+  heroCastScale=Math.min(.86,43/Math.max(1,62*slope));
+  heroShadowStats.count=sakuraPresetActive&&sakuraPresetShadows?contacts.filter(z=>z.hero&&!z.fallen).length:0;
+  heroShadowStats.maxLength=heroShadowStats.count?Math.min(43,62*slope*heroCastScale):0;
  }
  function updateEffects(effects){let n=Math.min(32,effects.length);fxRing.setEnabled(n>0);if(!n)return;for(let i=0;i<n;i++){let e=effects[i],k=i*16;fxMatrices[k]=e.r;fxMatrices[k+5]=.8;fxMatrices[k+10]=e.r;fxMatrices[k+12]=e.x;fxMatrices[k+13]=1.7+classic.height(e.x,e.y);fxMatrices[k+14]=e.y;fxMatrices[k+15]=1}fxRing.thinInstanceCount=n;fxRing.thinInstanceBufferUpdated('matrix')}
  function minionSurface(x,y){return classic.height(x,y)+classic.minionDeckOffset(x,y)}
@@ -824,7 +811,7 @@ if(g){
  const u=jungleUnits.get(z);
  return {model:u?.type==='energygolem'?'Энергоголем · оригинальная GLB':u?'Классическая GLB':'Резервная модель',bones:u?.skeletons[0]?.bones.length||0,clip:u?.active?.name||null,clips:u?u.groups.filter(g=>!u.oreDeath||!/^jungle-Death$/i.test(g.name)).map(g=>g.name):[],
  behavior:u?.guardianCast?.action||z.monsterAction||'Idle',threat:z.attacker?Math.round(Math.hypot(z.attacker.x-z.x,z.attacker.y-z.y))+' ед.':'нет цели'};
- },info(){return {heroShadows:{...heroShadowStats},graphicsPreset:sakuraPresetActive?{tier:sakuraPresetTier,shadows:!!shadowGen&&scene.shadowsEnabled,shadowMapSize:shadowGen?.getShadowMap()?.getSize()?.width||0,customHeroShadowCasters:sakuraPresetUltra&&shadowGen?[...customHeroes.values()].reduce((n,u)=>n+u.a.meshes.filter(m=>shadowGen.getShadowMap().renderList?.includes(m)).length,0):0,bloom:!!post?.bloomEnabled,fxaa:!!post?.fxaaEnabled,abilityLight:!!localLight}:null,engine:'Babylon.js '+B.Engine.Version,api:engine.isWebGPU?'WebGPU':'WebGL',riggedHeroes:rigEnabled?heroRigs.size:0,customHeroAssets:customHeroes.size,classicJungleAssets:jungleModels.size-Number(jungleModels.has('energygolem')),energyGolemLoaded:jungleModels.has('energygolem'),fortresses:[...towerModels.values()].filter(o=>o.fortress).map(o=>({name:o.fortress,visible:o.root.isEnabled(),destroying:!!o.debris,sections:o.debris?.length||5})),rigTriangles,roninAction:customHeroes.get(1)?.active?.name||roninGLB?.action,renderedFrames:frame,sakuraNative:customHeroes.get(0)?.a.skeletons[0]?.bones.length||0,sakuraAction:customHeroes.get(0)?.active?.name||null,campArt:campArt.stats(),towerDustParticles:atmosphere.dustCount(),morningMist:atmosphere.mistCount(),dayNight:skySample?{phase:skySample.phase,sun:skySample.sunIntensity,hemi:skySample.hemiIntensity,lamp:skySample.lamp,mist:skySample.mist}:null,drawCalls:calls,meanFPS,resolution:canvas.width+'×'+canvas.height,animations:scene.animatables.length,partyFoxStats:partyFoxRenderer?.info?.(),foxAction:fox?.action,foxClips:fox?.clips?.size,foxVisible:fox?.root.isEnabled(),roninMetrics:roninGLB?.metrics,fps:Math.round(1000/avg),scale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),mobile,shadows:!!shadowGen&&scene.shadowsEnabled,art:paint?'hand-painted':studio?'studio':'classic',referenceStatus,surfaceTextures:paint?.textureCount||studio?.textureCount||0,terrainSource,waterCount,worldBatches,worldInstances,sceneryGLB:sceneryLibrary.size,sceneryPlaced,sceneryErrors:sceneryFailures.size,...(classic.info().worldInstances?classic.info():{}),particles:atmosphere.count(),bloom:!!post?.bloomEnabled,p95:Math.round(p95*10)/10,p99:Math.round(p99*10)/10,fps1low:Math.round(fps1low),samples:samples.length,cpu:Math.round(cpu*10)/10,gpuMs:instrumentation?Math.round(instrumentation.gpuFrameTimeCounter.average/1e5)/10:null,frameMs:Math.round(avg*10)/10,activeMeshes:scene.getActiveMeshes().length,quality:high?'high':fast?'performance':'balanced',activeIndices:scene.getActiveIndices(),cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){wolfView.dispose();scarabView.dispose();lordView.dispose();plasmaView.dispose();droneView.dispose();clearWorld();for(const a of sceneryLibrary.values())a.dispose();sceneryLibrary.clear();poses.clear();activePoses.clear();for(let r of heroRigs.values())r.dispose();heroRigs.clear();instrumentation?.dispose();atmosphere.dispose();fox?.dispose();referenceHero?.dispose();roninGLB?.dispose();armorTex.dispose();paint?.dispose();studio?.dispose();post?.dispose();shadowGen?.dispose();scene.dispose();engine.dispose()}};
+ },info(){return {heroShadows:{...heroShadowStats},graphicsPreset:sakuraPresetActive?{tier:sakuraPresetTier,shadows:!!shadowGen&&scene.shadowsEnabled,shadowMapSize:shadowGen?.getShadowMap()?.getSize()?.width||0,customHeroShadowCasters:sakuraPresetActive&&shadowGen?[...customHeroes.values()].reduce((n,u)=>n+u.a.meshes.filter(m=>shadowGen.getShadowMap().renderList?.includes(m)).length,0):0,bloom:!!post?.bloomEnabled,fxaa:!!post?.fxaaEnabled,abilityLight:!!localLight}:null,engine:'Babylon.js '+B.Engine.Version,api:engine.isWebGPU?'WebGPU':'WebGL',riggedHeroes:rigEnabled?heroRigs.size:0,customHeroAssets:customHeroes.size,classicJungleAssets:jungleModels.size-Number(jungleModels.has('energygolem')),energyGolemLoaded:jungleModels.has('energygolem'),fortresses:[...towerModels.values()].filter(o=>o.fortress).map(o=>({name:o.fortress,visible:o.root.isEnabled(),destroying:!!o.debris,sections:o.debris?.length||5})),rigTriangles,roninAction:customHeroes.get(1)?.active?.name||roninGLB?.action,renderedFrames:frame,sakuraNative:customHeroes.get(0)?.a.skeletons[0]?.bones.length||0,sakuraAction:customHeroes.get(0)?.active?.name||null,campArt:campArt.stats(),towerDustParticles:atmosphere.dustCount(),morningMist:atmosphere.mistCount(),dayNight:skySample?{phase:skySample.phase,sun:skySample.sunIntensity,hemi:skySample.hemiIntensity,lamp:skySample.lamp,mist:skySample.mist}:null,drawCalls:calls,meanFPS,resolution:canvas.width+'×'+canvas.height,animations:scene.animatables.length,partyFoxStats:partyFoxRenderer?.info?.(),foxAction:fox?.action,foxClips:fox?.clips?.size,foxVisible:fox?.root.isEnabled(),roninMetrics:roninGLB?.metrics,fps:Math.round(1000/avg),scale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),mobile,shadows:!!shadowGen&&scene.shadowsEnabled,art:paint?'hand-painted':studio?'studio':'classic',referenceStatus,surfaceTextures:paint?.textureCount||studio?.textureCount||0,terrainSource,waterCount,worldBatches,worldInstances,sceneryGLB:sceneryLibrary.size,sceneryPlaced,sceneryErrors:sceneryFailures.size,...(classic.info().worldInstances?classic.info():{}),particles:atmosphere.count(),bloom:!!post?.bloomEnabled,p95:Math.round(p95*10)/10,p99:Math.round(p99*10)/10,fps1low:Math.round(fps1low),samples:samples.length,cpu:Math.round(cpu*10)/10,gpuMs:instrumentation?Math.round(instrumentation.gpuFrameTimeCounter.average/1e5)/10:null,frameMs:Math.round(avg*10)/10,activeMeshes:scene.getActiveMeshes().length,quality:high?'high':fast?'performance':'balanced',activeIndices:scene.getActiveIndices(),cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){wolfView.dispose();scarabView.dispose();lordView.dispose();plasmaView.dispose();droneView.dispose();clearWorld();for(const a of sceneryLibrary.values())a.dispose();sceneryLibrary.clear();poses.clear();activePoses.clear();for(let r of heroRigs.values())r.dispose();heroRigs.clear();instrumentation?.dispose();atmosphere.dispose();fox?.dispose();referenceHero?.dispose();roninGLB?.dispose();armorTex.dispose();paint?.dispose();studio?.dispose();post?.dispose();shadowGen?.dispose();scene.dispose();engine.dispose()}};
 }
 async function createAsync(canvas,allowGpu=true){
  const B=window.BABYLON,p=new URLSearchParams(location.search);if(allowGpu&&p.get('gpu')!=='0'&&B.WebGPUEngine&&await B.WebGPUEngine.IsSupportedAsync){let e;try{e=new B.WebGPUEngine(canvas,{antialias:false,adaptToDeviceRatio:false});await e.initAsync();return create(canvas,e)}catch(err){console.warn('WebGPU initialization failed',err);e?.dispose();const replacement=canvas.cloneNode();canvas.replaceWith(replacement);return create(replacement)}}

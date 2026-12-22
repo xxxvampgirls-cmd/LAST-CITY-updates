@@ -20,6 +20,35 @@ const WIND=new Set(['sakura','maple','pine','bamboo','bush','flower','grass']);
 const TAU=Math.PI*2, sq=x=>x*x;
 const seedGen=seed=>()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
 
+
+// Visual-only stone fragments, sampled from authoritative collapse time. The
+// water UV offset is -0.086 t with 12 repeats over S+150 world units. Advect in
+// the same positive stream direction and at its speed; never alter pathing.
+export function makeBridgeDebrisPieces(bridge,valley){
+  if(!Number.isFinite(bridge?.closedAt))return [];
+  const r=seedGen((Math.floor(bridge.closedAt*60)^Math.imul(bridge.id+1,73471))>>>0),center=(bridge.x+bridge.y)*.5;
+  return Array.from({length:12},(_,i)=>{
+    const t=center-23+46*(i+.5)/12,side=(r()-.5)*34,origin=valley.stream(t);
+    return {start:bridge.closedAt,t,side,phase:r()*TAU,drop:.58+r()*.28,
+      height:Math.max(10.5,valley.height(origin.x+side,origin.y-side))+1.4+r()*1.8,
+      drift:.86+r()*.28,size:9+r()*6,thickness:3+r()*2,life:10.5+r()*2};
+  });
+}
+export function sampleBridgeDebris(p,now,valley){
+  const age=now-p.start;
+  if(age<0||age>=p.life)return null;
+  const falling=age<p.drop,progress=Math.min(1,age/p.drop),driftAge=Math.max(0,age-p.drop);
+  const speed=.086*(valley.S+150)/12;
+  const t=p.t+progress*(3+Math.cos(p.phase)*2)+driftAge*speed*p.drift;
+  if(t>valley.S+65)return null;
+  const side=p.side+Math.sin(driftAge*2.1+p.phase)*Math.min(2.5,driftAge),pos=valley.stream(t);
+  const waterY=1.36+.27*Math.sin(driftAge*4.1+p.phase)*Math.min(1,driftAge*3);
+  const y=falling?p.height+(1.36-p.height)*progress*progress:waterY;
+  return {x:pos.x+side,y,z:pos.y-side,t,falling,yaw:p.phase+age*(falling?2.7:.55),
+    pitch:(falling?.78*(1-progress):.10)*Math.sin(p.phase+age*5),roll:(falling?.58*(1-progress):.08)*Math.cos(p.phase+age*4),
+    scale:Math.min(1,(p.life-age)/1.5)};
+}
+
 function layoutWorld(w,valley,library,settings) {
   const scarabMarks=new Set(scarabRuinAnchors(w).values());
   const ruins=new Set(scarabRuinsOn(w,settings)?scarabMarks:[]);
@@ -325,7 +354,7 @@ function guardianData(B) {
 
 export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,high=false}){
   const library=new Map(),failures=new Set(),pending=new Map();
-  let valley=null,deckBridges=[],bridgeState=null,bridgeVisuals=[],objects=[],materials=[],textures=[],batches=[],water=null,foam=null,riverMat=null,lastSky=null,nightGlowMat=null,disposed=false;
+  let valley=null,deckBridges=[],bridgeState=null,bridgeVisuals=[],bridgeFragments=null,objects=[],materials=[],textures=[],batches=[],water=null,foam=null,riverMat=null,lastSky=null,nightGlowMat=null,disposed=false;
   let lastHX=NaN,lastHY=NaN;
   let droneCanopies=new Map(),lastDroneX=null,lastDroneY=null,droneCanopyFaded=0;
   let source='painted',worldInstances=0,lastX=NaN,lastY=NaN,lastWidth=NaN,lastHeight=NaN,lastCa=NaN,lastSa=NaN,lastPitch=NaN,lastWind=-1;
@@ -576,6 +605,57 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     const rubble=geometry('crossing stone debris',d,mat);rubble.useVertexColors=true;rubble.freezeWorldMatrix();rubble.setEnabled(false);
     return {patch,rubble};
   }
+
+  // One pooled, instanced irregular masonry shard, shared by all three
+  // crossings. No particle emitter, physics body, per-piece material or shadow
+  // caster. Allocate lazily only after the experiment's first actual collapse.
+  function makeBridgeFragmentBatch(mat){
+    const data=new B.VertexData(),positions=[],indices=[],colors=[],normals=[];
+    const rim=[[-.48,-.30],[-.22,-.48],[.36,-.44],[.52,-.11],[.38,.39],[.02,.48],[-.41,.33],[-.53,.06]];
+    const ring=(y,f,dx=0,dz=0)=>rim.map(([x,z])=>[x*f+dx,y,z*f+dz]);
+    const lower=ring(-.45,.77),mid=ring(0,1),upper=ring(.46,.78,.04,-.03);
+    function face(v,shade){
+      const k=positions.length/3;for(const p of v){positions.push(...p);colors.push(shade,shade*.986,shade*.90,1)}
+      for(let i=1;i<v.length-1;i++)indices.push(k,k+i,k+i+1);
+    }
+    face(upper.slice().reverse(),.79);face(lower,.49);
+    for(let i=0;i<8;i++){
+      const j=(i+1)%8;
+      face([lower[i],lower[j],mid[j],mid[i]],.50+(i%3)*.065);
+      face([mid[i],mid[j],upper[j],upper[i]],.61+(i%3)*.065);
+    }
+    B.VertexData.ComputeNormals(positions,indices,normals,{useRightHandedSystem:true});Object.assign(data,{positions,indices,colors,normals});
+    const mesh=geometry('bridge-current-fragments',data,mat);mesh.useVertexColors=true;mesh.receiveShadows=false;
+    mesh.alwaysSelectAsActiveMesh=true;mesh.freezeWorldMatrix();
+    const matrices=new Float32Array(3*12*16);
+    mesh.thinInstanceSetBuffer('matrix',matrices,16,false);mesh.thinInstanceCount=0;mesh.setEnabled(false);
+    return {mesh,matrices,scale:new B.Vector3(),position:new B.Vector3(),rot:new B.Quaternion(),matrix:new B.Matrix()};
+  }
+  function syncBridgeDebris(v){
+    if(!bridgeState)return;
+    const t=v.time||0,width=v.cw/v.scale,height=v.ch/v.scale;
+    let count=0;
+    for(const q of bridgeVisuals){
+      const b=bridgeState.bridges[q.id];
+      if(Number.isFinite(b.closedAt)&&q.lastCollapse!==b.closedAt){
+        q.lastCollapse=b.closedAt;
+        q.fragments=t-b.closedAt<13?makeBridgeDebrisPieces(b,valley):[];
+      }
+      if(!q.fragments?.length)continue;
+      if(t-q.lastCollapse>=13){q.fragments=[];continue;}
+      for(const piece of q.fragments){
+        const a=sampleBridgeDebris(piece,t,valley);if(!a)continue;
+        const dx=a.x-v.cam.x,dz=a.z-v.cam.y;
+        if(Math.abs(dx*v.ca+dz*v.sa)>width*.5+32||Math.abs((dx*v.sa-dz*v.ca)*(v.sin||.65))>height*.57+52)continue;
+        bridgeFragments??=makeBridgeFragmentBatch(q.mesh.material);
+        const f=bridgeFragments,k=count++*16;
+        f.scale.set(piece.size*a.scale,piece.thickness*a.scale,piece.size*.7*a.scale);
+        f.position.set(a.x,a.y,a.z);B.Quaternion.RotationYawPitchRollToRef(a.yaw,a.pitch,a.roll,f.rot);
+        B.Matrix.ComposeToRef(f.scale,f.rot,f.position,f.matrix);f.matrix.copyToArray(f.matrices,k);
+      }
+    }
+    if(bridgeFragments){const f=bridgeFragments;f.mesh.thinInstanceCount=count;f.mesh.setEnabled(count>0);if(count)f.mesh.thinInstanceBufferUpdated('matrix');}
+  }
   function syncBridgeVisuals(){
     if(!bridgeState)return;
     for(const q of bridgeVisuals){
@@ -718,7 +798,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     }
   }
   function clear(){
-    deckBridges=[];bridgeState=null;bridgeVisuals=[];duelGround=null;
+    deckBridges=[];bridgeState=null;bridgeVisuals=[];bridgeFragments=null;duelGround=null;
     for(const o of objects)o.dispose();
     for(const m of materials)m.dispose();
     for(const t of textures)t.dispose();
@@ -822,7 +902,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     source=(valley.battleground?'Sakura Battleground · ':'Classic · ')+(valley.n+1)+'²';
   }
   function update(v,sky=null){
-    if(!valley)return;syncBridgeVisuals();
+    if(!valley)return;syncBridgeVisuals();syncBridgeDebris(v);
     if(sky!==lastSky&&riverMat){
       if(sky){riverMat.diffuseColor.set(...sky.waterTint);riverMat.emissiveColor.set(...sky.waterGlow)}
       else {riverMat.diffuseColor.set(1,1,1);riverMat.emissiveColor.set(.012,.045,.051)}
