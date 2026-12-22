@@ -1,0 +1,16 @@
+START {"hero":"Ниндзя","range":76,"distance":217.8754728478175,"hp":520}
+READY ⚒ Разрушить мост
+Мост 2 · 520/520
+LAYOUT landscape {"rect":{"x":350.1875,"y":271,"w":143.625,"h":40},"overlap":[]}
+LAYOUT portrait {"rect":{"x":0,"y":0,"w":0,"h":0},"overlap":[]}
+CHASE {"time":181.15000000000012,"phase":"open","hp":520,"range":76,"center":189.46398603735545,"edge":105.78718707889921,"local":{"l":-188.78718707889905,"r":15.999999999999844},"target":"bridge","route":1,"button":true,"actor":"","rigs":10}
+CHASE {"time":181.60000000000048,"phase":"open","hp":473,"range":76,"center":157.9330805582259,"edge":74.12052041223362,"local":{"l":-157.12052041223347,"r":15.999999999999844},"target":"bridge","route":0,"button":true,"actor":"Ниндзя","rigs":10}
+STOP {"time":182.60000000000127,"phase":"open","hp":473,"range":76,"center":157.9330805582259,"edge":74.12052041223362,"local":{"l":-157.12052041223347,"r":15.999999999999844},"target":null,"route":0,"button":true,"actor":"Ниндзя","rigs":10}
+DAMAGE {"time":182.80000000000143,"phase":"open","hp":473,"range":76,"center":157.9330805582259,"edge":74.12052041223362,"local":{"l":-157.12052041223347,"r":15.999999999999844},"target":"bridge","route":0,"button":true,"actor":"Ниндзя","rigs":10}
+DAMAGE {"time":184.4000000000027,"phase":"open","hp":355.5,"range":76,"center":157.9330805582259,"edge":74.12052041223362,"local":{"l":-157.12052041223347,"r":15.999999999999844},"target":"bridge","route":0,"button":true,"actor":"Ниндзя","rigs":10}
+DAMAGE {"time":186.00000000000398,"phase":"open","hp":254.45,"range":76,"center":157.9330805582259,"edge":74.12052041223362,"local":{"l":-157.12052041223347,"r":15.999999999999844},"target":"bridge","route":0,"button":true,"actor":"Ниндзя","rigs":10}
+DAMAGE {"time":187.60000000000525,"phase":"open","hp":144,"range":76,"center":157.9330805582259,"edge":74.12052041223362,"local":{"l":-157.12052041223347,"r":15.999999999999844},"target":"bridge","route":0,"button":true,"actor":"Ниндзя","rigs":10}
+DAMAGE {"time":189.20000000000653,"phase":"closing","hp":0,"range":76,"center":157.9330805582259,"edge":74.12052041223362,"local":{"l":-157.12052041223347,"r":15.999999999999844},"target":null,"route":0,"button":false,"actor":"Ниндзя","rigs":10}
+DAMAGE {"time":190.8000000000078,"phase":"closing","hp":0,"range":76,"center":157.9330805582259,"edge":74.12052041223362,"local":{"l":-157.12052041223347,"r":15.999999999999844},"target":null,"route":0,"button":false,"actor":"Ниндзя","rigs":10}
+DAMAGE {"time":191.20000000000812,"phase":"closed","hp":0,"range":76,"center":157.9330805582259,"edge":74.12052041223362,"local":{"l":-157.12052041223347,"r":15.999999999999844},"target":null,"route":0,"button":false,"actor":"Ниндзя","rigs":10}
+errors []
