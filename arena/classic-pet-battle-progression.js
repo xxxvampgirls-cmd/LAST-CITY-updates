@@ -30,7 +30,7 @@
  function guard(owner,pet,attacker,damage,time,lineClear){
   if(owner?.kind!=='hero'||!(owner.hp>0)||!(owner.max>0)||!(owner.team===0||owner.team===1)||
      !Number.isInteger(owner.petBattleLevel)||owner.petBattleLevel<5||!pet?.summoned||
-     attacker?.team!==1-owner.team||(attacker.kind!=='hero'&&attacker.kind!=='minion')||
+     !((attacker?.team===1-owner.team&&(attacker.kind==='hero'||attacker.kind==='minion'))||(attacker?.kind==='nightWolf'&&attacker.team===2&&attacker.exposed&&attacker.hp>0))||
      !Number.isFinite(damage)||damage<=0||!Number.isFinite(time)||owner.shield>time||pet.guardReadyAt>time||
      (!(pet.interceptUntil>time)&&owner.hp-damage>owner.max*.35)||
      !(Math.hypot(owner.x-pet.x,owner.y-pet.y)<=72)||!lineClear(pet,owner))return 0;

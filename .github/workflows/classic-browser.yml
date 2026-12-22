@@ -32,6 +32,7 @@ on:
       - 'tests/classic-fox-caution-browser.cjs'
       - 'tests/classic-bot-pet-support*'
       - 'tests/classic-pet-emotions*'
+      - 'tests/classic-night-hunt*'
       - 'tests/classic-fox-audio*'
       - 'tests/classic-neutral-foley*'
       - 'tests/classic-footsteps*'
@@ -143,6 +144,8 @@ jobs:
           node tests/classic-bot-pet-support-browser.cjs
           node --test tests/classic-pet-emotions.test.cjs
           node tests/classic-pet-emotions-browser.cjs
+          node --test tests/classic-night-hunt.test.cjs tests/classic-night-hunt-asset.test.cjs
+          node tests/classic-night-hunt-browser.cjs
           node tests/classic-bot-dodge-browser.cjs
           node --test tests/classic-siege-defense.cjs
           node tests/classic-siege-defense-browser.cjs
