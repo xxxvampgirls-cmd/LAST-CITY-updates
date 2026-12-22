@@ -649,13 +649,82 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     }
   }
   function clear(){
-    deckBridges=[];
+    deckBridges=[];duelGround=null;
     for(const o of objects)o.dispose();
     for(const m of materials)m.dispose();
     for(const t of textures)t.dispose();
     objects=[];materials=[];textures=[];batches=[];water=null;foam=null;riverMat=null;lastSky=null;nightGlowMat=null;
     droneCanopies.clear();lastDroneX=lastDroneY=null;droneCanopyFaded=0;
     valley=null;worldInstances=0;lastX=lastY=lastWidth=NaN;lastWind=-1;
+  }
+  // The honour shrine is part of the existing scene, but behind the mountain
+  // silhouette and inaccessible to ordinary navigation. No second world or GLBs.
+  let duelGround=null;
+  function makeDuelShrine(q,layout){
+    duelGround=q;
+    const tex=dynamic('honour shrine stone mosaic',1024,1024),g=tex.getContext(),rng=seedGen(9834);
+    const C=512;
+    g.fillStyle='#8d9285';g.fillRect(0,0,1024,1024);
+    const circle=(r,col,width)=>{g.beginPath();g.arc(C,C,r,0,TAU);g.strokeStyle=col;g.lineWidth=width;g.stroke()};
+    // Individually cut radial limestone slabs, with wide quiet central fighting space.
+    let bands=[0,115,220,332,449,490];
+    for(let j=1;j<bands.length;j++){
+      const n=12+j*8;
+      for(let i=0;i<n;i++){
+        const a=i*TAU/n+(j%2)*.32,b=(i+1)*TAU/n+(j%2)*.32;
+        const v=Math.floor(137+rng()*24);
+        g.fillStyle='rgb('+v+','+(v+5)+','+(v-5)+')';
+        g.beginPath();g.arc(C,C,bands[j]-2,a+.004,b-.004);g.arc(C,C,bands[j-1]+2,b-.004,a+.004,true);g.closePath();g.fill();
+      }
+    }
+    for(let i=0;i<1800;i++){const x=rng()*1024,y=rng()*1024;g.fillStyle=rng()<.5?'#dce0cb18':'#343c351a';g.fillRect(x,y,2+rng()*5,1+rng()*4)}
+    circle(449,'#3f554e',9);circle(461,'#d2ba7e',5);circle(473,'#687974',8);
+    circle(222,'#aebbb0',3);circle(115,'#c2b885',4);
+    // Small eight-petal crest cut into the centre; readable but not an attack indicator.
+    g.save();g.translate(C,C);g.strokeStyle='#52675e';g.lineWidth=3;
+    for(let i=0;i<8;i++){g.rotate(TAU/8);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-37,-34,0,-82);g.quadraticCurveTo(37,-34,0,0);g.stroke()}g.restore();
+    tex.update(false);tex.wrapU=tex.wrapV=B.Texture.CLAMP_ADDRESSMODE;
+    const stone=surface('honour shrine limestone');stone.diffuseTexture=tex;stone.specularColor=rgb(.035,.035,.025);
+    const stoneBase=surface('honour shrine basalt');stoneBase.diffuseColor=rgb(.27,.36,.34);
+    function disk(name,r,top,bottom,mat){
+      const d=new B.VertexData(),positions=[],uvs=[],indices=[],normals=[];
+      // Two independent rings and a top cap avoid stretched cap UVs on the sides.
+      positions.push(q.x,top,q.y);uvs.push(.5,.5);
+      const n=96;
+      for(let i=0;i<=n;i++){const a=i*TAU/n,co=Math.cos(a),si=Math.sin(a);positions.push(q.x+r*co,top,q.y+r*si);uvs.push(.5+.5*co,.5+.5*si);if(i)indices.push(0,i+1,i)}
+      for(let i=0;i<=n;i++){const a=i*TAU/n,x=q.x+r*Math.cos(a),z=q.y+r*Math.sin(a);positions.push(x,top,z,x,bottom,z);uvs.push(i/n,1,i/n,0);const k=n+2+i*2;if(i)indices.push(k-2,k,k-1,k-1,k,k+1)}
+      B.VertexData.ComputeNormals(positions,indices,normals);if(normals[1]<0)for(let i=0;i<normals.length;i++)normals[i]*=-1;
+      Object.assign(d,{positions,indices,uvs,normals});geometry(name,d,mat).freezeWorldMatrix();
+    }
+    const garden=surface('honour shrine gravel and moss');
+    const gardenTex=dynamic('honour shrine moss atlas',512,512),gg=gardenTex.getContext();
+    gg.fillStyle='#647b69';gg.fillRect(0,0,512,512);
+    for(let i=0;i<420;i++){
+      const a=rng()*TAU,r=Math.sqrt(rng())*256,x=256+Math.cos(a)*r,y=256+Math.sin(a)*r;
+      const grad=gg.createRadialGradient(x,y,0,x,y,8+rng()*22);
+      grad.addColorStop(0,['#b4b1978c','#405d4e9c','#a0a7876f','#607454a0'][i%4]);grad.addColorStop(1,'#60745400');
+      gg.fillStyle=grad;gg.fillRect(x-32,y-32,64,64);
+    }
+    for(let i=0;i<1600;i++){const x=rng()*512,y=rng()*512;gg.fillStyle=i%3===0?'#e3ca9e52':'#32483a42';gg.fillRect(x,y,1+rng()*3,1+rng()*2)}
+    gardenTex.update(false);garden.diffuseTexture=gardenTex;garden.specularColor=rgb(.01,.01,.01);
+    disk('honour shrine island',460,-8,-65,garden);
+    disk('honour shrine foundation',q.radius+21,-2,-17,stoneBase);
+    disk('honour shrine fighting floor',q.radius+8,.65,-2,stone);
+    const put=(asset,a,r,w,h,base=-8)=>layout.push({asset,x:q.x+Math.cos(a)*r,y:q.y+Math.sin(a)*r,r:w,height:h,angle:-a+Math.PI/2,base,seed:a*19});
+    for(let i=0;i<8;i++){
+      const a=i*TAU/8;
+      put('lantern',a,210,10,31,-2);
+      put(i%2?'pine':'sakura',a+.18,282,35,82);
+      put('crag',a-.21,345,53,91);
+      put('bush',a+.2,247,19,13);
+      put('flower',a+.12,224,10,9,-2);
+      put('crag',a-.16,227,13,19,-2);
+      put('crag',a+.39,410,57,67);
+    }
+    for(const a of [-Math.PI/2,Math.PI/2])put('gate',a,245,55,92,-2);
+    for(const a of [0,Math.PI])put('gate',a,255,44,68,-2);
+    put('shrine',Math.PI,345,73,112);
+    put('shrine',0,345,73,112);
   }
   function setup(w){
     clear();
@@ -665,7 +734,9 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     const p=new URLSearchParams(location.search);
     valley=makeValley(w,mobile||fast||(p.get('battleground')!=='off'&&window.classicHUD?.quality==='Low'),p.get('battleground')||'full');
     const layout=layoutWorld(w,valley,library,p);
-    makeLand(w,layout);makeRidges();makeRiver();makeBattlegroundBridges();populate(layout);
+    makeLand(w,layout);makeRidges();makeRiver();makeBattlegroundBridges();
+    if(w.index===0&&w.duelPocket)makeDuelShrine(w.duelPocket,layout);
+    populate(layout);
     w.nightLamps=layout.filter(a=>a.asset==='lantern'&&a.renderHeight>0).map(a=>({x:a.x,z:a.y,y:a.renderGround+a.renderHeight*.73,size:Math.max(7,Math.min(22,a.renderHeight*.85))}));
     if(w.index===0&&valley.battleground&&p.get('droneReadability')!=='off'){
       const leaves=batches.filter(b=>b.ghost&&DRONE_CANOPY_ASSETS.has(b.key)).flatMap(b=>b.items);
@@ -773,7 +844,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       if(Math.abs(x-b.x)<142+extent&&Math.abs(y-b.y)<142+extent)return null;
     return valley.land;
   }
-  return {prepare,setup,update,clear,shadowCasters:()=>batches.filter(b=>/^(sakura|maple|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|lantern)$/.test(b.key)).map(b=>b.mesh),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>valley?.height(x,y)||0,
+  return {prepare,setup,update,clear,shadowCasters:()=>batches.filter(b=>/^(sakura|maple|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|lantern)$/.test(b.key)).map(b=>b.mesh),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:valley?.height(x,y)||0,
     info:()=>({terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,droneCanopyFocus:lastDroneX,droneCanopyFaded,
       sceneryGLB:Object.keys(KIT).filter(key=>library.has(key)).length,sceneryPlaced:worldInstances,sceneryErrors:failures.size,
       nightPanels:batches.reduce((n,b)=>n+(b.light?.isEnabled()?b.light.thinInstanceCount:0),0),foliageLevels:batches.filter(b=>b.lods).map(b=>b.level),sceneryVisible:batches.reduce((n,b)=>n+b.shown.length,0)}),

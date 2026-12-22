@@ -10,6 +10,8 @@ if(process.env.CI){
   ['tests/classic-tower-dust-browser.cjs'],
   ['--test','tests/classic-day-night.test.mjs'],
   ['tests/classic-day-night-browser.cjs'],
+  ['--test','tests/classic-duel.test.mjs'],
+  ['tests/classic-duel-browser.cjs'],
   ['--test','tests/classic-energy-golem.mjs'],
   ['tests/classic-energy-golem-browser.cjs'],
   ['--test','tests/classic-guardian-view.mjs'],
