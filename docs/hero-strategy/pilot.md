@@ -1,0 +1,9 @@
+# Classic · Hero Strategy pilot (unreleased)
+
+Basis: 174.7 bridge-roster exact source, SHA f7cc3e12..., candidate 9ea7bec7...; only Sakura Garden Classic. Existing three item prices, slots, stats, actual paid transactions, base safety and other maps unchanged. Role-specific profiles and defensive decision based on actual recent damage from opposing heroes; no hidden enemy data or difficulty boosts. Player retains all purchase choices, recommendation only.
+
+## Tests
+- Three focused tests cover five roles, short pressure decay/recovery, all 56 possible incomplete inventories per role, no seventh slot. All pass.
+- Real Chromium touch / 2D fallback: Oni's initial advice changes to armor after actual incoming hit; user can still purchase katana for 120 gold, +15 attack. Existing three shop cards/close all hittable at 844x390 and 320x568. Nine bots near their actual team base spend exactly paid gold, six slots, bonus HP matches purchased items for every role. No browser errors.
+- Paired actual fixed-step 5x5, seed137, no player auto-buy (same behavior on both variants), profile pet unchanged. Blue player: 663.37s -> 921.80s, winner blue; red player: 557.18s -> 572.75s, winner red. All four natural base destructions, 0 sampled blocked terrain, hero overlaps or protected structure damage. Blue battle is substantially longer and Lord captures 3:1 -> 6:1; red Lord 4:1 -> 3:0. These are simulated game seconds, not real FPS.
+- Initial long pressure variant rejected (all nine bots guarded, winner changed in same blue scenario). Refined short defensive window yields distinct complete builds (attack 89/HP190, balanced 74/290, tank 37/445), with visible adaptive purchases. This does NOT establish overall balance, exact counters, or absence of dominant strategy. Do not release yet; tune tank defense vs pace, add meaningful class-specific counterplay and verify with further independent matched scenarios. Hero Strategy remains open.
