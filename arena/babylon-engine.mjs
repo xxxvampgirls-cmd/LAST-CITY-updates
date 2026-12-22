@@ -28,13 +28,13 @@ import {bindFeet,floorContact} from './classic-feet.mjs?v=classic-motion-living1
 import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=classic-recall1';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
-import {createClassicWorld} from './classic-world.mjs?v=sakura-river-depth1';
+import {createClassicWorld} from './classic-world.mjs?v=sakura-bridge-shadow1';
 import {dayNightAt} from './classic-day-night.mjs?v=1';
 window.ClassicDayNight=Object.freeze({sample:dayNightAt});
 import {loadSamurai} from './samurai-pack.mjs?v=1';
 import {createPaintKit} from './paint-engine.mjs?v=100';
 import {loadReferenceHero} from './ftm-reference.mjs?v=100';
-import {createAtmosphere} from './atmosphere.mjs?v=sakura-daynight1';
+import {createAtmosphere} from './atmosphere.mjs?v=sakura-river-haze1';
 import {makeStudioMaterials} from './studio-materials.mjs?v=91';
 import {makeRoninPrototype} from './ronin-prototype.mjs?v=101';
 import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=fox-shapes-2';
@@ -497,7 +497,7 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
   if(sakuraPresetUltra){scale=1;if(post){post.fxaaEnabled=true;post.bloomEnabled=true}}
 
   if(!readyGround){worldId=w.id;classic.setup(w);
-   if(shadowGen){for(const m of classic.shadowCasters())shadowGen.addShadowCaster(m,false);for(const rig of heroRigs.values()){if(sakuraPresetActive){heroCastOwners.set(rig.mesh,rig.mesh);shadowGen.addShadowCaster(rig.mesh,false)}else shadowGen.addShadowCaster(rig.mesh,false)}for(const u of customHeroes.values())syncNativeHeroCasters(u);}
+   if(shadowGen){for(const m of classic.shadowCasters()){if(m.name==='vermilion stone crossing')shadowBoundsSafe.add(m);shadowGen.addShadowCaster(m,false)}for(const rig of heroRigs.values()){if(sakuraPresetActive){heroCastOwners.set(rig.mesh,rig.mesh);shadowGen.addShadowCaster(rig.mesh,false)}else shadowGen.addShadowCaster(rig.mesh,false)}for(const u of customHeroes.values())syncNativeHeroCasters(u);}
    return}const ambient=['#eef2e0','#aacbdf','#ead6b8','#c4e5ff','#dae5ce'][w.index],direct=['#ffe6cb','#cceaff','#ffe0b4','#e1f4ff','#e5ddc0'][w.index];hemi.diffuse=B.Color3.FromHexString(ambient);sun.diffuse=B.Color3.FromHexString(direct);worldId=w.id;let S=w.size,ext=material('exterior',w.index===3?'#8faab0':w.index===2?'#3e4d54':'#506e59',false);mats.push(ext);plane('exterior',-260,260,S+260,-S-260,-5,ext);scene.clearColor=B.Color4.FromColor3(ext.diffuseColor,1);
   let ground=readyGround||terrainCanvas(w,neoMode(w,settings)),tx=new B.DynamicTexture('painted-terrain',{width:ground.width,height:ground.height},scene,true,B.Texture.TRILINEAR_SAMPLINGMODE);tx.getContext().drawImage(ground,0,0);tx.update(false);tx.anisotropicFilteringLevel=4;textures.push(tx);let gm=material('terrain','#ffffff',!!shadowGen);gm.emissiveColor=B.Color3.Black();if(shadowGen){gm.diffuseTexture=tx;gm.specularColor=B.Color3.Black()}else{gm.emissiveTexture=tx;gm.diffuseColor=B.Color3.Black()}mats.push(gm);let land=plane('terrain',0,0,S,-S,0,gm);land.receiveShadows=!!shadowGen;makeWater(ground.lcWater||[]);
   const district=neoMode(w,settings);
