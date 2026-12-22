@@ -59,6 +59,31 @@ export function makeValley(w, mobile, artMode="off") {
   }
   return {S,n,step,samples,stream,bank,bridges,land,height,battleground};
 }
+// A continuous shore-aware water ribbon. Each control point covers the local
+// terrain cell so its triangles never cut a visible triangular hole through water.
+// This is render-only: terrain, actor support and river collision stay authoritative.
+export function shorelineRiverGeometry(valley){
+  const rows=[-38,-30,-22,-14,-7,0,7,14,22,30,38],segments=360,dt=(valley.S+150)/segments;
+  const positions=[],indices=[],normals=[],uvs=[];
+  for(let i=0;i<=segments;i++){
+    const t=dt*i-75,o=valley.stream(t);
+    for(let j=0;j<rows.length;j++){
+      const side=rows[j],x=o.x+side,z=o.y-side;
+      let h=-.85;
+      // Neighbor coverage is deliberately conservative to avoid visible soil
+      // shards where the regular water and ground triangles meet at different angles.
+      const dr=Math.max(j?side-rows[j-1]:0,j+1<rows.length?rows[j+1]-side:0)*.75;
+      for(const f of [-.75,0,.75]){
+        const w=valley.stream(t+dt*f);
+        for(const r of [-dr,0,dr])h=Math.max(h,valley.land(w.x+side+r,w.y-side-r)+.28);
+      }
+      positions.push(x,h,z);normals.push(0,1,0);uvs.push((side+38)/76,i/30);
+      if(i&&j){const k=i*rows.length+j,a=k-rows.length-1,b=k-rows.length,c=k-1;indices.push(a,b,c,b,k,c);}
+    }
+  }
+  return {positions,indices,normals,uvs};
+}
+
 
 function line(g,ps,width,c) {
   g.beginPath();ps.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));

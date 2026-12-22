@@ -1,0 +1,110 @@
+{
+  "baseline": {
+    "sampleCount": 1358,
+    "bad": 138,
+    "max": 2.85,
+    "bySection": [
+      6,
+      0,
+      2,
+      1,
+      60,
+      0,
+      0,
+      60,
+      1,
+      2,
+      0,
+      6
+    ],
+    "tested": [
+      107,
+      116,
+      112,
+      116,
+      114,
+      114,
+      114,
+      114,
+      116,
+      112,
+      116,
+      107
+    ],
+    "vertices": 362,
+    "triangles": 360
+  },
+  "candidate": {
+    "sampleCount": 21710,
+    "bad": 0,
+    "max": -0.2794227940241494,
+    "bySection": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tested": [
+      1703,
+      1840,
+      1824,
+      1840,
+      1824,
+      1824,
+      1824,
+      1824,
+      1840,
+      1824,
+      1840,
+      1703
+    ],
+    "vertices": 3971,
+    "triangles": 7200
+  },
+  "actualMediumDrawsMeanBefore": [
+    32.5,
+    71.0,
+    101.0,
+    65.0,
+    90.0,
+    102.5,
+    63.0,
+    57.0,
+    99.0,
+    85.5,
+    32.5
+  ],
+  "actualMediumDrawsMeanAfter": [
+    32.5,
+    71.0,
+    101.0,
+    65.0,
+    90.0,
+    102.5,
+    63.0,
+    57.0,
+    99.0,
+    85.5,
+    32.5
+  ],
+  "denseScan": {
+    "terrainLOD": [
+      128,
+      176
+    ],
+    "samplesPerLOD": 81418,
+    "intersectionsPerLOD": [
+      0,
+      0
+    ]
+  },
+  "scope": "Sakura Garden only. Native WebGL browser. Not hardware FPS."
+}
