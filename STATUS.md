@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 174.5 · Лисёнок в укрытии (#150) · Cloudflare Pages
+**Опубликовано:** Classic 174.7 · Фирменный стиль, лобби и мосты для всех героев (#152) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 18:58 (Израиль)
+**Обновлено:** 22.12.2026, 19:20 (Израиль)
 
-**Очередь:** 63% закрытых пунктов · 34 готово / 3 в работе / 17 ждут. Это не оценка готовности всей игры.
+**Очередь:** 65,5% закрытых пунктов · 36 готово / 2 в работе / 17 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** SAKURA-BRAND-TYPOGRAPHY + BRIDGE-ALL-HEROES · 174.7: повтор единственного отменённого CI job Тизер 001 завершён и передан. Пять CI успешны, lobby отменён на скачивании зависимостей; перезапущен только lobby.
+**Сейчас:** DAY & NIGHT SHOWCASE 001 · Съёмка пяти ракурсов 174.7 опубликована и проверена; ролик из реального цикла освещения.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -61,16 +61,18 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-DEPTH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L164) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-HAZE-SHADOW](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L165) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-CONTEXT-ATTACK](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L166) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-ALL-HEROES](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L167) — в работе · Все десять героев и browser CI #152 прошли, ждём единственный lobby job.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-ALL-HEROES](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L167) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [FOX-SHELTER-JUMP](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L168) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SAKURA-BRAND-TYPOGRAPHY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L169) — в работе · Пять CI #152 зелёные: lobby отменён на установке Chromium, повторён только этот job.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SAKURA-BRAND-TYPOGRAPHY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L169) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L171) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L172) — ожидает
 - Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L178) — ожидает
 - Срочное рекламное видео · Patreon · [OFFICIAL GAMEPLAY TEASER 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L182) — готово · Проверено и выполнено.
+- Срочное рекламное видео · Patreon · [DAY & NIGHT SHOWCASE 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L184) — в работе · Съёмка реальных рассвета, дня, заката и ночи в пяти ракурссах.
 
 ## История обновлений
 
+- Classic 174.7 (#152): фирменный логотип и шрифт, лобби без наложений, шарф Ниндзя и доступность разрушения моста у всех десяти героев.
 - Classic 174.5 (#150): лисёнок прыгает в куст и скрывается вместе с хозяином.
 - Classic 174.4 (#149): скрытая контекстная кнопка разрушения моста и атака реального края.
 - Classic 174.3 (#148): исправленный туман и настоящие тени всех трёх мостов.
@@ -103,6 +105,7 @@
 
 ## Проверки
 
+- Classic 174.7: CI 6/6, точные пять публичных файлов, четыре размера меню, один canvas; 20/20 доступность кнопки и десять реальных касаний/урона/отмен.
 - Тизер 001: 2 реальные полные партии, 2 MP4 15,000 с, 360 кадров/24 fps, 1920×1080 и 1080×1920; исходники сохранены, передано владельцу.
 - HERO STRATEGY пилот: 3 теста, 9 оплаченных сборок, магазин 844×390 и 320×568, 4 парных матча до победы (663→922 и 557→573 с; баланс ещё не принят).
 - Classic 174.7 кандидат: 16/20→20/20 доступность кнопки; 10/10 касаний, ударов и отмен, защита до 3:00 и иммунитет; настоящий матч в резервном 2D Chromium.
