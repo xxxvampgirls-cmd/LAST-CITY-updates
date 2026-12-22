@@ -42,7 +42,7 @@ export function createAtmosphere(B,scene,mobile,fast){
  function put(b,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0){if(b.n>=b.max)return;sc.set(sx,sy,sz);pos.set(x,y,z);B.Quaternion.RotationYawPitchRollToRef(ry,rx,rz,rot);B.Matrix.ComposeToRef(sc,rot,pos,matrix);matrix.copyToArray(b.data,b.n++*16)}
  const battle=combat(B,scene,batch,put,sparks,debris,mobile);
  const money=treasury(B,scene,batch,put,mobile);
- function update(v,w,height,sky=null){towerDustCount=0;mistCount=0;if(w.index!==0){releaseDust();releaseMist()}else {if(v.towerDust?.length&&!dust)makeDust();if(sky?.mist>.05&&!mist&&!fast)makeMist()}for(let b of groups)b.n=0;let t=v.time||0,cam=v.cam;
+ function update(v,w,height,sky=null){towerDustCount=0;mistCount=0;if(w.index!==0){releaseDust();releaseMist()}else {if(v.towerDust?.length&&!dust)makeDust();if((sky?.mist>.05||v.nightLairs?.length&&v.time%480>=330&&v.time%480<466)&&!mist&&!fast)makeMist()}for(let b of groups)b.n=0;let t=v.time||0,cam=v.cam;
  money(v,height);battle(v,height);
  if(dust&&w.index===0&&v.cw/v.scale<1550){
   const pitch=-Math.atan2(v.sin||.65,v.cos||.76),yaw=Math.atan2(-(v.sa||0),v.ca??1);
@@ -81,6 +81,14 @@ export function createAtmosphere(B,scene,mobile,fast){
    if((w.river.bridges||[]).some(b=>Math.hypot(b.x-point.x,b.y-point.y)<108))continue;
    put(mist,point.x,13+2*Math.sin(j*2.4+t*.11),point.y,75+13*Math.sin(j*1.7),13+2*Math.cos(j*2.4),1,pitch,yaw,.04*Math.sin(j));
    mistCount++;
+  }
+ }
+ // Reuse the same feathered alpha batch for subtle mountain fog; no new lights or mesh.
+ if(mist&&w.index===0&&v.nightLairs?.length&&t%480>=330&&t%480<466&&!fast&&v.cw/v.scale<1500){
+  const pitch=-Math.atan2(v.sin||.65,v.cos||.76),yaw=Math.atan2(-(v.sa||0),v.ca??1);
+  mist.mat.alpha=Math.max(sky?.mist>.05?Math.min(.16,sky.mist*.16):0,.105);
+  for(const l of v.nightLairs){if(Math.hypot(cam.x-l.home.x,cam.y-l.home.y)>470)continue;const x=l.home.x,y=l.home.y,dir=x>w.size/2?-1:1;
+   for(let j=0;j<(mobile?2:3)&&mist.n<mist.max;j++){const px=x+dir*(13+j*32+7*Math.sin(t*.17+j)),py=y+(j-1)*34+6*Math.cos(t*.12+j);put(mist,px,height(px,py)+8,py,55+j*7,12+j*2,1,pitch,yaw);mistCount++;}
   }
  }
  for(let f of v.combatFx||[]){let life=Math.max(0,Math.min(1,f.life)),p=1-life,a=f.a,b=f.b;
