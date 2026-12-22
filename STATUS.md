@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 175.4 · Индивидуальные эмоции питомцев (#159) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 23:18 (Израиль)
+**Обновлено:** 22.12.2026, 23:55 (Израиль)
 
 **Очередь:** 75% закрытых пунктов · 42 готово / 6 в работе / 8 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** BATTLEFIELD-NIGHT-HUNT · Ночная охота · проверенный CC0 донор, интеграция 175.4 опубликована, CI 6/6. Проверены 10 ригов питомцев одновременно. Источник волков проверен, интеграция и приёмка впереди.
+**Сейчас:** BATTLEFIELD-NIGHT-HUNT · 175.5 · Ночная охота, CI и видео Две стаи, сухой берег, лидер, возврат и звук реализованы в кандидате. 12 unit, два контрольных матча, мобильный 3D тест. Дополнительная проверка баланса и визуальная приёмка впереди.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -45,7 +45,7 @@
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-MATCH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L129) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-WORLD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L130) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DAY-NIGHT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L131) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-NIGHT-HUNT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — в работе · Исследование CC0 донора завершено; следующий этап — маршруты, механика, визуальная интеграция, баланс/CI и приёмка.
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-NIGHT-HUNT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — в работе · Draft #160: основные механики реализованы, проверен сухой берег и реальные 3D риги. CI, уточнение баланса, видео и визуальная приёмка; не опубликовано.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DUEL-OF-HONOR](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L133) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L134) — готово · Проверено и выполнено.
 - Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN · [GRAPHICS-PRESETS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L138) — готово · Проверено и выполнено.
@@ -113,6 +113,8 @@
 
 ## Проверки
 
+- Кандидат 175.5: реальные мобильные 3D риги, 101 контакт, 10 волков, 4 аудиобуфера, законная награда, ноль выявленных нарушений сухого берега/коллизий/защиты и возврат. 12 unit/asset.
+- Кандидат 175.5: два парных полных 5×5 seed137, включённая охота 663,88 / 910,78 с, один изменившийся победитель; эксперимент выключен совпал с публичной 175.4. Дополнительный баланс проверяется.
 - Публичная 175.4: точные HTML/JS, 4 индивидуальных клипа, возвращение к ожиданию и стационарная реакция на хозяина, 10 героев.
 - Classic 175.4: CI 6/6, 2 unit, реальная контрольная 3D-сцена с 10 одновременно отображаемыми анимированными питомцами, ограниченный пул и отсутствие ошибок.
 - NIGHT HUNT: CC0 источник подтверждён, реально проверенный GLB 1962 треугольника, 51 сустав и 12 канонических клипов. Не реализован.
