@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 173.2 · Живое окружение (#137) · Сад сакуры · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 10:22 (Израиль)
+**Обновлено:** 22.12.2026, 10:34 (Израиль)
 
 **Очередь:** 46,5% закрытых пунктов · 20 готово / 1 в работе / 22 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** BATTLEFIELD-DAY-NIGHT · Видео визуально одобрено; готовится отдельный PR. Все четыре фазы, три режима освещения, вода, окна, фонари, утренний туман, длинные тени и плавный переход окружения проверены локально. Требуются CI и публичная проверка.
+**Сейчас:** BATTLEFIELD-DAY-NIGHT · Видео одобрено, PR #138 проходит CI. Все четыре фазы, три режима освещения, вода, окна, фонари, утренний туман, длинные тени и плавный переход окружения проверены локально. Требуются CI и публичная проверка.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -44,7 +44,7 @@
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-LORD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L128) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-MATCH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L129) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-WORLD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L130) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DAY-NIGHT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L131) — в работе · Владелец принял MP4, кандидат 173.3 проверен локально; отдельный PR и CI.
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DAY-NIGHT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L131) — в работе · Владелец принял MP4, кандидат 173.3 проверен локально; CI #138 ещё проходит.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DUEL-OF-HONOR](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — ожидает
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L133) — ожидает
 - LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4) · [PREMIUM TERRAIN DESIGN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L138) — ожидает

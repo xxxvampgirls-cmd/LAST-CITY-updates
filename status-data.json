@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-22T08:22:31Z",
+  "updatedAt": "2026-12-22T08:34:00Z",
   "release": {
     "version": "173.2",
     "label": "Живое окружение (#137) · Сад сакуры · Cloudflare Pages",
@@ -8,7 +8,7 @@
   },
   "current": {
     "title": "BATTLEFIELD-DAY-NIGHT",
-    "stage": "Видео визуально одобрено; готовится отдельный PR.",
+    "stage": "Видео одобрено, PR #138 проходит CI.",
     "progress": "Все четыре фазы, три режима освещения, вода, окна, фонари, утренний туман, длинные тени и плавный переход окружения проверены локально. Требуются CI и публичная проверка."
   },
   "estimate": null,
@@ -227,7 +227,7 @@
       "title": "BATTLEFIELD-DAY-NIGHT",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
       "state": "active",
-      "progress": "Владелец принял MP4, кандидат 173.3 проверен локально; отдельный PR и CI.",
+      "progress": "Владелец принял MP4, кандидат 173.3 проверен локально; CI #138 ещё проходит.",
       "line": 131
     },
     {
@@ -368,7 +368,7 @@
     "Разрушаемые мосты требуют визуального согласования. Онлайн пока только концепция."
   ],
   "sources": {
-    "queueBlob": "b7922e6838ec11464239a346cfe92c1a0de1d9ae",
-    "progressBlob": "f7c82a02249a34e49da3ccd85ce6604a98dd115a"
+    "queueBlob": "e0abfa4b5e42c4c2e000091d818b5a4eae079984",
+    "progressBlob": "7d760262fc27a2857abf937c28ff481dd19b057a"
   }
 }
