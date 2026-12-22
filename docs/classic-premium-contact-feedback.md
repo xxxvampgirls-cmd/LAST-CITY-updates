@@ -1,0 +1,12 @@
+# PREMIUM COMBAT FX · authoritative contact feedback
+
+Scope: existing Sakura Garden, fixed-step Classic, no model/skeleton changes, damage or timings changes. This patch is a contact-feedback stage, not a replacement renderer. Research Registry already records Babylon 9.39 TrailMesh (Apache-2.0), Quarks (MIT) and EffekseerForWeb (MIT). Existing bounded native FX and recorded audio are adequate for these defects; no new runtime/assets.
+
+Current pipeline: actual attack start → existing clip/weapon effect + queued windup → range/LOS/alive checks in resolveHits → hit applies shields/HP → contactCue emits confirmed impact/guard, sound, reaction and (if lethal) death effects. A miss retains the swing and never emits a damage contact. The visual animation does not determine whether the hit lands.
+
+Three confirmed issues in published 175.4:
+1. A 45-HP Energy barrier fully absorbs 25 but contactCue classified it as normal hero impact (0 actual damage, remaining 20, impact/audio blocked=false). Fix: classify complete absorption as guard, show readable teal БЛОК beside hero, no ordinary hit cue. Preserve guard consumption, actual damage, hit lock/animation, recall and cooldown. Normal 25, partial barrier 60→15 and timed shield 100→38 preserved. Mobile 844×390 Babylon actual 10 rigs: HP 430→430, real recorded guard clip 0.32998s started, clear visible text. No hardware FPS claim.
+2. Actual bot fox level-seven attack inflicted 36 but reported hero style 5 and also played an extra synthetic ray tone at 100Hz. Fix: actual companion origin maps to existing companion contact style 10; damage-bearing rays are visual-only, support rays retain existing cue. In paired same scenario, damage36 and cooldown30, ray preserved, style10, zero duplicate synthetic cue.
+3. Actual melee windup started recorded swing and duplicate 260Hz fallback tone even when recorded swing handled. Fix: choose the existing fallback only when the recorded swing was not handled; timing/attack mechanics unchanged. Verified contact event count, actual hit, out-of-range miss, unloaded fallback in same controlled game logic.
+
+Existing desktop/touch recorded-contact browser test extended in-place (no new full-match pass): normal swing/contact, ordinary shield, complete/partial energy guard and actual bot companion case. Candidate tested against the published 175.4 HTML; integrate after Night Hunt pending branch resolves, then recheck exact merged code. A version label and publication require the normal release checks, not this audit alone.
