@@ -1,23 +1,81 @@
 /* Classic gameplay QA only. No public runtime changes.
  * Uses the existing Classic fixed-step browser audit and Playwright.
- * Live/default: node scripts/classic-fast-auto-qa.cjs 4:0:137
- * Candidate: QA_ORIGIN=http://127.0.0.1:8000 EXPECT_INDEX=<git-blob> node scripts/classic-fast-auto-qa.cjs 4:0:137
+ * Live/default: node scripts/classic-fast-auto-qa.cjs 0:0:137
+ * Candidate: QA_ORIGIN=http://127.0.0.1:8000 EXPECT_INDEX=<git-blob> node scripts/classic-fast-auto-qa.cjs 0:0:137
  * Pace equivalence: QA_SPEEDS=1,3,8,15,30 QA_SECONDS=45 QA_SCENARIO=pet-scout
  * Case = map:team:seed. Caps below 2400 allow a bounded probe; default requires natural victory.
  * Multipliers batch fixed ticks, they do not promise wall-clock pacing. Reports actual speed.
  * Optional CHROMIUM path, PET species and CLASSIC_VENDOR_DIR. Fresh page per comparison.
  */
+
+/* Compare the logs already produced by this runner, never launch another match.
+ * QA_BASELINE_INDEX=<blob> EXPECT_INDEX=<blob> node scripts/classic-fast-auto-qa.cjs --compare stable.log candidate.log
+ * Exit 1 = new regression; exit 2 = incomparable/incomplete evidence.
+ * Winner/time differences are findings, not automatically bugs. Browser heap is a software proxy, not physical-device FPS.
+ */
+function compareLogs(beforePath,afterPath){
+ const fs=require('node:fs'),assert=require('node:assert/strict');
+ const validHash=h=>/^[a-f0-9]{40}$/.test(h||'');
+ const baselineIndex=process.env.QA_BASELINE_INDEX,candidateIndex=process.env.EXPECT_INDEX;
+ assert.ok(validHash(baselineIndex)&&validHash(candidateIndex),'both exact expected HTML blob hashes required');
+ const key=r=>[r.map,r.team,r.seed,r.scenario,r.speed].join(':');
+ function read(file,expected){
+  assert.ok(file,'log path required');let hash=null,passed=false;const rows=new Map();
+  for(const l of fs.readFileSync(file,'utf8').split(/\r?\n/)){
+   if(l.startsWith('HTML ')){hash=l.trim().slice(5);assert.equal(hash,expected,'unexpected HTML blob');continue}
+   if(l.trim()==='PASS fixed-step Classic 5v5 QA'){passed=true;continue}
+   if(!l.startsWith('{'))continue;let r;try{r=JSON.parse(l)}catch{continue}
+   if(!Object.hasOwn(r,'winner'))continue;
+   assert.equal(hash,expected,'run has no verified HTML blob');const k=key(r);assert.ok(!rows.has(k),'duplicate match '+k);
+   assert.ok([r.map,r.team,r.seed,r.speed,r.dt,r.time,r.wallMs].every(Number.isFinite)&&r.initial&&r.metrics&&r.records&&r.final,'incomplete/nonfinite run '+k);rows.set(k,r);
+  }
+  assert.ok(passed&&rows.size>0,'no successful complete runner log');return rows;
+ }
+ const before=read(beforePath,baselineIndex),after=read(afterPath,candidateIndex);
+ assert.deepEqual([...after.keys()].sort(),[...before.keys()].sort(),'match cases differ');
+ const pairs=[],regressions=[];
+ const finite=n=>Number.isFinite(n)?n:null;
+ const delta=(a,b)=>finite(a)===null||finite(b)===null?null:+(b-a).toFixed(3);
+ for(const [k,a] of before){
+  const b=after.get(k),{profileMatches:am,...ai}=a.initial,{profileMatches:bm,...bi}=b.initial;
+  assert.deepEqual(bi,ai,'initial state differs '+k);
+  assert.equal(b.dt,a.dt,'fixed step differs '+k);assert.equal(b.species,a.species,'pet choice differs '+k);assert.equal(b.maxSeconds,a.maxSeconds,'match cap differs '+k);
+  function flag(field,detail){regressions.push(k+' '+field+': '+detail)}
+  if(a.over&&!b.over||b.over&&(!b.settled||![0,1].includes(b.winner)))flag('completion','candidate did not finish/settle normally');
+  if(b.finalProfileChanged!==false||b.over&&JSON.stringify(b.reset)!==JSON.stringify({time:0,xp:0,level:1,summoned:false}))flag('profile/reset','profile or re-match guard failed');
+  const metricDelta={};for(const m of new Set([...Object.keys(a.metrics),...Object.keys(b.metrics)])){
+   const av=a.metrics[m]||0,bv=b.metrics[m]||0;assert.ok(Number.isFinite(av)&&Number.isFinite(bv),'nonfinite metric '+m);
+   metricDelta[m]=bv-av;
+   if(['damagedProtectedStructure','wolfProtectedHeroDamage'].includes(m)&&bv>0||['blockedTerrainSamples','heroOverlapSamples','wolfBlockedTerrain','wolfOverlap'].includes(m)&&bv>av)flag(m,av+' → '+bv);
+  }
+  for(const [m,min,increase] of [['maxBlockedStreak',12,5],['maxPairOverlapStreak',2,1]]){
+   const av=a.records[m]?.s,bv=b.records[m]?.s;if(Number.isFinite(av)&&Number.isFinite(bv)&&bv>min&&bv-av>increase)flag(m,av+' → '+bv+' seconds (inspect recorded position)');
+  }
+  for(const m of ['time','wallMs','navSearches','navExpanded','towersDown'])if(b[m]!==null&&b[m]!==undefined&&!Number.isFinite(b[m]))flag(m,'nonfinite');
+  if(![b.final.xp,b.final.level,b.final.coins].every(Number.isFinite)||b.final.coins<0||b.final.xp<0||b.final.level<1||b.final.level>7)flag('pet/economy','invalid final XP, level or coins');
+  const changes={};for(const m of ['time','wallMs','navSearches','navExpanded','towersDown'])changes[m]=delta(a[m],b[m]);
+  changes.playerCoins=delta(a.final.coins,b.final.coins);changes.petXP=delta(a.final.xp,b.final.xp);
+  changes.heapBytes=delta(a.qaHeap?.end,b.qaHeap?.end);
+  pairs.push({key:k,baseline:{time:a.time,winner:a.winner,score:a.score,baseHp:a.baseHp,wallMs:a.wallMs,qaHeap:a.qaHeap||null},candidate:{time:b.time,winner:b.winner,score:b.score,baseHp:b.baseHp,wallMs:b.wallMs,qaHeap:b.qaHeap||null},delta:changes,metricDelta,winnerChanged:a.winner!==b.winner,durationPercent:a.time?+(100*(b.time-a.time)/a.time).toFixed(2):null});
+ }
+ return {baselineIndex,candidateIndex,pairs,regressions,notes:['Winner and duration are diagnostic, not automatically regressions.','Headless wall-time and optional JS heap are not physical-device FPS.','Old logs may omit explicit pet choice and heap; absent measurements stay null.']};
+}
+if(process.argv[2]==='--compare'){
+ try{const r=compareLogs(process.argv[3],process.argv[4]);console.log(JSON.stringify(r,null,2));process.exitCode=r.regressions.length?1:0}
+ catch(e){console.error('QA compare: '+e.message);process.exitCode=2}return;
+}
+
 const {chromium}=require('playwright-core'),assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs'),crypto=require('node:crypto');
 (async()=>{
- const origin=process.env.QA_ORIGIN||'https://last-city-arena.onrender.com', cases=(process.argv[2]||'0:0:137').split(',').map(x=>x.split(':').map(Number));
+ const origin=process.env.QA_ORIGIN||'https://last-city-classic.pages.dev', cases=(process.argv[2]||'0:0:137').split(',').map(x=>x.split(':').map(Number));
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage'],proxy:process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY}:undefined});
  try{
  const speeds=(process.env.QA_SPEEDS||'30').split(',').map(Number);
  assert.ok(speeds.every(n=>[1,3,8,15,30].includes(n)));
- const maxSeconds=+(process.env.QA_SECONDS||2400),scenario=process.env.QA_SCENARIO||'start';
+ const maxSeconds=+(process.env.QA_SECONDS||2400),scenario=process.env.QA_SCENARIO||'start',qaMemory=process.env.QA_MEMORY==='1';
  assert.ok(maxSeconds>0&&maxSeconds<=2400);
  assert.ok(['start','pet-scout'].includes(scenario));
- const species=process.env.PET||'polosatik';
+ const species=process.env.PET||'fox';
  for(const [map,team,seed] of cases){const runs=[];for(const speed of speeds){
  const page=await browser.newPage({ignoreHTTPSErrors:true,viewport:{width:1280,height:760}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -27,9 +85,12 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  const response=await res.body(), hash=crypto.createHash('sha1').update('blob '+response.length+'\0').update(response).digest('hex');
  console.log('HTML',hash);if(process.env.EXPECT_INDEX)assert.equal(hash,process.env.EXPECT_INDEX,'deployment changed');
  await page.waitForFunction(()=> typeof update==='function'&&typeof bot==='function'&&typeof window.ClassicHeroDrive?.reset==='function'&&!!document.querySelector('#lobby button'),null,{timeout:35000});
- const r=await page.evaluate(({map,team,seed,species,speed,maxSeconds,scenario})=>{
+ const r=await page.evaluate(({map,team,seed,species,speed,maxSeconds,scenario,qaMemory})=>{
   let x=seed>>>0; Math.random=()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296);
   soundOn=false; want3D=false; selected=team*5;(profile.companions??={})[selected]=species;mapPick=map;const beforePets=JSON.stringify(profile.pets);begin('classic',1,false,true);const dt=tickDuration;
+  // Advance the actual match preparation, not a fabricated bypass.
+  for(let i=0;typeof kickoffActive==='function'&&kickoffActive()&&i<Math.ceil(20/dt);i++)update(dt);
+  if(typeof kickoffActive==='function'&&kickoffActive())throw Error('Kickoff did not finish');
   if(scenario==='pet-scout')player.petBattleXP=54;
   const initial={teams:[heroes.filter(h=>h.team===0).length,heroes.filter(h=>h.team===1).length],towers:towers.length,base:bases.map(x=>x.hp),pos:heroes.map(x=>[x.x,x.y]),profileMatches:profile.matches};
   const metrics={},hits={},kills={},damage={},commands={},damageByCamp={},distanceByHero=heroes.map(()=>0),stuck={},positions=[],deathsByHero={},warns={},nearRivalTeamCombat={};
@@ -58,7 +119,7 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
   };
   bot=function(h,dt){const v=botBefore(h,dt);const k=h.aiHeal?'heal':h.aiPlan?.duty||(h.aiPlan?.target?.kind||h.aiPlan?.type||'none');add(commands,k);return v};
   if(player.companionSpecies!==species)throw Error('Expected fox: '+player.companionSpecies);const milestones={}, retained=[], procs={guard:0,slow:0,flame:0,flameHits:0}, damageKinds={};act('pet');if(!pet.summoned)throw Error('Summon failed');
-  const t0=Date.now(); let nextSample=0, steps=0;const pairStreak=new Map(),blockedStreak=new Map(),lastBossAlive=new Set(),lastBossWarn=new Map();
+  const heap=()=>Number.isFinite(performance.memory?.usedJSHeapSize)?performance.memory.usedJSHeapSize:null;const startHeap=qaMemory?heap():null;const t0=Date.now(); let nextSample=0, steps=0;const pairStreak=new Map(),blockedStreak=new Map(),lastBossAlive=new Set(),lastBossWarn=new Map();
   try{
    while(!over&&time<maxSeconds){
     for(let n=0;n<speed&&!over&&time<maxSeconds;n++){
@@ -95,13 +156,13 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
    }
   }finally{hit=before;bot=botBefore;}
   const final={xp:player.petBattleXP||0,level:player.petBattleLevel||1,coins:player.gold};
-  const out={map,name:M.name,team,seed,dt,speed,scenario,initial,time:+time.toFixed(2),wallMs:Date.now()-t0,over,settled,winner:bases[1].hp<=0?0:bases[0].hp<=0?1:null,baseHp:bases.map(b=>b.hp),score,towersDown:towers.filter(t=>!alive(t)).length,navSearches,navExpanded,profileMatches:profile.matches,result:$('result').querySelector('h2')?.textContent||null,metrics,hits,kills,commands,damageByCamp,distanceByHero:distanceByHero.map(Math.round),nearRivalTeamCombat,warns,lordCaptures,records,final,milestones,retained,procs,damageKinds};
+  const out={map,name:M.name,team,seed,dt,speed,scenario,species,maxSeconds,qaHeap:qaMemory?{start:startHeap,end:heap()}:null,initial,time:+time.toFixed(2),wallMs:Date.now()-t0,over,settled,winner:bases[1].hp<=0?0:bases[0].hp<=0?1:null,baseHp:bases.map(b=>b.hp),score,towersDown:towers.filter(t=>!alive(t)).length,navSearches,navExpanded,profileMatches:profile.matches,result:$('result').querySelector('h2')?.textContent||null,metrics,hits,kills,commands,damageByCamp,distanceByHero:distanceByHero.map(Math.round),nearRivalTeamCombat,warns,lordCaptures,records,final,milestones,retained,procs,damageKinds};
   out.finalProfileChanged=beforePets!==JSON.stringify(profile.pets);
   $('result').querySelector('[data-action="retry"],#again')?.click();
   out.reset={time,xp:player.petBattleXP||0,level:player.petBattleLevel||1,summoned:pet.summoned};
   return out;
- },{map,team,seed,species,speed,maxSeconds,scenario});runs.push(r);console.log(JSON.stringify(r)); assert.deepEqual(r.initial.teams,[5,5]);assert.equal(r.initial.towers,18);if(r.over){assert.ok(r.settled&&r.winner!==null);assert.equal(r.profileMatches,r.initial.profileMatches+1);assert.equal(r.result,r.winner===team?'ПОБЕДА':'ПОРАЖЕНИЕ');assert.deepEqual(r.reset,{time:0,xp:0,level:1,summoned:false});}else assert.ok(maxSeconds<2400&&r.time+.01>=maxSeconds&&!r.settled,'match did not reach a natural victory before the limit');assert.equal(r.finalProfileChanged,false);assert.ok(!r.metrics.damagedProtectedStructure);assert.deepEqual(errors,[]);await page.close();}
- const signature=({initial,profileMatches,wallMs,speed,...r})=>r;
+ },{map,team,seed,species,speed,maxSeconds,scenario,qaMemory});runs.push(r);console.log(JSON.stringify(r)); assert.deepEqual(r.initial.teams,[5,5]);assert.equal(r.initial.towers,18);if(r.over){assert.ok(r.settled&&r.winner!==null);assert.equal(r.profileMatches,r.initial.profileMatches+1);assert.equal(r.result,r.winner===team?'ПОБЕДА':'ПОРАЖЕНИЕ');assert.deepEqual(r.reset,{time:0,xp:0,level:1,summoned:false});}else assert.ok(maxSeconds<2400&&r.time+.01>=maxSeconds&&!r.settled,'match did not reach a natural victory before the limit');assert.equal(r.finalProfileChanged,false);assert.ok(!r.metrics.damagedProtectedStructure);assert.deepEqual(errors,[]);await page.close();}
+ const signature=({initial,profileMatches,wallMs,speed,qaHeap,...r})=>r;
  for(const run of runs.slice(1))assert.deepEqual(signature(run),signature(runs[0]),'fixed-tick state differs at x'+run.speed);
  console.log(JSON.stringify({match:[map,team,seed],speedResults:runs.map(r=>({speed:r.speed,simulatedSeconds:r.time,wallMs:r.wallMs,fasterThanRealtime:r.time/(r.wallMs/1000)}))}));
  }
