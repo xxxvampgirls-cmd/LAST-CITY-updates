@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 173.9 · Настоящие тени и поэтапное разрушение мостов (#144) · Сад сакуры · Cloudflare Pages
+**Опубликовано:** Classic 174.0 · Переработанная карта Сада сакуры (#145) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 15:06 (Израиль)
+**Обновлено:** 22.12.2026, 15:34 (Израиль)
 
-**Очередь:** 58,7% закрытых пунктов · 27 готово / 1 в работе / 18 ждут. Это не оценка готовности всей игры.
+**Очередь:** 59,6% закрытых пунктов · 28 готово / 1 в работе / 18 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** WORLD MAP OVERHAUL · Classic 174.0, PR #145 · визуально одобрено. Финальный CI. 22 маршрута, 4 прохода через ворота, 14 точных коллизий и завершённый контрольный 5×5; публикация после CI.
+**Сейчас:** RIVER-DEPTH · Classic 174.1 · PR #146, глубина реки визуально принята. Локальные проверки и реальное разрушение моста прошли, финальный CI выполняется.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -56,13 +56,15 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO EVOLUTION → развитие героя внутри матча](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L153) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L154) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [DYNAMIC MAP EVENTS → LIVING BATTLEFIELD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L155) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [WORLD MAP OVERHAUL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L159) — в работе · Визуально одобрено. Карта, маршруты, коллизии и 5×5 проверены; CI и подтверждение публикации.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L164) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L165) — ожидает
-- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L171) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [WORLD MAP OVERHAUL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L159) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-DEPTH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L163) — в работе · Глубокое русло визуально одобрено; bridge QA, 8 проверок, 4 ракурса; CI PR #146.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L165) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L166) — ожидает
+- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L172) — ожидает
 
 ## История обновлений
 
+- Classic 174.0 (#145): исправлены берега, десять арен и лагерей отодвинуты от воды и троп, 18 башен, точные коллизии ворот/стволов/статуй.
 - Classic 173.9 (#144): настоящие скелетные тени героев, поэтапное разрушение мостов от ударов, падение и течение обломков, вода под всеми тремя мостами.
 - Classic 173.8 (#143): опциональное разрушение и восстановление мостов миньонами, визуально принято, по умолчанию выключено.
 - Classic 173.7 (#142): короткие мягкие тени героев, заметная кнопка «На базу» с прежним телепортом.
@@ -89,7 +91,9 @@
 
 ## Проверки
 
+- Classic 174.0: CI 6/6; семь точных публичных файлов, реальный матч 10 ригов, 14 точных препятствий, 12 лагерей, шесть новых ключей модулей; ошибок нет.
 - Classic 173.9: CI 6/6; проверены 4 точных файла, три водных центра атласа, десять ступеней разрушения в реальном матче, 10 ригов, ошибок нет.
+- 174.1 кандидат: 39 профилей глубины 2,18→9,79, четыре одинаковых ракурса без роста draw calls, 945 точек настила на каждом LOD, восемь тестов и реальное разрушение моста без ошибок.
 - Classic 174.0 кандидат: 22/22 маршрута и 4/4 прохода, 1366/1366 нижних вершин твёрдого декора блокируют героя, полный 5×5 за 871,1 с; 10 ригов, новый ключ модулей, ошибок нет.
 - WORLD MAP OVERHAUL: берега 138/1358→0/21710 пересечений, 11 ракурсов с неизменными средними draw calls; четыре арены перенесены на сухую землю, 22/22 маршрута и два полных 5×5 (1049,05/1027,25 с).
 - WORLD MAP OVERHAUL: все 12 лагерей, шесть площадок освобождены от троп. Минимум 82,53 до оси лесной тропы; контрольный 5×5 997,02 с, без незаконных позиций.
@@ -140,4 +144,4 @@
 
 - Физические Android/RTX FPS и APK не подтверждены.
 - Онлайн пока только концепция.
-- Classic 174.0: финальные проверки GitHub ещё выполняются.
+- Classic 174.1: финальный CI выполняется.
