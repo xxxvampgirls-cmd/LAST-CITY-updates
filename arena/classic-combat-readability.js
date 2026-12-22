@@ -13,8 +13,8 @@
   return {...c,windup,progress,alpha,role:c.team===side?'ally':c.team===2?'neutral':'enemy'};
  }
  const styles={
-  enemy:{stroke:'#ff7962',fill:'#d8342440',inner:'#ffe0bd',dash:[]},
-  ally:{stroke:'#70dcfa',fill:'#438cad26',inner:'#e0faff',dash:[7,5]},
+  enemy:{stroke:'#ff7962',fill:'#d8342428',inner:'#ffe0bd',dash:[]},
+  ally:{stroke:'#70dcfa',fill:'#438cad1f',inner:'#e0faff',dash:[7,5]},
   neutral:{stroke:'#ffd181',fill:'#c98f3030',inner:'#fff1b6',dash:[6,4]}
  };
  function roleStyle(role){return styles[role]||styles.neutral}

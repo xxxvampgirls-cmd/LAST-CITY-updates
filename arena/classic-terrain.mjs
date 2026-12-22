@@ -41,6 +41,9 @@ export function makeValley(w, mobile, artMode="off") {
         }
       }
     }
+    // Carve only the submerged Sakura river core; the walkable banks and
+    // bridge deck support stay on the existing terrain and collision model.
+    if(w.index===0&&battleground&&d<33)h-=8.5*(1-ease((d-9)/24));
     samples[at(i,j)]=h;
   }
   function land(x,y){
@@ -252,7 +255,20 @@ export function paintValley(w,valley,layout,resolution){
     g.setLineDash([5,11]);line(g,ps,3,'#f4dba455');g.setLineDash([]);
   }
   const river=Array.from({length:181},(_,i)=>valley.stream(S*i/180));
-  const drawChannel=()=>{for(const [d,col] of [[130,'#365f5d39'],[108,'#2c545859'],[91,'#d8bb7eaf'],[82,'#96bc99'],[74,'#518e87'],[62,'#276d73'],[42,'#185069']])line(g,river,d,col);};
+  const drawChannel=()=>{
+    const bands=premium?[[143,'#35443a36'],[128,'#42534566'],[115,'#716c55a0'],[105,'#a79d76ba'],[95,'#767d63'],[85,'#4b6b60'],[72,'#2a5d5f'],[53,'#174858'],[34,'#102e40']]:[[130,'#365f5d39'],[108,'#2c545859'],[91,'#d8bb7eaf'],[82,'#96bc99'],[74,'#518e87'],[62,'#276d73'],[42,'#185069']];
+    for(const [d,col] of bands)line(g,river,d,col);
+    if(!premium)return;
+    // Wet stone and exposed silt: organic little patches on the bank shelf,
+    // baked into the existing diffuse atlas, never physical obstacles.
+    const r=random(43917);
+    for(let i=0;i<760;i++){
+      const t=r()*S,o=valley.stream(t),side=r()<.5?-1:1,across=side*(34+r()*12),x=o.x+across,y=o.y-across;
+      g.save();g.translate(x,y);g.rotate(Math.PI/4+(r()-.5)*1.8);
+      g.fillStyle=['#536a606e','#a7a48265','#494f4190','#d6c9a158'][i%4];
+      g.beginPath();g.ellipse(0,0,1.2+r()*3.3,.7+r()*1.8,0,0,TAU);g.fill();g.restore();
+    }
+  };
   if(!premium)drawChannel();
   if(premium)paintPremiumLanes(g,w,valley.battleground);
   else for(const ps of w.paths){
