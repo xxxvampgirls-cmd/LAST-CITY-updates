@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 173.8 · Разрушаемые мосты, опциональный эксперимент (#143) · Сад сакуры · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 13:54 (Израиль)
+**Обновлено:** 22.12.2026, 14:04 (Израиль)
 
 **Очередь:** 58,7% закрытых пунктов · 27 готово / 1 в работе / 18 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** WORLD MAP OVERHAUL · Исходный аудит действующего Сада сакуры. Проверка всей геометрии, размещения объектов, коллизий, маршрутов, читаемости и симметрии; отдельная тестовая ветка.
+**Сейчас:** Визуальная правка перед WORLD MAP OVERHAUL · Кандидат #144: настоящие силуэты теней и речные обломки. Реальные кадры до/после отправлены, 10/10 правил и совмещённый браузерный тест прошли. Ожидается CI и визуальная приёмка. Исходный аудит карты сохранён.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -56,10 +56,10 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO EVOLUTION → развитие героя внутри матча](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L153) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L154) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [DYNAMIC MAP EVENTS → LIVING BATTLEFIELD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L155) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [WORLD MAP OVERHAUL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L159) — в работе · Начат аудит исходной версии 173.8; проверенные изменения потребуют визуальной приёмки.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L160) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L161) — ожидает
-- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L167) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [WORLD MAP OVERHAUL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L159) — в работе · Исходные кадры и 64/64 подхода сохранены. Временная визуальная правка #144 ожидает согласования; затем продолжение.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L162) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L163) — ожидает
+- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L169) — ожидает
 
 ## История обновлений
 
@@ -88,6 +88,8 @@
 
 ## Проверки
 
+- Тестовая #144: 10/10 правил, в реальном 844×390 WebGL 12 обломков упали, сместились вниз по течению и удалились; настоящие короткие скелетные тени. CI выполняется.
+- Исходный аудит 173.8: 18 башен, 12 лагерей, 2 босса, 64/64 доступных маршрута, карта коллизий. 42 контрольных игровых ракурса; отдельная проверка живых боссов ещё требуется.
 - Classic 173.8 (#143): 7 модульных и объединённые реальные браузерные сценарии, 12/12 легальных маршрутов; фактический 5×5 off 836,48 с совпал, on 633,67/1095,92 с, минимум открытых 1/2, 0 незаконных позиций на воде.
 - #143: Chromium 844×390 12 кадров/состояние: выключено и открыто 120 вызовов, разрушение/ремонт 124; 10 скелетов. Видео реального матча с 25 с ремонтом отправлено. CI 6/6; публичный цикл с двумя миньонами и полным восстановлением, ошибок нет.
 - Classic 173.7 (#142): CI 6/6, три точных публичных файла; реальные Medium/Ultra кадры, фактическая ширина тени 28→32px, 10 скелетов, тени окружения. 844×390, Medium рассвет/ночь, 10 скелетов, тени окружения, ширина 28→32, реальный тап и завершение телепорта: 950→111 единиц до своей базы за шестисекундный канал, ошибок нет.
@@ -134,3 +136,4 @@
 - Физические Android/RTX FPS и APK не подтверждены.
 - Онлайн пока только концепция.
 - WORLD MAP OVERHAUL: визуальная приёмка владельца обязательна перед публикацией.
+- Визуальная приёмка #144 перед публикацией.
