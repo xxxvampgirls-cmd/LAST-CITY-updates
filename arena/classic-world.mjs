@@ -49,6 +49,53 @@ export function sampleBridgeDebris(p,now,valley){
     scale:Math.min(1,(p.life-age)/1.5)};
 }
 
+
+// One small coalesced burst per observed HP decrease. The phase and HP belong
+// to the simulation; rendering cannot damage a bridge or create a collision.
+function makeBridgeChipPieces(b,now,count,valley){
+  const r=seedGen((Math.floor(now*60)^Math.imul(b.id+1,81731)^Math.floor(b.hp*17))>>>0);
+  return Array.from({length:count},(_,i)=>{
+    // The red rails sit along both edges of the deck (local lateral ±39).
+    const edge=(Math.floor(b.hp/9)+i)%2?1:-1,l=(r()-.5)*33;
+    const x=b.x+l*b.c+edge*39*b.s,z=b.y+l*b.s-edge*39*b.c;
+    const t=(x+z)*.5,origin=valley.stream(t),side=Math.max(-20,Math.min(20,x-origin.x));
+    return {start:now,t,side,phase:r()*TAU,drop:.52+r()*.24,
+      height:Math.max(8,valley.height(x,z))+13+r()*4,
+      drift:.86+r()*.28,size:8+r()*5,thickness:2.5+r()*2,life:9+r()*2.5};
+  });
+}
+export function advanceBridgeDebris(q,b,now,valley){
+  const pieces=q.fragments??=([]);
+  // Compact the bounded active set in place. Camera changes only affect
+  // drawing; they cannot re-create an observed damage burst.
+  let n=0;for(const piece of pieces)if(now-piece.start<piece.life)pieces[n++]=piece;pieces.length=n;
+  const previous=q.observedHP??b.max;
+  if((b.phase==='open'||b.phase==='closing')&&b.hp<previous){
+    const count=Math.min(3,Math.max(1,Math.ceil((previous-b.hp)/(b.max*.1))));
+    const chips=makeBridgeChipPieces(b,now,count,valley);
+    while(pieces.length+count>12)pieces.shift();
+    pieces.push(...chips);
+  }
+  q.observedHP=b.hp;
+  if(Number.isFinite(b.closedAt)&&q.lastCollapse!==b.closedAt){
+    q.lastCollapse=b.closedAt;
+    if(now-b.closedAt<13){
+      // Preserve recently falling chips while appending the separate collapse.
+      pieces.push(...makeBridgeDebrisPieces(b,valley));
+    }
+  }
+  return pieces;
+}
+export function bridgeWearLevel(b){
+  return Math.max(0,Math.min(10,Math.ceil((1-b.hp/b.max)*10-1e-6)));
+}
+// battlegroundBridge authors each rail beam as 10 triangles after its
+// 704 continuous deck/edge triangles. Remove WHOLE beam groups, alternating
+// edges, center outward. The deck index range is never touched while passable.
+const BRIDGE_DECK_TRIANGLES=704;
+const BRIDGE_RAIL_ORDER=[13,51,18,46,14,52,19,47,12,50,17,45,11,49,16,44,8,56,23,41];
+export function bridgeWearRailGroups(level){return BRIDGE_RAIL_ORDER.slice(0,Math.max(0,Math.min(20,level*2)));}
+
 function layoutWorld(w,valley,library,settings) {
   const scarabMarks=new Set(scarabRuinAnchors(w).values());
   const ruins=new Set(scarabRuinsOn(w,settings)?scarabMarks:[]);
@@ -608,7 +655,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
 
   // One pooled, instanced irregular masonry shard, shared by all three
   // crossings. No particle emitter, physics body, per-piece material or shadow
-  // caster. Allocate lazily only after the experiment's first actual collapse.
+  // caster. Allocate lazily only after the experiment's first actual damage.
   function makeBridgeFragmentBatch(mat){
     const data=new B.VertexData(),positions=[],indices=[],colors=[],normals=[];
     const rim=[[-.48,-.30],[-.22,-.48],[.36,-.44],[.52,-.11],[.38,.39],[.02,.48],[-.41,.33],[-.53,.06]];
@@ -627,7 +674,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     B.VertexData.ComputeNormals(positions,indices,normals,{useRightHandedSystem:true});Object.assign(data,{positions,indices,colors,normals});
     const mesh=geometry('bridge-current-fragments',data,mat);mesh.useVertexColors=true;mesh.receiveShadows=false;
     mesh.alwaysSelectAsActiveMesh=true;mesh.freezeWorldMatrix();
-    const matrices=new Float32Array(3*12*16);
+    const matrices=new Float32Array(3*24*16);
     mesh.thinInstanceSetBuffer('matrix',matrices,16,false);mesh.thinInstanceCount=0;mesh.setEnabled(false);
     return {mesh,matrices,scale:new B.Vector3(),position:new B.Vector3(),rot:new B.Quaternion(),matrix:new B.Matrix()};
   }
@@ -637,13 +684,8 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     let count=0;
     for(const q of bridgeVisuals){
       const b=bridgeState.bridges[q.id];
-      if(Number.isFinite(b.closedAt)&&q.lastCollapse!==b.closedAt){
-        q.lastCollapse=b.closedAt;
-        q.fragments=t-b.closedAt<13?makeBridgeDebrisPieces(b,valley):[];
-      }
-      if(!q.fragments?.length)continue;
-      if(t-q.lastCollapse>=13){q.fragments=[];continue;}
-      for(const piece of q.fragments){
+      const pieces=advanceBridgeDebris(q,b,t,valley);
+      for(const piece of pieces){
         const a=sampleBridgeDebris(piece,t,valley);if(!a)continue;
         const dx=a.x-v.cam.x,dz=a.z-v.cam.y;
         if(Math.abs(dx*v.ca+dz*v.sa)>width*.5+32||Math.abs((dx*v.sa-dz*v.ca)*(v.sin||.65))>height*.57+52)continue;
@@ -660,28 +702,38 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     if(!bridgeState)return;
     for(const q of bridgeVisuals){
       const b=bridgeState.bridges[q.id],phase=b.phase,broken=phase==='closed'||phase==='repairing',step=broken?Math.min(3,Math.floor(b.repair*4)):0;
-      const severity=phase==='closing'||b.hp/b.max<=.33?2:b.hp/b.max<=.66?1:0;
-      const variant=broken?(phase==='repairing'?'repairing':'closed'):severity?'damaged':'intact';
-      const key=variant+':'+step+':'+severity;
+      const wear=bridgeWearLevel(b);
+      const variant=broken?(phase==='repairing'?'repairing':'closed'):wear?'damaged':'intact';
+      const key=variant+':'+step+':'+wear;
       if(q.key===key)continue;q.key=key;q.variant=variant;
       const gap=broken?Math.max(12,44-step*10):0,out=[],P=q.data.positions,I=q.data.indices;
       const l=i=>(P[i*3]-b.x)*b.c+(P[i*3+2]-b.y)*b.s;
-      const rail=i=>Math.abs((P[i*3]-b.x)*b.s-(P[i*3+2]-b.y)*b.c)>33&&P[i*3+1]>12;
+      const missing=broken?null:bridgeWearRailGroups(wear);
       for(let j=0;j<I.length;j+=3){
         const a=I[j],c=I[j+1],v=I[j+2],ls=[l(a),l(c),l(v)],lo=Math.min(...ls),hi=Math.max(...ls),center=(lo+hi)*.5;
         if(broken&&lo<gap&&hi>-gap)continue;
         // Missing individual rail panels only; an open span keeps its full walkable deck.
-        if(!broken&&severity&&(rail(a)||rail(c)||rail(v))&&Math.abs(center)<(severity===2?38:20)&&((j/3|0)%3!==1))continue;
+        if(!broken&&wear&&j/3>=BRIDGE_DECK_TRIANGLES&&missing.includes(Math.floor((j/3-BRIDGE_DECK_TRIANGLES)/10)))continue;
         out.push(a,c,v);
       }
       const colors=q.data.colors.slice();
-      if(severity||broken)for(let i=0;i<P.length/3;i++){
+      if(wear||broken)for(let i=0;i<P.length/3;i++){
         const z=l(i),near=Math.abs(z)<(broken?gap+18:50);
-        if(!near)continue;const factor=broken?.76:severity===2?.72:.86;
+        if(!near)continue;
+        let factor=broken?.76:1-wear*.022;
+        // Authored 88 vertices per deck segment: first 48 are tile seam /
+        // slab quads. Accent individual joints and fractured stone corners;
+        // never move vertices or remove walkable triangles before closure.
+        if(!broken&&i<16*88){
+          const row=Math.floor(i/88),local=i%88,k=Math.floor(local/12);
+          if(local<48&&(row*7+k*3)%11<wear){
+            factor*=local%12<8?.70:(local%4===0?.62:.84);
+          }
+        }
         for(let c=0;c<3;c++)colors[i*4+c]*=factor;
       }
       q.mesh.setIndices(out,null,false);q.mesh.setVerticesData(B.VertexBuffer.ColorKind,colors,false);
-      q.triangles=out.length/3;q.patch.setEnabled(broken);q.rubble.setEnabled(broken&&step<3);
+      q.wear=wear;q.triangles=out.length/3;q.patch.setEnabled(broken);q.rubble.setEnabled(broken&&step<3);
     }
   }
   function makeBattlegroundBridges(){
@@ -996,7 +1048,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     return valley.land;
   }
   return {prepare,setup,update,clear,shadowCasters:()=>batches.filter(b=>/^(sakura|maple|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|lantern)$/.test(b.key)).map(b=>b.mesh),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:bridgeState?.bridges.some(b=>!bridgeState.isPassable(b)&&bridgeState.onDeck(b,{x,y}))?valley.land(x,y):valley?.height(x,y)||0,
-    info:()=>({bridgeVisuals:bridgeVisuals.map(q=>({id:q.id,variant:q.variant,triangles:q.triangles,water:q.patch.isEnabled(),debris:q.rubble.isEnabled()})),terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,droneCanopyFocus:lastDroneX,droneCanopyFaded,
+    info:()=>({bridgeVisuals:bridgeVisuals.map(q=>({id:q.id,variant:q.variant,wear:q.wear||0,triangles:q.triangles,water:q.patch.isEnabled(),debris:q.rubble.isEnabled()})),terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,droneCanopyFocus:lastDroneX,droneCanopyFaded,
       sceneryGLB:Object.keys(KIT).filter(key=>library.has(key)).length,sceneryPlaced:worldInstances,sceneryErrors:failures.size,
       nightPanels:batches.reduce((n,b)=>n+(b.light?.isEnabled()?b.light.thinInstanceCount:0),0),foliageLevels:batches.filter(b=>b.lods).map(b=>b.level),sceneryVisible:batches.reduce((n,b)=>n+b.shown.length,0)}),
     dispose(){disposed=true;clear();library.clear();failures.clear()}

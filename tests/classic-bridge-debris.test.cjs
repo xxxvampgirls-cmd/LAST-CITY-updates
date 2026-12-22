@@ -29,3 +29,38 @@ test('pieces are deterministic, bounded, and not created by an intact or cancell
  assert.equal(sampleBridgeDebris(p,bridge.closedAt-1,valley),null);
  }
 });
+
+test('each observed damage burst chips immediately while the bridge stays open; repeated frames and camera movement do not spawn more',async()=>{
+ const {advanceBridgeDebris,sampleBridgeDebris}=await load();
+ const b={id:1,x:1500,y:1500,c:Math.SQRT1_2,s:-Math.SQRT1_2,max:520,hp:520,phase:'open'};
+ const state={};assert.equal(advanceBridgeDebris(state,b,181,valley).length,0);
+ b.hp=484;const first=advanceBridgeDebris(state,b,181.1,valley);assert.equal(first.length,1);
+ assert.ok(first[0].height>18);assert.ok(sampleBridgeDebris(first[0],181.1,valley).y>sampleBridgeDebris(first[0],181.4,valley).y);
+ assert.equal(advanceBridgeDebris(state,b,181.2,valley).length,1);
+ b.hp=400;const second=advanceBridgeDebris(state,b,181.8,valley);assert.equal(second.length,3);
+ assert.equal(advanceBridgeDebris(state,b,181.9,valley).length,3);
+});
+test('full collapse appends its own twelve falling shards exactly once, repair and cleanup never create fresh shards',async()=>{
+ const {advanceBridgeDebris}=await load();
+ const b={id:1,x:1500,y:1500,c:Math.SQRT1_2,s:-Math.SQRT1_2,max:520,hp:520,phase:'open'};
+ const q={};advanceBridgeDebris(q,b,181,valley);
+ b.hp=100;advanceBridgeDebris(q,b,181.2,valley);
+ b.hp=0;b.phase='closing';advanceBridgeDebris(q,b,182,valley);
+ b.phase='closed';b.closedAt=184;let pieces=advanceBridgeDebris(q,b,184,valley);
+ assert.equal(pieces.filter(p=>p.start===184).length,12);
+ assert.ok(pieces.length>12&&pieces.length<=24);const count=pieces.length;
+ assert.equal(advanceBridgeDebris(q,b,184.1,valley).length,count);
+ b.phase='repairing';assert.equal(advanceBridgeDebris(q,b,185,valley).length,count);
+ b.phase='immune';b.hp=b.max;assert.equal(advanceBridgeDebris(q,b,210,valley).length,0);
+ b.phase='open';assert.equal(advanceBridgeDebris(q,b,211,valley).length,0);
+ b.hp-=20;assert.equal(advanceBridgeDebris(q,b,212,valley).length,1);
+});
+test('severe chip storms are bounded and wear monotonically removes rail beams, never deck triangles',async()=>{
+ const {advanceBridgeDebris,bridgeWearLevel,bridgeWearRailGroups}=await load();
+ const b={id:1,x:1500,y:1500,c:Math.SQRT1_2,s:-Math.SQRT1_2,max:520,hp:520,phase:'open'};
+ const q={};advanceBridgeDebris(q,b,181,valley);
+ let last=0,groups=[];
+ for(let i=0;i<80;i++){b.hp-=6;const pieces=advanceBridgeDebris(q,b,181+i*.02,valley);assert.ok(pieces.length<=12);
+ const wear=bridgeWearLevel(b);assert.ok(wear>=last);const next=bridgeWearRailGroups(wear);assert.ok(groups.every(g=>next.includes(g)));assert.ok(next.every(g=>g>=0&&g<66));groups=next;last=wear;}
+ assert.ok(groups.length>=10);assert.equal(bridgeWearLevel({...b,hp:520,phase:'immune'}),0);
+});
