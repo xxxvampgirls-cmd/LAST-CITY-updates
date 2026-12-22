@@ -7,6 +7,7 @@ if(process.env.CI){
   ['--test','tests/classic-timed-lord.test.cjs'],
   ['tests/classic-lord-battlefield-browser.cjs'],
   ['tests/classic-battlefield-match-browser.cjs'],
+  ['tests/classic-tower-dust-browser.cjs'],
   ['--test','tests/classic-energy-golem.mjs'],
   ['tests/classic-energy-golem-browser.cjs'],
   ['--test','tests/classic-guardian-view.mjs'],

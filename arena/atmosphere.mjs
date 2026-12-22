@@ -8,11 +8,41 @@ export function createAtmosphere(B,scene,mobile,fast){
  const red=batch('red-bolts',B.MeshBuilder.CreateSphere('red-bolt',{diameter:2,segments:5},scene),'#ff8676',64,.9);
  const debris=batch('destruction-fragments',B.MeshBuilder.CreateBox('fragments',{size:1},scene),'#a79b86',96,1);
  const petals=batch('sakura drift',B.MeshBuilder.CreatePlane('sakura flakes',{size:1},scene),'#ffc0d9',mobile?18:42,.83);
+ // One shared soft smoke texture and one bounded, depth-tested billboard batch.
+ // Texture creation is deterministic, once per renderer; all motion follows actual simulation life.
+ let dust=null,dustTexture=null,dustColors=null;
+ function makeDust(){if(dust)return dust;dust=batch('tower stone dust',B.MeshBuilder.CreatePlane('tower dust sprites',{size:1},scene),'#b59d80',mobile?32:64,.86);
+ dustTexture=new B.DynamicTexture('tower-dust-alpha',128,scene,false);
+ const dc=dustTexture.getContext();dc.clearRect(0,0,128,128);
+ for(let i=0;i<9;i++){const a=i*2.39996,r=i===0?0:12+(i%3)*7,x=64+r*Math.cos(a),y=64+r*Math.sin(a),size=25+(i%4)*5;
+  const cloud=dc.createRadialGradient(x,y,2,x,y,size);cloud.addColorStop(0,'rgba(210,192,164,.6)');cloud.addColorStop(.48,'rgba(183,165,142,.26)');cloud.addColorStop(1,'rgba(150,134,119,0)');dc.fillStyle=cloud;dc.fillRect(x-size,y-size,size*2,size*2);
+ }
+ dustTexture.hasAlpha=true;dustTexture.update(false);
+ dust.mat.diffuseTexture=dustTexture;dust.mat.useAlphaFromDiffuseTexture=true;dust.mat.emissiveTexture=dustTexture;dust.mat.emissiveColor=B.Color3.White();
+ dust.mesh.hasVertexAlpha=true;dustColors=new Float32Array(dust.max*4);dust.mesh.thinInstanceSetBuffer('color',dustColors,4,false);return dust}
+ function releaseDust(){if(!dust)return;const i=groups.indexOf(dust);if(i>=0)groups.splice(i,1);dust.mesh.dispose();dust.mat.dispose();dustTexture.dispose();dust=dustTexture=dustColors=null}
+
  function put(b,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0){if(b.n>=b.max)return;sc.set(sx,sy,sz);pos.set(x,y,z);B.Quaternion.RotationYawPitchRollToRef(ry,rx,rz,rot);B.Matrix.ComposeToRef(sc,rot,pos,matrix);matrix.copyToArray(b.data,b.n++*16)}
  const battle=combat(B,scene,batch,put,sparks,debris,mobile);
  const money=treasury(B,scene,batch,put,mobile);
- function update(v,w,height){for(let b of groups)b.n=0;let t=v.time||0,cam=v.cam;
+ function update(v,w,height){if(w.index!==0)releaseDust();else if(v.towerDust?.length&&!dust)makeDust();for(let b of groups)b.n=0;let t=v.time||0,cam=v.cam;
  money(v,height);battle(v,height);
+ if(dust&&w.index===0&&v.cw/v.scale<1550){
+  const pitch=-Math.atan2(v.sin||.65,v.cos||.76),yaw=Math.atan2(-(v.sa||0),v.ca??1);
+  for(const f of v.towerDust||[]){
+   const elapsed=1-f.life/f.max,number=fast?6:mobile?10:16,scale=f.large?1.55:1;
+   for(let j=0;j<number&&dust.n<dust.max;j++){
+    const q=elapsed*1.25-(j%4)*.075;if(q<=0||q>=1)continue;
+    const a=j*2.39996+f.a.x*.013,d=(6+q*(14+j%5*4))*scale;
+    const x=f.a.x+Math.cos(a)*d+q*q*5,z=f.a.y+Math.sin(a)*d;
+    const y=height(x,z)+scale*(8+q*(j%2?42:20)),size=scale*(16+q*38+(j%3)*4);
+    const alpha=Math.min(1,q*9)*Math.pow(1-q,1.65)*.81,k=dust.n*4;
+    dustColors[k]=dustColors[k+1]=dustColors[k+2]=1;dustColors[k+3]=alpha;
+    put(dust,x,y,z,size,size,1,pitch,yaw,(j%3-1)*.24+q*.2);
+   }
+  }
+  if(dust.n)dust.mesh.thinInstanceBufferUpdated('color');
+ }
  for(let f of v.combatFx||[]){let life=Math.max(0,Math.min(1,f.life)),p=1-life,a=f.a,b=f.b;
  if(f.projectile&&b){let k=Math.min(1,f.windup?p*f.max/f.windup:p*1.7),pool=f.team===1?red:blue,dx=b.x-a.x,dz=b.y-a.y;for(let j=0;j<5&&pool.n<pool.max;j++){let u=Math.max(0,k-j*.035);put(pool,a.x+dx*u,height(a.x+dx*u,a.y+dz*u)+22+Math.sin(u*Math.PI)*8,a.y+dz*u,3.1-j*.48,3.1-j*.48,3.1-j*.48)}}
  if(f.radius&&sparks.n<sparks.max){let r=f.radius,number=fast?5:10,lift=3+Math.sin(p*Math.PI)*16;for(let j=0;j<number&&sparks.n<sparks.max;j++){let angle=j*Math.PI*2/number+r*.01,dist=r*p*.73;put(sparks,a.x+Math.cos(angle)*dist,lift,a.y+Math.sin(angle)*dist,1.2+life*1.8,3+life*4,1.2+life*1.8,p*3,angle,p*4)}}
@@ -38,5 +68,5 @@ export function createAtmosphere(B,scene,mobile,fast){
   }
  }
  for(let b of groups){b.mesh.setEnabled(b.n>0);b.mesh.thinInstanceCount=b.n;if(b.n)b.mesh.thinInstanceBufferUpdated('matrix')}}
- return {update,count:()=>groups.reduce((n,b)=>n+b.n,0),async prepare(){for(let b of groups){b.mesh.setEnabled(true);b.mesh.thinInstanceCount=1;await b.mat.forceCompilationAsync(b.mesh,{useInstances:true});if(b===sparks||b===blue||b===red||b===debris||b===petals)b.mat.freeze();b.mesh.thinInstanceCount=0;b.mesh.setEnabled(false)}},dispose(){for(let b of groups){b.mesh.dispose();b.mat.dispose()}}}
+ return {update,dustCount:()=>dust?.n||0,count:()=>groups.reduce((n,b)=>n+b.n,0),async prepare(sakura=false){if(sakura)makeDust();else releaseDust();for(let b of groups){b.mesh.setEnabled(true);b.mesh.thinInstanceCount=1;await b.mat.forceCompilationAsync(b.mesh,{useInstances:true});if(b===sparks||b===blue||b===red||b===debris||b===petals||b===dust)b.mat.freeze();b.mesh.thinInstanceCount=0;b.mesh.setEnabled(false)}},dispose(){releaseDust();for(let b of groups){b.mesh.dispose();b.mat.dispose()}}}
 }
