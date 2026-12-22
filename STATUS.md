@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 174.8 · Мосты и дуэли включены по умолчанию, два контрпредмета (#153) · Cloudflare Pages
+**Опубликовано:** Classic 174.9 · Мастерство героев, ежедневные задания и титулы (#154) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 20:31 (Израиль)
+**Обновлено:** 22.12.2026, 20:56 (Израиль)
 
-**Очередь:** 67,9% закрытых пунктов · 38 готово / 2 в работе / 16 ждут. Это не оценка готовности всей игры.
+**Очередь:** 67,9% закрытых пунктов · 38 готово / 3 в работе / 15 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** LONG-TERM PROGRESSION · 174.9 · мастерство и ежедневные задания 174.8 опубликована, CI 6/6. Мастерство реализовано, проверен полный матч и сохранение, готовится следующий CI.
+**Сейчас:** LIVING-PETS-FOX · Подготовка расширения на существующей лисе Classic 174.9 опубликована и проверена. Использовать существующие PET EVOLUTION, модели и профиль, без дублирования.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -32,8 +32,8 @@
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-5 — производительность и приёмка](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L105) — готово · Проверено и выполнено.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [COMBAT READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L110) — готово · Проверено и выполнено.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — в работе · Два контрпредмета опубликованы в 174.8, дальнейшие сборки и связки остаются.
-- После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · Мастерство, ежедневные медали и титулы: 4 unit, полный 5×5 и UI; кандидат 174.9.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L116) — ожидает
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · Мастерство, ежедневные медали и титулы опубликованы в 174.9; связь с коллекциями и остальные косметические награды остаются.
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L116) — в работе · Следующий этап: проверка расширения на уже работающей лисе без новой модели и второй боевой прокачки.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-BOND](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L119) — ожидает
@@ -73,6 +73,7 @@
 
 ## История обновлений
 
+- Classic 174.9 (#154): 10 рангов мастерства каждого героя, ежедневные задачи UTC, медали и выбираемые косметические титулы.
 - Classic 174.8 (#153): все готовые эксперименты Сада сакуры включены по умолчанию; два контрпредмета; компактный мобильный магазин.
 - Classic 174.7 (#152): фирменный логотип и шрифт, лобби без наложений, шарф Ниндзя и доступность разрушения моста у всех десяти героев.
 - Classic 174.5 (#150): лисёнок прыгает в куст и скрывается вместе с хозяином.
@@ -107,6 +108,7 @@
 
 ## Проверки
 
+- Classic 174.9: CI 6/6, точные публичные файлы, действительный мостовой вклад, контролируемый результат 100 XP/2 медали, выбор титула и сохранение на 320×568; прежний полный 5×5 подтверждён.
 - Публичная 174.8: действительный 3D мост 400→353 в 5:40, opt-out сохраняется; 10/10 доступность магазина, полный урон и покупки.
 - Classic 174.8: CI 6/6, точный публичный индекс, исходный магазин на 5 размерах включая 320×568, 7+2 unit и четыре парных полных матча.
 - Мастерство пилот: 4 unit, полный 5×5 1027,93 с, действительные XP70/медаль1, старые данные без изменений, титул/перезагрузка; UI fixture победы. 174.8 клавиатура 4 размера исправлена.
