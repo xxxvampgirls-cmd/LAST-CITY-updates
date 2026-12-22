@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-22T13:34:34.319540+00:00",
+  "updatedAt": "2026-12-22T13:48:03.907655+00:00",
   "release": {
     "version": "174.0",
     "label": "Переработанная карта Сада сакуры (#145) · Cloudflare Pages",
@@ -128,8 +128,8 @@
     {
       "title": "COMBAT READABILITY",
       "group": "После TACTICAL INTELLIGENCE · качество боя и прогресс",
-      "state": "waiting",
-      "progress": "",
+      "state": "active",
+      "progress": "В тестовой ветке: командные зоны, цель, полупрозрачность в кустах; реальный 3D проверен, не опубликовано.",
       "line": 110
     },
     {
@@ -231,116 +231,123 @@
       "line": 131
     },
     {
-      "title": "BATTLEFIELD-DUEL-OF-HONOR",
+      "title": "BATTLEFIELD-NIGHT-HUNT",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
-      "state": "done",
-      "progress": "Проверено и выполнено.",
+      "state": "waiting",
+      "progress": "",
       "line": 132
     },
     {
-      "title": "BATTLEFIELD-QA",
+      "title": "BATTLEFIELD-DUEL-OF-HONOR",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
       "state": "done",
       "progress": "Проверено и выполнено.",
       "line": 133
     },
     {
+      "title": "BATTLEFIELD-QA",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "done",
+      "progress": "Проверено и выполнено.",
+      "line": 134
+    },
+    {
       "title": "GRAPHICS-PRESETS",
       "group": "Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 137
+      "line": 138
     },
     {
       "title": "HERO SHADOWS & RECALL READABILITY",
       "group": "Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 139
+      "line": 140
     },
     {
       "title": "PREMIUM TERRAIN DESIGN",
       "group": "LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 143
+      "line": 144
     },
     {
       "title": "AUTO QA → общая приёмка Classic",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 149
+      "line": 150
     },
     {
       "title": "PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 151
+      "line": 152
     },
     {
       "title": "HERO PERSONALITY → существующие задачи движений героев",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 152
+      "line": 153
     },
     {
       "title": "HERO EVOLUTION → развитие героя внутри матча",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 153
+      "line": 154
     },
     {
       "title": "COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 154
+      "line": 155
     },
     {
       "title": "DYNAMIC MAP EVENTS → LIVING BATTLEFIELD",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 155
+      "line": 156
     },
     {
       "title": "WORLD MAP OVERHAUL",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 159
+      "line": 160
     },
     {
       "title": "RIVER-DEPTH",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "active",
       "progress": "Глубокое русло визуально одобрено; bridge QA, 8 проверок, 4 ракурса; CI PR #146.",
-      "line": 163
+      "line": 164
     },
     {
       "title": "LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 165
+      "line": 166
     },
     {
       "title": "SMART REPLAY → после устойчивого журнала событий AUTO QA",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 166
+      "line": 167
     },
     {
       "title": "FINAL04-INTEGRATION",
       "group": "Интеграция готового комплекта Codex · Classic",
       "state": "waiting",
       "progress": "",
-      "line": 172
+      "line": 173
     }
   ],
   "history": [
@@ -425,7 +432,7 @@
     "Classic 174.1: финальный CI выполняется."
   ],
   "sources": {
-    "queueBlob": "a8752c4fddf92f60af1567a0b8b87205dc128a00",
+    "queueBlob": "0ae40146a2764b0131ee2fd0f0e31fc2e457edf9",
     "progressBlob": "eef3fe833c197ad46d37658dcae650d6d827b43d"
   }
 }
