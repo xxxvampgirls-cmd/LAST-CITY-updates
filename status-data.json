@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-22T16:03:52.883369+00:00",
+  "updatedAt": "2026-12-22T16:51:10.971238+00:00",
   "release": {
     "version": "174.5",
     "label": "Лисёнок в укрытии (#150) · Cloudflare Pages",
     "commit": "d05f52bc4b20bb3560121b470c176ac3b8a8a1ca"
   },
   "current": {
-    "title": "SAKURA-BRAND-TYPOGRAPHY + BRIDGE-ALL-HEROES",
-    "stage": "Итоговый 174.7 · ожидание полного CI",
-    "progress": "#151 последний браузерный тест остановлен лимитом 20 минут; #152 объединяет оба этапа. Пилот сборок героев проверен, баланс ещё в работе."
+    "title": "OFFICIAL GAMEPLAY TEASER 001",
+    "stage": "Съёмка фактического игрового процесса",
+    "progress": "Срочный трейлер для Patreon; параллельно сохранён релизный контроль 174.7 (CI 5/6, lobby отменён)."
   },
   "estimate": null,
   "tasks": [
@@ -383,6 +383,13 @@
       "state": "waiting",
       "progress": "",
       "line": 178
+    },
+    {
+      "title": "OFFICIAL GAMEPLAY TEASER 001",
+      "group": "Срочное рекламное видео · Patreon",
+      "state": "active",
+      "progress": "Запись и отбор фактических сцен, 15 секунд в двух форматах.",
+      "line": 182
     }
   ],
   "history": [
@@ -483,7 +490,7 @@
     "Онлайн пока только концепция."
   ],
   "sources": {
-    "queueBlob": "5a20652a6e808c20d9a6be1ff07e6a956a6ba0eb",
+    "queueBlob": "8de4e0137885d3d844932696c41c7dede9fc0cfa",
     "progressBlob": "390927774613779bc34abf1a035e1e1aecfe64ff"
   }
 }

@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 174.5 · Лисёнок в укрытии (#150) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 18:03 (Израиль)
+**Обновлено:** 22.12.2026, 18:51 (Израиль)
 
-**Очередь:** 62,3% закрытых пунктов · 33 готово / 3 в работе / 17 ждут. Это не оценка готовности всей игры.
+**Очередь:** 61,1% закрытых пунктов · 33 готово / 4 в работе / 17 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** SAKURA-BRAND-TYPOGRAPHY + BRIDGE-ALL-HEROES · Итоговый 174.7 · ожидание полного CI #151 последний браузерный тест остановлен лимитом 20 минут; #152 объединяет оба этапа. Пилот сборок героев проверен, баланс ещё в работе.
+**Сейчас:** OFFICIAL GAMEPLAY TEASER 001 · Съёмка фактического игрового процесса Срочный трейлер для Patreon; параллельно сохранён релизный контроль 174.7 (CI 5/6, lobby отменён).
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -67,6 +67,7 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L171) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L172) — ожидает
 - Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L178) — ожидает
+- Срочное рекламное видео · Patreon · [OFFICIAL GAMEPLAY TEASER 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L182) — в работе · Запись и отбор фактических сцен, 15 секунд в двух форматах.
 
 ## История обновлений
 
