@@ -432,6 +432,26 @@ body.inmatch .skills #petBattleUltimate:before,body.inmatch .skills #petBattleUl
 @media(orientation:landscape) and (max-height:540px){#lobby:has(.lc-cinema-home)>header{min-height:64px!important}#lobby:has(.lc-cinema-home)>header .classic-brand-mark{max-height:42px!important}}
 @media(orientation:portrait){#lobby:has(.lc-cinema-home)>header .classic-brand-mark{max-height:36px!important}#lobby:has(.lc-cinema-home) .lc-cinema-subtitle{margin-top:0!important}}
 
+/* Owner's final typography direction: italic secondary labels, stronger play CTA. */
+#lobby #hub .lc-cinema-home :is(.lc-v2-links button span,.lc-map-name,.lc-map-short,.lc-v2-role,.lc-rail-kicker,.lc-v2-tools span,.lc-v2-mode:not(.lc-skip-guide) .lc-action-text b,.lc-action-text small){font-style:italic!important;font-synthesis:style!important}
+#lobby #hub .lc-cinema-home [data-action=play] .lc-action-text b{line-height:1.03!important;letter-spacing:.005em!important}
+@media(min-width:901px) and (orientation:landscape){
+ #lobby #hub .lc-cinema-home .lc-v2-play:not(.lc-guide-entry) .lc-action-text b{font-size:clamp(42px,4.6vw,58px)!important}
+ #lobby #hub .lc-cinema-home .lc-skip-guide .lc-action-text b{font-size:clamp(29px,2.8vw,37px)!important}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #lobby #hub .lc-cinema-home .lc-v2-play:not(.lc-guide-entry){min-height:50px!important;padding-block:4px!important}
+ #lobby #hub .lc-cinema-home .lc-v2-play:not(.lc-guide-entry) .lc-action-text b{font-size:29px!important}
+ #lobby #hub .lc-cinema-home .lc-v2-menu .lc-skip-guide{min-height:36px!important;padding-block:2px!important}
+ #lobby #hub .lc-cinema-home .lc-skip-guide .lc-action-text b{font-size:21px!important}
+ #lobby #hub .lc-cinema-home .lc-skip-guide .lc-action-text small{line-height:1!important;margin-top:0!important}
+}
+@media(orientation:portrait){
+ #lobby #hub .lc-cinema-home .lc-v2-play:not(.lc-guide-entry){min-height:60px!important;padding-block:5px!important}
+ #lobby #hub .lc-cinema-home .lc-v2-play:not(.lc-guide-entry) .lc-action-text b{font-size:clamp(26px,7.4vw,34px)!important}
+ #lobby #hub .lc-cinema-home .lc-skip-guide .lc-action-text b{font-size:clamp(20px,5.5vw,24px)!important}
+}
+
 /* A single hero at a time: never cross-fade two character silhouettes. */
 #lobby #hub .lc-roster-v5.lc-lobby-maprail.lc-cinema-home .lc-fullbody:has(canvas[data-hero-id]) :is(.lc-model,.lc-roster-portrait){transform:none!important;transform-origin:50% 50%!important}
 #lobby #hub .lc-cinema-home .lc-fullbody:not(.model-ready) .lc-model{visibility:hidden!important;opacity:0!important}
