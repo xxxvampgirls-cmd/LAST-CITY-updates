@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 174.5 · Лисёнок в укрытии (#150) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 17:39 (Израиль)
+**Обновлено:** 22.12.2026, 17:56 (Израиль)
 
-**Очередь:** 63,5% закрытых пунктов · 33 готово / 1 в работе / 18 ждут. Это не оценка готовности всей игры.
+**Очередь:** 62,3% закрытых пунктов · 33 готово / 2 в работе / 18 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** SAKURA-BRAND-TYPOGRAPHY · Classic 174.6 · фирменная типографика и выбор героя Низкий экран: первый вход, компактный ряд и настройки исправлены; 48/48 центров действий, 3 реальных теста покупок. Новый CI.
+**Сейчас:** SAKURA-BRAND-TYPOGRAPHY + BRIDGE-ALL-HEROES · Classic 174.6 → 174.7 174.6: итоговый CI. 174.7: 20/20 сцен доступности кнопки, 10/10 героев наносят урон и отменяют атаку; CI.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -61,11 +61,12 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-DEPTH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L164) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-HAZE-SHADOW](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L165) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-CONTEXT-ATTACK](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L166) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [FOX-SHELTER-JUMP](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L167) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SAKURA-BRAND-TYPOGRAPHY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L168) — в работе · 163 знака, векторный логотип с полным красным кругом; финальный браузер и CI.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L170) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L171) — ожидает
-- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L177) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-ALL-HEROES](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L167) — в работе · Исправлена дистанция до настила, 10/10 касаний и ударов, CI #152.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [FOX-SHELTER-JUMP](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L168) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SAKURA-BRAND-TYPOGRAPHY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L169) — в работе · 163 знака, векторный логотип с полным красным кругом; финальный браузер и CI.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L171) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L172) — ожидает
+- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L178) — ожидает
 
 ## История обновлений
 
@@ -101,6 +102,7 @@
 
 ## Проверки
 
+- Classic 174.7 кандидат: 16/20→20/20 доступность кнопки; 10/10 касаний, ударов и отмен, защита до 3:00 и иммунитет; настоящий матч в резервном 2D Chromium.
 - 174.6: 48/48 меню-действий доступны на четырёх низких экранах, настройки и покупка/отказ/фокус 667×375,800×360,844×390.
 - 174.6: полная проверка maprail 667×375 и 844×390 после исправления длинного имени, реальный молот Кицунэ в кадре и 10 ригов в матче.
 - 174.6: четыре тени на прозрачной площадке, реальная посадка лисы; 21 кость Ниндзя и 894 вершины лент, 0 посторонних, нормировка 4.01e-8, анимация в лобби и 5×5 (10 ригов).
