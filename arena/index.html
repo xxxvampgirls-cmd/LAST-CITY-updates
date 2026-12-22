@@ -454,6 +454,32 @@ body.inmatch .skills #petBattleUltimate:before,body.inmatch .skills #petBattleUl
 
 @media(orientation:portrait) and (max-width:350px){#lobby #hub .lc-cinema-home .lc-v2-links button{gap:3px!important;padding-inline:3px!important}#lobby #hub .lc-cinema-home .lc-v2-links button span{font-size:10px!important;letter-spacing:-.02em!important}}
 
+/* Narrow landscape header: the brand and wallet occupy separate columns. */
+@media(orientation:landscape) and (max-width:760px){
+ #lobby:has(.lc-cinema-home)>header>div:first-child{position:relative!important;left:auto!important;top:auto!important;transform:none!important;margin-right:auto!important;height:100%;min-width:0}
+ #lobby:has(.lc-cinema-home)>header .classic-brand-mark{width:clamp(116px,22vw,164px)!important}
+}
+@media(orientation:landscape) and (max-width:700px){
+ #lobby #hub .lc-cinema-home .lc-map-name{display:none!important}
+ #lobby #hub .lc-cinema-home .lc-map-short{display:block!important;white-space:normal!important;font-size:10px!important;line-height:1.05!important}
+}
+
+/* First-time shortcuts share a row on short landscape displays so the
+   Settings/Maps tools never slip behind the bottom hero portrait rail. */
+@media(orientation:landscape) and (max-height:410px){
+ #lobby #hub .lc-cinema-home .lc-v2-menu.lc-first-time{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start!important;
+  grid-auto-rows:max-content;gap:3px!important;
+ }
+ #lobby #hub .lc-cinema-home .lc-v2-menu.lc-first-time :is(.lc-guide-entry,.lc-v2-links,.lc-v2-tools){grid-column:1/-1}
+ #lobby #hub .lc-cinema-home .lc-v2-menu.lc-first-time .lc-v2-mode{min-width:0!important;min-height:36px!important;padding:2px 6px!important;gap:5px!important}
+ #lobby #hub .lc-cinema-home .lc-v2-menu.lc-first-time .lc-v2-mode:not(.lc-skip-guide) .lc-action-text b{font-size:clamp(12px,2vw,16px)!important}
+ #lobby #hub .lc-cinema-home .lc-v2-menu.lc-first-time .lc-v2-mode small{white-space:normal!important;font-size:8px!important}
+ #lobby #hub .lc-cinema-home .lc-v2-menu.lc-first-time .lc-v2-mode .lc-v2-arr{display:none!important}
+ #lobby #hub .lc-cinema-home .lc-v2-menu.lc-first-time .lc-v2-links{gap:3px!important;padding-block:1px!important}
+ #lobby #hub .lc-cinema-home .lc-v2-menu.lc-first-time .lc-v2-links button{min-height:25px!important}
+}
+
 /* Long names stay a single readable line on narrow preview stages. */
 @media(orientation:landscape) and (max-height:540px){
  #lobby #hub .lc-cinema-home .lc-v2-scene:has(canvas[data-hero-id="5"]) .lc-v2-hero-name h2,
