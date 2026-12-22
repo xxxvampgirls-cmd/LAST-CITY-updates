@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 173.8 · Разрушаемые мосты, опциональный эксперимент (#143) · Сад сакуры · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 14:20 (Израиль)
+**Обновлено:** 22.12.2026, 14:28 (Израиль)
 
 **Очередь:** 58,7% закрытых пунктов · 27 готово / 1 в работе / 18 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** Визуальная правка перед WORLD MAP OVERHAUL · 173.9: поэтапный обвал одобрен, дорога под мостами убрана. Река непрерывна на трёх пролётах, геометрия настила сохранена. 14/14 тестов, финальный CI выполняется, затем автопубликация.
+**Сейчас:** Визуальная правка перед WORLD MAP OVERHAUL · 173.9: под мостами только вода, финальная CI. Одна проверка остановилась на таймауте загрузки, локальная 3D-сцена Low прошла. Берега по всей карте добавлены в следующий визуальный аудит.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -56,10 +56,10 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO EVOLUTION → развитие героя внутри матча](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L153) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L154) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [DYNAMIC MAP EVENTS → LIVING BATTLEFIELD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L155) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [WORLD MAP OVERHAUL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L159) — в работе · Исходные кадры, 64/64 маршрута и 22/22 парных прохода сохранены; продолжение после финального CI и выпуска #144.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L162) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L163) — ожидает
-- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L169) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [WORLD MAP OVERHAUL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L159) — в работе · Берега и переходы воды/земли добавлены по последнему отзыву. Исходные кадры и проверенные маршруты сохранены.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L163) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L164) — ожидает
+- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L170) — ожидает
 
 ## История обновлений
 
