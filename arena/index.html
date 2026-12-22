@@ -517,6 +517,18 @@ body.inmatch .skills #petBattleUltimate:before,body.inmatch .skills #petBattleUl
  #shop:has(.lc-counter-tab) .lc-shop-header-actions .lc-shop-close{min-height:36px;padding-inline:4px;font-size:11px}
  #shop:has(.lc-counter-tab) .lc-shop-safety{margin:3px 0 4px}
 }
+@media(orientation:portrait) and (max-width:360px){
+ body.inmatch #shop:has(.lc-counter-tab){max-height:min(56%,318px);text-size-adjust:100%;-webkit-text-size-adjust:100%}
+ #shop:has(.lc-counter-tab) .lc-shop-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ #shop:has(.lc-counter-tab) .lc-shop-header>div:first-child{display:contents}
+ #shop:has(.lc-counter-tab) .lc-shop-header h2{grid-row:1;grid-column:1;min-width:0;overflow-wrap:anywhere}
+ #shop:has(.lc-counter-tab) .lc-shop-header-actions{grid-row:1;grid-column:2}
+ #shop:has(.lc-counter-tab) .lc-shop-balances{grid-row:2;grid-column:1/-1;gap:2px 6px}
+ #shop:has(.lc-counter-tab) .lc-shop-safety{max-block-size:44px;overflow:auto;overscroll-behavior:contain}
+ #shop:has(.lc-counter-tab) .lc-shop-item:not(:has(.lc-counter-detail)){block-size:47px;min-height:47px;grid-template-rows:23px 13px;padding-block:4px}
+ #shop:has(.lc-counter-tab) .lc-shop-item:not(:has(.lc-counter-detail)) b{min-width:0;line-height:1.05;overflow-wrap:anywhere;max-block-size:23px;overflow:hidden}
+ #shop:has(.lc-counter-tab) .lc-shop-item:not(:has(.lc-counter-detail)) span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
 #shop .lc-counter-tab[aria-pressed="true"]{background:#46685e;border-color:#a5d6bd;color:#fff1d8}
 #shop .lc-counter-detail{grid-column:1/-1;color:#aed5da;font:600 10px/1.22 system-ui;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-overflow:clip}
 #shop:has(.lc-counter-detail){scroll-padding-top:49px}
