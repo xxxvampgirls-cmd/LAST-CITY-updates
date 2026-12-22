@@ -56,8 +56,20 @@
   celestial.onchange=()=>{try{localStorage.setItem('classic.dayNight',celestial.value)}catch{}};
   const shadowLabel=document.createElement('label'),longShadows=document.createElement('input');
   longShadows.type='checkbox';longShadows.id='classicLongShadows';
-  try{longShadows.checked=localStorage.getItem('classic.longShadows')==='1'}catch{}
-  longShadows.onchange=()=>{try{localStorage.setItem('classic.longShadows',longShadows.checked?'1':'0')}catch{}};
+  // Preset is the default. A new preference key migrates the old default-off
+  // value; explicit manual overrides remain possible outside Ultra.
+  const shadowPresetKey='classic.longShadows.preset';let shadowPresetTier=null;
+  function syncShadowPreset(reset=false){
+    let override=null;
+    try{if(reset)localStorage.removeItem(shadowPresetKey);else override=localStorage.getItem(shadowPresetKey)}catch{}
+    shadowPresetTier=select.value;longShadows.disabled=select.value==='Ultra';
+    longShadows.checked=longShadows.disabled||(override===select.value+':1')||(override!==select.value+':0'&&select.value!=='Low');
+    try{localStorage.setItem('classic.longShadows',longShadows.checked?'1':'0')}catch{}
+  }
+  longShadows.onchange=()=>{
+    if(select.value==='Ultra')longShadows.checked=true;
+    try{localStorage.setItem(shadowPresetKey,select.value+':'+(longShadows.checked?'1':'0'));localStorage.setItem('classic.longShadows',longShadows.checked?'1':'0')}catch{}
+  };
   shadowLabel.append(longShadows,'Длинные тени · следующий матч');celestialLabel.after(shadowLabel);
   const toggles=['Слабые вспышки','Без тряски'].map((title,i)=>{
     const label=document.createElement('label'),input=document.createElement('input');
@@ -78,8 +90,10 @@
   try { saved = localStorage.getItem(storageKey); } catch {}
   select.value = ['Low', 'Medium', 'High', 'Ultra'].includes(saved) ? saved :
     matchMedia('(pointer: coarse)').matches ? 'Medium' : 'High';
+  syncShadowPreset();
   select.onchange = () => {
     try { localStorage.setItem(storageKey, select.value); } catch {}
+    syncShadowPreset(true);
     window.dispatchEvent(new CustomEvent('classicquality', {detail: select.value}));
   };
   const devButton = document.createElement('button');
@@ -342,6 +356,6 @@
     put('foxStatus',pet.summoned&&player.spec.name===window.classicLead?'◆ '+state:'');
     paintMap();
   }
-  window.classicHUD={tick,get quietLight(){return toggles[0].checked},get quietMotion(){return toggles[1].checked},get limit(){return Number(rate.value)},get quality(){return select.value;},get dayNight(){return celestial.value;},get longShadows(){return longShadows.checked;}};
+  window.classicHUD={tick,get quietLight(){return toggles[0].checked},get quietMotion(){return toggles[1].checked},get limit(){return Number(rate.value)},get quality(){return select.value;},get dayNight(){return celestial.value;},get longShadows(){return select.value==='Ultra'||(select.value===shadowPresetTier?longShadows.checked:select.value!=='Low');}};
 })();
 
