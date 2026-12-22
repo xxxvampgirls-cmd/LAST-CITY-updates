@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 172.9 · Лесные лагеря (#134) · Сад сакуры · Cloudflare Pages
+**Опубликовано:** Classic 173.0 · Лорд (#135) · Сад сакуры · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 09:35 (Израиль)
+**Обновлено:** 22.12.2026, 09:51 (Израиль)
 
-**Очередь:** 39,5% закрытых пунктов · 17 готово / 1 в работе / 25 ждут. Это не оценка готовности всей игры.
+**Очередь:** 41,9% закрытых пунктов · 18 готово / 1 в работе / 24 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** BATTLEFIELD-LORD · Локальная проверка завершена; подготовка отдельной ветки. Стадии 5/10 минут, союзный Лорд, штатные анимации, коллизии и защита сооружений проверены в кандидате; CI и публикация ещё не завершены.
+**Сейчас:** BATTLEFIELD-MATCH · Локальный кандидат проверен, готовится отдельный PR. Симметричная награда за прерывание серии, ранняя охота и перехват Лорда, пять фаз матча; четыре матча и мобильный HUD проверены. Публикации ещё нет.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -41,8 +41,8 @@
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-TACTICAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L121) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L122) — ожидает
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-CAMPS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L127) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-LORD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L128) — в работе · Локальный кандидат проверен; готовится отдельный PR.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-MATCH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L129) — ожидает
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-LORD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L128) — готово · Проверено и выполнено.
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-MATCH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L129) — в работе · Кандидат 173.1 прошёл локальные проверки; отдельная ветка, стандартный CI и публикация впереди.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-WORLD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L130) — ожидает
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DAY-NIGHT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L131) — ожидает
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DUEL-OF-HONOR](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — ожидает
@@ -60,6 +60,7 @@
 
 ## История обновлений
 
+- Classic 173.0 (#135): пробуждение нейтрального Лорда на 5/10 минуте, настоящий союзный осадный Лорд с анимациями и коллизиями.
 - Classic 172.9 (#134): шесть лесных усилений, индивидуальное движение голема и рудного жука.
 - Classic 172.8 (#133): индивидуальный и командный ИИ, пять команд, пять сложностей, питомцы, экономические решения ботов.
 - Classic 172.7 (#132): убраны лишние метки миньонов в Саду сакуры, без отключения теней.
@@ -76,6 +77,7 @@
 
 ## Проверки
 
+- Classic 173.0: CI 6/6, четыре полных матча, 16 сценариев механики Лорда, реальная мобильная проверка исходного скелета, 80 урона, гибель и освобождение экземпляра.
 - Classic 172.9: CI 6/6, четыре полных 5×5, шестнадцать наград, десять эффектов ботов; точная опубликованная сборка проверена на трёх мобильных размерах, 10 скелетов, без ошибок и перекрытий.
 - Classic 172.8: два полноценных 5×5 без приказов 12:47 и 11:09; два с приказами и покупками игрока 17:54 и 11:36. Все завершились разрушением базы, без выявленных в выборке нарушений игровой логики.
 - CI 6/6, проверки магазина и сохранения инвентаря после смены героя/возрождения; Babylon 844×390: 10 скелетов, меню команд и миньоны проверены.
