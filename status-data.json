@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-22T08:46:40Z",
+  "updatedAt": "2026-12-22T08:58:15Z",
   "release": {
     "version": "173.3",
     "label": "Динамическое время суток (#138) · Сад сакуры · Cloudflare Pages",
@@ -245,74 +245,81 @@
       "line": 133
     },
     {
+      "title": "GRAPHICS-PRESETS",
+      "group": "Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN",
+      "state": "active",
+      "progress": "Запрошено владельцем: Medium/High/Ultra тени автоматически; локальная проверка реального Ultra ещё выполняется.",
+      "line": 137
+    },
+    {
       "title": "PREMIUM TERRAIN DESIGN",
       "group": "LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4)",
       "state": "waiting",
       "progress": "",
-      "line": 138
+      "line": 141
     },
     {
       "title": "AUTO QA → общая приёмка Classic",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 144
+      "line": 147
     },
     {
       "title": "PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 146
+      "line": 149
     },
     {
       "title": "HERO PERSONALITY → существующие задачи движений героев",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 147
+      "line": 150
     },
     {
       "title": "HERO EVOLUTION → развитие героя внутри матча",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 148
+      "line": 151
     },
     {
       "title": "COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 149
+      "line": 152
     },
     {
       "title": "DYNAMIC MAP EVENTS → LIVING BATTLEFIELD",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 150
+      "line": 153
     },
     {
       "title": "LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 154
+      "line": 157
     },
     {
       "title": "SMART REPLAY → после устойчивого журнала событий AUTO QA",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 155
+      "line": 158
     },
     {
       "title": "FINAL04-INTEGRATION",
       "group": "Интеграция готового комплекта Codex · Classic",
       "state": "waiting",
       "progress": "",
-      "line": 161
+      "line": 164
     }
   ],
   "history": [
@@ -335,6 +342,7 @@
     "20 декабря · Classic 172.2: навигация и сенсорная камера."
   ],
   "tests": [
+    "GRAPHICS-PRESETS: тест настройки воспроизвёл отключение при Medium/High/Ultra и прошёл после исправления; реальные тени Medium проверены днём, на рассвете и ночью.",
     "Черновик #139: 5 unit, изоляция и обычная награда за обе команды, 3 мобильных размера, реальное 3D святилище и бой. Два принятых вызова: 13:56→20:31 и 18:43→14:28; обе партии до победы, победители совпали.",
     "Classic 173.3: CI 6/6 и семь точных опубликованных файлов; 844×390, семь контрольных кадров режимов, 10 скелетов, 14 ночных панелей, 4 частицы тумана, 0 ошибок. Сопоставимый локальный кадр: 66→69 вызовов отрисовки.",
     "Classic 173.2: CI 6/6, две команды и отрицательная проверка другой карты, 2D fallback и мобильный Babylon, пыль 2.8с, один дополнительный вызов отрисовки, действующая вода и семь групп растительности.",
@@ -372,7 +380,7 @@
     "Разрушаемые мосты требуют визуального согласования. Онлайн пока только концепция."
   ],
   "sources": {
-    "queueBlob": "062bddc1a71cb7e4b8cb327eedb9f062a7149c66",
-    "progressBlob": "c71b7b808f112a476d8b7d81b77a5535c3bd3331"
+    "queueBlob": "c363fcd097186b749e6e194d00757babf2e9f9d5",
+    "progressBlob": "59d52731fb60a592ca488a440b5af5ed04e150c2"
   }
 }

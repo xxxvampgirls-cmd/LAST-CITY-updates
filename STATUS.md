@@ -4,9 +4,9 @@
 
 **Опубликовано:** Classic 173.3 · Динамическое время суток (#138) · Сад сакуры · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 10:46 (Израиль)
+**Обновлено:** 22.12.2026, 10:58 (Израиль)
 
-**Очередь:** 48,8% закрытых пунктов · 21 готово / 1 в работе / 21 ждут. Это не оценка готовности всей игры.
+**Очередь:** 47,7% закрытых пунктов · 21 готово / 2 в работе / 21 ждут. Это не оценка готовности всей игры.
 
 **Сейчас:** BATTLEFIELD-DUEL-OF-HONOR · Видео визуально одобрено, черновик #139 проходит CI. Настоящий бой 1×1 и возврат проверены; CI запущен. Длительность в двух принятых дуэлях менялась, режим по умолчанию выключен.
 
@@ -47,16 +47,17 @@
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DAY-NIGHT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L131) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DUEL-OF-HONOR](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — в работе · Владелец принял MP4; CI #139 выполняется, эксперимент выключен по умолчанию.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L133) — ожидает
-- LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4) · [PREMIUM TERRAIN DESIGN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L138) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [AUTO QA → общая приёмка Classic](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L144) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L146) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO PERSONALITY → существующие задачи движений героев](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L147) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO EVOLUTION → развитие героя внутри матча](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L148) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L149) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [DYNAMIC MAP EVENTS → LIVING BATTLEFIELD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L150) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L154) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L155) — ожидает
-- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L161) — ожидает
+- Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN · [GRAPHICS-PRESETS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L137) — в работе · Запрошено владельцем: Medium/High/Ultra тени автоматически; локальная проверка реального Ultra ещё выполняется.
+- LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4) · [PREMIUM TERRAIN DESIGN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L141) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [AUTO QA → общая приёмка Classic](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L147) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L149) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO PERSONALITY → существующие задачи движений героев](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L150) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO EVOLUTION → развитие героя внутри матча](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L151) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L152) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [DYNAMIC MAP EVENTS → LIVING BATTLEFIELD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L153) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L157) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L158) — ожидает
+- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L164) — ожидает
 
 ## История обновлений
 
@@ -80,6 +81,7 @@
 
 ## Проверки
 
+- GRAPHICS-PRESETS: тест настройки воспроизвёл отключение при Medium/High/Ultra и прошёл после исправления; реальные тени Medium проверены днём, на рассвете и ночью.
 - Черновик #139: 5 unit, изоляция и обычная награда за обе команды, 3 мобильных размера, реальное 3D святилище и бой. Два принятых вызова: 13:56→20:31 и 18:43→14:28; обе партии до победы, победители совпали.
 - Classic 173.3: CI 6/6 и семь точных опубликованных файлов; 844×390, семь контрольных кадров режимов, 10 скелетов, 14 ночных панелей, 4 частицы тумана, 0 ошибок. Сопоставимый локальный кадр: 66→69 вызовов отрисовки.
 - Classic 173.2: CI 6/6, две команды и отрицательная проверка другой карты, 2D fallback и мобильный Babylon, пыль 2.8с, один дополнительный вызов отрисовки, действующая вода и семь групп растительности.
