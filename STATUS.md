@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 174.0 · Переработанная карта Сада сакуры (#145) · Cloudflare Pages
+**Опубликовано:** Classic 174.1 · Углублённая река Сада сакуры (#146) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 15:48 (Израиль)
+**Обновлено:** 22.12.2026, 15:51 (Израиль)
 
-**Очередь:** 58,3% закрытых пунктов · 28 готово / 2 в работе / 18 ждут. Это не оценка готовности всей игры.
+**Очередь:** 60,4% закрытых пунктов · 29 готово / 1 в работе / 18 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** RIVER-DEPTH · Classic 174.1 · PR #146, глубина реки визуально принята. Локальные проверки и реальное разрушение моста прошли, финальный CI выполняется.
+**Сейчас:** COMBAT READABILITY · Classic 174.2 · PR #147 Командные зоны, цель, снаряды и скрытность в кустах проверены в реальном 3D; CI выполняется.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -30,7 +30,7 @@
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-3 — герой и питомец](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L103) — готово · Проверено и выполнено.
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-4 — пять сложностей](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L104) — готово · Проверено и выполнено.
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-5 — производительность и приёмка](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L105) — готово · Проверено и выполнено.
-- После TACTICAL INTELLIGENCE · качество боя и прогресс · [COMBAT READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L110) — в работе · В тестовой ветке: командные зоны, цель, полупрозрачность в кустах; реальный 3D проверен, не опубликовано.
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [COMBAT READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L110) — в работе · Кандидат 174.2: реальные сценарии и 5 модульных проверок пройдены; CI #147 выполняется.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — ожидает
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L116) — ожидает
@@ -58,13 +58,14 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L155) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [DYNAMIC MAP EVENTS → LIVING BATTLEFIELD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L156) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [WORLD MAP OVERHAUL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L160) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-DEPTH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L164) — в работе · Глубокое русло визуально одобрено; bridge QA, 8 проверок, 4 ракурса; CI PR #146.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-DEPTH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L164) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L166) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L167) — ожидает
 - Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L173) — ожидает
 
 ## История обновлений
 
+- Classic 174.1 (#146): глубокое русло, тёмная центральная вода и мелководье, сохранено разрушение мостов.
 - Classic 174.0 (#145): исправлены берега, десять арен и лагерей отодвинуты от воды и троп, 18 башен, точные коллизии ворот/стволов/статуй.
 - Classic 173.9 (#144): настоящие скелетные тени героев, поэтапное разрушение мостов от ударов, падение и течение обломков, вода под всеми тремя мостами.
 - Classic 173.8 (#143): опциональное разрушение и восстановление мостов миньонами, визуально принято, по умолчанию выключено.
@@ -92,6 +93,7 @@
 
 ## Проверки
 
+- Classic 174.1: CI 6/6, семь точных публичных файлов, три водных центра, 10 ступеней разрушения, дно −11,80, 22 осколка, 10 по течению, 10 ригов, ошибок нет.
 - Classic 174.0: CI 6/6; семь точных публичных файлов, реальный матч 10 ригов, 14 точных препятствий, 12 лагерей, шесть новых ключей модулей; ошибок нет.
 - Classic 173.9: CI 6/6; проверены 4 точных файла, три водных центра атласа, десять ступеней разрушения в реальном матче, 10 ригов, ошибок нет.
 - 174.1 кандидат: 39 профилей глубины 2,18→9,79, четыре одинаковых ракурса без роста draw calls, 945 точек настила на каждом LOD, восемь тестов и реальное разрушение моста без ошибок.
@@ -145,4 +147,4 @@
 
 - Физические Android/RTX FPS и APK не подтверждены.
 - Онлайн пока только концепция.
-- Classic 174.1: финальный CI выполняется.
+- Classic 174.2: финальный CI выполняется.
