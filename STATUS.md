@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 175.1 · Дружба восьми существующих спутников и актуальная версия в меню (#156) · Cloudflare Pages
+**Опубликовано:** Classic 175.2 · Талисманы Сакуры, 24 косметические печати (#157) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 21:47 (Израиль)
+**Обновлено:** 22.12.2026, 22:25 (Израиль)
 
-**Очередь:** 69,6% закрытых пунктов · 39 готово / 5 в работе / 12 ждут. Это не оценка готовности всей игры.
+**Очередь:** 71,4% закрытых пунктов · 40 готово / 5 в работе / 11 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** LIVING-PETS-COLLECTION · 175.2 · Талисманы Сакуры 175.1 опубликована, CI 6/6. Талисманы реализованы, проверены полный матч и открытие/выбор печати.
+**Сейчас:** LIVING-PETS-TACTICAL · 175.3 · разумная поддержка вне боя Талисманы 175.2 опубликованы, CI 6/6. Исправления Шустрика и Улыбашки проверены отдельно, 4 контрольных матча.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -32,13 +32,13 @@
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-5 — производительность и приёмка](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L105) — готово · Проверено и выполнено.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [COMBAT READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L110) — готово · Проверено и выполнено.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — в работе · Два контрпредмета опубликованы в 174.8, дальнейшие сборки и связки остаются.
-- После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · Мастерство, ежедневные медали и титулы опубликованы в 174.9; связь с коллекциями и остальные косметические награды остаются.
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · Мастерство, задания, титулы и коллекционные печати опубликованы; остальные косметические/совместные анимации остаются.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L116) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — в работе · Восемь существующих готовы; 8 недостающих из 14 требуют согласованных моделей, не подменять.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-BOND](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L119) — в работе · 10 уровней и 3 эмоции на всех 8 существующих опубликованы. Дополнительные костюмы и совместные анимации требуют ассетов.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-COLLECTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — в работе · Талисманы 175.2 проверены отдельно; CI впереди.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-TACTICAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L121) — ожидает
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-COLLECTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — готово · Проверено и выполнено.
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-TACTICAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L121) — в работе · Пилот 175.3: контекстное лечение и легальный сбор, два парных матча, 4 unit и реальные ситуации.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L122) — ожидает
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-CAMPS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L127) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-LORD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L128) — готово · Проверено и выполнено.
@@ -73,6 +73,7 @@
 
 ## История обновлений
 
+- Classic 175.2 (#157): бесплатные Талисманы Сакуры после матчей, три редкости, раскрытие, коллекция и выбор печатей.
 - Classic 175.1 (#156): 10 уровней дружбы на всех восьми существующих спутниках, индивидуальные реальные эмоции, корректный номер версии.
 - Classic 175.0 (#155): дружба с Кицунэ, 10 косметических рангов и три эмоции в настоящей галерее.
 - Classic 174.9 (#154): 10 рангов мастерства каждого героя, ежедневные задачи UTC, медали и выбираемые косметические титулы.
@@ -110,6 +111,8 @@
 
 ## Проверки
 
+- Публичная 175.2: точные файлы, легендарный талисман в контролируемом сценарии, реальная анимация, экипировка, снятие и сохранение, мобильный UI.
+- Classic 175.2: CI 6/6, 4 unit, полный 5×5 427,98 с, один наградной талисман, редкое раскрытие, отдельная легендарная fixture, сохранение и 320×568.
 - Публичная 175.1: совпали три файла, выбор Пончика/Кицунэ, действительные клипы, только одна сцена, сохранение и мобильный UI.
 - Classic 175.1: CI 6/6, полный 5×5 595,60 с с Пончиком, 8 действительных ригов/клипов, сохранение 320×568, 5 unit.
 - Публичная 175.0: точные три файла, контролируемый результат 40 XP, действительные клипы, сохранение после reload и смены питомца.
