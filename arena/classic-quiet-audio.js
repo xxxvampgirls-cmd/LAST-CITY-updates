@@ -110,7 +110,11 @@
     function ambience(map) {
       const s=get(),c=s.ctx,out=s.output?.('ambience');
       if(!s.on||!out||c.state!=='running'||document.hidden)return;
-      if(ambient?.map===map)return;
+      const night=map===0?Math.max(0,Math.min(1,Number(s.night)||0)):0;
+      if(ambient?.map===map){
+        if(Math.abs(night-(ambient.night??0))>.025){ambient.night=night;ambient.filter.frequency.setTargetAtTime(470-night*210,c.currentTime,1.2);ambient.level.gain.setTargetAtTime(.19-night*.045,c.currentTime,1.2)}
+        return;
+      }
       stopAmbience();
       const pitch=[470,185,320,620,245][map]??470;
       if(!ambientBody){
@@ -126,11 +130,11 @@
         }
       }
       const voice=c.createBufferSource(),filter=c.createBiquadFilter(),level=c.createGain();
-      voice.buffer=ambientBody;voice.loop=true;filter.type='bandpass';filter.frequency.value=pitch;filter.Q.value=.65;
-      level.gain.value=0;level.gain.setTargetAtTime(.19,c.currentTime,.2);
+      voice.buffer=ambientBody;voice.loop=true;filter.type='bandpass';filter.frequency.value=pitch-night*210;filter.Q.value=.65;
+      level.gain.value=0;level.gain.setTargetAtTime(.19-night*.045,c.currentTime,.2);
       voice.connect(filter).connect(level).connect(out);
       voice.onended=()=>{voice.disconnect();filter.disconnect();level.disconnect();};
-      voice.start();ambient={map,voice,filter,level,c};
+      voice.start();ambient={map,voice,filter,level,c,night};
     }
     function tick() {
       const s=get(),c=s.ctx;

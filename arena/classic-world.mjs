@@ -314,7 +314,7 @@ function guardianData(B) {
 
 export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,high=false}){
   const library=new Map(),failures=new Set(),pending=new Map();
-  let valley=null,deckBridges=[],objects=[],materials=[],textures=[],batches=[],water=null,foam=null,disposed=false;
+  let valley=null,deckBridges=[],objects=[],materials=[],textures=[],batches=[],water=null,foam=null,riverMat=null,lastSky=null,nightGlowMat=null,disposed=false;
   let lastHX=NaN,lastHY=NaN;
   let droneCanopies=new Map(),lastDroneX=null,lastDroneY=null,droneCanopyFaded=0;
   let source='painted',worldInstances=0,lastX=NaN,lastY=NaN,lastWidth=NaN,lastHeight=NaN,lastCa=NaN,lastSa=NaN,lastPitch=NaN,lastWind=-1;
@@ -518,7 +518,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       }
     }
     water.update(false);water.wrapV=B.Texture.WRAP_ADDRESSMODE;water.wrapU=B.Texture.CLAMP_ADDRESSMODE;
-    const mat=surface('jade river');
+    const mat=riverMat=surface('jade river');
     mat.diffuseTexture=water;mat.emissiveColor=rgb(.012,.045,.051);mat.alpha=.85;
     mat.specularColor=rgb(.22,.31,.34);mat.specularPower=32;
     const d=new B.VertexData(),p=[],uv=[],idx=[],normals=[];
@@ -550,6 +550,33 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       if(d.normals[1]<0){for(let i=0;i<d.normals.length;i++)d.normals[i]*=-1;}
       const mesh=geometry('vermilion stone crossing',d,mat);mesh.useVertexColors=true;mesh.freezeWorldMatrix();
     }
+  }
+  function lightPanels(info,kind){
+    const lantern=kind==='lantern',building=['castle','shrine','house','merchant','inn','villa','forge'].includes(kind);
+    const source=info.data;if(!lantern&&!building||!source.colors||!source.normals)return null;
+    // Extract only existing warm side-facing panels. No edits to source asset; no glowing roofs or walls.
+    const P=source.positions,N=source.normals,C=source.colors,I=source.indices;
+    const isPanel=i=>{
+      const y=(P[i*3+1]-info.minY)/info.h,r=C[i*4],g=C[i*4+1],b=C[i*4+2];
+      if(Math.abs(N[i*3+1])>.62)return false;
+      if(lantern)return y>.57&&y<.88&&r>.74&&g>.34&&g<.73&&b<.38;
+      return y>.20&&y<.62&&r>.73&&g>.46&&g<.85&&b<.43&&
+       Math.max(Math.abs(P[i*3]-info.cx),Math.abs(P[i*3+2]-info.cz))>info.span*.22;
+    };
+    const d=new B.VertexData(),p=[],n=[],indices=[],lookup=new Map();
+    for(let j=0;j<I.length;j+=3){
+      const face=[I[j],I[j+1],I[j+2]];
+      if(!face.every(isPanel))continue;
+      for(const i of face){
+       if(!lookup.has(i)){
+        lookup.set(i,p.length/3);const offset=info.h*.0018;
+        for(let k=0;k<3;k++){p.push(P[i*3+k]+N[i*3+k]*offset);n.push(N[i*3+k])}
+       }
+       indices.push(lookup.get(i));
+      }
+    }
+    if(indices.length<3)return null;
+    d.positions=p;d.normals=n;d.indices=indices;return d;
   }
   function populate(layout){
     const stone=surface('painted basalt'),wood=surface('cedar and lacquer'),leaf=surface('garden foliage');
@@ -612,6 +639,12 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       for(let i=0;i<items.length;i++)matrices.set(items[i].matrix,16*i);
       mesh.thinInstanceSetBuffer('matrix',matrices,16,false);
       mesh.thinInstanceRefreshBoundingInfo(true);mesh.freezeWorldMatrix();
+      const panels=lightPanels(info,base);
+      if(panels){
+        if(!nightGlowMat){nightGlowMat=surface('sakura warm lamp and window panels',true);nightGlowMat.diffuseColor=rgb(0,0,0);nightGlowMat.emissiveColor=rgb(1,.62,.24);nightGlowMat.alpha=0;nightGlowMat.disableDepthWrite=true;nightGlowMat.zOffset=-1;}
+        const lit=geometry('night panels / '+key,panels,nightGlowMat);lit.receiveShadows=false;lit.alwaysSelectAsActiveMesh=true;
+        lit.thinInstanceSetBuffer('matrix',matrices,16,false);lit.thinInstanceCount=0;lit.freezeWorldMatrix();lit.setEnabled(false);batch.light=lit;
+      }
       batches.push(batch);worldInstances+=items.length;
     }
   }
@@ -620,7 +653,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     for(const o of objects)o.dispose();
     for(const m of materials)m.dispose();
     for(const t of textures)t.dispose();
-    objects=[];materials=[];textures=[];batches=[];water=null;foam=null;
+    objects=[];materials=[];textures=[];batches=[];water=null;foam=null;riverMat=null;lastSky=null;nightGlowMat=null;
     droneCanopies.clear();lastDroneX=lastDroneY=null;droneCanopyFaded=0;
     valley=null;worldInstances=0;lastX=lastY=lastWidth=NaN;lastWind=-1;
   }
@@ -633,6 +666,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     valley=makeValley(w,mobile||fast||(p.get('battleground')!=='off'&&window.classicHUD?.quality==='Low'),p.get('battleground')||'full');
     const layout=layoutWorld(w,valley,library,p);
     makeLand(w,layout);makeRidges();makeRiver();makeBattlegroundBridges();populate(layout);
+    w.nightLamps=layout.filter(a=>a.asset==='lantern'&&a.renderHeight>0).map(a=>({x:a.x,z:a.y,y:a.renderGround+a.renderHeight*.73,size:Math.max(7,Math.min(22,a.renderHeight*.85))}));
     if(w.index===0&&valley.battleground&&p.get('droneReadability')!=='off'){
       const leaves=batches.filter(b=>b.ghost&&DRONE_CANOPY_ASSETS.has(b.key)).flatMap(b=>b.items);
       for(const z of w.camps??[])if(z.species==='hunterdrone'&&z.kind==='camp'){
@@ -646,8 +680,18 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     }
     source=(valley.battleground?'Sakura Battleground · ':'Classic · ')+(valley.n+1)+'²';
   }
-  function update(v){
+  function update(v,sky=null){
     if(!valley)return;
+    if(sky!==lastSky&&riverMat){
+      if(sky){riverMat.diffuseColor.set(...sky.waterTint);riverMat.emissiveColor.set(...sky.waterGlow)}
+      else {riverMat.diffuseColor.set(1,1,1);riverMat.emissiveColor.set(.012,.045,.051)}
+      if(nightGlowMat){
+        const glow=sky?.lamp||0;
+        nightGlowMat.alpha=.78*glow;
+        for(const b of batches)if(b.light)b.light.setEnabled(glow>.018&&b.shown.length>0);
+      }
+      lastSky=sky;
+    }
     const t=v.time||0;
     if(water)water.vOffset=-t*.086;
     if(foam)foam.vOffset=-t*.85;
@@ -694,7 +738,9 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         while(l>0&&size>threshold[l-1]*1.07)l--;
         if(l!==b.level){b.mesh.setIndices(b.lods[l],null,false);b.level=l}
       }
-      if(visible){b.mesh.setEnabled(count>0);b.mesh.thinInstanceCount=count}
+      if(visible){b.mesh.setEnabled(count>0);b.mesh.thinInstanceCount=count;
+        if(b.light){b.light.thinInstanceCount=count;b.light.setEnabled(count>0&&(sky?.lamp||0)>.018);if(count)b.light.thinInstanceBufferUpdated('matrix')}
+      }
       if(!count)continue;
       for(let i=0;i<count;i++){
         const a=b.shown[i],k=i*16;
@@ -727,10 +773,10 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       if(Math.abs(x-b.x)<142+extent&&Math.abs(y-b.y)<142+extent)return null;
     return valley.land;
   }
-  return {prepare,setup,update,clear,minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>valley?.height(x,y)||0,
+  return {prepare,setup,update,clear,shadowCasters:()=>batches.filter(b=>/^(sakura|maple|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|lantern)$/.test(b.key)).map(b=>b.mesh),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>valley?.height(x,y)||0,
     info:()=>({terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,droneCanopyFocus:lastDroneX,droneCanopyFaded,
       sceneryGLB:Object.keys(KIT).filter(key=>library.has(key)).length,sceneryPlaced:worldInstances,sceneryErrors:failures.size,
-      foliageLevels:batches.filter(b=>b.lods).map(b=>b.level),sceneryVisible:batches.reduce((n,b)=>n+b.shown.length,0)}),
+      nightPanels:batches.reduce((n,b)=>n+(b.light?.isEnabled()?b.light.thinInstanceCount:0),0),foliageLevels:batches.filter(b=>b.lods).map(b=>b.level),sceneryVisible:batches.reduce((n,b)=>n+b.shown.length,0)}),
     dispose(){disposed=true;clear();library.clear();failures.clear()}
   };
 }

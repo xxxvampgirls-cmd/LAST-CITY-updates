@@ -10,7 +10,7 @@ export function createAtmosphere(B,scene,mobile,fast){
  const petals=batch('sakura drift',B.MeshBuilder.CreatePlane('sakura flakes',{size:1},scene),'#ffc0d9',mobile?18:42,.83);
  // One shared soft smoke texture and one bounded, depth-tested billboard batch.
  // Texture creation is deterministic, once per renderer; all motion follows actual simulation life.
- let dust=null,dustTexture=null,dustColors=null;
+ let dust=null,dustTexture=null,dustColors=null,towerDustCount=0,mistCount=0;
  function makeDust(){if(dust)return dust;dust=batch('tower stone dust',B.MeshBuilder.CreatePlane('tower dust sprites',{size:1},scene),'#b59d80',mobile?32:64,.86);
  dustTexture=new B.DynamicTexture('tower-dust-alpha',128,scene,false);
  const dc=dustTexture.getContext();dc.clearRect(0,0,128,128);
@@ -25,7 +25,7 @@ export function createAtmosphere(B,scene,mobile,fast){
  function put(b,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0){if(b.n>=b.max)return;sc.set(sx,sy,sz);pos.set(x,y,z);B.Quaternion.RotationYawPitchRollToRef(ry,rx,rz,rot);B.Matrix.ComposeToRef(sc,rot,pos,matrix);matrix.copyToArray(b.data,b.n++*16)}
  const battle=combat(B,scene,batch,put,sparks,debris,mobile);
  const money=treasury(B,scene,batch,put,mobile);
- function update(v,w,height){if(w.index!==0)releaseDust();else if(v.towerDust?.length&&!dust)makeDust();for(let b of groups)b.n=0;let t=v.time||0,cam=v.cam;
+ function update(v,w,height,sky=null){towerDustCount=0;mistCount=0;if(w.index!==0)releaseDust();else if(v.towerDust?.length&&!dust)makeDust();for(let b of groups)b.n=0;let t=v.time||0,cam=v.cam;
  money(v,height);battle(v,height);
  if(dust&&w.index===0&&v.cw/v.scale<1550){
   const pitch=-Math.atan2(v.sin||.65,v.cos||.76),yaw=Math.atan2(-(v.sa||0),v.ca??1);
@@ -39,6 +39,27 @@ export function createAtmosphere(B,scene,mobile,fast){
     const alpha=Math.min(1,q*9)*Math.pow(1-q,1.65)*.81,k=dust.n*4;
     dustColors[k]=dustColors[k+1]=dustColors[k+2]=1;dustColors[k+3]=alpha;
     put(dust,x,y,z,size,size,1,pitch,yaw,(j%3-1)*.24+q*.2);
+   }
+  }
+  towerDustCount=dust.n;
+  // A few quiet ground-hugging billows along the actual river: same bounded
+  // billboard pool, tower effects always get capacity first, no extra draw call.
+  if(sky?.mist>.05&&w.river?.stream&&!fast){
+   const base=(cam.x+cam.y)*.5,limit=mobile?4:8;
+   for(let j=0;j<limit&&dust.n<dust.max;j++){
+    const q=base+(j-(limit-1)*.5)*78,point=w.river.stream(q+14*Math.sin(t*.07+j));
+    const k=dust.n*4;dustColors[k]=.72;dustColors[k+1]=.90;dustColors[k+2]=1;dustColors[k+3]=sky.mist*.115;
+    put(dust,point.x,height(point.x,point.y)+4,point.y,88,23,1,pitch,yaw,0);
+    mistCount++;
+   }
+  }
+  if(sky?.lamp>.05&&w.nightLamps){
+   const radius=Math.min(540,v.cw/v.scale*.62);let halos=0;
+   for(const lamp of w.nightLamps){
+    if(halos>=(mobile?9:16)||dust.n>=dust.max)break;
+    if(Math.abs(lamp.x-cam.x)>radius||Math.abs(lamp.z-cam.y)>radius)continue;
+    const k=dust.n*4;dustColors[k]=1;dustColors[k+1]=.72;dustColors[k+2]=.30;dustColors[k+3]=sky.lamp*.21;
+    put(dust,lamp.x,lamp.y,lamp.z,lamp.size*1.4,lamp.size*1.4,1,pitch,yaw,0);halos++;
    }
   }
   if(dust.n)dust.mesh.thinInstanceBufferUpdated('color');
@@ -60,13 +81,17 @@ export function createAtmosphere(B,scene,mobile,fast){
      const x=a.x+u*26+12*Math.cos(phase*5+k),z=a.z+18*Math.sin(a.seed+k+u*3);
      put(petals,x,a.y+2+a.height*.73*(1-u),z,2.4,1.4,1,phase*4,k+u*5,phase*2);
     }
-   }else if(lights<12&&sparks.n<sparks.max){
-    const g=t+a.seed,size=.49+.27*Math.sin(g*2);
+    if(sky?.firefly>.25&&lights<20&&sparks.n<sparks.max){
+     const g=t*.75+a.seed,size=(.65+.30*Math.sin(g*2))*sky.firefly;
+     put(sparks,a.x+17*Math.cos(g*.7),a.y+8+4*Math.sin(g),a.z+15*Math.sin(g*.58),size,size,size);lights++;
+    }
+   }else if(lights<12+Math.round((sky?.firefly||0)*10)&&sparks.n<sparks.max){
+    const g=t+a.seed,size=(.49+.27*Math.sin(g*2))*(1+(sky?.firefly||0)*.8);
     put(sparks,a.x+13*Math.cos(g*.7),a.y+11+4*Math.sin(g),a.z+11*Math.sin(g*.58),size,size,size);
     lights++;
    }
   }
  }
  for(let b of groups){b.mesh.setEnabled(b.n>0);b.mesh.thinInstanceCount=b.n;if(b.n)b.mesh.thinInstanceBufferUpdated('matrix')}}
- return {update,dustCount:()=>dust?.n||0,count:()=>groups.reduce((n,b)=>n+b.n,0),async prepare(sakura=false){if(sakura)makeDust();else releaseDust();for(let b of groups){b.mesh.setEnabled(true);b.mesh.thinInstanceCount=1;await b.mat.forceCompilationAsync(b.mesh,{useInstances:true});if(b===sparks||b===blue||b===red||b===debris||b===petals||b===dust)b.mat.freeze();b.mesh.thinInstanceCount=0;b.mesh.setEnabled(false)}},dispose(){releaseDust();for(let b of groups){b.mesh.dispose();b.mat.dispose()}}}
+ return {update,dustCount:()=>towerDustCount,mistCount:()=>mistCount,count:()=>groups.reduce((n,b)=>n+b.n,0),async prepare(sakura=false){if(sakura)makeDust();else releaseDust();for(let b of groups){b.mesh.setEnabled(true);b.mesh.thinInstanceCount=1;await b.mat.forceCompilationAsync(b.mesh,{useInstances:true});if(b===sparks||b===blue||b===red||b===debris||b===petals||b===dust)b.mat.freeze();b.mesh.thinInstanceCount=0;b.mesh.setEnabled(false)}},dispose(){releaseDust();for(let b of groups){b.mesh.dispose();b.mat.dispose()}}}
 }
