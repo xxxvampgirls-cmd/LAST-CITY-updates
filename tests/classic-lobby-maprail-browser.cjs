@@ -26,6 +26,7 @@ const server=http.createServer((req,res)=>{
   await page.goto('http://127.0.0.1:'+server.address().port+'/?quality=low',{waitUntil:'domcontentloaded'});
   const rail=page.locator('.lc-map-choices'),stage=page.locator('.lc-v2-scene'),roster=page.locator('.lc-roster-strip'),play=page.locator('#lobby [data-action="play"]');
   await rail.waitFor();
+  assert.deepEqual(await page.evaluate(()=>[bridgeExperimental,duelExperimental]),[true,true],'fresh Classic must enable approved experiments');
   const [a,b,c,d]=await Promise.all([rail.boundingBox(),stage.boundingBox(),roster.boundingBox(),play.boundingBox()]);
   assert.equal(await rail.getByRole('button').count(),5);
   const expand=await page.locator('#lobbyFull').boundingBox();assert.ok(expand&&expand.x+expand.width<=width,'fullscreen control clipped');
@@ -137,6 +138,14 @@ const server=http.createServer((req,res)=>{
     const limits=await page.evaluate(()=>{const b=river.bridgeState.bridges[1];time=179;syncBridgeDirect();const early=bridgeDirect.hidden;time=181;syncBridgeDirect();const ready=!bridgeDirect.hidden;b.immuneUntil=999;syncBridgeDirect();const immune=bridgeDirect.hidden;return {early,ready,immune}});
     assert.deepEqual(limits,{early:true,ready:true,immune:true});
     console.log('All ten heroes: contextual bridge touch, damage and cancellation; gate and immunity.');
+    // A deliberate opt-out must not silently hide the reason for the missing control.
+    await page.evaluate(()=>{bridgeExperimental=false;saveExperimentPreference('bridges',false);reset(0);time=340;renderClock=time;const b=river.bridges[2];Object.assign(player,nearestFree({x:b.x-b.c*115,y:b.y-b.s*115},heroRadius(player)));syncBridgeDirect()});
+    assert.equal(await bridge.getAttribute('data-mode'),'opt-in');assert.ok(await bridge.isVisible());await bridge.tap();
+    assert.deepEqual(await page.evaluate(()=>[!!river.bridgeState,bridgeExperimental,localStorage.getItem('classic.experiment.bridges.v2')]),[false,true,'1']);
+    await page.evaluate(()=>{reset(0);time=340;renderClock=time;const b=river.bridgeState.bridges[2];Object.assign(player,nearestFree({x:b.x-b.c*115,y:b.y-b.s*115},heroRadius(player)));syncBridgeDirect()});
+    assert.equal(await bridge.getAttribute('data-mode'),'attack');assert.ok(await bridge.isEnabled());
+    console.log('Fresh experiments default on; opt-out contextual hint enables the next match only.');
+
 
   }
   console.log(width,height,'five maps, ten heroes, no clipping, map persistence');

@@ -33,6 +33,7 @@ on:
       - 'tests/classic-footsteps*'
       - 'tests/classic-shop-tray-browser.cjs'
       - 'tests/classic-hero-strategy*.cjs'
+      - 'tests/classic-experiment-defaults.cjs'
       - 'tests/classic-kitsune-grip-browser.cjs'
       - 'tests/classic-companion-rig*'
       - 'tests/classic-companion-social*'
@@ -59,6 +60,7 @@ jobs:
       - run: node --test tests/classic-premium-mixer.cjs
       - run: node tests/classic-premium-browser.cjs
       - run: node --test tests/classic-lobby-maprail.cjs
+      - run: node --test tests/classic-experiment-defaults.cjs
       - run: node tests/classic-lobby-maprail-browser.cjs
       - run: node --test tests/classic-recorded-contacts.cjs
       - run: node tests/classic-recorded-contact-browser.cjs

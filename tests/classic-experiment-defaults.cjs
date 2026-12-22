@@ -1,0 +1,8 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+const html=fs.readFileSync(process.env.EXPERIMENT_INDEX||path.resolve(__dirname,'../arena/index.html'),'utf8'),from=html.indexOf('function experimentPreference(name)'),to=html.indexOf('let duelPolicy=',from);
+assert.ok(from>=0&&to>from);
+function boot(stored={},search=''){
+ const data=new Map(Object.entries(stored)),ctx=vm.createContext({URLSearchParams,location:{search},localStorage:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v))}});vm.runInContext(html.slice(from,to)+';this.state=()=>[bridgeExperimental,duelExperimental]',ctx);return {ctx,data,state:()=>Array.from(ctx.state())}
+}
+test('working bridge and duel experiments default on for fresh and legacy opt-in storage',()=>{for(const old of [{},{'classic.bridges':'0','classic.duels':'0'}]){const b=boot(old);assert.deepEqual(b.state(),[true,true]);assert.equal(b.data.get('classic.experiment.bridges.v2'),'1');assert.equal(b.data.get('classic.experiment.duels.v2'),'1')}});
+test('explicit new opt-out remains persisted and independent; QA query does not change preferences',()=>{const b=boot();b.ctx.saveExperimentPreference('bridges',false);assert.deepEqual(boot(Object.fromEntries(b.data)).state(),[false,true]);b.ctx.saveExperimentPreference('duels',false);assert.deepEqual(boot(Object.fromEntries(b.data)).state(),[false,false]);const q=boot(Object.fromEntries(b.data),'?bridges=1&duels=0');assert.deepEqual(q.state(),[true,false]);assert.deepEqual(boot(Object.fromEntries(q.data)).state(),[false,false]);assert.deepEqual(boot({},'?bridges=0&duels=0').state(),[false,false]);});
