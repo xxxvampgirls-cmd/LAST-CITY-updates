@@ -139,6 +139,21 @@ console.log(JSON.stringify({row,issues}));assert.ok(row.prior>300&&row.assigned&
 
 }
 
+// The opt-in bridge action explains who attacks and names the actual bridge.
+{
+ const result=await p.evaluate(()=>{
+  mode='classic';mapPick=0;selected=0;inMatch=true;want3D=false;paused=false;over=false;menuOpen=false;exitOpen=false;rotateBlocked=false;reset(0);while(kickoffActive())update(1/60);
+  const b=river.bridgeState.bridges[1];Object.assign(player,bridgeNearBank(b,side,68));player.cd=0;time=179;syncDuelUI();
+  const early=bridgeAttackButton.disabled&&bridgeAttackButton.textContent.includes('3:00');
+  time=181;syncDuelUI();const ready=!bridgeAttackButton.disabled&&bridgeAttackButton.textContent.includes('мост 2')&&bridgeAttackButton.textContent.includes('520/520')&&tacticButton.classList.contains('bridge-ready');
+  bridgeAttackButton.click();
+  const locked=lockedTarget===b;
+  for(let i=0;i<240&&b.hp===b.max;i++){time+=1/60;combatStep(1/60,false);resolveHits();}
+  syncDuelUI();const named=b.lastHitName===player.spec.name&&b.lastHitAt<=time&&b.hp<b.max&&bridgeAttackButton.textContent.includes(Math.ceil(b.hp)+'/520');
+  return {early,ready,locked,named,hp:b.hp};
+ });
+ console.log(JSON.stringify({bridgeAction:result}));assert.ok(result.early&&result.ready&&result.locked&&result.named,'bridge control announces real named target and real hitter, never enables before 3:00');
+}
 const disabled=await p.evaluate(()=>{bridgeExperimental=false;mode='classic';reset(0);const sameMap=!river?.bridgeState;bridgeExperimental=true;reset(1);return [sameMap,!river?.bridgeState];});
 assert.deepEqual(disabled,[true,true],'feature disabled and other maps stay unchanged');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
