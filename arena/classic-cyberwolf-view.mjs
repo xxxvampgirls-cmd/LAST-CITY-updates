@@ -48,7 +48,7 @@ export function createCyberwolfView(B,scene,height,species='cyberwolf'){
    m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;lo=Math.min(lo,b.minimumWorld.y);hi=Math.max(hi,b.maximumWorld.y);
   }}
   if(!Number.isFinite(lo)||hi-lo<.001){a.animationGroups.forEach(g=>g.dispose());a.skeletons.forEach(s=>s.dispose());r.dispose();return null}
-  const scale=(drone?39:plasma?34:lord?108:scarab?34:44)/(hi-lo);r.scaling.setAll(scale);
+  const scale=(drone?39:plasma?34:lord?(z.siegeLord?82:108):scarab?34:44)/(hi-lo);r.scaling.setAll(scale);
   const names=new Map(a.animationGroups.map(g=>[g.name,g])),targets=new Map();
   for(const g of names.values()){
    g.stop();for(const {target} of g.targetedAnimations)
@@ -61,11 +61,12 @@ export function createCyberwolfView(B,scene,height,species='cyberwolf'){
   u.obs=scene.onBeforeRenderObservable.add(()=>{if(u.r.isEnabled()&&u.plant)foot?.();});
   return u;
  }
- function clear(){
-  for(const u of wolves.values()){
+ function discard(u){
    scene.onBeforeRenderObservable.remove(u.obs);u.warning.dispose();u.a.animationGroups.forEach(g=>g.dispose());
    u.a.skeletons.forEach(s=>s.dispose());u.r.dispose();
-  }
+ }
+ function clear(){
+  for(const u of wolves.values())discard(u);
   wolves.clear();
  }
  function warn(u,z,t){
@@ -122,6 +123,7 @@ export function createCyberwolfView(B,scene,height,species='cyberwolf'){
   if(worldId!==w.id){clear();worldId=w.id;}
   if(!bank)return;
   const zs=(lord?v.bosses||[]:v.camps||[]).filter(z=>z.species===species);
+  if(lord)for(const [z,u] of wolves)if(z.siegeLord&&!zs.includes(z)){discard(u);wolves.delete(z);}
   for(const z of zs){
    let u=wolves.get(z);
    if(!u&&!(u=instance(z)))continue;

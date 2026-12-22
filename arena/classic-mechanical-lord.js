@@ -10,6 +10,8 @@
  };
  const D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),F=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  const alive=x=>x&&x.hp>0;
+ const stageAt=t=>Number.isFinite(t)&&t>=600?2:Number.isFinite(t)&&t>=300?1:0;
+ const armorScale=stage=>stage===2?.84:stage===1?.92:1;
  function state(z,mode,t){const w=z.lordState;if(w.mode===mode)return;w.mode=mode;w.since=t;w.serial++;z.monsterAction=mode;}
  function reset(z,t,spawn=false){
   z.home??={x:z.x,y:z.y};
@@ -68,7 +70,8 @@
    return;
   }
   if(w.mode==='Recover'&&t<w.recover||w.mode==='Enrage'&&age<.96||w.mode==='Hit'&&age<.26)return;
-  const phase=z.hp>z.max*.68?0:z.hp>z.max*.35?1:2;
+  const hpPhase=z.hp>z.max*.68?0:z.hp>z.max*.35?1:2;
+  const phase=Math.max(hpPhase,clamp(api.stage?.(t)||0,0,2));
   if(phase!==w.phase){w.phase=phase;
    if(phase===2){state(z,'Enrage',t);api.event?.('enrage',z);return;}
   }
@@ -105,6 +108,6 @@
   if(!['Idle','Scan','Guard'].includes(w.mode))state(z,'Idle',t);
   if(t>=w.patrolAt){w.patrolAt=t+5.2;state(z,w.mode==='Scan'?'Idle':'Scan',t);}
  }
- const api={step,reset,patternHit,PROFILE};
+ const api={step,reset,patternHit,stageAt,armorScale,PROFILE};
  if(typeof module==='object'&&module.exports)module.exports=api;else g.ClassicMechanicalLord=Object.freeze(api);
 })(globalThis);
