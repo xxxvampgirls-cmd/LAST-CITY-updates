@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 173.1 · Динамика матча (#136) · Сад сакуры · Cloudflare Pages
+**Опубликовано:** Classic 173.2 · Живое окружение (#137) · Сад сакуры · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 10:07 (Израиль)
+**Обновлено:** 22.12.2026, 10:22 (Израиль)
 
-**Очередь:** 44,2% закрытых пунктов · 19 готово / 1 в работе / 23 ждут. Это не оценка готовности всей игры.
+**Очередь:** 46,5% закрытых пунктов · 20 готово / 1 в работе / 22 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** BATTLEFIELD-WORLD · Локальная проверка завершена; отдельный PR. Пыль башен с фактическим таймером и ограниченным пулом; один дополнительный вызов отрисовки в контрольном кадре. Вода, семь групп растительности, таймеры лагерей сохранены и проверены.
+**Сейчас:** BATTLEFIELD-DAY-NIGHT · Видео визуально одобрено; готовится отдельный PR. Все четыре фазы, три режима освещения, вода, окна, фонари, утренний туман, длинные тени и плавный переход окружения проверены локально. Требуются CI и публичная проверка.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -43,8 +43,8 @@
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-CAMPS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L127) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-LORD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L128) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-MATCH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L129) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-WORLD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L130) — в работе · Кандидат 173.2 проверен локально; CI и публикация впереди.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DAY-NIGHT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L131) — ожидает
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-WORLD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L130) — готово · Проверено и выполнено.
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DAY-NIGHT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L131) — в работе · Владелец принял MP4, кандидат 173.3 проверен локально; отдельный PR и CI.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DUEL-OF-HONOR](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — ожидает
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L133) — ожидает
 - LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4) · [PREMIUM TERRAIN DESIGN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L138) — ожидает
@@ -60,6 +60,7 @@
 
 ## История обновлений
 
+- Classic 173.2 (#137): ограниченная пыль башен, проверены уже существующие река и движущаяся растительность.
 - Classic 173.1 (#136): динамика пяти фаз, заслуженная награда серии, командный перехват Лорда.
 - Classic 173.0 (#135): пробуждение нейтрального Лорда на 5/10 минуте, настоящий союзный осадный Лорд с анимациями и коллизиями.
 - Classic 172.9 (#134): шесть лесных усилений, индивидуальное движение голема и рудного жука.
@@ -78,6 +79,7 @@
 
 ## Проверки
 
+- Classic 173.2: CI 6/6, две команды и отрицательная проверка другой карты, 2D fallback и мобильный Babylon, пыль 2.8с, один дополнительный вызов отрисовки, действующая вода и семь групп растительности.
 - Classic 173.1: CI 6/6, четыре полных 5×5, две команды/ранний захват/перехват/награды; 844×390, 390×844, 320×568 опубликованная сборка без ошибок и перекрытий.
 - Classic 173.0: CI 6/6, четыре полных матча, 16 сценариев механики Лорда, реальная мобильная проверка исходного скелета, 80 урона, гибель и освобождение экземпляра.
 - Classic 172.9: CI 6/6, четыре полных 5×5, шестнадцать наград, десять эффектов ботов; точная опубликованная сборка проверена на трёх мобильных размерах, 10 скелетов, без ошибок и перекрытий.
