@@ -454,6 +454,16 @@ body.inmatch .skills #petBattleUltimate:before,body.inmatch .skills #petBattleUl
 
 @media(orientation:portrait) and (max-width:350px){#lobby #hub .lc-cinema-home .lc-v2-links button{gap:3px!important;padding-inline:3px!important}#lobby #hub .lc-cinema-home .lc-v2-links button span{font-size:10px!important;letter-spacing:-.02em!important}}
 
+/* Long names stay a single readable line on narrow preview stages. */
+@media(orientation:landscape) and (max-height:540px){
+ #lobby #hub .lc-cinema-home .lc-v2-scene:has(canvas[data-hero-id="5"]) .lc-v2-hero-name h2,
+ #lobby #hub .lc-cinema-home .lc-v2-scene:has(canvas[data-hero-id="6"]) .lc-v2-hero-name h2{font-size:clamp(12px,1.8vw,17px)!important;white-space:nowrap!important;overflow-wrap:normal}
+}
+@media(orientation:portrait) and (max-width:420px){
+ #lobby #hub .lc-cinema-home .lc-v2-scene:has(canvas[data-hero-id="5"]) .lc-v2-hero-name h2,
+ #lobby #hub .lc-cinema-home .lc-v2-scene:has(canvas[data-hero-id="6"]) .lc-v2-hero-name h2{font-size:clamp(12px,3.5vw,15px)!important;white-space:nowrap!important;overflow-wrap:normal}
+}
+
 /* A single hero at a time: never cross-fade two character silhouettes. */
 #lobby #hub .lc-roster-v5.lc-lobby-maprail.lc-cinema-home .lc-fullbody:has(canvas[data-hero-id]) :is(.lc-model,.lc-roster-portrait){transform:none!important;transform-origin:50% 50%!important}
 #lobby #hub .lc-cinema-home .lc-fullbody:not(.model-ready) .lc-model{visibility:hidden!important;opacity:0!important}

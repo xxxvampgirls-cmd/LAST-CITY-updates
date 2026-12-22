@@ -50,10 +50,11 @@ const server=http.createServer((req,res)=>{
    const framing=await stage.evaluate(s=>{
     const figure=s.querySelector('.lc-fullbody'),canvas=figure.querySelector('canvas');
     const model=s.querySelector('h2'),style=getComputedStyle(model);
-    return {zoom:canvas.getBoundingClientRect().height/figure.clientHeight,line:parseFloat(style.lineHeight),
+    return {zoom:canvas.getBoundingClientRect().height/figure.clientHeight,canvasHeight:canvas.getBoundingClientRect().height,figureHeight:figure.clientHeight,transform:getComputedStyle(canvas).transform,line:parseFloat(style.lineHeight),
      title:model.clientHeight,padding:parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)};
    });
-   assert.ok(framing.zoom>=1&&framing.zoom<=1.16,'oversized preview cuts off the Lava Golem: '+JSON.stringify(framing));
+   // clientHeight is integer-rounded while a CSS bounding rect preserves subpixels.
+   assert.ok(Math.abs(framing.canvasHeight-framing.figureHeight)<=1&&framing.transform==='none','Lava Golem must use an uncropped full-body canvas: '+JSON.stringify(framing));
    assert.ok(framing.title<=framing.line+framing.padding+1,'title should leave space for the Lava Golem’s feet');
    await roster.locator('[data-hero="5"]').click();
    assert.equal(await stage.locator('h2').evaluate(h=>{
@@ -128,3 +129,4 @@ const server=http.createServer((req,res)=>{
  assert.deepEqual(errors,[]);
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});
+
