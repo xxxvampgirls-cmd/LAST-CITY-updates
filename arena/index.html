@@ -497,13 +497,30 @@ body.inmatch .skills #petBattleUltimate:before,body.inmatch .skills #petBattleUl
 #lobby #hub .lc-cinema-home .lc-fullbody.model-ready .lc-model{visibility:visible!important;opacity:1!important;transition:none!important;animation:lcHeroArrival .24s ease-out}
 @keyframes lcHeroArrival{from{filter:brightness(1.20)}to{filter:brightness(1)}}
 @media(prefers-reduced-motion:reduce){#lobby #hub .lc-cinema-home .lc-fullbody.model-ready .lc-model{animation:none}}
+</style><style>#shop .lc-shop-recommended:not(.lc-planned-item){border-color:#e6c887!important;box-shadow:inset 0 0 0 1px #e6c88777}</style><style>
+#shop .lc-shop-item:has(.lc-counter-detail){block-size:auto;min-height:58px;grid-template-rows:auto auto auto}
+#shop .lc-shop-header-actions{display:flex;gap:3px;flex-shrink:0}
+#shop .lc-counter-tab{min-width:42px;padding-inline:4px;color:#ffdfa2}
+@media(orientation:landscape) and (max-height:520px){
+ #shop:has(.lc-counter-tab) .lc-shop-header{gap:3px}
+ #shop:has(.lc-counter-tab) .lc-shop-header h2{font-size:13px;line-height:1.1}
+ #shop:has(.lc-counter-tab) .lc-shop-balances{column-gap:3px}
+ #shop:has(.lc-counter-tab) .lc-shop-header-actions{gap:2px}
+ #shop:has(.lc-counter-tab) .lc-shop-header-actions .lc-shop-close{min-height:29px;padding:3px 4px;font-size:11px}
+ #shop:has(.lc-counter-tab) .lc-counter-tab{min-width:36px}
+ #shop:has(.lc-counter-tab):not(:has(.lc-counter-detail)) .lc-shop-safety{margin:3px 0;max-block-size:34px}
+}
+#shop .lc-counter-tab[aria-pressed="true"]{background:#46685e;border-color:#a5d6bd;color:#fff1d8}
+#shop .lc-counter-detail{grid-column:1/-1;color:#aed5da;font:600 10px/1.22 system-ui;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-overflow:clip}
+#shop:has(.lc-counter-detail){scroll-padding-top:49px}
+#shop:has(.lc-counter-detail) .lc-shop-header{position:sticky;top:-9px;background:#112532;z-index:2;padding:2px 0 4px;border-bottom:1px solid #355563}
 </style></head><body><div id="ftmCredit" hidden><a href="https://sketchfab.com/3d-models/ftm-0970f30574d047b1976ba0aa6f2ef855" target="_blank" rel="noopener">FTM · luyssport</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · изменено: масштаб и положение · <a href="ftm-lab.html">Лаборатория</a></div><section id="assetLoading" hidden aria-label="Загрузка арены"><div class="loadcard"><div class="load-kicker">CLASSIC · АРЕНА 5×5</div><h2><img class="classic-brand-mark" src="last-city-sakura-logo.svg?v=2" alt="LAST CITY" width="640" height="220"></h2><div id="assetMap">Подготовка арены</div><div class="load-meta"><div id="assetStep" role="status">Подключение графического движка</div><div id="assetPct" aria-hidden="true">0%</div></div><div class="loadbar" id="assetBar" role="progressbar" aria-label="Этапы подготовки арены" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="assetFill"></div></div><button type="button" class="load-exit" id="assetExit">Вернуться в лобби</button></div></section><section id="splash" hidden><div id="introCity"></div><div id="introFigure" class="introfigure"></div><button class="introSkip" id="skipIntro">Пропустить ›</button><div class="introcopy"><div class="chapter">ВЕРСИЯ 172 DEV · NEO JAPAN · 2189</div><h1><img class="classic-brand-mark" src="last-city-sakura-logo.svg?v=2" alt="LAST CITY" width="640" height="220"></h1><p>ПОСЛЕДНИЙ ГОРОД. ПЕРВАЯ БИТВА.</p><div class="introline"><i></i></div><button class="primary" id="enterGame">ВОЙТИ В ИГРУ　›</button></div></section><div id="rewardFX" hidden><div id="rewardBody"></div></div><section id="lobby"><div id="lobbyCity"></div><header><div><div class="tag">ВЕРСИЯ 172 DEV · SAKURA CITADEL</div><h1><img class="classic-brand-mark" src="last-city-sakura-logo.svg?v=2" alt="LAST CITY" width="640" height="220"></h1><small>Киберсамураи · Арена 5×5 · Эволюция спутников</small></div><div><div id="wallet"></div><button id="replayIntro" hidden style="display:none">Заставка</button> <button id="soundToggle" style="font-size:10px;padding:4px 7px">Звук: выкл</button> <button id="lobbyFull" title="Полный экран" aria-label="Полный экран">⛶</button></div></header><nav id="nav"></nav><div id="hub"></div></section><div id="toast" hidden></div><main><header><div><div class="tag">ВЕРСИЯ 172 DEV · SAKURA CITADEL</div><h1>LAST <b>CITY</b> — ARENA LAB</h1><small>Пять арен · 5 на 5 · сухопутная MOBA</small></div><button id="full">⛶ Экран</button></header><div class="maps" id="maps"></div><div class="toolbar"><div id="menuTitle">НАСТРОЙКИ МАТЧА</div><button id="resumeMenu">Продолжить игру</button><button id="renderMode">Графика: 3D</button><button id="cameraAngle">Камера: 38°</button><button id="exitMatch">В лобби</button><button id="shopBtn" aria-controls="shop" aria-expanded="false">▣ Предметы</button><button id="matchFull">⛶</button><button id="start">↻ Новый матч</button><button id="pause">⏸ Пауза</button><button id="view">Вся карта</button><button id="home">На базу</button><button id="zoom">Камера: далеко</button><select id="speed" aria-label="Скорость симуляции"><option value="1">Скорость ×1</option><option value="2">Скорость ×2</option><option value="4">Скорость ×4</option></select><select id="side" aria-label="Сторона"><option value="0">Синие</option><option value="1">Красные</option></select></div><div class="stage" id="stage"><aside id="classicKickoff" hidden aria-label="Подготовка к матчу"><div class="lc-kickoff-mast"><span class="lc-kickoff-overline">◇ САД САКУРЫ ◇</span><strong class="lc-kickoff-count">10</strong><span class="lc-kickoff-tip">Подготовка · магазин открыт</span><i class="lc-kickoff-line"></i></div></aside><div id="lcGuideTarget" hidden aria-hidden="true"><i></i><small></small></div><aside id="lcGuide" hidden aria-label="Подсказки первого матча"><header><span id="lcGuideStep"></span><h3 id="lcGuideTitle"></h3></header><p id="lcGuideText" role="status"></p><button id="lcGuideDismiss" type="button" aria-label="Скрыть обучение" title="Скрыть обучение">×</button><button id="lcGuideShop" type="button" hidden>Магазин матча</button><div id="lcGuidePath" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></aside><canvas id="artScene" hidden aria-hidden="true"></canvas><canvas id="threeScene" hidden aria-hidden="true"></canvas><canvas id="glScene" hidden aria-hidden="true"></canvas><canvas id="game" width="1280" height="720" aria-label="Игровое поле"></canvas><div id="edgeControls"><button class="edgeButton" id="quickShop" title="Магазин: золото матча" aria-label="Магазин: золото матча" aria-controls="shop" aria-expanded="false">▣</button><button class="edgeButton" id="quickMenu" title="Настройки" aria-label="Настройки">⚙</button><button class="edgeButton" id="matchClose" title="Вернуться в лобби" aria-label="Вернуться в лобби">×</button></div><div id="battleNotice"></div><div id="campBoonHud" hidden aria-live="off"></div><div id="stealthTag" hidden>УКРЫТИЕ · ВНЕ ОБЗОРА ВРАГА</div><div id="cameraControls" aria-label="Масштаб карты"><button id="zoomOut" aria-label="Отдалить">−</button><button id="zoomValue" aria-label="Вся карта">78%</button><button id="zoomIn" aria-label="Приблизить">+</button><button id="cameraFollow" aria-label="Вернуться к герою">◎ Герой</button></div><div id="combatUtility"></div><div id="pcHelp">WASD / ↑↓←→ · ЛКМ: идти · SPACE: атака · C: камера · F: модуль</div><pre id="perfDetails" hidden></pre><div class="renderTag" id="renderTag"></div><div id="rotatePrompt" hidden><div><div class="rotatePhone"></div><h2>Поверни телефон</h2><p>Для полноценной игры используй горизонтальный экран. Матч поставлен на паузу.</p><button id="rotateFull" class="primary">⛶ Полный экран</button> <button id="portraitPlay">Играть вертикально</button><p><button id="rotateExit">В лобби</button></p></div></div><div id="confirmExit" hidden><div><h2>Выйти из матча?</h2><p>Текущий бой будет завершён без награды. Прогресс коллекции сохранится.</p><button id="confirmLeave">В лобби</button><button id="cancelLeave" class="primary">Продолжить бой</button></div></div><div class="stick" id="stick"><div class="knob" id="knob"></div></div><div class="skills"><aside id="petBattleHud" hidden aria-label="Навыки питомца"><details><summary><span id="petBattleLabel">Кицунэ · ур. 1</span><span id="petBattleTicks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></summary>
 <ol id="petBattleStages"><li>Сбор монет</li><li>Атака миньонов</li><li>Помощь в лесу</li><li>Замедление</li><li>Щит хозяина</li><li>Разведка кустов</li><li>Лисьи огни</li></ol></details>
 <button id="petBattleUltimate" type="button" hidden disabled>Лисьи огни</button></aside><button data-skill="dash">Рывок</button><button class="pet" data-skill="pet">Спутник</button><button class="ult" data-skill="ult">Ульта</button><button class="attack" data-skill="hit">Атака</button></div><section id="shop" aria-labelledby="classicShopTitle" hidden></section><section id="result" hidden></section></div><div class="stats"><div class="stat"><small>Башни · синие / красные</small><b id="towerstat">9 / 9</b></div><div class="stat"><small>Герой · уровень / золото</small><b id="herostat">1 / 0</b></div><div class="stat"><small>Лорд</small><b id="lordstat">—</b></div><div class="stat"><small>Проверка структуры</small><b id="validstat">—</b></div></div><div class="note"><h2 id="maptitle"></h2><div id="mapdesc"></div><p id="log" style="color:#f7d38a;margin:7px 0"></p><div class="legend"><span><i class="dot" style="background:#52c9fa"></i>Синие</span><span><i class="dot" style="background:#f66c6c"></i>Красные</span><span><i class="dot" style="background:#e6c270"></i>Нейтральные</span><span><i class="dot" style="background:#83b871"></i>Укрытия</span><span><i class="dot" style="background:#b592f7"></i>Лорд</span></div></div><div class="foot">Управление: касание земли или джойстик / WASD · пробел — атака · Q — рывок · E — спутник · R — ульта. Мини-карта открывает обзор. В обзоре нажмите точку, чтобы дать приказ на движение. Боты управляют остальными 9 героями. Локальный 2D-полигон, без сетевого режима.</div></main>
 <script src="classic-premium-mixer.js?v=1"></script><script src="classic-recorded-contacts.js?v=1"></script><script src="classic-frontline-audio.js?v=1"></script><script src="classic-minion-readability.js?v=2"></script><script src="classic-ranged-audio.js?v=1"></script><script src="classic-ultimate-audio.js?v=1"></script><script src="classic-economy-audio.js?v=1"></script><script src="classic-neutral-foley.js?v=1"></script><script src="classic-footsteps.js?v=1"></script><script src="classic-quiet-audio.js?v=sakura-daynight1"></script><script src="classic-fox-audio.js?v=smile1"></script><script src="classic-companion-species.js?v=roster8"></script><link rel="stylesheet" href="classic-companion-cards.css?v=picker1"><script src="classic-fox-pose.js?v=raccoon1"></script><script src="classic-pet-loot.js?v=fetch2"></script><script src="classic-camp-boons.js?v=1"></script><script src="classic-bot-siege-defense.js?v=tactical2"></script><script src="classic-companion-social.js?v=raccoon1"></script><script src="classic-fox-party.js?v=fox-shelter1"></script><link rel="stylesheet" href="classic-character-dev.css?v=living1"><script src="classic-character-dev.js?v=living1"></script><script src="classic-hero-drive.js?v=cast1"></script><script src="concept-art.js"></script><script src="apk-minion.js"></script><script src="mesh-loader.js?v=172"></script><script defer src="https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js"></script><script defer src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js"></script><script src="classic-cyberwolf.js?v=1"></script><script src="classic-scarab.js?v=1"></script><script src="classic-mechanical-lord.js?v=clock1"></script><script src="classic-plasma-beast.js?v=1"></script><script src="classic-hunter-drone.js?v=1"></script><link rel="stylesheet" href="classic-monster-dev.css?v=1"><script src="classic-monster-dev.js?v=1"></script><script src="classic-living-respawn.js?v=1"></script><script src="classic-tutorial.js?v=3"></script><script src="classic-monster-spawn-audio.js?v=mix1-1"></script><script type="module" src="babylon-engine.mjs?v=ninja-scarf1"></script><script type="module" src="visual-engine.mjs?v=23"></script><script>
 'use strict';
 const $=id=>document.getElementById(id),C=$('game'),g=C.getContext('2d'),colors=['#55cbfa','#ff6667'];let CW=1280,CH=720,uiSafe={left:0,right:0,top:0,bottom:0},menuOpen=false,exitOpen=false,rotateBlocked=false,portraitAllowed=false;
-const CLASSIC_RELEASE='174.7';
+const CLASSIC_RELEASE='174.8';
 const MAPS=[
  {name:'Сад сакуры',size:3000,ground:'#9db482',road:'#f5eee0',edge:'#bbc1a1',rock:'#6e8075',leaf:'#477447',accent:'#e3a2bf',bend:0,camps:6,desc:'Расширенная арена: просторные фланги и отдельные площадки штабов.'},
  {name:'Нео-Токио',size:2000,ground:'#a2b2a6',road:'#f3eee5',edge:'#b7c2b9',rock:'#727f8a',leaf:'#477760',accent:'#79cddd',bend:1,camps:4,desc:'Городская сеть проходов: больше стен и обходных путей, короткие засады.'},
@@ -1360,7 +1377,8 @@ function advanceFoxBattle(owner,target,origin){
          {a:{x:ally.x,y:ally.y},mode:'rise',style:10,reach:45,angle:ally.angle||0,life:.75,max:.75});
  foxAudio?.play('victory',ally,{local:owner===player,species:owner.companionSpecies});
 }
-function hit(a,b,n,origin=a,basicRanged=null,ultimateCast=null){if(!duelSameSpace(a,b))return;if(river?.bridgeState&&bridgeBuilderProtected(b))return;if(b?.kind==='bridge'){if(!kickoffActive()&&!over&&alive(a)&&a.kind==='hero'&&river?.bridgeState?.damage(b,n,time)){contactCue(a,b,n,origin,basicRanged,ultimateCast);b.flash=time+.18;b.lastHitAt=time;b.lastHitName=a.spec?.name||a.name||'Герой';const aim=strikeAim(a,b);fx.push({a:{x:aim.x,y:aim.y},radius:18,col:'#cfa76d',life:.3,max:.3});}return;}if(kickoffActive()||!alive(b)||over)return;if(b.kind==='base'&&!paths.some((_,l)=>!towers.some(t=>t.team===b.team&&t.lane===l&&alive(t))))return;if(b.kind==='tower'&&towers.some(t=>t.team===b.team&&t.lane===b.lane&&t.rank>b.rank&&alive(t)))return;if(b.shield>time)n*=.38;if(b===player&&devGod)return;if(b.kind==='lord'&&battlefieldCampEnabled())n*=ClassicMechanicalLord.armorScale(ClassicMechanicalLord.stageAt(time));if(b.species==='scarab'&&window.ClassicScarab)n*=ClassicScarab.damageScale(b);if(b.petBattleLevel>=5){const helper=b===player?(petBattlePilotFor(b)?pet:null):botPetFor(b);const blocked=ClassicPetBattleProgress.guard(b,helper,a,n,time,lineClear);if(blocked>0){n-=blocked;fx.push({a:{x:b.x,y:b.y},radius:46,col:'#a8f4e7',life:.55,max:.55});foxAudio?.play('alert',helper,{local:b===player,species:b.companionSpecies});}}if(b.kind==='hero'&&n>0&&battlefieldCampEnabled()){const guard=ClassicCampBoons.absorb(b,n,time);if(guard>0){n-=guard;fx.push({a:{x:b.x,y:b.y},radius:32,col:'#90e9d5',life:.32,max:.32})}}if(b.kind==='hero'&&n>0){b.recallHitAt=time;cancelRecall(b)}b.hp=Math.max(0,b.hp-n);if(a===player&&n>0&&b.team!==a.team){guideSignal('attack');if(b.kind==='tower'||b.kind==='base')guideSignal('tower');}contactCue(a,b,n,origin,basicRanged,ultimateCast);const frontDown=!b.hp&&(b.kind==='tower'||b.kind==='minion')&&frontlineAudio?.play(b.kind==='tower'?'towerDown':'robotDown',b,{local:a===player});const neutralDown=!b.hp&&neutralFoley?.play(window.ClassicNeutralFoley.species(b),'death',b,{local:a===player});if(!frontDown&&!neutralDown&&!b.hp&&b.species!=='cyberwolf'&&b.species!=='hunterdrone'&&D(b,player)<500)playTone(b.kind==='minion'?515:65,.32,b);b.flash=time+.16;b.recoilUntil=time+.18;if(b.species)wolfEvent('hit',b);if(b.kind==='hero')b.personalityImpact=clamp(n/(b.max||1)*8,.18,1);if(b.hp>0&&!(b.motionUntil>time))motion(b,'HitReaction',.28);if(a===player||b===player){fx.push({a:{x:b.x,y:b.y},float:Math.round(n),col:a===player?'#ffe0a6':'#ff847c',life:.65,max:.65})}if(b.team===2){b.agg=time+5;b.attacker=a}if(b.hp)return;if(!frontDown&&!neutralDown)quietAudio?.death(a,b);if(b.team===2)dropLoot(b,a);combatIndex=null;if(b.kind==='tower'||b.kind==='base')b.destroyedAt=performance.now();if(b.kind==='tower'||b.kind==='base')fx.push({a:{x:b.x,y:b.y},radius:b.kind==='base'?82:46,destruction:true,col:'#ffd9a0',life:1,max:1});
+function hit(a,b,n,origin=a,basicRanged=null,ultimateCast=null){if(!duelSameSpace(a,b))return;if(river?.bridgeState&&bridgeBuilderProtected(b))return;if(b?.kind==='bridge'){if(!kickoffActive()&&!over&&alive(a)&&a.kind==='hero'&&river?.bridgeState?.damage(b,n,time)){contactCue(a,b,n,origin,basicRanged,ultimateCast);b.flash=time+.18;b.lastHitAt=time;b.lastHitName=a.spec?.name||a.name||'Герой';const aim=strikeAim(a,b);fx.push({a:{x:aim.x,y:aim.y},radius:18,col:'#cfa76d',life:.3,max:.3});}return;}if(kickoffActive()||!alive(b)||over)return;if(b.kind==='base'&&!paths.some((_,l)=>!towers.some(t=>t.team===b.team&&t.lane===l&&alive(t))))return;if(b.kind==='tower'&&towers.some(t=>t.team===b.team&&t.lane===b.lane&&t.rank>b.rank&&alive(t)))return;if(b===player&&devGod)return;const counterEligible=tacticsEnabled()&&a.kind==='hero'&&b.kind==='hero'&&a.team===1-b.team&&origin===a,shielded=b.shield>time;
+if(counterEligible){const owned=h=>h===player?inventory:(h.devItems?.inventory||[]);n=strategyCounterDamage(n,shielded,!!ultimateCast,owned(a).some(x=>x.counter==='pierce'),owned(b).some(x=>x.counter==='ward'));}else if(shielded)n*=.38;if(b.kind==='lord'&&battlefieldCampEnabled())n*=ClassicMechanicalLord.armorScale(ClassicMechanicalLord.stageAt(time));if(b.species==='scarab'&&window.ClassicScarab)n*=ClassicScarab.damageScale(b);if(b.petBattleLevel>=5){const helper=b===player?(petBattlePilotFor(b)?pet:null):botPetFor(b);const blocked=ClassicPetBattleProgress.guard(b,helper,a,n,time,lineClear);if(blocked>0){n-=blocked;fx.push({a:{x:b.x,y:b.y},radius:46,col:'#a8f4e7',life:.55,max:.55});foxAudio?.play('alert',helper,{local:b===player,species:b.companionSpecies});}}if(b.kind==='hero'&&n>0&&battlefieldCampEnabled()){const guard=ClassicCampBoons.absorb(b,n,time);if(guard>0){n-=guard;fx.push({a:{x:b.x,y:b.y},radius:32,col:'#90e9d5',life:.32,max:.32})}}if(b.kind==='hero'&&n>0){if(counterEligible){if(shielded)recordStrategyCounter(a,'pierce',time);if(ultimateCast)recordStrategyCounter(b,'ward',time,Math.min(b.hp,n));}if(tacticsEnabled()&&a.kind==='hero'&&a.team===1-b.team)recordStrategyThreat(b,Math.min(b.hp,n),time);b.recallHitAt=time;cancelRecall(b)}b.hp=Math.max(0,b.hp-n);if(a===player&&n>0&&b.team!==a.team){guideSignal('attack');if(b.kind==='tower'||b.kind==='base')guideSignal('tower');}contactCue(a,b,n,origin,basicRanged,ultimateCast);const frontDown=!b.hp&&(b.kind==='tower'||b.kind==='minion')&&frontlineAudio?.play(b.kind==='tower'?'towerDown':'robotDown',b,{local:a===player});const neutralDown=!b.hp&&neutralFoley?.play(window.ClassicNeutralFoley.species(b),'death',b,{local:a===player});if(!frontDown&&!neutralDown&&!b.hp&&b.species!=='cyberwolf'&&b.species!=='hunterdrone'&&D(b,player)<500)playTone(b.kind==='minion'?515:65,.32,b);b.flash=time+.16;b.recoilUntil=time+.18;if(b.species)wolfEvent('hit',b);if(b.kind==='hero')b.personalityImpact=clamp(n/(b.max||1)*8,.18,1);if(b.hp>0&&!(b.motionUntil>time))motion(b,'HitReaction',.28);if(a===player||b===player){fx.push({a:{x:b.x,y:b.y},float:Math.round(n),col:a===player?'#ffe0a6':'#ff847c',life:.65,max:.65})}if(b.team===2){b.agg=time+5;b.attacker=a}if(b.hp)return;if(!frontDown&&!neutralDown)quietAudio?.death(a,b);if(b.team===2)dropLoot(b,a);combatIndex=null;if(b.kind==='tower'||b.kind==='base')b.destroyedAt=performance.now();if(b.kind==='tower'||b.kind==='base')fx.push({a:{x:b.x,y:b.y},radius:b.kind==='base'?82:46,destruction:true,col:'#ffd9a0',life:1,max:1});
 if(battlefieldCampEnabled()&&(b.kind==='tower'||b.kind==='base'))fx.push({a:{x:b.x,y:b.y},towerDust:true,large:b.kind==='base',life:2.8,max:2.8});
 let earnedBounty=0;
 if(b.kind==='hero'){if(battlefieldCampEnabled()){
@@ -1569,6 +1587,62 @@ function unsafeMeleeFinish(h,z,d,assassin){
    !(edge&&(D(t,h)>=range||!lineClear(t,h)))&&
    !screen.some(m=>alive(m)&&D(t,m)<range&&lineClear(t,m)));
 }
+// BEGIN HERO STRATEGY PLAN
+// Pressure is personal, recent burst damage only. Short half-life plus a 24 s defensive response window.
+function strategyPressureAt(h,now){return (h.strategyPressure||0)*Math.pow(.5,Math.max(0,now-(h.strategyPressureAt??now))/8)}
+function strategyUnderPressure(h,now){h.strategyGuard=(h.strategyGuardUntil??-1)>now;return h.strategyGuard}
+function recordStrategyThreat(h,damage,now){if(!(damage>0)||!(h.max>0))return;h.strategyPressure=Math.min(2,strategyPressureAt(h,now)+damage/h.max);h.strategyPressureAt=now;if(h.strategyPressure>=.65)h.strategyGuardUntil=now+24;strategyUnderPressure(h,now)}
+function strategyOrder(h,now){const guard=strategyUnderPressure(h,now),role=h.spec.role;
+ // Preserve the tank's damage contribution; a defensive build trades at most one damage slot.
+ if(role==='Танк')return guard?[1,2,1,0,1,2]:[1,2,0,1,2,0];
+ if(role==='Боец')return guard?[1,2,0,1,2,0]:[2,0,1,2,0,1];
+ if(role==='Убийца')return guard?[1,0,2,0,1,2]:[0,2,1,0,2,0];
+ if(role==='Стрелок')return guard?[1,0,2,0,1,2]:[0,0,1,2,0,2];
+ if(role==='Маг')return guard?[1,2,0,1,2,0]:[2,1,0,2,0,2];
+ return [2,0,1,2,0,1];
+}
+// Unique paid alternatives, recommended only after the hero personally encounters that threat.
+function strategyPurchaseAllowed(owned,item){return owned.length<6&&(!item.counter||!owned.some(x=>x.counter===item.counter))}
+function recordStrategyCounter(h,kind,now,damage=0){
+ if(kind==='ward'){
+  const old=h.strategyWardAt??-100, gap=Math.max(0,now-old);
+  h.strategyWardHits=gap>32?1:(h.strategyWardHits||0)+1;
+  h.strategyWardPressure=(gap>32?0:(h.strategyWardPressure||0)*Math.pow(.5,gap/24))+(h.max>0?damage/h.max:0);
+  h.strategyWardAt=now;h.strategyWardUntil=now+36;return
+ }
+ if(kind==='pierce'){
+  if((h.strategyShieldSeenAt??-100)<now-24)h.strategyShieldSeen=0;
+  h.strategyShieldSeen=(h.strategyShieldSeen||0)+1;h.strategyShieldSeenAt=now;
+  if(h.strategyShieldSeen>=2)h.strategyPierceUntil=now+36;
+ }
+}
+function strategyCounterDamage(n,shield,ult,pierce,ward){
+ return n*(shield?(pierce?.50:.38):1)*(ult&&ward?.80:1)
+}
+function strategyPick(h,owned,items,now){
+ if(owned.length>=6)return null;
+ if(!owned.some(x=>x.counter)){
+  const counter=(h.strategyWardUntil??-1)>now?'ward':(h.strategyPierceUntil??-1)>now?'pierce':null;
+  const pick=counter?items.findIndex(x=>x.counter===counter):-1;
+  if(pick>=0&&strategyPurchaseAllowed(owned,items[pick]))return pick;
+ }
+ const counts=items.map(x=>owned.filter(item=>item===x).length),seen=[0,0,0];
+ for(const i of strategyOrder(h,now)){seen[i]++;if(seen[i]>counts[i])return i}return null
+}
+// The bot keeps its validated basic shopping rhythm; counter choices replace one later slot.
+function strategyBotPick(h,owned,items,now,gold){
+ if(owned.length>=6)return null;
+ const role=h.spec.role,order=role==='Танк'?[1,2,0,1,2,0]:['Маг','Стрелок'].includes(role)?[0,2,1,0,2,1]:[2,0,1,2,0,1];
+ if(owned.length>=4&&!owned.some(x=>x.counter)){
+  const ward=(h.strategyWardUntil??-1)>now&&(h.strategyWardHits||0)>=2&&(h.strategyWardPressure||0)>=.30;
+  const pierce=(h.strategyPierceUntil??-1)>now&&(h.strategyShieldSeen||0)>=3;
+  const kind=ward?'ward':pierce?'pierce':null;
+  const suggested=kind?items.findIndex(x=>x.counter===kind):-1;
+  if(suggested>=0&&items[suggested].price<=gold)return suggested;
+ }
+ return order[owned.length];
+}
+// END HERO STRATEGY PLAN
 // NPCs may spend their own earned match gold on the existing six-slot shop.
 // Same price, bonuses, and inventory representation as the player. No free stats.
 function botItemStats(h){return tacticsEnabled()&&h!==player?h.devItems||null:null}
@@ -1578,11 +1652,10 @@ function tryBotShop(h){
     D(h,bases[h.team])>145||recallEngine.progress(h,time)!==null||h.petStunUntil>time||
     heroes.some(z=>z.team!==h.team&&alive(z)&&D(z,h)<210&&tacticSight(h.team,z)))return;
  const d=h.devItems??={inventory:[],extraAtk:0,extraHp:0,spellCd:0,pet:null};
- // Reuse a balanced basic assortment; preferred early purchase by role only.
- const order=h.spec.role==='Танк'?[1,2,0,1,2,0]:['Маг','Стрелок'].includes(h.spec.role)?[0,2,1,0,2,1]:[2,0,1,2,0,1];
+ // Choose a role build using recent actual incoming damage; retain the same paid transaction.
  while(d.inventory.length<6){
-  const x=ITEMS[order[d.inventory.length]];
-  if(h.gold<x.price)break;
+  const next=strategyBotPick(h,d.inventory,ITEMS,time,h.gold);if(next===null)break;const x=ITEMS[next];
+  if(h.gold<x.price||!strategyPurchaseAllowed(d.inventory,x))break;
   h.gold-=x.price;d.inventory.push(x);d.extraAtk+=x.atk;d.extraHp+=x.hp;
   h.max+=x.hp;h.hp+=x.hp;
  }
@@ -3063,34 +3136,38 @@ function begin(m='classic',tier=1,guided=false,keepPortrait=false){stopLobbyView
  syncRecall(true);say(m==='challenge'?'Испытание '+tier+': захвати Лорда за 5 минут.':'5×5 · '+current().name+' / '+companionFor(selected).name);resizeGame();syncOrientation();if(!portraitAllowed)enterFull(true)}
 function leave(){clearKickoff();clearRecall();guide=null;syncGuide();closeCharacterDev();devSection.hidden=true;$('ftmCredit').hidden=true;invalidateMatchLoading();assetLoading=false;loadingSerial=-1;$('assetLoading').hidden=true;$('artScene').hidden=true;$('threeScene').hidden=true;$('glScene').hidden=true;active3D=false;inMatch=false;quietAudio?.sync();paused=true;toggleMenu(false);closeExit();rotateBlocked=false;$('rotatePrompt').hidden=true;document.body.classList.remove('inmatch');$('result').hidden=true;closeShop(false);try{screen.orientation?.unlock?.()}catch(e){}go('home')}
 function finish(win){if(settled||!inMatch)return;if(duelSession)duelFinish(duelCore().abort(time));clearRecall();settled=true;if(win)economyAudio?.play('reward');else quietAudio?.cue(1,8);partyFoxWinner=win?side:1-side;celebrateAt=performance.now();stepPartyFox(0,{winnerTeam:partyFoxWinner});if(win&&pet.summoned&&alive(player))foxAudio?.play('victory',pet,{local:true,species:player.companionSpecies});if(!stressTest){profile.matches++;if(win)profile.wins++}let reward=win?150:45;if(!stressTest)profile.coins+=reward;if(!stressTest&&win&&mode==='challenge'){profile.eggs++;profile.challenge=Math.max(profile.challenge,Math.min(3,challengeTier+1))}save();$('result').innerHTML='<h2>'+(win?'ПОБЕДА':'ПОРАЖЕНИЕ')+'</h2><p>'+current().name+' · уровень '+player.lv+' · золото '+player.gold+' · командный счёт '+score[side]+' : '+score[1-side]+'</p>'+(window.ClassicMatchRecap?.render({towers,lordCaptures,side,win,mode})||'')+'<h3>Награда: '+reward+' ◈'+(win&&mode==='challenge'?' + киберяйцо':'')+'</h3><button data-action="leave" class="primary">В ЛОББИ</button> <button data-action="retry">Повторить</button>';closeShop(false);$('result').hidden=false}
-const ITEMS=[{name:'Плазменная катана',price:120,atk:15,hp:0},{name:'Броня Сёгуна',price:150,atk:0,hp:100},{name:'Реактор клана',price:200,atk:22,hp:45}];
-let shopOpener=null,shopRefresh=0,shopState='';
+const ITEMS=[{name:'Плазменная катана',price:120,atk:15,hp:0},{name:'Броня Сёгуна',price:150,atk:0,hp:100},{name:'Реактор клана',price:200,atk:22,hp:45},
+ {name:'Оберег Кицунэ',price:200,atk:0,hp:60,counter:'ward',detail:'Ультимейты врагов: −20% урона. Уникальный.'},
+ {name:'Клинок рассечения',price:165,atk:18,hp:0,counter:'pierce',detail:'Активный щит героя: 50% вместо 38%. Уникальный.'}];
+const availableStrategyItems=()=>tacticsEnabled()?ITEMS:ITEMS.slice(0,3);
+let shopOpener=null,shopRefresh=0,shopState='',shopCounterTab=false;
 function syncShop(){
  const panel=$('shop');if(panel.hidden)return;
  const hp=String(Math.max(0,Math.ceil(player.hp)))+'/'+Math.ceil(player.max);
  const live=$('classicShopHealth');if(live.textContent!==hp)live.textContent=hp;
- const planning=kickoffActive();const state=player.gold+':'+inventory.length+':'+planning+':'+plannedKickoffItem;if(state===shopState)return;shopState=state;
+ const planning=kickoffActive(),recommended=tacticsEnabled()?strategyPick(player,inventory,ITEMS,time):null;const state=player.gold+':'+inventory.length+':'+planning+':'+plannedKickoffItem+':'+recommended+':'+!!player.strategyGuard;if(state===shopState)return;shopState=state;
  $('classicShopGold').textContent='Золото матча: '+player.gold+' ◈';
- panel.querySelector('.lc-shop-phase').textContent=planning?'Подготовка. Выбери первый предмет. ':'Бой идёт. ';
- panel.querySelectorAll('[data-buy]').forEach((button,i)=>{
-  const item=ITEMS[i],gap=Math.max(0,item.price-player.gold),full=inventory.length>=6;
+ panel.querySelector('.lc-shop-phase').textContent=planning?'Подготовка. Выбери первый предмет. ':recommended!==null?(ITEMS[recommended]?.counter==='ward'?'◇ Совет: против ультимейтов. ':ITEMS[recommended]?.counter==='pierce'?'◇ Совет: против щитов. ':player.strategyGuard?'◇ Совет: защита. ':'◇ Совет по сборке. '):'Бой идёт. ';
+ const tab=panel.querySelector('[data-action="counterTab"]');if(tab){tab.textContent=(shopCounterTab?'Основные':'Контр')+(!shopCounterTab&&ITEMS[recommended]?.counter?' ◇':'');tab.setAttribute('aria-pressed',String(shopCounterTab));}
+ panel.querySelectorAll('[data-buy]').forEach((button)=>{const i=Number(button.dataset.buy);
+  const item=ITEMS[i],gap=Math.max(0,item.price-player.gold),full=inventory.length>=6,duplicate=!!item.counter&&inventory.some(x=>x.counter===item.counter);
   const marked=plannedKickoffItem===i;
-  button.classList.toggle('lc-planned-item',marked);
-  button.setAttribute('aria-disabled',String(!planning&&(!!gap||full)));
+  button.classList.toggle('lc-planned-item',marked);button.classList.toggle('lc-shop-recommended',recommended===i);button.querySelector('b').textContent=item.name+(recommended===i?' ◇':'');
+  button.setAttribute('aria-disabled',String(!planning&&(!!gap||full||duplicate)));if(recommended===i)button.title='Рекомендуется для текущей сборки';else button.removeAttribute('title');
   if(planning)button.setAttribute('aria-pressed',String(marked));else button.removeAttribute('aria-pressed');
   if(planning){button.querySelector('.lc-shop-gap').textContent=marked?'Запланировано':'Запланировать';return;}
-  button.querySelector('.lc-shop-gap').textContent=full?'Занято 6 из 6':gap?'Не хватает '+gap+' ◈':'Купить';
+  button.querySelector('.lc-shop-gap').textContent=full?'Занято 6 из 6':duplicate?'Уже экипирован':gap?'Не хватает '+gap+' ◈':'Купить';
  });
 }
 function renderShop(){
- const panel=$('shop');
- panel.innerHTML='<div class="lc-shop-header"><div><h2 id="classicShopTitle">Снаряжение</h2><div class="lc-shop-balances"><strong id="classicShopGold" class="lc-shop-gold"></strong><span class="lc-shop-health">HP <b id="classicShopHealth"></b></span></div></div><button type="button" class="lc-shop-close" data-action="closeShop">Закрыть</button></div><p class="lc-shop-safety"><span class="lc-shop-phase">Бой идёт. </span><small role="status" aria-atomic="true">Монеты лобби не тратятся.</small></p><div class="lc-shop-list">'+ITEMS.map((x,i)=>'<button type="button" class="lc-shop-item" data-buy="'+i+'"><b>'+x.name+'</b><span class="lc-shop-price">'+x.price+' ◈</span><span>'+[x.atk?'+'+x.atk+' атаки':'',x.hp?'+'+x.hp+' здоровья':''].filter(Boolean).join(' · ')+'</span><span class="lc-shop-gap"></span></button>').join('')+'</div>';
+ const panel=$('shop'),counterPage=tacticsEnabled()&&shopCounterTab,stock=counterPage?availableStrategyItems().slice(3):availableStrategyItems().slice(0,3);
+ panel.innerHTML='<div class="lc-shop-header"><div><h2 id="classicShopTitle">Снаряжение</h2><div class="lc-shop-balances"><strong id="classicShopGold" class="lc-shop-gold"></strong><span class="lc-shop-health">HP <b id="classicShopHealth"></b></span></div></div><div class="lc-shop-header-actions">'+(tacticsEnabled()?'<button type="button" class="lc-shop-close lc-counter-tab" data-action="counterTab" aria-label="Контрпредметы" aria-pressed="'+counterPage+'">Контр</button>':'')+'<button type="button" class="lc-shop-close" data-action="closeShop">Закрыть</button></div></div><p class="lc-shop-safety"><span class="lc-shop-phase">Бой идёт. </span><small role="status" aria-atomic="true">Монеты лобби не тратятся.</small></p><div class="lc-shop-list">'+stock.map((x)=>'<button type="button" class="lc-shop-item" data-buy="'+ITEMS.indexOf(x)+'"><b>'+x.name+'</b><span class="lc-shop-price">'+x.price+' ◈</span><span>'+[x.atk?'+'+x.atk+' атаки':'',x.hp?'+'+x.hp+' здоровья':''].filter(Boolean).join(' · ')+'</span><span class="lc-shop-gap"></span>'+(x.detail?'<small class="lc-counter-detail">'+x.detail+'</small>':'')+'</button>').join('')+'</div>';
  shopState='';syncShop();
 }
 function openShop(opener){
  if(over||!inMatch||rotateBlocked||menuOpen||exitOpen)return;
  const panel=$('shop');shopOpener=opener;
- panel.hidden=false;document.body.classList.add('lc-shop-open');renderShop();clearInterval(shopRefresh);shopRefresh=setInterval(syncShop,180);
+ panel.hidden=false;shopCounterTab=false;document.body.classList.add('lc-shop-open');renderShop();clearInterval(shopRefresh);shopRefresh=setInterval(syncShop,180);
  $('quickShop').setAttribute('aria-expanded','true');$('shopBtn').setAttribute('aria-expanded','true');
  panel.querySelector('[data-action="closeShop"]').focus({preventScroll:true});syncGuide();
 }
@@ -3116,8 +3193,9 @@ $('exitMatch').onclick=openExit;$('matchFull').onclick=()=>{if(isFull())exitFull
 $('shop').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.action==='closeShop'){closeShop();return}
+ if(b.dataset.action==='counterTab'&&tacticsEnabled()){shopCounterTab=!shopCounterTab;renderShop();$('shop').scrollTop=0;$('shop').querySelector('[data-action="counterTab"]').focus({preventScroll:true});return}
  if(b.dataset.buy===undefined||over||!inMatch)return;
- const x=ITEMS[+b.dataset.buy];if(!x)return;
+ const x=availableStrategyItems()[+b.dataset.buy];if(!x)return;
  const status=$('shop').querySelector('[role="status"]');
  if(kickoffActive()){
   const item=+b.dataset.buy;
@@ -3127,6 +3205,7 @@ $('shop').addEventListener('click',e=>{
   return;
  }
  if(inventory.length>=6){status.textContent='Все шесть ячеек заняты.';return}
+ if(!strategyPurchaseAllowed(inventory,x)){status.textContent='Этот уникальный предмет уже экипирован.';return}
  if(player.gold<x.price){status.textContent='Не хватает '+(x.price-player.gold)+' ◈';return}
  player.gold-=x.price;inventory.push(x);extraAtk+=x.atk;extraHp+=x.hp;player.max+=x.hp;if(alive(player))player.hp+=x.hp;
  syncShop();economyAudio?.play('buy');status.textContent='Куплено: '+x.name+' · '+inventory.length+'/6';say('Куплено: '+x.name);
