@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
-  for(const [width,height,touch] of [[1280,720,false],[844,390,true],[667,375,true],[390,720,true]]){
+  for(const [width,height,touch] of [[1280,720,false],[844,390,true],[667,375,true],[390,720,true],[320,568,true]]){
    const page=await browser.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    // No third-party renderer request is necessary for the game's built-in 2D mode.
@@ -27,6 +27,8 @@ const server=http.createServer((req,res)=>{
    const shop=page.locator('#shop'),launcher=page.locator('#quickShop'),close=shop.locator('[data-action=closeShop]');
    // Wide fallback glyphs can wrap the guidance on a short screen.
    if(width===844)await page.addStyleTag({content:'#shop .lc-shop-safety{max-width:100px;min-block-size:44px} #shop .lc-shop-safety,#shop .lc-shop-item b{font-family:monospace;letter-spacing:.55px}'});
+   // Cover narrow portrait and wide font fallback without relaxing existing visibility checks.
+   if(width<height)await page.addStyleTag({content:'#shop .lc-shop-safety,#shop .lc-shop-item b,#shop .lc-shop-header *{font-family:monospace!important;letter-spacing:.55px}'});
    await launcher.click();
    await shop.waitFor();
    assert.equal(await shop.getAttribute('aria-labelledby'),'classicShopTitle');

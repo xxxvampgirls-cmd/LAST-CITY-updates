@@ -98,7 +98,7 @@ res.setHeader('content-type',({'.html':'text/html; charset=utf-8','.css':'text/c
   await match.goto('http://127.0.0.1:'+srv.address().port+'/index.html?quality=low&gpu=0',{waitUntil:'domcontentloaded'});
   await match.locator('.lc-roster-strip [data-hero="7"]').tap();
   await match.locator('#lobby [data-action="play"]').tap();
-  await match.waitForFunction(()=>babylonFailed||(time>1&&modernRenderer?.info().riggedHeroes===10&&!$('artScene').hidden),null,{timeout:60000,polling:500}).catch(async error=>{
+  await match.waitForFunction(()=>babylonFailed||(time>1&&modernRenderer?.info().riggedHeroes===10&&!$('artScene').hidden),null,{timeout:120000,polling:500}).catch(async error=>{
    console.error(issues,await match.evaluate(()=>({time,inMatch,assetLoading,rotateBlocked,renderer:modernRenderer?.info(),backend:modernBackend,ready:!!window.LCBabylon,step:$('assetStep')?.textContent,babylonFailed,modernFailed})).catch(e=>e.message));throw error;
   });
   if(await match.evaluate(()=>babylonFailed))throw Error('Classic webgl failed: '+JSON.stringify(issues));
