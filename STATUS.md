@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 174.2 · Читаемость боя и скрытность (#147) · Cloudflare Pages
+**Опубликовано:** Classic 174.5 · Лисёнок в укрытии (#150) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 16:21 (Израиль)
+**Обновлено:** 22.12.2026, 17:01 (Израиль)
 
-**Очередь:** 58,8% закрытых пунктов · 30 готово / 3 в работе / 18 ждут. Это не оценка готовности всей игры.
+**Очередь:** 63,5% закрытых пунктов · 33 готово / 1 в работе / 18 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** RIVER-HAZE-SHADOW · Classic 174.3 · PR #148 Полосы тумана устранены; настоящие тени мостов и разрушение проверены в Ultra. CI выполняется.
+**Сейчас:** SAKURA-BRAND-TYPOGRAPHY · Classic 174.6 · фирменная типографика и выбор героя Два шрифта, полный круг и одиночная 3D-сцена; десять героев, быстрая смена и четыре экранных размера проверены. Ожидается CI.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -59,15 +59,19 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [DYNAMIC MAP EVENTS → LIVING BATTLEFIELD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L156) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [WORLD MAP OVERHAUL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L160) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-DEPTH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L164) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-HAZE-SHADOW](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L165) — в работе · Реальные сравнительные кадры, динамика/день/ночь и разрушение моста проверены; CI финального head.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-CONTEXT-ATTACK](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L166) — в работе · Кандидат 174.4 сохранён; реальные касания и три мобильных размера проверены. После 174.3.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [FOX-SHELTER-JUMP](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L167) — в работе · Кандидат 174.5 в отдельной ветке; оба варианта лисёнка, прыжок и раскрытие проверены в реальном 3D. После 174.4.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L169) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L170) — ожидает
-- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L176) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-HAZE-SHADOW](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L165) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-CONTEXT-ATTACK](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L166) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [FOX-SHELTER-JUMP](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L167) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SAKURA-BRAND-TYPOGRAPHY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L168) — в работе · 163 знака, векторный логотип с полным красным кругом; финальный браузер и CI.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L170) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L171) — ожидает
+- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L177) — ожидает
 
 ## История обновлений
 
+- Classic 174.5 (#150): лисёнок прыгает в куст и скрывается вместе с хозяином.
+- Classic 174.4 (#149): скрытая контекстная кнопка разрушения моста и атака реального края.
+- Classic 174.3 (#148): исправленный туман и настоящие тени всех трёх мостов.
 - Classic 174.2 (#147): точные предупреждения атак, цвета сторон, цель и прозрачность героя в кустах.
 - Classic 174.1 (#146): глубокое русло, тёмная центральная вода и мелководье, сохранено разрушение мостов.
 - Classic 174.0 (#145): исправлены берега, десять арен и лагерей отодвинуты от воды и троп, 18 башен, точные коллизии ворот/стволов/статуй.
@@ -97,6 +101,10 @@
 
 ## Проверки
 
+- 174.6 кандидат: 163 кодовых позиции TTF/WOFF2; десять героев, быстрая смена, одна сцена/один canvas, четыре размера, круг целиком, стрелки выровнены, ошибок браузера нет.
+- Classic 174.5: CI 6/6, 10 точных публичных файлов и реальный нативный прыжок лисёнка, alpha .45, раскрытие.
+- Classic 174.4: CI 6/6, шесть точных файлов, реальный удар и отмена.
+- Classic 174.3: CI 6/6, шесть точных файлов, 3 тени мостов и 2 тихих частицы тумана; ошибок нет.
 - Classic 174.2: CI 6/6, пять точных публичных файлов, реальный 3D alpha .45 в кустах, раскрытие атакой и выход, 10 ригов, ошибок нет.
 - Classic 174.1: CI 6/6, семь точных публичных файлов, три водных центра, 10 ступеней разрушения, дно −11,80, 22 осколка, 10 по течению, 10 ригов, ошибок нет.
 - Classic 174.0: CI 6/6; семь точных публичных файлов, реальный матч 10 ригов, 14 точных препятствий, 12 лагерей, шесть новых ключей модулей; ошибок нет.
@@ -152,4 +160,3 @@
 
 - Физические Android/RTX FPS и APK не подтверждены.
 - Онлайн пока только концепция.
-- Classic 174.3: CI behavior — таймаут запуска браузера до 1 секунды симуляции; браузерная группа ещё выполняется.
