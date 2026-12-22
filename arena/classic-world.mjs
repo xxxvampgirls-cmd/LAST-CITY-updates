@@ -325,7 +325,7 @@ function guardianData(B) {
 
 export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,high=false}){
   const library=new Map(),failures=new Set(),pending=new Map();
-  let valley=null,deckBridges=[],objects=[],materials=[],textures=[],batches=[],water=null,foam=null,riverMat=null,lastSky=null,nightGlowMat=null,disposed=false;
+  let valley=null,deckBridges=[],bridgeState=null,bridgeVisuals=[],objects=[],materials=[],textures=[],batches=[],water=null,foam=null,riverMat=null,lastSky=null,nightGlowMat=null,disposed=false;
   let lastHX=NaN,lastHY=NaN;
   let droneCanopies=new Map(),lastDroneX=null,lastDroneY=null,droneCanopyFaded=0;
   let source='painted',worldInstances=0,lastX=NaN,lastY=NaN,lastWidth=NaN,lastHeight=NaN,lastCa=NaN,lastSa=NaN,lastPitch=NaN,lastWind=-1;
@@ -547,6 +547,63 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     for(let i=0;i<75;i++){g.fillStyle='#e2fffad0';g.fillRect(rand()*128,rand()*128,rand()*3,rand()*50)}
     foam.update(false);foam.wrapU=foam.wrapV=B.Texture.WRAP_ADDRESSMODE;
   }
+  // Render only the three original crossing meshes. Damage removes railing
+  // portions; a closed span shows the water and the stone fragments underneath.
+  // Repair reveals actual sections of the original deck as construction proceeds.
+  function bridgeExtras(b,mat){
+    const xyz=(l,r,y)=>[b.x+b.c*l+b.s*r,y,b.y+b.s*l-b.c*r];
+    const water=new B.VertexData(),wp=[],wi=[],wn=[],wu=[];
+    // Match the original animated river strip, including its UVs, so the exposed
+    // water never looks like a different blue rectangular decal.
+    const center=(b.x+b.y)*.5;
+    for(let i=0;i<=180;i++){
+      const t=(valley.S+150)*i/180-75;
+      if(Math.abs(t-center)>78)continue;
+      const o=valley.stream(t),k=wp.length/3;
+      for(const side of [-1,1]){wp.push(o.x+side*31,1.08,o.y-side*31);wn.push(0,1,0);wu.push((side+1)/2,i/15);}
+      if(k)wi.push(k-2,k-1,k,k-1,k+1,k);
+    }
+    Object.assign(water,{positions:wp,indices:wi,normals:wn,uvs:wu});
+    const patch=geometry('exposed water under crossing',water,riverMat);patch.freezeWorldMatrix();patch.setEnabled(false);
+    const r=seedGen(Math.floor(b.x+b.y*13)),d=new B.VertexData(),positions=[],indices=[],colors=[],normals=[];
+    const tri=(a,c,v,col)=>{const n=positions.length/3;positions.push(...a,...c,...v);indices.push(n,n+1,n+2);for(let i=0;i<3;i++)colors.push(...col,1)};
+    for(let i=0;i<10;i++){
+      const l=(i%2?1:-1)*(27+r()*24),x=(r()-.5)*69,y=1.2+r()*1.3,h=2.7+r()*3.9,rx=3.8+r()*4,rz=3+r()*4;
+      const a=xyz(l-rx,x-rz,y),c=xyz(l+rx,x-rz*.65,y),v=xyz(l+rx*.7,x+rz,y),e=xyz(l-rx*.72,x+rz*.72,y),top=xyz(l+(r()-.5)*rx,x+(r()-.5)*rz,y+h);
+      tri(a,c,top,[.47,.47,.42]);tri(c,v,top,[.55,.56,.51]);tri(v,e,top,[.36,.39,.37]);tri(e,a,top,[.64,.62,.52]);
+    }
+    B.VertexData.ComputeNormals(positions,indices,normals,{useRightHandedSystem:true});Object.assign(d,{positions,indices,colors,normals});
+    const rubble=geometry('crossing stone debris',d,mat);rubble.useVertexColors=true;rubble.freezeWorldMatrix();rubble.setEnabled(false);
+    return {patch,rubble};
+  }
+  function syncBridgeVisuals(){
+    if(!bridgeState)return;
+    for(const q of bridgeVisuals){
+      const b=bridgeState.bridges[q.id],phase=b.phase,broken=phase==='closed'||phase==='repairing',step=broken?Math.min(3,Math.floor(b.repair*4)):0;
+      const severity=phase==='closing'||b.hp/b.max<=.33?2:b.hp/b.max<=.66?1:0;
+      const variant=broken?(phase==='repairing'?'repairing':'closed'):severity?'damaged':'intact';
+      const key=variant+':'+step+':'+severity;
+      if(q.key===key)continue;q.key=key;q.variant=variant;
+      const gap=broken?Math.max(12,44-step*10):0,out=[],P=q.data.positions,I=q.data.indices;
+      const l=i=>(P[i*3]-b.x)*b.c+(P[i*3+2]-b.y)*b.s;
+      const rail=i=>Math.abs((P[i*3]-b.x)*b.s-(P[i*3+2]-b.y)*b.c)>33&&P[i*3+1]>12;
+      for(let j=0;j<I.length;j+=3){
+        const a=I[j],c=I[j+1],v=I[j+2],ls=[l(a),l(c),l(v)],lo=Math.min(...ls),hi=Math.max(...ls),center=(lo+hi)*.5;
+        if(broken&&lo<gap&&hi>-gap)continue;
+        // Missing individual rail panels only; an open span keeps its full walkable deck.
+        if(!broken&&severity&&(rail(a)||rail(c)||rail(v))&&Math.abs(center)<(severity===2?38:20)&&((j/3|0)%3!==1))continue;
+        out.push(a,c,v);
+      }
+      const colors=q.data.colors.slice();
+      if(severity||broken)for(let i=0;i<P.length/3;i++){
+        const z=l(i),near=Math.abs(z)<(broken?gap+18:50);
+        if(!near)continue;const factor=broken?.76:severity===2?.72:.86;
+        for(let c=0;c<3;c++)colors[i*4+c]*=factor;
+      }
+      q.mesh.setIndices(out,null,false);q.mesh.setVerticesData(B.VertexBuffer.ColorKind,colors,false);
+      q.triangles=out.length/3;q.patch.setEnabled(broken);q.rubble.setEnabled(broken&&step<3);
+    }
+  }
   function makeBattlegroundBridges(){
     const p=valley.bridges.filter(o=>valley.battleground?.coverage(o.x,o.y)>.94);
     deckBridges=p;
@@ -560,6 +617,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       // Arrow of the bridge frame can reverse the top normal at mirrored crossings.
       if(d.normals[1]<0){for(let i=0;i<d.normals.length;i++)d.normals[i]*=-1;}
       const mesh=geometry('vermilion stone crossing',d,mat);mesh.useVertexColors=true;mesh.freezeWorldMatrix();
+      if(bridgeState){const id=valley.bridges.indexOf(b),extras=bridgeExtras(b,mat);bridgeVisuals.push({id,mesh,data:{positions:d.positions,indices:d.indices,colors:d.colors},variant:'intact',key:'intact:0:0',triangles:d.indices.length/3,...extras});}
     }
   }
   function lightPanels(info,kind){
@@ -660,7 +718,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     }
   }
   function clear(){
-    deckBridges=[];duelGround=null;
+    deckBridges=[];bridgeState=null;bridgeVisuals=[];duelGround=null;
     for(const o of objects)o.dispose();
     for(const m of materials)m.dispose();
     for(const t of textures)t.dispose();
@@ -744,6 +802,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     scene.clearColor=new B.Color4(.24,.38,.38,1);
     const p=new URLSearchParams(location.search);
     valley=makeValley(w,mobile||fast||(p.get('battleground')!=='off'&&window.classicHUD?.quality==='Low'),p.get('battleground')||'full');
+    bridgeState=w.index===0?w.river?.bridgeState||null:null;
     const layout=layoutWorld(w,valley,library,p);
     makeLand(w,layout);makeRidges();makeRiver();makeBattlegroundBridges();
     if(w.index===0&&w.duelPocket)makeDuelShrine(w.duelPocket,layout);
@@ -763,7 +822,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     source=(valley.battleground?'Sakura Battleground · ':'Classic · ')+(valley.n+1)+'²';
   }
   function update(v,sky=null){
-    if(!valley)return;
+    if(!valley)return;syncBridgeVisuals();
     if(sky!==lastSky&&riverMat){
       if(sky){riverMat.diffuseColor.set(...sky.waterTint);riverMat.emissiveColor.set(...sky.waterGlow)}
       else {riverMat.diffuseColor.set(1,1,1);riverMat.emissiveColor.set(.012,.045,.051)}
@@ -840,6 +899,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
   // The rendered Sakura crossing has a stone cap .55 above the navigation surface.
   function minionDeckOffset(x,y){
     for(const b of deckBridges){
+      if(bridgeState&&!bridgeState.isPassable(bridgeState.bridges[valley.bridges.indexOf(b)]))continue;
       const dx=x-b.x,dy=y-b.y;
       if(Math.abs(dx)>122||Math.abs(dy)>122)continue;
       const l=Math.abs(dx*b.c+dy*b.s),r=Math.abs(dx*b.s-dy*b.c);
@@ -855,8 +915,8 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       if(Math.abs(x-b.x)<142+extent&&Math.abs(y-b.y)<142+extent)return null;
     return valley.land;
   }
-  return {prepare,setup,update,clear,shadowCasters:()=>batches.filter(b=>/^(sakura|maple|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|lantern)$/.test(b.key)).map(b=>b.mesh),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:valley?.height(x,y)||0,
-    info:()=>({terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,droneCanopyFocus:lastDroneX,droneCanopyFaded,
+  return {prepare,setup,update,clear,shadowCasters:()=>batches.filter(b=>/^(sakura|maple|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|lantern)$/.test(b.key)).map(b=>b.mesh),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:bridgeState?.bridges.some(b=>!bridgeState.isPassable(b)&&bridgeState.onDeck(b,{x,y}))?valley.land(x,y):valley?.height(x,y)||0,
+    info:()=>({bridgeVisuals:bridgeVisuals.map(q=>({id:q.id,variant:q.variant,triangles:q.triangles,water:q.patch.isEnabled(),debris:q.rubble.isEnabled()})),terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,droneCanopyFocus:lastDroneX,droneCanopyFaded,
       sceneryGLB:Object.keys(KIT).filter(key=>library.has(key)).length,sceneryPlaced:worldInstances,sceneryErrors:failures.size,
       nightPanels:batches.reduce((n,b)=>n+(b.light?.isEnabled()?b.light.thinInstanceCount:0),0),foliageLevels:batches.filter(b=>b.lods).map(b=>b.level),sceneryVisible:batches.reduce((n,b)=>n+b.shown.length,0)}),
     dispose(){disposed=true;clear();library.clear();failures.clear()}

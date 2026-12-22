@@ -23,13 +23,13 @@
   const REST=new Set(['sit','lie','sleep','groom','scratch','yawn','stretch','play-bow','ear-twitch']);
   function mix(n){n=Math.imul((n^(n>>>16))>>>0,0x45d9f3b);n=Math.imul((n^(n>>>16))>>>0,0x45d9f3b);return ((n^(n>>>16))>>>0)/4294967296}
   function idNumber(id){if(Number.isFinite(id))return id|0;let a=0;for(const c of String(id))a=Math.imul(a,31)+c.charCodeAt(0)|0;return a}
-  function create({walkable=()=>true,route,home,seed=741}={}){
+  function create({walkable=()=>true,route,home,canStep,detour,seed=741}={}){
     const foxes=[],byId=new Map(),social=getSocial()?.create({clear,seed});
     let now=0,budget=0;
     function legal(p,h){return point(p)&&walkable(p.x,p.y,h)}
     function clear(a,b,h){
       const n=Math.max(1,Math.ceil(dist(a,b)/8)), dx=(b.x-a.x)/n,dy=(b.y-a.y)/n;
-      for(let j=1;j<=n;j++)if(!walkable(a.x+dx*j,a.y+dy*j,h))return false;
+      for(let j=1;j<=n;j++){const x=a.x+dx*j,y=a.y+dy*j;if(!walkable(x,y,h)||(canStep&&!canStep(a,{x,y},h)))return false;}
       return true;
     }
     function place(p,h,from){
@@ -94,6 +94,7 @@
       f.ownerX=h.x;f.ownerY=h.y;f.ownerAlive=h.alive!==false;
     }
     function pickGoal(f,h,heroes){
+      const crossing=detour?.(f,h);if(point(crossing))return crossing;
       if(h.alive===false){
         const base=home?.(h);
         if(!point(base))return {x:f.x,y:f.y};

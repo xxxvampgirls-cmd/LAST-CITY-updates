@@ -29,13 +29,16 @@ function freePetAI(h,p,dt){
   }
   return nearestFree(origin)
  };
- if(!Number.isFinite(dist)||(!home&&dist>520)||p.stuck>3){
+ const crossing=typeof bridgePetDetour==='function'?bridgePetDetour(p,origin):null;
+ if(!crossing&&(!Number.isFinite(dist)||(!home&&dist>520)||p.stuck>3)){
    const q=home?nearestFree(origin):beside();
    for(const a of [p,q])if(Number.isFinite(a.x+a.y))fx.push({a:{x:a.x,y:a.y},radius:39,col:'#8debf5',life:.52,max:.52});
    p.x=q.x;p.y=q.y;p.stuck=0;p.check=null;p.summonTime=time;p.navPath=null;p.bite=null;p.teleports=(p.teleports||0)+1;
    set('return');p.think=0;
  }
- if(home){
+ if(crossing){
+   p.bite=null;p.enemy=null;p.pounceTarget=null;p.stuck=Math.min(p.stuck||0,1);set('return',crossing);
+ }else if(home){
    if(p.state!=='home'){p.interceptUntil=p.lootRushUntil=p.reconUntil=0;p.reconTargets?.clear();p.bite=null;p.enemy=null;p.commandUntil=0;set('home',origin)}
  }else if(pilot&&p.bite&&(dist>returnLimit||D(h,p.bite)>=targetLimit)){
    // The owner can leave range during the wind-up. Do not resolve a remote bite.
