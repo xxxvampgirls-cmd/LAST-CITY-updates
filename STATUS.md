@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 174.7 · Фирменный стиль, лобби и мосты для всех героев (#152) · Cloudflare Pages
+**Опубликовано:** Classic 174.8 · Мосты и дуэли включены по умолчанию, два контрпредмета (#153) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 19:53 (Израиль)
+**Обновлено:** 22.12.2026, 20:31 (Израиль)
 
-**Очередь:** 66,1% закрытых пунктов · 37 готово / 3 в работе / 16 ждут. Это не оценка готовности всей игры.
+**Очередь:** 67,9% закрытых пунктов · 38 готово / 2 в работе / 16 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** HERO STRATEGY + EXPERIMENTS-DEFAULT-ON · 174.8 · CI нового head; мастерство отдельной веткой Регрессия клавиатуры магазина исправлена, четыре размеры проверены. Мастерство реализовано и проверено в полном матче, сохранено отдельно.
+**Сейчас:** LONG-TERM PROGRESSION · 174.9 · мастерство и ежедневные задания 174.8 опубликована, CI 6/6. Мастерство реализовано, проверен полный матч и сохранение, готовится следующий CI.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -31,8 +31,8 @@
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-4 — пять сложностей](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L104) — готово · Проверено и выполнено.
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-5 — производительность и приёмка](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L105) — готово · Проверено и выполнено.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [COMBAT READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L110) — готово · Проверено и выполнено.
-- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — в работе · Кандидат 174.8: два контрпредмета, 7 unit, мобильный магазин, 4 парных матча. CI #153, последующие связки остаются.
-- После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · Пилот: мастерство, ежедневные медали и титулы, 4 unit, один полный матч и целенаправленный UI. Отдельная ветка, не опубликована.
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — в работе · Два контрпредмета опубликованы в 174.8, дальнейшие сборки и связки остаются.
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · Мастерство, ежедневные медали и титулы: 4 unit, полный 5×5 и UI; кандидат 174.9.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L116) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — ожидает
@@ -62,7 +62,7 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-HAZE-SHADOW](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L165) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-CONTEXT-ATTACK](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L166) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-ALL-HEROES](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L167) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [EXPERIMENTS-DEFAULT-ON](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L168) — в работе · Включены мосты и дуэли по умолчанию; реальный 3D удар и сохранение opt-out проверены. CI нового #153.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [EXPERIMENTS-DEFAULT-ON](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L168) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [FOX-SHELTER-JUMP](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L169) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SAKURA-BRAND-TYPOGRAPHY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L170) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L172) — ожидает
@@ -73,6 +73,7 @@
 
 ## История обновлений
 
+- Classic 174.8 (#153): все готовые эксперименты Сада сакуры включены по умолчанию; два контрпредмета; компактный мобильный магазин.
 - Classic 174.7 (#152): фирменный логотип и шрифт, лобби без наложений, шарф Ниндзя и доступность разрушения моста у всех десяти героев.
 - Classic 174.5 (#150): лисёнок прыгает в куст и скрывается вместе с хозяином.
 - Classic 174.4 (#149): скрытая контекстная кнопка разрушения моста и атака реального края.
@@ -106,9 +107,10 @@
 
 ## Проверки
 
+- Публичная 174.8: действительный 3D мост 400→353 в 5:40, opt-out сохраняется; 10/10 доступность магазина, полный урон и покупки.
+- Classic 174.8: CI 6/6, точный публичный индекс, исходный магазин на 5 размерах включая 320×568, 7+2 unit и четыре парных полных матча.
 - Мастерство пилот: 4 unit, полный 5×5 1027,93 с, действительные XP70/медаль1, старые данные без изменений, титул/перезагрузка; UI fixture победы. 174.8 клавиатура 4 размера исправлена.
 - 174.8 default-on: 2 unit, реальный Ниндзя на мосту №3 при 5:40, урон 400→353, 10 ригов; две полные партии 619/844 с, нет выборочных нарушений.
-- 174.8 candidate: 7 unit; фактические покупки и контрэффекты; 4 парных матча (8 полных), среднее 1007→840 с; 3 исходные покупки и контрвкладка на мобильных размерах. CI #153 ещё не опубликован.
 - DAY & NIGHT SHOWCASE 001: 420 нативных игровых кадров, 5 камер × 4 фазы, 0 ошибок. H.264 1920×1080, 450 кадров/24 fps, 18,750 с, английский финал.
 - Classic 174.7: CI 6/6, точные пять публичных файлов, четыре размера меню, один canvas; 20/20 доступность кнопки и десять реальных касаний/урона/отмен.
 - Тизер 001: 2 реальные полные партии, 2 MP4 15,000 с, 360 кадров/24 fps, 1920×1080 и 1080×1920; исходники сохранены, передано владельцу.
