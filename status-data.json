@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-22T14:07:49.016159+00:00",
+  "updatedAt": "2026-12-22T14:21:59.056753+00:00",
   "release": {
     "version": "174.2",
     "label": "Читаемость боя и скрытность (#147) · Cloudflare Pages",
@@ -336,25 +336,39 @@
       "line": 165
     },
     {
+      "title": "BRIDGE-CONTEXT-ATTACK",
+      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
+      "state": "active",
+      "progress": "Кандидат 174.4 сохранён; реальные касания и три мобильных размера проверены. После 174.3.",
+      "line": 166
+    },
+    {
+      "title": "FOX-SHELTER-JUMP",
+      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
+      "state": "active",
+      "progress": "Кандидат 174.5 в отдельной ветке; оба варианта лисёнка, прыжок и раскрытие проверены в реальном 3D. После 174.4.",
+      "line": 167
+    },
+    {
       "title": "LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 167
+      "line": 169
     },
     {
       "title": "SMART REPLAY → после устойчивого журнала событий AUTO QA",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 168
+      "line": 170
     },
     {
       "title": "FINAL04-INTEGRATION",
       "group": "Интеграция готового комплекта Codex · Classic",
       "state": "waiting",
       "progress": "",
-      "line": 174
+      "line": 176
     }
   ],
   "history": [
@@ -440,10 +454,10 @@
   "blockers": [
     "Физические Android/RTX FPS и APK не подтверждены.",
     "Онлайн пока только концепция.",
-    "Classic 174.3: CI выполняется."
+    "Classic 174.3: CI behavior — таймаут запуска браузера до 1 секунды симуляции; браузерная группа ещё выполняется."
   ],
   "sources": {
-    "queueBlob": "fdab42bcced30539f61540a53de3141d4cf4dd9e",
+    "queueBlob": "55df856c535ef86aa3adf3aefd1290c68564f285",
     "progressBlob": "521b95a997ae2348619d290fead7d491bc47d4b5"
   }
 }

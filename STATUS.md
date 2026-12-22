@@ -4,9 +4,9 @@
 
 **Опубликовано:** Classic 174.2 · Читаемость боя и скрытность (#147) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 16:07 (Израиль)
+**Обновлено:** 22.12.2026, 16:21 (Израиль)
 
-**Очередь:** 61,2% закрытых пунктов · 30 готово / 1 в работе / 18 ждут. Это не оценка готовности всей игры.
+**Очередь:** 58,8% закрытых пунктов · 30 готово / 3 в работе / 18 ждут. Это не оценка готовности всей игры.
 
 **Сейчас:** RIVER-HAZE-SHADOW · Classic 174.3 · PR #148 Полосы тумана устранены; настоящие тени мостов и разрушение проверены в Ultra. CI выполняется.
 
@@ -60,9 +60,11 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [WORLD MAP OVERHAUL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L160) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-DEPTH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L164) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-HAZE-SHADOW](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L165) — в работе · Реальные сравнительные кадры, динамика/день/ночь и разрушение моста проверены; CI финального head.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L167) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L168) — ожидает
-- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L174) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-CONTEXT-ATTACK](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L166) — в работе · Кандидат 174.4 сохранён; реальные касания и три мобильных размера проверены. После 174.3.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [FOX-SHELTER-JUMP](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L167) — в работе · Кандидат 174.5 в отдельной ветке; оба варианта лисёнка, прыжок и раскрытие проверены в реальном 3D. После 174.4.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L169) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L170) — ожидает
+- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L176) — ожидает
 
 ## История обновлений
 
@@ -150,4 +152,4 @@
 
 - Физические Android/RTX FPS и APK не подтверждены.
 - Онлайн пока только концепция.
-- Classic 174.3: CI выполняется.
+- Classic 174.3: CI behavior — таймаут запуска браузера до 1 секунды симуляции; браузерная группа ещё выполняется.
