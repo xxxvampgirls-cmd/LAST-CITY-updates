@@ -22,3 +22,18 @@ test('locked target ring respects actual body class',()=>{
  for(const kind of ['hero','minion','camp','tower','base','lord','guardian','bridge'])assert.ok(lockRadius({kind})>0);
  assert.ok(lockRadius({kind:'base'})>lockRadius({kind:'tower'}));assert.ok(lockRadius({kind:'tower'})>lockRadius({kind:'hero'}));assert.ok(lockRadius({kind:'hero'})>lockRadius({kind:'minion'}));
 });
+test('projectile allegiance colors follow viewer side, not a hero palette',()=>{
+ const {projectileColor}=require('../arena/classic-combat-readability.js');
+ assert.notEqual(projectileColor(0,0),projectileColor(1,0));
+ assert.equal(projectileColor(0,0),projectileColor(1,1));
+ assert.equal(projectileColor(2,0),projectileColor(2,1));
+ assert.equal(projectileColor(undefined,0),null);
+});
+test('concealment is owner-side only, attack reveal exits translucency',()=>{
+ const {concealment}=require('../arena/classic-combat-readability.js');
+ assert.deepEqual(concealment({sameTeam:true,inCover:true,hidden:true,alive:true}),{alpha:.45,label:'СКРЫТНОСТЬ · В КУСТАХ'});
+ assert.deepEqual(concealment({sameTeam:true,inCover:true,hidden:false,alive:true}),{alpha:1,label:'РАСКРЫТ · В КУСТАХ'});
+ assert.deepEqual(concealment({sameTeam:true,inCover:false,hidden:false,alive:true}),{alpha:1,label:null});
+ assert.deepEqual(concealment({sameTeam:false,inCover:true,hidden:true,alive:true}),{alpha:1,label:null});
+ assert.deepEqual(concealment({sameTeam:true,inCover:true,hidden:true,alive:false}),{alpha:1,label:null});
+});

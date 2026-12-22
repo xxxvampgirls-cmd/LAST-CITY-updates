@@ -20,7 +20,12 @@
  function roleStyle(role){return styles[role]||styles.neutral}
  const radii={hero:24,minion:12,siege:32,camp:26,tower:40,base:99,lord:39,guardian:39,bridge:46};
  function lockRadius(o){return radii[o.kind]||22}
- const api={sectorPoints,warning,roleStyle,lockRadius};
+ function projectileColor(team,side){return team===2?styles.neutral.stroke:team===0||team===1?(team===side?styles.ally.stroke:styles.enemy.stroke):null}
+ function concealment({sameTeam,inCover,hidden,alive}){
+  if(!sameTeam||!inCover||!alive)return {alpha:1,label:null};
+  return hidden?{alpha:.45,label:'СКРЫТНОСТЬ · В КУСТАХ'}:{alpha:1,label:'РАСКРЫТ · В КУСТАХ'};
+ }
+ const api={sectorPoints,warning,roleStyle,lockRadius,projectileColor,concealment};
  root.ClassicCombatReadability=Object.freeze(api);
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
