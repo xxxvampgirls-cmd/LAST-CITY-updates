@@ -186,10 +186,12 @@ const server=http.createServer((req,res)=>{
     z.hp=z.max;z.x=home.x+9;z.y=home.y+9;
     const pXP=player.xp,pGold=player.gold,death=time;
     hit(player,z,z.max*100);
-    const wait=z.kind==='camp'?24:75,coins=z.kind==='camp'?40:z.kind==='guardian'?125:200;
+    const wait=z.kind==='camp'?24:75,xp=z.kind==='camp'?40:z.kind==='guardian'?125:200;
+    // Sakura Scarab drops ten additional coins, never extra XP or immediate gold.
+    const coins=xp+(!baseline&&name==='Скарабей'?10:0);
     fail(z.hp===0&&z.resp===death+wait,name+' died without exact timer');
     fail(loot.length===(z.kind==='camp'?5:10)&&loot.reduce((s,c)=>s+c.value,0)===coins,name+' loot regression');
-    fail(player.gold===pGold&&player.xp===pXP+coins,name+' XP or direct gold regression');
+    fail(player.gold===pGold&&player.xp===pXP+xp,name+' XP or direct gold regression');
     const initial=meter?.state(z,time);
     if(meter){
      fail(initial?.seconds===wait&&initial.fill===0,name+' initial display mismatch: '+JSON.stringify(initial));
@@ -214,7 +216,7 @@ const server=http.createServer((req,res)=>{
     if(meter)fail(!meter.state(z,time)&&meter.arrival(z,time),name+' timer should become arrival effect on respawn');
     time+=2;update(0);
     if(meter)fail(!meter.arrival(z,time),name+' lingering arrival effect');
-    result.types.push({name,kind:z.kind,wait,coins});
+    result.types.push({name,kind:z.kind,wait,coins,xp});
     inMatch=false;
    }
    reset(0);page='heroes';renderHub();
