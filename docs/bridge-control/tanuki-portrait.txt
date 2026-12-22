@@ -1,0 +1,7 @@
+START {"hero":"Тануки","range":190,"distance":217.8754728478175,"hp":520}
+READY ⚒ Разрушить мост
+Мост 2 · 520/520
+LAYOUT landscape {"rect":{"x":350.1875,"y":271,"w":143.625,"h":40},"overlap":[]}
+PORTRAIT {"rect":{"x":123.1875,"y":548,"w":143.625,"h":40},"overlap":[]}
+SMALL PORTRAIT {"rect":{"x":88.1875,"y":318,"w":143.625,"h":40},"overlap":[]}
+TANUKI {"name":"Тануки","hp":432,"center":217.8754728478175,"edge":134.28718707889823,"range":190,"actor":"Тануки","projectile":true,"target":"bridge"}
