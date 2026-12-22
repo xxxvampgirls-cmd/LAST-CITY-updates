@@ -7,7 +7,9 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  if(process.env.CLASSIC_VENDOR)await page.route('https://**/*',r=>{const f=path.join(process.env.CLASSIC_VENDOR,new URL(r.request().url()).pathname.split('/').pop());return fs.existsSync(f)?r.fulfill({path:f,contentType:'text/javascript'}):r.abort()});
  await page.goto(origin+'/?gpu=0&quality=low',{waitUntil:'domcontentloaded',timeout:70000});await page.waitForFunction(()=>!!window.ClassicPetBond&&!!window.ClassicMastery&&!!document.querySelector('.lc-roster-strip'),null,{timeout:70000});
  await page.locator('#lobby [data-action="play"]:visible').first().tap();await page.waitForFunction(()=>inMatch&&!assetLoading,null,{timeout:90000});
- assert.equal(await page.title(),'LAST CITY Classic 175.1 — Sakura Citadel');assert.ok(await page.locator('[data-classic-version]').evaluateAll(a=>a.every(x=>x.textContent==='175.1')));
+ const release=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/const CLASSIC_RELEASE='(\d+\.\d+)'/);
+ assert.ok(release,'Missing numeric release in checked-out index');assert.equal(await page.title(),'LAST CITY Classic '+release[1]+' — Sakura Citadel');
+ const labels=await page.locator('[data-classic-version]').allTextContents();assert.equal(labels.length,3);assert.ok(labels.every(x=>x===release[1]),JSON.stringify(labels));
  // Controlled result fixture, natural 5x5 run separately.
  const result=await page.evaluate(()=>{while(kickoffActive())update(tickDuration);update=()=>{};time=600;hit(player,river.bridgeState.bridges[1],47);if(!masteryMatch.contributed)throw Error('Actual contribution not recorded');bases[1-side].hp=0;over=true;finish(true);const before=JSON.stringify(profile.petBond);finish(true);return {xp:profile.petBond.bonds['1:panda'].xp,fox:profile.petBond.bonds['1:fox']||null,same:before===JSON.stringify(profile.petBond),coins:profile.coins,pets:profile.pets[1],legacy:profile.customLegacy?.preserve}});
  assert.deepEqual(result,{xp:40,fox:null,same:true,coins:927,pets:2,legacy:true});assert.match(await page.locator('#result').innerText(),/Дружба Пончик/);
