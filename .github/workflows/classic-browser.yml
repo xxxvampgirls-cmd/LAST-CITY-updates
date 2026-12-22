@@ -122,6 +122,8 @@ jobs:
           node tests/classic-hero-strategy-browser.cjs
           node tests/classic-lord-objective-browser.cjs
           node tests/classic-match-recap-browser.cjs
+          node --test tests/classic-mastery.test.cjs
+          node tests/classic-mastery-browser.cjs
       - name: Companions and neutral encounters
         if: matrix.suite == 'behavior'
         run: |
