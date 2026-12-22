@@ -127,6 +127,8 @@ jobs:
           node tests/classic-mastery-browser.cjs
           node --test tests/classic-pet-bond.test.cjs
           node tests/classic-pet-bond-browser.cjs
+          node --test tests/classic-pet-bond-roster.test.cjs
+          node tests/classic-pet-bond-roster-browser.cjs
       - name: Companions and neutral encounters
         if: matrix.suite == 'behavior'
         run: |
