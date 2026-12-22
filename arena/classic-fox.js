@@ -1,6 +1,7 @@
 // Decisions run at 5 Hz. Navigation and the contact point of a bite use simulation time.
 function freePetAI(h,p,dt){
  p.isPet=true;
+ if(typeof stepFoxShelter==='function'&&stepFoxShelter(h,p,dt))return;
  const home=!alive(h),origin=home?spawnPoint(h):h,low=h.hp<h.max*.32;
  const dist=D(p,origin),leash=low?82:155;
  const pilot=Number.isInteger(h.petBattleLevel),protect=pilot&&h.hp<=h.max*.35;
