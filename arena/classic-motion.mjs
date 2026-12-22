@@ -316,6 +316,7 @@ export function playCast(u,h,t,height){
  personal.variant=h.cast?2:variant;
  for(const rig of u.rigs){
   rig.personality=personal;rig.personalityId=h.id;
+  if(rig.scarf)rig.scarfMotion={time:t,speed:clamp01((u.speed||0)/135),turn:Math.max(-1,Math.min(1,yaw/.5)),strike:!!(strike||h.cast),dead:!!h.dead};
   if(!loop||h.dash||d>=45||!u.mix||forced)rig.anchors=null;
   rig.groundedStrike=!forced&&!h.dead&&!h.dash&&!h.spawn&&(strike||airSwing||/^Attack[0-9]/.test(h.motion||'')||h.id===1&&/^(SpinAttack|Block)$/.test(h.motion||''))&&h.motion!=='JumpAttack';
   rig.slashing=h.id===1&&(forced?/Attack|Sword_|GroundPound/.test(g.name):!h.dead&&(strike||h.cast||/^Attack|SpinAttack|JumpAttack/.test(h.motion||'')));
@@ -330,6 +331,52 @@ export function playCast(u,h,t,height){
  g.setWeightForAllAnimatables(u.fade*u.fade*(3-2*u.fade));
  return g.name;
 }
+// Ninja: the two scarf strips are part of the original connected mesh.
+// The measured rest-space mask after x=.32 contains exactly two strip components;
+// no shoulder, face, hand or weapon vertices. Keep the collar and seam pinned.
+export function ninjaScarfMask(x,y,z){
+ if(x<=.32||y<.75||y>1.22||z>=.08)return null;
+ const smooth=(a,b,v)=>{const t=clamp01((v-a)/(b-a));return t*t*(3-2*t)};
+ return {strip:y>.91?0:1,blend:smooth(.32,.43,x),tip:smooth(.43,.57,x)};
+}
+function bindNinjaScarf(B,sk,bones,pts,p,ids,weights,moreIds,moreWeights){
+ if(p.length!==24253*3)return null;
+ let count=0;for(let i=0;i<p.length;i+=3)if(ninjaScarfMask(p[i],p[i+1],p[i+2]))count++;
+ if(count<550||count>1200)return null;
+ const chains=[];
+ for(const [strip,y,z] of [[0,.97,-.07],[1,.86,-.04]]){
+  const origin=new B.Vector3(.32,y,z),tip=new B.Vector3(.48,y+(strip===0?.055:-.016),z-.12);
+  const base=new B.Bone('scarf-'+strip+'-base',sk,bones[3],B.Matrix.Translation(origin.x-pts[3].x,origin.y-pts[3].y,origin.z-pts[3].z));
+  const end=new B.Bone('scarf-'+strip+'-tip',sk,base,B.Matrix.Translation(tip.x-origin.x,tip.y-origin.y,tip.z-origin.z));
+  chains.push([base,end]);
+ }
+ for(let i=0;i<p.length/3;i++){
+  const mask=ninjaScarfMask(p[3*i],p[3*i+1],p[3*i+2]);if(!mask||mask.blend<1e-7)continue;
+  const candidates=new Map();
+  for(let k=0;k<8;k++){const j=4*i+k%4,id=(k<4?ids:moreIds)[j],w=(k<4?weights:moreWeights)[j]*(1-mask.blend);if(w>0)candidates.set(id,(candidates.get(id)||0)+w)}
+  const [base,end]=chains[mask.strip];candidates.set(base.getIndex(),mask.blend*(1-mask.tip));candidates.set(end.getIndex(),mask.blend*mask.tip);
+  const ranked=[...candidates].sort((a,b)=>b[1]-a[1]).slice(0,8),sum=ranked.reduce((v,r)=>v+r[1],0)||1;
+  for(let k=0;k<8;k++){const j=4*i+k%4,item=ranked[k];(k<4?ids:moreIds)[j]=item?.[0]||0;(k<4?weights:moreWeights)[j]=(item?.[1]||0)/sum}
+ }
+ let time=0,speed=0,turn=0,lastSimulation;
+ const q=B.Quaternion.FromEulerAngles(0,0,0);
+ return {count,chains,update(dt,request){
+  if(Number.isFinite(request?.time)){dt=request.time-(lastSimulation??request.time);lastSimulation=request.time;}
+  dt=Math.min(.06,Math.max(0,dt));
+  const blend=1-Math.exp(-dt*7);
+  speed+=((request?.dead?0:request?.speed||0)-speed)*blend;turn+=((request?.turn||0)-turn)*blend;
+  const attack=request?.strike&&!request?.dead?1:0,wind=request?.dead?.25:1,rate=2.6+speed*3.0;time+=dt*rate;
+  for(let i=0;i<chains.length;i++){
+   const phase=time+i*1.83;
+   const amplitude=(.13+.12*speed+.035*attack)*wind;
+   const [base,end]=chains[i];
+   B.Quaternion.FromEulerAnglesToRef(amplitude*.55*Math.sin(phase-.6),-.08*speed-.09*turn+amplitude*.45*Math.cos(phase),amplitude*.36*Math.sin(phase+.8),q);
+   base.setRotationQuaternion(q,B.Space.LOCAL);
+   B.Quaternion.FromEulerAnglesToRef(amplitude*1.2*Math.sin(phase+1.2),.07*speed+.10*turn+amplitude*.65*Math.cos(phase+.4),amplitude*.65*Math.sin(phase+2),q);
+   end.setRotationQuaternion(q,B.Space.LOCAL);
+  }
+ }};
+}
  function autoHeroSkin(a,min,max,B,scene,file){const H=max.y-min.y,W=max.x-min.x,cx=(min.x+max.x)/2,cz=(min.z+max.z)/2;const V=(x,y,z=0)=>new B.Vector3(cx+x*W,min.y+y*H,cz+z*H);// Normalized joint landmarks measured on the individual character silhouettes.
  const [ax,shoulder,ex,ey,wx,wrist,hx,waist,chin]=landmarks[file];
  const arm=ax*H/W,leg=hx*H/W;
@@ -342,10 +389,11 @@ export function playCast(u,h,t,height){
    ['knee'+side,n+3,V(side*leg*1.1,waist*.54)],['foot'+side,n+4,V(side*leg*1.18,waist*.16)]);
  }
  const rigs=[];for(const m of a.meshes){if(m.skeleton||!m.getTotalVertices())continue;const p=m.getVerticesData(B.VertexBuffer.PositionKind);if(!p)continue;m.computeWorldMatrix(true);const inv=m.getWorldMatrix().clone().invert(),pts=defs.map(d=>B.Vector3.TransformCoordinates(d[2],inv)),sk=new B.Skeleton('auto-'+m.name,'auto-'+m.uniqueId,scene),bones=[];for(let i=0;i<defs.length;i++){const par=defs[i][1],v=par<0?pts[i]:pts[i].subtract(pts[par]);bones.push(new B.Bone(defs[i][0],sk,par<0?null:bones[par],B.Matrix.Translation(v.x,v.y,v.z)));}const ids=new Float32Array(p.length/3*4),weights=new Float32Array(ids.length);const world=m.getWorldMatrix();const {moreIds,moreWeights}=paint(p,m.getIndices(),ids,weights,file,H,world,cx,min.y);
+ const scarf=file==='mayk'?bindNinjaScarf(B,sk,bones,pts,p,ids,weights,moreIds,moreWeights):null;
  m.setVerticesData(B.VertexBuffer.MatricesIndicesKind,ids,false,4);m.setVerticesData(B.VertexBuffer.MatricesWeightsKind,weights,false,4);m.setVerticesData(B.VertexBuffer.MatricesIndicesExtraKind,moreIds,false,4);
  m.setVerticesData(B.VertexBuffer.MatricesWeightsExtraKind,moreWeights,false,4);
  m.numBoneInfluencers=8;m.skeleton=sk;const clearance=({krayn:.39,voron:.14,'magnific_image-to-3d_WD4HkERcXe':.49,'magnific_image-to-3d_lJQ0Xsfgv9':.42})[file]||0;
- const rig={bones,sk,clearance,rest:pts,legs:[[8,.5],[14,0]],unit:48/H};
+ const rig={bones,sk,scarf,clearance,rest:pts,legs:[[8,.5],[14,0]],unit:48/H};
  rigs.push(rig);
  // Cache bind-space sole samples. Retargeted strikes preserve their
  // original knee and ankle curves but the supporting foot must meet the floor.
@@ -357,6 +405,7 @@ export function playCast(u,h,t,height){
  const observer=scene.onBeforeRenderObservable.add(()=>{
   if(!m.isEnabled())return;
   style.apply(rig.personalityId,rig.personality);
+  rig.scarf?.update(scene.getEngine().getDeltaTime()/1000,rig.scarfMotion);
   if(rig.gait)groundCast(B,rig,rig.gait);
   else if(rig.groundedStrike){
    sk.computeAbsoluteMatrices(true);

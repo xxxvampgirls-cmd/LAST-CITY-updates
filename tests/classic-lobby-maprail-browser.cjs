@@ -50,10 +50,11 @@ const server=http.createServer((req,res)=>{
    const framing=await stage.evaluate(s=>{
     const figure=s.querySelector('.lc-fullbody'),canvas=figure.querySelector('canvas');
     const model=s.querySelector('h2'),style=getComputedStyle(model);
-    return {zoom:canvas.getBoundingClientRect().height/figure.clientHeight,line:parseFloat(style.lineHeight),
+    return {zoom:canvas.getBoundingClientRect().height/figure.clientHeight,canvasHeight:canvas.getBoundingClientRect().height,figureHeight:figure.clientHeight,transform:getComputedStyle(canvas).transform,line:parseFloat(style.lineHeight),
      title:model.clientHeight,padding:parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)};
    });
-   assert.ok(framing.zoom>=1&&framing.zoom<=1.16,'oversized preview cuts off the Lava Golem: '+JSON.stringify(framing));
+   // clientHeight is integer-rounded while a CSS bounding rect preserves subpixels.
+   assert.ok(Math.abs(framing.canvasHeight-framing.figureHeight)<=1&&framing.transform==='none','Lava Golem must use an uncropped full-body canvas: '+JSON.stringify(framing));
    assert.ok(framing.title<=framing.line+framing.padding+1,'title should leave space for the Lava Golem’s feet');
    await roster.locator('[data-hero="5"]').click();
    assert.equal(await stage.locator('h2').evaluate(h=>{
@@ -121,6 +122,22 @@ const server=http.createServer((req,res)=>{
       return weapon?.parent?.name==='hand1'&&weapon.isEnabled()&&weapon.getTotalIndices()>300;
     })),'Kitsune retains her actual combat hammer in a fully loaded 5×5');
     await page.screenshot({path:'kitsune-match-844.jpg',quality:91});
+    // One shared production HUD, exercised as each playable hero on Sakura Garden.
+    // The former centre-distance cutoff hid the button from ranged heroes already in reach.
+    await page.evaluate(()=>{window.bridgeTestTick=update;update=()=>{};want3D=false;active3D=false;bridgeExperimental=true;});
+    const bridge=page.locator('#bridgeDirectControl');
+    for(let id=0;id<10;id++){
+      const setup=await page.evaluate(id=>{selected=id;side=current().side;$('side').value=String(side);reset(0);time=181;renderClock=time;devBots=true;nextWave=time+100;minions=[];fx=[];pendingHits=[];const b=river.bridgeState.bridges[1];for(const h of heroes){if(h!==player)Object.assign(h,nearestFree(along(paths[h.lane],h.team?.94:.06),heroRadius(h)))}Object.assign(player,nearestFree(bridgeNearBank(b,side,83+Math.min(player.spec.range-5,235)),heroRadius(player)));player.cd=time;syncBridgeDirect();return {hero:player.spec.name,hp:b.hp,edge:D(player,bridgeAim(player,b))};},id);
+      assert.ok(await bridge.isVisible(),'Bridge action missing: '+JSON.stringify(setup));assert.ok(await bridge.isEnabled());
+      await bridge.tap();assert.equal(await page.evaluate(()=>lockedTarget?.kind),'bridge');
+      const hit=await page.evaluate(()=>{const b=river.bridgeState.bridges[1];for(let i=0;i<480&&b.hp===b.max;i++)window.bridgeTestTick(1/60);syncBridgeDirect();return {hp:b.hp,actor:b.lastHitName};});
+      assert.ok(hit.hp<setup.hp&&hit.actor===setup.hero,JSON.stringify({setup,hit}));
+      await bridge.tap();assert.equal(await page.evaluate(()=>lockedTarget),null);
+    }
+    const limits=await page.evaluate(()=>{const b=river.bridgeState.bridges[1];time=179;syncBridgeDirect();const early=bridgeDirect.hidden;time=181;syncBridgeDirect();const ready=!bridgeDirect.hidden;b.immuneUntil=999;syncBridgeDirect();const immune=bridgeDirect.hidden;return {early,ready,immune}});
+    assert.deepEqual(limits,{early:true,ready:true,immune:true});
+    console.log('All ten heroes: contextual bridge touch, damage and cancellation; gate and immunity.');
+
   }
   console.log(width,height,'five maps, ten heroes, no clipping, map persistence');
   await page.close();
@@ -128,3 +145,4 @@ const server=http.createServer((req,res)=>{
  assert.deepEqual(errors,[]);
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});
+
