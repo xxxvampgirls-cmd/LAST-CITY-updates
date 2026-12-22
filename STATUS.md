@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 173.3 · Динамическое время суток (#138) · Сад сакуры · Cloudflare Pages
+**Опубликовано:** Classic 173.4 · DUEL OF HONOR, опциональный эксперимент (#139) · Сад сакуры · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 10:58 (Израиль)
+**Обновлено:** 22.12.2026, 11:07 (Израиль)
 
-**Очередь:** 47,7% закрытых пунктов · 21 готово / 2 в работе / 21 ждут. Это не оценка готовности всей игры.
+**Очередь:** 52,3% закрытых пунктов · 23 готово / 1 в работе / 20 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** BATTLEFIELD-DUEL-OF-HONOR · Видео визуально одобрено, черновик #139 проходит CI. Настоящий бой 1×1 и возврат проверены; CI запущен. Длительность в двух принятых дуэлях менялась, режим по умолчанию выключен.
+**Сейчас:** GRAPHICS-PRESETS · Черновик #140, реальные пресеты проверены; CI выполняется. Medium/High/Ultra тени автоматически, Low экономичный; Ultra проверен в реальном мобильном и десктопном браузере. Ожидается стандартная проверка и публикация.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -45,9 +45,9 @@
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-MATCH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L129) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-WORLD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L130) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DAY-NIGHT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L131) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DUEL-OF-HONOR](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — в работе · Владелец принял MP4; CI #139 выполняется, эксперимент выключен по умолчанию.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L133) — ожидает
-- Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN · [GRAPHICS-PRESETS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L137) — в работе · Запрошено владельцем: Medium/High/Ultra тени автоматически; локальная проверка реального Ultra ещё выполняется.
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DUEL-OF-HONOR](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — готово · Проверено и выполнено.
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L133) — готово · Проверено и выполнено.
+- Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN · [GRAPHICS-PRESETS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L137) — в работе · Реальные Medium, Ultra и Low подтверждены; отдельный черновик #140 проходит CI.
 - LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4) · [PREMIUM TERRAIN DESIGN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L141) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [AUTO QA → общая приёмка Classic](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L147) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L149) — ожидает
@@ -61,6 +61,7 @@
 
 ## История обновлений
 
+- Classic 173.4 (#139): опциональная согласованная дуэль, святилище, настоящий 1×1 и косметическая статистика.
 - Classic 173.3 (#138): принятая визуально динамическая смена суток, освещение, вода, ночные панели, туман, дополнительная настройка длинных теней.
 - Classic 173.2 (#137): ограниченная пыль башен, проверены уже существующие река и движущаяся растительность.
 - Classic 173.1 (#136): динамика пяти фаз, заслуженная награда серии, командный перехват Лорда.
@@ -81,6 +82,8 @@
 
 ## Проверки
 
+- Черновик 173.5 (#140): тест миграции и всех четырёх настроек; реальные Medium/Ultra 844×390, Ultra 1280×720 карта теней 2048 и 13 GLB кастеров, Low тени выключены, ошибок нет. CI выполняется.
+- Classic 173.4: CI 6/6, четыре точных публичных arena-файла; 844×390 свежий режим выключен, включение, отказ/принятие, 10 скелетов, бой, возврат и 0 дополнительных монет, ошибок нет.
 - GRAPHICS-PRESETS: тест настройки воспроизвёл отключение при Medium/High/Ultra и прошёл после исправления; реальные тени Medium проверены днём, на рассвете и ночью.
 - Черновик #139: 5 unit, изоляция и обычная награда за обе команды, 3 мобильных размера, реальное 3D святилище и бой. Два принятых вызова: 13:56→20:31 и 18:43→14:28; обе партии до победы, победители совпали.
 - Classic 173.3: CI 6/6 и семь точных опубликованных файлов; 844×390, семь контрольных кадров режимов, 10 скелетов, 14 ночных панелей, 4 частицы тумана, 0 ошибок. Сопоставимый локальный кадр: 66→69 вызовов отрисовки.
@@ -115,6 +118,6 @@
 
 ## Блокеры и действия
 
-- DUEL OF HONOR: CI и публичная проверка ещё не завершены; разброс длительности раскрыт, режим экспериментальный.
+- GRAPHICS-PRESETS: CI и публичная проверка ещё не завершены.
 - Физические Android/RTX FPS и APK не подтверждены.
 - Разрушаемые мосты требуют визуального согласования. Онлайн пока только концепция.
