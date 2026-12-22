@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 174.7 · Фирменный стиль, лобби и мосты для всех героев (#152) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 19:22 (Израиль)
+**Обновлено:** 22.12.2026, 19:37 (Израиль)
 
 **Очередь:** 67,3% закрытых пунктов · 37 готово / 1 в работе / 17 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** HERO STRATEGY · Ролевые сборки и баланс темпа 174.7 опубликована. Тизер и DAY & NIGHT SHOWCASE завершены; пилот сборок удержан до балансировки.
+**Сейчас:** HERO STRATEGY · Контрпредметы и ролевые рекомендации · CI кандидата 174.8 Два контрпредмета работают; 7 unit, мобильные покупки и четыре парных 5×5 прошли, draft PR #153; публикация только после CI.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -31,7 +31,7 @@
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-4 — пять сложностей](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L104) — готово · Проверено и выполнено.
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-5 — производительность и приёмка](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L105) — готово · Проверено и выполнено.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [COMBAT READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L110) — готово · Проверено и выполнено.
-- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — в работе · Пилот: разные оплаченные сборки, совет и реакция на угрозу. 4 матча завершены, баланс темпа требует проверки.
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — в работе · Кандидат 174.8: два контрпредмета, 7 unit, мобильный магазин, 4 парных матча. CI #153, последующие связки остаются.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L116) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — ожидает
@@ -105,6 +105,7 @@
 
 ## Проверки
 
+- 174.8 candidate: 7 unit; фактические покупки и контрэффекты; 4 парных матча (8 полных), среднее 1007→840 с; 3 исходные покупки и контрвкладка на мобильных размерах. CI #153 ещё не опубликован.
 - DAY & NIGHT SHOWCASE 001: 420 нативных игровых кадров, 5 камер × 4 фазы, 0 ошибок. H.264 1920×1080, 450 кадров/24 fps, 18,750 с, английский финал.
 - Classic 174.7: CI 6/6, точные пять публичных файлов, четыре размера меню, один canvas; 20/20 доступность кнопки и десять реальных касаний/урона/отмен.
 - Тизер 001: 2 реальные полные партии, 2 MP4 15,000 с, 360 кадров/24 fps, 1920×1080 и 1080×1920; исходники сохранены, передано владельцу.
