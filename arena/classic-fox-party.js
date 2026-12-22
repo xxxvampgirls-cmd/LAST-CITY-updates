@@ -206,7 +206,8 @@
         const distGoal=dist(f,f.goal||q), d=dist(f,q), threshold=f.path.length?8:10;
         if(d>threshold&&now>=f.nextMove){
           const cruise=state==='return'?220:shielding(state)?145:Math.max(84,f.ownerSpeed*.96);
-          const max=clamp(cruise+distGoal*.60,68,318),softStop=clamp((d-threshold)/22,.10,1);
+          const lootPace=state==='follow'&&f.coinGoal&&f.goal===f.coinGoal&&!f.coinGoal.claimed?clamp(h.lootPace||1,1,1.32):1;
+          const max=clamp((cruise+distGoal*.60)*lootPace,68,318),softStop=clamp((d-threshold)/22,.10,1);
           const wish=Math.min(d-threshold,max*softStop*dt), aim=angle(f,q);
           for(const ratio of [1,.44]){
             for(const offset of STEER){
