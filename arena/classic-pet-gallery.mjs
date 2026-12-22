@@ -56,7 +56,7 @@ export async function mountPetGallery(preview,{species,enabled,signal}){
   mark('ready','3D-модель');
   engine.resize();scene.render();
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let inView=true,last=0,t=0;
+  let inView=true,last=0,t=0,emote="",emoteAt=0;
   const fit=()=>{if(scene&&!signal.aborted){engine.resize();scene.render();}};
   resize=new ResizeObserver(fit);resize.observe(preview);
   if(typeof IntersectionObserver==='function'){
@@ -73,7 +73,16 @@ export async function mountPetGallery(preview,{species,enabled,signal}){
     t+=dt;
     camera.alpha=baseYaw+Math.sin(t*.55)*.25;
     pose.state=species==='polosatik'?(t%13>10?'greet':t%13>4?'wash':'idle'):species==='tigritsa'?(t%12>8?'greet':t%12>4?'stretch':'idle'):species==='shustrik'?(t%12>8?'greet':t%12>4?'look':'idle'):species==='smile'?(t%11>8?'greet':t%11>4?'blossom':'idle'):species==='polar'?(t%11>8?'greet':t%11>4?'curious':'idle'):species==='panda'?(t%12>9?'greet':t%12>5?'bamboo':'idle'):t%9>6?(species==='cat'?'eat':species==='owl'?'look':'sit'):'idle';
-    rig.update(pose,t);scene.render();
+    if(species==='fox'){
+     const wanted=preview.dataset.bondEmote||'';
+     const chosen=['sit','idle_alt','jump'].includes(wanted)&&rig.clips?.has(wanted)?wanted:'';
+     if(emote!==wanted){emote=wanted;emoteAt=t;status.textContent=wanted?(chosen?'3D-модель · '+({sit:'Присесть',idle_alt:'Внимание',jump:'Радостный прыжок'}[chosen]):'Эмоция не найдена в модели'):'3D-модель';}
+     // A jump is an authored non-looping clip. Alternate with rest before repeating.
+     pose.testClip=chosen==='jump'?((t-emoteAt)%3<.95?'jump':'idle'):chosen||null;
+    }
+    rig.update(pose,t);
+    if(species==='fox')preview.dataset.activeClip=rig.action||'';
+    scene.render();
    }catch{fallback();}
   });
  }catch{if(!signal.aborted)fallback();}
