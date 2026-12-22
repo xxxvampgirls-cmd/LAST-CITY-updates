@@ -312,6 +312,7 @@
     el('lcGold').style.textShadow=player.gold-shownGold>.4?'0 0 8px #ffe376':'';
     el('lcGold').style.color=player.gold-shownGold>.4?'#fff6b9':'';put('lcBlue',score[0]);put('lcRed',score[1]);
     put('lcClock',Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0'));
+    const phaseTitle=typeof battlefieldCampEnabled==='function'&&battlefieldCampEnabled()?'Фаза матча: '+battlefieldPhaseNames[battlefieldPhaseAt(time)]+' · '+battlefieldPhaseHints[battlefieldPhaseAt(time)]:'';if(el('lcClock').title!==phaseTitle)el('lcClock').title=phaseTitle;
     updateLordObjective(bosses[0]);
     el('lcRevive').hidden=alive(player)||over;
     if(!alive(player))put('lcRevive','Возрождение · '+Math.max(0,Math.ceil(player.resp-time))+' с');
