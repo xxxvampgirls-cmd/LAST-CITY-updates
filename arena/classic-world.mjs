@@ -5,7 +5,7 @@ import {reactorOn,reactorAnchors} from './classic-plasma-reactor.mjs?v=1';
 import {foundryOn,foundryAnchors} from './classic-cyberwolf-foundry.mjs?v=1';
 import {scarabRuinsOn,scarabRuinAnchors} from './classic-scarab-ruins.mjs?v=1';
 import { battlegroundBridge } from './classic-battleground.mjs?v=1';
-import { makeValley, paintValley } from './classic-terrain.mjs?v=sakura-premium1';
+import { makeValley, paintValley } from './classic-terrain.mjs?v=sakura-silhouette-river3';
 
 // Only existing Classic asset paths. Reuse the original vertex pigments and static geometry.
 const KIT={
@@ -42,8 +42,11 @@ export function sampleBridgeDebris(p,now,valley){
   const t=p.t+progress*(3+Math.cos(p.phase)*2)+driftAge*speed*p.drift;
   if(t>valley.S+65)return null;
   const side=p.side+Math.sin(driftAge*2.1+p.phase)*Math.min(2.5,driftAge),pos=valley.stream(t);
-  const waterY=1.36+.27*Math.sin(driftAge*4.1+p.phase)*Math.min(1,driftAge*3);
-  const y=falling?p.height+(1.36-p.height)*progress*progress:waterY;
+  // Contact the actual river plane (-.85), with the irregular stone's lower
+  // edge slightly submerged instead of floating above the cleared riverbed.
+  const floatY=-.85+p.thickness*.39;
+  const waterY=floatY+.18*Math.sin(driftAge*4.1+p.phase)*Math.min(1,driftAge*3);
+  const y=falling?p.height+(floatY-p.height)*progress*progress:waterY;
   return {x:pos.x+side,y,z:pos.y-side,t,falling,yaw:p.phase+age*(falling?2.7:.55),
     pitch:(falling?.78*(1-progress):.10)*Math.sin(p.phase+age*5),roll:(falling?.58*(1-progress):.08)*Math.cos(p.phase+age*4),
     scale:Math.min(1,(p.life-age)/1.5)};
@@ -636,7 +639,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       const t=(valley.S+150)*i/180-75;
       if(Math.abs(t-center)>78)continue;
       const o=valley.stream(t),k=wp.length/3;
-      for(const side of [-1,1]){wp.push(o.x+side*31,1.08,o.y-side*31);wn.push(0,1,0);wu.push((side+1)/2,i/15);}
+      for(const side of [-1,1]){wp.push(o.x+side*31,-.80,o.y-side*31);wn.push(0,1,0);wu.push((side+1)/2,i/15);}
       if(k)wi.push(k-2,k-1,k,k-1,k+1,k);
     }
     Object.assign(water,{positions:wp,indices:wi,normals:wn,uvs:wu});

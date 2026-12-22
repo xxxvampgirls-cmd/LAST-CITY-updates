@@ -31,7 +31,15 @@ export function makeValley(w, mobile, artMode="off") {
     }
     for(const p of bridges){
       const dx=x-p.x,dy=y-p.y,l=Math.abs(dx*p.c+dy*p.s),r=Math.abs(dx*p.s-dy*p.c);
-      if(l<132&&r<87)h+=(.65-h)*ease((132-l)/45)*ease((87-r)/34);
+      if(l<132&&r<87){
+        h+=(.65-h)*ease((132-l)/45)*ease((87-r)/34);
+        // The bridge deck is a separate elevated mesh; the actual bed under
+        // every Sakura crossing must remain submerged, not a second road.
+        if(w.index===0&&d<49){
+          const wet=1-ease((d-37)/12);
+          h+=(Math.min(h,-3.3)-h)*wet*ease((132-l)/16)*ease((87-r)/9);
+        }
+      }
     }
     samples[at(i,j)]=h;
   }
@@ -219,7 +227,8 @@ export function paintValley(w,valley,layout,resolution){
     g.setLineDash([5,11]);line(g,ps,3,'#f4dba455');g.setLineDash([]);
   }
   const river=Array.from({length:181},(_,i)=>valley.stream(S*i/180));
-  for(const [d,col] of [[130,'#365f5d39'],[108,'#2c545859'],[91,'#d8bb7eaf'],[82,'#96bc99'],[74,'#518e87'],[62,'#276d73'],[42,'#185069']])line(g,river,d,col);
+  const drawChannel=()=>{for(const [d,col] of [[130,'#365f5d39'],[108,'#2c545859'],[91,'#d8bb7eaf'],[82,'#96bc99'],[74,'#518e87'],[62,'#276d73'],[42,'#185069']])line(g,river,d,col);};
+  if(!premium)drawChannel();
   if(premium)paintPremiumLanes(g,w,valley.battleground);
   else for(const ps of w.paths){
     stoneVerge(g,ps,valley.battleground,random(943+ps.length));
@@ -231,7 +240,12 @@ export function paintValley(w,valley,layout,resolution){
       g.strokeStyle='#928d76';g.lineWidth=2;g.strokeRect(-15,-15,30,30);g.restore();
     }
   }
-  if(premium)paintPremiumPlazas(g,w,valley.battleground);
+  if(premium){
+    paintPremiumPlazas(g,w,valley.battleground);
+    // Paint continuous river last over the lane/trail layer. The native stone
+    // bridge supplies all paving across the water, including its own arches.
+    drawChannel();
+  }
   // Distinct recessed ambush areas and lantern light spill are baked into the diffuse atlas.
   for(const b of w.bush) {
     halo(g,b.x,b.y,b.r*1.29,b.r*1.22,'#22453edb');

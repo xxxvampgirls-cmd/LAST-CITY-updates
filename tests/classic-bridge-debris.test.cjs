@@ -9,7 +9,7 @@ test('authored collapse fragments begin on the real crossing and descend to the 
  const pieces=makeBridgeDebrisPieces(bridge,valley);assert.equal(pieces.length,12);
  for(const p of pieces){
  const a=sampleBridgeDebris(p,bridge.closedAt,valley),b=sampleBridgeDebris(p,bridge.closedAt+.3,valley),c=sampleBridgeDebris(p,bridge.closedAt+1.2,valley);
- assert.ok(a&&a.falling&&a.y>=11);assert.ok(b.y<a.y);assert.ok(c&&!c.falling&&c.y<3&&c.y>=.5);
+ assert.ok(a&&a.falling&&a.y>=11);assert.ok(b.y<a.y);assert.ok(c&&!c.falling&&c.y<2&&c.y>=-.85&&c.y-.45*p.thickness<-.65);
  }
 });
 test('river transport follows actual positive stream parameter and remains in the existing strip',async()=>{
