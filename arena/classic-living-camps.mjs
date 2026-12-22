@@ -2,7 +2,7 @@ import {energyQuarryAnchors,energyQuarryCamp,buildEnergyQuarry} from './classic-
 import {reactorAnchors,buildReactor} from './classic-plasma-reactor.mjs?v=1';
 import {foundryAnchors,buildFoundry} from './classic-cyberwolf-foundry.mjs?v=1';
 import {scarabRuinAnchors,buildScarabRuins} from './classic-scarab-ruins.mjs?v=1';
-import {buildLordSanctuary,lordShrineOpacity} from './classic-lord-sanctuary.mjs?v=1';
+import {buildLordSanctuary,lordShrineOpacity} from './classic-lord-sanctuary.mjs?v=sakura-world1';
 /* Original Sakura Citadel jungle architecture. Visual only: no water, physics,
  * pathfinder or simulation mutations. Positions are sampled against existing terrain.
  */
@@ -57,7 +57,7 @@ function worldRiver(w){
   return r;
 }
 // Keep floors out of moving water: clamp each footprint ray toward the dry bank.
-// Existing boss centers remain fixed; this turns a would-be circle into a quay.
+// Safety clamp for footprints placed near the bank, including relocated sites.
 function clipToBank(center,x,z,river){
   if(!river?.bank)return [x,z];
   const base=river.bank(center.x,center.y);

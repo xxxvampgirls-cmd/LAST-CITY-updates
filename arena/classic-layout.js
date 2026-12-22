@@ -55,3 +55,43 @@ function citadelPlan({size:S,paths,cross,camps,bases,towers,bosses,river}) {
  }
  return {rocks,bush};
 }
+
+// Solid decorative bodies on the authored Sakura terrain. The two gate
+// pillars are individual circles; the open archway remains walkable.
+// Canopies, flowers, bamboo and small ornamental shrubs remain soft cover.
+function sakuraHardProps(w){
+ if(w.index!==0||!w.river||!w.rocks.some(z=>z.zone))return [];
+ const S=w.size,props=[],lim=S*.1;
+ const add=(kind,x,y,r)=>props.push({kind,x,y,r});
+ for(let team=0;team<2;team++){
+  const mirror=(x,y)=>({x:team?S-x:x,y:team?y:S-y});
+  for(const k of [0,1]){
+   const x=k?lim*.72:49,y=k?49:lim*.72;
+   const t=mirror(x+36,y+36);add('trunk',t.x,t.y,11);
+   // Transformed lower mesh vertices of Walls/Gate: ±25.426 along
+   // its arch axis; half post diagonal <4.3 at the authored 63 height.
+   for(const s of [-1,1]){
+    const q=mirror(x+(k?s*25.426:0),y+(!k?s*25.426:0));
+    add('pillar',q.x,q.y,5);
+   }
+  }
+ }
+ const pathDist=(p,lines)=>Math.min(...lines.flatMap(l=>l.slice(1).map((b,i)=>{
+  const a=l[i],dx=b.x-a.x,dy=b.y-a.y;
+  const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1)));
+  return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy);
+ })));
+ // Stone guardian statues are rendered by the boss rear-arc composition.
+ // Use the same authored candidates and clearance rules, never their
+ // animated boss position, to avoid navigation shifting during combat.
+ for(const z of w.bosses){
+  const o=z.home||z,front=Math.atan2(S/2-o.y,S/2-o.x);
+  for(const j of [2,6]){
+   const a=front+Math.PI+(j-4)*.42,d=112+(j%2)*10,p={x:o.x+Math.cos(a)*d,y:o.y+Math.sin(a)*d};
+   if(Math.abs(w.river.bank(p.x,p.y))<45||pathDist(p,w.paths)<86||pathDist(p,w.cross)<42||
+      w.rocks.some(z=>Math.hypot(p.x-z.x,p.y-z.y)<z.r+22))continue;
+   add('statue',p.x,p.y,13);
+  }
+ }
+ return props;
+}
