@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 174.5 · Лисёнок в укрытии (#150) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 17:56 (Израиль)
+**Обновлено:** 22.12.2026, 18:03 (Израиль)
 
-**Очередь:** 62,3% закрытых пунктов · 33 готово / 2 в работе / 18 ждут. Это не оценка готовности всей игры.
+**Очередь:** 62,3% закрытых пунктов · 33 готово / 3 в работе / 17 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** SAKURA-BRAND-TYPOGRAPHY + BRIDGE-ALL-HEROES · Classic 174.6 → 174.7 174.6: итоговый CI. 174.7: 20/20 сцен доступности кнопки, 10/10 героев наносят урон и отменяют атаку; CI.
+**Сейчас:** SAKURA-BRAND-TYPOGRAPHY + BRIDGE-ALL-HEROES · Итоговый 174.7 · ожидание полного CI #151 последний браузерный тест остановлен лимитом 20 минут; #152 объединяет оба этапа. Пилот сборок героев проверен, баланс ещё в работе.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -31,7 +31,7 @@
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-4 — пять сложностей](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L104) — готово · Проверено и выполнено.
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-5 — производительность и приёмка](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L105) — готово · Проверено и выполнено.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [COMBAT READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L110) — готово · Проверено и выполнено.
-- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — ожидает
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — в работе · Пилот: разные оплаченные сборки, совет и реакция на угрозу. 4 матча завершены, баланс темпа требует проверки.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L116) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — ожидает
@@ -63,7 +63,7 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-CONTEXT-ATTACK](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L166) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-ALL-HEROES](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L167) — в работе · Исправлена дистанция до настила, 10/10 касаний и ударов, CI #152.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [FOX-SHELTER-JUMP](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L168) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SAKURA-BRAND-TYPOGRAPHY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L169) — в работе · 163 знака, векторный логотип с полным красным кругом; финальный браузер и CI.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SAKURA-BRAND-TYPOGRAPHY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L169) — в работе · Меню проверено локально, полный CI #151 отменён лимитом времени; изменения включены в #152.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L171) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L172) — ожидает
 - Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L178) — ожидает
@@ -102,6 +102,7 @@
 
 ## Проверки
 
+- HERO STRATEGY пилот: 3 теста, 9 оплаченных сборок, магазин 844×390 и 320×568, 4 парных матча до победы (663→922 и 557→573 с; баланс ещё не принят).
 - Classic 174.7 кандидат: 16/20→20/20 доступность кнопки; 10/10 касаний, ударов и отмен, защита до 3:00 и иммунитет; настоящий матч в резервном 2D Chromium.
 - 174.6: 48/48 меню-действий доступны на четырёх низких экранах, настройки и покупка/отказ/фокус 667×375,800×360,844×390.
 - 174.6: полная проверка maprail 667×375 и 844×390 после исправления длинного имени, реальный молот Кицунэ в кадре и 10 ригов в матче.
