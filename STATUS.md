@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 172.8 · Tactical Intelligence (#133) · Сад сакуры · Cloudflare Pages
+**Опубликовано:** Classic 172.9 · Лесные лагеря (#134) · Сад сакуры · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 08:56 (Израиль)
+**Обновлено:** 22.12.2026, 09:35 (Израиль)
 
-**Очередь:** 37,2% закрытых пунктов · 16 готово / 1 в работе / 26 ждут. Это не оценка готовности всей игры.
+**Очередь:** 39,5% закрытых пунктов · 17 готово / 1 в работе / 25 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** BATTLEFIELD-CAMPS · Финальная приёмка кандидата 172.9. Шесть наград и физика голема/рудного жука прошли локальные проверки. PR #134: актуальные тесты GitHub выполняются. PREMIUM TERRAIN DESIGN добавлен после всего Living Battlefield.
+**Сейчас:** BATTLEFIELD-LORD · Локальная проверка завершена; подготовка отдельной ветки. Стадии 5/10 минут, союзный Лорд, штатные анимации, коллизии и защита сооружений проверены в кандидате; CI и публикация ещё не завершены.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -40,8 +40,8 @@
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-COLLECTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-TACTICAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L121) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L122) — ожидает
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-CAMPS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L127) — в работе · Локальный кандидат проверен; ждёт завершения CI и публикации.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-LORD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L128) — ожидает
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-CAMPS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L127) — готово · Проверено и выполнено.
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-LORD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L128) — в работе · Локальный кандидат проверен; готовится отдельный PR.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-MATCH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L129) — ожидает
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-WORLD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L130) — ожидает
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DAY-NIGHT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L131) — ожидает
@@ -60,6 +60,7 @@
 
 ## История обновлений
 
+- Classic 172.9 (#134): шесть лесных усилений, индивидуальное движение голема и рудного жука.
 - Classic 172.8 (#133): индивидуальный и командный ИИ, пять команд, пять сложностей, питомцы, экономические решения ботов.
 - Classic 172.7 (#132): убраны лишние метки миньонов в Саду сакуры, без отключения теней.
 - Classic 172.7 (#130): возврат на базу с питомцем; основной хостинг Cloudflare Pages.
@@ -75,7 +76,7 @@
 
 ## Проверки
 
-- Кандидат 172.9: четыре сценария 5×5 завершились; новые награды, коллизии двух монстров, возврат в лагерь и HUD проверены. Две старые проверки адаптированы к новым наградам, новый CI выполняется. Публикации пока нет.
+- Classic 172.9: CI 6/6, четыре полных 5×5, шестнадцать наград, десять эффектов ботов; точная опубликованная сборка проверена на трёх мобильных размерах, 10 скелетов, без ошибок и перекрытий.
 - Classic 172.8: два полноценных 5×5 без приказов 12:47 и 11:09; два с приказами и покупками игрока 17:54 и 11:36. Все завершились разрушением базы, без выявленных в выборке нарушений игровой логики.
 - CI 6/6, проверки магазина и сохранения инвентаря после смены героя/возрождения; Babylon 844×390: 10 скелетов, меню команд и миньоны проверены.
 - Тестовая ветка команды «Отступаем»: 10 браузерных сценариев за обе команды, 11 модульных проверок.
