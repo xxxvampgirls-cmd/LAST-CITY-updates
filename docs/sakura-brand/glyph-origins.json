@@ -1,0 +1,1016 @@
+{
+  "А": {
+    "source": "reference",
+    "box": [
+      76,
+      449,
+      127,
+      520
+    ],
+    "threshold": 132
+  },
+  "Б": {
+    "source": "reference",
+    "box": [
+      135,
+      449,
+      176,
+      520
+    ],
+    "threshold": 132
+  },
+  "В": {
+    "source": "reference",
+    "box": [
+      183,
+      449,
+      229,
+      520
+    ],
+    "threshold": 132
+  },
+  "Г": {
+    "source": "reference",
+    "box": [
+      244,
+      449,
+      288,
+      520
+    ],
+    "threshold": 132
+  },
+  "Д": {
+    "source": "reference",
+    "box": [
+      288,
+      449,
+      344,
+      520
+    ],
+    "threshold": 132
+  },
+  "Е": {
+    "source": "reference",
+    "box": [
+      356,
+      449,
+      401,
+      520
+    ],
+    "threshold": 132
+  },
+  "Ё": {
+    "source": "reference",
+    "box": [
+      412,
+      449,
+      458,
+      520
+    ],
+    "threshold": 132
+  },
+  "Ж": {
+    "source": "reference",
+    "box": [
+      464,
+      449,
+      528,
+      520
+    ],
+    "threshold": 132
+  },
+  "З": {
+    "source": "reference",
+    "box": [
+      535,
+      449,
+      575,
+      520
+    ],
+    "threshold": 132
+  },
+  "И": {
+    "source": "reference",
+    "box": [
+      583,
+      449,
+      627,
+      520
+    ],
+    "threshold": 132
+  },
+  "Й": {
+    "source": "reference",
+    "box": [
+      633,
+      449,
+      678,
+      520
+    ],
+    "threshold": 132
+  },
+  "К": {
+    "source": "reference",
+    "box": [
+      686,
+      449,
+      729,
+      520
+    ],
+    "threshold": 132
+  },
+  "Л": {
+    "source": "reference",
+    "box": [
+      732,
+      449,
+      776,
+      520
+    ],
+    "threshold": 132
+  },
+  "М": {
+    "source": "reference",
+    "box": [
+      783,
+      449,
+      835,
+      520
+    ],
+    "threshold": 132
+  },
+  "Н": {
+    "source": "reference",
+    "box": [
+      845,
+      449,
+      890,
+      520
+    ],
+    "threshold": 132
+  },
+  "О": {
+    "source": "reference",
+    "box": [
+      899,
+      449,
+      938,
+      520
+    ],
+    "threshold": 132
+  },
+  "П": {
+    "source": "reference",
+    "box": [
+      949,
+      449,
+      996,
+      520
+    ],
+    "threshold": 132
+  },
+  "Р": {
+    "source": "reference",
+    "box": [
+      72,
+      520,
+      115,
+      586
+    ],
+    "threshold": 132
+  },
+  "С": {
+    "source": "reference",
+    "box": [
+      120,
+      520,
+      161,
+      586
+    ],
+    "threshold": 132
+  },
+  "Т": {
+    "source": "reference",
+    "box": [
+      171,
+      520,
+      218,
+      586
+    ],
+    "threshold": 132
+  },
+  "У": {
+    "source": "reference",
+    "box": [
+      219,
+      520,
+      268,
+      586
+    ],
+    "threshold": 132
+  },
+  "Ф": {
+    "source": "reference",
+    "box": [
+      276,
+      520,
+      335,
+      586
+    ],
+    "threshold": 132
+  },
+  "Х": {
+    "source": "reference",
+    "box": [
+      338,
+      520,
+      388,
+      586
+    ],
+    "threshold": 132
+  },
+  "Ц": {
+    "source": "reference",
+    "box": [
+      395,
+      520,
+      441,
+      586
+    ],
+    "threshold": 132
+  },
+  "Ч": {
+    "source": "reference",
+    "box": [
+      458,
+      520,
+      499,
+      586
+    ],
+    "threshold": 132
+  },
+  "Ш": {
+    "source": "reference",
+    "box": [
+      509,
+      520,
+      570,
+      586
+    ],
+    "threshold": 132
+  },
+  "Щ": {
+    "source": "reference",
+    "box": [
+      577,
+      520,
+      638,
+      586
+    ],
+    "threshold": 132
+  },
+  "Ъ": {
+    "source": "reference",
+    "box": [
+      651,
+      520,
+      697,
+      586
+    ],
+    "threshold": 132
+  },
+  "Ы": {
+    "source": "reference",
+    "box": [
+      711,
+      520,
+      773,
+      586
+    ],
+    "threshold": 132
+  },
+  "Ь": {
+    "source": "reference",
+    "box": [
+      784,
+      520,
+      825,
+      586
+    ],
+    "threshold": 132
+  },
+  "Э": {
+    "source": "reference",
+    "box": [
+      838,
+      520,
+      879,
+      586
+    ],
+    "threshold": 132
+  },
+  "Ю": {
+    "source": "reference",
+    "box": [
+      888,
+      520,
+      945,
+      586
+    ],
+    "threshold": 132
+  },
+  "Я": {
+    "source": "reference",
+    "box": [
+      949,
+      520,
+      1000,
+      586
+    ],
+    "threshold": 132
+  },
+  "0": {
+    "source": "reference",
+    "box": [
+      1067,
+      451,
+      1103,
+      520
+    ],
+    "threshold": 132
+  },
+  "1": {
+    "source": "reference",
+    "box": [
+      1112,
+      451,
+      1135,
+      520
+    ],
+    "threshold": 132
+  },
+  "2": {
+    "source": "reference",
+    "box": [
+      1139,
+      451,
+      1176,
+      520
+    ],
+    "threshold": 132
+  },
+  "3": {
+    "source": "reference",
+    "box": [
+      1181,
+      451,
+      1217,
+      520
+    ],
+    "threshold": 132
+  },
+  "4": {
+    "source": "reference",
+    "box": [
+      1223,
+      451,
+      1259,
+      520
+    ],
+    "threshold": 132
+  },
+  "5": {
+    "source": "reference",
+    "box": [
+      1264,
+      451,
+      1304,
+      520
+    ],
+    "threshold": 132
+  },
+  "6": {
+    "source": "reference",
+    "box": [
+      1307,
+      451,
+      1340,
+      520
+    ],
+    "threshold": 132
+  },
+  "7": {
+    "source": "reference",
+    "box": [
+      1350,
+      451,
+      1382,
+      520
+    ],
+    "threshold": 132
+  },
+  "8": {
+    "source": "reference",
+    "box": [
+      1385,
+      451,
+      1421,
+      520
+    ],
+    "threshold": 132
+  },
+  "9": {
+    "source": "reference",
+    "box": [
+      1428,
+      451,
+      1463,
+      520
+    ],
+    "threshold": 132
+  },
+  "!": {
+    "source": "reference",
+    "box": [
+      1058,
+      520,
+      1080,
+      581
+    ],
+    "threshold": 132
+  },
+  "?": {
+    "source": "reference",
+    "box": [
+      1085,
+      520,
+      1113,
+      581
+    ],
+    "threshold": 132
+  },
+  ".": {
+    "source": "reference",
+    "box": [
+      1110,
+      550,
+      1123,
+      581
+    ],
+    "threshold": 132
+  },
+  ",": {
+    "source": "reference",
+    "box": [
+      1128,
+      550,
+      1143,
+      581
+    ],
+    "threshold": 132
+  },
+  ":": {
+    "source": "reference",
+    "box": [
+      1151,
+      520,
+      1166,
+      581
+    ],
+    "threshold": 132
+  },
+  ";": {
+    "source": "reference",
+    "box": [
+      1170,
+      520,
+      1187,
+      581
+    ],
+    "threshold": 132
+  },
+  "«": {
+    "source": "reference",
+    "box": [
+      1197,
+      520,
+      1227,
+      581
+    ],
+    "threshold": 132
+  },
+  "»": {
+    "source": "reference",
+    "box": [
+      1230,
+      520,
+      1261,
+      581
+    ],
+    "threshold": 132
+  },
+  "(": {
+    "source": "reference",
+    "box": [
+      1269,
+      520,
+      1289,
+      581
+    ],
+    "threshold": 132
+  },
+  ")": {
+    "source": "reference",
+    "box": [
+      1288,
+      520,
+      1309,
+      581
+    ],
+    "threshold": 132
+  },
+  "+": {
+    "source": "reference",
+    "box": [
+      1316,
+      520,
+      1345,
+      581
+    ],
+    "threshold": 132
+  },
+  "−": {
+    "source": "reference",
+    "box": [
+      1350,
+      520,
+      1377,
+      581
+    ],
+    "threshold": 132
+  },
+  "×": {
+    "source": "reference",
+    "box": [
+      1380,
+      520,
+      1408,
+      581
+    ],
+    "threshold": 132
+  },
+  "=": {
+    "source": "reference",
+    "box": [
+      1412,
+      520,
+      1440,
+      581
+    ],
+    "threshold": 132
+  },
+  "%": {
+    "source": "reference",
+    "box": [
+      1447,
+      520,
+      1480,
+      581
+    ],
+    "threshold": 132
+  },
+  "L": {
+    "source": "reference",
+    "box": [
+      797,
+      341,
+      819,
+      376
+    ],
+    "threshold": 105
+  },
+  "S": {
+    "source": "reference",
+    "box": [
+      840,
+      341,
+      863,
+      376
+    ],
+    "threshold": 105
+  },
+  "I": {
+    "source": "reference",
+    "box": [
+      918,
+      341,
+      931,
+      376
+    ],
+    "threshold": 105
+  },
+  "U": {
+    "source": "reference",
+    "box": [
+      1050,
+      341,
+      1073,
+      376
+    ],
+    "threshold": 105
+  },
+  "R": {
+    "source": "reference",
+    "box": [
+      1072,
+      341,
+      1095,
+      376
+    ],
+    "threshold": 105
+  },
+  "A": {
+    "source": "reference-homograph",
+    "letter": "А"
+  },
+  "B": {
+    "source": "reference-homograph",
+    "letter": "В"
+  },
+  "C": {
+    "source": "reference-homograph",
+    "letter": "С"
+  },
+  "E": {
+    "source": "reference-homograph",
+    "letter": "Е"
+  },
+  "H": {
+    "source": "reference-homograph",
+    "letter": "Н"
+  },
+  "K": {
+    "source": "reference-homograph",
+    "letter": "К"
+  },
+  "M": {
+    "source": "reference-homograph",
+    "letter": "М"
+  },
+  "O": {
+    "source": "reference-homograph",
+    "letter": "О"
+  },
+  "P": {
+    "source": "reference-homograph",
+    "letter": "Р"
+  },
+  "T": {
+    "source": "reference-homograph",
+    "letter": "Т"
+  },
+  "X": {
+    "source": "reference-homograph",
+    "letter": "Х"
+  },
+  "Y": {
+    "source": "reference-homograph",
+    "letter": "У"
+  },
+  "D": {
+    "source": "authored-matching-brush",
+    "reason": "not present in poster"
+  },
+  "F": {
+    "source": "authored-matching-brush",
+    "reason": "not present in poster"
+  },
+  "G": {
+    "source": "authored-matching-brush",
+    "reason": "not present in poster"
+  },
+  "J": {
+    "source": "authored-matching-brush",
+    "reason": "not present in poster"
+  },
+  "N": {
+    "source": "authored-matching-brush",
+    "reason": "not present in poster"
+  },
+  "Q": {
+    "source": "authored-matching-brush",
+    "reason": "not present in poster"
+  },
+  "V": {
+    "source": "authored-matching-brush",
+    "reason": "not present in poster"
+  },
+  "W": {
+    "source": "authored-matching-brush",
+    "reason": "not present in poster"
+  },
+  "Z": {
+    "source": "authored-matching-brush",
+    "reason": "not present in poster"
+  },
+  "-": {
+    "source": "reference-derived",
+    "letter": "−"
+  },
+  "–": {
+    "source": "reference-derived",
+    "letter": "−"
+  },
+  "—": {
+    "source": "reference-derived",
+    "letter": "−"
+  },
+  "'": {
+    "source": "reference-derived",
+    "letter": "."
+  },
+  "’": {
+    "source": "reference-derived",
+    "letter": "'"
+  },
+  "‘": {
+    "source": "reference-derived",
+    "letter": "'"
+  },
+  "“": {
+    "source": "reference-derived",
+    "letter": "'"
+  },
+  "”": {
+    "source": "reference-derived",
+    "letter": "'"
+  },
+  "/": {
+    "source": "authored-matching-brush"
+  },
+  "\\": {
+    "source": "authored-matching-brush"
+  },
+  "_": {
+    "source": "authored-matching-brush"
+  },
+  "[": {
+    "source": "authored-matching-brush"
+  },
+  "]": {
+    "source": "authored-matching-brush"
+  },
+  "#": {
+    "source": "authored-matching-brush"
+  },
+  "°": {
+    "source": "authored-matching-brush"
+  },
+  "а": {
+    "source": "reference-derived",
+    "letter": "А"
+  },
+  "б": {
+    "source": "reference-derived",
+    "letter": "Б"
+  },
+  "в": {
+    "source": "reference-derived",
+    "letter": "В"
+  },
+  "г": {
+    "source": "reference-derived",
+    "letter": "Г"
+  },
+  "д": {
+    "source": "reference-derived",
+    "letter": "Д"
+  },
+  "е": {
+    "source": "reference-derived",
+    "letter": "Е"
+  },
+  "ё": {
+    "source": "reference-derived",
+    "letter": "Ё"
+  },
+  "ж": {
+    "source": "reference-derived",
+    "letter": "Ж"
+  },
+  "з": {
+    "source": "reference-derived",
+    "letter": "З"
+  },
+  "и": {
+    "source": "reference-derived",
+    "letter": "И"
+  },
+  "й": {
+    "source": "reference-derived",
+    "letter": "Й"
+  },
+  "к": {
+    "source": "reference-derived",
+    "letter": "К"
+  },
+  "л": {
+    "source": "reference-derived",
+    "letter": "Л"
+  },
+  "м": {
+    "source": "reference-derived",
+    "letter": "М"
+  },
+  "н": {
+    "source": "reference-derived",
+    "letter": "Н"
+  },
+  "о": {
+    "source": "reference-derived",
+    "letter": "О"
+  },
+  "п": {
+    "source": "reference-derived",
+    "letter": "П"
+  },
+  "р": {
+    "source": "reference-derived",
+    "letter": "Р"
+  },
+  "с": {
+    "source": "reference-derived",
+    "letter": "С"
+  },
+  "т": {
+    "source": "reference-derived",
+    "letter": "Т"
+  },
+  "у": {
+    "source": "reference-derived",
+    "letter": "У"
+  },
+  "ф": {
+    "source": "reference-derived",
+    "letter": "Ф"
+  },
+  "х": {
+    "source": "reference-derived",
+    "letter": "Х"
+  },
+  "ц": {
+    "source": "reference-derived",
+    "letter": "Ц"
+  },
+  "ч": {
+    "source": "reference-derived",
+    "letter": "Ч"
+  },
+  "ш": {
+    "source": "reference-derived",
+    "letter": "Ш"
+  },
+  "щ": {
+    "source": "reference-derived",
+    "letter": "Щ"
+  },
+  "ъ": {
+    "source": "reference-derived",
+    "letter": "Ъ"
+  },
+  "ы": {
+    "source": "reference-derived",
+    "letter": "Ы"
+  },
+  "ь": {
+    "source": "reference-derived",
+    "letter": "Ь"
+  },
+  "э": {
+    "source": "reference-derived",
+    "letter": "Э"
+  },
+  "ю": {
+    "source": "reference-derived",
+    "letter": "Ю"
+  },
+  "я": {
+    "source": "reference-derived",
+    "letter": "Я"
+  },
+  "l": {
+    "source": "reference-derived",
+    "letter": "L"
+  },
+  "s": {
+    "source": "reference-derived",
+    "letter": "S"
+  },
+  "i": {
+    "source": "reference-derived",
+    "letter": "I"
+  },
+  "u": {
+    "source": "reference-derived",
+    "letter": "U"
+  },
+  "r": {
+    "source": "reference-derived",
+    "letter": "R"
+  },
+  "a": {
+    "source": "reference-derived",
+    "letter": "A"
+  },
+  "b": {
+    "source": "reference-derived",
+    "letter": "B"
+  },
+  "c": {
+    "source": "reference-derived",
+    "letter": "C"
+  },
+  "e": {
+    "source": "reference-derived",
+    "letter": "E"
+  },
+  "h": {
+    "source": "reference-derived",
+    "letter": "H"
+  },
+  "k": {
+    "source": "reference-derived",
+    "letter": "K"
+  },
+  "m": {
+    "source": "reference-derived",
+    "letter": "M"
+  },
+  "o": {
+    "source": "reference-derived",
+    "letter": "O"
+  },
+  "p": {
+    "source": "reference-derived",
+    "letter": "P"
+  },
+  "t": {
+    "source": "reference-derived",
+    "letter": "T"
+  },
+  "x": {
+    "source": "reference-derived",
+    "letter": "X"
+  },
+  "y": {
+    "source": "reference-derived",
+    "letter": "Y"
+  },
+  "d": {
+    "source": "reference-derived",
+    "letter": "D"
+  },
+  "f": {
+    "source": "reference-derived",
+    "letter": "F"
+  },
+  "g": {
+    "source": "reference-derived",
+    "letter": "G"
+  },
+  "j": {
+    "source": "reference-derived",
+    "letter": "J"
+  },
+  "n": {
+    "source": "reference-derived",
+    "letter": "N"
+  },
+  "q": {
+    "source": "reference-derived",
+    "letter": "Q"
+  },
+  "v": {
+    "source": "reference-derived",
+    "letter": "V"
+  },
+  "w": {
+    "source": "reference-derived",
+    "letter": "W"
+  },
+  "z": {
+    "source": "reference-derived",
+    "letter": "Z"
+  },
+  "·": {
+    "source": "reference-derived",
+    "letter": "."
+  },
+  "…": {
+    "source": "reference-derived",
+    "letter": "."
+  },
+  "\"": {
+    "source": "reference-derived"
+  }
+}
