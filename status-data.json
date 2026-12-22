@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-22T17:37:07.248701+00:00",
+  "updatedAt": "2026-12-22T17:43:37.279996+00:00",
   "release": {
     "version": "174.7",
     "label": "Фирменный стиль, лобби и мосты для всех героев (#152) · Cloudflare Pages",
     "commit": "51bcf2446b96df72ece18c9d2ba2289131900a2f"
   },
   "current": {
-    "title": "HERO STRATEGY",
-    "stage": "Контрпредметы и ролевые рекомендации · CI кандидата 174.8",
-    "progress": "Два контрпредмета работают; 7 unit, мобильные покупки и четыре парных 5×5 прошли, draft PR #153; публикация только после CI."
+    "title": "HERO STRATEGY + EXPERIMENTS-DEFAULT-ON",
+    "stage": "Classic 174.8 · объединённый CI",
+    "progress": "Контрпредметы и все работающие эксперименты включены в кандидат; воспроизведён и исправлен default-off, реальная 3D проверка прошла."
   },
   "estimate": null,
   "tasks": [
@@ -350,53 +350,60 @@
       "line": 167
     },
     {
-      "title": "FOX-SHELTER-JUMP",
+      "title": "EXPERIMENTS-DEFAULT-ON",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
-      "state": "done",
-      "progress": "Проверено и выполнено.",
+      "state": "active",
+      "progress": "Включены мосты и дуэли по умолчанию; реальный 3D удар и сохранение opt-out проверены. CI нового #153.",
       "line": 168
     },
     {
-      "title": "SAKURA-BRAND-TYPOGRAPHY",
+      "title": "FOX-SHELTER-JUMP",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "done",
       "progress": "Проверено и выполнено.",
       "line": 169
     },
     {
-      "title": "LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции",
+      "title": "SAKURA-BRAND-TYPOGRAPHY",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
-      "state": "waiting",
-      "progress": "",
-      "line": 171
+      "state": "done",
+      "progress": "Проверено и выполнено.",
+      "line": 170
     },
     {
-      "title": "SMART REPLAY → после устойчивого журнала событий AUTO QA",
+      "title": "LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
       "line": 172
     },
     {
+      "title": "SMART REPLAY → после устойчивого журнала событий AUTO QA",
+      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
+      "state": "waiting",
+      "progress": "",
+      "line": 173
+    },
+    {
       "title": "FINAL04-INTEGRATION",
       "group": "Интеграция готового комплекта Codex · Classic",
       "state": "waiting",
       "progress": "",
-      "line": 178
+      "line": 179
     },
     {
       "title": "OFFICIAL GAMEPLAY TEASER 001",
       "group": "Срочное рекламное видео · Patreon",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 182
+      "line": 183
     },
     {
       "title": "DAY & NIGHT SHOWCASE 001",
       "group": "Срочное рекламное видео · Patreon",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 184
+      "line": 185
     }
   ],
   "history": [
@@ -432,6 +439,7 @@
     "20 декабря · Classic 172.2: навигация и сенсорная камера."
   ],
   "tests": [
+    "174.8 default-on: 2 unit, реальный Ниндзя на мосту №3 при 5:40, урон 400→353, 10 ригов; две полные партии 619/844 с, нет выборочных нарушений.",
     "174.8 candidate: 7 unit; фактические покупки и контрэффекты; 4 парных матча (8 полных), среднее 1007→840 с; 3 исходные покупки и контрвкладка на мобильных размерах. CI #153 ещё не опубликован.",
     "DAY & NIGHT SHOWCASE 001: 420 нативных игровых кадров, 5 камер × 4 фазы, 0 ошибок. H.264 1920×1080, 450 кадров/24 fps, 18,750 с, английский финал.",
     "Classic 174.7: CI 6/6, точные пять публичных файлов, четыре размера меню, один canvas; 20/20 доступность кнопки и десять реальных касаний/урона/отмен.",
@@ -502,7 +510,7 @@
     "Онлайн пока только концепция."
   ],
   "sources": {
-    "queueBlob": "400f8c87bcb51a880d46f277c4ee5b0ebca0a1c0",
-    "progressBlob": "202d282c667e1fb450426aec9923d229bd05a4f1"
+    "queueBlob": "58559d32d3c5a780a01155a7a3bac70e52178155",
+    "progressBlob": "257967699bb34c52a19ba0ba49b56e73b7e106b5"
   }
 }

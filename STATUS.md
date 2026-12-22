@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 174.7 · Фирменный стиль, лобби и мосты для всех героев (#152) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 19:37 (Израиль)
+**Обновлено:** 22.12.2026, 19:43 (Израиль)
 
-**Очередь:** 67,3% закрытых пунктов · 37 готово / 1 в работе / 17 ждут. Это не оценка готовности всей игры.
+**Очередь:** 66,1% закрытых пунктов · 37 готово / 2 в работе / 17 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** HERO STRATEGY · Контрпредметы и ролевые рекомендации · CI кандидата 174.8 Два контрпредмета работают; 7 unit, мобильные покупки и четыре парных 5×5 прошли, draft PR #153; публикация только после CI.
+**Сейчас:** HERO STRATEGY + EXPERIMENTS-DEFAULT-ON · Classic 174.8 · объединённый CI Контрпредметы и все работающие эксперименты включены в кандидат; воспроизведён и исправлен default-off, реальная 3D проверка прошла.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -62,13 +62,14 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-HAZE-SHADOW](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L165) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-CONTEXT-ATTACK](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L166) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-ALL-HEROES](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L167) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [FOX-SHELTER-JUMP](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L168) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SAKURA-BRAND-TYPOGRAPHY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L169) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L171) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L172) — ожидает
-- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L178) — ожидает
-- Срочное рекламное видео · Patreon · [OFFICIAL GAMEPLAY TEASER 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L182) — готово · Проверено и выполнено.
-- Срочное рекламное видео · Patreon · [DAY & NIGHT SHOWCASE 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L184) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [EXPERIMENTS-DEFAULT-ON](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L168) — в работе · Включены мосты и дуэли по умолчанию; реальный 3D удар и сохранение opt-out проверены. CI нового #153.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [FOX-SHELTER-JUMP](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L169) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SAKURA-BRAND-TYPOGRAPHY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L170) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L172) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L173) — ожидает
+- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L179) — ожидает
+- Срочное рекламное видео · Patreon · [OFFICIAL GAMEPLAY TEASER 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L183) — готово · Проверено и выполнено.
+- Срочное рекламное видео · Patreon · [DAY & NIGHT SHOWCASE 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L185) — готово · Проверено и выполнено.
 
 ## История обновлений
 
@@ -105,6 +106,7 @@
 
 ## Проверки
 
+- 174.8 default-on: 2 unit, реальный Ниндзя на мосту №3 при 5:40, урон 400→353, 10 ригов; две полные партии 619/844 с, нет выборочных нарушений.
 - 174.8 candidate: 7 unit; фактические покупки и контрэффекты; 4 парных матча (8 полных), среднее 1007→840 с; 3 исходные покупки и контрвкладка на мобильных размерах. CI #153 ещё не опубликован.
 - DAY & NIGHT SHOWCASE 001: 420 нативных игровых кадров, 5 камер × 4 фазы, 0 ошибок. H.264 1920×1080, 450 кадров/24 fps, 18,750 с, английский финал.
 - Classic 174.7: CI 6/6, точные пять публичных файлов, четыре размера меню, один canvas; 20/20 доступность кнопки и десять реальных касаний/урона/отмен.
