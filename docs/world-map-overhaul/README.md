@@ -1,0 +1,12 @@
+# Sakura Garden · World Map Overhaul · Classic 174.0 candidate
+
+Only the first Classic map is changed. No art asset purchase, new map, hero/pet model, or Evolution change.
+
+- **Shoreline:** 11 matching actual camera views; land/water intersections 138/1358 → 0/21710 actual triangle samples. Dense validation 0/81418 per terrain LOD. Water is a continuous ribbon; bridge decks and collision policy are unchanged.
+- **Camps:** Lord, Guardian and two Plasma Beast sites moved inland. Six Scarab, Energy Golem and Ore Beetle sites moved away from cross trails symmetrically. All 12 camps visually inspected and alive, minimum 82.53 to trail center and 240 to main lane.
+- **Geometry:** all 18 tower facing angles point along their own attack lane. Existing 62 rocks, 44 bushes, 54 lamps, base plazas and model library preserved. Large decorative bodies audited using the actual lower transformed vertices of the 3D meshes. 14 narrowly scoped colliders for 8 gate pillars, 4 large base trees and 2 stone statues; all 1366 sampled lower vertices are blocked to an 18-radius hero, all four gate corridors remain walkable and were traversed. Bamboo, small garden foliage and canopy remain deliberately non-solid.
+- **Navigation and integration:** 22/22 final actual paired routes reached, zero illegal locations, maximum paired travel difference 0.166 s. Full 5×5 seed 244 ended naturally: baseline 1049.05 s, final 871.1 s, different winners; no out-of-bounds or illegal-ground events, no recorded pair overlap. One paired seed does not establish statistical balance.
+- **Rendering:** real 844×390 Medium Chrome/SwiftShader, two bases, case-matched center/shore views, 4 warm-up and 12 measured draws per view. Mean draw calls unchanged in 4/5 views, center 90.5→95.5. Static scenery instances 1600→1607. Median draw submission is noisy (7–14ms, varies by view); no physical-device FPS claim. The targeted collision addition does not change the native 3D rendering path. See `prop-performance-audit.json`.
+- The two schematic map images are generated from actual static navigation radii, roads, river and travel traces; they are not concept art. Full 3D overview, matching actual views of both bases and center, terrain and camp comparisons are attached. `final-layout-validation.json` records the source before final version/cache-only update, 26 actual passage tests and full match outcome.
+- The final candidate uses coordinated `sakura-world1` cache keys. Publication requires visual acceptance and passing CI. Cloudflare Pages only; Render untouched.
+

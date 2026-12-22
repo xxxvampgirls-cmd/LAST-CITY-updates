@@ -1,0 +1,21 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const ctx=vm.createContext({});
+vm.runInContext(fs.readFileSync(path.join(root,'arena/classic-river.js'),'utf8'),ctx);
+vm.runInContext(fs.readFileSync(path.join(root,'arena/classic-layout.js'),'utf8'),ctx);
+const actual=JSON.parse(fs.readFileSync(path.join(root,'docs/world-map-overhaul/final-layout-validation.json'),'utf8')).map;
+test('Sakura hard scenery uses two small gate-post colliders, not a closed doorway',()=>{
+  ctx.w={index:0,size:3000,paths:actual.paths,cross:actual.cross,rocks:actual.obstacles.filter(z=>z.zone),bosses:actual.bosses};
+  vm.runInContext('w.river=riverLayout(w);',ctx);
+  const props=vm.runInContext('sakuraHardProps(w)',ctx);
+  assert.equal(props.filter(z=>z.kind==='pillar').length,8);
+  assert.equal(props.filter(z=>z.kind==='trunk').length,4);
+  assert.equal(props.filter(z=>z.kind==='statue').length,2);
+  for(const z of props)assert.ok(props.some(q=>q.kind===z.kind&&Math.hypot(z.x+q.x-3000,z.y+q.y-3000)<1e-6&&q.r===z.r));
+  const gate={x:49,y:2784};
+  const posts=props.filter(z=>z.kind==='pillar'&&Math.hypot(z.x-gate.x,z.y-gate.y)<40);
+  assert.equal(posts.length,2);
+  assert.ok(posts.every(z=>Math.abs(Math.hypot(z.x-gate.x,z.y-gate.y)-25.426)<.02&&z.r<=5));
+  assert.ok(posts.every(z=>Math.hypot(z.x-gate.x,z.y-gate.y)>z.r+18),'18-radius hero fits between pillars');
+  assert.deepEqual(Array.from(vm.runInContext('sakuraHardProps({...w,index:1})',ctx)),[]);
+});

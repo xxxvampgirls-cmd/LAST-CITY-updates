@@ -1,11 +1,11 @@
 import {DRONE_CANOPY_ASSETS,chooseDroneFocus,chooseDroneCanopy} from './classic-drone-canopy.mjs?v=1';
 import {energyQuarryOn,energyQuarryAnchors} from './classic-energy-quarry.mjs?v=1';
-import {livingCampEntrance} from './classic-living-camps.mjs?v=reactor1-quarry1';
+import {livingCampEntrance} from './classic-living-camps.mjs?v=sakura-world1';
 import {reactorOn,reactorAnchors} from './classic-plasma-reactor.mjs?v=1';
 import {foundryOn,foundryAnchors} from './classic-cyberwolf-foundry.mjs?v=1';
 import {scarabRuinsOn,scarabRuinAnchors} from './classic-scarab-ruins.mjs?v=1';
 import { battlegroundBridge } from './classic-battleground.mjs?v=1';
-import { makeValley, paintValley, shorelineRiverGeometry } from './classic-terrain.mjs?v=sakura-silhouette-river3';
+import { makeValley, paintValley, shorelineRiverGeometry } from './classic-terrain.mjs?v=sakura-world1';
 
 // Only existing Classic asset paths. Reuse the original vertex pigments and static geometry.
 const KIT={
