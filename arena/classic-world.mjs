@@ -5,7 +5,7 @@ import {reactorOn,reactorAnchors} from './classic-plasma-reactor.mjs?v=1';
 import {foundryOn,foundryAnchors} from './classic-cyberwolf-foundry.mjs?v=1';
 import {scarabRuinsOn,scarabRuinAnchors} from './classic-scarab-ruins.mjs?v=1';
 import { battlegroundBridge } from './classic-battleground.mjs?v=1';
-import { makeValley, paintValley } from './classic-terrain.mjs?v=sakura-battleground1';
+import { makeValley, paintValley } from './classic-terrain.mjs?v=sakura-premium1';
 
 // Only existing Classic asset paths. Reuse the original vertex pigments and static geometry.
 const KIT={
@@ -69,6 +69,17 @@ function layoutWorld(w,valley,library,settings) {
           mirror('crag',along+19,deep+3,12,13,-.55*j);
         }
       }
+    }
+    // Perimeter planting only on unplayable shoulders: every new footprint
+    // stays outside Classic's x/y>20 movement limits. Same original GLB batches.
+    if(w.index===0&&art?.coverage(team?S-165:165,team?165:S-165)>.7){
+      for(const d of [108,226]){
+        mirror('lantern',8,d,6,23);mirror('lantern',d,8,6,23);
+        mirror('flower',9,d+13,6,8);mirror('flower',d+13,9,6,8);
+      }
+      mirror(team?'maple':'sakura',-24,196,22,52,0,{base:-3});
+      mirror(team?'maple':'sakura',196,-24,22,52,Math.PI/2,{base:-3});
+      mirror('crag',6,166,7,11);mirror('crag',166,6,7,11);
     }
     if(w.rocks.some(o=>o.zone)){
       for(const k of [0,1]){

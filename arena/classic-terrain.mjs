@@ -1,4 +1,5 @@
 import {buildBattleground, underpaintBattleground, stoneVerge} from "./classic-battleground.mjs?v=1";
+import {paintPremiumTrails,paintPremiumLanes,paintPremiumPlazas} from "./classic-premium-terrain.mjs?v=1";
 
 // The map is described in simulation XY. Babylon uses XZ and a positive Y elevation.
 const TAU = Math.PI*2, clamp = t=>Math.max(0,Math.min(1,t));
@@ -211,13 +212,16 @@ export function paintValley(w,valley,layout,resolution){
       g.restore();
     }
   }
-  for(const ps of w.cross) {
+  const premium=w.index===0&&!!valley.battleground;
+  if(premium)paintPremiumTrails(g,w,valley.battleground);
+  else for(const ps of w.cross) {
     line(g,ps,53,'#56674752');line(g,ps,44,'#cab17a85');line(g,ps,26,'#d9bf8b69');
     g.setLineDash([5,11]);line(g,ps,3,'#f4dba455');g.setLineDash([]);
   }
   const river=Array.from({length:181},(_,i)=>valley.stream(S*i/180));
   for(const [d,col] of [[130,'#365f5d39'],[108,'#2c545859'],[91,'#d8bb7eaf'],[82,'#96bc99'],[74,'#518e87'],[62,'#276d73'],[42,'#185069']])line(g,river,d,col);
-  for(const ps of w.paths){
+  if(premium)paintPremiumLanes(g,w,valley.battleground);
+  else for(const ps of w.paths){
     stoneVerge(g,ps,valley.battleground,random(943+ps.length));
     for(const [width,col] of [[134,'#77895055'],[126,'#c7ab7659'],[116,'#646f61'],[110,'#9d9984'],[98,'#7f8579']])line(g,ps,width,col);
     flagstones(g,ps,rand,valley.battleground);
@@ -227,6 +231,7 @@ export function paintValley(w,valley,layout,resolution){
       g.strokeStyle='#928d76';g.lineWidth=2;g.strokeRect(-15,-15,30,30);g.restore();
     }
   }
+  if(premium)paintPremiumPlazas(g,w,valley.battleground);
   // Distinct recessed ambush areas and lantern light spill are baked into the diffuse atlas.
   for(const b of w.bush) {
     halo(g,b.x,b.y,b.r*1.29,b.r*1.22,'#22453edb');
