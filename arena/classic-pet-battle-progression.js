@@ -123,8 +123,16 @@
   if(kit.stun)target.petStunUntil=Math.max(target.petStunUntil||0,time+kit.stun);
   if(kit.frost)target.petFrostUntil=Math.max(target.petFrostUntil||0,time+kit.frost);
  }
+ // Existing level-7 support kits need context, not a mandatory enemy target.
+ function botSupportIntent(kit,owner,c={}){
+  if(!kit||!owner||!c.safe)return false;
+  if(c.duel)return !!(c.active&&c.fight); // preserve the existing duel behavior
+  if(kit.support==='loot')return !!(c.active&&!c.fight&&c.legalLoot);
+  if(kit.support==='heal')return owner.max>0&&owner.max-owner.hp>=45&&(owner.hp<=owner.max*.70||c.active&&c.fight);
+  return !!(c.active&&c.fight);
+ }
  const lootPace=(owner,pet,time)=>scoutActive(owner,pet)&&owner.petBattleLevel===7&&
-  pet.state==='loot'&&pet.coinGoal&&pet.lootRushUntil>time?1.32:1;
- return Object.freeze({pounce,lootPace,level,award,slow,speed,guard,scan,sees,flames,flameDamage,profile,special,status});
+  (pet.state==='loot'||pet.state==='follow'&&pet.ownerId===owner.team*5+owner.i)&&pet.coinGoal&&!pet.coinGoal.claimed&&pet.lootRushUntil>time?1.32:1;
+ return Object.freeze({pounce,lootPace,botSupportIntent,level,award,slow,speed,guard,scan,sees,flames,flameDamage,profile,special,status});
 });
 

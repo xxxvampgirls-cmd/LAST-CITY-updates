@@ -30,6 +30,7 @@ on:
       - 'tests/classic-siege-defense*'
       - 'tests/classic-siege-escort*'
       - 'tests/classic-fox-caution-browser.cjs'
+      - 'tests/classic-bot-pet-support*'
       - 'tests/classic-fox-audio*'
       - 'tests/classic-neutral-foley*'
       - 'tests/classic-footsteps*'
@@ -137,6 +138,8 @@ jobs:
         run: |
           node --test tests/classic-fox-party.cjs tests/classic-fox-pose.cjs tests/classic-plasma-reactor.mjs
           node tests/classic-fox-caution-browser.cjs
+          node --test tests/classic-bot-pet-support.test.cjs
+          node tests/classic-bot-pet-support-browser.cjs
           node tests/classic-bot-dodge-browser.cjs
           node --test tests/classic-siege-defense.cjs
           node tests/classic-siege-defense-browser.cjs
