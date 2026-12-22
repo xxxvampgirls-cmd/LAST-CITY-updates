@@ -456,6 +456,7 @@ const tacticPressure=[null,null],tacticPressureAt=[0,0],tacticPush=[null,null],t
 try{const n=localStorage.getItem('classic-tactics-level');if(n!==null&&/^[0-4]$/.test(n))tacticLevel=+n;}catch{}
 const tacticsEnabled=()=>mode==='classic'&&idx===0;
 const battlefieldCampEnabled=()=>mode==='classic'&&idx===0;
+const CAMP_MOTION_PROFILES=Object.freeze({'Энергоголем':Object.freeze({radius:30,reach:50,run:60,return:48,walk:14,patrol:22,wait:5,turn:3}),'Рудный жук':Object.freeze({radius:22,reach:42,run:90,return:72,walk:24,patrol:38,wait:3,turn:6})});
 const tacticNames={rally:'Собраться',retreat:'Отступаем',lord:'На Лорда',defend:'Защищаем башню',attack:'Атакуем'};
 function sampleTeamOrder(){
  if(!teamOrders||!tacticsEnabled()||time<tacticsSampleAt)return;
@@ -1447,14 +1448,57 @@ for(const z of camps.concat(bosses)){
  if(!alive(z)){z.fallen??=time;continue}
  z.fallen=undefined;
  const boss=z.kind!=='camp',foleyId=window.ClassicNeutralFoley?.species(z);
- z.home??={x:z.x,y:z.y};const territory=boss?143:105,ranged=z.type==='red',reach=boss?82:ranged?90:38;
- const move=(goal,speed)=>{const d=D(z,goal);if(d<1)return false;const k=Math.min(1,dt*speed/d),p={x:z.x+(goal.x-z.x)*k,y:z.y+(goal.y-z.y)*k};if(D(z.home,p)>territory||!free(p.x,p.y,12))return false;const priorTravel=z.travel||0;z.travel=priorTravel+Math.hypot(p.x-z.x,p.y-z.y);const stride=boss?38:27;z.angle=Math.atan2(p.y-z.y,p.x-z.x);z.x=p.x;z.y=p.y;if(foleyId&&Math.floor(priorTravel/stride)!==Math.floor(z.travel/stride))neutralFoley?.play(foleyId,'step',z);return true};
+ z.home??={x:z.x,y:z.y};
+ // Only the two remaining generic camps get tailored movement on Sakura.
+ // Their damage, respawn, animation names and terrain are preserved.
+ const campMotion=battlefieldCampEnabled()&&z.kind==='camp'?CAMP_MOTION_PROFILES[z.name]||null:null;
+ const territory=boss?143:105,ranged=z.type==='red',reach=campMotion?.reach??(boss?82:ranged?90:38);
+ const turnTo=angle=>{
+   if(!campMotion||!Number.isFinite(z.angle)){z.angle=angle;return true;}
+   const diff=Math.atan2(Math.sin(angle-z.angle),Math.cos(angle-z.angle));
+   z.angle+=clamp(diff,-dt*campMotion.turn,dt*campMotion.turn);
+   return Math.abs(diff)<.25;
+ };
+ const move=(goal,speed)=>{
+   const d=D(z,goal);if(d<1)return false;
+   if(!campMotion){
+     const k=Math.min(1,dt*speed/d),p={x:z.x+(goal.x-z.x)*k,y:z.y+(goal.y-z.y)*k};
+     if(D(z.home,p)>territory||!free(p.x,p.y,12))return false;
+     const priorTravel=z.travel||0;z.travel=priorTravel+Math.hypot(p.x-z.x,p.y-z.y);const stride=boss?38:27;
+     z.angle=Math.atan2(p.y-z.y,p.x-z.x);z.x=p.x;z.y=p.y;
+     if(foleyId&&Math.floor(priorTravel/stride)!==Math.floor(z.travel/stride))neutralFoley?.play(foleyId,'step',z);
+     return true;
+   }
+   const step=Math.min(d,dt*speed),angle=Math.atan2(goal.y-z.y,goal.x-z.x);
+   const at=a=>({x:z.x+Math.cos(a)*step,y:z.y+Math.sin(a)*step});
+   const legal=p=>D(z.home,p)<=territory&&free(p.x,p.y,12)&&(!campMotion||
+     heroes.every(h=>!alive(h)||outsideBody(z,p.x,p.y,h,campMotion.radius+heroRadius(h),true)));
+   let p=at(angle);
+   if(!legal(p)){
+    if(!campMotion)return false;
+    // Persistent local side preference prevents alternating left/right each tick.
+    const side=z.campAvoidSide??(z.owner?1:-1);
+    p=null;
+    for(const sign of [side,-side]){
+     for(const bend of [Math.PI/3,Math.PI/2,Math.PI*2/3]){
+      const next=at(angle+sign*bend);
+      if(legal(next)){p=next;z.campAvoidSide=sign;break;}
+     }
+     if(p)break;
+    }
+    if(!p)return false;
+   }else if(campMotion)z.campAvoidSide=null;
+   const travel=Math.hypot(p.x-z.x,p.y-z.y),priorTravel=z.travel||0;z.travel=priorTravel+travel;
+   const stride=boss?38:27;turnTo(Math.atan2(p.y-z.y,p.x-z.x));z.x=p.x;z.y=p.y;
+   if(foleyId&&Math.floor(priorTravel/stride)!==Math.floor(z.travel/stride))neutralFoley?.play(foleyId,'step',z);
+   return true;
+ };
  if(!alive(z.attacker)||D(z.home,z.attacker)>territory){z.attacker=null;z.agg=0;}
  if(!z.attacker&&!z.returning)z.attacker=heroes.filter(h=>alive(h)&&D(z.home,h)<territory&&lineClear(z,h)).sort((a,b)=>D(z,a)-D(z,b))[0]||null;
  const q=z.attacker;z.monsterAction='Idle';
- if(q&&alive(q)&&D(z.home,q)<=territory){z.patrol=null;z.returning=true;z.agg=time+1;z.angle=Math.atan2(q.y-z.y,q.x-z.x);if(D(z,q)>reach){if(!z.warning&&move(q,boss?42:ranged?42:85))z.monsterAction='Run';}else{if(!boss)attack(z,q,ranged?18:z.type==='blue'?22:14);z.monsterAction='Attack';}}
+ if(q&&alive(q)&&D(z.home,q)<=territory){z.patrol=null;z.returning=true;z.agg=time+1;if(!campMotion)z.angle=Math.atan2(q.y-z.y,q.x-z.x);if(D(z,q)>reach){if(!z.warning&&move(q,campMotion?.run??(boss?42:ranged?42:85)))z.monsterAction='Run';}else if(turnTo(Math.atan2(q.y-z.y,q.x-z.x))){if(!boss)attack(z,q,ranged?18:z.type==='blue'?22:14);z.monsterAction='Attack';}}
  else if(z.returning&&D(z,z.home)>3){
-  if(move(z.home,65))z.monsterAction='Walk';
+  if(move(z.home,campMotion?.return??65))z.monsterAction='Walk';
   else z.returning=false;
  }else{
   z.returning=false;z.agg=0;
@@ -1462,12 +1506,12 @@ for(const z of camps.concat(bosses)){
   if(!z.patrol&&time>=(z.nextPatrol||0)){
    const a=(z.home.x+z.home.y)*.11+(z.rounds||0)*2.4;
    z.rounds=(z.rounds||0)+1;
-   const p={x:z.home.x+Math.cos(a)*32,y:z.home.y+Math.sin(a)*32};
+   const p={x:z.home.x+Math.cos(a)*(campMotion?.patrol??32),y:z.home.y+Math.sin(a)*(campMotion?.patrol??32)};
    if(free(p.x,p.y,12)&&lineClear(z.home,p)&&lineClear(z,p))z.patrol=p;
-   z.nextPatrol=time+4;
+   z.nextPatrol=time+(campMotion?.wait??4);
   }
   if(z.patrol){
-   if(D(z,z.patrol)>2&&move(z.patrol,18))z.monsterAction='Walk';
+   if(D(z,z.patrol)>2&&move(z.patrol,campMotion?.walk??18))z.monsterAction='Walk';
    else{z.patrol=null;z.returning=true;z.nextPatrol=time+5}
   }
  }
