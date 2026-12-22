@@ -1,0 +1,10 @@
+SETUP {"hero":"Ниндзя","species":"fox","cover":{"x":170,"y":2070,"r":49,"zone":"cover"},"outside":{"x":236,"y":2070},"fox":"fox-1"}
+WAIT {"time":90.11666666666666,"phase":"wait","x":236,"y":2070,"lift":0,"alpha":1,"inside":false,"ownerHidden":true,"rig":{"dist":0,"alpha":[1,1]},"clip":"idle_alt"}
+FLIGHT {"time":90.44999999999997,"phase":"jump","x":227.82731506713725,"y":2069.9120780868293,"lift":6.253744643216069,"alpha":1,"inside":false,"ownerHidden":true,"rig":{"dist":0,"alpha":[1,1]},"clip":"jump"}
+LAND {"time":90.94999999999995,"phase":"hidden","x":197.997015062186,"y":2069.5911631037566,"lift":0,"alpha":0.45,"inside":true,"ownerHidden":true,"rig":{"dist":0,"alpha":[0.45,0.45]},"clip":"sit"}
+REVEAL {"time":91.01666666666661,"phase":null,"x":196.20671312136645,"y":2077.3504558680115,"lift":0,"alpha":1,"inside":true,"ownerHidden":false,"rig":{"dist":0,"alpha":[1,1]},"clip":"run"}
+SUMMON WAIT {"time":91.19999999999993,"phase":"wait","x":236,"y":2070,"lift":0,"alpha":1,"inside":false,"ownerHidden":true,"rig":{"dist":0,"alpha":[1,1]},"clip":"idle_alt"}
+SUMMON JUMP {"time":91.44999999999992,"phase":"jump","x":229.87048630035292,"y":2069.934058565122,"lift":4.853019625310558,"alpha":1,"inside":false,"ownerHidden":true,"rig":{"dist":0,"alpha":[1,1]},"clip":"jump"}
+SUMMON LAND {"time":92.03333333333322,"phase":"hidden","x":197.997015062186,"y":2069.5911631037566,"lift":0,"alpha":0.45,"inside":true,"ownerHidden":true,"rig":{"dist":0,"alpha":[0.45,0.45]},"clip":"sit"}
+OUT {"time":92.11666666666655,"phase":null,"x":197.997015062186,"y":2069.5911631037566,"lift":0,"alpha":1,"inside":true,"ownerHidden":false,"rig":{"dist":0,"alpha":[1,1]},"clip":"idle_alt"}
+errors []

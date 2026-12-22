@@ -1,6 +1,6 @@
 import { loadCompanionRig } from './classic-companion-rig.mjs?v=raccoon1';
 import { foxVariantIndex } from './classic-fox-variants.mjs?v=1';
-import { loadAnimatedFox, makeFoxPrototype } from './fox-prototype.mjs?v=fox-shapes-2';
+import { loadAnimatedFox, makeFoxPrototype } from './fox-prototype.mjs?v=fox-shelter1';
 
 const POSE_BASE={sit:'sit',lie:'sleep',sleep:'sleep',sniff:'eat',alert:'assist',crouch:'assist',reunion:'jump',victory:'jump'};
 const PREVIEW_CLIP={walk:'walk',trot:'walk',run:'run',wander:'walk',...POSE_BASE};
@@ -102,7 +102,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
       if (fresh) {slot.phase=0;slot.nextPose=0;slot.previewClip=null;slot.offsetY=0;}
       const p=slot.input;
       slot.rig.setVariant?.(foxVariantIndex(pet.id,pet.variant));
-      p.x=pet.x;p.y=pet.y;p.angle=pet.angle||0;p.scale=pet.scale||1;
+      p.x=pet.x;p.y=pet.y;p.angle=pet.angle||0;p.scale=pet.scale||1;p.shelterAlpha=pet.shelterAlpha??1;p.shelterLift=pet.shelterLift||0;
       const poseAPI=globalThis.ClassicFoxPose,preview=poseAPI?.poses.includes(pet.testClip)?pet.testClip:null;
       const social=!preview&&pet.social,activePose=preview||social?.pose||pet.pose;
       if(social){const delta=social.angle-p.angle;

@@ -1,5 +1,7 @@
 import { bindFoxVariants } from './classic-fox-variants.mjs?v=2';
 import {bindFeet} from './classic-feet.mjs?v=172';
+// Mesh visibility is instance-local: restore original values when leaving cover.
+function shelterVisual(root){let saved=null;return alpha=>{if(alpha<1){saved??=root.getChildMeshes().map(m=>[m,m.visibility]);for(const [m,v] of saved)m.visibility=v*alpha}else if(saved){for(const [m,v] of saved)m.visibility=v;saved=null}}}
 // Original animated fox prototype; native Babylon geometry, no borrowed character asset.
 export function makeFoxPrototype(B,scene){
  const root=new B.TransformNode('kitsune',scene),parts=[],legs=[],tails=[];
@@ -13,8 +15,8 @@ export function makeFoxPrototype(B,scene){
  for(let f of [-1,1]){let leg=new B.TransformNode('leg',scene);leg.parent=root;leg.position.set(f===1?5:-6,8,s*3.15);tube('leg shape',[[0,0,0],[f===1?-.3:-1.7,-3,0],[.8,-6,0]],[1.8,1.25,.95],white,leg);ell('paw',1,-6,0,1.9,1.3,1.25,dark,leg);legs.push({leg,phase:s*f*Math.PI*.5})}}
  let collar=B.MeshBuilder.CreateTorus('collar',{diameter:7.4,thickness:.8,tessellation:24},scene);collar.parent=root;collar.rotation.z=Math.PI/2;collar.position.set(6.5,12.2,0);collar.material=red;parts.push(collar);ell('bell',6.8,7.6,0,1.6,1.6,1.6,gold);
  for(let i=-1;i<=1;i++){let t=new B.TransformNode('tail',scene);t.parent=root;t.position.set(-8,11,i*1.4);let z=i*7;let p=[[0,0,0],[-4,2,z*.23],[-9,6,z*.62],[-13,11,z],[-13,15,z*1.16],[-11,17,z*1.22]];tube('tail fur',p,[1.7,3.1,4,3.7,2.3,.07],white,t);tube('tail tip',[p[3],p[4],p[5]],[3.73,2.33,.08],red,t);tails.push({t,i})}
- root.setEnabled(false);
- return {root,update(p,t){root.setEnabled(true);root.position.set(p.x,p.walk?Math.abs(Math.sin(p.gait||0))*.9:0,p.y);root.rotation.y=-(p.angle||0);let k=p.scale||1;root.scaling.setAll(k);for(let a of legs)a.leg.rotation.z=p.walk?Math.sin((p.gait||0)+a.phase)*.56:.025*Math.sin(t*2+a.phase);for(let a of tails){a.t.rotation.y=Math.sin(t*3+a.i*.85)*.16;a.t.rotation.z=Math.sin(t*2.4+a.i*.5)*.09}},hide(){root.setEnabled(false)},dispose(){root.dispose(false,true)}}
+ root.setEnabled(false);const cover=shelterVisual(root);
+ return {root,update(p,t){root.setEnabled(true);root.position.set(p.x,(p.walk?Math.abs(Math.sin(p.gait||0))*.9:0)+(p.shelterLift||0),p.y);cover(p.shelterAlpha??1);root.rotation.y=-(p.angle||0);let k=p.scale||1;root.scaling.setAll(k);for(let a of legs)a.leg.rotation.z=p.walk?Math.sin((p.gait||0)+a.phase)*.56:.025*Math.sin(t*2+a.phase);for(let a of tails){a.t.rotation.y=Math.sin(t*3+a.i*.85)*.16;a.t.rotation.z=Math.sin(t*2.4+a.i*.5)*.09}},hide(){cover(1);root.setEnabled(false)},dispose(){root.dispose(false,true)}}
 }
 
 // Exact DEFLATE member GLB/animal_fox.glb from the shipped CC0 ZIP.
@@ -86,11 +88,11 @@ export async function loadAnimatedFox(B,scene,{lod1=false}={}){
  const clips=new Map(groups.map(g=>[g.name.toLowerCase(),g]));
  const contact=bindFeet(B,scene,root,a.skeletons[0],'fox');
  const blendNodes=Array.from(poseTargets.values(),target=>({target,quaternion:new B.Quaternion(),position:new B.Vector3()}));
- let changed=0,prev,yaw,lastX,lastY,gait=0,transition=false;
+ let changed=0,prev,yaw,lastX,lastY,gait=0,transition=false;const cover=shelterVisual(root);
  return {root,clips,setVariant,get action(){return active?.name},update(p,t,height){
    clearPose();
    const dt=Math.max(0,Math.min(.12,t-(prev??t)));prev=t;
-   root.setEnabled(true);root.position.set(p.x,0,p.y);
+   root.setEnabled(true);root.position.set(p.x,p.shelterLift||0,p.y);cover(p.shelterAlpha??1);
    const angle=Math.PI/2-(p.angle||0);yaw??=angle;
    yaw+=Math.atan2(Math.sin(angle-yaw),Math.cos(angle-yaw))*(1-Math.exp(-dt*15));
    root.rotation.y=yaw;root.scaling.setAll(base*(p.scale||1));
@@ -124,5 +126,5 @@ export async function loadAnimatedFox(B,scene,{lod1=false}={}){
    }else transition=false;
    extraPose(p.extraPose,key!=='idle'&&key!=='idle_alt');
 
- },hide(){clearPose();root.setEnabled(false);active?.stop();active=null;transition=false;prev=yaw=lastX=lastY=undefined;gait=0},dispose(){a.dispose();root.dispose()}};
+ },hide(){clearPose();cover(1);root.setEnabled(false);active?.stop();active=null;transition=false;prev=yaw=lastX=lastY=undefined;gait=0},dispose(){a.dispose();root.dispose()}};
 }

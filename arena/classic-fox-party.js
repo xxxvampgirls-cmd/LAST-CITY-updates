@@ -23,7 +23,7 @@
   const REST=new Set(['sit','lie','sleep','groom','scratch','yawn','stretch','play-bow','ear-twitch']);
   function mix(n){n=Math.imul((n^(n>>>16))>>>0,0x45d9f3b);n=Math.imul((n^(n>>>16))>>>0,0x45d9f3b);return ((n^(n>>>16))>>>0)/4294967296}
   function idNumber(id){if(Number.isFinite(id))return id|0;let a=0;for(const c of String(id))a=Math.imul(a,31)+c.charCodeAt(0)|0;return a}
-  function create({walkable=()=>true,route,home,canStep,detour,seed=741}={}){
+  function create({walkable=()=>true,route,home,canStep,detour,shelter,seed=741}={}){
     const foxes=[],byId=new Map(),social=getSocial()?.create({clear,seed});
     let now=0,budget=0;
     function legal(p,h){return point(p)&&walkable(p.x,p.y,h)}
@@ -181,6 +181,7 @@
         if(!p)return;
         f.x=p.x;f.y=p.y;f.visible=true;
       }
+      if(!outcome&&shelter?.(f,h,dt))return;
       const winner=outcome?.winnerTeam??(typeof outcome==='number'?outcome:null);
       const terminal=winner!==null||outcome?.finished===true;
       const state=terminal?(winner===h.team&&h.alive!==false?'victory':'idle'):
