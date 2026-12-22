@@ -192,6 +192,13 @@ const server=http.createServer((req,res)=>{
     fail(z.hp===0&&z.resp===death+wait,name+' died without exact timer');
     fail(loot.length===(z.kind==='camp'?5:10)&&loot.reduce((s,c)=>s+c.value,0)===coins,name+' loot regression');
     fail(player.gold===pGold&&player.xp===pXP+xp,name+' XP or direct gold regression');
+    // An allied Lord is still the only living Lord. Destroy it here to isolate
+    // the normal 75-second neutral respawn; the delayed case has its own test.
+    if(name==='Лорд'&&lordSiege?.siegeLord){
+     const rival=heroes.find(h=>h.team!==player.team);
+     hit(rival,lordSiege,99999);
+     fail(!alive(lordSiege),'allied Lord could not be defeated');
+    }
     const initial=meter?.state(z,time);
     if(meter){
      fail(initial?.seconds===wait&&initial.fill===0,name+' initial display mismatch: '+JSON.stringify(initial));

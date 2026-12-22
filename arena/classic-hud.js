@@ -253,7 +253,7 @@
     const botName=(defender||escort)?.spec?.name||'';
     const duty=botName?(escort?' · прикрытие':' · перехват'):'';
     const detail=state==='waiting'?'Осадная волна за захват':
-      state==='available'?'Захватите с союзниками':botName?botName+duty:ally?'Сопровождайте по центру':'Защитите центр';
+      state==='available'?(typeof battlefieldCampEnabled==='function'&&battlefieldCampEnabled()?['I · Захватите с союзниками','II · Броня +8%','III · Броня +16%'][ClassicMechanicalLord.stageAt(time)]:'Захватите с союзниками'):botName?botName+duty:ally?'Сопровождайте по центру':'Защитите центр';
     const action=siege?'Показать осаду на карте':'Показать логово Лорда';
     put('lcLordTitle',title);put('lcLordDetail',detail);
     const label=title+'. '+detail+'. '+action+'.';

@@ -4,6 +4,8 @@ if(process.env.CI){
  const cases=[
   ['--test','tests/classic-battleground.cjs','tests/classic-fortress.mjs','tests/classic-lord-sanctuary.mjs','tests/classic-scarab-ruins.mjs','tests/classic-cyberwolf-foundry.mjs','tests/classic-plasma-reactor.mjs','tests/classic-neo-tokyo.mjs','tests/classic-tutorial.cjs','tests/classic-living-camps.mjs','tests/classic-living-respawn.cjs','tests/classic-hunter-drone.cjs','tests/classic-sakura-asset.cjs'],
   ['tests/classic-living-browser-regression.cjs'],
+  ['--test','tests/classic-timed-lord.test.cjs'],
+  ['tests/classic-lord-battlefield-browser.cjs'],
   ['--test','tests/classic-energy-golem.mjs'],
   ['tests/classic-energy-golem-browser.cjs'],
   ['--test','tests/classic-guardian-view.mjs'],
