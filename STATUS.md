@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 175.3 · Тактическая поддержка спутников (#158) · Cloudflare Pages
+**Опубликовано:** Classic 175.4 · Индивидуальные эмоции питомцев (#159) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 22:48 (Израиль)
+**Обновлено:** 22.12.2026, 23:18 (Израиль)
 
-**Очередь:** 73,2% закрытых пунктов · 41 готово / 5 в работе / 10 ждут. Это не оценка готовности всей игры.
+**Очередь:** 75% закрытых пунктов · 42 готово / 6 в работе / 8 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** LIVING-PETS-EMOTIONS · 175.4 · индивидуальные эмоции в бою 175.3 опубликована, CI 6/6. Кандидат победных эмоций и реакции на хозяина проверен в реальной 3D-сцене, ожидает CI.
+**Сейчас:** BATTLEFIELD-NIGHT-HUNT · Ночная охота · проверенный CC0 донор, интеграция 175.4 опубликована, CI 6/6. Проверены 10 ригов питомцев одновременно. Источник волков проверен, интеграция и приёмка впереди.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -35,17 +35,17 @@
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · Мастерство, задания, титулы и коллекционные печати опубликованы; остальные косметические/совместные анимации остаются.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L116) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — в работе · Восемь существующих готовы; 8 недостающих из 14 требуют согласованных моделей, не подменять.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — в работе · Кандидат 175.4: фактическая 3D-победа, 4 индивидуальных клипа, возврат к ожиданию и реакция на хозяина. CI предстоит.
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — в работе · 175.4: опубликованы индивидуальные эмоции победы и реакции на хозяина. Доп. совместные танцы/костюмы и недостающие модели остаются.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-BOND](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L119) — в работе · 10 уровней и 3 эмоции на всех 8 существующих опубликованы. Дополнительные костюмы и совместные анимации требуют ассетов.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-COLLECTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-TACTICAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L121) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L122) — ожидает
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L122) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-CAMPS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L127) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-LORD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L128) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-MATCH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L129) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-WORLD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L130) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DAY-NIGHT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L131) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-NIGHT-HUNT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — ожидает
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-NIGHT-HUNT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — в работе · Исследование CC0 донора завершено; следующий этап — маршруты, механика, визуальная интеграция, баланс/CI и приёмка.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DUEL-OF-HONOR](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L133) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L134) — готово · Проверено и выполнено.
 - Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN · [GRAPHICS-PRESETS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L138) — готово · Проверено и выполнено.
@@ -73,6 +73,7 @@
 
 ## История обновлений
 
+- Classic 175.4 (#159): индивидуальные эмоции победы и реакции питомцев на хозяина.
 - Classic 175.3 (#158): корректная поддержка Шустрика при сборе и Улыбашки при отступлении.
 - Classic 175.2 (#157): бесплатные Талисманы Сакуры после матчей, три редкости, раскрытие, коллекция и выбор печатей.
 - Classic 175.1 (#156): 10 уровней дружбы на всех восьми существующих спутниках, индивидуальные реальные эмоции, корректный номер версии.
@@ -112,6 +113,9 @@
 
 ## Проверки
 
+- Публичная 175.4: точные HTML/JS, 4 индивидуальных клипа, возвращение к ожиданию и стационарная реакция на хозяина, 10 героев.
+- Classic 175.4: CI 6/6, 2 unit, реальная контрольная 3D-сцена с 10 одновременно отображаемыми анимированными питомцами, ограниченный пул и отсутствие ошибок.
+- NIGHT HUNT: CC0 источник подтверждён, реально проверенный GLB 1962 треугольника, 51 сустав и 12 канонических клипов. Не реализован.
 - Публичная 175.3: точные три файла, легальное ускорение 1,32 и лечение 45 HP, блокировка при recall, без ошибок.
 - Classic 175.3: CI 6/6, 4 unit, два парных полных 5×5 с одинаковыми исходами, длительностью и золотом.
 - Публичная 175.2: точные файлы, легендарный талисман в контролируемом сценарии, реальная анимация, экипировка, снятие и сохранение, мобильный UI.
