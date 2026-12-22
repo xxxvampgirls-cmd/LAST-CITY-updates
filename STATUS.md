@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 173.5 · Автоматические тени и Ultra (#140) · Сад сакуры · Cloudflare Pages
+**Опубликовано:** Classic 173.6 · Дороги и площади цитаделей (#141) · Сад сакуры · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 11:26 (Израиль)
+**Обновлено:** 22.12.2026, 12:21 (Израиль)
 
-**Очередь:** 54,5% закрытых пунктов · 24 готово / 1 в работе / 19 ждут. Это не оценка готовности всей игры.
+**Очередь:** 56,8% закрытых пунктов · 25 готово / 1 в работе / 18 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** PREMIUM TERRAIN DESIGN + PREMIUM CITADEL PLAZA · Реальный аудит поверхности завершён, начато художественное оформление. 22 исходных кадра и точки сравнения сохранены; существующая карта, навигация и высоты не меняются.
+**Сейчас:** DYNAMIC MAP EVENTS · DESTRUCTIBLE BRIDGES · Исследование проведено, готовится эксперимент. Существующие три моста, прежняя навигация; публикация после визуального согласования и баланса.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -48,19 +48,20 @@
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DUEL-OF-HONOR](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L133) — готово · Проверено и выполнено.
 - Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN · [GRAPHICS-PRESETS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L137) — готово · Проверено и выполнено.
-- LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4) · [PREMIUM TERRAIN DESIGN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L141) — в работе · Объединённый редизайн дорог, лесных троп и обеих площадей. Реальные исходные кадры сохранены.
+- LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4) · [PREMIUM TERRAIN DESIGN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L141) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [AUTO QA → общая приёмка Classic](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L147) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L149) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO PERSONALITY → существующие задачи движений героев](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L150) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO EVOLUTION → развитие героя внутри матча](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L151) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L152) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [DYNAMIC MAP EVENTS → LIVING BATTLEFIELD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L153) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [DYNAMIC MAP EVENTS → LIVING BATTLEFIELD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L153) — в работе · Разрушаемые мосты: исследованы существующая геометрия и динамическая навигация. Эксперимент выключен по умолчанию; визуальная приёмка обязательна.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L157) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L158) — ожидает
 - Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L164) — ожидает
 
 ## История обновлений
 
+- Classic 173.6 (#141): природные тропы, неровная каменная кладка, две просторные цитадельные площади, магические эффекты появления.
 - Classic 173.5 (#140): автоматические тени Medium/High/Ultra, полный доступный Ultra, экономичный Low.
 - Classic 173.4 (#139): опциональная согласованная дуэль, святилище, настоящий 1×1 и косметическая статистика.
 - Classic 173.3 (#138): принятая визуально динамическая смена суток, освещение, вода, ночные панели, туман, дополнительная настройка длинных теней.
@@ -83,6 +84,8 @@
 
 ## Проверки
 
+- Classic 173.6 (#141): CI 6/6; пять точных публичных файлов, 22 A/B ракурса, два 5×5 с одинаковым исходом и всеми игровыми данными; Публичный Chromium 1280×720 Medium: обе площади днём/ночью, тропа без разметки, 10 скелетов, тени включены, ошибок нет.
+- Classic 173.6: 16 кадров по трём сценам 844×390; база +5 вызовов, тропа +0,5; атлас и навигационная геометрия прежние. Не физический FPS.
 - Classic 173.5: CI 6/6; три публичных точных файла; реальный Medium 844×390 и Ultra 1280×720 рассвет/ночь, 10 скелетов, 2048 Ultra, 13 кастеров, ошибок нет.
 - Черновик 173.5 (#140): тест миграции и всех четырёх настроек; реальные Medium/Ultra 844×390, Ultra 1280×720 карта теней 2048 и 13 GLB кастеров, Low тени выключены, ошибок нет. CI выполняется.
 - Classic 173.4: CI 6/6, четыре точных публичных arena-файла; 844×390 свежий режим выключен, включение, отказ/принятие, 10 скелетов, бой, возврат и 0 дополнительных монет, ошибок нет.
