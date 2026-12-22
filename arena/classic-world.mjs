@@ -5,7 +5,7 @@ import {reactorOn,reactorAnchors} from './classic-plasma-reactor.mjs?v=1';
 import {foundryOn,foundryAnchors} from './classic-cyberwolf-foundry.mjs?v=1';
 import {scarabRuinsOn,scarabRuinAnchors} from './classic-scarab-ruins.mjs?v=1';
 import { battlegroundBridge } from './classic-battleground.mjs?v=1';
-import { makeValley, paintValley, shorelineRiverGeometry } from './classic-terrain.mjs?v=sakura-world1';
+import { makeValley, paintValley, shorelineRiverGeometry } from './classic-terrain.mjs?v=sakura-river-depth1';
 
 // Only existing Classic asset paths. Reuse the original vertex pigments and static geometry.
 const KIT={
@@ -551,13 +551,24 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       ctx.fillStyle='#e5d7b566';ctx.fillRect(x+2,y+1,29,1);
     }
     floor.uScale=floor.vScale=(S+2000)/265;floor.update(false);skirt.diffuseTexture=floor;
-    const rim=B.MeshBuilder.CreateGround('valley shelf',{width:S+2000,height:S+2000},scene);
-    rim.position.set(S*.5,-5,S*.5);rim.material=skirt;rim.isPickable=false;
-    rim.freezeWorldMatrix();objects.push(rim);
+    if(w.index===0&&valley.battleground){
+      // The outside slate shelf must not span the new deeper riverbed.
+      // A single annulus preserves its material, UVs and draw-call count.
+      const p=[],idx=[],uv=[],no=[],lo=-1000,hi=S+1000,span=S+2000;
+      for(const [x0,z0,x1,z1] of [[lo,lo,hi,0],[lo,S,hi,hi],[lo,0,0,S],[S,0,hi,S]]){
+        const k=p.length/3;for(const [x,z] of [[x0,z0],[x0,z1],[x1,z0],[x1,z1]]){p.push(x,-5,z);uv.push((x-lo)/span,(z-lo)/span);no.push(0,1,0)}
+        idx.push(k,k+1,k+2,k+1,k+3,k+2);
+      }
+      const data=new B.VertexData();Object.assign(data,{positions:p,indices:idx,uvs:uv,normals:no});geometry('valley shelf',data,skirt).freezeWorldMatrix();
+    }else{
+      const rim=B.MeshBuilder.CreateGround('valley shelf',{width:S+2000,height:S+2000},scene);
+      rim.position.set(S*.5,-5,S*.5);rim.material=skirt;rim.isPickable=false;
+      rim.freezeWorldMatrix();objects.push(rim);
+    }
     const wall=new B.VertexData(),verts=[],faces=[],vNormals=[];
     for(let edge=0;edge<4;edge++)for(let i=0;i<=n;i++){
       const x=[i*step,S,S-i*step,0][edge],z=[0,i*step,S,S-i*step][edge],k=verts.length/3;
-      verts.push(x,valley.land(x,z),z,x,-5,z);
+      const h=valley.land(x,z);verts.push(x,h,z,x,w.index===0&&valley.battleground?Math.min(-5,h-1):-5,z);
       if(i>0)faces.push(k-2,k-1,k,k-1,k+1,k);
     }
     B.VertexData.ComputeNormals(verts,faces,vNormals);
@@ -594,29 +605,46 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     water=dynamic('river reflection',256,512);
     let g=water.getContext();
     const gradient=g.createLinearGradient(0,0,256,0);
-    for(const [k,c] of [[0,'#91c5a1'],[.2,'#469397'],[.51,'#227087'],[.76,'#3b979a'],[1,'#b6c995']])gradient.addColorStop(k,c);
+    const recessed=smoothShore&&!!valley.battleground;
+    const tones=recessed?[[0,'#b3bda0'],[.075,'#91b59c'],[.15,'#6baba1'],[.25,'#377f89'],[.36,'#205868'],[.48,'#154054'],[.52,'#133d52'],[.64,'#225e71'],[.76,'#397f87'],[.86,'#79aaa1'],[.94,'#97ba9e'],[1,'#bac9a8']]:[[0,'#91c5a1'],[.2,'#469397'],[.51,'#227087'],[.76,'#3b979a'],[1,'#b6c995']];
+    for(const [k,c] of tones)gradient.addColorStop(k,c);
     g.fillStyle=gradient;g.fillRect(0,0,256,512);
     // Broken reflections of the bright sky and shaded banks, elongated with the current.
-    for(let i=0;i<370;i++){
+    for(let i=0;i<(recessed?240:370);i++){
       const x=rand()*256,y=rand()*512;
-      g.fillStyle=i%3?'#ccf9eb43':'#12547347';
+      const shallow=Math.abs(x/256-.5)*2;
+      g.fillStyle=recessed?(i%3?'rgba(207,246,232,'+(.05+.22*shallow)+')':'#153e5945'):(i%3?'#ccf9eb43':'#12547347');
       g.beginPath();g.ellipse(x,y,rand()*1.8+.45,4+rand()*15,.14*rand(),0,TAU);g.fill();
     }
     for(const x of [19,237]){
-      for(let i=0;i<85;i++){
-        g.fillStyle='#d7ffde99';g.fillRect(x+rand()*17-8,rand()*512,rand()*3,rand()*28);
+      for(let i=0;i<(recessed?52:85);i++){
+        g.fillStyle=recessed?'#d3f3df66':'#d7ffde99';g.fillRect(x+rand()*17-8,rand()*512,rand()*3,rand()*28);
+      }
+    }
+    if(recessed){
+      // Visible submerged pebbles and broken caustic arcs only in the shallows.
+      // All detail stays in the one existing animated texture.
+      for(let i=0;i<140;i++){
+        const side=i%2?-1:1,x=128+side*(73+rand()*43),y=rand()*512,rx=1.3+rand()*3.7,ry=3+rand()*5;
+        g.fillStyle=['#526e6780','#b4b99d5e','#46685f62'][i%3];g.beginPath();g.ellipse(x,y,rx,ry,rand()*.5,0,TAU);g.fill();
+        if(i%3===0){g.strokeStyle='#d2ece45c';g.lineWidth=.8;g.beginPath();g.ellipse(x+1,y-1,rx+2,ry+3,.12,Math.PI*.1,Math.PI*.8);g.stroke();}
+      }
+      for(const side of [-1,1]){
+        g.strokeStyle='#173e4b62';g.lineWidth=2;g.beginPath();
+        for(let y=0;y<=512;y+=4){const x=128+side*(89+2.8*Math.sin(y*Math.PI/64)+1.1*Math.sin(y*Math.PI/16));y?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
       }
     }
     if(smoothShore){
       // Feather both sides of the same animated atlas, including highlights.
       g.save();g.globalCompositeOperation='destination-in';
       const edge=g.createLinearGradient(0,0,256,0);
-      for(const [u,a] of [[0,0],[.035,.12],[.09,.55],[.17,1],[.83,1],[.91,.55],[.965,.12],[1,0]])edge.addColorStop(u,'rgba(255,255,255,'+a+')');
+      const opacity=recessed?[[0,0],[.045,.10],[.10,.40],[.18,.66],[.29,.85],[.45,.97],[.55,.97],[.71,.85],[.82,.66],[.90,.40],[.955,.10],[1,0]]:[[0,0],[.035,.12],[.09,.55],[.17,1],[.83,1],[.91,.55],[.965,.12],[1,0]];
+      for(const [u,a] of opacity)edge.addColorStop(u,'rgba(255,255,255,'+a+')');
       g.fillStyle=edge;g.fillRect(0,0,256,512);g.restore();water.hasAlpha=true;
     }
     water.update(false);water.wrapV=B.Texture.WRAP_ADDRESSMODE;water.wrapU=B.Texture.CLAMP_ADDRESSMODE;
     const mat=riverMat=surface('jade river');
-    mat.diffuseTexture=water;mat.emissiveColor=rgb(.012,.045,.051);mat.alpha=.85;
+    mat.diffuseTexture=water;mat.emissiveColor=rgb(.012,.045,.051);mat.alpha=recessed?.96:.85;
     if(smoothShore)mat.useAlphaFromDiffuseTexture=true;
     mat.specularColor=rgb(.22,.31,.34);mat.specularPower=32;
     const d=new B.VertexData(),p=[],uv=[],idx=[],normals=[];
