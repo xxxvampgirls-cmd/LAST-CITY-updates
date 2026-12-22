@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 173.4 · DUEL OF HONOR, опциональный эксперимент (#139) · Сад сакуры · Cloudflare Pages
+**Опубликовано:** Classic 173.5 · Автоматические тени и Ultra (#140) · Сад сакуры · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 11:07 (Израиль)
+**Обновлено:** 22.12.2026, 11:26 (Израиль)
 
-**Очередь:** 52,3% закрытых пунктов · 23 готово / 1 в работе / 20 ждут. Это не оценка готовности всей игры.
+**Очередь:** 54,5% закрытых пунктов · 24 готово / 1 в работе / 19 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** GRAPHICS-PRESETS · Черновик #140, реальные пресеты проверены; CI выполняется. Medium/High/Ultra тени автоматически, Low экономичный; Ultra проверен в реальном мобильном и десктопном браузере. Ожидается стандартная проверка и публикация.
+**Сейчас:** PREMIUM TERRAIN DESIGN + PREMIUM CITADEL PLAZA · Реальный аудит поверхности завершён, начато художественное оформление. 22 исходных кадра и точки сравнения сохранены; существующая карта, навигация и высоты не меняются.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -47,8 +47,8 @@
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DAY-NIGHT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L131) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DUEL-OF-HONOR](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L133) — готово · Проверено и выполнено.
-- Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN · [GRAPHICS-PRESETS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L137) — в работе · Реальные Medium, Ultra и Low подтверждены; отдельный черновик #140 проходит CI.
-- LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4) · [PREMIUM TERRAIN DESIGN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L141) — ожидает
+- Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN · [GRAPHICS-PRESETS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L137) — готово · Проверено и выполнено.
+- LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4) · [PREMIUM TERRAIN DESIGN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L141) — в работе · Объединённый редизайн дорог, лесных троп и обеих площадей. Реальные исходные кадры сохранены.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [AUTO QA → общая приёмка Classic](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L147) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L149) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO PERSONALITY → существующие задачи движений героев](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L150) — ожидает
@@ -61,6 +61,7 @@
 
 ## История обновлений
 
+- Classic 173.5 (#140): автоматические тени Medium/High/Ultra, полный доступный Ultra, экономичный Low.
 - Classic 173.4 (#139): опциональная согласованная дуэль, святилище, настоящий 1×1 и косметическая статистика.
 - Classic 173.3 (#138): принятая визуально динамическая смена суток, освещение, вода, ночные панели, туман, дополнительная настройка длинных теней.
 - Classic 173.2 (#137): ограниченная пыль башен, проверены уже существующие река и движущаяся растительность.
@@ -82,6 +83,7 @@
 
 ## Проверки
 
+- Classic 173.5: CI 6/6; три публичных точных файла; реальный Medium 844×390 и Ultra 1280×720 рассвет/ночь, 10 скелетов, 2048 Ultra, 13 кастеров, ошибок нет.
 - Черновик 173.5 (#140): тест миграции и всех четырёх настроек; реальные Medium/Ultra 844×390, Ultra 1280×720 карта теней 2048 и 13 GLB кастеров, Low тени выключены, ошибок нет. CI выполняется.
 - Classic 173.4: CI 6/6, четыре точных публичных arena-файла; 844×390 свежий режим выключен, включение, отказ/принятие, 10 скелетов, бой, возврат и 0 дополнительных монет, ошибок нет.
 - GRAPHICS-PRESETS: тест настройки воспроизвёл отключение при Medium/High/Ultra и прошёл после исправления; реальные тени Medium проверены днём, на рассвете и ночью.
@@ -118,6 +120,5 @@
 
 ## Блокеры и действия
 
-- GRAPHICS-PRESETS: CI и публичная проверка ещё не завершены.
 - Физические Android/RTX FPS и APK не подтверждены.
 - Разрушаемые мосты требуют визуального согласования. Онлайн пока только концепция.
