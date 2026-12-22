@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-22T06:04:28Z",
+  "updatedAt": "2026-12-22T06:56:20Z",
   "release": {
     "version": "172.8",
     "label": "Tactical Intelligence (#133) · Сад сакуры · Cloudflare Pages",
     "commit": "746534ec8f0b1a06c43ddcee69a8df7ff560bf5b"
   },
   "current": {
-    "title": "TACTICAL-5",
-    "stage": "Общая приёмка опубликованной 172.8.",
-    "progress": "Четыре полных контрольных сценария завершены, CI 6/6, проверена опубликованная игра. Ожидается игровая проверка владельцем."
+    "title": "BATTLEFIELD-CAMPS",
+    "stage": "Финальная приёмка кандидата 172.9.",
+    "progress": "Шесть наград и физика голема/рудного жука прошли локальные проверки. PR #134: актуальные тесты GitHub выполняются. PREMIUM TERRAIN DESIGN добавлен после всего Living Battlefield."
   },
   "estimate": null,
   "tasks": [
@@ -121,8 +121,8 @@
     {
       "title": "TACTICAL-5 — производительность и приёмка",
       "group": "После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
-      "state": "active",
-      "progress": "Функциональные тесты пройдены; физический FPS и приёмка владельцем ожидаются.",
+      "state": "done",
+      "progress": "Проверено и выполнено.",
       "line": 105
     },
     {
@@ -198,8 +198,8 @@
     {
       "title": "BATTLEFIELD-CAMPS",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
-      "state": "waiting",
-      "progress": "",
+      "state": "active",
+      "progress": "Локальный кандидат проверен; ждёт завершения CI и публикации.",
       "line": 127
     },
     {
@@ -245,67 +245,74 @@
       "line": 133
     },
     {
+      "title": "PREMIUM TERRAIN DESIGN",
+      "group": "LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4)",
+      "state": "waiting",
+      "progress": "",
+      "line": 138
+    },
+    {
       "title": "AUTO QA → общая приёмка Classic",
-      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
-      "state": "waiting",
-      "progress": "",
-      "line": 140
-    },
-    {
-      "title": "PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA",
-      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
-      "state": "waiting",
-      "progress": "",
-      "line": 142
-    },
-    {
-      "title": "HERO PERSONALITY → существующие задачи движений героев",
-      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
-      "state": "waiting",
-      "progress": "",
-      "line": 143
-    },
-    {
-      "title": "HERO EVOLUTION → развитие героя внутри матча",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
       "line": 144
     },
     {
-      "title": "COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION",
-      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
-      "state": "waiting",
-      "progress": "",
-      "line": 145
-    },
-    {
-      "title": "DYNAMIC MAP EVENTS → LIVING BATTLEFIELD",
+      "title": "PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
       "line": 146
     },
     {
-      "title": "LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции",
+      "title": "HERO PERSONALITY → существующие задачи движений героев",
+      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
+      "state": "waiting",
+      "progress": "",
+      "line": 147
+    },
+    {
+      "title": "HERO EVOLUTION → развитие героя внутри матча",
+      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
+      "state": "waiting",
+      "progress": "",
+      "line": 148
+    },
+    {
+      "title": "COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION",
+      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
+      "state": "waiting",
+      "progress": "",
+      "line": 149
+    },
+    {
+      "title": "DYNAMIC MAP EVENTS → LIVING BATTLEFIELD",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
       "line": 150
     },
     {
+      "title": "LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции",
+      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
+      "state": "waiting",
+      "progress": "",
+      "line": 154
+    },
+    {
       "title": "SMART REPLAY → после устойчивого журнала событий AUTO QA",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 151
+      "line": 155
     },
     {
       "title": "FINAL04-INTEGRATION",
       "group": "Интеграция готового комплекта Codex · Classic",
       "state": "waiting",
       "progress": "",
-      "line": 157
+      "line": 161
     }
   ],
   "history": [
@@ -323,6 +330,7 @@
     "20 декабря · Classic 172.2: навигация и сенсорная камера."
   ],
   "tests": [
+    "Кандидат 172.9: четыре сценария 5×5 завершились; новые награды, коллизии двух монстров, возврат в лагерь и HUD проверены. Две старые проверки адаптированы к новым наградам, новый CI выполняется. Публикации пока нет.",
     "Classic 172.8: два полноценных 5×5 без приказов 12:47 и 11:09; два с приказами и покупками игрока 17:54 и 11:36. Все завершились разрушением базы, без выявленных в выборке нарушений игровой логики.",
     "CI 6/6, проверки магазина и сохранения инвентаря после смены героя/возрождения; Babylon 844×390: 10 скелетов, меню команд и миньоны проверены.",
     "Тестовая ветка команды «Отступаем»: 10 браузерных сценариев за обе команды, 11 модульных проверок.",
@@ -349,7 +357,6 @@
     "60/120 FPS на физических устройствах не подтверждены."
   ],
   "blockers": [
-    "Ожидается общая игровая приёмка владельцем.",
     "Физические Android/RTX FPS и APK не подтверждены.",
     "Разрушаемые мосты требуют визуального согласования. Онлайн пока только концепция."
   ],
