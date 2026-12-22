@@ -200,7 +200,12 @@ function create(canvas,providedEngine=null){
   root.onDisposeObservable.addOnce(()=>scene.onBeforeRenderObservable.remove(obs));
  }
  customHeroes.set(+id,u);syncNativeHeroCasters(u)}catch(e){a?.dispose();root?.dispose();console.warn('Hero fallback',file,e)}}))}
- function customHeroUpdate(u,h,t){u.root.position.set(h.x,classic.height(h.x,h.y),h.y);playCast(u,h,t,(x,z)=>classic.height(x,z));u.weapon?.update(h);u.nativeTrail?.(h)}
+ function stealthMeshVisibility(u,meshes,alpha){
+  alpha=Number.isFinite(alpha)?alpha:1;if(u.stealthAlpha===alpha)return;
+  if(!u.stealthParts){if(alpha===1){u.stealthAlpha=1;return;}u.stealthParts=[...new Set(meshes)].filter(m=>m?.getTotalVertices?.()>0).map(m=>[m,m.visibility]);}
+  for(const [m,v] of u.stealthParts)m.visibility=v*alpha;u.stealthAlpha=alpha;if(alpha===1)u.stealthParts=null;
+ }
+ function customHeroUpdate(u,h,t){u.root.position.set(h.x,classic.height(h.x,h.y),h.y);playCast(u,h,t,(x,z)=>classic.height(x,z));u.weapon?.update(h);u.nativeTrail?.(h);if(u.stealthAlpha!==(h.stealthAlpha??1))stealthMeshVisibility(u,[...u.root.getChildMeshes(),...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])],h.stealthAlpha??1)}
  function updateRigs(list,time){referenceHero?.hide();// Suspend off-screen animation groups once per visibility transition.
  for(const [id,u] of customHeroes){
   const visible=rigEnabled&&list?.some(h=>h.id===id);
@@ -209,7 +214,7 @@ function create(canvas,providedEngine=null){
   if(!visible){u.active?.pause();u.previous?.pause()}
   else{u.active?.restart();u.previous?.restart();u.x=u.y=u.time=undefined}
  }
- if(!rigEnabled){roninGLB?.hide();return;}let roninSeen=false;let seen=new Set();rigTriangles=0;for(let h of list||[]){if(roninGLB&&h.id===1&&!customHeroes.has(1)){roninSeen=true;roninGLB.update(h,classic.height(h.x,h.y));rigTriangles+=roninGLB.triangles;continue}const custom=customHeroes.get(h.id);if(custom){customHeroUpdate(custom,h,time);rigTriangles+=custom.tri;continue}if(referenceHero&&h.player){referenceHero.update(h,time);rigTriangles+=4898;continue}let r=heroRigs.get(h.id);if(!r)continue;r.update(h,time,(x,z)=>classic.height(x,z));seen.add(h.id);rigTriangles+=r.triangles}if(!roninSeen)roninGLB?.hide();for(let [id,r] of heroRigs)if(!seen.has(id))r.hide()}
+ if(!rigEnabled){roninGLB?.hide();return;}let roninSeen=false;let seen=new Set();rigTriangles=0;for(let h of list||[]){if(roninGLB&&h.id===1&&!customHeroes.has(1)){roninSeen=true;roninGLB.update(h,classic.height(h.x,h.y));rigTriangles+=roninGLB.triangles;continue}const custom=customHeroes.get(h.id);if(custom){customHeroUpdate(custom,h,time);rigTriangles+=custom.tri;continue}if(referenceHero&&h.player){referenceHero.update(h,time);rigTriangles+=4898;continue}let r=heroRigs.get(h.id);if(!r)continue;r.update(h,time,(x,z)=>classic.height(x,z));if(r.stealthAlpha!==(h.stealthAlpha??1))stealthMeshVisibility(r,[r.mesh,...r.mesh.getChildMeshes()],h.stealthAlpha??1);seen.add(h.id);rigTriangles+=r.triangles}if(!roninSeen)roninGLB?.hide();for(let [id,r] of heroRigs)if(!seen.has(id))r.hide()}
  const updatePoseBatches=createPoseBatches(poses,(x,y)=>classic.height(x,y),extra=>poseBytes+=extra);
  function updatePoses(entries){
   const totals=updatePoseBatches(entries);
