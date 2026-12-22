@@ -4,7 +4,7 @@ const event=(id,hero=1,win=true,more={})=>({id,hero,win,species:'fox',eligible:t
 test('ten cosmetic ranks, independent hero foxes, only qualified matches',()=>{
  assert.ok(B,'fox bond module missing');const s=B.normalize(null);assert.equal(B.view(s,1,'fox').level,1);assert.equal(B.view(s,1,'fox').next,40);
  const r=B.award(s,event('a'));assert.equal(r.gain,40);assert.equal(B.view(r.state,1,'fox').level,2);assert.equal(B.view(r.state,0,'fox').xp,0);
- for(const e of [event('b',1,true,{eligible:false}),event('c',1,true,{species:'panda'}),event('d',10),event('a')])assert.equal(B.award(r.state,e).gain,0);
+ for(const e of [event('b',1,true,{eligible:false}),event('c',1,true,{species:'owl'}),event('d',10),event('a')])assert.equal(B.award(r.state,e).gain,0);
  const loss=B.award(r.state,event('e',1,false));assert.equal(loss.gain,25);assert.equal(B.view(loss.state,1,'fox').xp,65);
 });
 test('only unlocked real preview clips can be selected, persist independently and cap rank',()=>{
