@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-22T10:21:46Z",
+  "updatedAt": "2026-12-22T10:36:12Z",
   "release": {
     "version": "173.6",
     "label": "Дороги и площади цитаделей (#141) · Сад сакуры · Cloudflare Pages",
     "commit": "688c23ab19e614b028691ff6c71884cdd17e8b4d"
   },
   "current": {
-    "title": "DYNAMIC MAP EVENTS · DESTRUCTIBLE BRIDGES",
-    "stage": "Исследование проведено, готовится эксперимент.",
-    "progress": "Существующие три моста, прежняя навигация; публикация после визуального согласования и баланса."
+    "title": "HERO SHADOWS & RECALL READABILITY",
+    "stage": "Два исправления в тестовой ветке #142; финальный CI.",
+    "progress": "В реальных сценах тени героев короче, «На базу» запускает телепорт. После публикации — мосты, затем комплексный аудит карты."
   },
   "estimate": null,
   "tasks": [
@@ -252,74 +252,88 @@
       "line": 137
     },
     {
+      "title": "HERO SHADOWS & RECALL READABILITY",
+      "group": "Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN",
+      "state": "active",
+      "progress": "Готов локальный кандидат 173.7: мягкие короткие тени, кнопка телепорта; реальные тесты пройдены, CI выполняется.",
+      "line": 139
+    },
+    {
       "title": "PREMIUM TERRAIN DESIGN",
       "group": "LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 141
+      "line": 143
     },
     {
       "title": "AUTO QA → общая приёмка Classic",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 147
+      "line": 149
     },
     {
       "title": "PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 149
+      "line": 151
     },
     {
       "title": "HERO PERSONALITY → существующие задачи движений героев",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 150
+      "line": 152
     },
     {
       "title": "HERO EVOLUTION → развитие героя внутри матча",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 151
+      "line": 153
     },
     {
       "title": "COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 152
+      "line": 154
     },
     {
       "title": "DYNAMIC MAP EVENTS → LIVING BATTLEFIELD",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
-      "state": "active",
-      "progress": "Разрушаемые мосты: исследованы существующая геометрия и динамическая навигация. Эксперимент выключен по умолчанию; визуальная приёмка обязательна.",
-      "line": 153
+      "state": "waiting",
+      "progress": "",
+      "line": 155
+    },
+    {
+      "title": "WORLD MAP OVERHAUL",
+      "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
+      "state": "waiting",
+      "progress": "",
+      "line": 159
     },
     {
       "title": "LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 157
+      "line": 160
     },
     {
       "title": "SMART REPLAY → после устойчивого журнала событий AUTO QA",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 158
+      "line": 161
     },
     {
       "title": "FINAL04-INTEGRATION",
       "group": "Интеграция готового комплекта Codex · Classic",
       "state": "waiting",
       "progress": "",
-      "line": 164
+      "line": 167
     }
   ],
   "history": [
@@ -345,6 +359,7 @@
     "20 декабря · Classic 172.2: навигация и сенсорная камера."
   ],
   "tests": [
+    "Черновик #142: реальный Medium 844×390 рассвет/день/ночь, Ultra рассвет, 10 скелетов, тени окружения; короткие тени героев и тест ширины дальнего края пройдены. 320×568 и 844×390: реальный тап на базу и отмена. CI выполняется.",
     "Classic 173.6 (#141): CI 6/6; пять точных публичных файлов, 22 A/B ракурса, два 5×5 с одинаковым исходом и всеми игровыми данными; Публичный Chromium 1280×720 Medium: обе площади днём/ночью, тропа без разметки, 10 скелетов, тени включены, ошибок нет.",
     "Classic 173.6: 16 кадров по трём сценам 844×390; база +5 вызовов, тропа +0,5; атлас и навигационная геометрия прежние. Не физический FPS.",
     "Classic 173.5: CI 6/6; три публичных точных файла; реальный Medium 844×390 и Ultra 1280×720 рассвет/ночь, 10 скелетов, 2048 Ultra, 13 кастеров, ошибок нет.",
@@ -384,10 +399,11 @@
   ],
   "blockers": [
     "Физические Android/RTX FPS и APK не подтверждены.",
-    "Разрушаемые мосты требуют визуального согласования. Онлайн пока только концепция."
+    "Разрушаемые мосты требуют визуального согласования. Онлайн пока только концепция.",
+    "WORLD MAP OVERHAUL: визуальная приёмка владельца обязательна перед публикацией."
   ],
   "sources": {
-    "queueBlob": "245454b5d362d1dae37de93bcd4ce1c68d8d0f32",
-    "progressBlob": "43f2456c3c130b7a1630f66f5d839ca0a3ac085f"
+    "queueBlob": "06ce221e7ed6c63fa242eaeb22a91ec4d2b99cac",
+    "progressBlob": "2ab02cfd914a6c1d31b1754b9f3fd2a0f9f965d3"
   }
 }
