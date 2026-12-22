@@ -999,7 +999,29 @@ function say(s){msg=s;noticeUntil=time+3.2;$('log').textContent=s;let n=$('battl
 function sayBattlefield(s){say(s);$('battleNotice').classList.add('lc-battlefield-notice')}
 // Optional Sakura night event. It uses the same match clock as the visual cycle;
 // permanent lighting settings cannot shorten, prolong or trigger the hunt.
-const noNightWolves=Object.freeze([]);
+const noNightWolves=Object.freeze([]);let nightNavRadius=0;
+function withNightNav(w,fn){const before=nightNavRadius;nightNavRadius=w.bodyRadius;try{return fn()}finally{nightNavRadius=before}}
+// Local, deterministic yield when two wolves block each other on a real route.
+// Do not teleport: the detour must pass the same dry terrain and body checks.
+function nightMove(w,goal,budget){
+ if(w.bridgeEvacAt===time)return;
+ withNightNav(w,()=>{
+  if(w.nightDetour){if(D(w,w.nightDetour)<7||time>=w.nightDetour.until){w.nightDetour=null;w.navPath=null;}else{move(w,w.nightDetour,budget);return}}
+  if(w.stuck>.55&&time>=(w.nightDetourProbe||0)){
+   w.nightDetourProbe=time+.8+w.i*.025;const nearby=nightHunt.wolves.filter(q=>q!==w&&q.exposed&&alive(q)&&D(w,q)<82),blocker=near(w,nearby,85);
+   let best=null,bestScore=-Infinity;
+   for(const r of [36,60])for(let j=0;j<16;j++){
+    const a=(j+w.i*3+w.packId*2)*Math.PI/8,p={x:w.x+r*Math.cos(a),y:w.y+r*Math.sin(a)};
+    if(!free(p.x,p.y,w.bodyRadius)||!direct(w,p,w.bodyRadius)||nearby.some(q=>D(q,p)<q.bodyRadius+w.bodyRadius+3)||heroes.some(h=>alive(h)&&D(h,p)<heroRadius(h)+w.bodyRadius+3))continue;
+    const sep=blocker?D(p,blocker)-D(w,blocker):0,progress=D(w,goal)-D(p,goal),score=sep*1.65+progress*.48-(r===60?3:0);
+    if(score>bestScore){bestScore=score;best=p}
+   }
+   if(best){w.nightDetour={...best,until:time+1.35};w.navPath=null;move(w,best,budget);return}
+  }
+  navigate(w,goal,budget)
+ })
+}
+
 const nightHuntEnabled=()=>nightHuntExperimental&&battlefieldCampEnabled()&&!guide&&!!river;
 function nightWolf(z){return z?.kind==='nightWolf'}
 function nightProtected(h){return h?.kind==='hero'&&(!alive(h)||duelIn(h)||h.spawnEnd>time||bases[h.team]&&D(h,bases[h.team])<155)}
@@ -1028,9 +1050,9 @@ function nightEvent(kind,w,d={}){
 const nightHunt=ClassicNightHunt.createNightHunt({},{
  valid:(w,z)=>nightCanContact(w,z),see:(w,z)=>z.kind!=='hero'||!hidden(z)||D(w,z)<70,
  canHit:(w,z)=>lineClear(w,z)&&!crossesWater(w,z),
- goal:(w,p)=>free(p.x,p.y,w.bodyRadius)?p:nearestFree(p,w.bodyRadius),
- canSpawn:w=>free(w.x,w.y,w.bodyRadius)&&heroes.every(h=>!alive(h)||D(h,w)>heroRadius(h)+w.bodyRadius+1),
- move:(w,p,s)=>{if(w.bridgeEvacAt!==time)navigate(w,p,s)},
+ goal:(w,p)=>withNightNav(w,()=>free(p.x,p.y,w.bodyRadius)?p:nearestFree(p,w.bodyRadius)),
+ canSpawn:w=>ClassicNightHunt.dryFootprint(river,w.x,w.y,w.bodyRadius)&&free(w.x,w.y,w.bodyRadius)&&heroes.every(h=>!alive(h)||D(h,w)>heroRadius(h)+w.bodyRadius+1),
+ move:nightMove,
  hit:(w,z,n,kind)=>{const before=z.hp;hit(w,z,n);if(kind==='heavy'&&z.kind==='hero'&&z.hp<before)z.petSlowUntil=Math.max(z.petSlowUntil||0,time+1.1);return z.hp<before},
  event:nightEvent
 });
@@ -1190,7 +1212,7 @@ function obstaclePadding(z,pad){
  if(z.kind==='base')return Math.min(pad,10);
  return pad+(z.kind==='lamp'||z.kind==='tower'||z.kind==='pillar'||z.kind==='trunk'||z.kind==='statue'?0:5);
 }
-function free(x,y,pad=10){if(duelSession&&duelPocketContains({x,y},pad))return true;if(river?.blocked(x,y))return false;if(x<=20||y<=20||x>=S-20||y>=S-20)return false;let idx=navigationIndex(),list=pad<=24?(idx.cells.get((Math.floor(y/NAV_CELL)+1)*idx.N+Math.floor(x/NAV_CELL)+1)||[]):idx.all;for(let z of list){let r=obstacleRadius(z)+obstaclePadding(z,pad),dx=x-z.x,dy=y-z.y;if(dx*dx+dy*dy<r*r)return false}return true}
+function free(x,y,pad=10){if(nightNavRadius&&!ClassicNightHunt.dryFootprint(river,x,y,nightNavRadius))return false;if(duelSession&&duelPocketContains({x,y},pad))return true;if(river?.blocked(x,y))return false;if(x<=20||y<=20||x>=S-20||y>=S-20)return false;let idx=navigationIndex(),list=pad<=24?(idx.cells.get((Math.floor(y/NAV_CELL)+1)*idx.N+Math.floor(x/NAV_CELL)+1)||[]):idx.all;for(let z of list){let r=obstacleRadius(z)+obstaclePadding(z,pad),dx=x-z.x,dy=y-z.y;if(dx*dx+dy*dy<r*r)return false}return true}
 function nearestFree(p,pad=10){if(free(p.x,p.y,pad))return{x:p.x,y:p.y};for(let r=8;r<=180;r+=8)for(let i=0;i<24;i++){let t=i*Math.PI/12,x=p.x+r*Math.cos(t),y=p.y+r*Math.sin(t);if(free(x,y,pad))return{x,y}}return{x:clamp(p.x,25,S-25),y:clamp(p.y,25,S-25)}}
 // Collision footprint follows the body, not the silhouette of its weapon or cape.
 const HERO_BODY_RADII=[15,14,18,15,14,16,15,16,17,18];
@@ -1378,7 +1400,7 @@ function separateHeroes(dt){
  }
 }
 // Grid A* for tap-to-move, with unobstructed direct shortcuts.
-function direct(a,b,body=a.kind==='hero'?heroRadius(a):null){if(duelSession&&(duelPocketContains(a)||duelPocketContains(b)))return duelPocketContains(a)&&duelPocketContains(b,body||0);if(crossesWater(a,b))return false;if(b.x<=20||b.y<=20||b.x>=S-20||b.y>=S-20)return false;let dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy||1,idx=navigationIndex(),x0=Math.floor(Math.min(a.x,b.x)/NAV_CELL),x1=Math.floor(Math.max(a.x,b.x)/NAV_CELL),y0=Math.floor(Math.min(a.y,b.y)/NAV_CELL),y1=Math.floor(Math.max(a.y,b.y)/NAV_CELL),seen=x0===x1&&y0===y1?null:new Set();
+function direct(a,b,body=a.kind==='hero'?heroRadius(a):null){if(nightNavRadius&&!ClassicNightHunt.drySegment(river,a,b,nightNavRadius))return false;if(duelSession&&(duelPocketContains(a)||duelPocketContains(b)))return duelPocketContains(a)&&duelPocketContains(b,body||0);if(crossesWater(a,b))return false;if(b.x<=20||b.y<=20||b.x>=S-20||b.y>=S-20)return false;let dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy||1,idx=navigationIndex(),x0=Math.floor(Math.min(a.x,b.x)/NAV_CELL),x1=Math.floor(Math.max(a.x,b.x)/NAV_CELL),y0=Math.floor(Math.min(a.y,b.y)/NAV_CELL),y1=Math.floor(Math.max(a.y,b.y)/NAV_CELL),seen=x0===x1&&y0===y1?null:new Set();
  for(let iy=y0;iy<=y1;iy++)for(let ix=x0;ix<=x1;ix++){const list=idx.cells.get((iy+1)*idx.N+ix+1);if(!list)continue;for(let z of list){if(seen?.has(z))continue;seen?.add(z);let r=obstacleRadius(z)+(body===null?10:obstaclePadding(z,body)),t=clamp(((z.x-a.x)*dx+(z.y-a.y)*dy)/L,0,1),x=a.x+dx*t-z.x,y=a.y+dy*t-z.y;if(x*x+y*y<r*r){if(t===0&&(b.x-z.x)**2+(b.y-z.y)**2>=r*r)continue;return false}}}return true}
 // A* is synchronous. Keep only scratch buffers, never computed routes or occupancy.
 let navScratch=null;
@@ -2663,10 +2685,10 @@ function drawNightHunt(use3D){
   const q=project(w.x,w.y,0);if(q.x< -120||q.x>CW+120||q.y< -120||q.y>CH+120)continue;
   if(!use3D){g.save();g.translate(q.x,q.y);g.rotate(w.angle||0);g.globalAlpha=alive(w)?1:.4;g.fillStyle=w.leader?'#635047':'#273640';g.beginPath();g.ellipse(0,0,(w.leader?21:16)*scale,8*scale,0,0,Math.PI*2);g.fill();g.fillStyle=w.leader?'#ffad58':'#8ad7fa';circle(16*scale,-3*scale,2.1*scale,g.fillStyle);g.restore();}
   if(!alive(w))continue;
-  const top=project(w.x,w.y,w.leader?41:31),width=Math.max(30,42*scale);
+  const top=project(w.x,w.y,w.leader?41:31),width=clamp((w.leader?34:23)*scale,23,w.leader?70:48);
   if(w.leader)text('ВОЖАК',top.x,top.y-12,10,'#ffc887');else if(w.commander)text('Вожак стаи',top.x,top.y-11,10,'#eed9aa');
-  g.fillStyle='#15202be8';g.fillRect(top.x-width/2,top.y,width,4);g.fillStyle=w.leader?'#d89a56':'#88bad6';g.fillRect(top.x-width/2,top.y,width*clamp(w.hp/w.max,0,1),4);
-  const a=w.nightWarn;if(a&&w.windup&&a.at>=time&&a.target&&alive(a.target)){
+  if(w.leader||w.commander||w.hp<w.max||D(w,player)<250||lockedTarget===w){g.fillStyle='#15202be8';g.fillRect(top.x-width/2,top.y,width,3);g.fillStyle=w.leader?'#d89a56':'#88bad6';g.fillRect(top.x-width/2,top.y,width*clamp(w.hp/w.max,0,1),3);}
+  const a=w.nightWarn;if(a&&a.kind!=='bite'&&w.windup&&a.at>=time&&a.target&&alive(a.target)){
    const t=project(a.target.x,a.target.y,1);g.save();g.strokeStyle=a.kind==='leap'?'#ffa174':'#ffd8a8';g.lineWidth=2;g.setLineDash([5,5]);g.beginPath();g.ellipse(t.x,t.y,a.radius*scale,a.radius*scale*(use3D?pv.sin:1),0,0,Math.PI*2);g.stroke();g.restore();
   }
  }
