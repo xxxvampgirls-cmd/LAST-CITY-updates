@@ -56,3 +56,18 @@ test('existing level-five emergency protection also guards against an exposed ho
 test('pack shields wounded leader by disengaging and regrouping instead of blindly chasing',()=>{
  const {h,step,events}=setup({pursuitSeconds:20});const t=hero('target',550,780);t.hp=t.max=5000;step(340,352,[t]);const p=h.packs[0];p.commander.hp=50;step(352.05,353,[t]);a.equal(p.state,'regroup');a.equal(p.target,null);a.ok(events.some(e=>e.name==='protect'&&e.w===p.commander));a.ok(p.commander.leader);
 });
+test('wolf shoreline footprint excludes rendered shallows, with only open bridge deck crossings',()=>{
+ const river={bank:(x,y)=>x,bridges:[{x:0,y:0,c:1,s:0}],bridgeState:{bridges:[{}],isPassable:()=>true}};
+ a.ok(Hunt.dryFootprint,'wolf-specific dry footprint is missing');
+ a.equal(Hunt.dryFootprint(river,40,110,14),false);
+ a.equal(Hunt.dryFootprint(river,75,110,18),true);
+ a.equal(Hunt.dryFootprint(river,0,0,18),true);
+ a.equal(Hunt.dryFootprint(river,0,30,18),false);
+ river.bridgeState.isPassable=()=>false;a.equal(Hunt.dryFootprint(river,0,0,18),false);
+});
+test('packs hold their final interior hunting ground until dawn, giving delayed rivals a chance to meet',()=>{
+ const left={...lairs[0],roam:[{x:760,y:830}]},right={...lairs[1],roam:[{x:2240,y:2170}]};
+ const {h}=setup({lairs:[left,right]});let arrived=false;
+ for(let t=340;t<452;t+=.1){h.step(t,.1,[],true);const p=h.packs[0];if(p.anchor===left.roam[0])arrived=true;else if(arrived)a.fail('pack left interior hunting ground before dawn')}
+ a.ok(arrived);
+});

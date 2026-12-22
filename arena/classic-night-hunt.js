@@ -4,6 +4,18 @@
  const TAU=2*Math.PI,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),point=(a,r,z)=>({x:a.x+Math.cos(z)*r,y:a.y+Math.sin(z)*r}),clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  const LAIRS=Object.freeze([0,1].map(side=>{const mirror=p=>Object.freeze(side?{x:3000-p.x,y:3000-p.y}:p);return Object.freeze({home:mirror({x:85,y:520}),gate:mirror({x:335,y:595}),patrol:mirror({x:520,y:680}),roam:Object.freeze([{x:880,y:1030},{x:1290,y:1460},{x:1420,y:1580}].map(mirror)),slots:Object.freeze([{x:85,y:484},{x:119,y:484},{x:85,y:520},{x:119,y:520},{x:85,y:556}].map(mirror))})}));
  const DEFAULTS=Object.freeze({cycle:480,warningAt:330,startAt:340,dawnAt:460,leaderHP:250,hunterHP:110,leaderDamage:24,hunterDamage:12,heavyDamage:34,leapDamage:28,leaderReward:30,hunterReward:9,speed:108,stalkSpeed:68,returnSpeed:138,boost:1.20,howlDuration:4,howlCooldown:19,markDuration:5,markCooldown:17,leapCooldown:12,heavyCooldown:7,detect:390,leash:480,pursuitSeconds:16,recovery:6,dangerRadius:150,withdrawHP:.35,successorDelay:4,lairs:LAIRS});
+ // Classic movement tolerates some shallows (bank >= 35), but large wolf
+ // models must keep their feet on the visibly dry bank or an intact deck.
+ function dryFootprint(river,x,y,body=14){
+  if(!river)return true;
+  if(Math.abs(river.bank(x,y))>=50+body*1.12)return true;
+  return river.bridges.some((b,i)=>{
+   if(river.bridgeState&&!river.bridgeState.isPassable(river.bridgeState.bridges[i]))return false;
+   const dx=x-b.x,dy=y-b.y,l=Math.abs(dx*b.c+dy*b.s),r=Math.abs(dx*b.s-dy*b.c);
+   return l<104&&r<32-body*.38
+  });
+ }
+ function drySegment(river,a,b,body){const n=Math.max(1,Math.ceil(dist(a,b)/8));for(let i=1;i<=n;i++){const f=i/n;if(!dryFootprint(river,a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f,body))return false}return true}
  const alive=w=>w&&w.hp>0;
  function createNightHunt(input={},api={}){
   const cfg={...DEFAULTS,...input},wolves=[],packs=[],pMemory=[];
@@ -58,7 +70,7 @@
     if(n>bestScore){bestScore=n;best=t}
    }
    if(!best){p.target=null;p.state='patrol';const roam=p.lair.roam;
-    if(roam?.length&&now>=p.dwellAt&&dist(center,p.anchor)<80){p.roamIndex=(p.roamIndex+1)%(roam.length+1);p.anchor=p.roamIndex===roam.length?p.lair.patrol:roam[p.roamIndex];p.dwellAt=now+4;}
+    if(roam?.length&&p.roamIndex<roam.length-1&&now>=p.dwellAt&&dist(center,p.anchor)<80){p.anchor=roam[++p.roamIndex];p.dwellAt=now+4;}
     return}
    if(best!==p.target){p.target=best;p.engageAt=now;p.engageOrigin={...center};p.state='observe';p.observeUntil=now+(p.cautious?1.3:.8);send('notice',w,{target:best})}
    if(p.commander?.leader){
@@ -148,5 +160,5 @@
   }
   return Object.freeze({step,reset:clear,wolves,packs,config:cfg});
  }
- return Object.freeze({DEFAULTS,LAIRS,createNightHunt})
+ return Object.freeze({DEFAULTS,LAIRS,dryFootprint,drySegment,createNightHunt})
 });

@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  const actual=await page.evaluate(()=>{while(kickoffActive())update(tickDuration);update=()=>{};soundOn=false;time=329;Object.assign(player,nearestFree({x:550,y:680},heroRadius(player)),{hp:5000,max:5000,spawnEnd:0});
  window.qaNight={blocked:0,overlap:0,protect:0,contacts:0,max:0};const realHit=hit;
  hit=function(a,b,...args){const old=b.hp,protectedBefore=nightProtected(b);const result=realHit(a,b,...args);if(nightWolf(a)&&b.hp<old){qaNight.contacts++;if(protectedBefore)qaNight.protect++;}return result};
- window.qaStep=(to)=>{while(time+.05<=to+.00001){time+=.05;nightHuntStep(.05);resolveHits();const ws=nightTargets();qaNight.max=Math.max(qaNight.max,ws.length);for(let i=0;i<ws.length;i++){const w=ws[i];if(!free(w.x,w.y,w.bodyRadius))qaNight.blocked++;for(let j=i+1;j<ws.length;j++)if(D(w,ws[j])<w.bodyRadius+ws[j].bodyRadius-3)qaNight.overlap++;}}renderClock=time;};
+ window.qaStep=(to)=>{while(time+.05<=to+.00001){time+=.05;nightHuntStep(.05);resolveHits();const ws=nightTargets();qaNight.max=Math.max(qaNight.max,ws.length);for(let i=0;i<ws.length;i++){const w=ws[i];if(!free(w.x,w.y,w.bodyRadius)||!ClassicNightHunt.dryFootprint(river,w.x,w.y,w.bodyRadius))qaNight.blocked++;for(let j=i+1;j<ws.length;j++)if(D(w,ws[j])<w.bodyRadius+ws[j].bodyRadius-3)qaNight.overlap++;}}renderClock=time;};
  qaStep(347);cameraFree=true;cameraFocus={x:520,y:680};cam.x=520;cam.y=680;draw();return {version:CLASSIC_RELEASE,enabled:nightHuntEnabled(),max:qaNight.max};});
  assert.equal(actual.enabled,true);assert.equal(actual.max,10);
  await page.waitForFunction(()=>modernRenderer.info().nightHunt?.visible>=4,null,{timeout:90000});
