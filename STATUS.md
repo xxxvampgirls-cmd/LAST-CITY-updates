@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 173.3 · Динамическое время суток (#138) · Сад сакуры · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 10:45 (Израиль)
+**Обновлено:** 22.12.2026, 10:46 (Израиль)
 
 **Очередь:** 48,8% закрытых пунктов · 21 готово / 1 в работе / 21 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** BATTLEFIELD-DUEL-OF-HONOR · Отдельный эксперимент, черновик #139, ожидается визуальная приёмка. Настоящий бой 1×1 и возврат проверены; CI запущен. Длительность в двух принятых дуэлях менялась, режим по умолчанию выключен.
+**Сейчас:** BATTLEFIELD-DUEL-OF-HONOR · Видео визуально одобрено, черновик #139 проходит CI. Настоящий бой 1×1 и возврат проверены; CI запущен. Длительность в двух принятых дуэлях менялась, режим по умолчанию выключен.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -45,7 +45,7 @@
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-MATCH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L129) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-WORLD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L130) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DAY-NIGHT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L131) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DUEL-OF-HONOR](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — в работе · Видео реального боя отправлено на визуальную приёмку. CI #139 выполняется; эксперимент выключен по умолчанию.
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DUEL-OF-HONOR](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — в работе · Владелец принял MP4; CI #139 выполняется, эксперимент выключен по умолчанию.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L133) — ожидает
 - LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4) · [PREMIUM TERRAIN DESIGN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L138) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [AUTO QA → общая приёмка Classic](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L144) — ожидает
@@ -113,6 +113,6 @@
 
 ## Блокеры и действия
 
-- DUEL OF HONOR: требуется отдельная визуальная приёмка и CI; разброс длительности экспериментальных матчей раскрыт.
+- DUEL OF HONOR: CI и публичная проверка ещё не завершены; разброс длительности раскрыт, режим экспериментальный.
 - Физические Android/RTX FPS и APK не подтверждены.
 - Разрушаемые мосты требуют визуального согласования. Онлайн пока только концепция.
