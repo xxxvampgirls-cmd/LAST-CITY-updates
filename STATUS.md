@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 172.7 · Исправление шлейфа миньонов в Саду сакуры (#132) · Cloudflare Pages
+**Опубликовано:** Classic 172.8 · Tactical Intelligence (#133) · Сад сакуры · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 00:58 (Израиль)
+**Обновлено:** 22.12.2026, 08:04 (Израиль)
 
-**Очередь:** 26,2% закрытых пунктов · 11 готово / 1 в работе / 30 ждут. Это не оценка готовности всей игры.
+**Очередь:** 35,7% закрытых пунктов · 15 готово / 1 в работе / 26 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** TACTICAL-1 · Приёмка полного блока ИИ в Саду сакуры. Проверен отход по приказу даже при осаде вражеской базы. Полный блок ИИ не выпущен: требуется проверить темп контрольного матча без приказов.
+**Сейчас:** TACTICAL-5 · Общая приёмка опубликованной 172.8. Четыре полных контрольных сценария завершены, CI 6/6, проверена опубликованная игра. Ожидается игровая проверка владельцем.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -25,11 +25,11 @@
 - Следом за MINION-SHADOW и PET EVOLUTION · SAKURA-MARROW (Dot) · [SAKURA-MARROW-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L87) — готово · Проверено и выполнено.
 - После SAKURA-MARROW · MATCH EXPERIENCE + RECALL · [MATCH EXPERIENCE](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L93) — готово · Проверено и выполнено.
 - После SAKURA-MARROW · MATCH EXPERIENCE + RECALL · [RECALL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L94) — готово · Проверено и выполнено.
-- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-1 — индивидуальный ИИ](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L101) — в работе · Проверен отход по приказу даже при осаде вражеской базы. Полный блок ИИ не выпущен: требуется проверить темп контрольного матча без приказов.
-- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-2 — командный ИИ](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L102) — ожидает
-- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-3 — герой и питомец](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L103) — ожидает
-- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-4 — пять сложностей](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L104) — ожидает
-- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-5 — производительность и приёмка](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L105) — ожидает
+- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-1 — индивидуальный ИИ](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L101) — готово · Проверено и выполнено.
+- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-2 — командный ИИ](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L102) — готово · Проверено и выполнено.
+- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-3 — герой и питомец](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L103) — готово · Проверено и выполнено.
+- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-4 — пять сложностей](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L104) — готово · Проверено и выполнено.
+- После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-5 — производительность и приёмка](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L105) — в работе · Функциональные тесты пройдены; физический FPS и приёмка владельцем ожидаются.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [COMBAT READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L110) — ожидает
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — ожидает
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — ожидает
@@ -59,6 +59,7 @@
 
 ## История обновлений
 
+- Classic 172.8 (#133): индивидуальный и командный ИИ, пять команд, пять сложностей, питомцы, экономические решения ботов.
 - Classic 172.7 (#132): убраны лишние метки миньонов в Саду сакуры, без отключения теней.
 - Classic 172.7 (#130): возврат на базу с питомцем; основной хостинг Cloudflare Pages.
 - Classic 172.6 (#129): 10 секунд подготовки и симметричный выход первой волны.
@@ -73,6 +74,8 @@
 
 ## Проверки
 
+- Classic 172.8: два полноценных 5×5 без приказов 12:47 и 11:09; два с приказами и покупками игрока 17:54 и 11:36. Все завершились разрушением базы, без выявленных в выборке нарушений игровой логики.
+- CI 6/6, проверки магазина и сохранения инвентаря после смены героя/возрождения; Babylon 844×390: 10 скелетов, меню команд и миньоны проверены.
 - Тестовая ветка команды «Отступаем»: 10 браузерных сценариев за обе команды, 11 модульных проверок.
 - Опытная тактика у вражеского фонтана: 14 проверок за обе стороны, первый удар по второй базе раньше. Матч 5×5 всё ещё не завершился за 30:00, выпуск удержан.
 - Сад сакуры: укус питомцев ботов после замаха и отмена при потере цели проверены за обе стороны; 11 тестов. Отдельный прогон 5×5 по-прежнему дошёл до 30:00 без победителя. Релиза нет.
@@ -98,5 +101,6 @@
 
 ## Блокеры и действия
 
-- Нативный APK на физическом Android не проверен.
+- Ожидается общая игровая приёмка владельцем.
+- Физические Android/RTX FPS и APK не подтверждены.
 - Разрушаемые мосты требуют визуального согласования. Онлайн пока только концепция.
