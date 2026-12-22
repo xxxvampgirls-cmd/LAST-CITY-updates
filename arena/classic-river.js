@@ -1,3 +1,54 @@
+// Optional experimental crossing state; the original river geometry stays intact.
+// All state transitions use gameplay seconds and are authoritative for both banks.
+function createBridgeState(crossings){
+  const hp=[440,520,400],repairSeconds=25,warningSeconds=2,immuneSeconds=18;
+  const bridges=crossings.map((b,id)=>({...b,id,kind:'bridge',team:2,name:'Мост '+(id+1),max:hp[id],hp:hp[id],phase:'open',repair:0,closeAt:0,immuneUntil:0,serial:0}));
+  const events=[];
+  const local=(b,p)=>{const dx=p.x-b.x,dy=p.y-b.y;return {l:dx*b.c+dy*b.s,r:dx*b.s-dy*b.c}};
+  const onDeck=(b,p)=>{const q=local(b,p);return Math.abs(q.l)<84&&Math.abs(q.r)<36};
+  const isPassable=b=>b.phase==='open'||b.phase==='immune'||b.phase==='closing';
+  const available=b=>b.phase==='open'||b.phase==='immune';
+  function transition(b,phase,t){
+    b.phase=phase;b.serial++;events.push({id:b.id,phase,t});
+  }
+  function damage(b,amount,t){
+    if(!bridges.includes(b)||!Number.isFinite(amount)||amount<=0||!Number.isFinite(t)||t<180||b.phase!=='open'||t<b.immuneUntil)return false;
+    if(amount>=b.hp&&bridges.filter(available).length<=1)return false;
+    b.hp=Math.max(0,b.hp-amount);
+    if(b.hp===0){b.closeAt=t+warningSeconds;transition(b,'closing',t);}
+    return true;
+  }
+  function canStep(from,to){
+    return !bridges.some(b=>!available(b)&&onDeck(b,to)&&!(b.phase==='closing'&&onDeck(b,from)));
+  }
+  function step(t,occupants=[],builders=[],dt=0){
+    for(const b of bridges){
+      if(b.phase==='immune'&&t>=b.immuneUntil)transition(b,'open',t);
+      if(b.phase==='closing'&&t>=b.closeAt){
+        if(!occupants.some(p=>onDeck(b,p))){
+          b.repair=0;b.closedAt=t;b.emergencyRestoration=false;transition(b,'closed',t);
+        }else if(t>=b.closeAt+7){
+          // If an evacuation gets interrupted, leave the physical deck intact.
+          b.hp=Math.ceil(b.max*.25);b.immuneUntil=t+12;transition(b,'open',t);
+        }
+      }
+      if(b.phase!=='closed'&&b.phase!=='repairing')continue;
+      // Exceptional hard cap: a contested crossing cannot disappear for the rest of a match.
+      if(t>=b.closedAt+100){b.repair=1;b.hp=b.max;b.immuneUntil=t+immuneSeconds;b.emergencyRestoration=true;transition(b,'immune',t);continue;}
+      const workers=builders.filter(w=>{
+        if(w.bridge!==b.id||w.alive!==true)return false;
+        const q=local(b,w);
+        return Math.abs(q.l)>=84&&Math.abs(q.l)<=126&&Math.abs(q.r)<=42;
+      });
+      if(!workers.length||dt<=0)continue;
+      if(b.phase==='closed')transition(b,'repairing',t);
+      b.repair=Math.min(1,b.repair+dt/repairSeconds);
+      if(b.repair>=1){b.hp=b.max;b.immuneUntil=t+immuneSeconds;transition(b,'immune',t)}
+    }
+  }
+  return {bridges,damage,step,canStep,local,onDeck,isPassable,available,drain:()=>events.splice(0)};
+}
+
 function riverLayout(w){
   const S=w.size;
   const bend=t=>Math.exp(-(((t-.34)/.102)**2));
@@ -19,17 +70,18 @@ function riverLayout(w){
     }
   }
 
+  const bridgeState=w.bridgeExperiment===true?createBridgeState(bridges):null;
   function blocked(x,y){
     if(Math.abs(x-y)>370)return false;
     const d=Math.abs(bank(x,y));
     if(d>95)return false;
-    for(const p of bridges){
+    for(const [i,p] of bridges.entries()){
       const dx=x-p.x,dy=y-p.y,l=Math.abs(dx*p.c+dy*p.s),r=Math.abs(dx*p.s-dy*p.c);
-      if(l<84&&r<50)return r>32;
+      if(l<84&&r<50)return r>32||(bridgeState&&!bridgeState.isPassable(bridgeState.bridges[i]))||false;
     }
     return d<35;
   }
-  return {bank,stream,bridges,blocked};
+  return {bank,stream,bridges,blocked,bridgeState};
 }
 let river=null;
 function crossesWater(a,b){
@@ -37,6 +89,6 @@ function crossesWater(a,b){
  const A=a.x-a.y,B=b.x-b.y;
  if(A>370&&B>370||A<-370&&B<-370)return false;
  const n=Math.ceil(Math.hypot(a.x-b.x,a.y-b.y)/12);
- for(let j=1;j<=n;j++)if(river.blocked(a.x+(b.x-a.x)*j/n,a.y+(b.y-a.y)*j/n))return true;
+ for(let j=1;j<=n;j++){const x=a.x+(b.x-a.x)*j/n,y=a.y+(b.y-a.y)*j/n;if(river.blocked(x,y)||(river.bridgeState&&!river.bridgeState.canStep(a,{x,y})))return true;}
  return false
 }

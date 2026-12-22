@@ -15,6 +15,8 @@ if(process.env.CI){
   ['tests/classic-graphics-presets-browser.cjs'],
   ['tests/classic-premium-terrain-browser.cjs'],
   ['tests/classic-recall-readability-browser.cjs'],
+  ['--test','tests/classic-bridges.test.cjs'],
+  ['tests/classic-bridge-browser.cjs'],
   ['--test','tests/classic-energy-golem.mjs'],
   ['tests/classic-energy-golem-browser.cjs'],
   ['--test','tests/classic-guardian-view.mjs'],
