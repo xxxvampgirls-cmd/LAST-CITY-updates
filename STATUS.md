@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 174.9 · Мастерство героев, ежедневные задания и титулы (#154) · Cloudflare Pages
+**Опубликовано:** Classic 175.0 · Дружба Кицунэ: 10 рангов и эмоции в 3D-галерее (#155) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 20:56 (Израиль)
+**Обновлено:** 22.12.2026, 21:25 (Израиль)
 
-**Очередь:** 67,9% закрытых пунктов · 38 готово / 3 в работе / 15 ждут. Это не оценка готовности всей игры.
+**Очередь:** 69,6% закрытых пунктов · 39 готово / 4 в работе / 13 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** LIVING-PETS-FOX · Подготовка расширения на существующей лисе Classic 174.9 опубликована и проверена. Использовать существующие PET EVOLUTION, модели и профиль, без дублирования.
+**Сейчас:** LIVING-PETS-ROSTER / LIVING-PETS-BOND · 175.1 · существующие восемь спутников 175.0 опубликована, CI 6/6. Пилот расширения проверен в матче с Пончиком и на восьми реальных 3D-моделях.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -33,10 +33,10 @@
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [COMBAT READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L110) — готово · Проверено и выполнено.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — в работе · Два контрпредмета опубликованы в 174.8, дальнейшие сборки и связки остаются.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · Мастерство, ежедневные медали и титулы опубликованы в 174.9; связь с коллекциями и остальные косметические награды остаются.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L116) — в работе · Следующий этап: проверка расширения на уже работающей лисе без новой модели и второй боевой прокачки.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — ожидает
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L116) — готово · Проверено и выполнено.
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — в работе · Существующие 8 готовы; пилот 175.1 проверен, остальные 8 из 14 запрошенных требуют согласованных моделей.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — ожидает
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-BOND](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L119) — ожидает
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-BOND](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L119) — в работе · Кицунэ опубликована; расширение на 8 существующих спутников готовится. Костюмы/цвета/совместные анимации ещё открыты.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-COLLECTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-TACTICAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L121) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L122) — ожидает
@@ -73,6 +73,7 @@
 
 ## История обновлений
 
+- Classic 175.0 (#155): дружба с Кицунэ, 10 косметических рангов и три эмоции в настоящей галерее.
 - Classic 174.9 (#154): 10 рангов мастерства каждого героя, ежедневные задачи UTC, медали и выбираемые косметические титулы.
 - Classic 174.8 (#153): все готовые эксперименты Сада сакуры включены по умолчанию; два контрпредмета; компактный мобильный магазин.
 - Classic 174.7 (#152): фирменный логотип и шрифт, лобби без наложений, шарф Ниндзя и доступность разрушения моста у всех десяти героев.
@@ -108,6 +109,8 @@
 
 ## Проверки
 
+- Публичная 175.0: точные три файла, контролируемый результат 40 XP, действительные клипы, сохранение после reload и смены питомца.
+- Classic 175.0: CI 6/6, полный 5×5 516,12 с, +25 дружбы, реальные клипы и отдельный профиль, сохранение и 320×568.
 - Classic 174.9: CI 6/6, точные публичные файлы, действительный мостовой вклад, контролируемый результат 100 XP/2 медали, выбор титула и сохранение на 320×568; прежний полный 5×5 подтверждён.
 - Публичная 174.8: действительный 3D мост 400→353 в 5:40, opt-out сохраняется; 10/10 доступность магазина, полный урон и покупки.
 - Classic 174.8: CI 6/6, точный публичный индекс, исходный магазин на 5 размерах включая 320×568, 7+2 unit и четыре парных полных матча.
@@ -181,3 +184,4 @@
 
 - Физические Android/RTX FPS и APK не подтверждены.
 - Онлайн пока только концепция.
+- Отсутствуют готовые согласованные модели восьми запрошенных питомцев; не подменять их.
