@@ -118,3 +118,8 @@
 
 - [OpenHyperAI](https://github.com/forest0xia/dota2bot-OpenHyperAI), MIT, [архитектура покупки](https://github.com/forest0xia/dota2bot-OpenHyperAI/blob/main/docs/ARCHITECTURE.md): раздельные списки экипировки по роли героя и проверенная транзакция магазина. Valve API/игровые данные/код не совместимы с Classic и не заимствуются; используется лишь общий подход отделения выбора сборки от её фактической покупки.
 - Базовый аудит Classic: три предмета, шесть ячеек, все полные сборки ботов 2+2+2 несмотря на различный порядок. Следующий эксперимент только после стабильной 174.6: сравнить бюджетные ролевые и ситуативные сборки на существующих предметах при неизменных ценах/характеристиках, заработанном золоте и условиях безопасного магазина; парные матчи Сада сакуры и проверка контригры. Это предварительное исследование, не реализация и не изменение баланса.
+
+## 22.12.2026 · LONG-TERM PROGRESSION / Hero Mastery
+
+- [Xsolla Longleap Unity packages](https://github.com/xsolla/longleap-unity-packages), [MIT](https://github.com/xsolla/longleap-unity-packages/blob/main/LICENSE): pattern of deriving achievement progress from gameplay and one grant per daily reset window. Unity, services, assets and code не заимствованы; только общий принцип. Никаких новых SDK, платных сервисов или ключей.
+- [MDN Web Storage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage): сохранения на одном origin между сессиями. Использован существующий ключ профиля Classic и маленькое namespaced поле, без нового хранилища; перенос между устройствами или серверный античит не заявляются. Дневной UTC-reset с защитой от отката локальных часов, ограниченный список processed results и чистая функция расчёта. Пилот проверен 4 unit и полным матчем, отдельная ветка.
