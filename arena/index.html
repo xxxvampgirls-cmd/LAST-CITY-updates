@@ -510,6 +510,13 @@ body.inmatch .skills #petBattleUltimate:before,body.inmatch .skills #petBattleUl
  #shop:has(.lc-counter-tab) .lc-counter-tab{min-width:36px}
  #shop:has(.lc-counter-tab):not(:has(.lc-counter-detail)) .lc-shop-safety{margin:3px 0;max-block-size:34px}
 }
+@media(orientation:portrait) and (max-width:480px){
+ body.inmatch #shop:has(.lc-counter-tab){max-height:min(52%,306px)}
+ #shop:has(.lc-counter-tab) .lc-shop-header{gap:4px}
+ #shop:has(.lc-counter-tab) .lc-shop-header h2{font-size:14px;line-height:1.15}
+ #shop:has(.lc-counter-tab) .lc-shop-header-actions .lc-shop-close{min-height:36px;padding-inline:4px;font-size:11px}
+ #shop:has(.lc-counter-tab) .lc-shop-safety{margin:3px 0 4px}
+}
 #shop .lc-counter-tab[aria-pressed="true"]{background:#46685e;border-color:#a5d6bd;color:#fff1d8}
 #shop .lc-counter-detail{grid-column:1/-1;color:#aed5da;font:600 10px/1.22 system-ui;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-overflow:clip}
 #shop:has(.lc-counter-detail){scroll-padding-top:49px}
