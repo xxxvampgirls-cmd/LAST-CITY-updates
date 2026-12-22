@@ -1,5 +1,5 @@
 const {test}=require('node:test'),a=require('node:assert/strict');
-const api=require('./classic-bot-siege-defense.js');
+const api=require('../arena/classic-bot-siege-defense.js');
 const hero=(i,x,team=0)=>({kind:'hero',i,team,x,y:0,hp:100,max:100,spec:{range:130}});
 const you=hero(0,10),h1=hero(1,230),h2=hero(2,250),h3=hero(3,280),h4=hero(4,320),enemy=hero(0,375,1);
 const base={x:0,y:0,hp:1000,max:1000,kind:'base',team:0};
@@ -68,4 +68,17 @@ test('training can execute a Lord call as a safe pair, never send a single bot',
  a.equal(c.read(ctx({now:51})),null);
  a.equal(c.read(ctx({now:52,heroes:[you,h1,enemy]})),null);
  a.deepEqual(c.read(ctx({now:52})).heroes.map(h=>h.i),[4,3]);
+});
+test('retreat prioritizes exposed allies across the map and respects every difficulty cap',()=>{
+ const far=hero(4,2650), healer={...hero(5,2800),aiHeal:true},busy=hero(6,2950);
+ for(let level=0;level<api.DIFFICULTIES.length;level++){
+  const c=tactics(),p=api.DIFFICULTIES[level];
+  a.equal(c.issue('retreat',50,0,level),true);
+  const state=ctx({heroes:[you,h1,h2,h3,far,healer,busy,enemy],busy:x=>x===busy});
+  a.equal(c.read({...state,now:50+p.lag-.01}),null);
+  const order=c.read({...state,now:50+p.lag+.01});
+  a.deepEqual(order.heroes,[far,h3,h2,h1].slice(0,p.maxBots));
+  a.equal(order.target,base);
+  a.equal(c.read({...state,now:62}),null);
+ }
 });
