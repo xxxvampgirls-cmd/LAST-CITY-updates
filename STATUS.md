@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 175.4 · Индивидуальные эмоции питомцев (#159) · Cloudflare Pages
 
-**Обновлено:** 22.12.2026, 23:55 (Израиль)
+**Обновлено:** 23.12.2026, 00:04 (Израиль)
 
-**Очередь:** 75% закрытых пунктов · 42 готово / 6 в работе / 8 ждут. Это не оценка готовности всей игры.
+**Очередь:** 75% закрытых пунктов · 42 готово / 7 в работе / 7 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** BATTLEFIELD-NIGHT-HUNT · 175.5 · Ночная охота, CI и видео Две стаи, сухой берег, лидер, возврат и звук реализованы в кандидате. 12 unit, два контрольных матча, мобильный 3D тест. Дополнительная проверка баланса и визуальная приёмка впереди.
+**Сейчас:** AUTO QA → общая приёмка Classic · Сравнение отчётов и автоматическая диагностика #161: существующий FAST AUTO QA исправлен и расширен; 4 unit и короткий реальный x1/x30 прошли. Ночная охота #160 ждёт визуальной приёмки, CI 5/6.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -45,13 +45,13 @@
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-MATCH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L129) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-WORLD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L130) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DAY-NIGHT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L131) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-NIGHT-HUNT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — в работе · Draft #160: основные механики реализованы, проверен сухой берег и реальные 3D риги. CI, уточнение баланса, видео и визуальная приёмка; не опубликовано.
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-NIGHT-HUNT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — в работе · Draft #160: 12 unit, мобильная 3D проверка, 4 парных полных матча без выявленных нарушений. Видео передано. CI 5/6, визуальная приёмка ожидается; не опубликовано.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DUEL-OF-HONOR](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L133) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L134) — готово · Проверено и выполнено.
 - Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN · [GRAPHICS-PRESETS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L138) — готово · Проверено и выполнено.
 - Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN · [HERO SHADOWS & RECALL READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L140) — готово · Проверено и выполнено.
 - LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4) · [PREMIUM TERRAIN DESIGN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L144) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [AUTO QA → общая приёмка Classic](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L150) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [AUTO QA → общая приёмка Classic](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L150) — в работе · Draft #161: запуск после kickoff, точное сравнение готовых отчётов, 4 unit и реальный x1/x30; интеграция лёгкой проверки в существующий CI после #160.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L152) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO PERSONALITY → существующие задачи движений героев](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L153) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO EVOLUTION → развитие героя внутри матча](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L154) — ожидает
@@ -113,6 +113,8 @@
 
 ## Проверки
 
+- Night Hunt #160: 4 пары полных 5×5 до победы, длительность +5,57–40,50%, три разных исхода, выявленных нарушений навигации/защищённых зон нет; баланс предварительный, реальные аппаратные FPS не измерены.
+- FAST AUTO QA #161: 4 unit, x1/x30 на реальной Classic 175.4 за 12 игровых секунд с равными состояниями; сравнение старых логов без повторных матчей.
 - Кандидат 175.5: реальные мобильные 3D риги, 101 контакт, 10 волков, 4 аудиобуфера, законная награда, ноль выявленных нарушений сухого берега/коллизий/защиты и возврат. 12 unit/asset.
 - Кандидат 175.5: два парных полных 5×5 seed137, включённая охота 663,88 / 910,78 с, один изменившийся победитель; эксперимент выключен совпал с публичной 175.4. Дополнительный баланс проверяется.
 - Публичная 175.4: точные HTML/JS, 4 индивидуальных клипа, возвращение к ожиданию и стационарная реакция на хозяина, 10 героев.
@@ -197,6 +199,7 @@
 
 ## Блокеры и действия
 
+- Ночная охота 175.5: нужна визуальная приёмка перед публикацией; финальный CI в работе.
 - Физические Android/RTX FPS и APK не подтверждены.
 - Онлайн пока только концепция.
 - Отсутствуют готовые согласованные модели восьми запрошенных питомцев; не подменять их.
