@@ -23,7 +23,7 @@ window.createCyberwolfAudio=createCyberwolfAudio;
 import {createCastContext,updateCastContext} from './classic-cast-context.mjs?v=living1';
 window.ClassicCastContext={createCastContext,updateCastContext};
 import {makeClassicWeapon,supportClassicGrip,installClassicWeaponTrail,classicGripOffset,LAVA_FOCUS_MOUNT} from './classic-weapon-kit.mjs?v=jade-sickle1-lava-focus1';
-import {createFoxRenderer} from './classic-fox-render.mjs?v=fox-shelter1';
+import {createFoxRenderer} from './classic-fox-render.mjs?v=pet-emotions1';
 import {bindFeet,floorContact} from './classic-feet.mjs?v=classic-motion-living1';
 import {loadLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=ninja-scarf1';
 window.classicImpactDelay=impactDelay;
@@ -747,13 +747,13 @@ if(g){
  }
  function updatePartyFoxRender(v){
   if(!rigEnabled){partyFoxRenderer?.hide();return;}
-  const dt=partyLastRender===null?1/60:Math.max(0,v.time-partyLastRender);
-  partyLastRender=v.time;
+  const visualClock=v.heroTime??v.time,dt=partyLastRender===null?1/60:Math.max(0,visualClock-partyLastRender);
+  partyLastRender=visualClock;
   if(!partyFoxRenderer&&v.partyFoxes?.length){
    partyFoxRenderer=createFoxRenderer({B,scene,max:10,visibleDistance:450,groundY:classic.height});
    scene.onDisposeObservable.addOnce(()=>partyFoxRenderer.dispose());
   }
-  partyFoxRenderer?.sync(v.partyFoxes||[],{x:v.cam.x,z:v.cam.y},dt||1/60);
+  partyFoxRenderer?.sync(v.partyFoxes||[],{x:v.cam.x,z:v.cam.y},dt||1/60,Math.max(0,visualClock-v.time));
  }
  function render(w,v,data){let now=performance.now();if(last&&now-last<500){let dt=now-last;avg=avg*.92+dt*.08;samples.push(dt);if(samples.length>180)samples.shift()}last=now;const sameTerrain=worldId===w.id;if(!sameTerrain)setup(w);if(frame%30===0&&samples.length){calls=meter.drawCallsCounter?.current||0;meanFPS=Math.round(1000*samples.length/samples.reduce((a,b)=>a+b,0));let a=samples.slice().sort((x,y)=>x-y);p95=a[Math.min(a.length-1,Math.floor(a.length*.95))];p99=a[Math.min(a.length-1,Math.floor(a.length*.99))];let slow=a.slice(-Math.max(1,Math.ceil(a.length*.01)));fps1low=1000/(slow.reduce((x,y)=>x+y,0)/slow.length)}
   if(frame>30&&now-lastChange>1800){const budget=1000/(window.classicHUD?.limit||120);if(avg>budget*1.23&&cpu<avg*.85)scale=Math.max(fast?.52:mobile?.60:.72,scale-.04);else if(avg<budget*1.05)scale=Math.min(fast?.88:1,scale+.02);if(shadowGen&&!sakuraPresetActive){if(avg>24)scene.shadowsEnabled=false;else if(avg<17.4)scene.shadowsEnabled=true}if(post&&!sakuraPresetUltra){if(avg>23)post.bloomEnabled=false;else if(avg<17.4)post.bloomEnabled=true}lastChange=now}
@@ -763,7 +763,7 @@ if(g){
   if(waterTex){waterTex.uOffset=v.time*.023;waterTex.vOffset=v.time*.011}const sky=skyFor(w,v);if(shadowGen&&frame%2===0){
    if(sky&&window.classicHUD?.dayNight!=='day'){const d=sky.sunDirection;sun.position.set(v.cam.x-d[0]*1000,-d[1]*1000,v.cam.y-d[2]*1000);}
    else sun.position.set(v.cam.x-450,900,v.cam.y+350)
-  }if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y)}if(w.index===0&&settings.get("legacyWorld")!=="1")classic.update(v,sky);campArt.sync(w);campArt.update({x:v.cam.x,z:v.cam.y},Math.hypot(W,H)*.72+105,v,Math.min(.1,avg*.001));atmosphere.update(v,w,classic.height,sky);updateContacts(v.contacts||[],sameTerrain);updateHeroShadows(v.contacts||[],sky);updateEffects(v.effects||[]);let newPet=fox&&rigEnabled?v.fox:null;if(newPet){fox.setVariant?.(newPet.variant);fox.update(newPet,v.time,(x,y)=>classic.height(x,y));fox.root.position.y+=classic.height(newPet.x,newPet.y)}else fox?.hide();wolfView.sync(w,v);scarabView.sync(w,v);lordView.sync(w,v.siegeLord?{...v,bosses:[...(v.bosses||[]),v.siegeLord]}:v);if(jungleNativeOnly&&!jungleLordRecovery&&!jungleModels.has('lord')&&(v.bosses||[]).some(z=>z.kind==='lord'&&z.hp>0&&!lordView.has(z))){
+  }if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y)}if(w.index===0&&settings.get("legacyWorld")!=="1")classic.update(v,sky);campArt.sync(w);campArt.update({x:v.cam.x,z:v.cam.y},Math.hypot(W,H)*.72+105,v,Math.min(.1,avg*.001));atmosphere.update(v,w,classic.height,sky);updateContacts(v.contacts||[],sameTerrain);updateHeroShadows(v.contacts||[],sky);updateEffects(v.effects||[]);let newPet=fox&&rigEnabled?v.fox:null;if(newPet){fox.setVariant?.(newPet.variant);fox.update(newPet,v.heroTime??v.time,(x,y)=>classic.height(x,y));fox.root.position.y+=classic.height(newPet.x,newPet.y)}else fox?.hide();wolfView.sync(w,v);scarabView.sync(w,v);lordView.sync(w,v.siegeLord?{...v,bosses:[...(v.bosses||[]),v.siegeLord]}:v);if(jungleNativeOnly&&!jungleLordRecovery&&!jungleModels.has('lord')&&(v.bosses||[]).some(z=>z.kind==='lord'&&z.hp>0&&!lordView.has(z))){
    jungleLordRecovery=withJungleArchiveBudget(archiveRequest,signal=>loadJungleArchive(['lord'],null,signal)).catch(e=>{if(!scene.isDisposed)console.warn('Jungle Lord recovery',e)});
   }plasmaView.sync(w,v);droneView.sync(w,v);const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!wolfView.has(p.neutral)&&!scarabView.has(p.neutral)&&!lordView.has(p.neutral)&&!plasmaView.has(p.neutral)&&!droneView.has(p.neutral)&&!jungleHidden.has(p.key));updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time,fortressOn(w.index,settings)));updateRigs(v.heroes||[],v.heroTime??v.time);updatePartyFoxRender(v);characterDebug(v.characterDebug);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
  }
