@@ -132,8 +132,8 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
   const nightAudit={supported:nightSupported,enabled:nightEnabled,samples:0,maxActive:0,maxPacks:[0,0],heroContacts:0,damageByTeam:[0,0]};
   const records={spawn:{},clear:{},towerDown:[],baseOpen:[null,null],baseHit:[null,null],cap:[],maxOverlap:{depth:0},maxBlockedStreak:{s:0},maxPairOverlapStreak:{s:0},badGround:[],runout:[]};
   const add=(o,k,n=1)=>o[k]=(o[k]||0)+n;
-  const comboAudit={enabled:typeof teamComboEnabled==='function'&&teamComboEnabled(),count:0,bonus:0,byTeam:[0,0],hero:0,pet:0};const beforeCombo=typeof comboFeedback==='function'?comboFeedback:null;
-  if(teamCombo!=='auto'&&beforeCombo)comboFeedback=function(a,b,p){comboAudit.count++;comboAudit.bonus+=p.bonus;comboAudit.byTeam[a.team]++;comboAudit[p.source.kind]++;return beforeCombo(a,b,p)};
+  const comboAudit={enabled:typeof teamComboEnabled==='function'&&teamComboEnabled(),count:0,bonus:0,byTeam:[0,0],hero:0,pet:0,reactions:{},control:0};const beforeCombo=typeof comboFeedback==='function'?comboFeedback:null;
+  if(teamCombo!=='auto'&&beforeCombo)comboFeedback=function(a,b,p){comboAudit.count++;comboAudit.bonus+=p.bonus;comboAudit.byTeam[a.team]++;comboAudit[p.source.kind]++;const reaction=p.reaction||"synergy";comboAudit.reactions[reaction]=(comboAudit.reactions[reaction]||0)+1;if(p.slow>0&&b.hp>0)comboAudit.control++;return beforeCombo(a,b,p)};
   if(teamCombo!=='auto'&&comboAudit.enabled!==(teamCombo==='1'))throw Error('Requested combo mode unavailable');
   const before=hit,botBefore=bot,ultBefore=heroUltimate,evolutionAudit={choice:evolutionChoice,chosenAt:null,casts:0,afterChoice:0};
   if(evolutionChoice)heroUltimate=function(h,es){const ok=ultBefore(h,es);if(ok&&h===player){evolutionAudit.casts++;if(h.heroEvolution)evolutionAudit.afterChoice++}return ok};

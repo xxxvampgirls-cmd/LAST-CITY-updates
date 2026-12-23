@@ -33,3 +33,22 @@ test('blocked finishing blow does not consume mark, death/arena transition clear
  assert.equal(C.commit(t,p,2,50),true);assert.equal(C.commit(t,p,2,50),false);assert.equal(t.comboReadyAt,10);
  C.clear(t);assert.equal(t.comboReadyAt,undefined);assert.equal(t.comboMark,undefined)
 });
+test('earth + storm trades half bonus for a brief slow on a real living contact, both sides/order',()=>{
+ for(const team of [0,1]) for(const rev of [false,true]){
+  const t=h(1-team,(1-team)*5),pair=[hero(team,team*5+2),hero(team,team*5+3)];if(rev)pair.reverse();
+  hit(t,pair[0],1);const p=C.plan(t,pair[1],2,150);
+  assert.equal(p.reaction,'storm-seal');assert.equal(p.bonus,5);assert.equal(p.slow,.45);
+  assert.equal(C.commit(t,p,2,0),false);assert.equal(t.petSlowUntil,undefined);
+  assert.equal(C.commit(t,p,2,50),true);assert.equal(t.petSlowUntil,2.45);assert.equal(t.comboReadyAt,10);
+  assert.equal(C.commit(t,p,2,50),false);
+ }
+});
+test('reaction identities deterministic and bounded, no control on dead targets or stronger existing slow',()=>{
+ for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){
+  const a=hero(0,i),b=hero(0,j),x=ready(),y=ready();hit(x,a,1);hit(y,b,1);
+  const px=C.plan(x,b,2,100),py=C.plan(y,a,2,100);assert.equal(px.reaction,py.reaction);assert.ok(typeof px.reaction==='string'&&px.reaction.length>0);assert.ok(px.bonus<=8);assert.ok(px.slow<=.45);
+ }
+ const t=ready();hit(t,hero(0,2),1);const q=C.plan(t,hero(0,3),2,100);t.hp=0;assert.equal(C.commit(t,q,2,50),true);assert.equal(t.petSlowUntil,undefined);
+ const s=ready();s.petSlowUntil=8;hit(s,hero(0,2),1);hit(s,hero(0,3),2);assert.equal(s.petSlowUntil,8);
+ const z=ready();hit(z,pet(0,1),1);const p=C.plan(z,hero(0,1),2,100);assert.equal(p.reaction,'companion-link');assert.equal(p.bonus,8);assert.equal(p.slow,0);
+});

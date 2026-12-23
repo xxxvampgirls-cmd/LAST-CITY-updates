@@ -9,6 +9,17 @@
  'use strict';
  const KEY='classic.language.v1',CYR=/[А-Яа-яЁё]/;
  const pairs=`СИНЕРГИЯ	SYNERGY
+СВЯЗЬ ДУХОВ	SPIRIT LINK
+РАСКОЛ	SUNDER
+ЛЕЗВИЕ СВЕТА	LIGHT BLADE
+ЗАТМЕНИЕ	ECLIPSE
+ВИХРЬ КЛИНКОВ	BLADE STORM
+ИМПУЛЬС РАССВЕТА	DAWN PULSE
+ПЕЧАТЬ ТЕНИ	SHADOW SEAL
+ГРОЗОВАЯ ПЕЧАТЬ	STORM SEAL
+ИМПУЛЬС БЕЗДНЫ	VOID PULSE
+ГРОМОВОЙ ИМПУЛЬС	THUNDER PULSE
+НОЧНАЯ БУРЯ	NIGHT STORM
 Развитие ульты	Ultimate evolution
 Частая	Frequent
 Мощная	Powerful
