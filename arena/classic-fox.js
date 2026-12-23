@@ -11,8 +11,9 @@ function freePetAI(h,p,dt){
  // Staged prototype: absent progression leaves existing pets on the live rules.
  const battleTarget=z=>{
    const level=h.petBattleLevel;
-   if(!pilot)return true;
-   if(protect&&(z.kind!=='hero'||D(h,z)>65))return false;
+   if(!pilot)return !nightWolf(z);
+   if(protect&&((z.kind!=='hero'&&!nightWolf(z))||D(h,z)>65))return false;
+   if(nightWolf(z))return z.exposed&&level>=3&&(nightWolfThreat(z,h)||command);
    if(z.kind==='hero')return level>=4&&z.team===1-h.team&&!(p.slowReadyAt>time)&&p.commandUntil>time;
    if(z.kind==='minion')return level>=2&&z.team===1-h.team;
    if(z.kind==='camp'||z.kind==='guardian'||z.kind==='lord')return level>=3&&z.team===2;
@@ -57,7 +58,7 @@ function freePetAI(h,p,dt){
  }else if(!(p.think>time)){
    p.think=time+.2;
    const valid=z=>alive(z)&&battleTarget(z)&&z.kind!=='tower'&&z.kind!=='base'&&D(h,z)<targetLimit&&visibleTarget(z);
-   const pool=command&&!protect?enemies(h.team).concat(camps,bosses):enemies(h.team);
+   const pool=command&&!protect?enemies(h.team).concat(camps,bosses,nightTargets()):enemies(h.team).concat(nightTargets().filter(w=>nightWolfThreat(w,h)));
    const z=command&&p.enemy&&valid(p.enemy)?p.enemy:
     near(h,pool,protect?65:command?220:100,valid)||
     (pilot&&!protect&&h.petBattleLevel>=3?near(h,camps,100,c=>c.kind==='camp'&&c.agg>time&&c.attacker===h&&valid(c)):null);

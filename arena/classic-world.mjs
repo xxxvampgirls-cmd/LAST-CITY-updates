@@ -322,6 +322,17 @@ function layoutWorld(w,valley,library,settings) {
     }
   }
   for(const o of w.lamps)put('lantern',o.x,o.y,7,23,0);
+  // Two natural lair mouths at the western/eastern mountain foot. All
+  // additional stone footprints are outside the playable x/y>20 boundary.
+  // Existing crag/peak GLBs and materials; no new blocking objects or map.
+  if(w.index===0&&w.nightLairs?.length)for(const l of w.nightLairs){
+    const east=l.home.x>S/2,d=east?-1:1,x=east?S:0,y=l.home.y;
+    for(const dy of [-71,71])put('crag',x-d*49,y+dy,58,84,dy>0?.42:-.42,{base:-6});
+    put('peak',x-d*127,y,115,132,east?Math.PI:0,{base:-12});
+    // Continuous stone entrance is authored in makeLand below; no floating lintel.
+    put('crag',x-d*118,y,51,43,east?Math.PI:0,{base:-8});
+    for(const dy of [-91,91])put('pine',x-d*27,y+dy,24,53,east?Math.PI:0,{base:-4});
+  }
   // Border forest and mountain amphitheatre. No camera-distance mesh swaps.
   for(let edge=0;edge<4;edge++){
     const putEdge=(name,t,d,r,h,angle)=>put(name,[t,S+d,S-t,-d][edge],[ -d,t,S+d,S-t][edge],r,h,angle,{base:-4});
@@ -404,7 +415,7 @@ function guardianData(B) {
 
 export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,high=false}){
   const library=new Map(),failures=new Set(),pending=new Map();
-  let valley=null,deckBridges=[],bridgeCasters=[],bridgeState=null,bridgeVisuals=[],bridgeFragments=null,objects=[],materials=[],textures=[],batches=[],water=null,foam=null,riverMat=null,lastSky=null,nightGlowMat=null,disposed=false;
+  let valley=null,deckBridges=[],bridgeCasters=[],nightLairCasters=[],bridgeState=null,bridgeVisuals=[],bridgeFragments=null,objects=[],materials=[],textures=[],batches=[],water=null,foam=null,riverMat=null,lastSky=null,nightGlowMat=null,disposed=false;
   let lastHX=NaN,lastHY=NaN;
   let droneCanopies=new Map(),lastDroneX=null,lastDroneY=null,droneCanopyFaded=0;
   let source='painted',worldInstances=0,lastX=NaN,lastY=NaN,lastWidth=NaN,lastHeight=NaN,lastCa=NaN,lastSa=NaN,lastPitch=NaN,lastWind=-1;
@@ -511,6 +522,16 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     const tier=window.classicHUD?.quality;
     const res=valley.battleground?({Low:1024,Medium:1536,High:2048,Ultra:mobile?2048:3072}[tier]||2048):fast?1024:mobile?1536:high?3072:2048;
     const canvas=paintValley(w,valley,layout,res),tex=dynamic('garden atlas',res,res);
+    // A feathered dirt/moss trail follows the safe lair entry; texture only.
+    if(w.index===0&&w.nightLairs?.length){
+      const c=canvas.getContext('2d'),rand=seedGen(9271);c.save();c.scale(res/S,res/S);c.lineCap='round';c.lineJoin='round';
+      for(const l of w.nightLairs){const dir=l.home.x>S/2?-1:1,x=dir===1?0:S,y=l.home.y,g=l.gate;
+        for(const [width,rgba] of [[49,'rgba(103,94,76,.13)'],[33,'rgba(127,110,85,.18)'],[17,'rgba(142,121,92,.18)']]){
+          c.strokeStyle=rgba;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(l.home.x+dir*38,y-17,g.x,g.y);c.stroke();
+        }
+        for(let i=0;i<66;i++){const u=rand(),px=x+(g.x-x)*u,py=y+(g.y-y)*u+Math.sin(u*5)*9+(rand()-.5)*28;c.fillStyle=i%3?'rgba(198,183,153,.16)':'rgba(61,70,51,.18)';c.beginPath();c.ellipse(px,py,1+rand()*4,1+rand()*2,rand()*3,0,Math.PI*2);c.fill();}
+      }c.restore();
+    }
     tex.getContext().drawImage(canvas,0,0);tex.update(false);
     tex.anisotropicFilteringLevel=4;tex.wrapU=tex.wrapV=B.Texture.CLAMP_ADDRESSMODE;
     const m=surface('moss / limestone');
@@ -540,6 +561,52 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         }
         geometry('garden sector '+i+':'+j,tile,m).freezeWorldMatrix();
       }
+    }
+    // Stitch a non-playable mossy foothill shoulder to the exact terrain edge.
+    // Same atlas/material; no change to any playable height or navigation.
+    if(w.index===0&&w.nightLairs?.length)for(const l of w.nightLairs){
+      const east=l.home.x>S/2,dir=east?-1:1,edge=east?S:0,py=l.home.y,rows=20,cols=9,positions=[],uvs=[],indices=[],normals=[];
+      for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+        const v=j/rows,u=i/cols,z=py+(v-.5)*420,x=edge-dir*u*270;
+        const h0=valley.land(edge,z),soft=Math.sin(Math.PI*v)**.65;
+        const rise=54*Math.sin(u*Math.PI*.80)*soft,base=h0*(1-u)-5*u;
+        positions.push(x,base+rise+(u>0?2*Math.sin(j*.9+i*.7)*soft*u:0),z);
+        uvs.push(edge/S,z/S);
+        if(i<cols&&j<rows){const k=j*(cols+1)+i,sp=cols+1;
+          if(east)indices.push(k,k+sp,k+1,k+1,k+sp,k+sp+1);else indices.push(k,k+1,k+sp,k+1,k+sp+1,k+sp);}
+      }
+      B.VertexData.ComputeNormals(positions,indices,normals,{useRightHandedSystem:true});if(normals[1]<0)for(let i=0;i<normals.length;i++)normals[i]*=-1;
+      const shoulder=new B.VertexData();Object.assign(shoulder,{positions,indices,uvs,normals});
+      geometry('night hunt mountain shoulder',shoulder,m).freezeWorldMatrix();
+    }
+    // Connected faceted arch: flank footings stay outside the walkable boundary;
+    // the overhang extends toward the lair slots only above safe body clearance.
+    if(w.index===0&&w.nightLairs?.length){
+      const positions=[],indices=[],colors=[],normals=[];
+      const face=(pts,tone,want)=>{
+        const a=B.Vector3.FromArray(pts[0]),b=B.Vector3.FromArray(pts[1]),c=B.Vector3.FromArray(pts[2]);
+        let n=B.Vector3.Cross(b.subtract(a),c.subtract(a)).normalize();
+        if(B.Vector3.Dot(n,B.Vector3.FromArray(want))<0){pts=[pts[0],pts[3],pts[2],pts[1]];n.scaleInPlace(-1);}
+        const k=positions.length/3;for(const q of pts){positions.push(...q);colors.push(...tone,1);normals.push(n.x,n.y,n.z)}indices.push(k,k+1,k+2,k,k+2,k+3);
+      };
+      for(const l of w.nightLairs){
+        const east=l.home.x>S/2,dir=east?-1:1,edge=east?S:0,y=l.home.y,b0=valley.land(edge,y),N=12;
+        const ring=(i,outer,front)=>{const theta=i*Math.PI/N,h=Math.sin(theta),c=Math.cos(theta),r=(outer?86:59)*(1+.045*Math.sin(i*2.7+(outer?1:0))),z=y+c*r;
+          const px=front?edge+dir*(6+61*Math.pow(Math.max(0,(h-.78)/.22),1.4)):edge-dir*(56+7*Math.sin(i*1.6));
+          return [px,b0+(outer?96:76)*h*(1+.035*Math.sin(i*2.13)),z];};
+        for(let i=0;i<N;i++){
+          const theta=(i+.5)*Math.PI/N,tint=.83+.12*Math.sin(i*2.4),moss=Math.sin(theta)>.8?[.48*tint,.55*tint,.46*tint]:[.49*tint,.53*tint,.60*tint];
+          face([ring(i,true,true),ring(i,false,true),ring(i+1,false,true),ring(i+1,true,true)],moss,[dir,0,0]);
+          face([ring(i,true,false),ring(i+1,true,false),ring(i+1,false,false),ring(i,false,false)],moss,[-dir,0,0]);
+          face([ring(i,false,true),ring(i,false,false),ring(i+1,false,false),ring(i+1,false,true)],[.22,.27,.30],[0,-Math.sin(theta),-Math.cos(theta)]);
+          face([ring(i,true,true),ring(i+1,true,true),ring(i+1,true,false),ring(i,true,false)],moss,[0,Math.sin(theta),Math.cos(theta)]);
+        }
+        // Deep, shadowed rock behind the opening, outside the playable square.
+        const x=edge-dir*106;face([[x,b0-4,y-68],[x,b0+76,y-68],[x,b0+76,y+68],[x,b0-4,y+68]],[.095,.13,.15],[dir,0,0]);
+      }
+      const data=new B.VertexData();Object.assign(data,{positions,indices,colors,normals});
+      const mat=surface('night hunt cave basalt');mat.diffuseColor=rgb(.94,.94,.94);mat.emissiveColor=rgb(.065,.078,.093);mat.specularColor=rgb(.015,.015,.016);mat.backFaceCulling=false;
+      const arch=geometry('night hunt connected stone lairs',data,mat);arch.useVertexColors=true;arch.freezeWorldMatrix();nightLairCasters.push(arch);
     }
     const skirt=surface('mountain shelf');skirt.diffuseColor=color('#62716b');
     const floor=dynamic('slate terraces',256,256),ctx=floor.getContext(),rand=seedGen(283);
@@ -878,7 +945,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     }
   }
   function clear(){
-    deckBridges=[];bridgeCasters=[];bridgeState=null;bridgeVisuals=[];bridgeFragments=null;duelGround=null;
+    deckBridges=[];bridgeCasters=[];nightLairCasters=[];bridgeState=null;bridgeVisuals=[];bridgeFragments=null;duelGround=null;
     for(const o of objects)o.dispose();
     for(const m of materials)m.dispose();
     for(const t of textures)t.dispose();
@@ -1075,7 +1142,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       if(Math.abs(x-b.x)<142+extent&&Math.abs(y-b.y)<142+extent)return null;
     return valley.land;
   }
-  return {prepare,setup,update,clear,shadowCasters:()=>batches.filter(b=>/^(sakura|maple|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|lantern)$/.test(b.key)).map(b=>b.mesh).concat(bridgeCasters),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:bridgeState?.bridges.some(b=>!bridgeState.isPassable(b)&&bridgeState.onDeck(b,{x,y}))?valley.land(x,y):valley?.height(x,y)||0,
+  return {prepare,setup,update,clear,shadowCasters:()=>batches.filter(b=>/^(sakura|maple|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|lantern)$/.test(b.key)).map(b=>b.mesh).concat(bridgeCasters,nightLairCasters),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:bridgeState?.bridges.some(b=>!bridgeState.isPassable(b)&&bridgeState.onDeck(b,{x,y}))?valley.land(x,y):valley?.height(x,y)||0,
     info:()=>({bridgeVisuals:bridgeVisuals.map(q=>({id:q.id,variant:q.variant,wear:q.wear||0,triangles:q.triangles,water:q.variant==='closed'||q.variant==='repairing',debris:q.rubble.isEnabled()})),terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,droneCanopyFocus:lastDroneX,droneCanopyFaded,
       sceneryGLB:Object.keys(KIT).filter(key=>library.has(key)).length,sceneryPlaced:worldInstances,sceneryErrors:failures.size,
       nightPanels:batches.reduce((n,b)=>n+(b.light?.isEnabled()?b.light.thinInstanceCount:0),0),foliageLevels:batches.filter(b=>b.lods).map(b=>b.level),sceneryVisible:batches.reduce((n,b)=>n+b.shown.length,0)}),

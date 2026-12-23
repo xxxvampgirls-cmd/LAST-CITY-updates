@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "completeness": "initial_partial_inventory",
   "rules": [
     "Before new downloads, inventory local project, donor archives and relevant remote branches.",
@@ -256,6 +256,36 @@
       "credit": "Rigged and animated with Marrow by bxzex (marrowrig.com)",
       "license": "Original Classic weapon; source mesh and textures authorized by their owner for this game; incorporated Marrow rig and animations credited, no standalone asset distribution.",
       "status": "verified_in_classic_release_candidate_172_5"
+    },
+    {
+      "id": "classic-night-hunt-wolf",
+      "kind": "CC0_skinned_model_candidate",
+      "path": "arena/classic-night-wolf.glb",
+      "author": "Quaternius",
+      "source": "https://poly.pizza/m/P1gU3Qkr9r",
+      "license": "CC0-1.0",
+      "source_sha256": "16ac96339d06f7def9af20d5d9b27622d61e53580dab43970c9edb1bffbe8f84",
+      "sha256": "ac127403528a733b3ea3769e56149cc154212db5d0af22d4539a56bb949c828b",
+      "bytes": 588896,
+      "triangles": 1962,
+      "joints": 51,
+      "weighted_joints": 46,
+      "clips": 12,
+      "status": "verified_candidate_awaiting_visual_acceptance_and_CI",
+      "notes": "Original skeleton root Body invalid for four weighted IK chains; corrected common ancestor AnimalArmature, retained canonical animations, skin weights and original topology. Actual Babylon 52 imported bones; 60 CPU-skinned poses checked. Shared geometry asset, pooled clones and runtime leader material/shape variation."
+    },
+    {
+      "id": "classic-night-hunt-audio",
+      "kind": "licensed_audio_candidate",
+      "files": [
+        "arena/classic-night-audio/mountain-howls.ogg",
+        "arena/classic-night-audio/leader-howl.ogg",
+        "arena/classic-night-audio/growl.ogg",
+        "arena/classic-night-audio/foley.ogg"
+      ],
+      "license": "FWS US public domain howl; CC BY 2.5 large-dog growl Faragó et al (2010); original foley",
+      "credits": "arena/night-hunt-credits.txt",
+      "status": "decoded_verified_candidate_awaiting_visual_acceptance_and_CI"
     }
   ]
 }

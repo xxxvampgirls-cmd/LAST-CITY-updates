@@ -1,0 +1,20 @@
+LAST CITY — Night Hunt / Ночная охота
+Wolf model: Quaternius, Wolf, CC0 1.0
+https://poly.pizza/m/P1gU3Qkr9r
+https://quaternius.com/packs/ultimateanimatedanimals.html
+https://creativecommons.org/publicdomain/zero/1.0/
+Adaptation: compact canonical clips, shared skinned rigs, colors and leader appearance.
+
+Mountain and leader howls: "Wolf howls.ogg" — U.S. Fish and Wildlife Service,
+public domain (U.S. government work). Source:
+https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg
+Adapted: trimmed, filtered, pitch/level and fades.
+
+Growl: Faragó T, Pongrácz P, Miklósi Á, Huber L, Virányi Z, Range F (2010),
+"Dogs' Expectation about Signalers' Body Size by Virtue of Their Growls",
+PLOS ONE 5(12): e15175, Audio S3 (large dog growl).
+https://doi.org/10.1371/journal.pone.0015175
+https://commons.wikimedia.org/wiki/File:Dogs%27-Expectation-about-Signalers%27-Body-Size-by-Virtue-of-Their-Growls-pone.0015175.s007.ogg
+CC Attribution 2.5: https://creativecommons.org/licenses/by/2.5/
+Adapted: pitch-shifted, filtered, trimmed and normalized for fantasy creature.
+Paw, bite and body foley: original LAST CITY procedural noise envelopes; no speech.
