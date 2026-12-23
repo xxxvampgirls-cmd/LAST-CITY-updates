@@ -33,6 +33,8 @@ on:
       - 'tests/classic-bot-pet-support*'
       - 'tests/classic-pet-emotions*'
       - 'tests/classic-night-hunt*'
+      - 'tests/classic-fast-auto-qa*'
+      - 'scripts/classic-fast-auto-qa.cjs'
       - 'tests/classic-fox-audio*'
       - 'tests/classic-neutral-foley*'
       - 'tests/classic-footsteps*'
@@ -146,6 +148,14 @@ jobs:
           node tests/classic-pet-emotions-browser.cjs
           node --test tests/classic-night-hunt.test.cjs tests/classic-night-hunt-asset.test.cjs
           node tests/classic-night-hunt-browser.cjs
+          node --test tests/classic-fast-auto-qa-compare.test.cjs tests/classic-fast-auto-qa-night.test.cjs
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory arena >/tmp/classic-qa-server.log 2>&1 &
+          qa_pid=$!
+          trap 'kill "$qa_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ -o /dev/null && break; sleep 1; done
+          QA_ORIGIN=http://127.0.0.1:8765 QA_NIGHT_HUNT=1 QA_SECONDS=365 QA_SPEEDS=30 EXPECT_INDEX=$(git hash-object arena/index.html) node scripts/classic-fast-auto-qa.cjs 0:0:137 > /tmp/classic-qa-night.log
+          cat /tmp/classic-qa-night.log
+          node -e 'const r=require("node:fs").readFileSync("/tmp/classic-qa-night.log","utf8").split("\n").filter(x=>x.startsWith("{")).map(JSON.parse).find(x=>x.nightAudit);require("node:assert/strict").ok(r.nightAudit.maxActive>0 && !r.metrics.wolfBlockedTerrain && !r.metrics.wolfOverlap)'
           node tests/classic-bot-dodge-browser.cjs
           node --test tests/classic-siege-defense.cjs
           node tests/classic-siege-defense-browser.cjs
