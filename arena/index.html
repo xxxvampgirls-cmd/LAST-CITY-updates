@@ -376,7 +376,7 @@ body:not(.inmatch) #lobby{position:fixed!important;inset:auto!important;top:0!im
 @keyframes lcBrandPulse{50%{filter:drop-shadow(0 0 12px #ef334e88)}}
 @media(orientation:portrait) and (max-width:900px){#lobby #hub .lc-roster-v5.lc-lobby-maprail.showhome{grid-template-rows:auto minmax(0,1fr) auto auto!important}#lobby>header .classic-brand-mark{width:clamp(85px,24vw,150px)!important}}
 @media(prefers-reduced-motion:reduce){#assetLoading .classic-brand-mark{animation:none}}
-</style><link rel="stylesheet" href="classic-loader.css?v=1"><link rel="stylesheet" href="classic-pet-gallery.css?v=1"><link rel="stylesheet" href="classic-cinema-menu.css?v=1"><style id="classic-oni-full-frame">
+</style><link rel="stylesheet" href="classic-loader.css?v=1"><link rel="stylesheet" href="classic-pet-gallery.css?v=1"><link rel="stylesheet" href="classic-cinema-menu.css?v=lantern1776"><style id="classic-oni-full-frame">
 #lobby .lc-roster-v5.lc-lobby-maprail .lc-fullbody:has(canvas:is([data-hero-id="3"],[data-hero-id="5"],[data-hero-id="7"])) :is(.lc-model,.lc-roster-portrait){transform:none!important;transform-origin:50% 50%!important}
 @media(min-height:541px) and (orientation:landscape){#lobby .lc-roster-v5.lc-lobby-maprail .lc-fullbody:has(canvas[data-hero-id="9"]) :is(.lc-model,.lc-roster-portrait){transform:none!important;transform-origin:50% 50%!important}}
 </style><style>
@@ -646,7 +646,7 @@ body.inmatch .skills #petBattleUltimate:before,body.inmatch .skills #petBattleUl
 <script src="classic-mastery.js?v=weekly1773"></script><script src="classic-pet-bond.js?v=roster1"></script><script src="classic-pet-collection.js?v=1"></script><script src="classic-pet-emotions.js?v=1"></script><script type="module" src="classic-hero-death.mjs?v=1"></script><script src="classic-night-hunt.js?v=1"></script><script src="classic-night-hunt-audio.js?v=1"></script><script src="classic-premium-mixer.js?v=1"></script><script src="classic-recorded-contacts.js?v=1"></script><script src="classic-frontline-audio.js?v=1"></script><script src="classic-minion-readability.js?v=2"></script><script src="classic-ranged-audio.js?v=1"></script><script src="classic-ultimate-audio.js?v=1"></script><script src="classic-economy-audio.js?v=1"></script><script src="classic-neutral-foley.js?v=1"></script><script src="classic-footsteps.js?v=1"></script><script src="classic-quiet-audio.js?v=nature1769"></script><script src="classic-fox-audio.js?v=smile1"></script><script src="classic-companion-species.js?v=roster8"></script><link rel="stylesheet" href="classic-companion-cards.css?v=picker1"><script src="classic-fox-pose.js?v=raccoon1"></script><script src="classic-pet-loot.js?v=fetch2"></script><script src="classic-camp-boons.js?v=1"></script><script src="classic-bot-siege-defense.js?v=tactical2"></script><script src="classic-companion-social.js?v=raccoon1"></script><script src="classic-fox-party.js?v=bot-support1"></script><link rel="stylesheet" href="classic-character-dev.css?v=living1"><script src="classic-character-dev.js?v=living1"></script><script src="classic-hero-drive.js?v=cast1"></script><script src="concept-art.js"></script><script src="apk-minion.js"></script><script src="mesh-loader.js?v=172"></script><script defer src="https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js"></script><script defer src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js"></script><script src="classic-cyberwolf.js?v=1"></script><script src="classic-scarab.js?v=1"></script><script src="classic-mechanical-lord.js?v=clock1"></script><script src="classic-plasma-beast.js?v=1"></script><script src="classic-hunter-drone.js?v=1"></script><link rel="stylesheet" href="classic-monster-dev.css?v=1"><script src="classic-monster-dev.js?v=1"></script><script src="classic-living-respawn.js?v=locale1"></script><script src="classic-tutorial.js?v=3"></script><script src="classic-monster-spawn-audio.js?v=mix1-1"></script><script type="module" src="babylon-engine.mjs?v=habits1770"></script><script type="module" src="visual-engine.mjs?v=23"></script><script>
 'use strict';
 const $=id=>document.getElementById(id),C=$('game'),g=C.getContext('2d'),colors=['#55cbfa','#ff6667'];let CW=1280,CH=720,uiSafe={left:0,right:0,top:0,bottom:0},menuOpen=false,exitOpen=false,rotateBlocked=false,portraitAllowed=false;
-const CLASSIC_RELEASE='177.5';
+const CLASSIC_RELEASE='177.6';
 document.title='LAST CITY Classic '+CLASSIC_RELEASE+' — Sakura Citadel';for(const label of document.querySelectorAll('[data-classic-version]'))label.textContent=CLASSIC_RELEASE;
 const MAPS=[
  {name:'Сад сакуры',size:3000,ground:'#9db482',road:'#f5eee0',edge:'#bbc1a1',rock:'#6e8075',leaf:'#477447',accent:'#e3a2bf',bend:0,camps:6,desc:'Расширенная арена: просторные фланги и отдельные площадки штабов.'},
@@ -2996,6 +2996,13 @@ function mapCards(){return '<div class="arenaCards">'+MAPS.map((m,i)=>'<button c
 function go(p){if(page!==p)playTone(470,.045);page=p;renderHub()}
 let lobbyViewer=[],lobbyGeneration=0;
 const lobbyMotionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+const lobbyLightStart=performance.now();
+function lobbyLightSample(seconds,mode='dynamic',reduced=false){
+ const t=Number.isFinite(seconds)?seconds:0,phase=((t%60)+60)%60;
+ const mix=mode==='night'?1:mode==='day'||reduced?0:(1-Math.cos(phase*Math.PI/30))*.5;
+ const lerp=(a,b)=>a.map((n,i)=>n+(b[i]-n)*mix);
+ return {mix,sky:lerp([.68,1,.78,.70,.48,.25,.31],[.76,.68,.80,1,.20,.22,.38]),key:lerp([2.05,1,.64,.30,1,.76,.46],[1.40,.60,.78,1,.76,.87,1]),fill:lerp([.76,1,.70,.57,.5,.37,.3],[.98,1,.76,.51,.65,.43,.24]),tint:'rgba(22,38,86,'+(mix*.32).toFixed(3)+')'};
+}
 function lobbyDanceEnabled(){return profile.menuDance!==false&&!lobbyMotionPreference.matches}
 function stopLobbyViewer(){lobbyGeneration++;for(const v of lobbyViewer){v.engine.stopRenderLoop();v.scene.dispose();v.engine.dispose()}lobbyViewer=[]}
 const heroDisplayOrder=[1,0,5,3,7,6,4,2,9,8];
@@ -3027,6 +3034,21 @@ async function startLobbyViewer(){
   key.intensity=home?2.05:1.55;key.diffuse=new B.Color3(1,.64,.30);key.specular=new B.Color3(1,.76,.46);
   const fill=new B.DirectionalLight('lantern fill',new V(.62,-.48,-.8),scene);
   fill.intensity=home?.76:.85;fill.diffuse=new B.Color3(1,.70,.57);fill.specular=new B.Color3(.5,.37,.3);
+  // Reuse the three existing lights and painted courtyard; no lights, textures
+  // or render loops added. A single page clock preserves phase across hero swaps.
+  let lightBaseKey=key.intensity,lastLighting=-Infinity;
+  function syncLobbyLight(now){
+   if(!home||mapPick!==0||now-lastLighting<200)return;
+   lastLighting=now;
+   const p=lobbyLightSample((now-lobbyLightStart)/1000,window.classicHUD?.dayNight||'dynamic',lobbyMotionPreference.matches);
+   sky.intensity=p.sky[0];sky.diffuse.set(p.sky[1],p.sky[2],p.sky[3]);sky.groundColor.set(p.sky[4],p.sky[5],p.sky[6]);
+   key.intensity=lightBaseKey=p.key[0];key.diffuse.set(p.key[1],p.key[2],p.key[3]);key.specular.set(p.key[4],p.key[5],p.key[6]);
+   fill.intensity=p.fill[0];fill.diffuse.set(p.fill[1],p.fill[2],p.fill[3]);fill.specular.set(p.fill[4],p.fill[5],p.fill[6]);
+   $('lobby').style.setProperty('--lc-lobby-atmo',p.tint);
+   (scene.metadata??={}).classicLobbyLight=p.mix;
+  }
+  syncLobbyLight(performance.now());
+
   // Transparent stage floor: one white-alpha mask per scene, dark warm
   // contact/cast ellipses blended over the painted courtyard (not a black floor).
   const shadowMask=new B.DynamicTexture('courtyard soft shadow',{width:128,height:128},scene,false);
@@ -3149,7 +3171,7 @@ async function startLobbyViewer(){
   scene.render();const figure=canvas.closest('.lc-fullbody');
   figure?.classList.add('model-ready');canvas.style.visibility='visible';
   let last=0;engine.runRenderLoop(()=>{const now=performance.now();if(document.hidden||now-last<16)return;
-   const dt=Math.min(.07,(now-last)/1000);last=now;
+   const dt=Math.min(.07,(now-last)/1000);last=now;syncLobbyLight(now);
    const t=reduced?0:(now-renderInitial)/1000;
    const song=soundOn?quietAudio?.menuTime():null;
    greeting=greetingStart>=0?window.ClassicBushLife?.lobbyGreeting(greetingSpecies,(now-greetingStart)/1000):null;
@@ -3163,7 +3185,7 @@ async function startLobbyViewer(){
     dance.apply(danceTime,danceMix);
     if(view)view.danceMix=danceMix;
     const hop=Math.pow(Math.max(0,Math.cos(dance.phase*2*Math.PI)),4);
-    key.intensity=(home?2.05:1.55)+danceMix*.21*hop;
+    key.intensity=lightBaseKey+danceMix*.21*hop;
     if(danceMix===0&&!active){idle?.start(true,.8);if(reduced)idle?.pause();wasDancing=false}
    }
    if(home){

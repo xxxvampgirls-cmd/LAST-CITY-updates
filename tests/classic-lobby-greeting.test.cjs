@@ -7,3 +7,14 @@ test('Lobby greeting uses each existing paired clip, with smooth hero gesture an
  }
  a.equal(api.lobbyGreeting('unknown',1),null)
 });
+test('Lobby atmosphere preserves original warm mode, fixed night, reduced motion and smooth cyclic continuity',()=>{
+ const fs=require('node:fs'),vm=require('node:vm'),html=fs.readFileSync(require('node:path').resolve(__dirname,'../arena/index.html'),'utf8');
+ const start=html.indexOf('function lobbyLightSample('),end=html.indexOf('function lobbyDanceEnabled(');
+ a.ok(start>=0&&end>start,'lobby light sampler present');
+ const c=vm.createContext({});vm.runInContext(html.slice(start,end),c);
+ const sample=(...args)=>JSON.parse(JSON.stringify(c.lobbyLightSample(...args)));
+ const warm=sample(0,'dynamic',false),night=sample(30,'dynamic',false);
+ a.equal(warm.mix,0);a.equal(warm.key[0],2.05);a.equal(warm.sky[0],.68);a.equal(warm.fill[0],.76);a.equal(night.mix,1);a.ok(night.key[0]<warm.key[0]&&night.fill[0]>warm.fill[0]);
+ a.deepEqual(sample(60,'dynamic',false),warm);a.deepEqual(sample(30,'day',false),warm);a.deepEqual(sample(0,'night',true),night);a.deepEqual(sample(30,'dynamic',true),warm);
+ let last=warm;for(let t=.25;t<=60;t+=.25){const x=sample(t,'dynamic',false);a.ok(x.mix>=0&&x.mix<=1);a.ok(Math.abs(x.mix-last.mix)<.015);a.ok(x.key[0]>1.2&&x.fill[0]>=.76);last=x}
+});
