@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T16:34:44Z",
+  "updatedAt": "2026-12-23T16:52:02Z",
   "release": {
-    "version": "176.9",
-    "label": "Living environment · Cloudflare Pages",
-    "commit": "6a8e10160b385168c0af843fc31fc1291ffe3e90"
+    "version": "177.0",
+    "label": "Hero and companion personalities · Cloudflare Pages",
+    "commit": "79d8ae96374c05b5a2963258884172b50e9ad268"
   },
   "current": {
-    "title": "HERO PERSONALITY",
-    "stage": "Hero and companion personalities",
-    "progress": "River audio and Kitsune vignette released. Ten signature gestures and eight paired vignettes passed local tests."
+    "title": "LIVING CITY",
+    "stage": "Interactive greeting in the main menu",
+    "progress": "Ten heroes and eight companions now have individual vignettes. Lobby model taps tested; CI is next."
   },
   "estimate": null,
   "tasks": [
@@ -449,6 +449,7 @@
     }
   ],
   "history": [
+    "Classic 177.0 (#176): ten signature gestures and eight paired companion vignettes.",
     "Classic 176.9 (#175): spatial river, foliage rustle, Kitsune butterfly and firefly vignette.",
     "Classic 176.8 (#174): grounded moving strikes for eight additional heroes.",
     "Classic 176.7 (#173): ultimate and level-seven pet attack synergy.",
@@ -459,10 +460,10 @@
     "Classic 176.2 (#168): quiet owner-provided music during Sakura Garden battles, unchanged menu music.",
     "Classic 176.1 (#167): first ordinary browser interaction unlocks music; sound enabled by default.",
     "Classic 176.0 (#166): new menu soundtrack and sound enabled by default.",
-    "FIRST EXPERIENCE: separate free Classic demo published and verified.",
-    "Classic 175.9 (#165): RU/EN selection in the main menu, visible interface and combat, language preference saved."
+    "FIRST EXPERIENCE: separate free Classic demo published and verified."
   ],
   "tests": [
+    "Classic 177.0: CI 6/6, 8/8 unit, actual ten hero and eight companion models, five exact public files.",
     "Classic 176.9: CI 6/6, 7/7 unit, actual stereo mix and day/night 3D vignette, five exact public files.",
     "Classic 176.8: CI 6/6, real 3D scene with all ten models, three exact public files.",
     "Classic 176.7: CI 6/6, 5/5 unit, four full 5v5 matches, 52 synergies, three exact public files.",
@@ -476,8 +477,7 @@
     "Corrected demo 176.1: initial sound verified under both Chromium policies; deployment not yet confirmed.",
     "Classic 176.0: full CI 6/6, three exact public files, audio stream identical to the source.",
     "Repaired demo 176.0: ten distinct heroes, 1920×1080 and 844×390, full match 14:43; publication not yet confirmed.",
-    "Classic demo: 220/220 published files matched; security headers applied; mobile 5×5 match had no errors, 404s or external requests.",
-    "Classic 175.9: full CI 6/6, 11/11 unit tests, four published files matched."
+    "Classic demo: 220/220 published files matched; security headers applied; mobile 5×5 match had no errors, 404s or external requests."
   ],
   "blockers": [
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
@@ -486,7 +486,7 @@
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "62660df73326367f61a6163240b33ec4fc09d635",
-    "progressBlob": "fa685635ce8073aa707ab776da045e7d77f7124d"
+    "queueBlob": "b6c3cbc221ef80d79511437678453f8dce9a8a6c",
+    "progressBlob": "23adf91addd55f75e038bc4e520fa5d3d83710b7"
   }
 }
