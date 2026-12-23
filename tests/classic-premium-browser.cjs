@@ -56,6 +56,13 @@ const server=http.createServer((req,res)=>{
     window.Audio.prototype=AudioBase.prototype;
    });
    await page.goto(base+'/?quality=low',{waitUntil:'domcontentloaded'});
+   await page.waitForFunction(()=>typeof soundOn==='boolean'&&!!audioCtx);
+   assert.equal(await page.evaluate(()=>soundOn),true);
+   if(!(await page.evaluate(()=>classicAudioReady()))){
+    await page.locator('#soundToggle').click();
+    await page.waitForFunction(()=>soundOn&&classicAudioReady());
+   }
+   assert.equal(await page.locator('#soundToggle').getAttribute('data-audio-pending'),'false');
    await page.locator('#lobby [data-page="settings"]:visible').first().click({timeout:15000});
    assert.equal(await page.evaluate(()=>soundOn),true,'sound must be enabled by default');
    console.log(mobile?'touch':'desktop','sound enabled by default');
