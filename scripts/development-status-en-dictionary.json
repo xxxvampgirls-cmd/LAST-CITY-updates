@@ -164,5 +164,10 @@
   "Тактические повторы лучших моментов": "Tactical highlight replays",
   "Приветствие в лобби опубликовано. Реальная запись и воспроизведение тактических позиций проверены локально; далее CI.": "Lobby greeting released. Actual tactical position recording and playback passed local checks; CI is next.",
   "Classic 177.1 (#177): приветствие героя и питомца при касании модели в главном меню.": "Classic 177.1 (#177): hero and companion greetings when tapped in the main menu.",
-  "Classic 177.1: CI 6/6, unit, реальный мобильный экран, непрерывная музыка и возврат к танцу.": "Classic 177.1: CI 6/6, unit test, actual mobile screen, continuous music and return to dance."
+  "Classic 177.1: CI 6/6, unit, реальный мобильный экран, непрерывная музыка и возврат к танцу.": "Classic 177.1: CI 6/6, unit test, actual mobile screen, continuous music and return to dance.",
+  "Тактические повторы · Cloudflare Pages": "Tactical replays · Cloudflare Pages",
+  "Недельные испытания и косметические титулы": "Weekly challenges and cosmetic titles",
+  "Тактические повторы опубликованы. Недельные испытания и сохранение наград проверены локально; далее CI.": "Tactical replays released. Weekly challenges and reward persistence passed local checks; CI is next.",
+  "Classic 177.2 (#178): реальные тактические повторы событий матча.": "Classic 177.2 (#178): recorded tactical match-event replays.",
+  "Classic 177.2: CI 6/6, unit 3/3, фактическая запись 3D и мобильный просмотр 2D, скрытая информация исключена.": "Classic 177.2: CI 6/6, unit 3/3, actual 3D recording and mobile 2D playback, hidden information excluded."
 }

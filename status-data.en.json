@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T17:18:33Z",
+  "updatedAt": "2026-12-23T17:48:45Z",
   "release": {
-    "version": "177.1",
-    "label": "Living lobby · Cloudflare Pages",
-    "commit": "3b4a53565d7a2f005777e2e55125ab5629350d48"
+    "version": "177.2",
+    "label": "Tactical replays · Cloudflare Pages",
+    "commit": "4dff55bc10de24bb4f1856ba3ff73ce271df19bb"
   },
   "current": {
-    "title": "SMART REPLAY",
-    "stage": "Tactical highlight replays",
-    "progress": "Lobby greeting released. Actual tactical position recording and playback passed local checks; CI is next."
+    "title": "LONG-TERM PROGRESSION",
+    "stage": "Weekly challenges and cosmetic titles",
+    "progress": "Tactical replays released. Weekly challenges and reward persistence passed local checks; CI is next."
   },
   "estimate": null,
   "tasks": [
@@ -449,6 +449,7 @@
     }
   ],
   "history": [
+    "Classic 177.2 (#178): recorded tactical match-event replays.",
     "Classic 177.1 (#177): hero and companion greetings when tapped in the main menu.",
     "Classic 177.0 (#176): ten signature gestures and eight paired companion vignettes.",
     "Classic 176.9 (#175): spatial river, foliage rustle, Kitsune butterfly and firefly vignette.",
@@ -459,10 +460,10 @@
     "Classic 176.4 (#170): recall and shop in first tutorial match.",
     "Classic 176.3 (#169): hero build choice with cost, attack and health calculations.",
     "Classic 176.2 (#168): quiet owner-provided music during Sakura Garden battles, unchanged menu music.",
-    "Classic 176.1 (#167): first ordinary browser interaction unlocks music; sound enabled by default.",
-    "Classic 176.0 (#166): new menu soundtrack and sound enabled by default."
+    "Classic 176.1 (#167): first ordinary browser interaction unlocks music; sound enabled by default."
   ],
   "tests": [
+    "Classic 177.2: CI 6/6, unit 3/3, actual 3D recording and mobile 2D playback, hidden information excluded.",
     "Classic 177.1: CI 6/6, unit test, actual mobile screen, continuous music and return to dance.",
     "Classic 177.0: CI 6/6, 8/8 unit, actual ten hero and eight companion models, five exact public files.",
     "Classic 176.9: CI 6/6, 7/7 unit, actual stereo mix and day/night 3D vignette, five exact public files.",
@@ -476,8 +477,7 @@
     "Classic 176.2: full CI 6/6, 4/4 targeted tests, real playback in battle, four exact public files.",
     "Classic 176.1: full CI 6/6, both Chromium autoplay policies, three exact public files.",
     "Corrected demo 176.1: initial sound verified under both Chromium policies; deployment not yet confirmed.",
-    "Classic 176.0: full CI 6/6, three exact public files, audio stream identical to the source.",
-    "Repaired demo 176.0: ten distinct heroes, 1920×1080 and 844×390, full match 14:43; publication not yet confirmed."
+    "Classic 176.0: full CI 6/6, three exact public files, audio stream identical to the source."
   ],
   "blockers": [
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
@@ -486,7 +486,7 @@
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "4666b2944a06335e2f9c5865da8230e66e165267",
-    "progressBlob": "8c137572a09c17aee0db22381136db40c289515b"
+    "queueBlob": "18d7ca6e6bc92c3e8893cc6a82224fbd19c62156",
+    "progressBlob": "925dcf297d17d1c0f8e1062343ad834a9a6448f1"
   }
 }
