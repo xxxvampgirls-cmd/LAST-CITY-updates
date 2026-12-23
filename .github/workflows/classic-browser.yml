@@ -123,6 +123,8 @@ jobs:
           node tests/classic-neutral-foley-browser.cjs
           node --test tests/classic-footsteps.cjs
           node tests/classic-footsteps-browser.cjs
+          node --test tests/classic-nature-audio.test.cjs
+          node tests/classic-nature-audio-browser.cjs
       - name: Real lobby choreography
         if: matrix.suite == 'lobby'
         run: |
@@ -153,6 +155,8 @@ jobs:
         run: |
           node --test tests/classic-fox-party.cjs tests/classic-fox-pose.cjs tests/classic-plasma-reactor.mjs
           node tests/classic-fox-caution-browser.cjs
+          node --test tests/classic-bush-life.test.cjs
+          node tests/classic-bush-life-browser.cjs
           node --test tests/classic-bot-pet-support.test.cjs
           node tests/classic-bot-pet-support-browser.cjs
           node --test tests/classic-pet-emotions.test.cjs

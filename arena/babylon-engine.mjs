@@ -26,6 +26,7 @@ import {createCastContext,updateCastContext} from './classic-cast-context.mjs?v=
 window.ClassicCastContext={createCastContext,updateCastContext};
 import {makeClassicWeapon,supportClassicGrip,installClassicWeaponTrail,classicGripOffset,LAVA_FOCUS_MOUNT} from './classic-weapon-kit.mjs?v=jade-sickle1-lava-focus1';
 import {createFoxRenderer} from './classic-fox-render.mjs?v=pet-emotions1';
+import {makeBushLifeVisual} from './classic-bush-life-render.mjs?v=1';
 import {bindFeet,floorContact} from './classic-feet.mjs?v=classic-motion-living1';
 import {deathVisual,makeCorpseContact} from './classic-hero-death.mjs?v=1';
 import {loadLibrary,loadFinal04MaykLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=roster-kinetic1768';
@@ -52,6 +53,7 @@ function create(canvas,providedEngine=null){
  const mobile=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/i.test(navigator.userAgent);
  const settings=new URLSearchParams(location.search),painted=!['classic','studio'].includes(settings.get('art')),high=settings.get('quality')==='high',fast=settings.get('quality')==='performance',debug=settings.get('debug')==='1';const engine=providedEngine||new B.Engine(canvas,false,{preserveDrawingBuffer:false,stencil:false,adaptToDeviceRatio:false,powerPreference:'high-performance'},false);
  const scene=new B.Scene(engine);
+ let bushInsect=null;
  if(engine.isWebGPU&&settings.get('compat')!=='1')engine.compatibilityMode=false;
  
  const meter=new B.SceneInstrumentation(scene);
@@ -781,7 +783,7 @@ if(g){
    else sun.position.set(v.cam.x-450,900,v.cam.y+350)
   }if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y)}if(w.index===0&&settings.get("legacyWorld")!=="1")classic.update(v,sky);campArt.sync(w);campArt.update({x:v.cam.x,z:v.cam.y},Math.hypot(W,H)*.72+105,v,Math.min(.1,avg*.001));atmosphere.update(v,w,classic.height,sky);updateContacts(v.contacts||[],sameTerrain);updateHeroShadows(v.contacts||[],sky);updateEffects(v.effects||[]);let newPet=fox&&rigEnabled?v.fox:null;if(newPet){fox.setVariant?.(newPet.variant);fox.update(newPet,v.heroTime??v.time,(x,y)=>classic.height(x,y));fox.root.position.y+=classic.height(newPet.x,newPet.y)}else fox?.hide();nightHuntView.sync(w,v);wolfView.sync(w,v);scarabView.sync(w,v);lordView.sync(w,v.siegeLord?{...v,bosses:[...(v.bosses||[]),v.siegeLord]}:v);if(jungleNativeOnly&&!jungleLordRecovery&&!jungleModels.has('lord')&&!candidateJungle(w,'lord')&&(v.bosses||[]).some(z=>z.kind==='lord'&&z.hp>0&&!lordView.has(z))){
    jungleLordRecovery=withJungleArchiveBudget(archiveRequest,signal=>loadJungleArchive(['lord'],null,signal)).catch(e=>{if(!scene.isDisposed)console.warn('Jungle Lord recovery',e)});
-  }plasmaView.sync(w,v);droneView.sync(w,v);const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!wolfView.has(p.neutral)&&!scarabView.has(p.neutral)&&!lordView.has(p.neutral)&&!plasmaView.has(p.neutral)&&!droneView.has(p.neutral)&&!jungleHidden.has(p.key));updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time,fortressOn(w.index,settings)));updateRigs(v.heroes||[],v.heroTime??v.time,w.index===0);updatePartyFoxRender(v);characterDebug(v.characterDebug);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
+  }plasmaView.sync(w,v);droneView.sync(w,v);const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!wolfView.has(p.neutral)&&!scarabView.has(p.neutral)&&!lordView.has(p.neutral)&&!plasmaView.has(p.neutral)&&!droneView.has(p.neutral)&&!jungleHidden.has(p.key));updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time,fortressOn(w.index,settings)));updateRigs(v.heroes||[],v.heroTime??v.time,w.index===0);updatePartyFoxRender(v);if(w.index===0&&v.bushLife){bushInsect??=makeBushLifeVisual(B,scene);bushInsect.update(v.bushLife,v.heroTime??v.time,classic.height);}else bushInsect?.hide();characterDebug(v.characterDebug);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
  }
  async function prepare(w,templates,progress,specs){
   const tick=()=>new Promise(r=>setTimeout(r,0));
