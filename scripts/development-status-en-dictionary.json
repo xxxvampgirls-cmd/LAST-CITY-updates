@@ -159,5 +159,10 @@
   "Интерактивное приветствие в главном меню": "Interactive greeting in the main menu",
   "Десять героев и восемь питомцев получили индивидуальные сценки. Проверено касание моделей в лобби; далее CI.": "Ten heroes and eight companions now have individual vignettes. Lobby model taps tested; CI is next.",
   "Classic 177.0 (#176): десять характерных жестов и восемь парных сценок хозяев и питомцев.": "Classic 177.0 (#176): ten signature gestures and eight paired companion vignettes.",
-  "Classic 177.0: CI 6/6, 8/8 unit, реальные модели десяти героев и восьми питомцев, пять точных публичных файлов.": "Classic 177.0: CI 6/6, 8/8 unit, actual ten hero and eight companion models, five exact public files."
+  "Classic 177.0: CI 6/6, 8/8 unit, реальные модели десяти героев и восьми питомцев, пять точных публичных файлов.": "Classic 177.0: CI 6/6, 8/8 unit, actual ten hero and eight companion models, five exact public files.",
+  "Живое главное меню · Cloudflare Pages": "Living lobby · Cloudflare Pages",
+  "Тактические повторы лучших моментов": "Tactical highlight replays",
+  "Приветствие в лобби опубликовано. Реальная запись и воспроизведение тактических позиций проверены локально; далее CI.": "Lobby greeting released. Actual tactical position recording and playback passed local checks; CI is next.",
+  "Classic 177.1 (#177): приветствие героя и питомца при касании модели в главном меню.": "Classic 177.1 (#177): hero and companion greetings when tapped in the main menu.",
+  "Classic 177.1: CI 6/6, unit, реальный мобильный экран, непрерывная музыка и возврат к танцу.": "Classic 177.1: CI 6/6, unit test, actual mobile screen, continuous music and return to dance."
 }

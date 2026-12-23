@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T16:52:02Z",
+  "updatedAt": "2026-12-23T17:18:33Z",
   "release": {
-    "version": "177.0",
-    "label": "Hero and companion personalities · Cloudflare Pages",
-    "commit": "79d8ae96374c05b5a2963258884172b50e9ad268"
+    "version": "177.1",
+    "label": "Living lobby · Cloudflare Pages",
+    "commit": "3b4a53565d7a2f005777e2e55125ab5629350d48"
   },
   "current": {
-    "title": "LIVING CITY",
-    "stage": "Interactive greeting in the main menu",
-    "progress": "Ten heroes and eight companions now have individual vignettes. Lobby model taps tested; CI is next."
+    "title": "SMART REPLAY",
+    "stage": "Tactical highlight replays",
+    "progress": "Lobby greeting released. Actual tactical position recording and playback passed local checks; CI is next."
   },
   "estimate": null,
   "tasks": [
@@ -449,6 +449,7 @@
     }
   ],
   "history": [
+    "Classic 177.1 (#177): hero and companion greetings when tapped in the main menu.",
     "Classic 177.0 (#176): ten signature gestures and eight paired companion vignettes.",
     "Classic 176.9 (#175): spatial river, foliage rustle, Kitsune butterfly and firefly vignette.",
     "Classic 176.8 (#174): grounded moving strikes for eight additional heroes.",
@@ -459,10 +460,10 @@
     "Classic 176.3 (#169): hero build choice with cost, attack and health calculations.",
     "Classic 176.2 (#168): quiet owner-provided music during Sakura Garden battles, unchanged menu music.",
     "Classic 176.1 (#167): first ordinary browser interaction unlocks music; sound enabled by default.",
-    "Classic 176.0 (#166): new menu soundtrack and sound enabled by default.",
-    "FIRST EXPERIENCE: separate free Classic demo published and verified."
+    "Classic 176.0 (#166): new menu soundtrack and sound enabled by default."
   ],
   "tests": [
+    "Classic 177.1: CI 6/6, unit test, actual mobile screen, continuous music and return to dance.",
     "Classic 177.0: CI 6/6, 8/8 unit, actual ten hero and eight companion models, five exact public files.",
     "Classic 176.9: CI 6/6, 7/7 unit, actual stereo mix and day/night 3D vignette, five exact public files.",
     "Classic 176.8: CI 6/6, real 3D scene with all ten models, three exact public files.",
@@ -476,8 +477,7 @@
     "Classic 176.1: full CI 6/6, both Chromium autoplay policies, three exact public files.",
     "Corrected demo 176.1: initial sound verified under both Chromium policies; deployment not yet confirmed.",
     "Classic 176.0: full CI 6/6, three exact public files, audio stream identical to the source.",
-    "Repaired demo 176.0: ten distinct heroes, 1920×1080 and 844×390, full match 14:43; publication not yet confirmed.",
-    "Classic demo: 220/220 published files matched; security headers applied; mobile 5×5 match had no errors, 404s or external requests."
+    "Repaired demo 176.0: ten distinct heroes, 1920×1080 and 844×390, full match 14:43; publication not yet confirmed."
   ],
   "blockers": [
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
@@ -486,7 +486,7 @@
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "b6c3cbc221ef80d79511437678453f8dce9a8a6c",
-    "progressBlob": "23adf91addd55f75e038bc4e520fa5d3d83710b7"
+    "queueBlob": "4666b2944a06335e2f9c5865da8230e66e165267",
+    "progressBlob": "8c137572a09c17aee0db22381136db40c289515b"
   }
 }
