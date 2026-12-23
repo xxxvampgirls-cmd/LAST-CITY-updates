@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 175.4 · Индивидуальные эмоции питомцев (#159) · Cloudflare Pages
 
-**Обновлено:** 23.12.2026, 01:04 (Израиль)
+**Обновлено:** 23.12.2026, 02:04 (Израиль)
 
-**Очередь:** 75% закрытых пунктов · 42 готово / 8 в работе / 6 ждут. Это не оценка готовности всей игры.
+**Очередь:** 75% закрытых пунктов · 42 готово / 9 в работе / 5 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** PREMIUM COMBAT FX / AUTO QA · Проверенный инструментарий и боевые контакты #161 в main; #160 CI 6/6, ждёт визуального согласования. Боевые исправления в отдельной ветке.
+**Сейчас:** Final04 / PREMIUM COMBAT FX · Входная проверка моделей и анимаций Final04: старый патч несовместим, банк MAYK приведён к 64 клипам без потери 31. Night Hunt CI 6/6, ждёт визуальной приёмки.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -67,7 +67,7 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SAKURA-BRAND-TYPOGRAPHY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L170) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L172) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L173) — ожидает
-- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L179) — ожидает
+- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L179) — в работе · 49/49 контрольных сумм, 8 GLB и два ZIP проверены. Подготовлен совместимый банк MAYK 64 клипа; визуальная интеграция остаётся.
 - Срочное рекламное видео · Patreon · [OFFICIAL GAMEPLAY TEASER 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L183) — готово · Проверено и выполнено.
 - Срочное рекламное видео · Patreon · [DAY & NIGHT SHOWCASE 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L185) — готово · Проверено и выполнено.
 
@@ -113,6 +113,7 @@
 
 ## Проверки
 
+- Final04: 49/49 SHA256, два ZIP без CRC ошибок, 8 GLB соответствуют по суставам/таймингам LOD. Банк MAYK: 9 блоков восстановлены, 55 побайтно сохранены, 64 клипа; проверка PASS. Интеграция не выполнена.
 - Night Hunt #160: точный CI 51179751284 завершён 6/6. Визуальная приёмка ещё не получена.
 - FAST AUTO QA #161: точные 4/4 unit подтверждены повторно, merge b153162e; игра не изменена.
 - PREMIUM COMBAT FX: реальные сцены блока 25, атаки питомца 36 и замаха 25; прежние повреждения и тайминги сохранены.
