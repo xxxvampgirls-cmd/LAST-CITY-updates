@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 175.7 · Final04: модели, анимации и эффекты Сада сакуры (#163) · Cloudflare Pages
+**Опубликовано:** Classic 175.8 · Плавная гибель героев на поверхности (#164) · Cloudflare Pages
 
-**Обновлено:** 23.12.2026, 09:25 (Израиль)
+**Обновлено:** 23.12.2026, 09:34 (Израиль)
 
-**Очередь:** 78% закрытых пунктов · 46 готово / 7 в работе / 6 ждут. Это не оценка готовности всей игры.
+**Очередь:** 79,7% закрытых пунктов · 47 готово / 7 в работе / 5 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** Визуальная гибель героев / RU-EN · Параллельные проверенные кандидаты 175.8 проходит полный CI; RU/EN: реальная проверка всех экранов и трёх размеров телефона пройдена. FIRST EXPERIENCE добавлена в очередь.
+**Сейчас:** RU/EN / FIRST EXPERIENCE · Финальный CI и отдельная подготовка демосборки 175.8 опубликована. RU/EN проходит полный CI. Бесплатное демо готовится независимо.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -31,7 +31,7 @@
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-4 — пять сложностей](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L104) — готово · Проверено и выполнено.
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-5 — производительность и приёмка](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L105) — готово · Проверено и выполнено.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [COMBAT READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L110) — готово · Проверено и выполнено.
-- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO-DEATH-VISUAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — в работе · 40 поз десяти реальных ригов, включая Final04 MAYK, пройдены. Плавное растворение над землёй, прежние 7 с возрождения; 175.8 в полном CI.
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO-DEATH-VISUAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — готово · Проверено и выполнено.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · Два контрпредмета опубликованы в 174.8, дальнейшие сборки и связки остаются.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L113) — в работе · Мастерство, задания, титулы и коллекционные печати опубликованы; остальные косметические/совместные анимации остаются.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — готово · Проверено и выполнено.
@@ -71,11 +71,12 @@
 - Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L180) — готово · Проверено и выполнено.
 - Срочное рекламное видео · Patreon · [OFFICIAL GAMEPLAY TEASER 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L184) — готово · Проверено и выполнено.
 - Срочное рекламное видео · Patreon · [DAY & NIGHT SHOWCASE 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L186) — готово · Проверено и выполнено.
-- LAST CITY Classic · RU/EN — полная локализация · [CLASSIC-LOCALIZATION-RU-EN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L190) — в работе · 11/11 unit; реальные 320×568, 390×720, 844×390, все семь меню, статус, 3D-матч, магазин и победа пройдены; полный CI впереди.
-- LAST CITY — FIRST EXPERIENCE · отдельное бесплатное демо Patreon · [FIRST-EXPERIENCE-DEMO](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L194) — ожидает
+- LAST CITY Classic · RU/EN — полная локализация · [CLASSIC-LOCALIZATION-RU-EN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L190) — в работе · 11/11 unit; три мобильных размера, семь меню, статус, боевой Canvas, магазин и победа, без видимого непереведённого текста. Полный CI 175.9 идёт.
+- LAST CITY — FIRST EXPERIENCE · отдельное бесплатное демо Patreon · [FIRST-EXPERIENCE-DEMO](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L194) — в работе · Отдельная демосборка: подготовлены разрешённые исходные визуальные материалы Майка и Кицунэ; игровой сценарий, тесты и публикация впереди.
 
 ## История обновлений
 
+- Classic 175.8 (#164): герои остаются на поверхности при гибели и плавно растворяются; прежние таймеры.
 - Classic 175.7 (#163): Final04, новые модели/анимации/эффекты Сада сакуры, мобильные LOD, сохранённые нативные модели.
 - Classic 175.6 (#162): блок энергии, звук удара и эффект питомца; FAST AUTO QA с ночными стаями.
 - Classic 175.5 (#160): две ночные стаи с командным ИИ, горные маршруты, звуки и возврат к рассвету; отключаемый эксперимент.
@@ -87,10 +88,10 @@
 - Classic 174.9 (#154): 10 рангов мастерства каждого героя, ежедневные задачи UTC, медали и выбираемые косметические титулы.
 - Classic 174.8 (#153): все готовые эксперименты Сада сакуры включены по умолчанию; два контрпредмета; компактный мобильный магазин.
 - Classic 174.7 (#152): фирменный логотип и шрифт, лобби без наложений, шарф Ниндзя и доступность разрушения моста у всех десяти героев.
-- Classic 174.5 (#150): лисёнок прыгает в куст и скрывается вместе с хозяином.
 
 ## Проверки
 
+- Classic 175.8: CI 6/6 и три опубликованных файла совпали, 40 поз десяти 3D-ригов, включая Final04.
 - RU/EN: целевой браузерный CI пройден, 320×568, 390×720 и 844×390; семь меню, статус, реальные боевые подписи, магазин и победа без непереведённого видимого текста.
 - Classic 175.7: CI 6/6; визуальная приёмка; 20/20 публичных файлов совпали; парный 5×5 18:38 с идентичным игровым состоянием.
 - Гибель с Final04: 40 поз 10 ригов в настоящем 3D; исходный зазор −29,66, исправленный минимум −0,172; респаун 7 с.
@@ -105,7 +106,6 @@
 - Final04: фактический старый ZIP против LOD0/LOD1, 3/3 теста загрузки/Revive; MAYK обе модели точные по исходной геометрии и материалам, 2/2 unit. 3D ещё не проверен.
 - Classic 175.6: CI 6/6, опубликованный HTML точный; реальные контактные сценарии и FAST AUTO QA 365,02 с за 12,526 с, нарушения не выявлены.
 - Classic 175.5: визуально одобрена, CI 6/6; десять опубликованных файлов совпали с кандидатом.
-- FAST AUTO QA Night Hunt: 8/8 unit с точным модулем #160, 7/7 и 1 условный skip без него. Браузерное подтверждение нового runner ещё впереди; ранее проверенные матчи не повторялись.
 
 ## Блокеры и действия
 
