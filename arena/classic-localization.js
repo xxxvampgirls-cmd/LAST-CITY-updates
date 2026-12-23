@@ -8,7 +8,12 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
  'use strict';
  const KEY='classic.language.v1',CYR=/[А-Яа-яЁё]/;
- const pairs=`· изменено: масштаб и положение ·	· scale and position adjusted ·
+ const pairs=`Авто\tAuto
+Агрессия\tOffense
+Баланс\tBalanced
+Защита\tDefense
+Стиль сборки\tBuild style
+· изменено: масштаб и положение ·	· scale and position adjusted ·
 Лаборатория	Laboratory
 Загрузка арены	Loading arena
 CLASSIC · АРЕНА 5×5	CLASSIC · 5v5 ARENA

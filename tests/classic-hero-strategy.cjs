@@ -66,3 +66,14 @@ test('bots preserve early pacing, require repeated observed threats and spend at
  assert.equal(ctx.strategyBotPick(h,owned,cat,80,500),2);
  for(const role of roles){const q=hero(role);let owned=[];while(owned.length<6)owned.push(cat[ctx.strategyBotPick(q,owned,cat,50,500)]);assert.deepEqual(counts(owned.map(x=>cat.indexOf(x))),[2,2,2]);}
 });
+
+test('optional player build profiles show different paid attack and health tradeoffs for every role',()=>{
+ for(const role of roles){const h=hero(role);const a=ctx.strategyBuildSummary(h,'attack',items),b=ctx.strategyBuildSummary(h,'balanced',items),d=ctx.strategyBuildSummary(h,'defense',items);
+ assert.ok(a.atk>b.atk&&b.atk>d.atk,role);assert.ok(a.hp<b.hp&&b.hp<d.hp,role);
+ for(const mode of ['attack','balanced','defense']){const order=ctx.strategyBuildOrder(h,mode,0);assert.equal(order.length,6);let owned=[];while(owned.length<6){const n=ctx.strategyPick(h,owned,items,0,mode);assert.ok([0,1,2].includes(n));owned.push(items[n])}const summary=ctx.strategyBuildSummary(h,mode,items);assert.deepEqual(j(summary),{cost:owned.reduce((s,i)=>s+i.price,0),atk:owned.reduce((s,i)=>s+i.atk,0),hp:owned.reduce((s,i)=>s+i.hp,0)});assert.equal(ctx.strategyPick(h,owned,items,0,mode),null);}
+ assert.deepEqual(j(ctx.strategyBuildOrder(h,'auto',0)),j(strategyOrder(h,0)));
+ }
+});
+test('explicit player profiles retain observed-threat counter priority, old items and six slots',()=>{
+ const ward={counter:'ward',price:200,atk:0,hp:60},pierce={counter:'pierce',price:165,atk:18,hp:0},cat=[...items,ward,pierce];for(const role of roles)for(const mode of ['attack','balanced','defense']){const h=hero(role);ctx.recordStrategyCounter(h,'ward',1,100);assert.equal(ctx.strategyPick(h,[],cat,1,mode),3);assert.notEqual(ctx.strategyPick(h,[ward],cat,1,mode),3);const owned=[items[1],items[1],items[1],items[1],ward];assert.ok([0,1,2].includes(ctx.strategyPick(h,owned,cat,1,mode)));assert.equal(ctx.strategyPick(h,[...owned,items[0]],cat,1,mode),null);}
+});

@@ -49,3 +49,10 @@ body.inmatch #shop{
 
 /* Do not let the fixed debug controls intercept shop taps. */
 body.inmatch.lc-shop-open .lc-dev-shell{visibility:hidden}
+
+/* Keep the optional build choice inside the existing advice band. */
+#shop .lc-shop-guidance{display:flex;align-items:center;gap:5px}
+#shop .lc-shop-guidance .lc-shop-safety{flex:1;min-width:0}
+#shop .lc-shop-build{flex:0 0 96px;width:96px;min-width:0;min-height:30px;padding:2px 4px;border:1px solid #718a94;border-radius:5px;background:#233a48;color:#fff3de;font:700 11px/1.2 system-ui;cursor:pointer}
+#shop .lc-shop-build:focus-visible{outline:2px solid #ffdfa2;outline-offset:-2px}
+@media(orientation:portrait) and (max-width:480px){#shop .lc-shop-build{width:84px;flex-basis:84px}}
