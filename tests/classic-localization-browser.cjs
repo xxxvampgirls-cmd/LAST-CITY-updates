@@ -6,7 +6,9 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  for(const [width,height] of [[390,720],[844,390]]){
   const p=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,ignoreHTTPSErrors:true}),errors=[];
   p.on('pageerror',e=>errors.push(e.message));
-  await p.addInitScript(()=>{Element.prototype.requestFullscreen=async()=>{};localStorage.setItem('last-city-profile-v03',JSON.stringify({hero:1,map:0,tutorial:'complete'}))});
+  await p.addInitScript(()=>{Element.prototype.requestFullscreen=async()=>{};localStorage.setItem('last-city-profile-v03',JSON.stringify({hero:1,map:0,tutorial:'complete'}));
+   window.lcPaintedText=new Set();for(const fn of ['fillText','strokeText']){const original=CanvasRenderingContext2D.prototype[fn];CanvasRenderingContext2D.prototype[fn]=function(s,...args){if(window.lcPaintedText.size<3000)window.lcPaintedText.add(String(s));return original.call(this,s,...args)}}
+  });
   if(process.env.CLASSIC_VENDOR)await p.route('https://**/*',r=>{const f=path.join(process.env.CLASSIC_VENDOR,new URL(r.request().url()).pathname.split('/').pop());return fs.existsSync(f)?r.fulfill({path:f,contentType:'text/javascript'}):r.abort()});
   await p.route('https://raw.githubusercontent.com/**/status-data*.json',r=>r.fulfill({path:path.resolve(__dirname,'..',new URL(r.request().url()).pathname.split('/').pop()),contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'}}));
   await p.goto(origin+'/?gpu=0',{waitUntil:'domcontentloaded',timeout:70000});
@@ -14,6 +16,7 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
   await p.locator('[data-classic-language=en]').click();
   await p.waitForFunction(()=>document.documentElement.lang==='en'&&document.querySelector('#lobby [data-action=play]')?.textContent.includes('BATTLE'));
   await p.screenshot({path:'classic-en-lobby-'+width+'.jpg'});
+  console.log('EN lobby visible Cyrillic:',JSON.stringify((await p.locator('#lobby').innerText()).split('\n').filter(x=>/[А-Яа-яЁё]/u.test(x))));
   await p.reload({waitUntil:'domcontentloaded'});
   await p.waitForFunction(()=>document.documentElement.lang==='en'&&document.querySelector('#lobby [data-action=play]')?.textContent.includes('BATTLE'));
   await p.locator('[data-page=settings]:visible').first().click();
@@ -31,7 +34,29 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
    await p.waitForFunction(()=>inMatch&&!assetLoading&&active3D&&modernRenderer?.info().customHeroAssets===10,null,{timeout:150000});
    const battle=await p.evaluate(()=>({lang:document.documentElement.lang,locale:window.classicLocale.language,rigs:modernRenderer.info().customHeroAssets,profileHero:profile.hero}));
    assert.equal(battle.lang,'en');assert.equal(battle.locale,'en');assert.equal(battle.rigs,10);
+   await p.evaluate(()=>{window.lcPaintedText.clear();draw();});
+   const canvas=await p.evaluate(()=>[...window.lcPaintedText]);
+   console.log('EN actual canvas labels:',JSON.stringify(canvas));
+   assert.ok(canvas.some(x=>x==='Ore Beetle'||x==='Scarab'),'real English monster labels missing');
+   assert.doesNotMatch(canvas.join(' '),/[А-Яа-яЁё]/u);
    await p.screenshot({path:'classic-en-battle.jpg'});
+   await p.locator('#quickShop').click();await p.locator('#shop').waitFor({state:'visible'});
+   const shop=p.locator('#shop');await p.waitForFunction(()=>document.querySelector('#shop')?.innerText.includes('Match gold:'));
+   const shopText=await shop.innerText();console.log('EN shop:',JSON.stringify(shopText));assert.doesNotMatch(shopText,/[А-Яа-яЁё]/u);
+   await p.screenshot({path:'classic-en-shop.jpg'});
+   await shop.locator('[data-action=closeShop]').click();
+   const actual=await p.evaluate(()=>{
+    const ally=heroes.find(h=>h.team===side),enemy=heroes.find(h=>h.team!==side),home=bases[enemy.team],coins=profile.coins;
+    while(kickoffActive())update(tickDuration);const lord=bosses.find(b=>b.kind==='lord');time=lord.resp-.06;update(.07);
+    hit(enemy,lord,lord.hp+100);hit(ally,home,home.hp+100);if(home.hp!==home.max)throw Error('unopened base protection changed');
+    for(const t of towers.filter(t=>t.team===enemy.team&&t.lane===1).sort((a,b)=>b.rank-a.rank))hit(ally,t,t.hp+100);
+    hit(enemy,towers.find(t=>t.team===ally.team&&t.rank===2),10000);hit(ally,home,home.hp+100);
+    return {over,settled,baseHp:home.hp,reward:profile.coins-coins};
+   });assert.ok(actual.over&&actual.settled&&actual.baseHp===0&&actual.reward===150,JSON.stringify(actual));
+   const result=p.locator('#result');await result.waitFor({state:'visible'});await p.waitForFunction(()=>document.querySelector('#result')?.innerText.includes('VICTORY'));
+   const resultText=await result.innerText();console.log('EN result:',JSON.stringify(resultText));console.log('EN missing runtime:',JSON.stringify(await p.evaluate(()=>window.classicLocale.missing())));
+   assert.doesNotMatch(resultText,/[А-Яа-яЁё]/u);assert.match(resultText,/Key objectives/);
+   await p.screenshot({path:'classic-en-result.jpg'});
   }
   assert.deepEqual(errors,[]);await p.close();console.log('RU/EN real browser PASS '+width+'x'+height);
  }
