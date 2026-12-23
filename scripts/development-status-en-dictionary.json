@@ -179,5 +179,10 @@
   "Индивидуальные сочетания способностей": "Individual ability combinations",
   "Десять специализаций опубликованы. Следующий этап — разные эффекты сочетаний существующих стихий.": "Ten specializations released. Next: distinct effects for existing elemental combinations.",
   "Classic 177.4 (#180): индивидуальная четвёртая специализация каждого из десяти героев.": "Classic 177.4 (#180): individual fourth specialization for each of ten heroes.",
-  "Classic 177.4: CI 6/6, unit 5/5, мобильный RU/EN, четыре контрольных матча без выявленных регрессий.": "Classic 177.4: CI 6/6, unit 5/5, mobile RU/EN, four control matches with no detected regressions."
+  "Classic 177.4: CI 6/6, unit 5/5, мобильный RU/EN, четыре контрольных матча без выявленных регрессий.": "Classic 177.4: CI 6/6, unit 5/5, mobile RU/EN, four control matches with no detected regressions.",
+  "Сочетания стихий · Cloudflare Pages": "Elemental combos · Cloudflare Pages",
+  "Живое освещение главного меню": "Living lobby lighting",
+  "Сочетания стихий опубликованы. Плавная смена освещения лобби проверена локально; далее CI.": "Elemental combos released. Smooth lobby lighting transitions passed local checks; CI is next.",
+  "Classic 177.5 (#181): десять сочетаний стихий, связь героя и питомца, Грозовая печать с замедлением.": "Classic 177.5 (#181): ten elemental combos, hero-companion link, Storm Seal slow.",
+  "Classic 177.5: CI 6/6, unit 7/7, мобильный RU/EN, три парных 5×5 без выявленных нарушений компаратора.": "Classic 177.5: CI 6/6, unit 7/7, mobile RU/EN, three paired 5v5 matches with no comparator violations."
 }

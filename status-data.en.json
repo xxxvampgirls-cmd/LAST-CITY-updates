@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T18:47:56Z",
+  "updatedAt": "2026-12-23T19:20:37Z",
   "release": {
-    "version": "177.4",
-    "label": "Individual hero development · Cloudflare Pages",
-    "commit": "18a1768e2045fa6b6324b0f278fdf0e5aed13a61"
+    "version": "177.5",
+    "label": "Elemental combos · Cloudflare Pages",
+    "commit": "4d3e3fdcd681d033fe295a2b7c41c6ac3f8e3a00"
   },
   "current": {
-    "title": "COMBO SYSTEM",
-    "stage": "Individual ability combinations",
-    "progress": "Ten specializations released. Next: distinct effects for existing elemental combinations."
+    "title": "LIVING CITY",
+    "stage": "Living lobby lighting",
+    "progress": "Elemental combos released. Smooth lobby lighting transitions passed local checks; CI is next."
   },
   "estimate": null,
   "tasks": [
@@ -449,6 +449,7 @@
     }
   ],
   "history": [
+    "Classic 177.5 (#181): ten elemental combos, hero-companion link, Storm Seal slow.",
     "Classic 177.4 (#180): individual fourth specialization for each of ten heroes.",
     "Classic 177.3 (#179): weekly challenges and permanent cosmetic titles.",
     "Classic 177.2 (#178): recorded tactical match-event replays.",
@@ -459,10 +460,10 @@
     "Classic 176.7 (#173): ultimate and level-seven pet attack synergy.",
     "Classic 176.6 (#172): Mayk moving attacks, two-handed grip and scarf inertia.",
     "Classic 176.5 (#171): three ultimate specializations at level 5, one choice per match.",
-    "Classic 176.4 (#170): recall and shop in first tutorial match.",
-    "Classic 176.3 (#169): hero build choice with cost, attack and health calculations."
+    "Classic 176.4 (#170): recall and shop in first tutorial match."
   ],
   "tests": [
+    "Classic 177.5: CI 6/6, unit 7/7, mobile RU/EN, three paired 5v5 matches with no comparator violations.",
     "Classic 177.4: CI 6/6, unit 5/5, mobile RU/EN, four control matches with no detected regressions.",
     "Classic 177.3: CI 6/6, unit 6/6, mobile match result and title persistence, normal rewards.",
     "Classic 177.2: CI 6/6, unit 3/3, actual 3D recording and mobile 2D playback, hidden information excluded.",
@@ -476,8 +477,7 @@
     "Classic 176.4: CI 6/6, 4/4 unit, RU/EN first match, Recall cancellation and completion, two exact public files.",
     "Classic 176.3: two full FAST AUTO QA 5v5 matches (15:29 and 8:24), no detected navigation, collision or base protection violations.",
     "Classic 176.3: CI 6/6, 9/9 unit, ten heroes, RU/EN, real purchases and five mobile/desktop shop sizes, three exact public files.",
-    "Classic 176.2: full CI 6/6, 4/4 targeted tests, real playback in battle, four exact public files.",
-    "Classic 176.1: full CI 6/6, both Chromium autoplay policies, three exact public files."
+    "Classic 176.2: full CI 6/6, 4/4 targeted tests, real playback in battle, four exact public files."
   ],
   "blockers": [
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
@@ -486,7 +486,7 @@
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "8435b94e2577591ec61e6904b21ab4a8d786c9ad",
-    "progressBlob": "b413357df886991fb4ea505825b990b2e14afe56"
+    "queueBlob": "cfd52a4c65f28e64b69eb653ce7c19d0c1caf589",
+    "progressBlob": "f6fd039889d341fe7b8a509bb17853753f6652dc"
   }
 }
