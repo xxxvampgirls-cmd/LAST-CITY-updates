@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 175.6 · Боевые контакты и FAST AUTO QA (#162) · Cloudflare Pages
 
-**Обновлено:** 23.12.2026, 08:42 (Израиль)
+**Обновлено:** 23.12.2026, 08:49 (Израиль)
 
-**Очередь:** 78,9% закрытых пунктов · 45 готово / 7 в работе / 5 ждут. Это не оценка готовности всей игры.
+**Очередь:** 77,6% закрытых пунктов · 45 готово / 8 в работе / 5 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** Final04 / RU-EN · Classic 175.7 — кандидат Реальные LOD/возрождение/MAYK прошли; финальный CI и полный матч впереди. Исправлен отклоняемый JSON статуса.
+**Сейчас:** Final04 / визуальная гибель / RU-EN · Параллельные тестовые кандидаты Final04 в финальном CI; устранение проваливания героев при смерти — отдельный тест #164.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -31,46 +31,47 @@
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-4 — пять сложностей](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L104) — готово · Проверено и выполнено.
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-5 — производительность и приёмка](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L105) — готово · Проверено и выполнено.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [COMBAT READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L110) — готово · Проверено и выполнено.
-- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — в работе · Два контрпредмета опубликованы в 174.8, дальнейшие сборки и связки остаются.
-- После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · Мастерство, задания, титулы и коллекционные печати опубликованы; остальные косметические/совместные анимации остаются.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L116) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — в работе · Восемь существующих готовы; 8 недостающих из 14 требуют согласованных моделей, не подменять.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — в работе · 175.4: опубликованы индивидуальные эмоции победы и реакции на хозяина. Доп. совместные танцы/костюмы и недостающие модели остаются.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-BOND](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L119) — в работе · 10 уровней и 3 эмоции на всех 8 существующих опубликованы. Дополнительные костюмы и совместные анимации требуют ассетов.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-COLLECTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-TACTICAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L121) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L122) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-CAMPS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L127) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-LORD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L128) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-MATCH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L129) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-WORLD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L130) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DAY-NIGHT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L131) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-NIGHT-HUNT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DUEL-OF-HONOR](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L133) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L134) — готово · Проверено и выполнено.
-- Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN · [GRAPHICS-PRESETS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L138) — готово · Проверено и выполнено.
-- Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN · [HERO SHADOWS & RECALL READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L140) — готово · Проверено и выполнено.
-- LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4) · [PREMIUM TERRAIN DESIGN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L144) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [AUTO QA → общая приёмка Classic](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L150) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L152) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO PERSONALITY → существующие задачи движений героев](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L153) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO EVOLUTION → развитие героя внутри матча](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L154) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L155) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [DYNAMIC MAP EVENTS → LIVING BATTLEFIELD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L156) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [WORLD MAP OVERHAUL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L160) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-DEPTH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L164) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-HAZE-SHADOW](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L165) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-CONTEXT-ATTACK](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L166) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-ALL-HEROES](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L167) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [EXPERIMENTS-DEFAULT-ON](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L168) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [FOX-SHELTER-JUMP](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L169) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SAKURA-BRAND-TYPOGRAPHY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L170) — готово · Проверено и выполнено.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L172) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L173) — ожидает
-- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L179) — в работе · Настоящие desktop/mobile 3D и контакты пройдены; итоговый кандидат 175.7 проверяется полным парным 5×5. Визуальная приёмка ещё не получена.
-- Срочное рекламное видео · Patreon · [OFFICIAL GAMEPLAY TEASER 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L183) — готово · Проверено и выполнено.
-- Срочное рекламное видео · Patreon · [DAY & NIGHT SHOWCASE 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L185) — готово · Проверено и выполнено.
-- LAST CITY Classic · RU/EN — полная локализация · [CLASSIC-LOCALIZATION-RU-EN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L189) — в работе · 760 фраз, включая HUD, питомцев, мастерство, сборки, статус; 7/7 unit. Полная локализация и браузерная проверка впереди.
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO-DEATH-VISUAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — в работе · PR #164, 4/4 unit; целевой реальный 3D тест десяти героев, публикации нет.
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · Два контрпредмета опубликованы в 174.8, дальнейшие сборки и связки остаются.
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L113) — в работе · Мастерство, задания, титулы и коллекционные печати опубликованы; остальные косметические/совместные анимации остаются.
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — готово · Проверено и выполнено.
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — в работе · Восемь существующих готовы; 8 недостающих из 14 требуют согласованных моделей, не подменять.
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L119) — в работе · 175.4: опубликованы индивидуальные эмоции победы и реакции на хозяина. Доп. совместные танцы/костюмы и недостающие модели остаются.
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-BOND](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — в работе · 10 уровней и 3 эмоции на всех 8 существующих опубликованы. Дополнительные костюмы и совместные анимации требуют ассетов.
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-COLLECTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L121) — готово · Проверено и выполнено.
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-TACTICAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L122) — готово · Проверено и выполнено.
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L123) — готово · Проверено и выполнено.
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-CAMPS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L128) — готово · Проверено и выполнено.
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-LORD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L129) — готово · Проверено и выполнено.
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-MATCH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L130) — готово · Проверено и выполнено.
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-WORLD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L131) — готово · Проверено и выполнено.
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DAY-NIGHT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L132) — готово · Проверено и выполнено.
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-NIGHT-HUNT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L133) — готово · Проверено и выполнено.
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-DUEL-OF-HONOR](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L134) — готово · Проверено и выполнено.
+- LAST CITY Classic — LIVING BATTLEFIELD · [BATTLEFIELD-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L135) — готово · Проверено и выполнено.
+- Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN · [GRAPHICS-PRESETS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L139) — готово · Проверено и выполнено.
+- Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN · [HERO SHADOWS & RECALL READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L141) — готово · Проверено и выполнено.
+- LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4) · [PREMIUM TERRAIN DESIGN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L145) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [AUTO QA → общая приёмка Classic](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L151) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L153) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO PERSONALITY → существующие задачи движений героев](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L154) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO EVOLUTION → развитие героя внутри матча](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L155) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L156) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [DYNAMIC MAP EVENTS → LIVING BATTLEFIELD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L157) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [WORLD MAP OVERHAUL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L161) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-DEPTH](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L165) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [RIVER-HAZE-SHADOW](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L166) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-CONTEXT-ATTACK](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L167) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [BRIDGE-ALL-HEROES](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L168) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [EXPERIMENTS-DEFAULT-ON](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L169) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [FOX-SHELTER-JUMP](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L170) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SAKURA-BRAND-TYPOGRAPHY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L171) — готово · Проверено и выполнено.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L173) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L174) — ожидает
+- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L180) — в работе · Настоящие desktop/mobile 3D и контакты пройдены; итоговый кандидат 175.7 проверяется полным парным 5×5. Визуальная приёмка ещё не получена.
+- Срочное рекламное видео · Patreon · [OFFICIAL GAMEPLAY TEASER 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L184) — готово · Проверено и выполнено.
+- Срочное рекламное видео · Patreon · [DAY & NIGHT SHOWCASE 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L186) — готово · Проверено и выполнено.
+- LAST CITY Classic · RU/EN — полная локализация · [CLASSIC-LOCALIZATION-RU-EN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L190) — в работе · 760 фраз, включая HUD, питомцев, мастерство, сборки, статус; 7/7 unit. Полная локализация и браузерная проверка впереди.
 
 ## История обновлений
 
@@ -89,6 +90,7 @@
 
 ## Проверки
 
+- Гибель героев: 4/4 unit проб тела, зазора, fade и детерминированных частиц; реальная 3D проверка впереди.
 - Раздел статуса: 39 исторических записей и 91 тест превышали 12/15, исправлен генератор; полный журнал остаётся в PROGRESS.md.
 - Final04: реальные desktop/mobile LOD, Revive, Break/Reform и MAYK; 25 урона, 0,192 с на исходной и новой модели.
 - Final04: реальная исходная и новая модель жука в desktop; найден дефект Revive после переноса, red→green, 7/7 unit объединённого кандидата.
@@ -103,7 +105,6 @@
 - Night Hunt #160: 4 пары полных 5×5 до победы, длительность +5,57–40,50%, три разных исхода, выявленных нарушений навигации/защищённых зон нет; баланс предварительный, реальные аппаратные FPS не измерены.
 - FAST AUTO QA #161: 4 unit, x1/x30 на реальной Classic 175.4 за 12 игровых секунд с равными состояниями; сравнение старых логов без повторных матчей.
 - Кандидат 175.5: реальные мобильные 3D риги, 101 контакт, 10 волков, 4 аудиобуфера, законная награда, ноль выявленных нарушений сухого берега/коллизий/защиты и возврат. 12 unit/asset.
-- Кандидат 175.5: два парных полных 5×5 seed137, включённая охота 663,88 / 910,78 с, один изменившийся победитель; эксперимент выключен совпал с публичной 175.4. Дополнительный баланс проверяется.
 
 ## Блокеры и действия
 

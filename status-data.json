@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T06:42:40.571Z",
+  "updatedAt": "2026-12-23T06:49:16.816Z",
   "release": {
     "version": "175.6",
     "label": "Боевые контакты и FAST AUTO QA (#162) · Cloudflare Pages",
     "commit": "12fe88d964f64639c05535f89ef227488c6fb19c"
   },
   "current": {
-    "title": "Final04 / RU-EN",
-    "stage": "Classic 175.7 — кандидат",
-    "progress": "Реальные LOD/возрождение/MAYK прошли; финальный CI и полный матч впереди. Исправлен отклоняемый JSON статуса."
+    "title": "Final04 / визуальная гибель / RU-EN",
+    "stage": "Параллельные тестовые кандидаты",
+    "progress": "Final04 в финальном CI; устранение проваливания героев при смерти — отдельный тест #164."
   },
   "estimate": null,
   "tasks": [
@@ -133,284 +133,291 @@
       "line": 110
     },
     {
+      "title": "HERO-DEATH-VISUAL",
+      "group": "После TACTICAL INTELLIGENCE · качество боя и прогресс",
+      "state": "active",
+      "progress": "PR #164, 4/4 unit; целевой реальный 3D тест десяти героев, публикации нет.",
+      "line": 111
+    },
+    {
       "title": "HERO STRATEGY",
       "group": "После TACTICAL INTELLIGENCE · качество боя и прогресс",
       "state": "active",
       "progress": "Два контрпредмета опубликованы в 174.8, дальнейшие сборки и связки остаются.",
-      "line": 111
+      "line": 112
     },
     {
       "title": "LONG-TERM PROGRESSION",
       "group": "После TACTICAL INTELLIGENCE · качество боя и прогресс",
       "state": "active",
       "progress": "Мастерство, задания, титулы и коллекционные печати опубликованы; остальные косметические/совместные анимации остаются.",
-      "line": 112
+      "line": 113
     },
     {
       "title": "LIVING-PETS-FOX",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 116
+      "line": 117
     },
     {
       "title": "LIVING-PETS-ROSTER",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "active",
       "progress": "Восемь существующих готовы; 8 недостающих из 14 требуют согласованных моделей, не подменять.",
-      "line": 117
+      "line": 118
     },
     {
       "title": "LIVING-PETS-EMOTIONS",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "active",
       "progress": "175.4: опубликованы индивидуальные эмоции победы и реакции на хозяина. Доп. совместные танцы/костюмы и недостающие модели остаются.",
-      "line": 118
+      "line": 119
     },
     {
       "title": "LIVING-PETS-BOND",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "active",
       "progress": "10 уровней и 3 эмоции на всех 8 существующих опубликованы. Дополнительные костюмы и совместные анимации требуют ассетов.",
-      "line": 119
+      "line": 120
     },
     {
       "title": "LIVING-PETS-COLLECTION",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 120
+      "line": 121
     },
     {
       "title": "LIVING-PETS-TACTICAL",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 121
+      "line": 122
     },
     {
       "title": "LIVING-PETS-QA",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 122
+      "line": 123
     },
     {
       "title": "BATTLEFIELD-CAMPS",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 127
+      "line": 128
     },
     {
       "title": "BATTLEFIELD-LORD",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 128
+      "line": 129
     },
     {
       "title": "BATTLEFIELD-MATCH",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 129
+      "line": 130
     },
     {
       "title": "BATTLEFIELD-WORLD",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 130
+      "line": 131
     },
     {
       "title": "BATTLEFIELD-DAY-NIGHT",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 131
+      "line": 132
     },
     {
       "title": "BATTLEFIELD-NIGHT-HUNT",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 132
+      "line": 133
     },
     {
       "title": "BATTLEFIELD-DUEL-OF-HONOR",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 133
+      "line": 134
     },
     {
       "title": "BATTLEFIELD-QA",
       "group": "LAST CITY Classic — LIVING BATTLEFIELD",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 134
+      "line": 135
     },
     {
       "title": "GRAPHICS-PRESETS",
       "group": "Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 138
+      "line": 139
     },
     {
       "title": "HERO SHADOWS & RECALL READABILITY",
       "group": "Настройки графики Сада сакуры · обязательная корректировка перед PREMIUM TERRAIN",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 140
+      "line": 141
     },
     {
       "title": "PREMIUM TERRAIN DESIGN",
       "group": "LAST CITY — PREMIUM TERRAIN DESIGN (следом за полным пунктом 4)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 144
+      "line": 145
     },
     {
       "title": "AUTO QA → общая приёмка Classic",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 150
+      "line": 151
     },
     {
       "title": "PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 152
+      "line": 153
     },
     {
       "title": "HERO PERSONALITY → существующие задачи движений героев",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 153
+      "line": 154
     },
     {
       "title": "HERO EVOLUTION → развитие героя внутри матча",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 154
+      "line": 155
     },
     {
       "title": "COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 155
+      "line": 156
     },
     {
       "title": "DYNAMIC MAP EVENTS → LIVING BATTLEFIELD",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 156
+      "line": 157
     },
     {
       "title": "WORLD MAP OVERHAUL",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 160
+      "line": 161
     },
     {
       "title": "RIVER-DEPTH",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 164
+      "line": 165
     },
     {
       "title": "RIVER-HAZE-SHADOW",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 165
+      "line": 166
     },
     {
       "title": "BRIDGE-CONTEXT-ATTACK",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 166
+      "line": 167
     },
     {
       "title": "BRIDGE-ALL-HEROES",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 167
+      "line": 168
     },
     {
       "title": "EXPERIMENTS-DEFAULT-ON",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 168
+      "line": 169
     },
     {
       "title": "FOX-SHELTER-JUMP",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 169
+      "line": 170
     },
     {
       "title": "SAKURA-BRAND-TYPOGRAPHY",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 170
+      "line": 171
     },
     {
       "title": "LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 172
+      "line": 173
     },
     {
       "title": "SMART REPLAY → после устойчивого журнала событий AUTO QA",
       "group": "NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль)",
       "state": "waiting",
       "progress": "",
-      "line": 173
+      "line": 174
     },
     {
       "title": "FINAL04-INTEGRATION",
       "group": "Интеграция готового комплекта Codex · Classic",
       "state": "active",
       "progress": "Настоящие desktop/mobile 3D и контакты пройдены; итоговый кандидат 175.7 проверяется полным парным 5×5. Визуальная приёмка ещё не получена.",
-      "line": 179
+      "line": 180
     },
     {
       "title": "OFFICIAL GAMEPLAY TEASER 001",
       "group": "Срочное рекламное видео · Patreon",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 183
+      "line": 184
     },
     {
       "title": "DAY & NIGHT SHOWCASE 001",
       "group": "Срочное рекламное видео · Patreon",
       "state": "done",
       "progress": "Проверено и выполнено.",
-      "line": 185
+      "line": 186
     },
     {
       "title": "CLASSIC-LOCALIZATION-RU-EN",
       "group": "LAST CITY Classic · RU/EN — полная локализация",
       "state": "active",
       "progress": "760 фраз, включая HUD, питомцев, мастерство, сборки, статус; 7/7 unit. Полная локализация и браузерная проверка впереди.",
-      "line": 189
+      "line": 190
     }
   ],
   "history": [
@@ -428,6 +435,7 @@
     "Classic 174.4 (#149): скрытая контекстная кнопка разрушения моста и атака реального края."
   ],
   "tests": [
+    "Гибель героев: 4/4 unit проб тела, зазора, fade и детерминированных частиц; реальная 3D проверка впереди.",
     "Раздел статуса: 39 исторических записей и 91 тест превышали 12/15, исправлен генератор; полный журнал остаётся в PROGRESS.md.",
     "Final04: реальные desktop/mobile LOD, Revive, Break/Reform и MAYK; 25 урона, 0,192 с на исходной и новой модели.",
     "Final04: реальная исходная и новая модель жука в desktop; найден дефект Revive после переноса, red→green, 7/7 unit объединённого кандидата.",
@@ -441,8 +449,7 @@
     "PREMIUM COMBAT FX: реальные сцены блока 25, атаки питомца 36 и замаха 25; прежние повреждения и тайминги сохранены.",
     "Night Hunt #160: 4 пары полных 5×5 до победы, длительность +5,57–40,50%, три разных исхода, выявленных нарушений навигации/защищённых зон нет; баланс предварительный, реальные аппаратные FPS не измерены.",
     "FAST AUTO QA #161: 4 unit, x1/x30 на реальной Classic 175.4 за 12 игровых секунд с равными состояниями; сравнение старых логов без повторных матчей.",
-    "Кандидат 175.5: реальные мобильные 3D риги, 101 контакт, 10 волков, 4 аудиобуфера, законная награда, ноль выявленных нарушений сухого берега/коллизий/защиты и возврат. 12 unit/asset.",
-    "Кандидат 175.5: два парных полных 5×5 seed137, включённая охота 663,88 / 910,78 с, один изменившийся победитель; эксперимент выключен совпал с публичной 175.4. Дополнительный баланс проверяется."
+    "Кандидат 175.5: реальные мобильные 3D риги, 101 контакт, 10 волков, 4 аудиобуфера, законная награда, ноль выявленных нарушений сухого берега/коллизий/защиты и возврат. 12 unit/asset."
   ],
   "blockers": [
     "Физические Android/RTX FPS и APK не подтверждены.",
@@ -450,7 +457,7 @@
     "Отсутствуют готовые согласованные модели восьми запрошенных питомцев; не подменять их."
   ],
   "sources": {
-    "queueBlob": "437221f9518f1d5b9bdbe6fd1f398c19d84d6ebc",
-    "progressBlob": "90ef83d7d7aee98fc044b9baf152e2fe7b4ebb21"
+    "queueBlob": "2fda90b1addfe06554d90366b2a8946ad6ed4e30",
+    "progressBlob": "0a029b47a029d7c9bd4c03d4f58458441343d0ab"
   }
 }
