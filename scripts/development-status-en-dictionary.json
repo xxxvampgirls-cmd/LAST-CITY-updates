@@ -184,5 +184,11 @@
   "Живое освещение главного меню": "Living lobby lighting",
   "Сочетания стихий опубликованы. Плавная смена освещения лобби проверена локально; далее CI.": "Elemental combos released. Smooth lobby lighting transitions passed local checks; CI is next.",
   "Classic 177.5 (#181): десять сочетаний стихий, связь героя и питомца, Грозовая печать с замедлением.": "Classic 177.5 (#181): ten elemental combos, hero-companion link, Storm Seal slow.",
-  "Classic 177.5: CI 6/6, unit 7/7, мобильный RU/EN, три парных 5×5 без выявленных нарушений компаратора.": "Classic 177.5: CI 6/6, unit 7/7, mobile RU/EN, three paired 5v5 matches with no comparator violations."
+  "Classic 177.5: CI 6/6, unit 7/7, мобильный RU/EN, три парных 5×5 без выявленных нарушений компаратора.": "Classic 177.5: CI 6/6, unit 7/7, mobile RU/EN, three paired 5v5 matches with no comparator violations.",
+  "Живое освещение лобби · Cloudflare Pages": "Living lobby lighting · Cloudflare Pages",
+  "Графика и движения": "Visuals and motion",
+  "Аудит реального 3D-боя Сада сакуры": "Actual 3D Sakura Garden battle audit",
+  "Освещение меню опубликовано. Приоритет владельца — комплексная доводка естественного движения, графики и объектов.": "Lobby lighting released. The owner prioritizes comprehensive natural motion, visuals and world objects.",
+  "Classic 177.6 (#182): плавный цикл вечернего и лунного освещения главного меню.": "Classic 177.6 (#182): smooth evening and moonlight main menu cycle.",
+  "Classic 177.6: CI 6/6, unit 2/2, мобильный 3D-сценарий, непрерывная музыка и смена героя.": "Classic 177.6: CI 6/6, unit 2/2, mobile 3D scenario, continuous music and hero selection."
 }
