@@ -2,7 +2,7 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
 const root=path.resolve(__dirname,'../arena'),mime={'.html':'text/html;charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.glb':'model/gltf-binary','.ogg':'audio/ogg','.woff2':'font/woff2','.ttf':'font/ttf'};
 const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http://localhost').pathname;const f=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);return res.end()}if(pathname==='/Cute-Pets-Wildlife-FREE-Sample-CC0.zip'&&req.headers.range==='bytes=538940-1046155'){res.writeHead(206,{'content-type':'application/zip','content-range':'bytes 538940-1046155/'+fs.statSync(f).size,'content-length':507216});fs.createReadStream(f,{start:538940,end:1046155}).pipe(res);return}res.setHeader('content-type',mime[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(res)});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});try{
- const origin='http://127.0.0.1:'+server.address().port;
+ const origin='http://127.0.0.1:'+server.address().port,untranslated=[];
  for(const [width,height] of [[390,720],[844,390]]){
   const p=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,ignoreHTTPSErrors:true}),errors=[];
   p.on('pageerror',e=>errors.push(e.message));
@@ -30,6 +30,19 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
   await p.locator('[data-classic-language=en]').click();
   await p.waitForFunction(()=>document.querySelector('#lcDevelopmentStatus .lc-dev-report')?.textContent.includes('Published:'));
   assert.equal(await p.evaluate(()=>document.documentElement.lang),'en');
+  if(width===390){
+   const menuAudit={};
+   for(const tab of ['heroes','pets','chests','challenge','setup','tasks','maps']){
+    await p.locator('#lobby [data-page=home]:visible').first().click();
+    await p.locator('#lobby #hub [data-page="'+tab+'"]:visible').first().click();
+    await p.waitForTimeout(100);
+    menuAudit[tab]=(await p.locator('#hub').innerText()).split('\n').filter(x=>/[А-Яа-яЁё]/u.test(x));
+    await p.screenshot({path:'classic-en-'+tab+'.jpg'});
+   }
+   console.log('EN menu visible Cyrillic:',JSON.stringify(menuAudit));
+   console.log('EN menu missing runtime:',JSON.stringify(await p.evaluate(()=>window.classicLocale.missing())));
+   untranslated.push(...Object.values(menuAudit).flat());
+  }
   if(width===844){await p.reload({waitUntil:'domcontentloaded'});await p.locator('#lobby [data-action=play]:visible').first().tap();
    await p.waitForFunction(()=>inMatch&&!assetLoading&&active3D&&modernRenderer?.info().customHeroAssets===10,null,{timeout:150000});
    const battle=await p.evaluate(()=>({lang:document.documentElement.lang,locale:window.classicLocale.language,rigs:modernRenderer.info().customHeroAssets,profileHero:profile.hero}));
@@ -38,11 +51,11 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
    const canvas=await p.evaluate(()=>[...window.lcPaintedText]);
    console.log('EN actual canvas labels:',JSON.stringify(canvas));
    assert.ok(canvas.some(x=>x==='Ore Beetle'||x==='Scarab'),'real English monster labels missing');
-   assert.doesNotMatch(canvas.join(' '),/[А-Яа-яЁё]/u);
+   untranslated.push(...canvas.filter(x=>/[А-Яа-яЁё]/u.test(x)));
    await p.screenshot({path:'classic-en-battle.jpg'});
    await p.locator('#quickShop').click();await p.locator('#shop').waitFor({state:'visible'});
    const shop=p.locator('#shop');await p.waitForFunction(()=>document.querySelector('#shop')?.innerText.includes('Match gold:'));
-   const shopText=await shop.innerText();console.log('EN shop:',JSON.stringify(shopText));assert.doesNotMatch(shopText,/[А-Яа-яЁё]/u);
+   const shopText=await shop.innerText();console.log('EN shop:',JSON.stringify(shopText));untranslated.push(...shopText.split('\n').filter(x=>/[А-Яа-яЁё]/u.test(x)));
    await p.screenshot({path:'classic-en-shop.jpg'});
    await shop.locator('[data-action=closeShop]').click();
    const actual=await p.evaluate(()=>{
@@ -55,9 +68,10 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
    });assert.ok(actual.over&&actual.settled&&actual.baseHp===0&&actual.reward===150,JSON.stringify(actual));
    const result=p.locator('#result');await result.waitFor({state:'visible'});await p.waitForFunction(()=>document.querySelector('#result')?.innerText.includes('VICTORY'));
    const resultText=await result.innerText();console.log('EN result:',JSON.stringify(resultText));console.log('EN missing runtime:',JSON.stringify(await p.evaluate(()=>window.classicLocale.missing())));
-   assert.doesNotMatch(resultText,/[А-Яа-яЁё]/u);assert.match(resultText,/Key objectives/);
+   untranslated.push(...resultText.split('\n').filter(x=>/[А-Яа-яЁё]/u.test(x)));assert.match(resultText,/Key objectives/);
    await p.screenshot({path:'classic-en-result.jpg'});
   }
   assert.deepEqual(errors,[]);await p.close();console.log('RU/EN real browser PASS '+width+'x'+height);
  }
+ console.log('ALL visible untranslated:',JSON.stringify([...new Set(untranslated)]));assert.deepEqual(untranslated,[]);
 }finally{await browser.close();await new Promise(r=>server.close(r))}})().catch(e=>{console.error(e);server.close();process.exitCode=1});
