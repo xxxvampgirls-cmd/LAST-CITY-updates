@@ -144,6 +144,8 @@ jobs:
           node tests/classic-hero-evolution-browser.cjs
           node tests/classic-lord-objective-browser.cjs
           node tests/classic-match-recap-browser.cjs
+          node --test tests/classic-smart-replay.test.cjs
+          node tests/classic-smart-replay-browser.cjs
           node --test tests/classic-mastery.test.cjs
           node tests/classic-mastery-browser.cjs
           node --test tests/classic-pet-bond.test.cjs
