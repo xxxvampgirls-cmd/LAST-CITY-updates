@@ -1,4 +1,4 @@
-import { loadCompanionRig } from './classic-companion-rig.mjs?v=raccoon1';
+import { loadCompanionRig } from './classic-companion-rig.mjs?v=ground-contact1';
 import { foxVariantIndex } from './classic-fox-variants.mjs?v=1';
 import { loadAnimatedFox, makeFoxPrototype } from './fox-prototype.mjs?v=fox-shelter1';
 
@@ -53,7 +53,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
       onError?.('Classic companion display unavailable: '+species,err);
     } finally { pending=false; }
   }
-  function sync(foxes,camera,dt,celebrationAge=0) {
+  function sync(foxes,camera,dt,celebrationAge=0,grounded=false) {
     if (disposed) return;
     time+=Math.max(0,Math.min(.1,Number.isFinite(dt)?dt:0));
     const radius2=visibleDistance**2;
@@ -167,7 +167,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
           const greeting=poseAPI.sample(probe,slot.socialPose);
           for(const k of poseAPI.channels)p.extraPose[k]+=(greeting[k]-p.extraPose[k])*social.weight;
         }
-        slot.rig.update(p,time,groundY);
+        slot.rig.update(p,time,groundY,grounded);
         slot.offsetY=slot.rig.root.position.y;slot.rig.root.position.y+=h;
       } else {
         // Only pose sampling is throttled, not screen movement or floor alignment.
