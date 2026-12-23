@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T13:22:42Z",
+  "updatedAt": "2026-12-23T14:44:32Z",
   "release": {
-    "version": "176.4",
-    "label": "First match: recall and shop · Cloudflare Pages",
-    "commit": "6504e9d5a41a3938a5109d9ef30ddd16759beb87"
+    "version": "176.5",
+    "label": "Ultimate evolution · Cloudflare Pages",
+    "commit": "aa56f3fc6bbe366e870982bd0b16aaf3015414bb"
   },
   "current": {
-    "title": "CLASSIC GAMEPLAY QUALITY",
-    "stage": "First match corrected; mobile control reliability",
-    "progress": "Two full 5v5 control matches finished without detected violations. Next: focus loss and held buttons."
+    "title": "NINJA MAYK · ANIMATION QUALITY",
+    "stage": "Run and attack animation, grip, scarf",
+    "progress": "Owner priority: Ninja Mayk, then team combos."
   },
   "estimate": null,
   "tasks": [
@@ -143,7 +143,7 @@
       "title": "HERO STRATEGY",
       "group": "After TACTICAL INTELLIGENCE · combat quality and progression",
       "state": "active",
-      "progress": "176.3: three paid plans and auto, five roles and ten heroes; counters preserved. Ultimate progression and combos remain.",
+      "progress": "176.5: three ultimate specializations and paid in-match role builds; team combos remain.",
       "line": 112
     },
     {
@@ -449,6 +449,7 @@
     }
   ],
   "history": [
+    "Classic 176.5 (#171): three ultimate specializations at level 5, one choice per match.",
     "Classic 176.4 (#170): recall and shop in first tutorial match.",
     "Classic 176.3 (#169): hero build choice with cost, attack and health calculations.",
     "Classic 176.2 (#168): quiet owner-provided music during Sakura Garden battles, unchanged menu music.",
@@ -459,10 +460,10 @@
     "Classic 175.8 (#164): heroes stay above ground when defeated and dissolve smoothly; existing timers preserved.",
     "Classic 175.7 (#163): Final04 Sakura Garden models, animations and effects, mobile LODs, preserved native models.",
     "Classic 175.6 (#162): energy block, impact audio and pet effect; FAST AUTO QA with night packs.",
-    "Classic 175.5 (#160): two night packs with squad AI, mountain paths, audio and return at dawn; optional experiment.",
-    "Classic 175.4 (#159): individual pet victory emotes and reactions to owners."
+    "Classic 175.5 (#160): two night packs with squad AI, mountain paths, audio and return at dawn; optional experiment."
   ],
   "tests": [
+    "Classic 176.5: CI 6/6, 90 scenarios, three RU/EN mobile sizes, four full 5v5 matches without detected violations; winner changed in one case.",
     "Classic 176.4: CI 6/6, 4/4 unit, RU/EN first match, Recall cancellation and completion, two exact public files.",
     "Classic 176.3: two full FAST AUTO QA 5v5 matches (15:29 and 8:24), no detected navigation, collision or base protection violations.",
     "Classic 176.3: CI 6/6, 9/9 unit, ten heroes, RU/EN, real purchases and five mobile/desktop shop sizes, three exact public files.",
@@ -476,8 +477,7 @@
     "Classic demo: full 5×5 match 15:13, ten 3D rigs, bridge, mobile viewport 844×390 and touch actions verified.",
     "Classic 175.8: CI 6/6 and three published files matched; 40 poses across ten 3D rigs, including Final04.",
     "RU/EN: targeted browser CI passed at 320×568, 390×720 and 844×390; seven menus, status, actual combat labels, shop and victory without visible untranslated text.",
-    "Classic 175.7: CI 6/6; visual approval; 20/20 public files matched; paired 5v5 lasted 18:38 with identical game state.",
-    "Death with Final04: 40 poses across 10 real 3D rigs; original clearance −29.66, corrected minimum −0.172; 7-second respawn."
+    "Classic 175.7: CI 6/6; visual approval; 20/20 public files matched; paired 5v5 lasted 18:38 with identical game state."
   ],
   "blockers": [
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
@@ -486,7 +486,7 @@
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "7e576edae4d9b0b8ae33abfc628686e7f4115ee4",
-    "progressBlob": "863b772631fad3d634f335b01415262dce3d5edc"
+    "queueBlob": "dd2087179d9755767e83d9ad2d96dc0c06de8099",
+    "progressBlob": "4a0c769ed97df87bc9dd76ea24a5831b939dd08e"
   }
 }

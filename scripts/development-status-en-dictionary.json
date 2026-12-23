@@ -128,5 +128,11 @@
   "Два полных контрольных 5×5 завершились без выявленных нарушений. Следующая проверка — потеря фокуса и удержание кнопок.": "Two full 5v5 control matches finished without detected violations. Next: focus loss and held buttons.",
   "Classic 176.4 (#170): телепорт и магазин в первом обучающем матче.": "Classic 176.4 (#170): recall and shop in first tutorial match.",
   "Classic 176.4: CI 6/6, 4/4 unit, RU/EN первый матч, отмена и завершение Recall, два точных публичных файла.": "Classic 176.4: CI 6/6, 4/4 unit, RU/EN first match, Recall cancellation and completion, two exact public files.",
-  "Classic 176.3: два полных FAST AUTO QA матча 5×5 (15:29 и 8:24), без выявленных нарушений навигации, столкновений и защиты базы.": "Classic 176.3: two full FAST AUTO QA 5v5 matches (15:29 and 8:24), no detected navigation, collision or base protection violations."
+  "Classic 176.3: два полных FAST AUTO QA матча 5×5 (15:29 и 8:24), без выявленных нарушений навигации, столкновений и защиты базы.": "Classic 176.3: two full FAST AUTO QA 5v5 matches (15:29 and 8:24), no detected navigation, collision or base protection violations.",
+  "Развитие ульты · Cloudflare Pages": "Ultimate evolution · Cloudflare Pages",
+  "Анимация бега и удара, хват, шарф": "Run and attack animation, grip, scarf",
+  "Актуальный приоритет владельца: Ниндзя Майк; затем командные комбинации.": "Owner priority: Ninja Mayk, then team combos.",
+  "176.5: три специализации ульты и платные ролевые сборки; командные комбинации остаются.": "176.5: three ultimate specializations and paid in-match role builds; team combos remain.",
+  "Classic 176.5 (#171): три специализации ульты с 5 уровня, один выбор на матч.": "Classic 176.5 (#171): three ultimate specializations at level 5, one choice per match.",
+  "Classic 176.5: CI 6/6, 90 сценариев, 3 мобильных размера RU/EN, четыре полных 5×5 без выявленных нарушений; один случай изменил победителя.": "Classic 176.5: CI 6/6, 90 scenarios, three RU/EN mobile sizes, four full 5v5 matches without detected violations; winner changed in one case."
 }
