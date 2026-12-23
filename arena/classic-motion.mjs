@@ -1,3 +1,4 @@
+import {importedMaykPivots} from './classic-final04-mayk.mjs?v=1';
 import {createNinjaForgedAxe,NINJA_AXE_EDGE} from './classic-ninja-forged-axe.mjs?v=1';
 import {strikeVariation,contactPhase as alignContact} from './classic-combat-visual.mjs?v=1';
 import {bindPersonality} from './classic-personality.mjs?v=1';
@@ -5,7 +6,14 @@ import {paint,landmarks} from './classic-skin.mjs';
 import {groundCast,strideMotion} from './classic-feet.mjs?v=personality-1';
 // Quaternius Universal Animation Library, CC0. See tests/export-ual.py.
 // Source armature is Z-up, facing -Y. Store parent-relative deltas in +Z forward.
-let library;
+let library,final04MaykLibrary;
+export function loadFinal04MaykLibrary(){
+ return final04MaykLibrary??=fetch(new URL('./classic-final04/mayk-ual.bin?v=1',import.meta.url)).then(async r=>{
+  if(!r.ok)throw Error('Final04 MAYK UAL '+r.status);const data=await r.arrayBuffer(),n=new DataView(data).getUint32(0,true);
+  const clips=JSON.parse(new TextDecoder().decode(new Uint8Array(data,4,n)));if(Object.keys(clips).length!==64||!clips.Dance_Loop)throw Error('Incomplete Final04 MAYK library');
+  return {clips,data:new Int16Array(data,4+n)};
+ }).catch(e=>{final04MaykLibrary=null;throw e});
+}
 export function loadLibrary(){
  return library??=fetch(new URL('./classic-ual.bin?v=living1',import.meta.url)).then(async r=>{
   if(!r.ok)throw Error('UAL '+r.status);
@@ -388,11 +396,11 @@ function bindNinjaScarf(B,sk,bones,pts,p,ids,weights,moreIds,moreWeights){
    ['hand'+side,n+1,V(side*wx*H/W,wrist)],['hip'+side,0,V(side*leg,waist)],
    ['knee'+side,n+3,V(side*leg*1.1,waist*.54)],['foot'+side,n+4,V(side*leg*1.18,waist*.16)]);
  }
- const rigs=[];for(const m of a.meshes){if(m.skeleton||!m.getTotalVertices())continue;const p=m.getVerticesData(B.VertexBuffer.PositionKind);if(!p)continue;m.computeWorldMatrix(true);const inv=m.getWorldMatrix().clone().invert(),pts=defs.map(d=>B.Vector3.TransformCoordinates(d[2],inv)),sk=new B.Skeleton('auto-'+m.name,'auto-'+m.uniqueId,scene),bones=[];for(let i=0;i<defs.length;i++){const par=defs[i][1],v=par<0?pts[i]:pts[i].subtract(pts[par]);bones.push(new B.Bone(defs[i][0],sk,par<0?null:bones[par],B.Matrix.Translation(v.x,v.y,v.z)));}const ids=new Float32Array(p.length/3*4),weights=new Float32Array(ids.length);const world=m.getWorldMatrix();const {moreIds,moreWeights}=paint(p,m.getIndices(),ids,weights,file,H,world,cx,min.y);
+ const rigs=[];for(const m of a.meshes){const imported=file==='mayk'&&m.skeleton?.bones.some(b=>b.name==='IK_hand.R'),oldSkeleton=imported?m.skeleton:null;if((m.skeleton&&!imported)||!m.getTotalVertices())continue;const p=m.getVerticesData(B.VertexBuffer.PositionKind);if(!p)continue;m.computeWorldMatrix(true);const inv=m.getWorldMatrix().clone().invert(),pts=defs.map(d=>B.Vector3.TransformCoordinates(d[2],inv)),mapped=imported?importedMaykPivots(B,m,pts):null,sk=new B.Skeleton('auto-'+m.name,'auto-'+m.uniqueId,scene),bones=[];for(let i=0;i<defs.length;i++){const par=defs[i][1],v=par<0?pts[i]:pts[i].subtract(pts[par]);bones.push(new B.Bone(defs[i][0],sk,par<0?null:bones[par],B.Matrix.Translation(v.x,v.y,v.z)));}const ids=mapped?.ids||new Float32Array(p.length/3*4),weights=mapped?.weights||new Float32Array(ids.length);const world=m.getWorldMatrix();const {moreIds,moreWeights}=mapped?{moreIds:new Float32Array(ids.length),moreWeights:new Float32Array(ids.length)}:paint(p,m.getIndices(),ids,weights,file,H,world,cx,min.y);
  const scarf=file==='mayk'?bindNinjaScarf(B,sk,bones,pts,p,ids,weights,moreIds,moreWeights):null;
  m.setVerticesData(B.VertexBuffer.MatricesIndicesKind,ids,false,4);m.setVerticesData(B.VertexBuffer.MatricesWeightsKind,weights,false,4);m.setVerticesData(B.VertexBuffer.MatricesIndicesExtraKind,moreIds,false,4);
  m.setVerticesData(B.VertexBuffer.MatricesWeightsExtraKind,moreWeights,false,4);
- m.numBoneInfluencers=8;m.skeleton=sk;const clearance=({krayn:.39,voron:.14,'magnific_image-to-3d_WD4HkERcXe':.49,'magnific_image-to-3d_lJQ0Xsfgv9':.42})[file]||0;
+ m.numBoneInfluencers=8;m.skeleton=sk;if(oldSkeleton){const i=a.skeletons.indexOf(oldSkeleton);if(i>=0)a.skeletons.splice(i,1);oldSkeleton.dispose()}const clearance=({krayn:.39,voron:.14,'magnific_image-to-3d_WD4HkERcXe':.49,'magnific_image-to-3d_lJQ0Xsfgv9':.42})[file]||0;
  const rig={bones,sk,scarf,clearance,rest:pts,legs:[[8,.5],[14,0]],unit:48/H};
  rigs.push(rig);
  // Cache bind-space sole samples. Retargeted strikes preserve their
