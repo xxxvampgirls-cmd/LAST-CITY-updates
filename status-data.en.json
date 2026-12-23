@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T10:31:59.204Z",
+  "updatedAt": "2026-12-23T11:18:00Z",
   "release": {
-    "version": "176.0",
-    "label": "New menu soundtrack · Cloudflare Pages",
-    "commit": "c6b76493e175b2308c4c3f2219e43ab2a8508f6c"
+    "version": "176.2",
+    "label": "Quiet Sakura Garden battle music · Cloudflare Pages",
+    "commit": "1b576034262a6ad5444ecdf224cf7055413916bc"
   },
   "current": {
-    "title": "FIRST EXPERIENCE / HERO STRATEGY",
+    "title": "HERO STRATEGY / FIRST EXPERIENCE",
     "stage": "Music released, demo update pending",
-    "progress": "Verified demo fix delivered to the owner; next, hero builds and combat combinations."
+    "progress": "Menu and battle playback verified; hero builds and synergies are next."
   },
   "estimate": null,
   "tasks": [
@@ -423,7 +423,7 @@
       "title": "FIRST-EXPERIENCE-DEMO",
       "group": "LAST CITY — FIRST EXPERIENCE · standalone free Patreon demo",
       "state": "active",
-      "progress": "Repaired 176.0: ten original heroes, real WebGL, movement and new music verified. Owner re-upload pending.",
+      "progress": "Corrected 176.1: ten original heroes, real WebGL, movement and initial audio verified. Awaiting the owner’s re-upload.",
       "line": 194
     },
     {
@@ -432,9 +432,25 @@
       "state": "done",
       "progress": "Verified and completed.",
       "line": 198
+    },
+    {
+      "title": "CLASSIC-FIRST-AUDIO-UNLOCK",
+      "group": "LAST CITY Classic — menu music",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 200
+    },
+    {
+      "title": "CLASSIC-SAKURA-BATTLE-MUSIC",
+      "group": "LAST CITY Classic — menu music",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 201
     }
   ],
   "history": [
+    "Classic 176.2 (#168): quiet owner-provided music during Sakura Garden battles, unchanged menu music.",
+    "Classic 176.1 (#167): first ordinary browser interaction unlocks music; sound enabled by default.",
     "Classic 176.0 (#166): new menu soundtrack and sound enabled by default.",
     "FIRST EXPERIENCE: separate free Classic demo published and verified.",
     "Classic 175.9 (#165): RU/EN selection in the main menu, visible interface and combat, language preference saved.",
@@ -444,11 +460,12 @@
     "Classic 175.5 (#160): two night packs with squad AI, mountain paths, audio and return at dawn; optional experiment.",
     "Classic 175.4 (#159): individual pet victory emotes and reactions to owners.",
     "Classic 175.3 (#158): corrected Shustrik’s collection support and Ulybashka’s retreat support.",
-    "Classic 175.2 (#157): free Sakura Talismans after matches; three rarities, reveal, collection and seal selection.",
-    "Classic 175.1 (#156): 10 friendship levels for all eight existing companions, individual real emotes and correct version number.",
-    "Classic 175.0 (#155): Kitsune friendship, 10 cosmetic ranks and three emotes in the real gallery."
+    "Classic 175.2 (#157): free Sakura Talismans after matches; three rarities, reveal, collection and seal selection."
   ],
   "tests": [
+    "Classic 176.2: full CI 6/6, 4/4 targeted tests, real playback in battle, four exact public files.",
+    "Classic 176.1: full CI 6/6, both Chromium autoplay policies, three exact public files.",
+    "Corrected demo 176.1: initial sound verified under both Chromium policies; deployment not yet confirmed.",
     "Classic 176.0: full CI 6/6, three exact public files, audio stream identical to the source.",
     "Repaired demo 176.0: ten distinct heroes, 1920×1080 and 844×390, full match 14:43; publication not yet confirmed.",
     "Classic demo: 220/220 published files matched; security headers applied; mobile 5×5 match had no errors, 404s or external requests.",
@@ -460,19 +477,16 @@
     "Death with Final04: 40 poses across 10 real 3D rigs; original clearance −29.66, corrected minimum −0.172; 7-second respawn.",
     "Final04 175.7: paired 5v5, 1118.08 game seconds, identical state; desktop/mobile LOD and animations verified.",
     "Hero death: 4/4 unit tests and 40 poses across ten real rigs; original 7-second respawn.",
-    "Hero death: 4/4 unit tests for body probes, clearance, fade and deterministic particles; real 3D verification pending at this stage.",
-    "Status section: 39 history entries and 91 tests exceeded limits of 12/15; generator fixed, full log retained in PROGRESS.md.",
-    "Final04: real desktop/mobile LOD, Revive, Break/Reform and MAYK; 25 damage at 0.192 s on both original and new models.",
-    "Final04: real original and new beetle models on desktop; Revive defect after relocation found and fixed; 7/7 unit tests on combined candidate."
+    "Hero death: 4/4 unit tests for body probes, clearance, fade and deterministic particles; real 3D verification pending at this stage."
   ],
   "blockers": [
-    "Demo 176.0 awaits owner re-upload to the separate Cloudflare Pages project.",
+    "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
     "Physical Android/RTX FPS and APK are unverified.",
     "Online multiplayer remains a concept only.",
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "bc34e830f1b3ad3ff7d5176b2c274295a3a5049e",
-    "progressBlob": "eb5ade94fb664b8240049348fbae1894cfc86ab2"
+    "queueBlob": "f835d27bbcec9068b681a61767b0ad4abd558274",
+    "progressBlob": "30d9039aa5826eac8ab4d6776b122d768c36d9a3"
   }
 }

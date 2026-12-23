@@ -107,5 +107,14 @@
   "Classic 176.0: полный CI 6/6, три точных публичных файла, идентичный исходнику аудиопоток.": "Classic 176.0: full CI 6/6, three exact public files, audio stream identical to the source.",
   "Исправленное демо 176.0: десять различных героев, 1920×1080 и 844×390, полный матч 14:43; публикация ещё не подтверждена.": "Repaired demo 176.0: ten distinct heroes, 1920×1080 and 844×390, full match 14:43; publication not yet confirmed.",
   "Демо 176.0 ожидает повторной загрузки владельцем в отдельный Cloudflare Pages-проект.": "Demo 176.0 awaits owner re-upload to the separate Cloudflare Pages project.",
-  "LAST CITY Classic — музыка меню": "LAST CITY Classic — menu music"
+  "LAST CITY Classic — музыка меню": "LAST CITY Classic — menu music",
+  "Тихая музыка Сада сакуры · Cloudflare Pages": "Quiet Sakura Garden battle music · Cloudflare Pages",
+  "В меню и бою проверено воспроизведение; дальше боевые сборки и связки героев.": "Menu and battle playback verified; hero builds and synergies are next.",
+  "Исправленная 176.1: десять оригинальных героев, настоящий WebGL, движение и первый звук проверены. Ожидается повторная загрузка владельцем.": "Corrected 176.1: ten original heroes, real WebGL, movement and initial audio verified. Awaiting the owner’s re-upload.",
+  "Classic 176.2 (#168): тихая композиция владельца в бою Сада сакуры, прежняя музыка меню.": "Classic 176.2 (#168): quiet owner-provided music during Sakura Garden battles, unchanged menu music.",
+  "Classic 176.1 (#167): первая обычная реакция браузера разблокирует музыку; звук включён по умолчанию.": "Classic 176.1 (#167): first ordinary browser interaction unlocks music; sound enabled by default.",
+  "Classic 176.2: полный CI 6/6, 4/4 целевых теста, реальное воспроизведение в бою, четыре точных публичных файла.": "Classic 176.2: full CI 6/6, 4/4 targeted tests, real playback in battle, four exact public files.",
+  "Classic 176.1: полный CI 6/6, обе политики автозвука Chromium и три точных публичных файла.": "Classic 176.1: full CI 6/6, both Chromium autoplay policies, three exact public files.",
+  "Исправленное демо 176.1: первый звук проверен при двух политиках Chromium; публикация ещё не подтверждена.": "Corrected demo 176.1: initial sound verified under both Chromium policies; deployment not yet confirmed.",
+  "Демо 176.1 ожидает повторной загрузки владельцем в отдельный Cloudflare Pages-проект.": "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project."
 }
