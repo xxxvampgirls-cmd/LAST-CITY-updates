@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T07:25:02Z",
+  "updatedAt": "2026-12-23T07:34:13Z",
   "release": {
-    "version": "175.7",
-    "label": "Final04: Sakura Garden models, animations and effects (#163) · Cloudflare Pages",
-    "commit": "d2d4ade70760db91b8ddd7d6772bc47682e4f990"
+    "version": "175.8",
+    "label": "Grounded hero death and smooth dissolve (#164) · Cloudflare Pages",
+    "commit": "5f6b5183c8304e4b6929b254654047358bfd1c45"
   },
   "current": {
-    "title": "Hero death visuals / RU-EN",
-    "stage": "Parallel verified candidates",
-    "progress": "175.8 is running full CI; RU/EN passed actual testing of all screens and three phone sizes. FIRST EXPERIENCE has been queued."
+    "title": "RU/EN / FIRST EXPERIENCE",
+    "stage": "Final CI and independent demo preparation",
+    "progress": "175.8 is live. RU/EN is running full CI. The free demo is being prepared independently."
   },
   "estimate": null,
   "tasks": [
@@ -135,8 +135,8 @@
     {
       "title": "HERO-DEATH-VISUAL",
       "group": "After TACTICAL INTELLIGENCE · combat quality and progression",
-      "state": "active",
-      "progress": "40 poses across ten real rigs, including Final04 MAYK, passed. Smooth ground-level dissolve, original 7-second respawn; 175.8 in full CI.",
+      "state": "done",
+      "progress": "Verified and completed.",
       "line": 111
     },
     {
@@ -416,18 +416,19 @@
       "title": "CLASSIC-LOCALIZATION-RU-EN",
       "group": "LAST CITY Classic · RU/EN — full localization",
       "state": "active",
-      "progress": "11/11 unit tests; actual 320×568, 390×720 and 844×390, all seven menus, status, 3D match, shop and victory passed; full CI remains.",
+      "progress": "11/11 unit tests; three mobile sizes, seven menus, status, combat canvas, shop and victory with no untranslated visible text. Full CI for 175.9 is running.",
       "line": 190
     },
     {
       "title": "FIRST-EXPERIENCE-DEMO",
       "group": "LAST CITY — FIRST EXPERIENCE · standalone free Patreon demo",
-      "state": "waiting",
-      "progress": "",
+      "state": "active",
+      "progress": "Standalone demo: approved source visual assets for Mayk and Kitsune are prepared; scenario, testing and publication are next.",
       "line": 194
     }
   ],
   "history": [
+    "Classic 175.8 (#164): heroes stay above ground when defeated and dissolve smoothly; existing timers preserved.",
     "Classic 175.7 (#163): Final04 Sakura Garden models, animations and effects, mobile LODs, preserved native models.",
     "Classic 175.6 (#162): energy block, impact audio and pet effect; FAST AUTO QA with night packs.",
     "Classic 175.5 (#160): two night packs with squad AI, mountain paths, audio and return at dawn; optional experiment.",
@@ -438,10 +439,10 @@
     "Classic 175.0 (#155): Kitsune friendship, 10 cosmetic ranks and three emotes in the real gallery.",
     "Classic 174.9 (#154): 10 mastery ranks per hero, daily UTC quests, medals and selectable cosmetic titles.",
     "Classic 174.8 (#153): all ready Sakura Garden experiments on by default; two counter-items; compact mobile shop.",
-    "Classic 174.7 (#152): signature logo and font, clean lobby transitions, Ninja scarf and bridge destruction for all ten heroes.",
-    "Classic 174.5 (#150): the fox jumps into bushes and hides with its owner."
+    "Classic 174.7 (#152): signature logo and font, clean lobby transitions, Ninja scarf and bridge destruction for all ten heroes."
   ],
   "tests": [
+    "Classic 175.8: CI 6/6 and three published files matched; 40 poses across ten 3D rigs, including Final04.",
     "RU/EN: targeted browser CI passed at 320×568, 390×720 and 844×390; seven menus, status, actual combat labels, shop and victory without visible untranslated text.",
     "Classic 175.7: CI 6/6; visual approval; 20/20 public files matched; paired 5v5 lasted 18:38 with identical game state.",
     "Death with Final04: 40 poses across 10 real 3D rigs; original clearance −29.66, corrected minimum −0.172; 7-second respawn.",
@@ -455,8 +456,7 @@
     "RU/EN: 545 dictionary phrases; 6/6 unit tests for modes, restoration and compound text. Bilingual gameplay not yet verified at this stage.",
     "Final04: actual legacy ZIP versus LOD0/LOD1, 3/3 loading/Revive tests; both MAYK models match original geometry and materials, 2/2 unit tests. 3D verification pending at this stage.",
     "Classic 175.6: CI 6/6, exact published HTML; actual contact scenarios and FAST AUTO QA 365.02 game seconds in 12.526 seconds, no violations found.",
-    "Classic 175.5: visually approved, CI 6/6; ten published files matched the candidate.",
-    "FAST AUTO QA Night Hunt: 8/8 unit tests with exact #160 module, 7/7 and one conditional skip without it. Browser verification of the new runner pending at this stage; earlier matches were not repeated."
+    "Classic 175.5: visually approved, CI 6/6; ten published files matched the candidate."
   ],
   "blockers": [
     "Physical Android/RTX FPS and APK are unverified.",
@@ -464,7 +464,7 @@
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "93a0c1def44fa0ede22d7f087483376087148660",
-    "progressBlob": "53f49d593c13df0972d53385d4034d9932e10ef5"
+    "queueBlob": "bc45db6e671ed733d2909b2caf90b8b848843381",
+    "progressBlob": "ca6ba3bb93673566d7a2c5ca1dd83fc286c7e5bf"
   }
 }
