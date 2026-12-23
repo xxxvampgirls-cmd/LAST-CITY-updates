@@ -157,13 +157,450 @@ WASD / ↑↓←→ · ЛКМ: идти · SPACE: атака · C: камера 
 ▶ Продолжить	▶ Resume
 Укрытие	Cover
 Доступен	Available
-ПАУЗА	PAUSED`;
+ПАУЗА	PAUSED
+Расширенная арена: просторные фланги и отдельные площадки штабов.	Expanded arena: wide flanks and separate headquarters plazas.
+Городская сеть проходов: больше стен и обходных путей, короткие засады.	City passage network: more walls, detours and short ambush routes.
+Промышленный комплекс: извилистые линии, дополнительные лагеря и фланги.	Industrial complex: winding lanes, extra camps and flanks.
+Широкая северная арена: длинные переходы, больше пространства для манёвра.	Wide northern arena: long crossings and room to maneuver.
+Большая карта с дополнительными лагерями и развилками. Контроль пространства важнее скорости.	Large map with extra camps and crossroads. Positioning matters more than speed.
+Стражница сада с цветочной нагинатой	Garden guardian with a floral glaive
+Высокий урон и скорость	High damage and speed
+Щит и выживаемость	Shield and survivability
+Дальний бой	Ranged combat
+Энергия и массовый урон	Energy and area damage
+Агрессивный ближний бой	Aggressive melee combat
+Быстрая охота	Fast hunting
+Тяжёлая механическая броня	Heavy mechanical armor
+Дистанционный огонь	Long-range fire
+Плазменный удар	Plasma strike
+Высший ранг достигнут	Maximum rank reached
+Выбран	Selected
+Открыт	Unlocked
+Ранг	Rank
+Медалей	Medals
+Матчей	Matches
+Побед	Wins
+Три героя ранга 3	Three heroes at rank 3
+Дуэль чести · 35 с	Duel of Honor · 35s
+Дуэль завершена вничью	Duel ended in a draw
+Победа в дуэли	Duel victory
+Дуэль завершена	Duel complete
+Развитие	Development
+Противостояние	Skirmishes
+Командный бой	Teamfight
+Перелом	Turning point
+Наступление	Final push
+Развивайте героя и контролируйте лес	Develop your hero and control the jungle
+Используйте окна для атаки башен	Look for openings to attack towers
+Сражайтесь за Лорда сообща	Fight for the Lord together
+Перехватывайте награды и защищайте базу	Contest rewards and defend the base
+Сопровождайте наступление, не бросайте оборону	Support the push without abandoning defense
+Симметрия ✓	Symmetry ✓
+Ошибка	Error
+Масштаб	Zoom
+Матч начался: 5 героев против 5.	Match started: five heroes versus five.
+башня	tower
+ядро	core
+миньон	minion
+осадный робот	siege robot
+противник	enemy
+Нет цели рядом · подойди к врагу	No target nearby · approach an enemy
+Цель за препятствием · обойди укрытие	Target blocked · move around cover
+Герой	Hero
+Собери выпавшее золото	Collect the dropped gold
+красные	red
+синие	blue
+красным	red team
+синим	blue team
+ПОБЕДА!	VICTORY!
+ПОРАЖЕНИЕ. База разрушена.	DEFEAT. Your base was destroyed.
+Спутник призван!	Companion summoned!
+защитный барьер	protective barrier
+защитный импульс	protective pulse
+энергетическая волна	energy wave
+дальний выстрел	long-range shot
+охотничий удар	hunting strike
+Цветение клинка	Blade Blossom
+Лунная буря	Moonstorm
+Багровое затмение	Crimson Eclipse
+Щит рассвета	Dawn Shield
+Глаз ворона	Raven's Eye
+Солнечная вспышка	Solar Flare
+Ярость тени	Shadow Fury
+Жало бездны	Abyssal Sting
+Крепость Кицунэ	Kitsune Fortress
+Каскад синдиката	Syndicate Cascade
+Дыхание дракона	Dragon's Breath
+Охрана	Guard
+Разведка	Scout
+Фланг	Flank
+Прикрытие	Cover
+Фланг цели	Flank target
+Засада	Ambush
+Возврат	Return
+Лорд пробудился!	The Lord has awakened!
+БАЗА КРАСНЫХ	RED BASE
+БАЗА СИНИХ	BLUE BASE
+◎ К герою	◎ Follow hero
+Карта	Map
+К герою	Follow hero
+Буферы подготовлены	Buffers ready
+Почти готово	Almost ready
+Babylon.js не загрузился	Babylon.js failed to load
+Чтение игровых моделей	Loading game models
+Арена готова	Arena ready
+3D не загрузилось. Арена открыта в резервном режиме.	3D failed to load. Arena opened in fallback mode.
+ОБЗОР · 2D	OVERVIEW · 2D
+2D · резерв	2D · fallback
+Уходите!	Get out!
+Разрушен · ожидает ремонт	Destroyed · awaiting repair
+Защищён	Protected
+Доступен после 3:00	Available after 3:00
+⚑ → Атаковать мост	⚑ → Attack bridge
+Призыв	Summon
+Нет свободного места у базы	No space available at the base
+Движение к базе	Moving to base
+Полноэкранный режим не поддерживается браузером.	Your browser does not support fullscreen mode.
+Химера	Chimera
+Цитадель	Citadel
+Город	City
+Предыдущий портрет	Previous portrait
+Следующий портрет	Next portrait
+Высший ранг	Maximum rank
+Выбрано	Selected
+Открыто	Unlocked
+Монеты	Coins
+Яйца	Talismans
+Победы	Wins
+Без подсказок	Without tips
+Инкубатор	Talisman shrine
+Снаряжение	Equipment
+ТЕНИ	SHADOWS
+РАССВЕТА	OF DAWN
+не вылупился	Not unlocked
+Закрыт	Locked
+Восстановление	Recovery
+Барьер	Barrier
+Щит на 4 сек	Shield for 4s
+Охота	Hunt
+180 урона нейтральной цели	180 damage to a neutral target
+Обучение пройдено. Можно повторить подсказки на любой карте.	Tutorial complete. You can replay the tips on any map.
+Научись двигаться, использовать способности и помогать своей команде.	Learn to move, use abilities and support your team.
+Повторить обучение	Replay tutorial
+Начать с подсказками	Start with tips
+вкл	on
+выкл	off
+Мастер чести	Master of Honor
+Хранитель чести	Guardian of Honor
+Дуэлянт	Duelist
+Искатель чести	Seeker of Honor
+3D недоступно · изображение модели	3D unavailable · model image
+Выйди на линию	Enter a lane
+Двигайся к метке: джойстик на телефоне, WASD или щелчок мышью на ПК.	Move to the marker: joystick on mobile, WASD or mouse click on PC.
+Нанеси первый удар	Land your first hit
+Подойди к отмеченному противнику и нажми «Атака» или пробел. Если цели нет, иди по линии за своими миньонами.	Approach the marked enemy and tap Attack or press Space. If no target is available, follow your minions along the lane.
+Используй способность	Use an ability
+Попробуй «Рывок», «Ульту» или призыв спутника. На ПК это Q, R или E.	Try Dash, Ultimate or summon your companion. On PC, press Q, R or E.
+Собери золото	Collect gold
+Победи лесного монстра и подбери монеты. Можно вместо этого нанести урон вражеской башне.	Defeat a jungle monster and collect its coins. Alternatively, damage an enemy tower.
+Помоги осаде	Support the siege
+Выбери «Цель: башня» и нажми «Атака», пока башня стреляет по твоим миньонам.	Choose Target: tower and attack while the tower fires at your minions.
+Основы освоены	Basics mastered
+Продолжай матч: проломи одну линию и уничтожь вражескую базу.	Keep playing: break through a lane and destroy the enemy base.
+5 / 5 · ГОТОВО	5 / 5 · COMPLETE
+Линия	Lane
+Первая цель	First target
+Вперёд по линии	Advance down the lane
+Лесной лагерь	Jungle camp
+К башне по линии	Advance to the tower
+Вражеская башня	Enemy tower
+В бой!	Into battle!
+⌂ На базу	⌂ Recall
+Отменить телепорт на базу	Cancel recall
+Телепорт на базу · 6 секунд	Recall to base · 6 seconds
+Телепорт на базу	Recall to base
+Возврат прерван	Recall interrupted
+На базе	At base
+Плазменная катана	Plasma Katana
+Броня Сёгуна	Shogun Armor
+Реактор клана	Clan Reactor
+Оберег Кицунэ	Kitsune Ward
+Ультимейты врагов: −20% урона. Уникальный.	Enemy ultimates: −20% damage. Unique.
+Клинок рассечения	Sunder Blade
+Активный щит героя: 50% вместо 38%. Уникальный.	Active hero shield: 50% instead of 38%. Unique.
+Подготовка. Выбери первый предмет.	Preparation. Choose your first item.
+◇ Совет: против ультимейтов.	◇ Tip: counter ultimates.
+◇ Совет: против щитов.	◇ Tip: counter shields.
+◇ Совет: защита.	◇ Tip: defense.
+◇ Совет по сборке.	◇ Build tip.
+Бой идёт.	Battle in progress.
+Основные	Core
+Контр	Counters
+Рекомендуется для текущей сборки	Recommended for the current build
+Запланировано	Planned
+Запланировать	Plan purchase
+Занято 6 из 6	6 of 6 slots filled
+Уже экипирован	Already equipped
+Купить	Buy
+Нет нейтральной цели рядом	No neutral target nearby
+Боевой модуль активирован	Combat module activated
+Недостаточно монет	Not enough coins
+Недостаточно монет или спутник закрыт	Not enough coins or companion locked
+Киберяйцо	Cyber talisman
+План покупки снят.	Purchase plan cleared.
+Все шесть ячеек заняты.	All six slots are filled.
+Этот уникальный предмет уже экипирован.	This unique item is already equipped.
+Модуль	Module
+Выйти из полного экрана	Exit fullscreen
+Оконный режим	Windowed mode
+Команды отряду	Squad commands
+Сначала выберите вражескую цель	Select an enemy target first
+⚔ Вызвать на дуэль	⚔ Challenge to duel
+Дуэль доступна в режиме 3D	Duels are available in 3D mode
+Выберите конкретного вражеского героя	Select a specific enemy hero
+Сейчас дуэль недоступна	Duel unavailable right now
+⚒ Атаковать мост	⚒ Attack bridge
+Разрушение мостов включено со следующего матча	Bridge destruction enabled from the next match
+Атака моста отменена	Bridge attack canceled
+✓ Мосты включены	✓ Bridges enabled
+⚒ Разрушение мостов	⚒ Destructible bridges
+Со следующего матча	From next match
+Включить на следующий матч	Enable for next match
+■ Остановить атаку	■ Stop attack
+⚒ Разрушить мост	⚒ Destroy bridge
+Принять	Accept
+Отклонить	Decline
+Вызов больше недоступен	Challenge no longer available
+Вызов отклонён	Challenge declined
+⚒ Мосты после 3:00	⚒ Bridges after 3:00
+⚒ Подойдите к доступному мосту	⚒ Approach an available bridge
+Противник	Enemy
+Учебная	Training
+Лёгкая	Easy
+Обычная	Normal
+Высокая	Hard
+Эксперт	Expert
+Цель: авто	Target: auto
+авто	auto
+герой	hero
+Янтарная	Amber
+Полярная	Polar
+Фенек	Fennec
+Уголёк	Ember
+Хвойная	Pine
+Облачная	Cloud
+Сумеречная	Twilight
+Моти	Mochi
+Прилив	Tide
+Кленовая	Maple
+Покой	Rest
+Шаг	Walk
+Рысь	Trot
+Галоп	Gallop
+Поворот	Turn
+Торможение	Brake
+Прогулка	Stroll
+Обнюхивание	Sniff
+Осмотр	Look around
+Посадка	Sit
+Лечь	Lie down
+Сон	Sleep
+Потягивание	Stretch
+Почёсывание	Scratch
+Умывание	Groom
+Встряхнуться	Shake
+Зевок	Yawn
+Движение ушами	Ear movement
+Виляние хвостом	Tail wag
+Приглашение играть	Play invitation
+Тревога	Alert
+Пригнуться	Crouch
+Испуг	Fright
+Поиск хозяина	Find owner
+Встреча	Greeting
+Победа	Victory
+Жив	Alive
+Резервная модель	Fallback model
+Предыдущий герой	Previous hero
+Следующий герой	Next hero
+Без титула	No title
+Выбрать питомца и печать	Choose companion and seal
++1000 золота	+1000 gold
+. Если он уже открыт, получишь 160 монет.	. If already unlocked, you'll receive 160 coins.
+. Каждый матч начинается на равных.	. Every match starts on equal terms.
+. Уровень коллекции меняет внешний вид, не силу в 5×5.	. Collection level changes appearance, not power in 5v5.
+обновление в 00:00 UTC	Refresh at 00:00 UTC
+медали открывают титулы	Medals unlock titles
+3D-ателье	3D studio
+Вылупить спутника	Hatch companion
+WASD — движение	WASD — move
+Space — атака	Space — attack
+Q — рывок	Q — dash
+R — ульта	R — ultimate
+E — спутник	E — companion
++1 талисман	+1 talisman
+Не влияет на боевые характеристики.	Does not affect combat statistics.
+Только косметика, не влияет на бой.	Cosmetic only; no effect on combat.
+АРЕНА	ARENA
+Без КД	No cooldowns
+Без ограничения	Unlimited
+Бессмертие	Invulnerability
+Блок	Block
+Боевой модуль	Combat module
+В ЛОББИ	TO LOBBY
+Валюта начислена.	Currency awarded.
+Ветеран арены	Arena Veteran
+Возродить всех	Respawn all
+Возродить выбранного	Respawn selected
+Время суток	Time of day
+Все карты	All maps
+Выбор карты	Map selection
+Выбор сохраняется отдельно для каждого героя. Внешность и поведение меняются; сила призыва и награды прежние.	Companion selection is saved per hero. Appearance and behavior change; summon power and rewards remain the same.
+Выбор спутника	Companion selection
+Выбранная карта:	Selected map:
+Выбрать героя	Select hero
+Выбрать героя　›	Select hero　›
+Готово	Done
+Громкость музыки	Music volume
+Дальность	Range
+День	Day
+Динамическое	Dynamic
+Длинные тени	Long shadows
+следующий матч	Next match
+Долгосрочная слава	Long-term glory
+Дуэли чести	Duels of Honor
+включено по умолчанию	Enabled by default
+ЕЖЕДНЕВНЫЕ ЗАДАНИЯ	DAILY QUESTS
+Если эксперимент выключен, возле моста после 3:00 можно включить его на следующий матч. Если включён, появляется «Разрушить мост». Повторное нажатие отменяет атаку. Последний открытый мост защищён.	If the experiment is off, approach a bridge after 3:00 to enable it for the next match. If on, Destroy Bridge appears. Tap again to cancel. The last open bridge is protected.
+ЗАСЛУЖЕННЫЙ ПРОГРЕСС	EARNED PROGRESSION
+За завершённые матчи Сада сакуры с выбранным питомцем. Анимации видны в 3D-галерее.	Earned by completing Sakura Garden matches with the selected companion. Animations can be viewed in the 3D gallery.
+Завоеватель цитадели	Citadel Conqueror
+Загрузка 3D	Loading 3D
+Закрыть	Close
+Здоровье	Health
+Испытание	Challenge
+Испытания кланов	Clan challenges
+Источники моделей и звуков	Model and audio credits
+К испытаниям	To challenges
+К монстру	Go to monster
+К яйцам	To eggs
+КЛАН	CLAN
+КОЛЛЕКЦИЯ ДРУЖБЫ	FRIENDSHIP COLLECTION
+КОНЦЕПТ ГЕРОЯ	HERO CONCEPT
+Качество графики	Graphics quality
+Киберяйцо	Cyber Egg
+Коллекция кланов	Clan collection
+Комбо 1	Combo 1
+Комбо 2	Combo 2
+Комбо 3	Combo 3
+Контейнер снабжения	Supply crate
+Лечение	Heal
+Лимит кадров	Frame limit
+Мастер трёх путей	Master of Three Paths
+Мастерство героя	Hero mastery
+Мастерство и титулы героев	Hero mastery and titles
+Модуль доступен в бою каждые 22 секунды. Предметы покупаются за золото матча.	The module is available every 22 seconds in battle. Items are purchased with match gold.
+Монеты лобби не тратятся.	Lobby coins are not spent.
+НАГРАДА ПОЛУЧЕНА	REWARD RECEIVED
+Награда:	Reward:
+Награды за матчи и испытания сохраняются в этом браузере.	Match and challenge rewards are saved in this browser.
+Назад в лобби	Back to lobby
+Ночная охота	Night Hunt
+Ночь	Night
+Обычный 65%	Common 65%
+Редкий 28%	Rare 28%
+Легендарный 7%	Legendary 7%
+Один бесплатный талисман за завершённый матч Сада сакуры. Только декоративные печати.	One free talisman per completed Sakura Garden match. Cosmetic seals only.
+Открой яйцо выбранного героя:	Open an egg for the selected hero:
+Открыто:	Unlocked:
+Открыть ящик	Open crate
+Открыть ящик · 100 ◈	Open crate · 100 ◈
+ПЕРВЫЙ МАТЧ	FIRST MATCH
+ПОСЛЕДНИЙ ГОРОД	LAST CITY
+ПРОДОЛЖИТЬ	CONTINUE
+Пауза / продолжить	Pause / resume
+Первый матч	First match
+Первый матч с подсказками	First match with tips
+Печати украшают лобби и галерею, не меняют модели или характеристики. Киберяйца и прежние награды ниже остаются без изменений.	Seals decorate the lobby and gallery, without changing models or stats. Cyber Eggs and previous rewards below stay unchanged.
+Питомцы	Companions
+Повторить	Retry
+Повышение уровня не меняет размер спутника.	Leveling up does not change companion size.
+Подготовка к бою	Battle preparation
+Путь самурая	Way of the Samurai
+Пять полей боя	Five battlefields
+Пять сухопутных арен	Five land-based arenas
+Разрушаемые мосты	Destructible bridges
+Раскрой свой первый талисман после матча.	Reveal your first talisman after a match.
+Роль	Role
+СВЯЗЬ С ПИТОМЦЕМ	COMPANION BOND
+Снять печать	Unequip seal
+Спутник добавлен в коллекцию. За повторное яйцо начисляются монеты.	Companion added to collection. Duplicate eggs award coins.
+Стоимость 100 монет. Содержит 40–120 монет или киберяйцо. Только тестовая внутриигровая валюта, без платежей.	Costs 100 coins. Contains 40–120 coins or a Cyber Egg. Test in-game currency only, no payments.
+Стоп боты	Stop bots
+Стратегический режим	Strategy mode
+Талисманы Сакуры	Sakura Talismans
+Танцы героев	Hero dances
+Тест атаки	Attack test
+Тест разрушения	Destruction test
+Титулы героя	Hero titles
+Только косметические награды. Засчитываются полные матчи Classic Сада сакуры с участием игрока.	Cosmetic rewards only. Complete Classic Sakura Garden matches with player participation count.
+Три последовательных уровня сложности на обычной арене с ботами. Лорд появляется раньше. Цель — захватить его своей командой за 5 минут, не погибнув трижды. За каждый успех — яйцо.	Three consecutive difficulty levels in a regular bot arena. The Lord spawns earlier. Capture him with your team within five minutes without dying three times. Earn an egg for each success.
+Управление	Controls
+Эмоции в 3D-галерее	Emotes in the 3D gallery
+Яйцо добавлено в инкубатор.	Egg added to incubator.
+▶ Играть на выбранной карте	▶ Play selected map
+◆ Мастерство	◆ Mastery
+♡ Дружба	♡ Friendship
+✓ Выбран	✓ Selected
+Яйца	Eggs
+Инкубатор	Incubator
+не вылупился	Not hatched
+Язык	Language
+Русский	Russian`;
  const dictionary=Object.freeze(Object.fromEntries(pairs.split('\n').map(row=>row.split('\t'))));
  const patterns=[
   [/^Золото матча: (\d+) ◈$/,m=>'Match gold: '+m[1]+' ◈'],
   [/^Не хватает (\d+) ◈$/,m=>'Need '+m[1]+' more ◈'],
   [/^⌂ (\d+) с$/,m=>'⌂ '+m[1]+'s'],
-  [/^КОМБО (\d+\/\d+)( · ФИНАЛЬНЫЙ УДАР)?$/,m=>'COMBO '+m[1]+(m[2]?' · FINISHER':'')]
+  [/^КОМБО (\d+\/\d+)( · ФИНАЛЬНЫЙ УДАР)?$/,m=>'COMBO '+m[1]+(m[2]?' · FINISHER':'')],
+  [/^Цель: (.+)$/,(m,t)=>'Target: '+t(m[1])],
+  [/^Куплено: (.+?)( · \d+\/6)?$/,(m,t)=>'Purchased: '+t(m[1])+(m[2]||'')],
+  [/^Приказ: (.+)$/,(m,t)=>'Command: '+t(m[1])],
+  [/^Вызов отправлен: (.+)$/,(m,t)=>'Challenge sent: '+t(m[1])],
+  [/^ПЕРВЫЙ МАТЧ · (.+)$/,m=>'FIRST MATCH · '+m[1]],
+  [/^Сложность ботов (.+)$/,(m,t)=>'Bot difficulty: '+t(m[1])],
+  [/^Лорд захвачен: (синие|красные)( · штурм средней линии)?$/,(m,t)=>'Lord captured: '+t(m[1])+(m[2]?' · push mid lane':'')],
+  [/^Хранитель: командный щит (.+)$/,(m,t)=>'Guardian: team shield for '+t(m[1])],
+  [/^(.+) · ур\. (\d+)$/,(m,t)=>t(m[1])+' · Lv. '+m[2]],
+  [/^Ур\. (\d+)$/,m=>'Lv. '+m[1]],
+  [/^уровень (\d+)$/,m=>'level '+m[1]],
+  [/^ВОЗВРАТ · (.+)$/,m=>'RECALL · '+m[1]],
+  [/^(\d+) с$/,m=>m[1]+'s'],
+  [/^Щит (\d+(?:[.,]\d+)?) с$/,m=>'Shield '+m[1]+'s'],
+  [/^Респаун (.+)$/,m=>'Respawn '+m[1]],
+  [/^Ремонт (.+)$/,m=>'Repair '+m[1]],
+  [/^Ремонт усилен (.+)$/,m=>'Repair boosted '+m[1]],
+  [/^Дуэль · (.+)$/,(m,t)=>'Duel · '+t(m[1])],
+  [/^Вызов · (.+)$/,(m,t)=>'Challenge · '+t(m[1])],
+  [/^⚒ Атаковать (.+)$/,(m,t)=>'⚒ Attack '+t(m[1])],
+  [/^Масштаб: (.+)$/,m=>'Zoom: '+m[1]],
+  [/^Графика: (.+)$/,(m,t)=>'Graphics: '+t(m[1])],
+  [/^Камера: (.+)$/,(m,t)=>'Camera: '+t(m[1])],
+  [/^Звук: (вкл|выкл)$/,(m,t)=>'Sound: '+t(m[1])],
+  [/^(\d+) золота$/,m=>m[1]+' gold'],
+  [/^(\d+) монет$/,m=>m[1]+' coins'],
+  [/^Подготовка объектов (.+)$/,m=>'Preparing objects '+m[1]],
+  [/^Ранг (.+)$/,m=>'Rank '+m[1]],
+  [/^Дружба (.+)$/,m=>'Friendship '+m[1]],
+  [/^До следующего ранга (.+)$/,m=>'Next rank in '+m[1]],
+  [/^Запланировано: (.+?)\. Золото не потрачено\.$/,(m,t)=>'Planned: '+t(m[1])+'. No gold spent.'],
+  [/^Испытание (.+): захвати Лорда за 5 минут\.$/,m=>'Challenge '+m[1]+': capture the Lord in five minutes.'],
+  [/^(.+) · рекомендуемая позиция (.+)$/,(m,t)=>t(m[1])+' · recommended position '+t(m[2])],
+  [/^(.+) — (открыто|закрыто)$/,(m,t)=>t(m[1])+' — '+(m[2]==='открыто'?'unlocked':'locked')],
+  [/^(.+) · (разрушение, покиньте мост|аварийно восстановлен)$/,(m,t)=>t(m[1])+' · '+(m[2]==='аварийно восстановлен'?'emergency repair complete':'collapsing, leave the bridge')],
+  [/^(.+) разрушен · ищите другой переход$/,(m,t)=>t(m[1])+' destroyed · find another crossing'],
+  [/^(.+) восстановлен$/,(m,t)=>t(m[1])+' repaired'],
+  [/^(.+) атакует$/,(m,t)=>t(m[1])+' attacking']
  ];
  function create(storage,initial){
   function valid(v){return v==='en'||v==='ru'}
@@ -175,11 +612,50 @@ WASD / ↑↓←→ · ЛКМ: идти · SPACE: атака · C: камера 
    if(language!=='en'||typeof value!=='string'||!CYR.test(value))return value;
    const core=value.trim();if(!core)return value;
    let out=Object.hasOwn(dictionary,core)?dictionary[core]:null;
-   if(out===null)for(const [pattern,format] of patterns){const match=core.match(pattern);if(match){out=format(match);break}}
+   if(out===null)for(const [pattern,format] of patterns){const match=core.match(pattern);if(match){out=format(match,text);break}}
+   if(out===null&&core.includes(' · ')){
+    const parts=core.split(' · ');const translated=parts.map(p=>text(p));
+    if(translated.some((p,i)=>p!==parts[i]))out=translated.join(' · ');
+   }
    if(out===null){if(unknown.size<1000)unknown.add(core);return value}
    return value.slice(0,value.indexOf(core))+out+value.slice(value.indexOf(core)+core.length);
   }
   return Object.freeze({get language(){return language},setLanguage,text,missing:()=>[...unknown]});
  }
- return Object.freeze({KEY,create,dictionary});
+ function createTextBinding(locale){
+  const originals=new WeakMap();
+  return function(node,key,current){
+   let map=originals.get(node);if(!map){map=new Map();originals.set(node,map)}
+   const old=map.get(key),raw=old&&current===old.rendered?old.raw:current,rendered=locale.text(raw);
+   map.set(key,{raw,rendered});return rendered;
+  };
+ }
+ function installDOM(doc,locale){
+  const bind=createTextBinding(locale),attrs=['aria-label','title','placeholder','alt'];
+  const skip=new Set(['SCRIPT','STYLE','TEMPLATE','NOSCRIPT','TEXTAREA']);
+  const excluded=node=>{for(let n=node.parentElement;n;n=n.parentElement)if(skip.has(n.tagName)||n.hasAttribute('data-i18n-skip'))return true;return false};
+  function update(node){
+   if(node.nodeType===3&&!excluded(node)){
+    const original=node.data,translated=bind(node,'text',original);
+    // Option value is semantic even when no explicit value attribute exists.
+    if(translated!==original&&node.parentElement?.tagName==='OPTION'&&!node.parentElement.hasAttribute('value'))node.parentElement.setAttribute('value',node.parentElement.value);
+    if(translated!==original)node.data=translated;
+   }else if(node.nodeType===1&&!excluded(node)&&!skip.has(node.tagName)&&!node.hasAttribute('data-i18n-skip')){
+    for(const key of attrs)if(node.hasAttribute(key)){const old=node.getAttribute(key),next=bind(node,key,old);if(next!==old)node.setAttribute(key,next)}
+   }
+  }
+  function walk(node){if(node.nodeType===3){update(node);return}if(node.nodeType!==1||skip.has(node.tagName)||node.hasAttribute('data-i18n-skip')||excluded(node))return;update(node);for(const child of node.childNodes)walk(child)}
+  function buttons(){for(const b of doc.querySelectorAll('[data-classic-language]'))b.setAttribute('aria-pressed',String(b.dataset.classicLanguage===locale.language))}
+  function refresh(){observer.disconnect();doc.documentElement.lang=locale.language;walk(doc.body);buttons();if(locale.language==='en')observer.observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs})}
+  const observer=new doc.defaultView.MutationObserver(records=>{
+   for(const m of records){
+    if(m.type==='childList'){for(const node of m.addedNodes)walk(node)}
+    else update(m.target);
+   }
+  });
+  function select(e){const button=e.target.closest?.('[data-classic-language]');if(!button||button.dataset.classicLanguage===locale.language)return;if(locale.setLanguage(button.dataset.classicLanguage)){refresh();doc.dispatchEvent(new doc.defaultView.CustomEvent('classiclanguagechange',{detail:locale.language}))}}
+  doc.addEventListener('click',select);refresh();
+  return Object.freeze({refresh,dispose(){observer.disconnect();doc.removeEventListener('click',select)}});
+ }
+ return Object.freeze({KEY,create,dictionary,createTextBinding,installDOM});
 });

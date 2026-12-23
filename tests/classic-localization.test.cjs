@@ -31,3 +31,22 @@ test('all direct Russian HTML text and accessibility labels have English copy',(
  const l=L.create(null,'en');rows.forEach(x=>l.text(x));
  assert.ok(new Set(rows).size>=79);assert.deepEqual(l.missing(),[]);
 });
+test('compound match notifications translate names and preserve numeric state',()=>{
+ const l=L.create(null,'en');
+ for(const [ru,en] of [
+  ['Цель: башня','Target: tower'],['Куплено: Плазменная катана · 2/6','Purchased: Plasma Katana · 2/6'],
+  ['Приказ: На Лорда','Command: Attack Lord'],['Сад сакуры · 3000 × 3000','Sakura Garden · 3000 × 3000'],
+  ['ПЕРВЫЙ МАТЧ · 2 / 5','FIRST MATCH · 2 / 5'],['Сложность ботов Эксперт','Bot difficulty: Expert'],
+  ['Лорд захвачен: синие · штурм средней линии','Lord captured: blue · push mid lane'],
+  ['Кицунэ · ур. 7','Kitsune · Lv. 7']])assert.equal(l.text(ru),en,ru);
+});
+test('presentation binding restores original text on RU switch and handles later DOM updates',()=>{
+ const l=L.create(null,'en'),track=L.createTextBinding(l),node={};
+ assert.equal(track(node,'text','Атака'),'Attack');
+ assert.equal(track(node,'text','Attack'),'Attack');
+ l.setLanguage('ru');assert.equal(track(node,'text','Attack'),'Атака');
+ l.setLanguage('en');assert.equal(track(node,'text','Атака'),'Attack');
+ assert.equal(track(node,'text','На базу'),'Recall');
+ l.setLanguage('ru');assert.equal(track(node,'text','Recall'),'На базу');
+ assert.equal(track(node,'aria-label','Камера'),'Камера');
+});
