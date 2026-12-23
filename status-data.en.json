@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T16:02:21Z",
+  "updatedAt": "2026-12-23T16:34:44Z",
   "release": {
-    "version": "176.8",
-    "label": "Hero motion · Cloudflare Pages",
-    "commit": "ae74ad0c35e9b5a5f2dae6002bb815ecc7a64b08"
+    "version": "176.9",
+    "label": "Living environment · Cloudflare Pages",
+    "commit": "6a8e10160b385168c0af843fc31fc1291ffe3e90"
   },
   "current": {
     "title": "HERO PERSONALITY",
-    "stage": "Living environment and personalities",
-    "progress": "Grounded motion released. Spatial water and foliage sounds, Mayk and Kitsune vignettes are in progress."
+    "stage": "Hero and companion personalities",
+    "progress": "River audio and Kitsune vignette released. Ten signature gestures and eight paired vignettes passed local tests."
   },
   "estimate": null,
   "tasks": [
@@ -449,6 +449,7 @@
     }
   ],
   "history": [
+    "Classic 176.9 (#175): spatial river, foliage rustle, Kitsune butterfly and firefly vignette.",
     "Classic 176.8 (#174): grounded moving strikes for eight additional heroes.",
     "Classic 176.7 (#173): ultimate and level-seven pet attack synergy.",
     "Classic 176.6 (#172): Mayk moving attacks, two-handed grip and scarf inertia.",
@@ -459,10 +460,10 @@
     "Classic 176.1 (#167): first ordinary browser interaction unlocks music; sound enabled by default.",
     "Classic 176.0 (#166): new menu soundtrack and sound enabled by default.",
     "FIRST EXPERIENCE: separate free Classic demo published and verified.",
-    "Classic 175.9 (#165): RU/EN selection in the main menu, visible interface and combat, language preference saved.",
-    "Classic 175.8 (#164): heroes stay above ground when defeated and dissolve smoothly; existing timers preserved."
+    "Classic 175.9 (#165): RU/EN selection in the main menu, visible interface and combat, language preference saved."
   ],
   "tests": [
+    "Classic 176.9: CI 6/6, 7/7 unit, actual stereo mix and day/night 3D vignette, five exact public files.",
     "Classic 176.8: CI 6/6, real 3D scene with all ten models, three exact public files.",
     "Classic 176.7: CI 6/6, 5/5 unit, four full 5v5 matches, 52 synergies, three exact public files.",
     "Classic 176.6: CI 6/6, 2/2 unit, actual 3D poses and movement; three exact public files.",
@@ -476,8 +477,7 @@
     "Classic 176.0: full CI 6/6, three exact public files, audio stream identical to the source.",
     "Repaired demo 176.0: ten distinct heroes, 1920×1080 and 844×390, full match 14:43; publication not yet confirmed.",
     "Classic demo: 220/220 published files matched; security headers applied; mobile 5×5 match had no errors, 404s or external requests.",
-    "Classic 175.9: full CI 6/6, 11/11 unit tests, four published files matched.",
-    "Classic demo: full 5×5 match 15:13, ten 3D rigs, bridge, mobile viewport 844×390 and touch actions verified."
+    "Classic 175.9: full CI 6/6, 11/11 unit tests, four published files matched."
   ],
   "blockers": [
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
@@ -486,7 +486,7 @@
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "c81cad8e277e356542807c3801ee7bfa2e126de8",
-    "progressBlob": "53d2038259ddc880eebd1349284e1168a4eb8e05"
+    "queueBlob": "62660df73326367f61a6163240b33ec4fc09d635",
+    "progressBlob": "fa685635ce8073aa707ab776da045e7d77f7124d"
   }
 }
