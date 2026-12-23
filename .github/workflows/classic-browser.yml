@@ -47,6 +47,7 @@ on:
       - 'tests/classic-shop-tray-browser.cjs'
       - 'tests/classic-hero-strategy*.cjs'
       - 'tests/classic-hero-evolution*.cjs'
+      - 'tests/classic-hero-signature.test.cjs'
       - 'tests/classic-ninja-*-browser.cjs'
       - 'tests/classic-team-combo*'
       - 'tests/classic-experiment-defaults.cjs'
@@ -141,6 +142,7 @@ jobs:
           node --test tests/classic-hero-strategy.cjs
           node tests/classic-hero-strategy-browser.cjs
           node --test tests/classic-hero-evolution.test.cjs
+          node --test tests/classic-hero-signature.test.cjs
           node tests/classic-hero-evolution-browser.cjs
           node tests/classic-lord-objective-browser.cjs
           node tests/classic-match-recap-browser.cjs

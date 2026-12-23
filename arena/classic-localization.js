@@ -471,6 +471,17 @@ E — спутник	E — companion
 Три разных героя	Three different heroes
 Два матча с захватом Лорда	Two matches with a Lord capture
 Неделя завершена	Weekly challenge completed
+Широкое цветение	Wide Blossom
+Точный вихрь	Focused Vortex
+Стена рассвета	Dawn Bastion
+Дальний глаз ворона	Far Raven Eye
+Вспышка поля	Field Flare
+Стойка тени	Shadow Guard
+Дальнее жало	Long Sting
+Союзная крепость	Allied Fortress
+Дальний каскад	Long Cascade
+Облако дракона	Dragon Cloud
+Особый путь	Signature Path
 Страж недели	Guardian of the Week
 Хранитель хроник	Keeper of the Chronicles
 Ветеран арены	Arena Veteran
