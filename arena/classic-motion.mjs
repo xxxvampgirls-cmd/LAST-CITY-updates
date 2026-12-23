@@ -1,7 +1,7 @@
 import {importedMaykPivots} from './classic-final04-mayk.mjs?v=1';
 import {createNinjaForgedAxe,NINJA_AXE_EDGE} from './classic-ninja-forged-axe.mjs?v=1';
 import {strikeVariation,contactPhase as alignContact} from './classic-combat-visual.mjs?v=1';
-import {bindPersonality} from './classic-personality.mjs?v=1';
+import {bindPersonality,heroHabit} from './classic-personality.mjs?v=habits1770';
 import {paint,landmarks} from './classic-skin.mjs';
 import {groundCast,strideMotion} from './classic-feet.mjs?v=personality-1';
 // Quaternius Universal Animation Library, CC0. See tests/export-ual.py.
@@ -234,6 +234,8 @@ export function playCast(u,h,t,height){
  const channel=Number.isFinite(h.recall)&&!h.dead&&!h.spawn
    ?(channelPoses[h.id]?.map(name=>map.get(name)).find(Boolean)||map.get(p.idle)):null;
  const context=h.personality,variant=strikeVariation(h.id,h.sequence);
+ const habit=!forced&&!channel&&!moving&&!strike&&!h.attack&&!h.cast&&!h.hit&&!h.dash&&!h.dead&&!h.spawn&&!h.victory&&!command?(h.ownerMoment?{name:'companion-reply',phase:h.ownerMoment.phase}:heroHabit(h.id,context)):null;
+ u.nativeHabit=h.id===0?habit:null;
  const alternate=strike&&Number.isFinite(h.visualContact)&&extraStrikes[h.id]?.[variant];
  const alternateClip=alternate&&presentationClip(h.id,alternate);
  // The lead's two combo follow-ups already have authoritative action IDs.
@@ -249,6 +251,7 @@ export function playCast(u,h,t,height){
  else if(context?.intent==='alert')idle=quiet?.[0]||p.idle;
  else if(quiet?.length&&relaxed>3.5&&((relaxed+h.id*.57)%7.3)<3.4)
   idle=quiet[Math.floor(relaxed/7.3)%quiet.length];
+ if(habit)idle=p.idle;
  if(!map.has(idle))idle=p.idle;
  const walk=(u.speed??pace)<36&&map.has('Walk_Formal_Loop')?'Walk_Formal_Loop':'Walk_Fwd_Loop';
  const victory=h.id===0?'Victory':'Dance_Loop',celebrate=h.victory&&map.has(victory);
@@ -322,10 +325,10 @@ export function playCast(u,h,t,height){
    :strideMotion({dx,dz,angle:forward});
  }
  const personal=u.personalityLayer??={mode:'off',phase:0,weight:0,variant:0};
- const mode=forced||channel||h.dead||h.spawn||h.dash||h.hit||celebrate?'off':(strike||h.cast||airSwing||/^Attack[0-9]|SpinAttack/.test(h.motion||''))?'attack':travel?'walk':'idle';
+ const mode=forced||channel||h.dead||h.spawn||h.dash||h.hit||celebrate?'off':(strike||h.cast||airSwing||/^Attack[0-9]|SpinAttack/.test(h.motion||''))?'attack':travel?'walk':habit?'habit':'idle';
  personal.mode=mode;personal.intent=context?.intent;
- personal.phase=mode==='attack'?contactPhase:mode==='walk'?(u.phase||0):relaxed;
- personal.weight=mode==='walk'?u.mix:mode==='idle'?['alert','guard'].includes(context?.intent)?.64:
+ personal.phase=mode==='attack'?contactPhase:mode==='walk'?(u.phase||0):mode==='habit'?habit.phase:relaxed;
+ personal.weight=mode==='habit'?1:mode==='walk'?u.mix:mode==='idle'?['alert','guard'].includes(context?.intent)?.64:
   context?.intent==='recover'?.72:context?.intent==='pet'?1:.82:mode==='attack'?Math.max(.38,u.fade):0;
  personal.variant=h.cast?2:variant;
  for(const rig of u.rigs){

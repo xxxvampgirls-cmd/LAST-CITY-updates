@@ -29,7 +29,7 @@ import {createFoxRenderer} from './classic-fox-render.mjs?v=pet-emotions1';
 import {makeBushLifeVisual} from './classic-bush-life-render.mjs?v=1';
 import {bindFeet,floorContact} from './classic-feet.mjs?v=classic-motion-living1';
 import {deathVisual,makeCorpseContact} from './classic-hero-death.mjs?v=1';
-import {loadLibrary,loadFinal04MaykLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=roster-kinetic1768';
+import {loadLibrary,loadFinal04MaykLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=habits1770';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
 import {createClassicWorld} from './classic-world.mjs?v=night-lairs1';
@@ -196,6 +196,19 @@ function create(canvas,providedEngine=null){
  try{u.weapon=mountCastWeapon(u,+id);if(u.weapon)root.onDisposeObservable.addOnce(()=>u.weapon.dispose());}catch(e){console.warn("Classic prop was skipped",id,e)}
  if(+id===0){
   const find=name=>a.transformNodes.find(n=>n.name===name);
+  // Preserve the approved native idle/glaive pose: only a gentle neck/head glance.
+  const lookNodes=['Neck','Head'].map(n=>find(n)||a.skeletons.flatMap(s=>s.bones).find(b=>b.name===n)?.getTransformNode()).filter(n=>n?.rotationQuaternion);
+  const originalLook=lookNodes.map(()=>new B.Quaternion()),deltaLook=new B.Quaternion();
+  let looking=false;
+  const lookBefore=scene.onBeforeRenderObservable.add(()=>{
+   if(!root.isEnabled()||!u.nativeHabit||!lookNodes.length)return;
+   const phase=u.nativeHabit.phase,w=Math.sin(Math.PI*phase)**2;
+   for(let i=0;i<lookNodes.length;i++){const n=lookNodes[i];originalLook[i].copyFrom(n.rotationQuaternion);B.Quaternion.RotationYawPitchRollToRef(Math.sin(phase*Math.PI*2)*.14*w,.19*w,.065*w,deltaLook);n.rotationQuaternion.copyFrom(originalLook[i].multiply(deltaLook));}
+   looking=true;
+  });
+  const lookAfter=scene.onAfterRenderObservable.add(()=>{if(looking){for(let i=0;i<lookNodes.length;i++)lookNodes[i].rotationQuaternion.copyFrom(originalLook[i]);looking=false;}});
+  root.onDisposeObservable.addOnce(()=>{scene.onBeforeRenderObservable.remove(lookBefore);scene.onAfterRenderObservable.remove(lookAfter);});
+
   const top=find('GlaiveTip'),base=find('GlaiveHeel'),blade=a.meshes.find(m=>m.name.includes('SakuraGlaive')&&m.getTotalVertices());
   if(top&&base&&blade)u.nativeTrail=installClassicWeaponTrail(B,scene,{mesh:blade,spec:{id:'sakura',accent:'#ff8dc0'},endpoints:{top,base}},root);
  }

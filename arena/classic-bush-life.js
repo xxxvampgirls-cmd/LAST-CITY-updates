@@ -44,5 +44,33 @@
   const x=flight.x+jitter,y=flight.y+Math.cos(age*8)*1.4;
   return {age,insect:{kind:night?'firefly':'butterfly',x,y,lift:7+13*ease(age/.45)+Math.sin(age*3.8)*2.8+5*flyBack,alpha:Math.min(1,age/.18,(duration-age)/.35)},fox:{...pos,angle:Number.isFinite(angle)?angle:fox.angle||0,state:jump?'jump':returnWalk?'return':age>2.58?'sit':'look',testClip:jump?'jump':returnWalk?null:age>2.58?'sit':'idle_alt',shelterLift:bob,shelterAlpha:age>2.58?.45:.70,attack:false,summon:false,speed:returnWalk?26:0,walk:returnWalk,pose:null},gesture:age>=1.62&&age<2.55?'recall':null,gesturePhase:clamp((age-1.62)/.93)};
  }
- return {create,step};
+ // Paired owner/pet moments differ from the existing independent idle and
+ // pet-to-pet social system: one companion acts, its owner responds.
+ const exchanges=Object.freeze({
+  fox:['idle_alt','sit'],cat:['eat','sit'],panda:['eat','wave'],polar:['sniff','shy'],
+  smile:['blossom','offer'],shustrik:['lookout','greet'],tigritsa:['stretch','greet'],polosatik:['wash','greet']
+ });
+ function createOwnerMoment(){return {restAt:null,nextAt:0,lastTime:null,scene:null}}
+ function ownerStep(s,o){
+  const {time:t,active,owner,pet}=o;
+  if(!Number.isFinite(t))return null;
+  if(s.lastTime!==null&&t<s.lastTime)Object.assign(s,createOwnerMoment());s.lastTime=t;
+  const clips=pet&&exchanges[pet.species];
+  if(!active||!owner||!pet||!clips||dist(owner,pet)<12||dist(owner,pet)>64||pet.speed>3||pet.moving||pet.attack||pet.summon||pet.terminal||pet.coinGoal||pet.social){
+   return cancel(s,t);
+  }
+  if(s.scene&&(s.scene.species!==pet.species||s.scene.id!==pet.id||dist(owner,s.scene.owner)>3||dist(pet,s.scene.pet)>5))return cancel(s,t);
+  if(!s.scene){
+   if(s.restAt===null)s.restAt=t;
+   if(t<s.nextAt||t-s.restAt<8+(owner.id%4)*.3)return null;
+   s.scene={start:t,species:pet.species,id:pet.id,owner:{x:owner.x,y:owner.y},pet:{x:pet.x,y:pet.y}};s.nextAt=t+27+(owner.id%5)*3;
+  }
+  const age=t-s.scene.start;
+  if(age>=3.2){s.scene=null;s.restAt=t;return null}
+  const reply=age>=1.32;
+  return {species:pet.species,age,
+   pet:{testClip:reply?clips[1]:clips[0],pose:null,poseAge:0,angle:Math.atan2(owner.y-pet.y,owner.x-pet.x),attack:false,summon:false,speed:0,walk:false},
+   owner:age>=.95?{phase:clamp((age-.95)/2.25),angle:Math.atan2(pet.y-owner.y,pet.x-owner.x)}:null};
+ }
+ return {create,step,createOwnerMoment,ownerStep};
 });
