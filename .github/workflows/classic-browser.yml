@@ -176,6 +176,15 @@ jobs:
         run: |
           node --test tests/classic-final04-assets.test.mjs tests/classic-final04-mayk.test.mjs
           node tests/classic-final04-browser.cjs
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory arena >/tmp/final04-qa-server.log 2>&1 &
+          finalqa_pid=$!
+          trap 'kill "$finalqa_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:8766/ -o /dev/null && break; sleep 1; done
+          for mode in 0 1; do
+            QA_ORIGIN=http://127.0.0.1:8766 QA_FINAL04=$mode QA_SPEEDS=30 QA_NIGHT_HUNT=1 EXPECT_INDEX=$(git hash-object arena/index.html) node scripts/classic-fast-auto-qa.cjs 0:0:137 > /tmp/final04-full-$mode.log
+            cat /tmp/final04-full-$mode.log
+          done
+          node -e 'const fs=require("node:fs"),a=require("node:assert/strict"),read=n=>{const r=fs.readFileSync("/tmp/final04-full-"+n+".log","utf8").split("\n").filter(x=>x.startsWith("{")).map(JSON.parse).find(x=>Object.hasOwn(x,"winner"));a.ok(r.over&&r.settled);delete r.wallMs;delete r.qaHeap;return r};a.deepEqual(read(0),read(1));console.log("PASS exact paired full 5v5 gameplay with Final04 off/on")'
       - uses: actions/upload-artifact@v4
         if: always() && matrix.suite == 'behavior'
         with:

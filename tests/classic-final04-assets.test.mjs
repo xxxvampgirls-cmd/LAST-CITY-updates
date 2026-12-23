@@ -2,10 +2,10 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 let A;
 try{A=await import('../arena/classic-final04-assets.mjs')}catch{}
-test('test-only Sakura map selects one LOD per resource and retains native boss precedence',()=>{
+test('Sakura-only candidate defaults on and selects one LOD per resource with native precedence',()=>{
  assert.ok(A,'missing candidate loader');
  assert.equal(A.final04Enabled(0,'1'),true);
- assert.equal(A.final04Enabled(1,'1'),false);assert.equal(A.final04Enabled(0,null),false);
+ for(const map of [1,2,3,4]){assert.equal(A.final04Enabled(map,'1'),false);assert.equal(A.final04Enabled(map,null),false);}assert.equal(A.final04Enabled(0,null),true);assert.equal(A.final04Enabled(0,'0'),false);
  assert.equal(A.final04LOD(false,'Low'),'LOD1');assert.equal(A.final04LOD(true,'Ultra'),'LOD0');assert.equal(A.final04LOD(true,'Medium'),'LOD1');assert.equal(A.final04LOD(false,'High'),'LOD0');
  const files=A.final04Files('LOD1',true);
  assert.deepEqual(files.map(x=>x.type),['juk','lord2','cherepaha']);

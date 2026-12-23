@@ -11,7 +11,9 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
   if(process.env.CLASSIC_VENDOR)await page.route('https://**/*',r=>{const f=path.join(process.env.CLASSIC_VENDOR,new URL(r.request().url()).pathname.split('/').pop());return fs.existsSync(f)?r.fulfill({path:f,contentType:'text/javascript'}):r.abort()});
   await page.goto(origin+'/?gpu=0&final04='+(enabled?1:0),{waitUntil:'domcontentloaded',timeout:70000});
   await page.waitForFunction(()=>typeof begin==='function'&&!!document.querySelector('#lobby .lc-v2-companion'),null,{timeout:70000});
-  if(enabled){await page.waitForFunction(()=>!!document.querySelector('canvas[data-final04-mayk="21"][data-final04-scarf="894"]'),null,{timeout:90000});await page.screenshot({path:'final04-'+id+'-mayk-lobby.jpg'});}
+  await page.waitForFunction(()=>!!document.querySelector('.lc-fullbody.model-ready canvas')&&lobbyViewer.some(v=>v.scene?.getTransformNodeByName('Kitsune • crescent')?.isEnabled()),null,{timeout:90000});
+  if(enabled)assert.equal(await page.locator('.lc-fullbody.model-ready canvas[data-final04-mayk="21"][data-final04-scarf="894"]').count(),1);
+  await page.waitForTimeout(500);await page.screenshot({path:'final04-'+id+'-mayk-lobby.jpg'});
   await page.locator('#lobby [data-action="play"]:visible').first().click();
   await page.waitForFunction(()=>inMatch&&!assetLoading&&active3D&&modernRenderer?.info().riggedHeroes===10,null,{timeout:150000});
   const initial=await page.evaluate(()=>{
@@ -37,6 +39,8 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
    assert.ok(Array.from(requests).filter(x=>x.includes('/classic-final04/')&&x.includes('_rigged')).every(x=>touch?x.endsWith('_LOD1.glb'):!x.endsWith('_LOD1.glb')));
      assert.ok(Array.from(requests).some(x=>x.endsWith(touch?'mayk-mobile.glb':'mayk-desktop.glb')));
   }else assert.equal(initial.model.lod,null);
+  // Let the first-spawn tint finish before controlled idle A/B capture.
+  await page.evaluate(()=>{time+=1.8;renderClock=time;draw()});
   for(const kind of ['ore','guard']){
    await page.evaluate(kind=>qaPose(qaMonsters[kind]),kind);
    await page.waitForTimeout(350);await page.screenshot({path:'final04-'+id+'-'+kind+'-idle.jpg'});
@@ -53,6 +57,7 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
    },kind);
    console.log(id,kind,'revive',JSON.stringify(revival));assert.equal(revival.hp,revival.max);assert.match(revival.clip||'',/revive/i);assert.ok(revival.info.units.some(u=>/revive/i.test(u.clip||'')&&/reform/i.test(u.fx||'')));
    await page.screenshot({path:'final04-'+id+'-'+kind+'-revive.jpg'});
+   await page.evaluate(()=>{time+=.55;renderClock=time;draw()});await page.waitForTimeout(300);await page.screenshot({path:'final04-'+id+'-'+kind+'-reform-mid.jpg'});
    const interruption=await page.evaluate(kind=>{
     const z=qaMonsters[kind];time+=.2;z.monsterAction='Run';z.x+=2;renderClock=time;draw();const run=modernRenderer.monsterInfo(z).clip;
     z.monsterAction='Idle';renderClock=time;draw();const idle=modernRenderer.monsterInfo(z).clip;

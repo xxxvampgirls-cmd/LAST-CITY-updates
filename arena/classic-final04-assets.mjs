@@ -1,5 +1,5 @@
 // Final04 test adapter. Existing game simulation and original native monster views remain authoritative.
-export function final04Enabled(mapIndex,flag){return mapIndex===0&&flag==='1'}
+export function final04Enabled(mapIndex,flag){return mapIndex===0&&flag!=='0'}
 export function final04LOD(mobile,quality){return quality==='Ultra'?'LOD0':mobile||quality==='Low'?'LOD1':'LOD0'}
 export function final04Files(lod,nativeLord){
  if(lod!=='LOD0'&&lod!=='LOD1')throw Error('invalid Final04 LOD');
