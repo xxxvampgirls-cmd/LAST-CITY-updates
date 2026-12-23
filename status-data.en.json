@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T07:15:20Z",
+  "updatedAt": "2026-12-23T07:25:02Z",
   "release": {
     "version": "175.7",
     "label": "Final04: Sakura Garden models, animations and effects (#163) · Cloudflare Pages",
@@ -9,7 +9,7 @@
   "current": {
     "title": "Hero death visuals / RU-EN",
     "stage": "Parallel verified candidates",
-    "progress": "Final04 is live; 175.8 with the death fix is running full CI; RU/EN is being tested across all screens and gameplay."
+    "progress": "175.8 is running full CI; RU/EN passed actual testing of all screens and three phone sizes. FIRST EXPERIENCE has been queued."
   },
   "estimate": null,
   "tasks": [
@@ -416,8 +416,15 @@
       "title": "CLASSIC-LOCALIZATION-RU-EN",
       "group": "LAST CITY Classic · RU/EN — full localization",
       "state": "active",
-      "progress": "11/11 unit tests; actual bilingual menus, status, combat labels, shop and victory. The last two compound phrases were fixed; expanded browser verification pending.",
+      "progress": "11/11 unit tests; actual 320×568, 390×720 and 844×390, all seven menus, status, 3D match, shop and victory passed; full CI remains.",
       "line": 190
+    },
+    {
+      "title": "FIRST-EXPERIENCE-DEMO",
+      "group": "LAST CITY — FIRST EXPERIENCE · standalone free Patreon demo",
+      "state": "waiting",
+      "progress": "",
+      "line": 194
     }
   ],
   "history": [
@@ -435,6 +442,7 @@
     "Classic 174.5 (#150): the fox jumps into bushes and hides with its owner."
   ],
   "tests": [
+    "RU/EN: targeted browser CI passed at 320×568, 390×720 and 844×390; seven menus, status, actual combat labels, shop and victory without visible untranslated text.",
     "Classic 175.7: CI 6/6; visual approval; 20/20 public files matched; paired 5v5 lasted 18:38 with identical game state.",
     "Death with Final04: 40 poses across 10 real 3D rigs; original clearance −29.66, corrected minimum −0.172; 7-second respawn.",
     "RU/EN: 11/11 unit tests, real audit of seven menu screens, combat labels, shop and victory. Final compound phrases fixed; browser recheck in progress.",
@@ -448,8 +456,7 @@
     "Final04: actual legacy ZIP versus LOD0/LOD1, 3/3 loading/Revive tests; both MAYK models match original geometry and materials, 2/2 unit tests. 3D verification pending at this stage.",
     "Classic 175.6: CI 6/6, exact published HTML; actual contact scenarios and FAST AUTO QA 365.02 game seconds in 12.526 seconds, no violations found.",
     "Classic 175.5: visually approved, CI 6/6; ten published files matched the candidate.",
-    "FAST AUTO QA Night Hunt: 8/8 unit tests with exact #160 module, 7/7 and one conditional skip without it. Browser verification of the new runner pending at this stage; earlier matches were not repeated.",
-    "Final04: 49/49 SHA-256, two ZIPs without CRC errors, eight GLBs match joint and LOD timing data. MAYK bank: nine blocks restored, 55 preserved byte-for-byte, 64 clips; checks passed. Integration not completed at this stage."
+    "FAST AUTO QA Night Hunt: 8/8 unit tests with exact #160 module, 7/7 and one conditional skip without it. Browser verification of the new runner pending at this stage; earlier matches were not repeated."
   ],
   "blockers": [
     "Physical Android/RTX FPS and APK are unverified.",
@@ -457,7 +464,7 @@
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "8daa1e03e4bbc0ecd1c3c76d661b03350f310a3e",
-    "progressBlob": "2df7b7cd16efc9bcd664be71ed58e0d2dc266814"
+    "queueBlob": "93a0c1def44fa0ede22d7f087483376087148660",
+    "progressBlob": "53f49d593c13df0972d53385d4034d9932e10ef5"
   }
 }
