@@ -37,3 +37,18 @@ test('revive is a one-time visual transition and is interrupted by movement or a
  A.beginRevive(u,50);assert.equal(A.reviveAction(u,'Attack',false,true,50.1),'Attack');
  assert.equal(A.reviveAction(u,'Idle',false,true,50.2),'Idle');
 });
+test('respawn relocation to the camp home is not locomotion that cancels Revive',()=>{
+ const u={x:120,y:130,alive:false},home={x:150,y:120};
+ A.beginRevive(u,60,home);
+ assert.equal(Math.hypot(home.x-u.x,home.y-u.y),0);
+ assert.equal(A.reviveAction(u,'Idle',false,true,60.1),'Revive');
+});
+test('one FX per monster, replacement/interrupt releases old meshes without destroying the new effect',()=>{
+ const u={root:{}},closed=[];let latest;
+ const container={instantiateModelsToScene(){const group={name:'Break',stop(){closed.push('stop')},dispose(){closed.push('group')},onAnimationGroupEndObservable:{addOnce(fn){group.end=fn}},start(loop,speed){assert.equal(loop,false);assert.equal(speed,1)}};const mesh={position:{addInPlace(offset){assert.ok(offset)}},dispose(){closed.push('mesh')}};latest={rootNodes:[mesh],animationGroups:[group],skeletons:[]};return latest}};
+ assert.equal(A.playMonsterFX(u,container,{},'Break',1.5),true);
+ const first=latest;assert.equal(A.playMonsterFX(u,container,{},'Break',1.5),true);
+ assert.ok(closed.includes('mesh'));first.animationGroups[0].end();assert.equal(u.monsterFX,latest);
+ A.stopMonsterFX(u);assert.equal(u.monsterFX,null);
+ assert.equal(A.playMonsterFX(u,null,{},'Break',1.5),false);
+});

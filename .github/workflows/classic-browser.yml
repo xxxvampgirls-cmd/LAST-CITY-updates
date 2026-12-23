@@ -174,7 +174,7 @@ jobs:
       - name: Final04 Sakura model preview
         if: matrix.suite == 'behavior'
         run: |
-          node --test tests/classic-final04-assets.test.mjs
+          node --test tests/classic-final04-assets.test.mjs tests/classic-final04-mayk.test.mjs
           node tests/classic-final04-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always() && matrix.suite == 'behavior'
