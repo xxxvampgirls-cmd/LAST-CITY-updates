@@ -80,7 +80,7 @@
         if(inBattle){matchStart=c.currentTime+2;musicAt=matchStart;musicStep=0;}
       }
       if(!menu&&!badMenu&&!s.match&&s.output?.('music')){
-        menu=new Audio('./dance_free.mp3');
+        menu=new Audio('./dance_free.mp3?v=menu1760');
         menu.loop=true;
         menu.addEventListener('error',()=>{badMenu=true;menu.pause();},{once:true});
         menuGain=c.createGain();menuGain.gain.value=0;
@@ -161,6 +161,7 @@
     return {
       cue,step,sync,ambience,stopAmbience,
       menuTime:()=>menu&&!badMenu?menu.currentTime:null,
+      menuPlaying:()=>!!menu&&!badMenu&&!menu.paused,
       attack(a){if(a.kind==='minion'&&performance.now()-lastRobot>2000&&Math.random()<.22){lastRobot=performance.now();cue(0,4,a);}},
       death(a,b){
         if(b.kind==='tower')cue(0,8,b);

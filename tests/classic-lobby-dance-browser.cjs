@@ -25,7 +25,7 @@ const server=http.createServer((req,res)=>{
    });
    await page.goto(base+'/?quality=low',{waitUntil:'domcontentloaded'});
    await page.locator('#lobby [data-page=settings]:visible').first().click({timeout:20000});
-   await page.locator('#lobbyAudio').click();
+   assert.equal(await page.evaluate(()=>soundOn),true,'sound must be enabled by default');
    await page.waitForFunction(()=>quietAudio.menuTime()>.45);
    await page.locator('#lobbyMusic').fill('0.28');
    assert.equal(await page.evaluate(()=>classicVolume.music),.28);
