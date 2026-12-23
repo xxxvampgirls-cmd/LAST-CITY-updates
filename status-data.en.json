@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T18:21:04Z",
+  "updatedAt": "2026-12-23T18:47:56Z",
   "release": {
-    "version": "177.3",
-    "label": "Weekly challenges · Cloudflare Pages",
-    "commit": "63d0eb975f1a1d4bff7c15d08def8b6092d2282e"
+    "version": "177.4",
+    "label": "Individual hero development · Cloudflare Pages",
+    "commit": "18a1768e2045fa6b6324b0f278fdf0e5aed13a61"
   },
   "current": {
-    "title": "HERO EVOLUTION",
-    "stage": "Individual specializations for ten heroes",
-    "progress": "Weekly challenges released. Specializations passed four control matches; CI is next."
+    "title": "COMBO SYSTEM",
+    "stage": "Individual ability combinations",
+    "progress": "Ten specializations released. Next: distinct effects for existing elemental combinations."
   },
   "estimate": null,
   "tasks": [
@@ -449,6 +449,7 @@
     }
   ],
   "history": [
+    "Classic 177.4 (#180): individual fourth specialization for each of ten heroes.",
     "Classic 177.3 (#179): weekly challenges and permanent cosmetic titles.",
     "Classic 177.2 (#178): recorded tactical match-event replays.",
     "Classic 177.1 (#177): hero and companion greetings when tapped in the main menu.",
@@ -459,10 +460,10 @@
     "Classic 176.6 (#172): Mayk moving attacks, two-handed grip and scarf inertia.",
     "Classic 176.5 (#171): three ultimate specializations at level 5, one choice per match.",
     "Classic 176.4 (#170): recall and shop in first tutorial match.",
-    "Classic 176.3 (#169): hero build choice with cost, attack and health calculations.",
-    "Classic 176.2 (#168): quiet owner-provided music during Sakura Garden battles, unchanged menu music."
+    "Classic 176.3 (#169): hero build choice with cost, attack and health calculations."
   ],
   "tests": [
+    "Classic 177.4: CI 6/6, unit 5/5, mobile RU/EN, four control matches with no detected regressions.",
     "Classic 177.3: CI 6/6, unit 6/6, mobile match result and title persistence, normal rewards.",
     "Classic 177.2: CI 6/6, unit 3/3, actual 3D recording and mobile 2D playback, hidden information excluded.",
     "Classic 177.1: CI 6/6, unit test, actual mobile screen, continuous music and return to dance.",
@@ -476,8 +477,7 @@
     "Classic 176.3: two full FAST AUTO QA 5v5 matches (15:29 and 8:24), no detected navigation, collision or base protection violations.",
     "Classic 176.3: CI 6/6, 9/9 unit, ten heroes, RU/EN, real purchases and five mobile/desktop shop sizes, three exact public files.",
     "Classic 176.2: full CI 6/6, 4/4 targeted tests, real playback in battle, four exact public files.",
-    "Classic 176.1: full CI 6/6, both Chromium autoplay policies, three exact public files.",
-    "Corrected demo 176.1: initial sound verified under both Chromium policies; deployment not yet confirmed."
+    "Classic 176.1: full CI 6/6, both Chromium autoplay policies, three exact public files."
   ],
   "blockers": [
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
@@ -486,7 +486,7 @@
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "ed47fc046c175902baa6e50b8f311414ece8f1aa",
-    "progressBlob": "122c4ea8f78f36c1def18caeea2b4b8c34b46862"
+    "queueBlob": "8435b94e2577591ec61e6904b21ab4a8d786c9ad",
+    "progressBlob": "b413357df886991fb4ea505825b990b2e14afe56"
   }
 }
