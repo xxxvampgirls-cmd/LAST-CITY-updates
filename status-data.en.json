@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T09:05:50.628Z",
+  "updatedAt": "2026-12-23T10:03:12.238Z",
   "release": {
     "version": "175.9",
     "label": "Russian / English · Cloudflare Pages",
     "commit": "07a31fbdf54d886fe640993f27700e742d2eff44"
   },
   "current": {
-    "title": "FIRST EXPERIENCE",
-    "stage": "Tested, awaiting publication",
-    "progress": "The original Classic demo passed a full 5×5 match and mobile checks; localization 175.9 was released independently."
+    "title": "HERO STRATEGY",
+    "stage": "Next queued task",
+    "progress": "The separate demo is published. Further hero builds and combat combinations remain in progress."
   },
   "estimate": null,
   "tasks": [
@@ -422,12 +422,13 @@
     {
       "title": "FIRST-EXPERIENCE-DEMO",
       "group": "LAST CITY — FIRST EXPERIENCE · standalone free Patreon demo",
-      "state": "active",
-      "progress": "Original Classic: full 5×5 match, mobile 3D and touch controls verified. Publication awaits Cloudflare sign-in.",
+      "state": "done",
+      "progress": "Verified and completed.",
       "line": 194
     }
   ],
   "history": [
+    "FIRST EXPERIENCE: separate free Classic demo published and verified.",
     "Classic 175.9 (#165): RU/EN selection in the main menu, visible interface and combat, language preference saved.",
     "Classic 175.8 (#164): heroes stay above ground when defeated and dissolve smoothly; existing timers preserved.",
     "Classic 175.7 (#163): Final04 Sakura Garden models, animations and effects, mobile LODs, preserved native models.",
@@ -438,10 +439,10 @@
     "Classic 175.2 (#157): free Sakura Talismans after matches; three rarities, reveal, collection and seal selection.",
     "Classic 175.1 (#156): 10 friendship levels for all eight existing companions, individual real emotes and correct version number.",
     "Classic 175.0 (#155): Kitsune friendship, 10 cosmetic ranks and three emotes in the real gallery.",
-    "Classic 174.9 (#154): 10 mastery ranks per hero, daily UTC quests, medals and selectable cosmetic titles.",
-    "Classic 174.8 (#153): all ready Sakura Garden experiments on by default; two counter-items; compact mobile shop."
+    "Classic 174.9 (#154): 10 mastery ranks per hero, daily UTC quests, medals and selectable cosmetic titles."
   ],
   "tests": [
+    "Classic demo: 220/220 published files matched; security headers applied; mobile 5×5 match had no errors, 404s or external requests.",
     "Classic 175.9: full CI 6/6, 11/11 unit tests, four published files matched.",
     "Classic demo: full 5×5 match 15:13, ten 3D rigs, bridge, mobile viewport 844×390 and touch actions verified.",
     "Classic 175.8: CI 6/6 and three published files matched; 40 poses across ten 3D rigs, including Final04.",
@@ -455,17 +456,15 @@
     "Final04: real desktop/mobile LOD, Revive, Break/Reform and MAYK; 25 damage at 0.192 s on both original and new models.",
     "Final04: real original and new beetle models on desktop; Revive defect after relocation found and fixed; 7/7 unit tests on combined candidate.",
     "RU/EN: 545 dictionary phrases; 6/6 unit tests for modes, restoration and compound text. Bilingual gameplay not yet verified at this stage.",
-    "Final04: actual legacy ZIP versus LOD0/LOD1, 3/3 loading/Revive tests; both MAYK models match original geometry and materials, 2/2 unit tests. 3D verification pending at this stage.",
-    "Classic 175.6: CI 6/6, exact published HTML; actual contact scenarios and FAST AUTO QA 365.02 game seconds in 12.526 seconds, no violations found."
+    "Final04: actual legacy ZIP versus LOD0/LOD1, 3/3 loading/Revive tests; both MAYK models match original geometry and materials, 2/2 unit tests. 3D verification pending at this stage."
   ],
   "blockers": [
-    "Separate demo publication needs Cloudflare sign-in; do not modify the main game as part of the demo.",
     "Physical Android/RTX FPS and APK are unverified.",
     "Online multiplayer remains a concept only.",
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "3d88c29f946d2a65b1b47d7ef0c69101574b6e3c",
-    "progressBlob": "7c11cc6d86cfcb5a601cd53c46cfc8f3c2890f5d"
+    "queueBlob": "1b7427f9a07eaafee3c783277628174cb11063a1",
+    "progressBlob": "44f40a6ce7f0fddac8d410e8249e3211eac9b976"
   }
 }

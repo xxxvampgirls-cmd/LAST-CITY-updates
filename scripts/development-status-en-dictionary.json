@@ -94,5 +94,9 @@
   "Classic 175.9 (#165): выбор RU/EN в главном меню, весь видимый интерфейс и бой, сохранение выбора языка.": "Classic 175.9 (#165): RU/EN selection in the main menu, visible interface and combat, language preference saved.",
   "Classic 175.9: полный CI 6/6, 11/11 unit, четыре опубликованных файла совпали.": "Classic 175.9: full CI 6/6, 11/11 unit tests, four published files matched.",
   "Демо Classic: полноценный матч 5×5 15:13, десять 3D-ригов, мост, мобильный размер 844×390 и сенсорные действия проверены.": "Classic demo: full 5×5 match 15:13, ten 3D rigs, bridge, mobile viewport 844×390 and touch actions verified.",
-  "Для публикации отдельного демо нужен вход в Cloudflare; основную игру не менять в рамках демо.": "Separate demo publication needs Cloudflare sign-in; do not modify the main game as part of the demo."
+  "Для публикации отдельного демо нужен вход в Cloudflare; основную игру не менять в рамках демо.": "Separate demo publication needs Cloudflare sign-in; do not modify the main game as part of the demo.",
+  "Следующая задача очереди": "Next queued task",
+  "Демо опубликовано отдельно. Дальнейшие сборки и боевые связки героев остаются в работе.": "The separate demo is published. Further hero builds and combat combinations remain in progress.",
+  "FIRST EXPERIENCE: отдельная бесплатная демоверсия Classic опубликована и проверена.": "FIRST EXPERIENCE: separate free Classic demo published and verified.",
+  "Демо Classic: 220/220 опубликованных файлов совпали, защитные заголовки применены; мобильный бой 5×5 без ошибок/404/внешних запросов.": "Classic demo: 220/220 published files matched; security headers applied; mobile 5×5 match had no errors, 404s or external requests."
 }
