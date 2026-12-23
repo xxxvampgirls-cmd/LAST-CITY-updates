@@ -35,6 +35,8 @@ on:
       - 'tests/classic-night-hunt*'
       - 'tests/classic-final04-*'
       - 'tests/classic-hero-death*'
+      - 'tests/classic-localization*'
+      - 'tests/classic-development-status-en*'
       - 'arena/classic-final04/**'
       - 'tests/classic-fast-auto-qa*'
       - 'scripts/classic-fast-auto-qa.cjs'
@@ -172,6 +174,11 @@ jobs:
           node tests/classic-pet-loot-browser.cjs
           node tests/classic-companion-social-browser.cjs
           node tests/classic-selectable-pets-browser.cjs --touch
+      - name: Bilingual mobile UI, gameplay and development status
+        if: matrix.suite == 'lobby'
+        run: |
+          node --test tests/classic-localization.test.cjs tests/classic-development-status-en.test.cjs
+          node tests/classic-localization-browser.cjs
       - name: Grounded hero death regression
         if: matrix.suite == 'behavior'
         run: |

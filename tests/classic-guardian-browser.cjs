@@ -40,7 +40,8 @@ if(process.env.QA)await p.screenshot({path:process.env.QA+'/warning.png'});
 const outcome=await p.evaluate(async()=>{
  const z=jungleList().find(x=>x.kind==='guardian'), hp=player.hp;
  time=z.warning.at-.01;update(.02);const damage=hp-player.hp;
- await window.afterGuardianFrame();const release=modernRenderer.monsterInfo(z).behavior;
+ // Sample the authoritative damage tick, not a previous interpolated frame.
+ renderClock=time;draw();const release=modernRenderer.monsterInfo(z).behavior;
  time+=.75;const count=loot.length;hit(player,z,9999);
  const value=loot.slice(count).reduce((n,o)=>n+o.value,0), pieces=loot.length-count, delay=z.resp-time, shield=player.shield-time;
  await window.afterGuardianFrame();const death=modernRenderer.monsterInfo(z).clip;
@@ -52,3 +53,4 @@ assert.deepEqual(outcome,{damage:20,release:'Release',loot:125,pieces:10,delay:7
 assert.deepEqual(errs,[]);
 }finally{await b?.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+

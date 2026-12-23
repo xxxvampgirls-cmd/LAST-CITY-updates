@@ -83,7 +83,7 @@
    g.globalAlpha=1;g.fillStyle=p.light;g.beginPath();shard(g,q.x,q.y,d,d,4,0);shard(g,q.x,q.y,1.8*d,.31*d,4,0);g.fill();
    // Countdown uses the actual due tick, not the rotating spark.
    if(scale>.38||c>0){
-    const txt=String(wait.seconds)+' с';g.textAlign='center';g.textBaseline='middle';g.font=(small?'700 12px':'800 14px')+' system-ui';
+    const raw=String(wait.seconds)+' с',txt=globalThis.classicLocale?.text(raw)??raw;g.textAlign='center';g.textBaseline='middle';g.font=(small?'700 12px':'800 14px')+' system-ui';
     const width=g.measureText(txt).width+14;
     g.fillStyle='#101c28';g.beginPath();g.roundRect(Q.x-width/2,Q.y-11,width,22,10);g.fill();
     g.strokeStyle=p.color;g.lineWidth=1;g.stroke();g.fillStyle='#fffaf0';g.fillText(txt,Q.x,Q.y+.5);
@@ -124,3 +124,4 @@
  }
  return {style,arm,state,shouldWarn,isDue,arrive,arrival,paint};
 });
+
