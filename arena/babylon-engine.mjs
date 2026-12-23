@@ -700,6 +700,13 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
   u.active?.setWeightForAllAnimatables(mix);
   if(mix===1){u.prior.stop();u.prior=null}
  }
+ // Ground the native golem and authored ore-beetle collapse with existing skinned-corpse probes.
+ // Reset to the terrain every frame so corrections never accumulate through the fade.
+ if(w.index===0&&(type==='energygolem'||u.active===u.oreDeath&&u.oreDeath)&&u.root.isEnabled()){
+  u.root.position.y=classic.height(z.x,z.y);
+  u.deathContact??=makeCorpseContact(u.root.getChildMeshes().filter(m=>m.skeleton&&m.getTotalVertices()),u.root,(x,y)=>classic.height(x,y));
+  u.deathContact(age);
+ }
  if(!u.shattered&&age>=u.duration*.72){if(!u.hasBreak)spawnDebris(z,type);u.shattered=true}
  if(age<u.duration)continue;
  const fade=Math.min(1,(age-u.duration)/(boss?.78:.46));
