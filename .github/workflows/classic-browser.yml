@@ -46,6 +46,7 @@ on:
       - 'tests/classic-footsteps*'
       - 'tests/classic-shop-tray-browser.cjs'
       - 'tests/classic-hero-strategy*.cjs'
+      - 'tests/classic-hero-evolution*.cjs'
       - 'tests/classic-experiment-defaults.cjs'
       - 'tests/classic-kitsune-grip-browser.cjs'
       - 'tests/classic-companion-rig*'
@@ -133,6 +134,8 @@ jobs:
           node tests/classic-shop-tray-browser.cjs
           node --test tests/classic-hero-strategy.cjs
           node tests/classic-hero-strategy-browser.cjs
+          node --test tests/classic-hero-evolution.test.cjs
+          node tests/classic-hero-evolution-browser.cjs
           node tests/classic-lord-objective-browser.cjs
           node tests/classic-match-recap-browser.cjs
           node --test tests/classic-mastery.test.cjs

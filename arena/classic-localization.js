@@ -8,7 +8,14 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
  'use strict';
  const KEY='classic.language.v1',CYR=/[А-Яа-яЁё]/;
- const pairs=`Рывок, ульта или призыв спутника: Q, R, E. «На базу» — 6 с, движение и урон прерывают возврат.\tDash, Ultimate or summon companion: Q, R, E. Recall takes 6s; movement or damage interrupts it.
+ const pairs=`Развитие ульты	Ultimate evolution
+Частая	Frequent
+Мощная	Powerful
+Один выбор до конца матча, бесплатно.	One free choice until the match ends.
+Закрыто	Locked
+Выбрать	Choose
+Уровень 5: выбери развитие ульты в магазине	Level 5: choose your ultimate evolution in the shop
+Рывок, ульта или призыв спутника: Q, R, E. «На базу» — 6 с, движение и урон прерывают возврат.\tDash, Ultimate or summon companion: Q, R, E. Recall takes 6s; movement or damage interrupts it.
 Авто\tAuto
 Агрессия\tOffense
 Баланс\tBalanced
