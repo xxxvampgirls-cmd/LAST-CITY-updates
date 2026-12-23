@@ -122,5 +122,11 @@
   "Три варианта сборки проверены для десяти героев; следующая механика — выбор направления развития в матче.": "Three build options verified for ten heroes; next mechanic is choosing progression in battle.",
   "176.3: три платных плана и авто, пять ролей и десять героев; контрпредметы сохранены. Развитие ультимейтов и комбо остаются.": "176.3: three paid plans and auto, five roles and ten heroes; counters preserved. Ultimate progression and combos remain.",
   "Classic 176.3 (#169): выбор сборки для каждого героя с расчётом стоимости, атаки и здоровья.": "Classic 176.3 (#169): hero build choice with cost, attack and health calculations.",
-  "Classic 176.3: CI 6/6, 9/9 unit, 10 героев, RU/EN, реальные покупки и пять мобильных/настольных размеров магазина, три точных публичных файла.": "Classic 176.3: CI 6/6, 9/9 unit, ten heroes, RU/EN, real purchases and five mobile/desktop shop sizes, three exact public files."
+  "Classic 176.3: CI 6/6, 9/9 unit, 10 героев, RU/EN, реальные покупки и пять мобильных/настольных размеров магазина, три точных публичных файла.": "Classic 176.3: CI 6/6, 9/9 unit, ten heroes, RU/EN, real purchases and five mobile/desktop shop sizes, three exact public files.",
+  "Первый матч: телепорт и магазин · Cloudflare Pages": "First match: recall and shop · Cloudflare Pages",
+  "Первый матч исправлен; надёжность мобильного управления": "First match corrected; mobile control reliability",
+  "Два полных контрольных 5×5 завершились без выявленных нарушений. Следующая проверка — потеря фокуса и удержание кнопок.": "Two full 5v5 control matches finished without detected violations. Next: focus loss and held buttons.",
+  "Classic 176.4 (#170): телепорт и магазин в первом обучающем матче.": "Classic 176.4 (#170): recall and shop in first tutorial match.",
+  "Classic 176.4: CI 6/6, 4/4 unit, RU/EN первый матч, отмена и завершение Recall, два точных публичных файла.": "Classic 176.4: CI 6/6, 4/4 unit, RU/EN first match, Recall cancellation and completion, two exact public files.",
+  "Classic 176.3: два полных FAST AUTO QA матча 5×5 (15:29 и 8:24), без выявленных нарушений навигации, столкновений и защиты базы.": "Classic 176.3: two full FAST AUTO QA 5v5 matches (15:29 and 8:24), no detected navigation, collision or base protection violations."
 }
