@@ -10,7 +10,7 @@ function make(queue,progress,facts){
   const l=rows[i];if(l.startsWith('## '))group=clean(l.slice(3));const r=l.match(/^- \[([xX ])\] \*\*(.+?)\*\*/);
   if(r){const title=clean(r[2].replace(/\.$/,'')),done=r[1].toLowerCase()==='x',active=Object.hasOwn(facts.active??{},title);tasks.push({title,group,state:done?'done':active?'active':'waiting',progress:done?'Проверено и выполнено.':active?clean(facts.active[title]):'',line:i+1});}
  }
- return {schema:1,updatedAt:facts.updatedAt,release:{version:clean(facts.release.version),label:clean(facts.release.label),commit:clean(facts.release.commit)},current:{title:clean(facts.current.title),stage:clean(facts.current.stage),progress:clean(facts.current.progress)},estimate:facts.estimate?clean(facts.estimate):null,tasks,history:facts.history.map(clean),tests:facts.tests.map(clean),blockers:facts.blockers.map(clean),sources:facts.sources};
+ return {schema:1,updatedAt:facts.updatedAt,release:{version:clean(facts.release.version),label:clean(facts.release.label),commit:clean(facts.release.commit)},current:{title:clean(facts.current.title),stage:clean(facts.current.stage),progress:clean(facts.current.progress)},estimate:facts.estimate?clean(facts.estimate):null,tasks,history:facts.history.slice(0,12).map(x=>clean(x).slice(0,500)),tests:facts.tests.slice(0,15).map(x=>clean(x).slice(0,500)),blockers:facts.blockers.slice(0,15).map(x=>clean(x).slice(0,500)),sources:facts.sources};
 }
 function markdown(d){
  const buckets={done:0,active:0,waiting:0};
