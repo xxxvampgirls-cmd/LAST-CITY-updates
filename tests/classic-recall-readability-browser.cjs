@@ -10,4 +10,12 @@ const row=await p.evaluate(()=>{const b=$('home'),r=b.getBoundingClientRect(),p=
 console.log(JSON.stringify(row));assert.ok(row.label.includes('На базу')&&row.title.includes('Телепорт'));assert.ok(row.visible&&row.inside&&row.dist>115&&row.topmost&&row.rect.w>=60&&row.rect.h>=32);
 await p.locator('#home').tap();const cast=await p.evaluate(()=>({p:recallEngine.progress(player,time),label:$('home').textContent}));assert.ok(cast.p!==null&&cast.label.includes('6'));
 await p.locator('#home').tap();assert.equal(await p.evaluate(()=>recallEngine.progress(player,time)),null);assert.deepEqual(issues,[]);
+// A new player gets the same real recall, rather than a walking route.
+await p.evaluate(()=>{leave();want3D=false;selected=1;mapPick=0;begin('classic',1,true,true);time=30;Object.assign(player,nearestFree(along(paths[2],.22),heroRadius(player)));returnCamera();paused=false;rotateBlocked=false;for(let j=0;j<3;j++)guideSignal('move',{distance:20});guideSignal('attack');syncRecall(true);draw()});
+assert.equal(await p.evaluate(()=>guide.state.stage),'ability');assert.match(await p.locator('#lcGuideText').innerText(),/6 с/);
+await p.locator('#home').tap();assert.notEqual(await p.evaluate(()=>recallEngine.progress(player,time)),null);
+await p.evaluate(()=>{joy.x=.6;advanceRecall();joy.x=0});assert.equal(await p.evaluate(()=>recallEngine.progress(player,time)),null);
+await p.locator('#home').tap();const result=await p.evaluate(()=>{time+=6.1;advanceRecall();return {d:D(player,bases[side]),progress:recallEngine.progress(player,time),guide:guide.state.status}});assert.ok(result.d<=115);assert.equal(result.progress,null);assert.equal(result.guide,'active');
+await p.evaluate(()=>guideSignal('ability'));assert.ok(await p.locator('#lcGuideShop').isVisible());await p.locator('#lcGuideShop').tap();assert.ok(await p.locator('#shop').isVisible());await p.locator('#shop [data-action=closeShop]').tap();await p.locator('#lcGuideDismiss').tap();assert.equal(await p.evaluate(()=>guide.state.status),'dismissed');assert.equal(await p.evaluate(()=>recallEnabled()),true);assert.deepEqual(issues,[]);console.log('GUIDED RECALL PASS',result);
+
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

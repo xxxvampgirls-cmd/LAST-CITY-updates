@@ -26,3 +26,10 @@ test('bot asks to recall only when badly hurt, safe and beyond a walking-distanc
  for(const patch of [{hpRatio:.50},{homeDistance:240},{nearestThreat:240},{lastHit:19.2}])
   assert.equal(R.botSafe({...status,...patch}),false);
 });
+
+test('first-match tutorial never replaces the player recall with walking, including after skip',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').resolve(__dirname,'../arena/index.html'),'utf8');
+ const definition=html.match(/function recallEnabled\(\)\{[^}]+\}/)?.[0];assert.ok(definition);const vm=require('node:vm');
+ for(const status of ['active','completed','dismissed']){const ctx={mode:'classic',idx:0,guide:{state:{status}}};assert.equal(vm.runInNewContext(definition+';recallEnabled()',ctx),true,status)}
+ for(const state of [{mode:'classic',idx:1,guide:null},{mode:'challenge',idx:0,guide:null}])assert.equal(vm.runInNewContext(definition+';recallEnabled()',state),false);
+});
