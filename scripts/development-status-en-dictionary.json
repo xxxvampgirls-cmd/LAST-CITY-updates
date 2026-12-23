@@ -210,5 +210,11 @@
   "Движения ночных волков · Cloudflare Pages": "Night wolf motion · Cloudflare Pages",
   "Опора ночных волков исправлена, проверены шесть состояний. Продолжается аудит движений и окружения Сада сакуры.": "Night wolf contact corrected across six states. Sakura Garden motion and environment audit continues.",
   "Classic 178.0 (#186): естественная опора ночных волков, прыжок и гибель.": "Classic 178.0 (#186): natural night wolf contact, leap and death.",
-  "Classic 178.0: CI 6/6, 288 контрольных WebGL-поз, 113 нарушений опоры → 0.": "Classic 178.0: CI 6/6, 288 controlled WebGL poses, 113 contact violations → 0."
+  "Classic 178.0: CI 6/6, 288 контрольных WebGL-поз, 113 нарушений опоры → 0.": "Classic 178.0: CI 6/6, 288 controlled WebGL poses, 113 contact violations → 0.",
+  "Движения боссов · Cloudflare Pages": "Boss motion · Cloudflare Pages",
+  "SMART REPLAY": "SMART REPLAY",
+  "Трёхмерный повтор": "3D replay",
+  "Опора Лорда и Хранителя исправлена; окружение проверено. Следующий этап — 3D-повтор боевых эпизодов.": "Lord and Guardian contact corrected; environment verified. Next: 3D combat highlights.",
+  "Classic 178.1 (#187): естественная опора Лорда и Хранителя.": "Classic 178.1 (#187): natural Lord and Guardian contact.",
+  "Classic 178.1: CI 6/6, 144 парные WebGL-позы, 75 нарушений опоры → 0; 16 сцен окружения.": "Classic 178.1: CI 6/6, 144 paired WebGL poses, 75 contact violations → 0; 16 environment scenes."
 }

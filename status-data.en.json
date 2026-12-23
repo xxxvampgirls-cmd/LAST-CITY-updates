@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T22:04:13Z",
+  "updatedAt": "2026-12-23T23:06:06Z",
   "release": {
-    "version": "178.0",
-    "label": "Night wolf motion · Cloudflare Pages",
-    "commit": "ae5febeb2c7d4e27354dceabb5a61373b16fd90a"
+    "version": "178.1",
+    "label": "Boss motion · Cloudflare Pages",
+    "commit": "334a33743351c6f40ef23356e7937fd3448df940"
   },
   "current": {
-    "title": "Visuals and motion",
-    "stage": "Pose and environment audit",
-    "progress": "Night wolf contact corrected across six states. Sakura Garden motion and environment audit continues."
+    "title": "SMART REPLAY",
+    "stage": "3D replay",
+    "progress": "Lord and Guardian contact corrected; environment verified. Next: 3D combat highlights."
   },
   "estimate": null,
   "tasks": [
@@ -449,6 +449,7 @@
     }
   ],
   "history": [
+    "Classic 178.1 (#187): natural Lord and Guardian contact.",
     "Classic 178.0 (#186): natural night wolf contact, leap and death.",
     "Classic 177.9 (#185): batch audit of eight models and improved paw contact for three companions.",
     "Classic 177.8 (#184): larger attack, skill arc, dedicated Recall, size and opacity.",
@@ -459,10 +460,10 @@
     "Classic 177.3 (#179): weekly challenges and permanent cosmetic titles.",
     "Classic 177.2 (#178): recorded tactical match-event replays.",
     "Classic 177.1 (#177): hero and companion greetings when tapped in the main menu.",
-    "Classic 177.0 (#176): ten signature gestures and eight paired companion vignettes.",
-    "Classic 176.9 (#175): spatial river, foliage rustle, Kitsune butterfly and firefly vignette."
+    "Classic 177.0 (#176): ten signature gestures and eight paired companion vignettes."
   ],
   "tests": [
+    "Classic 178.1: CI 6/6, 144 paired WebGL poses, 75 contact violations → 0; 16 environment scenes.",
     "Classic 178.0: CI 6/6, 288 controlled WebGL poses, 113 contact violations → 0.",
     "Classic 177.9: CI 6/6, 94 clips, 1222 Blender samples, 216 controlled WebGL poses.",
     "Classic 177.8: CI 6/6, four mobile sizes, purchase, bridge and Recall; portrait 60×52.",
@@ -476,8 +477,7 @@
     "Classic 177.0: CI 6/6, 8/8 unit, actual ten hero and eight companion models, five exact public files.",
     "Classic 176.9: CI 6/6, 7/7 unit, actual stereo mix and day/night 3D vignette, five exact public files.",
     "Classic 176.8: CI 6/6, real 3D scene with all ten models, three exact public files.",
-    "Classic 176.7: CI 6/6, 5/5 unit, four full 5v5 matches, 52 synergies, three exact public files.",
-    "Classic 176.6: CI 6/6, 2/2 unit, actual 3D poses and movement; three exact public files."
+    "Classic 176.7: CI 6/6, 5/5 unit, four full 5v5 matches, 52 synergies, three exact public files."
   ],
   "blockers": [
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
@@ -486,7 +486,7 @@
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "bd0ee63c7bbc23b3e05a14e94a1c3cc68ef1f524",
-    "progressBlob": "86d1ad70e20747a1d42ef16c2caca05944ad0fcb"
+    "queueBlob": "c328f21931fa1fbcbe59abeef7bcd7debb26f0fd",
+    "progressBlob": "fc5a6464f00fa2b1960b768ae4243b4f52724f3c"
   }
 }
