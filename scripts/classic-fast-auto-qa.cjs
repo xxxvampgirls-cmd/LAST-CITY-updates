@@ -7,6 +7,7 @@
  * Multipliers batch fixed ticks, they do not promise wall-clock pacing. Reports actual speed.
  * Optional CHROMIUM path, PET species, QA_NIGHT_HUNT=0|1|auto and CLASSIC_VENDOR_DIR. Fresh page per comparison.
  * QA_EVOLUTION=normal|frequent|burst chooses once at player level 5, reports actual casts. unset = unchanged runner.
+ * QA_TEAM_COMBO=0|1 compares the existing combat pipeline with team synergy off/on.
  */
 
 // These callbacks are serialized into the test-only Playwright page, never the public game.
@@ -101,6 +102,7 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  const maxSeconds=+(process.env.QA_SECONDS||2400),scenario=process.env.QA_SCENARIO||'start',qaMemory=process.env.QA_MEMORY==='1';
  assert.ok(maxSeconds>0&&maxSeconds<=2400);
  assert.ok(['start','pet-scout'].includes(scenario));
+ const teamCombo=process.env.QA_TEAM_COMBO||"auto";assert.ok(["auto","0","1"].includes(teamCombo));
  const evolutionChoice=process.env.QA_EVOLUTION||null;assert.ok(evolutionChoice===null||['normal','frequent','burst'].includes(evolutionChoice));
  const species=process.env.PET||'fox',nightOption=process.env.QA_NIGHT_HUNT||'auto',final04Option=process.env.QA_FINAL04||'auto';
  assert.ok(['0','1','auto'].includes(final04Option),'invalid QA_FINAL04');
@@ -111,11 +113,11 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  await page.addInitScript(()=>{window.requestAnimationFrame=()=>0;Object.defineProperty(performance,'now',{value:()=>0});let seed=137;Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);});
  if(process.env.CLASSIC_VENDOR_DIR)await page.route(/^https:\/\/cdn\.jsdelivr\.net\/npm\/(?:babylonjs|babylonjs-loaders)@9\.39\.0\//,r=>r.fulfill({path:path.resolve(process.env.CLASSIC_VENDOR_DIR||path.resolve(__dirname,'../../p95/vendor'),new URL(r.request().url()).pathname.split('/').pop()),contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}}));
  await page.addInitScript({content: 'window.__classicQaNightSample='+sampleNightHunt.toString()+';window.__classicQaNightDamage='+recordNightDamage.toString()+';'});
- const res=await page.goto(origin+'/?v=fast-auto-qa&gpu=0'+(nightOption==='auto'?'':'&nightHunt='+nightOption)+(final04Option==='auto'?'':'&final04='+final04Option),{waitUntil:'domcontentloaded',timeout:55000});
+ const res=await page.goto(origin+'/?v=fast-auto-qa&gpu=0'+(nightOption==='auto'?'':'&nightHunt='+nightOption)+(final04Option==='auto'?'':'&final04='+final04Option)+(teamCombo==='auto'?'':'&teamCombo='+teamCombo),{waitUntil:'domcontentloaded',timeout:55000});
  const response=await res.body(), hash=crypto.createHash('sha1').update('blob '+response.length+'\0').update(response).digest('hex');
  console.log('HTML',hash);if(process.env.EXPECT_INDEX)assert.equal(hash,process.env.EXPECT_INDEX,'deployment changed');
  await page.waitForFunction(()=> typeof update==='function'&&typeof bot==='function'&&typeof window.ClassicHeroDrive?.reset==='function'&&!!document.querySelector('#lobby button'),null,{timeout:35000});
- const r=await page.evaluate(({map,team,seed,species,speed,maxSeconds,scenario,qaMemory,nightOption,evolutionChoice})=>{
+ const r=await page.evaluate(({map,team,seed,species,speed,maxSeconds,scenario,qaMemory,nightOption,evolutionChoice,teamCombo})=>{
   let x=seed>>>0; Math.random=()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296);
   soundOn=false; want3D=false; selected=team*5;(profile.companions??={})[selected]=species;mapPick=map;const beforePets=JSON.stringify(profile.pets);begin('classic',1,false,true);const dt=tickDuration;
   // Advance the actual match preparation, not a fabricated bypass.
@@ -129,6 +131,9 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
   const nightAudit={supported:nightSupported,enabled:nightEnabled,samples:0,maxActive:0,maxPacks:[0,0],heroContacts:0,damageByTeam:[0,0]};
   const records={spawn:{},clear:{},towerDown:[],baseOpen:[null,null],baseHit:[null,null],cap:[],maxOverlap:{depth:0},maxBlockedStreak:{s:0},maxPairOverlapStreak:{s:0},badGround:[],runout:[]};
   const add=(o,k,n=1)=>o[k]=(o[k]||0)+n;
+  const comboAudit={enabled:typeof teamComboEnabled==='function'&&teamComboEnabled(),count:0,bonus:0,byTeam:[0,0],hero:0,pet:0};const beforeCombo=typeof comboFeedback==='function'?comboFeedback:null;
+  if(teamCombo!=='auto'&&beforeCombo)comboFeedback=function(a,b,p){comboAudit.count++;comboAudit.bonus+=p.bonus;comboAudit.byTeam[a.team]++;comboAudit[p.source.kind]++;return beforeCombo(a,b,p)};
+  if(teamCombo!=='auto'&&comboAudit.enabled!==(teamCombo==='1'))throw Error('Requested combo mode unavailable');
   const before=hit,botBefore=bot,ultBefore=heroUltimate,evolutionAudit={choice:evolutionChoice,chosenAt:null,casts:0,afterChoice:0};
   if(evolutionChoice)heroUltimate=function(h,es){const ok=ultBefore(h,es);if(ok&&h===player){evolutionAudit.casts++;if(h.heroEvolution)evolutionAudit.afterChoice++}return ok};
   hit=function(a,b,...p){const hp=b.hp, protectedBefore=b.kind==='tower'||b.kind==='base'?towerProtected(b):false;
@@ -192,15 +197,16 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
     pairStreak.clear();for(const [k,v] of nextPairs)pairStreak.set(k,v);
     }
    }
-  }finally{hit=before;bot=botBefore;heroUltimate=ultBefore;}
+  }finally{hit=before;bot=botBefore;heroUltimate=ultBefore;if(beforeCombo)comboFeedback=beforeCombo;}
   const final={xp:player.petBattleXP||0,level:player.petBattleLevel||1,coins:player.gold};
   const out={map,name:M.name,team,seed,dt,speed,scenario,species,maxSeconds,nightAudit,qaHeap:qaMemory?{start:startHeap,end:heap()}:null,initial,time:+time.toFixed(2),wallMs:Date.now()-t0,over,settled,winner:bases[1].hp<=0?0:bases[0].hp<=0?1:null,baseHp:bases.map(b=>b.hp),score,towersDown:towers.filter(t=>!alive(t)).length,navSearches,navExpanded,profileMatches:profile.matches,result:$('result').querySelector('h2')?.textContent||null,metrics,hits,kills,commands,damageByCamp,distanceByHero:distanceByHero.map(Math.round),nearRivalTeamCombat,warns,lordCaptures,records,final,milestones,retained,procs,damageKinds};
+  if(teamCombo!=='auto')out.combo=comboAudit;
   if(evolutionChoice){out.evolution={...evolutionAudit,final:player.heroEvolution??null};if(over&&player.lv>=5&&evolutionAudit.chosenAt===null)throw Error("Evolution was not selected")};
   out.finalProfileChanged=beforePets!==JSON.stringify(profile.pets);
   $('result').querySelector('[data-action="retry"],#again')?.click();
   out.reset={time,xp:player.petBattleXP||0,level:player.petBattleLevel||1,summoned:pet.summoned};
   return out;
- },{map,team,seed,species,speed,maxSeconds,scenario,qaMemory,nightOption,evolutionChoice});runs.push(r);console.log(JSON.stringify(r)); assert.deepEqual(r.initial.teams,[5,5]);assert.equal(r.initial.towers,18);if(r.over){assert.ok(r.settled&&r.winner!==null);assert.equal(r.profileMatches,r.initial.profileMatches+1);assert.equal(r.result,r.winner===team?'ПОБЕДА':'ПОРАЖЕНИЕ');assert.deepEqual(r.reset,{time:0,xp:0,level:1,summoned:false});}else assert.ok(maxSeconds<2400&&r.time+.01>=maxSeconds&&!r.settled,'match did not reach a natural victory before the limit');assert.equal(r.finalProfileChanged,false);assert.ok(!r.metrics.damagedProtectedStructure);assert.ok(!r.metrics.wolfProtectedHeroDamage);assert.ok(r.nightAudit.maxActive<=10&&r.nightAudit.maxPacks.every(n=>n<=5));assert.deepEqual(errors,[]);await page.close();}
+ },{map,team,seed,species,speed,maxSeconds,scenario,qaMemory,nightOption,evolutionChoice,teamCombo});runs.push(r);console.log(JSON.stringify(r)); assert.deepEqual(r.initial.teams,[5,5]);assert.equal(r.initial.towers,18);if(r.over){assert.ok(r.settled&&r.winner!==null);assert.equal(r.profileMatches,r.initial.profileMatches+1);assert.equal(r.result,r.winner===team?'ПОБЕДА':'ПОРАЖЕНИЕ');assert.deepEqual(r.reset,{time:0,xp:0,level:1,summoned:false});}else assert.ok(maxSeconds<2400&&r.time+.01>=maxSeconds&&!r.settled,'match did not reach a natural victory before the limit');assert.equal(r.finalProfileChanged,false);assert.ok(!r.metrics.damagedProtectedStructure);assert.ok(!r.metrics.wolfProtectedHeroDamage);assert.ok(r.nightAudit.maxActive<=10&&r.nightAudit.maxPacks.every(n=>n<=5));assert.deepEqual(errors,[]);await page.close();}
  const signature=({initial,profileMatches,wallMs,speed,qaHeap,...r})=>r;
  for(const run of runs.slice(1))assert.deepEqual(signature(run),signature(runs[0]),'fixed-tick state differs at x'+run.speed);
  console.log(JSON.stringify({match:[map,team,seed],speedResults:runs.map(r=>({speed:r.speed,simulatedSeconds:r.time,wallMs:r.wallMs,fasterThanRealtime:r.time/(r.wallMs/1000)}))}));
