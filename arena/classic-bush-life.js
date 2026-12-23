@@ -72,5 +72,10 @@
    pet:{testClip:reply?clips[1]:clips[0],pose:null,poseAge:0,angle:Math.atan2(owner.y-pet.y,owner.x-pet.x),attack:false,summon:false,speed:0,walk:false},
    owner:age>=.95?{phase:clamp((age-.95)/2.25),angle:Math.atan2(pet.y-owner.y,pet.x-owner.x)}:null};
  }
- return {create,step,createOwnerMoment,ownerStep};
+ // Menu tap reuses the same affectionate clips, with no match state or RNG.
+ function lobbyGreeting(species,age){
+  const clips=exchanges[species];if(!clips||!Number.isFinite(age)||age<0||age>=3.2)return null;
+  return {clip:clips[age<1.32?0:1],heroPhase:clamp((age-.25)/2.95)};
+ }
+ return {create,step,createOwnerMoment,ownerStep,lobbyGreeting};
 });

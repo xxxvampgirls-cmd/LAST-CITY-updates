@@ -130,6 +130,8 @@ jobs:
         run: |
           node --test tests/classic-lobby-dance.test.mjs
           node tests/classic-lobby-dance-browser.cjs
+          node --test tests/classic-lobby-greeting.test.cjs
+          node tests/classic-lobby-greeting-browser.cjs
           node --test tests/classic-cinema-menu.cjs
           node tests/classic-cinema-menu-browser.cjs
           node tests/classic-lobby-companion-browser.cjs
