@@ -35,6 +35,7 @@ on:
       - 'tests/classic-pet-emotions*'
       - 'tests/classic-night-hunt*'
       - 'tests/classic-boss-contact-browser.cjs'
+      - 'tests/classic-replay-video*'
       - 'tests/classic-final04-*'
       - 'tests/classic-hero-death*'
       - 'tests/classic-localization*'
@@ -96,7 +97,7 @@ jobs:
 
   classic-stage:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: ${{ matrix.suite == 'behavior' && 25 || 20 }}
     strategy:
       fail-fast: false
       matrix:
@@ -113,6 +114,11 @@ jobs:
         run: |
           node --test tests/classic-minion-readability.cjs
           node tests/classic-minion-readability-browser.cjs
+      - name: Recorded 3D match footage
+        if: matrix.suite == 'minion-readability'
+        run: |
+          node --test tests/classic-replay-video.test.cjs
+          node tests/classic-replay-video-browser.cjs
       - name: Combat and economy audio
         if: matrix.suite == 'audio'
         run: |
