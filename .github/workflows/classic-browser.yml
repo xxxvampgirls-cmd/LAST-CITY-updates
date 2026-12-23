@@ -12,6 +12,7 @@ on:
       - 'tests/classic-pet-bond*'
       - 'tests/classic-pet-collection*'
       - 'tests/classic-premium-*.cjs'
+      - 'tests/classic-menu-music.test.cjs'
       - 'tests/classic-lobby-maprail*.cjs'
       - 'tests/classic-lobby-dance*'
       - 'tests/classic-cinema-menu*.cjs'
@@ -69,7 +70,7 @@ jobs:
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
       - run: node --test tests/classic-kickoff.test.cjs tests/classic-recall.test.cjs
-      - run: node --test tests/classic-premium-mixer.cjs
+      - run: node --test tests/classic-premium-mixer.cjs tests/classic-menu-music.test.cjs
       - run: node tests/classic-premium-browser.cjs
       - run: node --test tests/classic-lobby-maprail.cjs
       - run: node --test tests/classic-experiment-defaults.cjs

@@ -33,7 +33,7 @@ const server=http.createServer((req,res)=>{
    let before=null;
    if(!touch){
     await page.locator('#lobby [data-page=settings]:visible').last().click();
-    await page.locator('#lobbyAudio').click();
+    assert.equal(await page.evaluate(()=>soundOn),true,'sound must be enabled by default');
     await page.waitForFunction(()=>quietAudio.menuTime()>.45);
     await page.locator('#lobby [data-page=home]:visible').first().click();
     before=await page.evaluate(()=>quietAudio.menuTime());

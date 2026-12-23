@@ -57,9 +57,13 @@ const server=http.createServer((req,res)=>{
    });
    await page.goto(base+'/?quality=low',{waitUntil:'domcontentloaded'});
    await page.locator('#lobby [data-page="settings"]:visible').first().click({timeout:15000});
-   await page.locator('#lobbyAudio').click({timeout:15000});
-   console.log(mobile?'touch':'desktop','sound enabled');
+   assert.equal(await page.evaluate(()=>soundOn),true,'sound must be enabled by default');
+   console.log(mobile?'touch':'desktop','sound enabled by default');
    await page.waitForFunction(()=>audioProbe.playing&&quietAudio.menuTime()>.15);
+   await page.locator('#lobbyAudio').click();
+   await page.waitForFunction(()=>!soundOn&&!quietAudio.menuPlaying());
+   await page.locator('#lobbyAudio').click();
+   await page.waitForFunction(()=>soundOn&&quietAudio.menuPlaying());
    const before=await page.evaluate(()=>quietAudio.menuTime());
    await page.locator('#lobby [data-page="home"]:visible').first().click({timeout:15000});
    await page.locator('#lobby [data-hero]:visible:not([aria-pressed=true])').first().click({timeout:15000});

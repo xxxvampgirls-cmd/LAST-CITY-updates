@@ -41,7 +41,7 @@ const server=http.createServer((req,res)=>{
   });
   await page.goto('http://127.0.0.1:'+server.address().port+'/?quality=low',{waitUntil:'domcontentloaded'});
   await page.locator('#lobby [data-page="settings"]:visible').first().click();
-  await page.locator('#lobbyAudio').click();
+  assert.equal(await page.evaluate(()=>soundOn),true,'sound must be enabled by default');
   await page.locator('#lobby [data-page="home"]:visible').first().click();
   await page.locator('#lobby [data-hero="0"][title="Сакура"]').click();
   const play=page.locator('#lobby [data-action="play"]');
