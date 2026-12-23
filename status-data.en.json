@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T20:19:24Z",
+  "updatedAt": "2026-12-23T21:08:38Z",
   "release": {
-    "version": "177.7",
-    "label": "Monster ground contact · Cloudflare Pages",
-    "commit": "48624a953b42af73dd7773bd0acee4cbf891c6b5"
+    "version": "177.8",
+    "label": "Mobile combat HUD · Cloudflare Pages",
+    "commit": "fc61617797124173220beb68ae5a1a82a5e4d01f"
   },
   "current": {
-    "title": "Mobile combat interface",
-    "stage": "Local touch tests passed, preparing CI",
-    "progress": "Two monster deaths corrected. New HUD tested at four mobile sizes; release after CI."
+    "title": "Visuals and motion",
+    "stage": "Batch companion animation refinement",
+    "progress": "Mobile HUD released. Eight models audited, paw contact fixed locally for three companions; preparing CI."
   },
   "estimate": null,
   "tasks": [
@@ -449,6 +449,7 @@
     }
   ],
   "history": [
+    "Classic 177.8 (#184): larger attack, skill arc, dedicated Recall, size and opacity.",
     "Classic 177.7 (#183): Energy Golem and Ore Beetle remain above ground on death.",
     "Classic 177.6 (#182): smooth evening and moonlight main menu cycle.",
     "Classic 177.5 (#181): ten elemental combos, hero-companion link, Storm Seal slow.",
@@ -459,10 +460,10 @@
     "Classic 177.0 (#176): ten signature gestures and eight paired companion vignettes.",
     "Classic 176.9 (#175): spatial river, foliage rustle, Kitsune butterfly and firefly vignette.",
     "Classic 176.8 (#174): grounded moving strikes for eight additional heroes.",
-    "Classic 176.7 (#173): ultimate and level-seven pet attack synergy.",
-    "Classic 176.6 (#172): Mayk moving attacks, two-handed grip and scarf inertia."
+    "Classic 176.7 (#173): ultimate and level-seven pet attack synergy."
   ],
   "tests": [
+    "Classic 177.8: CI 6/6, four mobile sizes, purchase, bridge and Recall; portrait 60×52.",
     "Classic 177.7: CI 6/6, two forest monsters retain ground contact and original respawn.",
     "Classic 177.6: CI 6/6, unit 2/2, mobile 3D scenario, continuous music and hero selection.",
     "Classic 177.5: CI 6/6, unit 7/7, mobile RU/EN, three paired 5v5 matches with no comparator violations.",
@@ -476,8 +477,7 @@
     "Classic 176.7: CI 6/6, 5/5 unit, four full 5v5 matches, 52 synergies, three exact public files.",
     "Classic 176.6: CI 6/6, 2/2 unit, actual 3D poses and movement; three exact public files.",
     "Classic 176.5: CI 6/6, 90 scenarios, three RU/EN mobile sizes, four full 5v5 matches without detected violations; winner changed in one case.",
-    "Classic 176.4: CI 6/6, 4/4 unit, RU/EN first match, Recall cancellation and completion, two exact public files.",
-    "Classic 176.3: two full FAST AUTO QA 5v5 matches (15:29 and 8:24), no detected navigation, collision or base protection violations."
+    "Classic 176.4: CI 6/6, 4/4 unit, RU/EN first match, Recall cancellation and completion, two exact public files."
   ],
   "blockers": [
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
@@ -486,7 +486,7 @@
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "18db7446d917ef9cd511e07833d134ccf6eb01f4",
-    "progressBlob": "353e9282efb598ed0a84ef9771de5b193bf19f13"
+    "queueBlob": "e15b066a3906f5d0b98f3b0f5b59a5c71cf49afa",
+    "progressBlob": "04d2a10684b7e2290e56046332e92e2163af0a59"
   }
 }

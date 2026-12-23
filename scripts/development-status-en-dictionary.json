@@ -196,5 +196,10 @@
   "Локальные тесты касаний пройдены, подготовка CI": "Local touch tests passed, preparing CI",
   "Гибель двух монстров исправлена. Новый HUD проверен на четырёх мобильных размерах; публикация после CI.": "Two monster deaths corrected. New HUD tested at four mobile sizes; release after CI.",
   "Classic 177.7 (#183): энергоголем и рудный жук остаются на поверхности при гибели.": "Classic 177.7 (#183): Energy Golem and Ore Beetle remain above ground on death.",
-  "Classic 177.7: CI 6/6, контакт двух лесных монстров с землёй и прежнее возрождение.": "Classic 177.7: CI 6/6, two forest monsters retain ground contact and original respawn."
+  "Classic 177.7: CI 6/6, контакт двух лесных монстров с землёй и прежнее возрождение.": "Classic 177.7: CI 6/6, two forest monsters retain ground contact and original respawn.",
+  "Мобильный боевой HUD · Cloudflare Pages": "Mobile combat HUD · Cloudflare Pages",
+  "Пакетная доводка анимаций питомцев": "Batch companion animation refinement",
+  "Мобильный HUD опубликован. Восемь моделей проверены, контакт лап трёх питомцев исправлен локально; подготовка CI.": "Mobile HUD released. Eight models audited, paw contact fixed locally for three companions; preparing CI.",
+  "Classic 177.8 (#184): крупная атака, дуга навыков, отдельный телепорт, размер и прозрачность.": "Classic 177.8 (#184): larger attack, skill arc, dedicated Recall, size and opacity.",
+  "Classic 177.8: CI 6/6, четыре мобильных размера, покупки, мост и телепорт; портрет 60×52.": "Classic 177.8: CI 6/6, four mobile sizes, purchase, bridge and Recall; portrait 60×52."
 }
