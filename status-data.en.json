@@ -1,0 +1,463 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-23T07:15:20Z",
+  "release": {
+    "version": "175.7",
+    "label": "Final04: Sakura Garden models, animations and effects (#163) · Cloudflare Pages",
+    "commit": "d2d4ade70760db91b8ddd7d6772bc47682e4f990"
+  },
+  "current": {
+    "title": "Hero death visuals / RU-EN",
+    "stage": "Parallel verified candidates",
+    "progress": "Final04 is live; 175.8 with the death fix is running full CI; RU/EN is being tested across all screens and gameplay."
+  },
+  "estimate": null,
+  "tasks": [
+    {
+      "title": "MINION-SHADOW",
+      "group": "After the current optimization — Minion Fix & Pet Evolution",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 70
+    },
+    {
+      "title": "MINION-FLOOR-BADGE",
+      "group": "After the current optimization — Minion Fix & Pet Evolution",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 71
+    },
+    {
+      "title": "PET-SCALE",
+      "group": "After the current optimization — Minion Fix & Pet Evolution",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 76
+    },
+    {
+      "title": "PET-ABILITIES",
+      "group": "After the current optimization — Minion Fix & Pet Evolution",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 78
+    },
+    {
+      "title": "PET-AI",
+      "group": "After the current optimization — Minion Fix & Pet Evolution",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 80
+    },
+    {
+      "title": "PET-FX/QA",
+      "group": "After the current optimization — Minion Fix & Pet Evolution",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 81
+    },
+    {
+      "title": "SAKURA-MARROW-INTAKE",
+      "group": "After MINION-SHADOW and PET EVOLUTION · SAKURA-MARROW (Dot)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 85
+    },
+    {
+      "title": "SAKURA-MARROW-ADAPTER",
+      "group": "After MINION-SHADOW and PET EVOLUTION · SAKURA-MARROW (Dot)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 86
+    },
+    {
+      "title": "SAKURA-MARROW-QA",
+      "group": "After MINION-SHADOW and PET EVOLUTION · SAKURA-MARROW (Dot)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 87
+    },
+    {
+      "title": "MATCH EXPERIENCE",
+      "group": "After SAKURA-MARROW · MATCH EXPERIENCE + RECALL",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 93
+    },
+    {
+      "title": "RECALL",
+      "group": "After SAKURA-MARROW · MATCH EXPERIENCE + RECALL",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 94
+    },
+    {
+      "title": "TACTICAL-1 — individual AI",
+      "group": "After MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 101
+    },
+    {
+      "title": "TACTICAL-2 — team AI",
+      "group": "After MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 102
+    },
+    {
+      "title": "TACTICAL-3 — hero and pet",
+      "group": "After MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 103
+    },
+    {
+      "title": "TACTICAL-4 — five difficulty levels",
+      "group": "After MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 104
+    },
+    {
+      "title": "TACTICAL-5 — performance and acceptance testing",
+      "group": "After MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 105
+    },
+    {
+      "title": "COMBAT READABILITY",
+      "group": "After TACTICAL INTELLIGENCE · combat quality and progression",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 110
+    },
+    {
+      "title": "HERO-DEATH-VISUAL",
+      "group": "After TACTICAL INTELLIGENCE · combat quality and progression",
+      "state": "active",
+      "progress": "40 poses across ten real rigs, including Final04 MAYK, passed. Smooth ground-level dissolve, original 7-second respawn; 175.8 in full CI.",
+      "line": 111
+    },
+    {
+      "title": "HERO STRATEGY",
+      "group": "After TACTICAL INTELLIGENCE · combat quality and progression",
+      "state": "active",
+      "progress": "Two counter-items shipped in 174.8; further builds and combinations remain.",
+      "line": 112
+    },
+    {
+      "title": "LONG-TERM PROGRESSION",
+      "group": "After TACTICAL INTELLIGENCE · combat quality and progression",
+      "state": "active",
+      "progress": "Mastery, quests, titles and collectible seals shipped; further cosmetics and joint animations remain.",
+      "line": 113
+    },
+    {
+      "title": "LIVING-PETS-FOX",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 117
+    },
+    {
+      "title": "LIVING-PETS-ROSTER",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "active",
+      "progress": "Eight existing models are ready; the eight missing requested models require approval. Do not substitute them.",
+      "line": 118
+    },
+    {
+      "title": "LIVING-PETS-EMOTIONS",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "active",
+      "progress": "175.4: individual victory emotes and reactions to owners shipped. Further joint dances, outfits and missing models remain.",
+      "line": 119
+    },
+    {
+      "title": "LIVING-PETS-BOND",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "active",
+      "progress": "10 friendship levels and 3 emotes for all 8 existing companions shipped. Additional costumes and joint animations need assets.",
+      "line": 120
+    },
+    {
+      "title": "LIVING-PETS-COLLECTION",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 121
+    },
+    {
+      "title": "LIVING-PETS-TACTICAL",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 122
+    },
+    {
+      "title": "LIVING-PETS-QA",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 123
+    },
+    {
+      "title": "BATTLEFIELD-CAMPS",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 128
+    },
+    {
+      "title": "BATTLEFIELD-LORD",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 129
+    },
+    {
+      "title": "BATTLEFIELD-MATCH",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 130
+    },
+    {
+      "title": "BATTLEFIELD-WORLD",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 131
+    },
+    {
+      "title": "BATTLEFIELD-DAY-NIGHT",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 132
+    },
+    {
+      "title": "BATTLEFIELD-NIGHT-HUNT",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 133
+    },
+    {
+      "title": "BATTLEFIELD-DUEL-OF-HONOR",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 134
+    },
+    {
+      "title": "BATTLEFIELD-QA",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 135
+    },
+    {
+      "title": "GRAPHICS-PRESETS",
+      "group": "Sakura Garden graphics settings · required adjustment before PREMIUM TERRAIN",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 139
+    },
+    {
+      "title": "HERO SHADOWS & RECALL READABILITY",
+      "group": "Sakura Garden graphics settings · required adjustment before PREMIUM TERRAIN",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 141
+    },
+    {
+      "title": "PREMIUM TERRAIN DESIGN",
+      "group": "LAST CITY — PREMIUM TERRAIN DESIGN (after the complete fourth stage)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 145
+    },
+    {
+      "title": "AUTO QA → overall Classic acceptance",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 151
+    },
+    {
+      "title": "PREMIUM COMBAT FX → existing combat effects, audio and PET-FX/QA",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 153
+    },
+    {
+      "title": "HERO PERSONALITY → existing hero movement tasks",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "waiting",
+      "progress": "",
+      "line": 154
+    },
+    {
+      "title": "HERO EVOLUTION → in-match hero progression",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "waiting",
+      "progress": "",
+      "line": 155
+    },
+    {
+      "title": "COMBO SYSTEM → after basic hero abilities and PET EVOLUTION",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "waiting",
+      "progress": "",
+      "line": 156
+    },
+    {
+      "title": "DYNAMIC MAP EVENTS → LIVING BATTLEFIELD",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 157
+    },
+    {
+      "title": "WORLD MAP OVERHAUL",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 161
+    },
+    {
+      "title": "RIVER-DEPTH",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 165
+    },
+    {
+      "title": "RIVER-HAZE-SHADOW",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 166
+    },
+    {
+      "title": "BRIDGE-CONTEXT-ATTACK",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 167
+    },
+    {
+      "title": "BRIDGE-ALL-HEROES",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 168
+    },
+    {
+      "title": "EXPERIMENTS-DEFAULT-ON",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 169
+    },
+    {
+      "title": "FOX-SHELTER-JUMP",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 170
+    },
+    {
+      "title": "SAKURA-BRAND-TYPOGRAPHY",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 171
+    },
+    {
+      "title": "LIVING CITY → existing lobby, Dancing Heroes Lobby and collections",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "waiting",
+      "progress": "",
+      "line": 173
+    },
+    {
+      "title": "SMART REPLAY → after a reliable AUTO QA event log",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "waiting",
+      "progress": "",
+      "line": 174
+    },
+    {
+      "title": "FINAL04-INTEGRATION",
+      "group": "Integration of the completed Codex asset pack · Classic",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 180
+    },
+    {
+      "title": "OFFICIAL GAMEPLAY TEASER 001",
+      "group": "Urgent promotional video · Patreon",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 184
+    },
+    {
+      "title": "DAY & NIGHT SHOWCASE 001",
+      "group": "Urgent promotional video · Patreon",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 186
+    },
+    {
+      "title": "CLASSIC-LOCALIZATION-RU-EN",
+      "group": "LAST CITY Classic · RU/EN — full localization",
+      "state": "active",
+      "progress": "11/11 unit tests; actual bilingual menus, status, combat labels, shop and victory. The last two compound phrases were fixed; expanded browser verification pending.",
+      "line": 190
+    }
+  ],
+  "history": [
+    "Classic 175.7 (#163): Final04 Sakura Garden models, animations and effects, mobile LODs, preserved native models.",
+    "Classic 175.6 (#162): energy block, impact audio and pet effect; FAST AUTO QA with night packs.",
+    "Classic 175.5 (#160): two night packs with squad AI, mountain paths, audio and return at dawn; optional experiment.",
+    "Classic 175.4 (#159): individual pet victory emotes and reactions to owners.",
+    "Classic 175.3 (#158): corrected Shustrik’s collection support and Ulybashka’s retreat support.",
+    "Classic 175.2 (#157): free Sakura Talismans after matches; three rarities, reveal, collection and seal selection.",
+    "Classic 175.1 (#156): 10 friendship levels for all eight existing companions, individual real emotes and correct version number.",
+    "Classic 175.0 (#155): Kitsune friendship, 10 cosmetic ranks and three emotes in the real gallery.",
+    "Classic 174.9 (#154): 10 mastery ranks per hero, daily UTC quests, medals and selectable cosmetic titles.",
+    "Classic 174.8 (#153): all ready Sakura Garden experiments on by default; two counter-items; compact mobile shop.",
+    "Classic 174.7 (#152): signature logo and font, clean lobby transitions, Ninja scarf and bridge destruction for all ten heroes.",
+    "Classic 174.5 (#150): the fox jumps into bushes and hides with its owner."
+  ],
+  "tests": [
+    "Classic 175.7: CI 6/6; visual approval; 20/20 public files matched; paired 5v5 lasted 18:38 with identical game state.",
+    "Death with Final04: 40 poses across 10 real 3D rigs; original clearance −29.66, corrected minimum −0.172; 7-second respawn.",
+    "RU/EN: 11/11 unit tests, real audit of seven menu screens, combat labels, shop and victory. Final compound phrases fixed; browser recheck in progress.",
+    "Final04 175.7: paired 5v5, 1118.08 game seconds, identical state; desktop/mobile LOD and animations verified.",
+    "Hero death: 4/4 unit tests and 40 poses across ten real rigs; original 7-second respawn.",
+    "Hero death: 4/4 unit tests for body probes, clearance, fade and deterministic particles; real 3D verification pending at this stage.",
+    "Status section: 39 history entries and 91 tests exceeded limits of 12/15; generator fixed, full log retained in PROGRESS.md.",
+    "Final04: real desktop/mobile LOD, Revive, Break/Reform and MAYK; 25 damage at 0.192 s on both original and new models.",
+    "Final04: real original and new beetle models on desktop; Revive defect after relocation found and fixed; 7/7 unit tests on combined candidate.",
+    "RU/EN: 545 dictionary phrases; 6/6 unit tests for modes, restoration and compound text. Bilingual gameplay not yet verified at this stage.",
+    "Final04: actual legacy ZIP versus LOD0/LOD1, 3/3 loading/Revive tests; both MAYK models match original geometry and materials, 2/2 unit tests. 3D verification pending at this stage.",
+    "Classic 175.6: CI 6/6, exact published HTML; actual contact scenarios and FAST AUTO QA 365.02 game seconds in 12.526 seconds, no violations found.",
+    "Classic 175.5: visually approved, CI 6/6; ten published files matched the candidate.",
+    "FAST AUTO QA Night Hunt: 8/8 unit tests with exact #160 module, 7/7 and one conditional skip without it. Browser verification of the new runner pending at this stage; earlier matches were not repeated.",
+    "Final04: 49/49 SHA-256, two ZIPs without CRC errors, eight GLBs match joint and LOD timing data. MAYK bank: nine blocks restored, 55 preserved byte-for-byte, 64 clips; checks passed. Integration not completed at this stage."
+  ],
+  "blockers": [
+    "Physical Android/RTX FPS and APK are unverified.",
+    "Online multiplayer remains a concept only.",
+    "Approved models for eight requested pets are missing; do not substitute them."
+  ],
+  "sources": {
+    "queueBlob": "8daa1e03e4bbc0ecd1c3c76d661b03350f310a3e",
+    "progressBlob": "2df7b7cd16efc9bcd664be71ed58e0d2dc266814"
+  }
+}

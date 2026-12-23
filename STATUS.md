@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 175.6 · Боевые контакты и FAST AUTO QA (#162) · Cloudflare Pages
+**Опубликовано:** Classic 175.7 · Final04: модели, анимации и эффекты Сада сакуры (#163) · Cloudflare Pages
 
-**Обновлено:** 23.12.2026, 08:55 (Израиль)
+**Обновлено:** 23.12.2026, 09:15 (Израиль)
 
-**Очередь:** 77,6% закрытых пунктов · 45 готово / 8 в работе / 5 ждут. Это не оценка готовности всей игры.
+**Очередь:** 79,3% закрытых пунктов · 46 готово / 7 в работе / 5 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** Final04 / визуальная гибель / RU-EN · Параллельные тестовые кандидаты Final04: парный 5×5 совпал, визуальная приёмка ожидается; гибель всех 10 героев проверена в 3D; интеграция впереди.
+**Сейчас:** Визуальная гибель героев / RU-EN · Параллельные проверенные кандидаты Final04 опубликован; 175.8 с исправленной гибелью проходит полный CI; RU/EN — проверка всех экранов и матча.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -31,7 +31,7 @@
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-4 — пять сложностей](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L104) — готово · Проверено и выполнено.
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-5 — производительность и приёмка](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L105) — готово · Проверено и выполнено.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [COMBAT READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L110) — готово · Проверено и выполнено.
-- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO-DEATH-VISUAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — в работе · 4/4 unit и браузерный тест 10 героев пройдены; плавное исчезновение на земле, прежние 7 с до возрождения. Полный CI после интеграции.
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO-DEATH-VISUAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — в работе · 40 поз десяти реальных ригов, включая Final04 MAYK, пройдены. Плавное растворение над землёй, прежние 7 с возрождения; 175.8 в полном CI.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · Два контрпредмета опубликованы в 174.8, дальнейшие сборки и связки остаются.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L113) — в работе · Мастерство, задания, титулы и коллекционные печати опубликованы; остальные косметические/совместные анимации остаются.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — готово · Проверено и выполнено.
@@ -68,13 +68,14 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SAKURA-BRAND-TYPOGRAPHY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L171) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L173) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L174) — ожидает
-- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L180) — в работе · Парный 5×5 совпал (18:38), desktop/mobile 3D пройдены. CI повторяется после корректировки старого теста ZIP; ожидается визуальная приёмка.
+- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L180) — готово · Проверено и выполнено.
 - Срочное рекламное видео · Patreon · [OFFICIAL GAMEPLAY TEASER 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L184) — готово · Проверено и выполнено.
 - Срочное рекламное видео · Patreon · [DAY & NIGHT SHOWCASE 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L186) — готово · Проверено и выполнено.
-- LAST CITY Classic · RU/EN — полная локализация · [CLASSIC-LOCALIZATION-RU-EN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L190) — в работе · 760 фраз, включая HUD, питомцев, мастерство, сборки, статус; 7/7 unit. Полная локализация и браузерная проверка впереди.
+- LAST CITY Classic · RU/EN — полная локализация · [CLASSIC-LOCALIZATION-RU-EN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L190) — в работе · 11/11 unit; реальные RU/EN меню, статус, боевые подписи, магазин и победа. Две оставшиеся составные фразы исправлены; расширенный браузерный контроль впереди.
 
 ## История обновлений
 
+- Classic 175.7 (#163): Final04, новые модели/анимации/эффекты Сада сакуры, мобильные LOD, сохранённые нативные модели.
 - Classic 175.6 (#162): блок энергии, звук удара и эффект питомца; FAST AUTO QA с ночными стаями.
 - Classic 175.5 (#160): две ночные стаи с командным ИИ, горные маршруты, звуки и возврат к рассвету; отключаемый эксперимент.
 - Classic 175.4 (#159): индивидуальные эмоции победы и реакции питомцев на хозяина.
@@ -86,10 +87,12 @@
 - Classic 174.8 (#153): все готовые эксперименты Сада сакуры включены по умолчанию; два контрпредмета; компактный мобильный магазин.
 - Classic 174.7 (#152): фирменный логотип и шрифт, лобби без наложений, шарф Ниндзя и доступность разрушения моста у всех десяти героев.
 - Classic 174.5 (#150): лисёнок прыгает в куст и скрывается вместе с хозяином.
-- Classic 174.4 (#149): скрытая контекстная кнопка разрушения моста и атака реального края.
 
 ## Проверки
 
+- Classic 175.7: CI 6/6; визуальная приёмка; 20/20 публичных файлов совпали; парный 5×5 18:38 с идентичным игровым состоянием.
+- Гибель с Final04: 40 поз 10 ригов в настоящем 3D; исходный зазор −29,66, исправленный минимум −0,172; респаун 7 с.
+- RU/EN: 11/11 unit, реальный аудит семи меню, боевых подписей, магазина и победы. Финальные составные фразы исправлены, повторная браузерная проверка выполняется.
 - Final04 175.7: парные 5×5, 1118,08 игровых секунд, состояние совпало; desktop/mobile LOD и анимации проверены.
 - Гибель героев: 4/4 unit и 40 поз десяти реальных ригов; прежний респаун 7 с.
 - Гибель героев: 4/4 unit проб тела, зазора, fade и детерминированных частиц; реальная 3D проверка впереди.
@@ -102,13 +105,9 @@
 - Classic 175.5: визуально одобрена, CI 6/6; десять опубликованных файлов совпали с кандидатом.
 - FAST AUTO QA Night Hunt: 8/8 unit с точным модулем #160, 7/7 и 1 условный skip без него. Браузерное подтверждение нового runner ещё впереди; ранее проверенные матчи не повторялись.
 - Final04: 49/49 SHA256, два ZIP без CRC ошибок, 8 GLB соответствуют по суставам/таймингам LOD. Банк MAYK: 9 блоков восстановлены, 55 побайтно сохранены, 64 клипа; проверка PASS. Интеграция не выполнена.
-- FAST AUTO QA #161: точные 4/4 unit подтверждены повторно, merge b153162e; игра не изменена.
-- PREMIUM COMBAT FX: реальные сцены блока 25, атаки питомца 36 и замаха 25; прежние повреждения и тайминги сохранены.
-- Night Hunt #160: 4 пары полных 5×5 до победы, длительность +5,57–40,50%, три разных исхода, выявленных нарушений навигации/защищённых зон нет; баланс предварительный, реальные аппаратные FPS не измерены.
 
 ## Блокеры и действия
 
-- Final04 ожидает визуальной приёмки владельца и полного CI.
 - Физические Android/RTX FPS и APK не подтверждены.
 - Онлайн пока только концепция.
 - Отсутствуют готовые согласованные модели восьми запрошенных питомцев; не подменять их.
