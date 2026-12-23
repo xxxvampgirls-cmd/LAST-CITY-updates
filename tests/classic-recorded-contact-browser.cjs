@@ -56,14 +56,17 @@ const server=http.createServer((req,res)=>{
     const enemy=heroes.find(h=>h.team!==player.team);
     enemy.x=player.x+20;enemy.y=player.y;enemy.hp=340;player.cd=0;enemy.shield=0;
     const count=contactProbe.length;
-    attack(player,enemy,36);
-    const swing=contactProbe.slice(count);
-    const hp=enemy.hp;
-    time+=.37;resolveHits();
-    return {swing,damaged:enemy.hp<hp,hit:contactProbe.slice(count+swing.length)};
+    const tones=[],oldTone=playTone;playTone=(...args)=>{tones.push(args[0]);return oldTone(...args)};
+    try{
+      attack(player,enemy,36);
+      const swing=contactProbe.slice(count);
+      const hp=enemy.hp;
+      time+=.37;resolveHits();
+      return {swing,damaged:enemy.hp<hp,hit:contactProbe.slice(count+swing.length),tones};
+    }finally{playTone=oldTone}
   });
   assert.ok(first.damaged&&first.swing.length===1&&first.hit.length===1,JSON.stringify(first));
-  assert.ok(first.swing[0]<.4&&first.hit[0]>.45,JSON.stringify(first));
+  assert.ok(first.swing[0]<.4&&first.hit[0]>.45,JSON.stringify(first));assert.deepEqual(first.tones,[],'recorded swing/contact must not duplicate synthetic fallback');
   await page.waitForTimeout(190);
   const block=await page.evaluate(()=>{
     const enemy=heroes.find(h=>h.team!==player.team);
@@ -72,6 +75,41 @@ const server=http.createServer((req,res)=>{
     return [enemy.hp,contactProbe.slice(count)];
   });
   assert.equal(block[0],302);assert.ok(block[1].length===1&&block[1][0]<.4);
+  // The neutral camp's energy barrier can absorb all damage without a timed shield.
+  // Reuse this exact match and the real recorded contact path; do not start another browser.
+  for(const [incoming,expectedDamage,full] of [[25,0,true],[60,15,false]]){
+    await page.waitForTimeout(190);
+    const guarded=await page.evaluate(({incoming})=>{
+      const enemy=heroes.find(h=>h.team!==player.team);
+      enemy.x=player.x+20;enemy.y=player.y;enemy.hp=340;enemy.shield=0;
+      ClassicCampBoons.clear(enemy);ClassicCampBoons.grant(enemy,{kind:'camp',team:2,species:'energy'},time);
+      const start=contactProbe.length,fxStart=fx.length;hit(player,enemy,incoming);
+      return {damage:340-enemy.hp,remaining:enemy.campBoon.remaining,played:contactProbe.slice(start),events:fx.slice(fxStart).map(f=>({mode:f.mode,float:f.float}))};
+    },{incoming});
+    assert.equal(guarded.damage,expectedDamage,JSON.stringify(guarded));
+    assert.equal(guarded.remaining,full?20:0);
+    assert.ok(guarded.events.some(e=>e.mode===(full?'guard':'impact')));
+    assert.ok(guarded.events.some(e=>e.float===(full?'БЛОК':15)));
+    assert.ok(guarded.played.length===1&&(full?guarded.played[0]<.4:guarded.played[0]>.45),JSON.stringify(guarded));
+  }
+  // Real level-seven bot companion action: one impact belongs to the pet, not its hero;
+  // the visible ray must not launch a second synthetic contact beep.
+  const petHit=await page.evaluate(()=>{
+    const foe=heroes.find(h=>h.team!==player.team);foe.companionSpecies='fox';
+    const p=botPetFor(foe);if(!p)throw Error('bot pet unavailable');
+    const loc=nearestFree({x:500,y:600},heroRadius(player));Object.assign(player,loc);
+    Object.assign(foe,nearestFree({x:loc.x+40,y:loc.y},heroRadius(foe)));
+    Object.assign(p,{x:loc.x+24,y:loc.y,visible:true,ownerAlive:true,summoned:true,botThink:0,biteAt:time+100,flameReadyAt:0,botBite:null,pounceTarget:null});
+    foe.hp=foe.max;foe.aiHeal=false;foe.petBattleXP=72;foe.aiPlan={type:'fight',target:player};
+    player.shield=0;player.hp=player.max;player.spawnEnd=0;ClassicCampBoons.clear(player);
+    const hp=player.hp,fxStart=fx.length,events=[],tones=[],_play=recordedContact.play,_tone=playTone;
+    recordedContact.play=d=>{events.push({...d});return true};playTone=(...args)=>tones.push(args.slice(0,2));
+    try{stepBotPet(foe,p);}finally{recordedContact.play=_play;playTone=_tone}
+    return {damage:hp-player.hp,level:foe.petBattleLevel,events,tones,ray:fx.slice(fxStart).some(z=>!!z.b)};
+  });
+  assert.equal(petHit.damage,36,JSON.stringify(petHit));assert.equal(petHit.level,7);
+  assert.ok(petHit.ray&&petHit.events.some(e=>e.style===10));
+  assert.equal(petHit.tones.length,0,'redundant pet-contact cue');
   if(touch)assert.equal(new Set(fallback).size,5,'all five fallback files decoded');
   await page.goto('http://127.0.0.1:'+server.address().port+'/audio-studio.html',{waitUntil:'domcontentloaded'});
   const level=page.evaluate(()=>new Promise(resolve=>{
