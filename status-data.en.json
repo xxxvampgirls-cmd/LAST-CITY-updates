@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T23:06:06Z",
+  "updatedAt": "2026-12-23T23:40:15Z",
   "release": {
-    "version": "178.1",
-    "label": "Boss motion · Cloudflare Pages",
-    "commit": "334a33743351c6f40ef23356e7937fd3448df940"
+    "version": "178.2",
+    "label": "Recorded game highlights · Cloudflare Pages",
+    "commit": "e604f4663a2beb9fcf64d5818d45cd9e0d554e40"
   },
   "current": {
-    "title": "SMART REPLAY",
-    "stage": "3D replay",
-    "progress": "Lord and Guardian contact corrected; environment verified. Next: 3D combat highlights."
+    "title": "LONG-TERM PROGRESSION",
+    "stage": "Cosmetic rewards and living lobby",
+    "progress": "Game video recording and playback released. Next: applying existing cosmetic rewards."
   },
   "estimate": null,
   "tasks": [
@@ -387,8 +387,8 @@
     {
       "title": "SMART REPLAY → after a reliable AUTO QA event log",
       "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
-      "state": "waiting",
-      "progress": "",
+      "state": "done",
+      "progress": "Verified and completed.",
       "line": 174
     },
     {
@@ -449,6 +449,7 @@
     }
   ],
   "history": [
+    "Classic 178.2 (#188): actual video of match highlights.",
     "Classic 178.1 (#187): natural Lord and Guardian contact.",
     "Classic 178.0 (#186): natural night wolf contact, leap and death.",
     "Classic 177.9 (#185): batch audit of eight models and improved paw contact for three companions.",
@@ -459,10 +460,10 @@
     "Classic 177.4 (#180): individual fourth specialization for each of ten heroes.",
     "Classic 177.3 (#179): weekly challenges and permanent cosmetic titles.",
     "Classic 177.2 (#178): recorded tactical match-event replays.",
-    "Classic 177.1 (#177): hero and companion greetings when tapped in the main menu.",
-    "Classic 177.0 (#176): ten signature gestures and eight paired companion vignettes."
+    "Classic 177.1 (#177): hero and companion greetings when tapped in the main menu."
   ],
   "tests": [
+    "Classic 178.2: CI 6/6, 5 unit tests, actual WebGL recording and decoding; 60 draw calls in each A/B/B/A window.",
     "Classic 178.1: CI 6/6, 144 paired WebGL poses, 75 contact violations → 0; 16 environment scenes.",
     "Classic 178.0: CI 6/6, 288 controlled WebGL poses, 113 contact violations → 0.",
     "Classic 177.9: CI 6/6, 94 clips, 1222 Blender samples, 216 controlled WebGL poses.",
@@ -476,8 +477,7 @@
     "Classic 177.1: CI 6/6, unit test, actual mobile screen, continuous music and return to dance.",
     "Classic 177.0: CI 6/6, 8/8 unit, actual ten hero and eight companion models, five exact public files.",
     "Classic 176.9: CI 6/6, 7/7 unit, actual stereo mix and day/night 3D vignette, five exact public files.",
-    "Classic 176.8: CI 6/6, real 3D scene with all ten models, three exact public files.",
-    "Classic 176.7: CI 6/6, 5/5 unit, four full 5v5 matches, 52 synergies, three exact public files."
+    "Classic 176.8: CI 6/6, real 3D scene with all ten models, three exact public files."
   ],
   "blockers": [
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
@@ -486,7 +486,7 @@
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "c328f21931fa1fbcbe59abeef7bcd7debb26f0fd",
-    "progressBlob": "fc5a6464f00fa2b1960b768ae4243b4f52724f3c"
+    "queueBlob": "499b07c729c51a1d46cd3184c48bd0a905a7956d",
+    "progressBlob": "149fe295613447e9903003c23ccf72f2a2f0fcba"
   }
 }

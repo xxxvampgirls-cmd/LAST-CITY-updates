@@ -216,5 +216,10 @@
   "Трёхмерный повтор": "3D replay",
   "Опора Лорда и Хранителя исправлена; окружение проверено. Следующий этап — 3D-повтор боевых эпизодов.": "Lord and Guardian contact corrected; environment verified. Next: 3D combat highlights.",
   "Classic 178.1 (#187): естественная опора Лорда и Хранителя.": "Classic 178.1 (#187): natural Lord and Guardian contact.",
-  "Classic 178.1: CI 6/6, 144 парные WebGL-позы, 75 нарушений опоры → 0; 16 сцен окружения.": "Classic 178.1: CI 6/6, 144 paired WebGL poses, 75 contact violations → 0; 16 environment scenes."
+  "Classic 178.1: CI 6/6, 144 парные WebGL-позы, 75 нарушений опоры → 0; 16 сцен окружения.": "Classic 178.1: CI 6/6, 144 paired WebGL poses, 75 contact violations → 0; 16 environment scenes.",
+  "Игровые видеоповторы · Cloudflare Pages": "Recorded game highlights · Cloudflare Pages",
+  "Косметические награды и живое меню": "Cosmetic rewards and living lobby",
+  "Запись и просмотр игровых видео опубликованы. Далее — применение существующих косметических наград.": "Game video recording and playback released. Next: applying existing cosmetic rewards.",
+  "Classic 178.2 (#188): реальные видео лучших моментов матча.": "Classic 178.2 (#188): actual video of match highlights.",
+  "Classic 178.2: CI 6/6, 5 unit, реальная запись WebGL и декодирование видео; 60 draw calls в каждом окне A/B/B/A.": "Classic 178.2: CI 6/6, 5 unit tests, actual WebGL recording and decoding; 60 draw calls in each A/B/B/A window."
 }

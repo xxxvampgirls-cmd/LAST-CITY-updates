@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 178.1 · Движения боссов · Cloudflare Pages
+**Опубликовано:** Classic 178.2 · Игровые видеоповторы · Cloudflare Pages
 
-**Обновлено:** 24.12.2026, 01:06 (Израиль)
+**Обновлено:** 24.12.2026, 01:40 (Израиль)
 
-**Очередь:** 82,3% закрытых пунктов · 51 готово / 6 в работе / 5 ждут. Это не оценка готовности всей игры.
+**Очередь:** 83,9% закрытых пунктов · 52 готово / 6 в работе / 4 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** SMART REPLAY · Трёхмерный повтор Опора Лорда и Хранителя исправлена; окружение проверено. Следующий этап — 3D-повтор боевых эпизодов.
+**Сейчас:** LONG-TERM PROGRESSION · Косметические награды и живое меню Запись и просмотр игровых видео опубликованы. Далее — применение существующих косметических наград.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -67,7 +67,7 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [FOX-SHELTER-JUMP](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L170) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SAKURA-BRAND-TYPOGRAPHY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L171) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L173) — ожидает
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L174) — ожидает
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L174) — готово · Проверено и выполнено.
 - Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L180) — готово · Проверено и выполнено.
 - Срочное рекламное видео · Patreon · [OFFICIAL GAMEPLAY TEASER 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L184) — готово · Проверено и выполнено.
 - Срочное рекламное видео · Patreon · [DAY & NIGHT SHOWCASE 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L186) — готово · Проверено и выполнено.
@@ -79,6 +79,7 @@
 
 ## История обновлений
 
+- Classic 178.2 (#188): реальные видео лучших моментов матча.
 - Classic 178.1 (#187): естественная опора Лорда и Хранителя.
 - Classic 178.0 (#186): естественная опора ночных волков, прыжок и гибель.
 - Classic 177.9 (#185): пакетный аудит восьми моделей и естественная опора лап трёх питомцев.
@@ -90,10 +91,10 @@
 - Classic 177.3 (#179): еженедельные испытания и постоянные косметические титулы.
 - Classic 177.2 (#178): реальные тактические повторы событий матча.
 - Classic 177.1 (#177): приветствие героя и питомца при касании модели в главном меню.
-- Classic 177.0 (#176): десять характерных жестов и восемь парных сценок хозяев и питомцев.
 
 ## Проверки
 
+- Classic 178.2: CI 6/6, 5 unit, реальная запись WebGL и декодирование видео; 60 draw calls в каждом окне A/B/B/A.
 - Classic 178.1: CI 6/6, 144 парные WebGL-позы, 75 нарушений опоры → 0; 16 сцен окружения.
 - Classic 178.0: CI 6/6, 288 контрольных WebGL-поз, 113 нарушений опоры → 0.
 - Classic 177.9: CI 6/6, 94 клипа, 1222 выборки Blender, 216 контрольных WebGL-поз.
@@ -108,7 +109,6 @@
 - Classic 177.0: CI 6/6, 8/8 unit, реальные модели десяти героев и восьми питомцев, пять точных публичных файлов.
 - Classic 176.9: CI 6/6, 7/7 unit, реальный стереомикс и дневная/ночная 3D-сценка, пять точных публичных файлов.
 - Classic 176.8: CI 6/6, реальная 3D-сцена всех десяти моделей, три точных публичных файла.
-- Classic 176.7: CI 6/6, 5/5 unit, четыре полных матча 5×5, 52 синергии, три точных публичных файла.
 
 ## Блокеры и действия
 
