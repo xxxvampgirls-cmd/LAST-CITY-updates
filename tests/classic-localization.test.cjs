@@ -1,0 +1,33 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');
+let L;try{L=require('../arena/classic-localization.js')}catch{}
+test('Russian is default and English choice persists independently from game profile',()=>{
+ assert.ok(L,'missing localization module');
+ const values=new Map(),storage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
+ const l=L.create(storage);assert.equal(l.language,'ru');assert.equal(l.text('На базу'),'На базу');
+ assert.equal(l.setLanguage('en'),true);assert.equal(l.text('На базу'),'Recall');
+ assert.equal(L.create(storage).language,'en');assert.equal(l.setLanguage('xx'),false);
+ assert.equal(l.language,'en');assert.equal(l.setLanguage('ru'),true);assert.equal(L.create(storage).language,'ru');
+ assert.equal(values.size,1);
+});
+test('static text and dynamic combat values translate without touching markup or identifiers',()=>{
+ assert.ok(L,'missing localization module');
+ const l=L.create(null,'en');
+ for(const [source,target] of [['Лобби','Lobby'],['  БЛОК  ','  BLOCK  '],['Сад сакуры','Sakura Garden'],['Золото матча: 430 ◈','Match gold: 430 ◈'],['Не хватает 31 ◈','Need 31 more ◈'],['⌂ 6 с','⌂ 6s'],['КОМБО 3/3 · ФИНАЛЬНЫЙ УДАР','COMBO 3/3 · FINISHER'],['attack_01','attack_01'],['LAST CITY','LAST CITY']])assert.equal(l.text(source),target,source);
+ assert.equal(l.text(120),120);assert.equal(l.text('Новая неизвестная фраза'),'Новая неизвестная фраза');
+ assert.deepEqual(l.missing(),['Новая неизвестная фраза']);
+});
+test('storage disabled or corrupt must not break the game',()=>{
+ assert.ok(L,'missing localization module');
+ const l=L.create({getItem(){throw Error('no storage')},setItem(){throw Error('no storage')}});
+ assert.equal(l.language,'ru');assert.equal(l.setLanguage('en'),true);
+ assert.equal(l.text('Атака'),'Attack');assert.equal(L.create({getItem:()=> 'invalid'}).language,'ru');
+});
+test('all direct Russian HTML text and accessibility labels have English copy',()=>{
+ assert.ok(L,'missing localization module');
+ const fs=require('node:fs'),html=fs.readFileSync(require('node:path').join(__dirname,'../arena/index.html'),'utf8');
+ const staticHtml=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'').replace(/<!--[\s\S]*?-->/g,'');
+ const decode=s=>s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&nbsp;/g,'\u00a0');
+ const rows=[...staticHtml.matchAll(/>([^<>]+)</g)].map(m=>decode(m[1].trim())).concat([...staticHtml.matchAll(/\b(?:title|aria-label|placeholder|alt)=(?:"([^"]*)"|'([^']*)')/g)].map(m=>decode(m[1]??m[2]))).filter(x=>/[А-Яа-яЁё]/.test(x));
+ const l=L.create(null,'en');rows.forEach(x=>l.text(x));
+ assert.ok(new Set(rows).size>=79);assert.deepEqual(l.missing(),[]);
+});
