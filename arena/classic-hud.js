@@ -120,6 +120,13 @@
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#fff1cb" stroke="#fff1cb" stroke-linejoin="round" stroke-linecap="round">' + glyphs[key] + '</svg>';
     return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
   }
+  function hudPreference(id,label,key,options,defaultValue){const wrapper=document.createElement("label"),input=document.createElement("select");wrapper.id=id==="classicHudSize"?"lcHudSize":"lcHudOpacity";input.id=id;for(const [value,title]of options){const option=new Option(title,value);input.add(option)}wrapper.append(document.createTextNode(label),input);toolbar.insertBefore(wrapper,el("resumeMenu"));let saved=defaultValue;try{const v=localStorage.getItem(key);if(options.some(([value])=>value===v))saved=v}catch{}input.value=saved;const apply=()=>{stage.dataset[id==="classicHudSize"?"hudSize":"hudOpacity"]=input.value;try{localStorage.setItem(key,input.value)}catch{}};input.addEventListener("change",apply);apply()}
+  hudPreference("classicHudSize","Размер кнопок","classic.hud.size",[["compact","Компактные"],["normal","Обычные"],["large","Крупные"]],"normal");
+  hudPreference("classicHudOpacity","Прозрачность кнопок","classic.hud.opacity",[["100","100%"],["85","85%"],["70","70%"]],"100");
+  glyphs.home='<path d="M32 6 5 29h9v25h36V29h9Z" fill="none" stroke-width="5"/><path d="M26 53V36h12v17" fill="none" stroke-width="5"/>';
+  glyphs.module='<path d="M33 4 12 34h17l-3 26 26-34H35z"/>';
+  glyphs.targetMode='<circle cx="32" cy="32" r="18" fill="none" stroke-width="4"/><path d="M32 4v15m0 26v15M4 32h15m26 0h15" stroke-width="4" fill="none"/><circle cx="32" cy="32" r="4"/>';
+  for(const key of ["home","module","targetMode"])el(key)?.style.setProperty("--utility-glyph",icon(key));
   const shop = el('quickShop');
   shop.style.setProperty('--glyph', icon('shop'));
   shop.innerHTML = '<span id="lcGold"></span>';

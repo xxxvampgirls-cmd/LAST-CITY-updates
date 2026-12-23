@@ -8,7 +8,12 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
  'use strict';
  const KEY='classic.language.v1',CYR=/[А-Яа-яЁё]/;
- const pairs=`СИНЕРГИЯ	SYNERGY
+ const pairs=`Размер кнопок	Button size
+Прозрачность кнопок	Button opacity
+Компактные	Compact
+Обычные	Normal
+Крупные	Large
+СИНЕРГИЯ	SYNERGY
 СВЯЗЬ ДУХОВ	SPIRIT LINK
 РАСКОЛ	SUNDER
 ЛЕЗВИЕ СВЕТА	LIGHT BLADE

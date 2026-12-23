@@ -185,3 +185,45 @@ body.inmatch.matchmenu .toolbar #resumeMenu {background:linear-gradient(132deg,#
 @media(min-height:600px){#lcCompass,#lcFlip{top:92px;left:188px}}
 
 #foxStatus{color:#ffd27d;font-size:10px;white-space:nowrap}#foxStatus:empty{display:none}#frameRate{max-width:150px}
+
+/* Thumb layout: original commands and cooldowns, larger attack and small utility medallions. */
+body.inmatch #stage {--hud-opacity:1}
+@media (pointer:coarse),(max-width:920px),(max-height:540px) {
+ body.inmatch #stage {--diam:clamp(44px,11.6vmin,60px)}
+ body.inmatch #stage[data-hud-size=compact] {--diam:clamp(40px,10.6vmin,55px)}
+ body.inmatch #stage[data-hud-size=large] {--diam:clamp(48px,12.7vmin,66px)}
+ body.inmatch #stage[data-hud-opacity="70"] {--hud-opacity:.7}
+ body.inmatch #stage[data-hud-opacity="85"] {--hud-opacity:.85}
+ body.inmatch #stage .skills {width:calc(4.05 * var(--diam));height:calc(3.45 * var(--diam))}
+ body.inmatch #stage .skills button[data-command=hit] {--x:.02;--y:.04;width:calc(1.65*var(--diam));height:calc(1.65*var(--diam))}
+ body.inmatch #stage .skills button[data-command=heavy] {--x:1.85;--y:.06}
+ body.inmatch #stage .skills button[data-command=dash] {--x:1.55;--y:1.24}
+ body.inmatch #stage .skills button[data-command=ult] {--x:.08;--y:1.86}
+ body.inmatch #stage .skills button[data-command=block] {--x:3.02;--y:.06}
+ body.inmatch #stage .skills button[data-command=dodge] {--x:2.72;--y:1.24}
+ body.inmatch #stage .skills button[data-command=pet] {--x:1.55;--y:2.42}
+ body.inmatch #stage .skills button[data-command],body.inmatch #stage #combatUtility button,body.inmatch #stage #stick {opacity:var(--hud-opacity)}
+ body.inmatch #stage .skills button[data-command]:is(:active,:focus-visible,.recharging,.attacking),body.inmatch #stage #combatUtility button:is(:active,:focus-visible,.lc-recall-casting,.active),body.inmatch #stage #stick:active {opacity:1}
+ body.inmatch #stage #combatUtility {gap:6px}
+ body.inmatch #stage #combatUtility button {
+  width:54px;min-width:54px!important;height:52px;min-height:52px;max-width:none;
+  padding:3px 4px;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;font:700 10px/1.1 system-ui;white-space:normal;overflow-wrap:anywhere;
+ }
+ body.inmatch #stage #combatUtility #targetMode {width:62px;min-width:62px!important}
+ body.inmatch #stage #combatUtility button::before {content:"";display:block;flex:none;width:22px;height:22px;background:var(--utility-glyph) center/contain no-repeat;pointer-events:none}
+ body.inmatch #stage #stealthTag {bottom:calc(var(--bottom) + 58px)}
+}
+@media (orientation:landscape) and (max-width:620px) {
+ body.inmatch #stage #combatUtility {left:43%;gap:4px}
+ body.inmatch #stage #combatUtility button {width:46px;min-width:46px!important;height:46px;min-height:46px;font-size:9px;padding:2px}
+ body.inmatch #stage #combatUtility #targetMode {width:54px;min-width:54px!important}
+ body.inmatch #stage[data-hud-size=large] {--diam:46px}
+}
+@media (orientation:portrait) and (max-width:480px) {
+ body.inmatch #stage[data-hud-size=large] {--diam:clamp(46px,13vw,52px)}
+ body.inmatch #stage .skills {bottom:calc(var(--bottom) + 60px)}
+ body.inmatch #stage #stick {bottom:calc(var(--bottom) + 64px)}
+}
+#lcHudSize,#lcHudOpacity {display:flex;align-items:center;justify-content:space-between;gap:6px;color:#f0dfbd;grid-column:1/-1}
+#classicHudSize,#classicHudOpacity {min-height:36px;min-width:45%;background:#152535;color:#fff0cf;border:1px solid #b69b66;border-radius:6px}
