@@ -45,6 +45,7 @@ on:
       - 'tests/classic-neutral-foley*'
       - 'tests/classic-footsteps*'
       - 'tests/classic-shop-tray-browser.cjs'
+      - 'tests/classic-thumb-hud-browser.cjs'
       - 'tests/classic-hero-strategy*.cjs'
       - 'tests/classic-hero-evolution*.cjs'
       - 'tests/classic-hero-signature.test.cjs'
@@ -139,6 +140,7 @@ jobs:
           node tests/classic-pet-gallery-browser.cjs
           node tests/classic-first-guide-browser.cjs
           node tests/classic-shop-tray-browser.cjs
+          node tests/classic-thumb-hud-browser.cjs
           node --test tests/classic-hero-strategy.cjs
           node tests/classic-hero-strategy-browser.cjs
           node --test tests/classic-hero-evolution.test.cjs
