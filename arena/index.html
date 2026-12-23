@@ -532,8 +532,9 @@ body.inmatch .skills #petBattleUltimate:before,body.inmatch .skills #petBattleUl
 #shop .lc-evolution-tab[hidden]{display:none!important}
 #shop .lc-evolution-tab{color:#ffdfa2}
 #shop .lc-evolution-tab[aria-pressed="true"]{background:#46685e;border-color:#a5d6bd}
-#shop .lc-evolution-choice .lc-evolution-preview{grid-column:1/-1;white-space:normal!important;font-size:10px}
-@media(orientation:portrait) and (max-width:360px){#shop:has(.lc-counter-tab) .lc-evolution-choice:not(:has(.lc-counter-detail)){block-size:auto;min-height:47px;grid-template-rows:23px auto}}
+#shop .lc-evolution-choice .lc-evolution-preview{grid-column:1/-1;white-space:normal!important;font-size:10px;overflow-wrap:anywhere;overflow:visible!important;text-overflow:clip!important}
+/* Talent previews can wrap on wider platform fonts. Keep ordinary item rows unchanged. */
+#shop:has(.lc-counter-tab) .lc-evolution-choice:not(:has(.lc-counter-detail)){block-size:auto;grid-template-rows:auto auto;align-content:start}
 #shop .lc-evolution-choice:disabled{opacity:.78}
 #shop .lc-evolution-choice[aria-pressed="true"]{opacity:1}
 #shop .lc-counter-tab[aria-pressed="true"]{background:#46685e;border-color:#a5d6bd;color:#fff1d8}

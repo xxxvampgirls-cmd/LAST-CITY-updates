@@ -11,10 +11,11 @@ const root=path.resolve(__dirname,'../arena');
  await p.evaluate(()=>{player.lv=5;player.xp=280;syncShop()});assert.equal(await tab.isVisible(),true);
  await tab.tap();await p.waitForFunction(()=>document.querySelectorAll('[data-evolution]').length===3);
  assert.equal(await p.locator('#classicShopTitle').innerText(),lang==='en'?'Ultimate':'Ульта');
+ if(w===844)await p.addStyleTag({content:'#shop .lc-evolution-choice .lc-evolution-preview{font-size:13px!important;letter-spacing:.35px}'}); // wider platform/accessibility font regression
  const rows=p.locator('[data-evolution]');
  const text=await rows.allTextContents();console.log('CHOICES',lang,w,h,text);
  assert.equal(text.length,3);assert.ok(text.every(s=>s.includes(lang==='ru'?'Урон':'DMG')&&s.includes(lang==='ru'?'КД':'CD')));
- for(const row of await rows.all()){await row.scrollIntoViewIfNeeded();const visible=await row.evaluate(e=>{const r=e.getBoundingClientRect(),d=e.querySelector('.lc-evolution-preview').getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return e.contains(document.elementFromPoint(x,y))&&d.right<=r.right+1&&d.bottom<=r.bottom+1});assert.ok(visible,'choice and preview fit')}
+ for(const row of await rows.all()){await row.scrollIntoViewIfNeeded();const geometry=await row.evaluate(e=>{const r=e.getBoundingClientRect(),preview=e.querySelector('.lc-evolution-preview'),d=preview.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(preview);const t=range.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return {topmost:e.contains(document.elementFromPoint(x,y)),row:[r.x,r.y,r.width,r.height],preview:[d.x,d.y,d.width,d.height],text:[t.x,t.y,t.width,t.height],fits:d.right<=r.right+1&&d.bottom<=r.bottom+1&&t.right<=r.right+1&&t.bottom<=r.bottom+1}});assert.ok(geometry.topmost&&geometry.fits,'choice and preview fit '+JSON.stringify(geometry))}
  if(process.env.EVOLUTION_SHOTS)await p.screenshot({path:path.join(process.env.EVOLUTION_SHOTS,lang+'-'+w+'x'+h+'.png')});
  const start=await p.evaluate(()=>({gold:player.gold,hp:player.hp,max:player.max,ult:player.ult,inventory:inventory.length,extraAtk,extraHp}));
  await p.locator('[data-evolution="'+choice+'"]').tap();const chosen=await p.evaluate(()=>({gold:player.gold,hp:player.hp,max:player.max,ult:player.ult,inventory:inventory.length,extraAtk,extraHp,pick:player.heroEvolution,factor:heroEvolutionFactor(player)}));
