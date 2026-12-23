@@ -1,4 +1,5 @@
 import './classic-companion-species.js?v=raccoon1';
+import {floorContact} from './classic-feet.mjs?v=monster1';
 
 // Vuena's CC0 sample supplies species-specific skins, skeletons and clips.
 // Model files stay local; the active 3D pool only loads species actually used.
@@ -34,10 +35,15 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
   const targets=[...new Set(a.animationGroups.flatMap(g=>g.targetedAnimations.map(s=>s.target)))].filter(n=>n.rotationQuaternion&&n.position)
    .map(target=>({target,rotation:new B.Quaternion(),position:new V()}));
   root.setEnabled(false);
+  // Only the three confirmed native clips penetrate the floor. Use the existing
+  // bounded sole probe, retaining authored lift and all mesh/animation data.
+  let terrain=null,center=0;
+  const mesh=['panda','polar','smile'].includes(species)&&a.meshes.find(m=>m.name.includes(lod)&&m.skeleton&&m.getTotalVertices());
+  const contact=mesh?floorContact(mesh,root,(x,z)=>terrain(x,z)-center,3.5):null;
   let g=null,key,lastX,lastY,prev,yaw,elapsed=0,mix=1,phase=0,altitude=0;
   return {
    root,clips,triangles,get action(){return key},
-   update(p,t){
+   update(p,t,groundY,grounded=false){
     const dt=Math.max(0,Math.min(.12,t-(prev??t)));prev=t;
     const facing=Math.PI/2-(p.angle||0);yaw??=facing;
     yaw+=Math.atan2(Math.sin(facing-yaw),Math.cos(facing-yaw))*(1-Math.exp(-dt*14));
@@ -70,6 +76,10 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
     altitude+=(lift-altitude)*(1-Math.exp(-dt*8));
     if(key!=='fly'&&altitude<.03)altitude=0;
     root.position.set(p.x,altitude,p.y);root.setEnabled(true);
+    if(grounded&&contact&&groundY&&key!=='fly'){
+     terrain=groundY;center=terrain(p.x,p.y);
+     contact();root.position.y=Math.max(altitude,root.position.y);
+    }
    },
    hide(){root.setEnabled(false);g?.stop();g=null;prev=yaw=lastX=lastY=undefined;elapsed=phase=altitude=0;},
    dispose(){a.dispose();root.dispose();}

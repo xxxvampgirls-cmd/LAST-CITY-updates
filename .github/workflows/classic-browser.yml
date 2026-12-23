@@ -46,6 +46,7 @@ on:
       - 'tests/classic-footsteps*'
       - 'tests/classic-shop-tray-browser.cjs'
       - 'tests/classic-thumb-hud-browser.cjs'
+      - 'tests/classic-companion-contact-browser.cjs'
       - 'tests/classic-hero-strategy*.cjs'
       - 'tests/classic-hero-evolution*.cjs'
       - 'tests/classic-hero-signature.test.cjs'
@@ -217,6 +218,7 @@ jobs:
           node tests/classic-hero-habits-browser.cjs
           node --test tests/classic-owner-pet-moment.test.cjs
           node tests/classic-owner-pet-moment-browser.cjs
+          node tests/classic-companion-contact-browser.cjs
           python3 -m http.server 8766 --bind 127.0.0.1 --directory arena >/tmp/final04-qa-server.log 2>&1 &
           finalqa_pid=$!
           trap 'kill "$finalqa_pid" 2>/dev/null || true' EXIT
