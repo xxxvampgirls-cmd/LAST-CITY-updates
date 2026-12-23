@@ -35,5 +35,25 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  console.log(JSON.stringify({start,results}));assert.ok(results.some(r=>r.fullBefore<-1),'did not reproduce actual body penetration');
  const failed=results.filter(r=>r.fullGap<-1.2);assert.deepEqual(failed,[],'body still penetrates terrain');
  for(let id=0;id<10;id++){const frames=results.filter(r=>r.id===id);assert.ok(frames[0].opacity>.95&&frames.at(-1).opacity<.25,'dissolve missing');}
+ // Extend the existing 3D death test in the same match, not a second browser job.
+ for(const [name,rootName] of [['Энергоголем','jungle-energygolem'],['Рудный жук','jungle-juk']]){
+ const corpse=await page.evaluate(({name,rootName})=>{
+  const c=camps.find(z=>isFinite(z.x)&&z.name===name&&z.owner===0);
+  if(!c)throw Error(name+' camp absent');c.hp=c.max;
+  Object.assign(player,nearestFree({x:c.x+45,y:c.y},heroRadius(player)),{hp:player.max,spawnEnd:0});
+  cameraFree=true;cameraFocus={x:c.x,y:c.y};cam.x=c.x;cam.y=c.y;cameraGoal=1;cameraZoom=1;renderClock=time;draw();
+  const B=BABYLON,scene=B.EngineStore.Instances.flatMap(e=>e.scenes).find(s=>s.getTransformNodeByName('custom-hero-1'));
+  const n=scene.transformNodes.find(n=>n.name===rootName&&Math.hypot(n.position.x-c.x,n.position.z-c.y)<3&&n.isEnabled());
+  if(!n)throw Error(name+' model absent');
+  const inspect=()=>{let min=Infinity,alpha=0;for(const m of n.getChildMeshes()){if(!m.skeleton||!m.isEnabled()||!m.getTotalVertices())continue;const p=m.getPositionData(true,true),mat=m.computeWorldMatrix(true),v=new B.Vector3;for(let i=0;i<p.length;i+=3){B.Vector3.TransformCoordinatesFromFloatsToRef(p[i],p[i+1],p[i+2],mat,v);min=Math.min(min,v.y-modernRenderer.height(v.x,v.z));}alpha=Math.max(alpha,m.visibility);}return{min,alpha,enabled:n.isEnabled()};};
+  const before=inspect(),t=time;hit(player,c,c.hp+150);renderClock=time;draw();const dead=c.hp===0,delay=c.resp-t,frames=[];
+  for(const age of [.1,.6,.9,1.2,1.5,1.8,2,2.3]){time=t+age;renderClock=time;draw();scene.render();frames.push({age,...inspect()});}
+  const hidden=!n.isEnabled();time=c.resp-.02;deathAuditStep(.04);renderClock=time;draw();
+  return {before,dead,delay,frames,hidden,respawn:c.hp>0&&n.isEnabled()};
+ },{name,rootName});
+ console.log(name+' death',JSON.stringify(corpse));assert.ok(corpse.dead&&Math.abs(corpse.delay-24)<1e-6&&corpse.hidden&&corpse.respawn,name+' life cycle changed');
+ assert.ok(corpse.frames.filter(f=>f.enabled).every(f=>Number.isFinite(f.min)&&f.min>=-.65),name+' penetrates terrain: '+JSON.stringify(corpse.frames));
+ }
  assert.deepEqual(errors,[]);console.log('PASS all ten hero corpses grounded including Final04 MAYK, fade and original 7-second respawn.');
 }finally{await browser.close();await new Promise(r=>server.close(r))}})().catch(e=>{console.error(e);server.close();process.exitCode=1});
+
