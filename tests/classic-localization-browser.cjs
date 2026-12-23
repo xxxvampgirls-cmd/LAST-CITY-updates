@@ -3,7 +3,7 @@ const root=path.resolve(__dirname,'../arena'),mime={'.html':'text/html;charset=u
 const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http://localhost').pathname;const f=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);return res.end()}if(pathname==='/Cute-Pets-Wildlife-FREE-Sample-CC0.zip'&&req.headers.range==='bytes=538940-1046155'){res.writeHead(206,{'content-type':'application/zip','content-range':'bytes 538940-1046155/'+fs.statSync(f).size,'content-length':507216});fs.createReadStream(f,{start:538940,end:1046155}).pipe(res);return}res.setHeader('content-type',mime[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(res)});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});try{
  const origin='http://127.0.0.1:'+server.address().port,untranslated=[];
- for(const [width,height] of [[390,720],[844,390]]){
+ for(const [width,height] of [[320,568],[390,720],[844,390]]){
   const p=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,ignoreHTTPSErrors:true}),errors=[];
   p.on('pageerror',e=>errors.push(e.message));
   await p.addInitScript(()=>{Element.prototype.requestFullscreen=async()=>{};localStorage.setItem('last-city-profile-v03',JSON.stringify({hero:1,map:0,tutorial:'complete'}));
@@ -15,6 +15,7 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
   await p.locator('#skipIntro').click({timeout:2000}).catch(()=>{});
   await p.locator('[data-classic-language=en]').click();
   await p.waitForFunction(()=>document.documentElement.lang==='en'&&document.querySelector('#lobby [data-action=play]')?.textContent.includes('BATTLE'));
+  const playBounds=await p.locator('#lobby [data-action=play]:visible').first().boundingBox();assert.ok(playBounds&&playBounds.x>=0&&playBounds.y>=0&&playBounds.x+playBounds.width<=width+1&&playBounds.y+playBounds.height<=height+1,'Play must fit viewport: '+JSON.stringify(playBounds));
   await p.screenshot({path:'classic-en-lobby-'+width+'.jpg'});
   console.log('EN lobby visible Cyrillic:',JSON.stringify((await p.locator('#lobby').innerText()).split('\n').filter(x=>/[А-Яа-яЁё]/u.test(x))));
   await p.reload({waitUntil:'domcontentloaded'});

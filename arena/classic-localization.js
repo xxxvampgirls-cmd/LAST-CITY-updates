@@ -879,7 +879,7 @@ Classic DEV: тест существ	Classic DEV: creature testing
   [/^Подготовка объектов (.+)$/,m=>'Preparing objects '+m[1]],
   [/^Ранг (.+)$/,m=>'Rank '+m[1]],
   [/^Дружба (.+)$/,m=>'Friendship '+m[1]],
-  [/^До следующего ранга (.+)$/,m=>'Next rank in '+m[1]],
+  [/^До следующего ранга (.+)$/,(m,t)=>'Next rank in '+t(m[1])],
   [/^Запланировано: (.+?)\. Золото не потрачено\.$/,(m,t)=>'Planned: '+t(m[1])+'. No gold spent.'],
   [/^Испытание (.+): захвати Лорда за 5 минут\.$/,m=>'Challenge '+m[1]+': capture the Lord in five minutes.'],
   [/^(.+) · рекомендуемая позиция (.+)$/,(m,t)=>t(m[1])+' · recommended position '+t(m[2])],
@@ -908,7 +908,7 @@ Classic DEV: тест существ	Classic DEV: creature testing
   [/^(\d+) у соперника$/,m=>m[1]+' enemy'],
   [/^мы (\d+)$/,m=>'ours '+m[1]],
   [/^соперник (\d+)$/,m=>'enemy '+m[1]],
-  [/^([^/]+) \/ ([^/]+)$/,(m,t)=>t(m[1])+' / '+t(m[2])]
+  [/^([^/·]+) \/ ([^/·]+)$/,(m,t)=>t(m[1])+' / '+t(m[2])]
  ];
  function create(storage,initial){
   function valid(v){return v==='en'||v==='ru'}
