@@ -47,6 +47,7 @@ on:
       - 'tests/classic-shop-tray-browser.cjs'
       - 'tests/classic-hero-strategy*.cjs'
       - 'tests/classic-hero-evolution*.cjs'
+      - 'tests/classic-ninja-*-browser.cjs'
       - 'tests/classic-experiment-defaults.cjs'
       - 'tests/classic-kitsune-grip-browser.cjs'
       - 'tests/classic-companion-rig*'
@@ -193,6 +194,8 @@ jobs:
         run: |
           node --test tests/classic-final04-assets.test.mjs tests/classic-final04-mayk.test.mjs
           node tests/classic-final04-browser.cjs
+          node tests/classic-ninja-grip-browser.cjs
+          node tests/classic-ninja-motion-browser.cjs
           python3 -m http.server 8766 --bind 127.0.0.1 --directory arena >/tmp/final04-qa-server.log 2>&1 &
           finalqa_pid=$!
           trap 'kill "$finalqa_pid" 2>/dev/null || true' EXIT
