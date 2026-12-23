@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 175.6 · Боевые контакты и FAST AUTO QA (#162) · Cloudflare Pages
 
-**Обновлено:** 23.12.2026, 07:44 (Израиль)
+**Обновлено:** 23.12.2026, 08:11 (Израиль)
 
 **Очередь:** 78,9% закрытых пунктов · 45 готово / 7 в работе / 5 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** FINAL04 / RU-EN · Следующий этап очереди Точные боевые и QA проверки пройдены. Финальная интеграция Final04 и подготовка двуязычного интерфейса.
+**Сейчас:** FINAL04-INTEGRATION · Изолированный тестовый кандидат Модели лесных монстров в PR #163; подготовлены совместимые файлы и маппинг MAYK; CI/3D ещё впереди.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -67,10 +67,10 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SAKURA-BRAND-TYPOGRAPHY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L170) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L172) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L173) — ожидает
-- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L179) — в работе · 49/49 контрольных сумм, 8 GLB и два ZIP проверены. Подготовлен совместимый банк MAYK 64 клипа; визуальная интеграция остаётся.
+- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L179) — в работе · PR #163: 8 GLB в тестовом режиме, 3/3 unit, CI. MAYK отдельно: сохранены точные материалы и геометрия, веса донора, 2/2 unit; 3D и приёмка предстоят.
 - Срочное рекламное видео · Patreon · [OFFICIAL GAMEPLAY TEASER 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L183) — готово · Проверено и выполнено.
 - Срочное рекламное видео · Patreon · [DAY & NIGHT SHOWCASE 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L185) — готово · Проверено и выполнено.
-- LAST CITY Classic · RU/EN — полная локализация · [CLASSIC-LOCALIZATION-RU-EN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L189) — в работе · Найдены 79 статических русских строк и 527 кандидатов JS-литералов основного файла; идёт инвентаризация runtime-модулей. Не опубликовано.
+- LAST CITY Classic · RU/EN — полная локализация · [CLASSIC-LOCALIZATION-RU-EN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L189) — в работе · 79/79 статических надписей, сохранение локали и 4/4 unit; динамический перевод и интерфейс ещё впереди.
 
 ## История обновлений
 
@@ -116,6 +116,7 @@
 
 ## Проверки
 
+- Final04: фактический старый ZIP против LOD0/LOD1, 3/3 теста загрузки/Revive; MAYK обе модели точные по исходной геометрии и материалам, 2/2 unit. 3D ещё не проверен.
 - Classic 175.6: CI 6/6, опубликованный HTML точный; реальные контактные сценарии и FAST AUTO QA 365,02 с за 12,526 с, нарушения не выявлены.
 - Classic 175.5: визуально одобрена, CI 6/6; десять опубликованных файлов совпали с кандидатом.
 - FAST AUTO QA Night Hunt: 8/8 unit с точным модулем #160, 7/7 и 1 условный skip без него. Браузерное подтверждение нового runner ещё впереди; ранее проверенные матчи не повторялись.
