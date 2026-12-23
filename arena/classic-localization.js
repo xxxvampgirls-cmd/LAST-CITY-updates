@@ -771,7 +771,44 @@ Classic DEV: тест существ	Classic DEV: creature testing
 перехват	intercept
 Длинные тени · следующий матч	Long shadows · next match
 Разрушено башен:	Towers destroyed:
-Захваты Лорда:	Lord captures:`;
+Захваты Лорда:	Lord captures:
+КЛАН РАССВЕТА	DAWN CLAN
+КЛАН ТЕНИ	SHADOW CLAN
+Не влияет на боевые характеристики.	Does not affect combat stats.
+только косметика	cosmetic only
+Прокачать	Upgrade
+Развить	Level up
+Инкубация	Incubation
+3D-модель	3D model
+Раскрыть талисман	Reveal talisman
+Личная коллекция	Personal collection
+Верный и настороженный. Держится рядом с героем.	Loyal and alert. Stays close to the hero.
+Главное меню	Main menu
+Сложность ботов	Bot difficulty
+Опыт до нового уровня	XP to next level
+Мини-карта. Перетащите для обзора. Ввод открывает всю карту.	Minimap. Drag to look around. Enter opens the full map.
+Перетащите для обзора	Drag to look around
+Счёт матча	Match score
+Расширенная арена: просторные фланги и отдельные площадки штабов.  18 башен	Expanded arena: spacious flanks and separate base platforms. 18 towers
+12 лагерей	12 camps
+2 общие цели.	2 shared objectives.
+Опыт дружбы	Friendship XP
+Плазменная катана ◇	Plasma Katana ◇
+Лес. Каждый матч начинается на равных.	Jungle. Every match starts on equal terms.
+Лисёнок	Fox cub
+Котёнок	Kitten
+Панда	Panda
+Белый медвежонок	Polar bear cub
+Лесной зверёк	Woodland companion
+Сурикат	Meerkat
+Белая тигрица	White tigress
+Енот	Raccoon
+Карта и текстуры	Map and textures
+Модели и кадры анимации	Models and animation frames
+Подготовка скелетов героев	Preparing hero skeletons
+Компиляция материалов и шейдеров	Compiling materials and shaders
+призови	summon
+Контрпредметы	Counter-items`;
  const dictionary=Object.freeze(Object.fromEntries(pairs.split('\n').map(row=>row.split('\t'))));
  const patterns=[
   [/^Золото матча: (\d+) ◈$/,m=>'Match gold: '+m[1]+' ◈'],
@@ -779,6 +816,40 @@ Classic DEV: тест существ	Classic DEV: creature testing
   [/^⌂ (\d+) с$/,m=>'⌂ '+m[1]+'s'],
   [/^КОМБО (\d+\/\d+)( · ФИНАЛЬНЫЙ УДАР)?$/,m=>'COMBO '+m[1]+(m[2]?' · FINISHER':'')],
   [/^Мост (\d+)$/,m=>'Bridge '+m[1]],
+
+  [/^Спутник: (.+)$/,(m,t)=>'Companion: '+t(m[1])],
+  [/^Спутник для (.+)$/,(m,t)=>'Companion for '+t(m[1])],
+  [/^Выбор для (.+)$/,(m,t)=>'Selection for '+t(m[1])],
+  [/^3D-модель: (.+)$/,(m,t)=>'3D model: '+t(m[1])],
+  [/^3D: (.+)$/,(m,t)=>'3D: '+t(m[1])],
+  [/^Сменить спутника: (.+)$/,(m,t)=>'Change companion: '+t(m[1])],
+  [/^Медалей (\d+)$/,m=>m[1]+' medals'],
+  [/^Матчей (\d+)$/,m=>m[1]+' matches'],
+  [/^Побед (\d+)$/,m=>m[1]+' wins'],
+  [/^(\d+) персонажей$/,m=>m[1]+' characters'],
+  [/^развитие (\d+\/\d+)$/,m=>'progression '+m[1]],
+  [/^Атака (\d+)$/,m=>'Attack '+m[1]],
+  [/^Дальность (\d+)\. Уровень коллекции меняет внешний вид, не силу в 5×5\.$/,m=>'Range '+m[1]+'. Collection level changes appearance, not 5v5 strength.'],
+  [/^(\d+) XP до следующего уровня$/,m=>m[1]+' XP to next level'],
+  [/^·\s*(.+)$/,(m,t)=>'· '+t(m[1])],
+  [/^Открой яйцо выбранного героя: (.+?)\. Если он уже открыт, получишь (\d+) монет\.$/,(m,t)=>'Open an egg for the selected hero: '+t(m[1])+'. If already unlocked, you receive '+m[2]+' coins.'],
+  [/^Испытание (\d+)$/,m=>'Challenge '+m[1]],
+  [/^Выбранная карта: (.+)$/,(m,t)=>'Selected map: '+t(m[1])],
+  [/^Роль (.+)$/,(m,t)=>'Role: '+t(m[1])],
+  [/^(\d+\s*\/\s*\d+) сегодня$/,m=>m[1]+' today'],
+  [/^Открыто: (\d+) из (\d+) испытаний\. Проверь себя в охоте на Лорда\.$/,m=>'Unlocked: '+m[1]+' of '+m[2]+' challenges. Test yourself in the Lord hunt.'],
+  [/^\+(\d+) атаки$/,m=>'+'+m[1]+' attack'],
+  [/^\+(\d+) здоровья$/,m=>'+'+m[1]+' health'],
+  [/^золото (\d+)$/,m=>'gold '+m[1]],
+  [/^командный счёт (\d+\s*:\s*\d+)$/,m=>'team score '+m[1]],
+  [/^Награда: (\d+) ◈$/,m=>'Reward: '+m[1]+' ◈'],
+  [/^Монеты: (\d+)$/,m=>'Coins: '+m[1]],
+  [/^Яйца: (\d+)$/,m=>'Eggs: '+m[1]],
+  [/^Победы: (\d+)$/,m=>'Wins: '+m[1]],
+  [/^(\d+) побед \/ (\d+) пораж\. \/ (\d+) ничьих$/,m=>m[1]+' wins / '+m[2]+' defeats / '+m[3]+' draws'],
+  [/^(.+?) — (Обычный|Редкий|Легендарный) печать: (\d+)$/,(m,t)=>t(m[1])+' — '+({Обычный:'Common',Редкий:'Rare',Легендарный:'Legendary'}[m[2]])+' seal: '+m[3]],
+  [/^(.+?) — (Лисёнок|Котёнок|Панда|Белый медвежонок|Лесной зверёк|Сурикат|Белая тигрица|Енот)$/,(m,t)=>t(m[1])+' — '+t(m[2])],
+
   [/^Цель: (.+)$/,(m,t)=>'Target: '+t(m[1])],
   [/^Куплено: (.+?)( · \d+\/6)?$/,(m,t)=>'Purchased: '+t(m[1])+(m[2]||'')],
   [/^Приказ: (.+)$/,(m,t)=>'Command: '+t(m[1])],
@@ -836,7 +907,8 @@ Classic DEV: тест существ	Classic DEV: creature testing
   [/^(\d+) у нас$/,m=>m[1]+' ours'],
   [/^(\d+) у соперника$/,m=>m[1]+' enemy'],
   [/^мы (\d+)$/,m=>'ours '+m[1]],
-  [/^соперник (\d+)$/,m=>'enemy '+m[1]]
+  [/^соперник (\d+)$/,m=>'enemy '+m[1]],
+  [/^([^/]+) \/ ([^/]+)$/,(m,t)=>t(m[1])+' / '+t(m[2])]
  ];
  function create(storage,initial){
   function valid(v){return v==='en'||v==='ru'}
