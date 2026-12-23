@@ -33,6 +33,8 @@ on:
       - 'tests/classic-bot-pet-support*'
       - 'tests/classic-pet-emotions*'
       - 'tests/classic-night-hunt*'
+      - 'tests/classic-final04-*'
+      - 'arena/classic-final04/**'
       - 'tests/classic-fast-auto-qa*'
       - 'scripts/classic-fast-auto-qa.cjs'
       - 'tests/classic-fox-audio*'
@@ -169,6 +171,17 @@ jobs:
           node tests/classic-pet-loot-browser.cjs
           node tests/classic-companion-social-browser.cjs
           node tests/classic-selectable-pets-browser.cjs --touch
+      - name: Final04 Sakura model preview
+        if: matrix.suite == 'behavior'
+        run: |
+          node --test tests/classic-final04-assets.test.mjs
+          node tests/classic-final04-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.suite == 'behavior'
+        with:
+          name: final04-sakura-preview
+          path: 'final04-*.jpg'
+          if-no-files-found: ignore
       - name: Foreground frame timing
         if: matrix.suite == 'frame-pacing'
         run: |
