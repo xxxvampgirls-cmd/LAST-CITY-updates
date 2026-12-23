@@ -148,6 +148,8 @@ jobs:
           node tests/classic-smart-replay-browser.cjs
           node --test tests/classic-mastery.test.cjs
           node tests/classic-mastery-browser.cjs
+          node --test tests/classic-weekly-mastery.test.cjs
+          node tests/classic-weekly-mastery-browser.cjs
           node --test tests/classic-pet-bond.test.cjs
           node tests/classic-pet-bond-browser.cjs
           node --test tests/classic-pet-bond-roster.test.cjs
