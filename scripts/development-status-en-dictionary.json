@@ -206,5 +206,9 @@
   "Проверка поз и окружения": "Pose and environment audit",
   "Пакетная проверка восьми питомцев и коррекция опоры трёх опубликованы. Далее адресная проверка движений героев и объектов.": "Batch audit of eight companions and contact correction for three released. Next: targeted hero and environment motion audit.",
   "Classic 177.9 (#185): пакетный аудит восьми моделей и естественная опора лап трёх питомцев.": "Classic 177.9 (#185): batch audit of eight models and improved paw contact for three companions.",
-  "Classic 177.9: CI 6/6, 94 клипа, 1222 выборки Blender, 216 контрольных WebGL-поз.": "Classic 177.9: CI 6/6, 94 clips, 1222 Blender samples, 216 controlled WebGL poses."
+  "Classic 177.9: CI 6/6, 94 клипа, 1222 выборки Blender, 216 контрольных WebGL-поз.": "Classic 177.9: CI 6/6, 94 clips, 1222 Blender samples, 216 controlled WebGL poses.",
+  "Движения ночных волков · Cloudflare Pages": "Night wolf motion · Cloudflare Pages",
+  "Опора ночных волков исправлена, проверены шесть состояний. Продолжается аудит движений и окружения Сада сакуры.": "Night wolf contact corrected across six states. Sakura Garden motion and environment audit continues.",
+  "Classic 178.0 (#186): естественная опора ночных волков, прыжок и гибель.": "Classic 178.0 (#186): natural night wolf contact, leap and death.",
+  "Classic 178.0: CI 6/6, 288 контрольных WebGL-поз, 113 нарушений опоры → 0.": "Classic 178.0: CI 6/6, 288 controlled WebGL poses, 113 contact violations → 0."
 }
