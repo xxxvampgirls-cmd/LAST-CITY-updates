@@ -8,7 +8,8 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
  'use strict';
  const KEY='classic.language.v1',CYR=/[А-Яа-яЁё]/;
- const pairs=`Развитие ульты	Ultimate evolution
+ const pairs=`СИНЕРГИЯ	SYNERGY
+Развитие ульты	Ultimate evolution
 Частая	Frequent
 Мощная	Powerful
 Один выбор до конца матча, бесплатно.	One free choice until the match ends.
