@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T15:10:14Z",
+  "updatedAt": "2026-12-23T15:37:00Z",
   "release": {
-    "version": "176.6",
-    "label": "Mayk animation · Cloudflare Pages",
-    "commit": "665a022f7f94da95d825948f9ee8713de419ba67"
+    "version": "176.7",
+    "label": "Team synergy · Cloudflare Pages",
+    "commit": "654b5edad48680cef1e7d6511c6b5bb0b685337c"
   },
   "current": {
-    "title": "COMBO SYSTEM",
-    "stage": "Team combinations of heroes and companions",
-    "progress": "Mayk released. Team combos use the existing damage pipeline and are being tested in 5v5."
+    "title": "HERO PERSONALITY",
+    "stage": "Fixing hero foot sliding during attacks",
+    "progress": "Synergy released. Eight heroes have a tested foot-contact fix; CI is next."
   },
   "estimate": null,
   "tasks": [
@@ -449,6 +449,7 @@
     }
   ],
   "history": [
+    "Classic 176.7 (#173): ultimate and level-seven pet attack synergy.",
     "Classic 176.6 (#172): Mayk moving attacks, two-handed grip and scarf inertia.",
     "Classic 176.5 (#171): three ultimate specializations at level 5, one choice per match.",
     "Classic 176.4 (#170): recall and shop in first tutorial match.",
@@ -459,10 +460,10 @@
     "FIRST EXPERIENCE: separate free Classic demo published and verified.",
     "Classic 175.9 (#165): RU/EN selection in the main menu, visible interface and combat, language preference saved.",
     "Classic 175.8 (#164): heroes stay above ground when defeated and dissolve smoothly; existing timers preserved.",
-    "Classic 175.7 (#163): Final04 Sakura Garden models, animations and effects, mobile LODs, preserved native models.",
-    "Classic 175.6 (#162): energy block, impact audio and pet effect; FAST AUTO QA with night packs."
+    "Classic 175.7 (#163): Final04 Sakura Garden models, animations and effects, mobile LODs, preserved native models."
   ],
   "tests": [
+    "Classic 176.7: CI 6/6, 5/5 unit, four full 5v5 matches, 52 synergies, three exact public files.",
     "Classic 176.6: CI 6/6, 2/2 unit, actual 3D poses and movement; three exact public files.",
     "Classic 176.5: CI 6/6, 90 scenarios, three RU/EN mobile sizes, four full 5v5 matches without detected violations; winner changed in one case.",
     "Classic 176.4: CI 6/6, 4/4 unit, RU/EN first match, Recall cancellation and completion, two exact public files.",
@@ -476,8 +477,7 @@
     "Classic demo: 220/220 published files matched; security headers applied; mobile 5×5 match had no errors, 404s or external requests.",
     "Classic 175.9: full CI 6/6, 11/11 unit tests, four published files matched.",
     "Classic demo: full 5×5 match 15:13, ten 3D rigs, bridge, mobile viewport 844×390 and touch actions verified.",
-    "Classic 175.8: CI 6/6 and three published files matched; 40 poses across ten 3D rigs, including Final04.",
-    "RU/EN: targeted browser CI passed at 320×568, 390×720 and 844×390; seven menus, status, actual combat labels, shop and victory without visible untranslated text."
+    "Classic 175.8: CI 6/6 and three published files matched; 40 poses across ten 3D rigs, including Final04."
   ],
   "blockers": [
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
@@ -486,7 +486,7 @@
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "8a9e33be1dd38b6950e2fd41c448215b64a17ad3",
-    "progressBlob": "938d5bb621d0dba424523268761fd32bf798ff44"
+    "queueBlob": "3024d3ff0ccd0cf3b1721fc9bd532bac94ec1a6c",
+    "progressBlob": "526c116587343e52ba1b2f7959a868b5156c1dfa"
   }
 }

@@ -139,5 +139,10 @@
   "Командные связки героев и питомцев": "Team combinations of heroes and companions",
   "Майк опубликован. Командные связки реализуются на существующем уроне и проверяются в 5×5.": "Mayk released. Team combos use the existing damage pipeline and are being tested in 5v5.",
   "Classic 176.6 (#172): шаги Майка при атаке, двуручный хват и инерция лент.": "Classic 176.6 (#172): Mayk moving attacks, two-handed grip and scarf inertia.",
-  "Classic 176.6: CI 6/6, 2/2 unit, реальные 3D-позы и движение; три точных публичных файла.": "Classic 176.6: CI 6/6, 2/2 unit, actual 3D poses and movement; three exact public files."
+  "Classic 176.6: CI 6/6, 2/2 unit, реальные 3D-позы и движение; три точных публичных файла.": "Classic 176.6: CI 6/6, 2/2 unit, actual 3D poses and movement; three exact public files.",
+  "Командная синергия · Cloudflare Pages": "Team synergy · Cloudflare Pages",
+  "Устранение скольжения героев при атаке": "Fixing hero foot sliding during attacks",
+  "Синергия опубликована. В тестовой сцене восемь героев получили исправление ног; следующая проверка CI.": "Synergy released. Eight heroes have a tested foot-contact fix; CI is next.",
+  "Classic 176.7 (#173): синергия ультимейтов и атакующих питомцев 7 уровня.": "Classic 176.7 (#173): ultimate and level-seven pet attack synergy.",
+  "Classic 176.7: CI 6/6, 5/5 unit, четыре полных матча 5×5, 52 синергии, три точных публичных файла.": "Classic 176.7: CI 6/6, 5/5 unit, four full 5v5 matches, 52 synergies, three exact public files."
 }
