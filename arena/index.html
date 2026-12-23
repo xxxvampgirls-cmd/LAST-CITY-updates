@@ -644,7 +644,7 @@ body.inmatch .skills #petBattleUltimate:before,body.inmatch .skills #petBattleUl
 <script src="classic-mastery.js?v=1"></script><script src="classic-pet-bond.js?v=roster1"></script><script src="classic-pet-collection.js?v=1"></script><script src="classic-pet-emotions.js?v=1"></script><script type="module" src="classic-hero-death.mjs?v=1"></script><script src="classic-night-hunt.js?v=1"></script><script src="classic-night-hunt-audio.js?v=1"></script><script src="classic-premium-mixer.js?v=1"></script><script src="classic-recorded-contacts.js?v=1"></script><script src="classic-frontline-audio.js?v=1"></script><script src="classic-minion-readability.js?v=2"></script><script src="classic-ranged-audio.js?v=1"></script><script src="classic-ultimate-audio.js?v=1"></script><script src="classic-economy-audio.js?v=1"></script><script src="classic-neutral-foley.js?v=1"></script><script src="classic-footsteps.js?v=1"></script><script src="classic-quiet-audio.js?v=nature1769"></script><script src="classic-fox-audio.js?v=smile1"></script><script src="classic-companion-species.js?v=roster8"></script><link rel="stylesheet" href="classic-companion-cards.css?v=picker1"><script src="classic-fox-pose.js?v=raccoon1"></script><script src="classic-pet-loot.js?v=fetch2"></script><script src="classic-camp-boons.js?v=1"></script><script src="classic-bot-siege-defense.js?v=tactical2"></script><script src="classic-companion-social.js?v=raccoon1"></script><script src="classic-fox-party.js?v=bot-support1"></script><link rel="stylesheet" href="classic-character-dev.css?v=living1"><script src="classic-character-dev.js?v=living1"></script><script src="classic-hero-drive.js?v=cast1"></script><script src="concept-art.js"></script><script src="apk-minion.js"></script><script src="mesh-loader.js?v=172"></script><script defer src="https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js"></script><script defer src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js"></script><script src="classic-cyberwolf.js?v=1"></script><script src="classic-scarab.js?v=1"></script><script src="classic-mechanical-lord.js?v=clock1"></script><script src="classic-plasma-beast.js?v=1"></script><script src="classic-hunter-drone.js?v=1"></script><link rel="stylesheet" href="classic-monster-dev.css?v=1"><script src="classic-monster-dev.js?v=1"></script><script src="classic-living-respawn.js?v=locale1"></script><script src="classic-tutorial.js?v=3"></script><script src="classic-monster-spawn-audio.js?v=mix1-1"></script><script type="module" src="babylon-engine.mjs?v=habits1770"></script><script type="module" src="visual-engine.mjs?v=23"></script><script>
 'use strict';
 const $=id=>document.getElementById(id),C=$('game'),g=C.getContext('2d'),colors=['#55cbfa','#ff6667'];let CW=1280,CH=720,uiSafe={left:0,right:0,top:0,bottom:0},menuOpen=false,exitOpen=false,rotateBlocked=false,portraitAllowed=false;
-const CLASSIC_RELEASE='177.0';
+const CLASSIC_RELEASE='177.1';
 document.title='LAST CITY Classic '+CLASSIC_RELEASE+' — Sakura Citadel';for(const label of document.querySelectorAll('[data-classic-version]'))label.textContent=CLASSIC_RELEASE;
 const MAPS=[
  {name:'Сад сакуры',size:3000,ground:'#9db482',road:'#f5eee0',edge:'#bbc1a1',rock:'#6e8075',leaf:'#477447',accent:'#e3a2bf',bend:0,camps:6,desc:'Расширенная арена: просторные фланги и отдельные площадки штабов.'},
@@ -3066,6 +3066,36 @@ async function startLobbyViewer(){
   const choreographyWeapon=previewHero===0?a.transformNodes.find(n=>n.name==='SakuraGlaiveMount'):null;
   const view=lobbyViewer.find(v=>v.scene===scene);if(view)view.dance=dance;
   let danceMix=0,wasDancing=false,danceTime=0;
+  // The same original hero and companion greet the player on a tap.
+  // Blend out optional dance, play one quiet reaction, then resume with music.
+  let greetingStart=-1,greeting=null;
+  const greetingSpecies=companionFor(previewHero).id;
+  const greetingLabel=()=>window.classicLocale?.language==='en'?'Tap to greet':'Коснись, чтобы поздороваться';
+  if(home&&!reduced&&window.ClassicBushLife?.lobbyGreeting){
+   canvas.tabIndex=0;canvas.setAttribute('role','button');canvas.setAttribute('aria-label',greetingLabel());canvas.title=greetingLabel();
+   let greetingPointer=null;
+   const greetDown=e=>{greetingPointer={id:e.pointerId,x:e.clientX,y:e.clientY};};
+   const greetCancel=()=>{greetingPointer=null;};
+   const greet=e=>{
+    if(e.type==='pointerup'){const p=greetingPointer;greetingPointer=null;if(!p||p.id!==e.pointerId||Math.hypot(e.clientX-p.x,e.clientY-p.y)>12)return;}
+    if(inMatch||scene.isDisposed||!canvas.isConnected||greetingStart>=0)return;
+    if(e.type==='keydown'&&!['Enter',' '].includes(e.key))return;
+    if(e.type==='keydown')e.preventDefault();
+    greetingStart=performance.now();
+   };
+   canvas.addEventListener('pointerdown',greetDown);canvas.addEventListener('pointercancel',greetCancel);canvas.addEventListener('pointerup',greet);canvas.addEventListener('keydown',greet);
+   const languageGreeting=()=>{canvas.setAttribute('aria-label',greetingLabel());canvas.title=greetingLabel()};
+   document.addEventListener('classiclanguagechange',languageGreeting);
+   scene.onDisposeObservable.addOnce(()=>{canvas.removeEventListener('pointerdown',greetDown);canvas.removeEventListener('pointercancel',greetCancel);canvas.removeEventListener('pointerup',greet);canvas.removeEventListener('keydown',greet);document.removeEventListener('classiclanguagechange',languageGreeting);});
+   if(previewHero===0){
+    const nodes=['Neck','Head'].map(n=>a.transformNodes.find(m=>m.name===n)||a.skeletons.flatMap(k=>k.bones).find(b=>b.name===n)?.getTransformNode()).filter(n=>n?.rotationQuaternion);
+    const saved=nodes.map(()=>new B.Quaternion()),delta=new B.Quaternion();let looking=false;
+    const before=scene.onBeforeRenderObservable.add(()=>{if(!greeting||danceMix>.08)return;const w=Math.sin(Math.PI*greeting.heroPhase)**2;for(let i=0;i<nodes.length;i++){saved[i].copyFrom(nodes[i].rotationQuaternion);B.Quaternion.RotationYawPitchRollToRef(.13*w,.18*w,.065*w,delta);nodes[i].rotationQuaternion.copyFrom(saved[i].multiply(delta));}looking=true;});
+    const after=scene.onAfterRenderObservable.add(()=>{if(looking){for(let i=0;i<nodes.length;i++)nodes[i].rotationQuaternion.copyFrom(saved[i]);looking=false;}});
+    scene.onDisposeObservable.addOnce(()=>{scene.onBeforeRenderObservable.remove(before);scene.onAfterRenderObservable.remove(after);});
+   }
+  }
+
   // No zoom: the complete model always remains inside its viewport. Detail supports horizontal drag.
   if(page==='heroes'){camera.attachControl(canvas,true);camera.inputs.removeByType('ArcRotateCameraMouseWheelInput');camera.panningSensibility=0;camera.lowerBetaLimit=camera.upperBetaLimit=1.39;camera.lowerRadiusLimit=camera.upperRadiusLimit=6;camera.pinchPrecision=1e6}
   await scene.whenReadyAsync();if(token!==lobbyGeneration||scene.isDisposed)return;
@@ -3076,7 +3106,9 @@ async function startLobbyViewer(){
    const dt=Math.min(.07,(now-last)/1000);last=now;
    const t=reduced?0:(now-renderInitial)/1000;
    const song=soundOn?quietAudio?.menuTime():null;
-   const active=!!(dance?.tracks&&lobbyDanceEnabled()&&Number.isFinite(song)&&song>=danceAPI.OFFSET);
+   greeting=greetingStart>=0?window.ClassicBushLife?.lobbyGreeting(greetingSpecies,(now-greetingStart)/1000):null;
+   if(!greeting&&greetingStart>=0)greetingStart=-1;
+   const active=!!(dance?.tracks&&lobbyDanceEnabled()&&Number.isFinite(song)&&song>=danceAPI.OFFSET&&!greeting);
    if(active&&!wasDancing){idle?.stop();dance.recapture();wasDancing=true}
    if(wasDancing){
     danceMix=Math.max(0,Math.min(1,danceMix+dt*(active?4:-4)));
@@ -3088,7 +3120,13 @@ async function startLobbyViewer(){
     key.intensity=(home?2.05:1.55)+danceMix*.21*hop;
     if(danceMix===0&&!active){idle?.start(true,.8);if(reduced)idle?.pause();wasDancing=false}
    }
-   if(fox){try{const portrait=matchMedia('(orientation:portrait)').matches,x=1.10,z=portrait?-.04:.32,lift=portrait&&mapPick===0?(innerHeight<640?.22:.12):0;fox.update({x,y:z,angle:Math.PI/2-.22,scale:.036,speed:0,state:t%18>15?'look':'sit',shelterLift:lift},t,()=>lift);if(foxShadow)foxShadow.position.set(x,lift-.008,z);if(foxCast)foxCast.position.set(x-.24,lift-.009,z+.21)}catch(e){console.warn('Lobby fox animation',e);fox.hide();fox=null;if(foxShadow)foxShadow.setEnabled(false);if(foxCast)foxCast.setEnabled(false)}}
+   if(home){
+    const pose=greeting&&danceMix<=.08?{mode:'habit',phase:greeting.heroPhase,weight:1}:null;
+    for(const rig of previewRigs){rig.personalityId=previewHero;rig.personality=pose;}
+    root.rotation.y=pose?.phase?Math.sin(Math.PI*pose.phase)*.13:0;
+    if(view)view.greeting=greeting?{phase:greeting.heroPhase,clip:fox?.action||null}:null;
+   }
+   if(fox){try{const portrait=matchMedia('(orientation:portrait)').matches,x=1.10,z=portrait?-.04:.32,lift=portrait&&mapPick===0?(innerHeight<640?.22:.12):0;fox.update({x,y:z,angle:Math.PI/2-.22,scale:.036,speed:0,state:t%18>15?'look':'sit',testClip:greeting?.clip||null,shelterLift:lift},t,()=>lift);if(foxShadow)foxShadow.position.set(x,lift-.008,z);if(foxCast)foxCast.position.set(x-.24,lift-.009,z+.21)}catch(e){console.warn('Lobby fox animation',e);fox.hide();fox=null;if(foxShadow)foxShadow.setEnabled(false);if(foxCast)foxCast.setEnabled(false)}}
    scene.render()
   });
  }catch(e){if(token===lobbyGeneration)console.warn('Full-body preview: using matching model render',e);if(scene&&!scene.isDisposed)scene.dispose();if(engine){engine.dispose();lobbyViewer=lobbyViewer.filter(v=>v.engine!==engine)}}
@@ -4064,4 +4102,4 @@ function loop(now){
 if(new URLSearchParams(location.search).get('roninperf')==='1'){let panel=document.createElement('pre');panel.style.cssText='position:fixed;top:12%;left:8px;z-index:9999;background:#101923dd;color:#fff;padding:8px;font:11px monospace;pointer-events:none;max-width:55vw;white-space:pre-wrap';document.body.append(panel);setInterval(()=>{panel.hidden=!inMatch;if(!inMatch)return;let q=modernRenderer?.info()||{};panel.textContent=['RONIN v111 | '+(q.roninAction||'GLB loading / fallback'),'FPS '+(q.fps??'—')+' | GPU '+(q.gpuMs??'—')+' ms','CPU '+(q.cpu??'—')+' ms | frame '+(q.frameMs??'—')+' ms','Action | avg FPS | worst ms',...Object.entries(q.roninMetrics||{}).map(([k,m])=>k+' | '+Math.round(1000*m.n/m.ms)+' | '+m.max.toFixed(1))].join('\n')},400)}
 // Local diagnostic API for playtest and automated tests.
 window.LAST_CITY_TEST={version:CLASSIC_RELEASE,reset,validate,update,state:()=>({map:M.name,world:S,towers:towers.map(t=>({...t})),camps:camps.map(t=>({...t})),heroes:heroes.map(h=>({...h})),bosses:bosses.map(b=>({...b})),time,recall:player&&recallEngine.progress(player,time),kickoff:kickoffActive()?{elapsed:kickoff.elapsed,remaining:ClassicKickoff.seconds-kickoff.elapsed}:null,valid,rocks:rocks.length,bush:bush.length,minions:minions.length,score}),route:(a,b)=>findRoute(a,b),free, direct, view:setView,performance:()=>({backend:modernBackend,babylonFailed,assetLoading,preparedSerial,navSearches,navExpanded,simMs,webgpuFailed,stats:modernRenderer?.info()||null})};
-</script><script src="classic-pet-battle-progression.js?v=night-hunt1"></script><script src="classic-team-combo.js?v=1"></script><script src="classic-bush-life.js?v=owner1770"></script><script src="classic-fox.js?v=night-hunt1"></script><script src="classic-combat.js?v=recall1"></script><script src="classic-match-recap.js?v=1"></script><script src="classic-hud.js?v=graphics-presets1"></script></body></html>
+</script><script src="classic-pet-battle-progression.js?v=night-hunt1"></script><script src="classic-team-combo.js?v=1"></script><script src="classic-bush-life.js?v=lobby1771"></script><script src="classic-fox.js?v=night-hunt1"></script><script src="classic-combat.js?v=recall1"></script><script src="classic-match-recap.js?v=1"></script><script src="classic-hud.js?v=graphics-presets1"></script></body></html>
