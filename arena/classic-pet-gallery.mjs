@@ -1,4 +1,5 @@
 /* One light, disposable Babylon scene for the equipped Classic companion. */
+import {createTalismanShowcase} from './classic-talisman-showcase.mjs?v=1783';
 const animals=new Set(['fox','cat','owl','panda','polar','smile','shustrik','tigritsa','polosatik']);
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
@@ -53,6 +54,9 @@ export async function mountPetGallery(preview,{species,enabled,signal}){
   if(!rig)throw new Error('Pet model not loaded');
   const pose={x:0,y:0,angle:0,scale:1,speed:0,state:'idle'};
   rig.update(pose,0);
+  const seal=createTalismanShowcase(B,scene,preview.dataset.seal,{size:9});
+  function updateSeal(t,reduced){if(!seal)return;const side=camera.getDirection(B.Axis.X);seal.update(side.x*10,15,side.z*10,t,reduced)}
+  updateSeal(0,true);
   mark('ready','3D-модель');
   engine.resize();scene.render();
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -78,7 +82,7 @@ export async function mountPetGallery(preview,{species,enabled,signal}){
     const oneShot=['jump','wave','shy','offer','greet','call'].includes(chosen);
     if(oneShot){const g=rig.clips.get(chosen),duration=chosen==='jump'&&species==='fox'?.95:Math.max(.35,(g.to-g.from)/(g.targetedAnimations[0]?.animation.framePerSecond||30));pose.testClip=(t-emoteAt)%(duration+1.4)<duration?chosen:'idle'}
     else pose.testClip=chosen||null;
-    rig.update(pose,t);
+    rig.update(pose,t);updateSeal(t,false);
     preview.dataset.activeClip=rig.action||'';
     scene.render();
    }catch{fallback();}

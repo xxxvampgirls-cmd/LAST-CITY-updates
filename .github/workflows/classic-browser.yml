@@ -36,6 +36,7 @@ on:
       - 'tests/classic-night-hunt*'
       - 'tests/classic-boss-contact-browser.cjs'
       - 'tests/classic-replay-video*'
+      - 'tests/classic-talisman-showcase*'
       - 'tests/classic-final04-*'
       - 'tests/classic-hero-death*'
       - 'tests/classic-localization*'
@@ -119,6 +120,11 @@ jobs:
         run: |
           node --test tests/classic-replay-video.test.cjs
           node tests/classic-replay-video-browser.cjs
+      - name: Earned companion cosmetic showcase
+        if: matrix.suite == 'minion-readability'
+        run: |
+          node --test tests/classic-talisman-showcase.test.mjs
+          node tests/classic-talisman-showcase-browser.cjs
       - name: Combat and economy audio
         if: matrix.suite == 'audio'
         run: |
