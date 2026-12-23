@@ -1,3 +1,4 @@
+import {makeCorpseContact} from './classic-hero-death.mjs?v=1';
 /* Quaternius CC0 skinned wolf, one asset container and a bounded cloned rig pool. */
 const CLIPS=['Attack','Death','Eating','Gallop','Gallop_Jump','Idle_HitReact_Left','Idle_HitReact_Right','Jump_ToIdle','Walk','Idle_2_HeadLow','Idle_2','Idle'];
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -61,6 +62,10 @@ export function createNightHuntView(B,scene,ground,shadow=()=>null){
   inst.animationGroups.forEach(g=>g.stop());root.setEnabled(false);
   const neckNodes=[...new Set(inst.animationGroups.flatMap(g=>g.targetedAnimations.map(a=>a.target)))].filter(n=>n.rotationQuaternion&&/(?:neck[123]|-head)$/i.test(n.name));
   const u={root,offset,fit:[max.x-min.x,max.y-min.y,max.z-min.z],groups:inst.animationGroups,skeletons:inst.skeletons,clips,meshes,tri,k,neckNodes,active:null,clip:null,serial:-1,phase:0,travel:w.travel||0,lastPose:-Infinity,visible:false,shadowed:false,blend:1,prior:[],yaw:null};
+  // Cache the existing bone-weighted surface probes (valid for Z-up fur).
+  // Unlike the humanoid sole sampler, this also follows a rolling body.
+  u.contact=makeCorpseContact(meshes.filter(m=>m.skeleton&&m.getTotalVertices()>100),root,ground);
+  u.lift=0;
   slots.set(w.id,u);return u
  }
  function hide(u){u.root.setEnabled(false);u.visible=false;u.active?.stop();u.active=null;u.clip=null;u.serial=-1;u.shadowed=false;const s=shadow();if(s)for(const m of u.meshes)s.removeShadowCaster(m,false);}
@@ -79,7 +84,7 @@ export function createNightHuntView(B,scene,ground,shadow=()=>null){
    let u=slots.get(w.id);
    try{u??=spawn(w)}catch(e){error=String(e);console.warn('Night Hunt clone:',e);continue}
    if(!u)continue;visible.add(w.id);u.root.setEnabled(true);u.visible=true;
-   u.root.position.set(w.x,ground(w.x,w.y),w.y);
+   const floor=ground(w.x,w.y);u.root.position.set(w.x,floor+u.lift,w.y);
    const yaw=Math.PI/2-(w.angle||0);u.yaw??=yaw;u.yaw+=Math.atan2(Math.sin(yaw-u.yaw),Math.cos(yaw-u.yaw))*(1-Math.exp(-Math.max(.014,dt)*16));u.root.rotation.y=u.yaw;
    if(!u.shadowed){const s=shadow();if(s&&scene.shadowsEnabled){for(const m of u.meshes)s.addShadowCaster(m,false);u.shadowed=true}}
    const age=Math.max(0,v.time-w.actionAt),travel=w.travel||0,delta=Math.max(0,Math.min(35,travel-u.travel));u.travel=travel;
@@ -103,6 +108,10 @@ export function createNightHuntView(B,scene,ground,shadow=()=>null){
    g.goToFrame(g.from+(g.to-g.from)*f);
    if(w.action==='Howl'&&w.hp>0){const weight=Math.sin(Math.PI*clamp(age/.72,0,1));for(const n of u.neckNodes){const rotation=B.Quaternion.RotationAxis(B.Axis.X,-.14*weight);n.rotationQuaternion.multiplyInPlace(rotation);}}
    if(u.blend<1){u.blend=Math.min(1,u.blend+Math.max(.016,dt)/.13);const m=u.blend*u.blend*(3-2*u.blend);for(const a of u.prior){B.Quaternion.SlerpToRef(a.r,a.n.rotationQuaternion,m,a.n.rotationQuaternion);B.Vector3.LerpToRef(a.p,a.n.position,m,a.n.position)}if(u.blend===1)u.prior=[];}
+   // The correction is sampled with the animation, including the far-distance
+   // 18Hz pose budget. Never lower an airborne pose or accumulate correction.
+   u.root.position.y=floor;u.contact(0);
+   u.lift=clamp(u.root.position.y-floor,0,3.5);u.root.position.y=floor+u.lift;
    const alpha=w.hp<=0?Math.max(0,1-Math.max(0,age-1.04)/.41):1;for(const m of u.meshes)m.visibility=alpha;
   }
   for(const [id,u] of slots)if(!visible.has(id)&&u.visible)hide(u);
