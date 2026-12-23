@@ -463,6 +463,16 @@ E — спутник	E — companion
 Боевой модуль	Combat module
 В ЛОББИ	TO LOBBY
 Валюта начислена.	Currency awarded.
+Неделя цитадели	Citadel week
+Обновление в понедельник 00:00 UTC	Resets Monday at 00:00 UTC
+Завершённые недели:	Completed weeks:
+Пять сражений	Five battles
+Три победы	Three victories
+Три разных героя	Three different heroes
+Два матча с захватом Лорда	Two matches with a Lord capture
+Неделя завершена	Weekly challenge completed
+Страж недели	Guardian of the Week
+Хранитель хроник	Keeper of the Chronicles
 Ветеран арены	Arena Veteran
 Возродить всех	Respawn all
 Возродить выбранного	Respawn selected
