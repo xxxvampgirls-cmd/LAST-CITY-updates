@@ -72,7 +72,7 @@
       else{g.connect(out);handleEnd(o,g);}
       stepSide^=1;o.start();
     }
-    function sync() {
+    function sync(force=false) {
       const s=get(),c=s.ctx;
       if(!s.on||!c) return;
       if(s.match!==inBattle && c.state==='running'){
@@ -82,6 +82,8 @@
       if(!menu&&!badMenu&&!s.match&&s.output?.('music')){
         menu=new Audio('./dance_free.mp3?v=menu1760');
         menu.loop=true;
+        menu.addEventListener('playing',()=>get().onMenuState?.());
+        menu.addEventListener('pause',()=>get().onMenuState?.());
         menu.addEventListener('error',()=>{badMenu=true;menu.pause();},{once:true});
         menuGain=c.createGain();menuGain.gain.value=0;
         c.createMediaElementSource(menu).connect(menuGain).connect(s.output('music'));
@@ -96,8 +98,8 @@
         a.linearRampToValueAtTime(goal,t+(s.match?2:.42));
         if(s.match)pauseMusic=setTimeout(()=>{if(get().match)menu.pause();},2050);
       }
-      if(!s.match&&menu.paused&&!menuPending){
-        menuPending=true; menu.play().catch(()=>{}).finally(()=>{menuPending=false;});
+      if(!s.match&&menu.paused&&(!menuPending||force)){
+        menuPending=true; menu.play().catch(()=>{}).finally(()=>{menuPending=false;get().onMenuState?.();});
       }
     }
     function stopAmbience() {
