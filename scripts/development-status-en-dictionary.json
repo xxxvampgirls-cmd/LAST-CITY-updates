@@ -134,5 +134,10 @@
   "Актуальный приоритет владельца: Ниндзя Майк; затем командные комбинации.": "Owner priority: Ninja Mayk, then team combos.",
   "176.5: три специализации ульты и платные ролевые сборки; командные комбинации остаются.": "176.5: three ultimate specializations and paid in-match role builds; team combos remain.",
   "Classic 176.5 (#171): три специализации ульты с 5 уровня, один выбор на матч.": "Classic 176.5 (#171): three ultimate specializations at level 5, one choice per match.",
-  "Classic 176.5: CI 6/6, 90 сценариев, 3 мобильных размера RU/EN, четыре полных 5×5 без выявленных нарушений; один случай изменил победителя.": "Classic 176.5: CI 6/6, 90 scenarios, three RU/EN mobile sizes, four full 5v5 matches without detected violations; winner changed in one case."
+  "Classic 176.5: CI 6/6, 90 сценариев, 3 мобильных размера RU/EN, четыре полных 5×5 без выявленных нарушений; один случай изменил победителя.": "Classic 176.5: CI 6/6, 90 scenarios, three RU/EN mobile sizes, four full 5v5 matches without detected violations; winner changed in one case.",
+  "Анимации Майка · Cloudflare Pages": "Mayk animation · Cloudflare Pages",
+  "Командные связки героев и питомцев": "Team combinations of heroes and companions",
+  "Майк опубликован. Командные связки реализуются на существующем уроне и проверяются в 5×5.": "Mayk released. Team combos use the existing damage pipeline and are being tested in 5v5.",
+  "Classic 176.6 (#172): шаги Майка при атаке, двуручный хват и инерция лент.": "Classic 176.6 (#172): Mayk moving attacks, two-handed grip and scarf inertia.",
+  "Classic 176.6: CI 6/6, 2/2 unit, реальные 3D-позы и движение; три точных публичных файла.": "Classic 176.6: CI 6/6, 2/2 unit, actual 3D poses and movement; three exact public files."
 }
