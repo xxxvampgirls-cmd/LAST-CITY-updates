@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T11:18:00Z",
+  "updatedAt": "2026-12-23T12:35:00Z",
   "release": {
-    "version": "176.2",
-    "label": "Quiet Sakura Garden battle music · Cloudflare Pages",
-    "commit": "1b576034262a6ad5444ecdf224cf7055413916bc"
+    "version": "176.3",
+    "label": "Hero build selection · Cloudflare Pages",
+    "commit": "af7cb2f626b4bdd0241e5fe649bb0592d9a6f65f"
   },
   "current": {
-    "title": "HERO STRATEGY / FIRST EXPERIENCE",
-    "stage": "Music released, demo update pending",
-    "progress": "Menu and battle playback verified; hero builds and synergies are next."
+    "title": "HERO EVOLUTION / COMBO SYSTEM",
+    "stage": "Builds released; ultimate progression under research",
+    "progress": "Three build options verified for ten heroes; next mechanic is choosing progression in battle."
   },
   "estimate": null,
   "tasks": [
@@ -143,7 +143,7 @@
       "title": "HERO STRATEGY",
       "group": "After TACTICAL INTELLIGENCE · combat quality and progression",
       "state": "active",
-      "progress": "Two counter-items shipped in 174.8; further builds and combinations remain.",
+      "progress": "176.3: three paid plans and auto, five roles and ten heroes; counters preserved. Ultimate progression and combos remain.",
       "line": 112
     },
     {
@@ -449,6 +449,7 @@
     }
   ],
   "history": [
+    "Classic 176.3 (#169): hero build choice with cost, attack and health calculations.",
     "Classic 176.2 (#168): quiet owner-provided music during Sakura Garden battles, unchanged menu music.",
     "Classic 176.1 (#167): first ordinary browser interaction unlocks music; sound enabled by default.",
     "Classic 176.0 (#166): new menu soundtrack and sound enabled by default.",
@@ -459,10 +460,10 @@
     "Classic 175.6 (#162): energy block, impact audio and pet effect; FAST AUTO QA with night packs.",
     "Classic 175.5 (#160): two night packs with squad AI, mountain paths, audio and return at dawn; optional experiment.",
     "Classic 175.4 (#159): individual pet victory emotes and reactions to owners.",
-    "Classic 175.3 (#158): corrected Shustrik’s collection support and Ulybashka’s retreat support.",
-    "Classic 175.2 (#157): free Sakura Talismans after matches; three rarities, reveal, collection and seal selection."
+    "Classic 175.3 (#158): corrected Shustrik’s collection support and Ulybashka’s retreat support."
   ],
   "tests": [
+    "Classic 176.3: CI 6/6, 9/9 unit, ten heroes, RU/EN, real purchases and five mobile/desktop shop sizes, three exact public files.",
     "Classic 176.2: full CI 6/6, 4/4 targeted tests, real playback in battle, four exact public files.",
     "Classic 176.1: full CI 6/6, both Chromium autoplay policies, three exact public files.",
     "Corrected demo 176.1: initial sound verified under both Chromium policies; deployment not yet confirmed.",
@@ -476,8 +477,7 @@
     "Classic 175.7: CI 6/6; visual approval; 20/20 public files matched; paired 5v5 lasted 18:38 with identical game state.",
     "Death with Final04: 40 poses across 10 real 3D rigs; original clearance −29.66, corrected minimum −0.172; 7-second respawn.",
     "Final04 175.7: paired 5v5, 1118.08 game seconds, identical state; desktop/mobile LOD and animations verified.",
-    "Hero death: 4/4 unit tests and 40 poses across ten real rigs; original 7-second respawn.",
-    "Hero death: 4/4 unit tests for body probes, clearance, fade and deterministic particles; real 3D verification pending at this stage."
+    "Hero death: 4/4 unit tests and 40 poses across ten real rigs; original 7-second respawn."
   ],
   "blockers": [
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
@@ -486,7 +486,7 @@
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "f835d27bbcec9068b681a61767b0ad4abd558274",
-    "progressBlob": "30d9039aa5826eac8ab4d6776b122d768c36d9a3"
+    "queueBlob": "5f117ef5bcfb1addd7f86b91c9247b1616a88207",
+    "progressBlob": "60f8161641f87fe6af4fb53ffd6068a98578bdde"
   }
 }

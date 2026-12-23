@@ -116,5 +116,11 @@
   "Classic 176.2: полный CI 6/6, 4/4 целевых теста, реальное воспроизведение в бою, четыре точных публичных файла.": "Classic 176.2: full CI 6/6, 4/4 targeted tests, real playback in battle, four exact public files.",
   "Classic 176.1: полный CI 6/6, обе политики автозвука Chromium и три точных публичных файла.": "Classic 176.1: full CI 6/6, both Chromium autoplay policies, three exact public files.",
   "Исправленное демо 176.1: первый звук проверен при двух политиках Chromium; публикация ещё не подтверждена.": "Corrected demo 176.1: initial sound verified under both Chromium policies; deployment not yet confirmed.",
-  "Демо 176.1 ожидает повторной загрузки владельцем в отдельный Cloudflare Pages-проект.": "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project."
+  "Демо 176.1 ожидает повторной загрузки владельцем в отдельный Cloudflare Pages-проект.": "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
+  "Выбор сборки героя · Cloudflare Pages": "Hero build selection · Cloudflare Pages",
+  "Сборки опубликованы, развитие ультимейтов исследуется": "Builds released; ultimate progression under research",
+  "Три варианта сборки проверены для десяти героев; следующая механика — выбор направления развития в матче.": "Three build options verified for ten heroes; next mechanic is choosing progression in battle.",
+  "176.3: три платных плана и авто, пять ролей и десять героев; контрпредметы сохранены. Развитие ультимейтов и комбо остаются.": "176.3: three paid plans and auto, five roles and ten heroes; counters preserved. Ultimate progression and combos remain.",
+  "Classic 176.3 (#169): выбор сборки для каждого героя с расчётом стоимости, атаки и здоровья.": "Classic 176.3 (#169): hero build choice with cost, attack and health calculations.",
+  "Classic 176.3: CI 6/6, 9/9 unit, 10 героев, RU/EN, реальные покупки и пять мобильных/настольных размеров магазина, три точных публичных файла.": "Classic 176.3: CI 6/6, 9/9 unit, ten heroes, RU/EN, real purchases and five mobile/desktop shop sizes, three exact public files."
 }
