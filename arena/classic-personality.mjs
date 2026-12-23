@@ -75,6 +75,28 @@ function curve(frames,axis,t,out,gain){
  for(let j=0;j<out.length;j++)out[j]=(a[j]+(b[j]-a[j])*u)*gain;
  return out;
 }
+// A short deliberate signature, not constant random fidgeting. Each sequence
+// returns to its authored idle and is only permitted during an uneventful pause.
+const habitKeys=[0,.24,.52,.79,1];
+const habits=Object.freeze([
+ {name:'petal-observer',duration:2.8,a:[-.04,.11,.02,.12,.13,-.06,.02,.1,.06],b:[-.05,.19,.03,.09,.17,-.08,.02,.13,.09],c:[.02,.06,-.02,-.09,-.03,-.02,.05,.04,.04]},
+ {name:'scarf-check',duration:2.0,a:[.035,.05,.18,-.24,.09,-.12,.06,.14,.04],b:[-.035,.085,-.08,.26,-.09,.06,-.11,.10,.14],c:[0,.025,.045,.08,.03,-.04,.05,.07,.04]},
+ {name:'gentle-giant',duration:2.7,a:[.055,.18,.09,.10,.19,-.09,.04,.11,.08],b:[-.055,.25,-.05,-.15,.19,-.12,-.03,.14,.09],c:[.035,.13,.04,.04,.05,-.03,.03,.05,.07]},
+ {name:'watchful-sentry',duration:2.1,a:[0,.025,.13,-.28,-.03,.03,-.05,.04,.04],b:[0,.035,-.18,.30,.035,-.04,.05,.06,.03],c:[0,.01,.025,.04,-.025,.02,0,.03,.03]},
+ {name:'tanuki-curiosity',duration:2.35,a:[.08,.085,-.1,.17,-.23,-.08,.10,.13,.12],b:[-.12,.15,.13,-.12,.24,.10,-.12,.12,.13],c:[.04,.025,-.05,.09,-.06,-.02,.03,.07,.03]},
+ {name:'swordsman-salute',duration:1.9,a:[-.02,.08,-.06,.04,.02,-.08,.06,.10,.08],b:[0,.24,.025,0,-.02,-.12,.06,.18,.10],c:[.02,.08,.02,0,.02,-.03,.02,.07,.03]},
+ {name:'guardian-listens',duration:2.45,a:[.035,.03,.14,-.18,.08,.07,-.10,.07,.13],b:[-.02,.07,-.15,.22,-.09,-.09,.10,.12,.08],c:[0,.06,0,.03,.02,0,-.02,.03,.03]},
+ {name:'kitsune-playful',duration:2.15,a:[-.095,.05,.09,-.16,.26,-.06,.10,.09,.15],b:[.13,.12,-.14,.22,-.21,.13,-.12,.14,.16],c:[-.025,.045,.04,-.08,.055,-.03,.035,.05,.05]},
+ {name:'lava-shoulder-release',duration:2.55,a:[.075,.03,.12,.08,-.08,.16,-.05,.18,.08],b:[-.075,-.085,-.13,-.09,.12,-.04,.19,.09,.20],c:[.02,.085,.01,.04,.025,.08,.04,.07,.09]},
+ {name:'energy-focus',duration:2.6,a:[-.035,.11,-.09,-.15,.13,-.11,-.10,.12,.18],b:[.045,.17,.08,.14,-.05,-.17,-.12,.20,.22],c:[0,.025,.025,-.04,.05,-.02,-.04,.07,.08]}
+]);
+export function heroHabit(id,context){
+ const p=habits[id],rest=context?.rest,threat=context?.threat;
+ if(!p||!Number.isFinite(rest)||rest<4.5||!['idle','pet'].includes(context?.intent)||!(threat>=210))return null;
+ const first=4.5+id*.36,period=16+id*.73,clock=(rest-first)%period;
+ if(clock<0||clock>=p.duration)return null;
+ return {name:p.name,phase:clock/p.duration,clip:p.clip||null};
+}
 export function samplePersonality(id,state,out=new Float32Array(9)){
  const p=castPersonality[id];
  if(!p||!state||state.mode==='off'){out.fill(0);return out}
@@ -94,6 +116,7 @@ export function samplePersonality(id,state,out=new Float32Array(9)){
   }
   return out;
  }
+ if(state.mode==='habit'){const h=habits[id];return curve([neutral(),h.a,h.b,h.c,neutral()],habitKeys,phase,out,gain)}
  if(state.mode==='walk')return curve(p.walk,WALK,phase-Math.floor(phase),out,gain);
  const variant=((Math.floor(state.variant||0)%5)+5)%5;
  curve(p.attack,COMBAT,phase,out,gain);
