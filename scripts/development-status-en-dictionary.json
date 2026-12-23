@@ -86,5 +86,13 @@
   "11/11 unit; три мобильных размера, семь меню, статус, боевой Canvas, магазин и победа, без видимого непереведённого текста. Полный CI 175.9 идёт.": "11/11 unit tests; three mobile sizes, seven menus, status, combat canvas, shop and victory with no untranslated visible text. Full CI for 175.9 is running.",
   "Отдельная демосборка: подготовлены разрешённые исходные визуальные материалы Майка и Кицунэ; игровой сценарий, тесты и публикация впереди.": "Standalone demo: approved source visual assets for Mayk and Kitsune are prepared; scenario, testing and publication are next.",
   "Classic 175.8 (#164): герои остаются на поверхности при гибели и плавно растворяются; прежние таймеры.": "Classic 175.8 (#164): heroes stay above ground when defeated and dissolve smoothly; existing timers preserved.",
-  "Classic 175.8: CI 6/6 и три опубликованных файла совпали, 40 поз десяти 3D-ригов, включая Final04.": "Classic 175.8: CI 6/6 and three published files matched; 40 poses across ten 3D rigs, including Final04."
+  "Classic 175.8: CI 6/6 и три опубликованных файла совпали, 40 поз десяти 3D-ригов, включая Final04.": "Classic 175.8: CI 6/6 and three published files matched; 40 poses across ten 3D rigs, including Final04.",
+  "Русский / English · Cloudflare Pages": "Russian / English · Cloudflare Pages",
+  "Проверено, ожидает публикации": "Tested, awaiting publication",
+  "Оригинальное демо Classic прошло полноценный матч 5×5 и мобильные проверки; локализация 175.9 опубликована отдельно.": "The original Classic demo passed a full 5×5 match and mobile checks; localization 175.9 was released independently.",
+  "Оригинальный Classic: полный матч 5×5, мобильная 3D и сенсорное управление проверены. Публикация ожидает входа в Cloudflare.": "Original Classic: full 5×5 match, mobile 3D and touch controls verified. Publication awaits Cloudflare sign-in.",
+  "Classic 175.9 (#165): выбор RU/EN в главном меню, весь видимый интерфейс и бой, сохранение выбора языка.": "Classic 175.9 (#165): RU/EN selection in the main menu, visible interface and combat, language preference saved.",
+  "Classic 175.9: полный CI 6/6, 11/11 unit, четыре опубликованных файла совпали.": "Classic 175.9: full CI 6/6, 11/11 unit tests, four published files matched.",
+  "Демо Classic: полноценный матч 5×5 15:13, десять 3D-ригов, мост, мобильный размер 844×390 и сенсорные действия проверены.": "Classic demo: full 5×5 match 15:13, ten 3D rigs, bridge, mobile viewport 844×390 and touch actions verified.",
+  "Для публикации отдельного демо нужен вход в Cloudflare; основную игру не менять в рамках демо.": "Separate demo publication needs Cloudflare sign-in; do not modify the main game as part of the demo."
 }
