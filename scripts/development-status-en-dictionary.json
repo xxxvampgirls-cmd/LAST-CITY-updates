@@ -190,5 +190,11 @@
   "Аудит реального 3D-боя Сада сакуры": "Actual 3D Sakura Garden battle audit",
   "Освещение меню опубликовано. Приоритет владельца — комплексная доводка естественного движения, графики и объектов.": "Lobby lighting released. The owner prioritizes comprehensive natural motion, visuals and world objects.",
   "Classic 177.6 (#182): плавный цикл вечернего и лунного освещения главного меню.": "Classic 177.6 (#182): smooth evening and moonlight main menu cycle.",
-  "Classic 177.6: CI 6/6, unit 2/2, мобильный 3D-сценарий, непрерывная музыка и смена героя.": "Classic 177.6: CI 6/6, unit 2/2, mobile 3D scenario, continuous music and hero selection."
+  "Classic 177.6: CI 6/6, unit 2/2, мобильный 3D-сценарий, непрерывная музыка и смена героя.": "Classic 177.6: CI 6/6, unit 2/2, mobile 3D scenario, continuous music and hero selection.",
+  "Контакт монстров с землёй · Cloudflare Pages": "Monster ground contact · Cloudflare Pages",
+  "Мобильный боевой интерфейс": "Mobile combat interface",
+  "Локальные тесты касаний пройдены, подготовка CI": "Local touch tests passed, preparing CI",
+  "Гибель двух монстров исправлена. Новый HUD проверен на четырёх мобильных размерах; публикация после CI.": "Two monster deaths corrected. New HUD tested at four mobile sizes; release after CI.",
+  "Classic 177.7 (#183): энергоголем и рудный жук остаются на поверхности при гибели.": "Classic 177.7 (#183): Energy Golem and Ore Beetle remain above ground on death.",
+  "Classic 177.7: CI 6/6, контакт двух лесных монстров с землёй и прежнее возрождение.": "Classic 177.7: CI 6/6, two forest monsters retain ground contact and original respawn."
 }
