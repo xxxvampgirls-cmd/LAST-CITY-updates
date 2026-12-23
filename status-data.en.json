@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T10:03:12.238Z",
+  "updatedAt": "2026-12-23T10:31:59.204Z",
   "release": {
-    "version": "175.9",
-    "label": "Russian / English · Cloudflare Pages",
-    "commit": "07a31fbdf54d886fe640993f27700e742d2eff44"
+    "version": "176.0",
+    "label": "New menu soundtrack · Cloudflare Pages",
+    "commit": "c6b76493e175b2308c4c3f2219e43ab2a8508f6c"
   },
   "current": {
-    "title": "HERO STRATEGY",
-    "stage": "Next queued task",
-    "progress": "The separate demo is published. Further hero builds and combat combinations remain in progress."
+    "title": "FIRST EXPERIENCE / HERO STRATEGY",
+    "stage": "Music released, demo update pending",
+    "progress": "Verified demo fix delivered to the owner; next, hero builds and combat combinations."
   },
   "estimate": null,
   "tasks": [
@@ -422,12 +422,20 @@
     {
       "title": "FIRST-EXPERIENCE-DEMO",
       "group": "LAST CITY — FIRST EXPERIENCE · standalone free Patreon demo",
+      "state": "active",
+      "progress": "Repaired 176.0: ten original heroes, real WebGL, movement and new music verified. Owner re-upload pending.",
+      "line": 194
+    },
+    {
+      "title": "CLASSIC-MENU-MUSIC-DEFAULT",
+      "group": "LAST CITY Classic — menu music",
       "state": "done",
       "progress": "Verified and completed.",
-      "line": 194
+      "line": 198
     }
   ],
   "history": [
+    "Classic 176.0 (#166): new menu soundtrack and sound enabled by default.",
     "FIRST EXPERIENCE: separate free Classic demo published and verified.",
     "Classic 175.9 (#165): RU/EN selection in the main menu, visible interface and combat, language preference saved.",
     "Classic 175.8 (#164): heroes stay above ground when defeated and dissolve smoothly; existing timers preserved.",
@@ -438,10 +446,11 @@
     "Classic 175.3 (#158): corrected Shustrik’s collection support and Ulybashka’s retreat support.",
     "Classic 175.2 (#157): free Sakura Talismans after matches; three rarities, reveal, collection and seal selection.",
     "Classic 175.1 (#156): 10 friendship levels for all eight existing companions, individual real emotes and correct version number.",
-    "Classic 175.0 (#155): Kitsune friendship, 10 cosmetic ranks and three emotes in the real gallery.",
-    "Classic 174.9 (#154): 10 mastery ranks per hero, daily UTC quests, medals and selectable cosmetic titles."
+    "Classic 175.0 (#155): Kitsune friendship, 10 cosmetic ranks and three emotes in the real gallery."
   ],
   "tests": [
+    "Classic 176.0: full CI 6/6, three exact public files, audio stream identical to the source.",
+    "Repaired demo 176.0: ten distinct heroes, 1920×1080 and 844×390, full match 14:43; publication not yet confirmed.",
     "Classic demo: 220/220 published files matched; security headers applied; mobile 5×5 match had no errors, 404s or external requests.",
     "Classic 175.9: full CI 6/6, 11/11 unit tests, four published files matched.",
     "Classic demo: full 5×5 match 15:13, ten 3D rigs, bridge, mobile viewport 844×390 and touch actions verified.",
@@ -454,17 +463,16 @@
     "Hero death: 4/4 unit tests for body probes, clearance, fade and deterministic particles; real 3D verification pending at this stage.",
     "Status section: 39 history entries and 91 tests exceeded limits of 12/15; generator fixed, full log retained in PROGRESS.md.",
     "Final04: real desktop/mobile LOD, Revive, Break/Reform and MAYK; 25 damage at 0.192 s on both original and new models.",
-    "Final04: real original and new beetle models on desktop; Revive defect after relocation found and fixed; 7/7 unit tests on combined candidate.",
-    "RU/EN: 545 dictionary phrases; 6/6 unit tests for modes, restoration and compound text. Bilingual gameplay not yet verified at this stage.",
-    "Final04: actual legacy ZIP versus LOD0/LOD1, 3/3 loading/Revive tests; both MAYK models match original geometry and materials, 2/2 unit tests. 3D verification pending at this stage."
+    "Final04: real original and new beetle models on desktop; Revive defect after relocation found and fixed; 7/7 unit tests on combined candidate."
   ],
   "blockers": [
+    "Demo 176.0 awaits owner re-upload to the separate Cloudflare Pages project.",
     "Physical Android/RTX FPS and APK are unverified.",
     "Online multiplayer remains a concept only.",
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "1b7427f9a07eaafee3c783277628174cb11063a1",
-    "progressBlob": "44f40a6ce7f0fddac8d410e8249e3211eac9b976"
+    "queueBlob": "bc34e830f1b3ad3ff7d5176b2c274295a3a5049e",
+    "progressBlob": "eb5ade94fb664b8240049348fbae1894cfc86ab2"
   }
 }

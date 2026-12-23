@@ -98,5 +98,14 @@
   "Следующая задача очереди": "Next queued task",
   "Демо опубликовано отдельно. Дальнейшие сборки и боевые связки героев остаются в работе.": "The separate demo is published. Further hero builds and combat combinations remain in progress.",
   "FIRST EXPERIENCE: отдельная бесплатная демоверсия Classic опубликована и проверена.": "FIRST EXPERIENCE: separate free Classic demo published and verified.",
-  "Демо Classic: 220/220 опубликованных файлов совпали, защитные заголовки применены; мобильный бой 5×5 без ошибок/404/внешних запросов.": "Classic demo: 220/220 published files matched; security headers applied; mobile 5×5 match had no errors, 404s or external requests."
+  "Демо Classic: 220/220 опубликованных файлов совпали, защитные заголовки применены; мобильный бой 5×5 без ошибок/404/внешних запросов.": "Classic demo: 220/220 published files matched; security headers applied; mobile 5×5 match had no errors, 404s or external requests.",
+  "Новая музыка меню · Cloudflare Pages": "New menu soundtrack · Cloudflare Pages",
+  "Музыка опубликована, демо ожидает обновления": "Music released, demo update pending",
+  "Проверенное исправление демо передано владельцу; дальше боевые сборки и связки героев.": "Verified demo fix delivered to the owner; next, hero builds and combat combinations.",
+  "Исправленная 176.0: десять оригинальных героев, настоящий WebGL, движение и новая музыка проверены. Ожидается повторная загрузка владельцем.": "Repaired 176.0: ten original heroes, real WebGL, movement and new music verified. Owner re-upload pending.",
+  "Classic 176.0 (#166): новая композиция меню и включённый по умолчанию звук.": "Classic 176.0 (#166): new menu soundtrack and sound enabled by default.",
+  "Classic 176.0: полный CI 6/6, три точных публичных файла, идентичный исходнику аудиопоток.": "Classic 176.0: full CI 6/6, three exact public files, audio stream identical to the source.",
+  "Исправленное демо 176.0: десять различных героев, 1920×1080 и 844×390, полный матч 14:43; публикация ещё не подтверждена.": "Repaired demo 176.0: ten distinct heroes, 1920×1080 and 844×390, full match 14:43; publication not yet confirmed.",
+  "Демо 176.0 ожидает повторной загрузки владельцем в отдельный Cloudflare Pages-проект.": "Demo 176.0 awaits owner re-upload to the separate Cloudflare Pages project.",
+  "LAST CITY Classic — музыка меню": "LAST CITY Classic — menu music"
 }
