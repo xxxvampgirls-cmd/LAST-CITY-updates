@@ -15,5 +15,27 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  const strikes=[];for(let k=0;k<21;k++){strikes.push(await page.evaluate(()=>{ninjaStep(1/30);renderClock=time;draw();return ninjaSample()}));if(process.env.NINJA_MOTION_SHOTS&&[4,10,16].includes(k))await page.screenshot({path:path.join(process.env.NINJA_MOTION_SHOTS,'attack-'+k+'.png')})}
  await page.evaluate(()=>{joy={x:0,y:0}});const stop=[];for(let k=0;k<18;k++)stop.push(await page.evaluate(()=>{ninjaStep(1/30);renderClock=time;draw();return ninjaSample()}));
  if(process.env.NINJA_MOTION_SHOTS)await page.screenshot({path:path.join(process.env.NINJA_MOTION_SHOTS,'stop.png')});const out={init,phases,strikes,stop,errors,attack:atk};if(process.env.NINJA_MOTION_SHOTS)fs.writeFileSync(path.join(process.env.NINJA_MOTION_SHOTS,'audit.json'),JSON.stringify(out,null,2));const variance=(a,k)=>Math.max(...a.map(x=>2*Math.acos(Math.min(1,Math.abs(x.scarves[k].reduce((n,v,i)=>n+v*a[0].scarves[k][i],0))))));console.log('SCARF',strikes[0].scarves.map((_,k)=>variance(phases.concat(strikes,stop),k)));assert.ok([0,1,2,3].every(k=>variance(phases.concat(strikes,stop),k)>.12),'ribbon motion should respond');const slip=a=>a.slice(1).reduce((sum,x,i)=>sum+Math.min(...x.foot.map((z,k)=>Math.hypot(z[0]-a[i].foot[k][0],z[2]-a[i].foot[k][2]))),0)/(a.length-1);const travel=a=>a.slice(1).reduce((sum,x,i)=>sum+Math.hypot(x.root[0]-a[i].root[0],x.root[1]-a[i].root[1]),0);console.log('FOOT',JSON.stringify({run:slip(phases),strike:slip(strikes),travel:travel(strikes)}));assert.ok(travel(strikes)>90&&slip(strikes)<2.3,'moving swing slides');assert.equal(atk.queued,25);assert.ok(Math.abs(atk.delay-.192)<1e-6);console.log('AUDIT',JSON.stringify({run:phases.map(x=>x.clip),strike:strikes.map(x=>x.clip),attack:atk,errors}));assert.deepEqual(errors,[]);
+ const rosterInit=await page.evaluate(()=>{
+ soundOn=false;time+=2;devBots=true;minions=[];nextWave=1e6;
+ const c=nearestFree(along(paths[1],.28),heroRadius(player));window.heroAuditStart=c;
+ const B=BABYLON;window.heroAuditScene=B.EngineStore.Instances.flatMap(e=>e.scenes).find(s=>s.getTransformNodeByName('custom-hero-1'));
+ for(const h of heroes){const id=h.team*5+h.i;const p=nearestFree({x:c.x+(id%5-2)*35,y:c.y+(h.team?65:-65)},heroRadius(h));Object.assign(h,p,{cd:0,combo:0,comboAt:-100,hp:h.max,shield:0,spawnEnd:0,angle:0,recoilUntil:0,castUntil:0,swing:0,strikeEnd:0});ClassicHeroDrive.reset(h);h.walk=time+5;h.driveX=120;h.driveY=0;}
+ cameraFree=false;returnCamera();renderClock=time;draw();
+ return heroes.map(h=>{const id=h.team*5+h.i;const root=heroAuditScene.getTransformNodeByName('custom-hero-'+id),m=root.getChildMeshes().find(m=>m.skeleton&&m.getTotalVertices());return {id,name:h.spec.name,bones:m?.skeleton?.bones.map(b=>b.name),enabled:root.isEnabled()}});
+ });console.log('INIT',JSON.stringify(rosterInit));
+ const rosterSeq=await page.evaluate(()=>{
+ const B=BABYLON,V=B.Vector3;
+ const sample=()=>heroes.map(h=>{const id=h.team*5+h.i,root=heroAuditScene.getTransformNodeByName('custom-hero-'+id),m=root.getChildMeshes().find(q=>q.skeleton&&q.getTotalVertices()),sk=m?.skeleton;if(!sk||!root.isEnabled())return null;sk.computeAbsoluteMatrices(true);const mat=m.computeWorldMatrix(true);const names=sk.bones.filter(b=>/^foot[-]?1$/.test(b.name));if(names.length!==2)return {id,noFeet:true};return {id,root:[h.x,h.y],foot:names.map(b=>V.TransformCoordinates(b.getAbsolutePosition(),mat).asArray())}});
+ const run=[],strike=[];
+ // controlled real renderer frames on all heroes (no simulation balance changes)
+ for(let phase=0;phase<2;phase++){
+ for(let i=0;i<22;i++){time+=1/30;for(const h of heroes){h.x+=4;h.walk=time+.2;h.driveX=120;h.driveY=0;if(phase===1&&i===0){h.strikeEnd=time+.7;h.period=.7;h.visualContact=.32;h.sequence=1;h.swing=time+.34;}}renderClock=time;draw();(phase?strike:run).push(sample());}
+ }
+ return {run,strike};
+ });const rosterSlip=(a,id)=>{const f=a.map(x=>x.find(y=>y?.id===id)).filter(x=>x?.foot);return f.length<3?null:f.slice(1).reduce((s,p,i)=>s+Math.min(...p.foot.map((z,k)=>Math.hypot(z[0]-f[i].foot[k][0],z[2]-f[i].foot[k][2]))),0)/(f.length-1)};
+ console.log('RESULT',JSON.stringify(rosterInit.map(x=>({id:x.id,name:x.name,gait:rosterSlip(rosterSeq.run,x.id),strike:rosterSlip(rosterSeq.strike,x.id)}))));console.log('ERRORS',errors);
+ 
+ assert.deepEqual(errors,[]);assert.equal(rosterInit.filter(x=>x.enabled).length,10);for(const {id} of rosterInit.filter(x=>x.id!==0)){const walk=rosterSlip(rosterSeq.run,id),strike=rosterSlip(rosterSeq.strike,id);assert.ok(walk!==null&&strike!==null&&walk<1.9&&strike<1.9,'Hero '+id+' slides: '+strike);const samples=rosterSeq.strike.map(f=>f.find(h=>h?.id===id));assert.ok(samples.every(Boolean)&&Math.abs(samples.at(-1).root[0]-samples[0].root[0]-84)<1e-5,'Hero '+id+' displacement changed');}
+
  await page.close();
  }finally{await browser.close();await new Promise(r=>server.close(r))}})().catch(e=>{console.error(e);server.close();process.exitCode=1});

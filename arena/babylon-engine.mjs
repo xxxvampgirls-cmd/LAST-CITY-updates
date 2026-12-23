@@ -28,7 +28,7 @@ import {makeClassicWeapon,supportClassicGrip,installClassicWeaponTrail,classicGr
 import {createFoxRenderer} from './classic-fox-render.mjs?v=pet-emotions1';
 import {bindFeet,floorContact} from './classic-feet.mjs?v=classic-motion-living1';
 import {deathVisual,makeCorpseContact} from './classic-hero-death.mjs?v=1';
-import {loadLibrary,loadFinal04MaykLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=mayk-kinetic1766';
+import {loadLibrary,loadFinal04MaykLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=roster-kinetic1768';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
 import {createClassicWorld} from './classic-world.mjs?v=night-lairs1';

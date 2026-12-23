@@ -276,11 +276,11 @@ export function playCast(u,h,t,height){
  }
  const gaitClip=locomotion.test(g.name);
  const travel=moving&&loop&&!h.dash&&!forced&&!channel&&!celebrate&&gaitClip;
- // A moving MAYK strike keeps the authored upper body, but drives the legs
+ // A moving retargeted strike keeps the authored upper body, but drives the legs
  // from actual world displacement exactly as locomotion does.
- const ninjaTravelStrike=h.id===1&&moving&&!h.dead&&!h.spawn&&!h.dash&&!h.hit&&!forced&&!channel&&!celebrate&&
-  (strike||h.cast||/^Attack0[123]|SpinAttack/.test(h.motion||''))&&h.motion!=='JumpAttack';
- const locomoting=travel||ninjaTravelStrike;
+ const travelStrike=u.rigs.length>0&&moving&&!h.dead&&!h.spawn&&!h.dash&&!h.hit&&!forced&&!channel&&!celebrate&&
+  (strike||h.cast||airSwing||/^Attack0[123]|SpinAttack/.test(h.motion||''))&&h.motion!=='JumpAttack';
+ const locomoting=travel||travelStrike;
  const step=dt/(p.duty>.02?.155:.115);
  u.mix=clamp01((u.mix||0)+(locomoting?step:-step));
  const old=u.runWeight??0;
@@ -314,7 +314,7 @@ export function playCast(u,h,t,height){
   }
   u.sampled=g;
  }else if(u.sampled===g){g.restart();u.sampled=null}
- if(ninjaTravelStrike)u.phase=((u.phase||0)+d/cycle)%1;
+ if(travelStrike)u.phase=((u.phase||0)+d/cycle)%1;
  const forward=Math.PI/2-u.root.rotation.y;
  const movingBySpeed=Number.isFinite(h.speedX)&&Number.isFinite(h.speedY)&&Math.hypot(h.speedX,h.speedY)>3;
  if(movingBySpeed||d>.03){
@@ -331,10 +331,10 @@ export function playCast(u,h,t,height){
  for(const rig of u.rigs){
   rig.personality=personal;rig.personalityId=h.id;
   if(rig.scarf)rig.scarfMotion={time:t,speed:clamp01((u.speed||0)/135),turn:Math.max(-1,Math.min(1,yaw/.5)),strike:!!(strike||h.cast||/^Attack0[123]/.test(h.motion||'')),strikePhase:contactPhase,dead:!!h.dead};
-  if((!loop&&!ninjaTravelStrike)||h.dash||d>=45||!u.mix||forced)rig.anchors=null;
+  if((!loop&&!travelStrike)||h.dash||d>=45||!u.mix||forced)rig.anchors=null;
   rig.groundedStrike=!forced&&!h.dead&&!h.dash&&!h.spawn&&(strike||airSwing||/^Attack[0-9]/.test(h.motion||'')||h.id===1&&/^(SpinAttack|Block)$/.test(h.motion||''))&&h.motion!=='JumpAttack';
   rig.slashing=h.id===1&&(forced?/Attack|Sword_|GroundPound/.test(g.name):!h.dead&&(strike||h.cast||/^Attack|SpinAttack|JumpAttack/.test(h.motion||'')));
-  rig.gait=(loop||ninjaTravelStrike)&&!h.dash&&!forced&&!channel&&!celebrate?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
+  rig.gait=(loop||travelStrike)&&!h.dash&&!forced&&!channel&&!celebrate?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
     height,x:h.x,z:h.y,angle:forward,travel:locomoting,direction:u.direction,duty:p.duty,personalityId:h.id}:null;
  }
  if(u.previous){
