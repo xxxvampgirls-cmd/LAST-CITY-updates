@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
   await page.goto(origin+'/?gpu=0&final04='+(enabled?1:0),{waitUntil:'domcontentloaded',timeout:70000});
   await page.waitForFunction(()=>typeof begin==='function'&&!!document.querySelector('#lobby .lc-v2-companion'),null,{timeout:70000});
   await page.waitForFunction(()=>!!document.querySelector('.lc-fullbody.model-ready canvas')&&lobbyViewer.some(v=>v.scene?.getTransformNodeByName('Kitsune • crescent')?.isEnabled()),null,{timeout:90000});
-  if(enabled)assert.equal(await page.locator('.lc-fullbody.model-ready canvas[data-final04-mayk="21"][data-final04-scarf="894"]').count(),1);
+  if(enabled)assert.equal(await page.locator('.lc-fullbody.model-ready canvas[data-final04-mayk="21"][data-final04-scarf="981"]').count(),1);
   await page.waitForTimeout(500);await page.screenshot({path:'final04-'+id+'-mayk-lobby.jpg'});
   await page.locator('#lobby [data-action="play"]:visible').first().click();
   await page.waitForFunction(()=>inMatch&&!assetLoading&&active3D&&modernRenderer?.info().riggedHeroes===10,null,{timeout:150000});
@@ -32,7 +32,7 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
   if(enabled){
    assert.equal(initial.model.lod,touch?'LOD1':'LOD0');
    assert.ok(initial.model.loaded.includes('juk')&&initial.model.loaded.includes('lord2')&&initial.model.loaded.includes('cherepaha'));
-   assert.ok(initial.model.mayk?.candidate&&initial.model.mayk.bones===21&&initial.model.mayk.scarf===894);
+   assert.ok(initial.model.mayk?.candidate&&initial.model.mayk.bones===21&&initial.model.mayk.scarf===981);
    assert.ok(initial.model.fxEnabled&&initial.model.fxAssets.includes('juk')&&initial.model.fxAssets.includes('lord2'));
    assert.ok(initial.ore.clips.some(c=>/revive/i.test(c))&&initial.guard.clips.some(c=>/revive/i.test(c)));
    assert.ok(!Array.from(requests).some(x=>x.endsWith('LAST_CITY_anatomy_v2.zip')),'candidate unexpectedly downloaded original archive');
@@ -76,7 +76,7 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
   console.log(id,'MAYK contact',JSON.stringify(heroContact));
   assert.ok(heroContact.damage>0&&heroContact.windup>0);
   if(!enabled)globalThis.baselineContact={damage:heroContact.damage,windup:heroContact.windup};else{
-   assert.deepEqual({damage:heroContact.damage,windup:heroContact.windup},globalThis.baselineContact);assert.ok(heroContact.mayk?.candidate&&heroContact.mayk.bones===21&&heroContact.mayk.scarf===894);
+   assert.deepEqual({damage:heroContact.damage,windup:heroContact.windup},globalThis.baselineContact);assert.ok(heroContact.mayk?.candidate&&heroContact.mayk.bones===21&&heroContact.mayk.scarf===981);
    await page.screenshot({path:'final04-'+id+'-mayk-attack.jpg'});
   }
   assert.deepEqual(errors,[]);console.log(id,'requests',JSON.stringify([...requests]));await page.close();

@@ -11,7 +11,7 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  await page.locator('#lobby [data-action="play"]:visible').first().tap();
  await page.waitForFunction(()=>inMatch&&!assetLoading&&active3D&&modernRenderer?.info().riggedHeroes===10&&modernRenderer.info().customHeroAssets===10,null,{timeout:150000});
  const start=await page.evaluate(()=>{while(kickoffActive())update(tickDuration);window.deathAuditStep=update;update=()=>{};soundOn=false;time=20;return {names:heroes.map(h=>h.spec.name),rigs:modernRenderer.info().customHeroAssets,mayk:modernRenderer.info().final04.mayk}});
- const results=[];assert.equal(start.rigs,10);assert.ok(start.mayk?.candidate&&start.mayk.bones===21&&start.mayk.scarf===894,"Final04 MAYK must actually be loaded");
+ const results=[];assert.equal(start.rigs,10);assert.ok(start.mayk?.candidate&&start.mayk.bones===21&&start.mayk.scarf===981,"Final04 MAYK must actually be loaded");
  for(let id=0;id<10;id++){
   const initial=await page.evaluate(id=>{
    const h=heroes.find(z=>z.team*5+z.i===id),attacker=heroes.find(z=>z.team!==h.team);

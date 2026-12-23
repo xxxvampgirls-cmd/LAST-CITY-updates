@@ -276,10 +276,15 @@ export function playCast(u,h,t,height){
  }
  const gaitClip=locomotion.test(g.name);
  const travel=moving&&loop&&!h.dash&&!forced&&!channel&&!celebrate&&gaitClip;
+ // A moving MAYK strike keeps the authored upper body, but drives the legs
+ // from actual world displacement exactly as locomotion does.
+ const ninjaTravelStrike=h.id===1&&moving&&!h.dead&&!h.spawn&&!h.dash&&!h.hit&&!forced&&!channel&&!celebrate&&
+  (strike||h.cast||/^Attack0[123]|SpinAttack/.test(h.motion||''))&&h.motion!=='JumpAttack';
+ const locomoting=travel||ninjaTravelStrike;
  const step=dt/(p.duty>.02?.155:.115);
- u.mix=clamp01((u.mix||0)+(travel?step:-step));
+ u.mix=clamp01((u.mix||0)+(locomoting?step:-step));
  const old=u.runWeight??0;
- u.runWeight=travel?clamp01(old+Math.max(-step,Math.min(step,Number(u.running)-old))):old;
+ u.runWeight=locomoting?clamp01(old+Math.max(-step,Math.min(step,Number(u.running)-old))):old;
  const weight=u.runWeight;
  const ref=u.rigs[0];
  const length=ref?ref.bones[9].position.length()+ref.bones[10].position.length():24;
@@ -309,6 +314,7 @@ export function playCast(u,h,t,height){
   }
   u.sampled=g;
  }else if(u.sampled===g){g.restart();u.sampled=null}
+ if(ninjaTravelStrike)u.phase=((u.phase||0)+d/cycle)%1;
  const forward=Math.PI/2-u.root.rotation.y;
  const movingBySpeed=Number.isFinite(h.speedX)&&Number.isFinite(h.speedY)&&Math.hypot(h.speedX,h.speedY)>3;
  if(movingBySpeed||d>.03){
@@ -324,12 +330,12 @@ export function playCast(u,h,t,height){
  personal.variant=h.cast?2:variant;
  for(const rig of u.rigs){
   rig.personality=personal;rig.personalityId=h.id;
-  if(rig.scarf)rig.scarfMotion={time:t,speed:clamp01((u.speed||0)/135),turn:Math.max(-1,Math.min(1,yaw/.5)),strike:!!(strike||h.cast),dead:!!h.dead};
-  if(!loop||h.dash||d>=45||!u.mix||forced)rig.anchors=null;
+  if(rig.scarf)rig.scarfMotion={time:t,speed:clamp01((u.speed||0)/135),turn:Math.max(-1,Math.min(1,yaw/.5)),strike:!!(strike||h.cast||/^Attack0[123]/.test(h.motion||'')),strikePhase:contactPhase,dead:!!h.dead};
+  if((!loop&&!ninjaTravelStrike)||h.dash||d>=45||!u.mix||forced)rig.anchors=null;
   rig.groundedStrike=!forced&&!h.dead&&!h.dash&&!h.spawn&&(strike||airSwing||/^Attack[0-9]/.test(h.motion||'')||h.id===1&&/^(SpinAttack|Block)$/.test(h.motion||''))&&h.motion!=='JumpAttack';
   rig.slashing=h.id===1&&(forced?/Attack|Sword_|GroundPound/.test(g.name):!h.dead&&(strike||h.cast||/^Attack|SpinAttack|JumpAttack/.test(h.motion||'')));
-  rig.gait=loop&&!h.dash&&!forced&&!channel&&!celebrate?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
-    height,x:h.x,z:h.y,angle:forward,travel,direction:u.direction,duty:p.duty,personalityId:h.id}:null;
+  rig.gait=(loop||ninjaTravelStrike)&&!h.dash&&!forced&&!channel&&!celebrate?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
+    height,x:h.x,z:h.y,angle:forward,travel:locomoting,direction:u.direction,duty:p.duty,personalityId:h.id}:null;
  }
  if(u.previous){
   u.fade=clamp01(u.fade+dt/(loop?.16:.085));
@@ -343,9 +349,13 @@ export function playCast(u,h,t,height){
 // The measured rest-space mask after x=.32 contains exactly two strip components;
 // no shoulder, face, hand or weapon vertices. Keep the collar and seam pinned.
 export function ninjaScarfMask(x,y,z){
- if(x<=.32||y<.75||y>1.22||z>=.08)return null;
+ // The lower tail curves below y=.75: 87 connected distal vertices
+ // missed by the old rectangle (the neighbouring arm is on positive z).
+ const lowerTip=x>.49&&y>=.68&&y<.75&&z<-.13;
+ if(!lowerTip&&(x<=.32||y<.75||y>1.22||z>=.08))return null;
  const smooth=(a,b,v)=>{const t=clamp01((v-a)/(b-a));return t*t*(3-2*t)};
- return {strip:y>.91?0:1,blend:smooth(.32,.43,x),tip:smooth(.43,.57,x)};
+ const strip=y>.91?0:1,along=Math.max(0,(x-.32)*.72+(-z-(strip===0?.07:.04))*.69);
+ return {strip,blend:smooth(.32,.365,x)*smooth(0,.115,along),tip:smooth(.10,.32,along)};
 }
 function bindNinjaScarf(B,sk,bones,pts,p,ids,weights,moreIds,moreWeights){
  if(p.length!==24253*3)return null;
@@ -366,21 +376,23 @@ function bindNinjaScarf(B,sk,bones,pts,p,ids,weights,moreIds,moreWeights){
   const ranked=[...candidates].sort((a,b)=>b[1]-a[1]).slice(0,8),sum=ranked.reduce((v,r)=>v+r[1],0)||1;
   for(let k=0;k<8;k++){const j=4*i+k%4,item=ranked[k];(k<4?ids:moreIds)[j]=item?.[0]||0;(k<4?weights:moreWeights)[j]=(item?.[1]||0)/sum}
  }
- let time=0,speed=0,turn=0,lastSimulation;
+ let time=0,speed=0,turn=0,tailSpeed=0,tailTurn=0,impulse=0,tailImpulse=0,lastSimulation;
  const q=B.Quaternion.FromEulerAngles(0,0,0);
  return {count,chains,update(dt,request){
   if(Number.isFinite(request?.time)){dt=request.time-(lastSimulation??request.time);lastSimulation=request.time;}
   dt=Math.min(.06,Math.max(0,dt));
-  const blend=1-Math.exp(-dt*7);
-  speed+=((request?.dead?0:request?.speed||0)-speed)*blend;turn+=((request?.turn||0)-turn)*blend;
-  const attack=request?.strike&&!request?.dead?1:0,wind=request?.dead?.25:1,rate=2.6+speed*3.0;time+=dt*rate;
+  const blend=1-Math.exp(-dt*9),lag=1-Math.exp(-dt*4.8),dead=!!request?.dead;
+  speed+=((dead?0:request?.speed||0)-speed)*blend;turn+=((dead?0:request?.turn||0)-turn)*blend;
+  tailSpeed+=(speed-tailSpeed)*lag;tailTurn+=(turn-tailTurn)*lag;
+  const kick=request?.strike&&!dead?Math.sin(Math.PI*clamp01(request.strikePhase||0)):0;
+  impulse+=(kick-impulse)*blend;tailImpulse+=(impulse-tailImpulse)*lag;
+  const damp=dead?.20:1;time+=dt*(2.2+4.1*speed);
   for(let i=0;i<chains.length;i++){
-   const phase=time+i*1.83;
-   const amplitude=(.13+.12*speed+.035*attack)*wind;
+   const phase=time+i*1.63,baseAmp=(.065+.13*speed)*damp,tailAmp=(.095+.21*tailSpeed)*damp;
    const [base,end]=chains[i];
-   B.Quaternion.FromEulerAnglesToRef(amplitude*.55*Math.sin(phase-.6),-.08*speed-.09*turn+amplitude*.45*Math.cos(phase),amplitude*.36*Math.sin(phase+.8),q);
+   B.Quaternion.FromEulerAnglesToRef(baseAmp*.65*Math.sin(phase-.7),(-.12*speed-.15*turn+.11*impulse)*damp+baseAmp*.48*Math.cos(phase),baseAmp*.48*Math.sin(phase+.5)+.06*impulse*damp,q);
    base.setRotationQuaternion(q,B.Space.LOCAL);
-   B.Quaternion.FromEulerAnglesToRef(amplitude*1.2*Math.sin(phase+1.2),.07*speed+.10*turn+amplitude*.65*Math.cos(phase+.4),amplitude*.65*Math.sin(phase+2),q);
+   B.Quaternion.FromEulerAnglesToRef(tailAmp*.9*Math.sin(phase-1.05),(-.13*tailSpeed-.18*tailTurn-.17*tailImpulse)*damp+tailAmp*.5*Math.cos(phase-.9),tailAmp*.72*Math.sin(phase-.45)+.09*tailImpulse*damp,q);
    end.setRotationQuaternion(q,B.Space.LOCAL);
   }
  }};
@@ -402,6 +414,25 @@ function bindNinjaScarf(B,sk,bones,pts,p,ids,weights,moreIds,moreWeights){
  m.setVerticesData(B.VertexBuffer.MatricesWeightsExtraKind,moreWeights,false,4);
  m.numBoneInfluencers=8;m.skeleton=sk;if(oldSkeleton){const i=a.skeletons.indexOf(oldSkeleton);if(i>=0)a.skeletons.splice(i,1);oldSkeleton.dispose()}const clearance=({krayn:.39,voron:.14,'magnific_image-to-3d_WD4HkERcXe':.49,'magnific_image-to-3d_lJQ0Xsfgv9':.42})[file]||0;
  const rig={bones,sk,scarf,clearance,rest:pts,legs:[[8,.5],[14,0]],unit:48/H};
+ // Cache actual weighted palm centroids and per-bone first moments once.
+ // Runtime attachment requires no per-frame vertex scan.
+ if(imported&&file==='mayk'){
+  const patches=[7,13].map(id=>{
+   const center=B.Vector3.Zero(),moments=new Map();let count=0;
+   for(let v=0;v<p.length/3;v++){
+    let weight=0;for(let j=0;j<4;j++)if(ids[4*v+j]===id)weight+=weights[4*v+j];
+    if(weight<=.65)continue;
+    const point=B.Vector3.FromArray(p,v*3);center.addInPlace(point);count++;
+    for(let j=0;j<4;j++){
+     const ix=4*v+j,w=weights[ix],bone=ids[ix];if(w<=0)continue;
+     const m=moments.get(bone)||{bone,vec:B.Vector3.Zero(),weight:0};
+     m.vec.addInPlace(point.subtract(pts[bone]).scale(w));m.weight+=w;moments.set(bone,m);
+    }
+   }
+   return {offset:count>10?center.scale(1/count).subtract(pts[id]):B.Vector3.Zero(),moments:[...moments.values()].map(m=>({bone:m.bone,vec:m.vec.scale(1/count),weight:m.weight/count}))};
+  });
+  if(patches.every(p=>p.moments.length)){rig.palmOffsets=patches.map(p=>p.offset);rig.palmMoments=patches.map(p=>p.moments);}
+ }
  rigs.push(rig);
  // Cache bind-space sole samples. Retargeted strikes preserve their
  // original knee and ankle curves but the supporting foot must meet the floor.
@@ -473,6 +504,46 @@ function equipNinja(B,scene,m,sk,H,rig){
  prop.parent=m;prop.scaling.setAll(H);prop.rotationQuaternion=Q.Identity();
  const forged=createNinjaForgedAxe(B,scene);forged.parent=prop;
  const bones=sk.bones,at=i=>bones[i].getAbsolutePosition();
+ function palmGrip(){
+  const chest=at(2),shoulder=at(5),other=at(11),r=at(7),l=at(13);
+  const side=shoulder.subtract(other).normalize(),auth=r.subtract(l).normalize(),swing=rig.slashing?1:0,front=new V(0,0,1);
+  // Hold across the torso with a diagonal guard, instead of across the face.
+  const axis=side.scale(1.05).add(new V(0,swing?Math.max(-.58,Math.min(.65,auth.y*.68)):.27,swing?Math.max(-.42,Math.min(.7,auth.z*.8)):.12)).normalize();
+  const guard=chest.add(new V(.035*H,-.075*H,.17*H)),center=V.Lerp(guard,V.Center(r,l),swing?.56:.12);
+  center.y=Math.min(center.y,chest.y+.015*H);center.z=Math.max(center.z,chest.z+.145*H);
+  const half=.076*H,targets=[center.add(axis.scale(half)),center.subtract(axis.scale(half))],rot=[],deltas=[],elbows=[at(6).clone(),at(12).clone()];
+  for(let j=0;j<2;j++){
+   const y=j?13:7,sign=j?1:-1,fore=at(y).subtract(at(y-1)).normalize(),across=V.Cross(axis,fore);
+   if(across.lengthSquared()<.001)across.copyFrom(V.Cross(axis,front));across.normalize();
+   const normal=V.Cross(across,axis).normalize(),grip=Q.RotationQuaternionFromAxis(axis.scale(sign),normal.scale(-1),across.scale(sign));
+   rot[j]=Q.Slerp(bones[y].getRotationQuaternion(B.Space.WORLD),grip,.82);deltas[j]=V.Zero();
+   rig.palmOffsets[j].rotateByQuaternionToRef(rot[j],deltas[j]);
+  }
+  // Solve reachable wrist positions for palm targets; retain the authored elbow pole.
+  for(let step=0;step<6;step++)for(let j=0;j<2;j++){
+   const y=j?11:5,start=at(y),v=targets[j].subtract(deltas[j]).subtract(start),d=v.length(),reach=(bones[y+1].position.length()+bones[y+2].position.length())*.985;
+   if(d>reach){const shift=v.scale((reach-d)/d);targets[0].addInPlace(shift);targets[1].addInPlace(shift)}
+  }
+  for(let j=0;j<2;j++){
+   const y=j?11:5,end=targets[j].subtract(deltas[j]),start=at(y),v=end.subtract(start),d=Math.max(1e-6,v.length()),dir=v.scale(1/d);
+   const upper=bones[y+1].position.length(),lower=bones[y+2].position.length(),along=(upper*upper-lower*lower+d*d)/(2*d),pole=elbows[j].subtract(start),fallback=new V(j?1:-1,-1,-.45),bend=pole.subtract(dir.scale(V.Dot(pole,dir)));
+   if(bend.lengthSquared()<.00001)bend.copyFrom(fallback.subtract(dir.scale(V.Dot(fallback,dir))));bend.normalize();
+   const elbow=start.add(dir.scale(along)).add(bend.scale(Math.sqrt(Math.max(0,upper*upper-along*along))));
+   for(const [n,goal] of [[y,elbow],[y+1,end]]){
+    const origin=at(n),before=at(n+1).subtract(origin).normalize(),after=goal.subtract(origin).normalize(),q=Q.Identity();
+    Q.FromUnitVectorsToRef(before,after,q);bones[n].setRotationQuaternion(q.multiply(bones[n].getRotationQuaternion(B.Space.WORLD)),B.Space.WORLD);sk.computeAbsoluteMatrices(true);
+   }
+   bones[y+2].setRotationQuaternion(rot[j],B.Space.WORLD);sk.computeAbsoluteMatrices(true);
+  }
+  const palms=rig.palmMoments.map(ms=>{const v=V.Zero();for(const m of ms){const mx=bones[m.bone].getAbsoluteTransform();v.addInPlace(V.TransformNormal(m.vec,mx)).addInPlace(mx.getTranslation().scale(m.weight))}return v});
+  const pd=palms[0].subtract(palms[1]),distance=pd.length(),actualAxis=distance>.09*H&&distance<.23*H?pd.scale(1/distance):axis;
+  prop.position.copyFrom(V.Center(palms[0],palms[1]));
+  const right=V.Cross(actualAxis,Math.abs(actualAxis.z)>.985?V.Right():front).normalize();
+  prop.rotationQuaternion.copyFrom(Q.RotationQuaternionFromAxis(right,actualAxis,V.Cross(right,actualAxis)));
+  prop.metadata={gap:Math.abs(distance-2*half)/(2*H),palmGrip:true};
+  if(rig.slashing)sk.prepare(true);
+  sampleEdge();
+ }
  const obs=scene.onBeforeRenderObservable.add(()=>{
   if(!m.isEnabled()){sampleEdge();return;}
   sk.computeAbsoluteMatrices(true);
@@ -481,6 +552,7 @@ function equipNinja(B,scene,m,sk,H,rig){
    const back=at(2);prop.position.set(back.x,back.y-.14*H,back.z-.19*H);
    prop.rotationQuaternion.copyFrom(Q.FromEulerAngles(0,0,-.39));sampleEdge();return;
   }
+  if(rig.palmOffsets){palmGrip();return;}
   const showcase=scene.metadata?.classicNinjaShowcase===true;
   const center=V.Lerp(r,l,.32);
   if(showcase){
