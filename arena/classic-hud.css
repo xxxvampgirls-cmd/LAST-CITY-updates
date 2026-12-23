@@ -221,6 +221,7 @@ body.inmatch #stage {--hud-opacity:1}
  body.inmatch #stage[data-hud-size=large] {--diam:46px}
 }
 @media (orientation:portrait) and (max-width:480px) {
+ body.inmatch #stage #combatUtility #home {width:60px;min-width:60px!important}
  body.inmatch #stage[data-hud-size=large] {--diam:clamp(46px,13vw,52px)}
  body.inmatch #stage .skills {bottom:calc(var(--bottom) + 60px)}
  body.inmatch #stage #stick {bottom:calc(var(--bottom) + 64px)}
