@@ -144,5 +144,10 @@
   "Устранение скольжения героев при атаке": "Fixing hero foot sliding during attacks",
   "Синергия опубликована. В тестовой сцене восемь героев получили исправление ног; следующая проверка CI.": "Synergy released. Eight heroes have a tested foot-contact fix; CI is next.",
   "Classic 176.7 (#173): синергия ультимейтов и атакующих питомцев 7 уровня.": "Classic 176.7 (#173): ultimate and level-seven pet attack synergy.",
-  "Classic 176.7: CI 6/6, 5/5 unit, четыре полных матча 5×5, 52 синергии, три точных публичных файла.": "Classic 176.7: CI 6/6, 5/5 unit, four full 5v5 matches, 52 synergies, three exact public files."
+  "Classic 176.7: CI 6/6, 5/5 unit, четыре полных матча 5×5, 52 синергии, три точных публичных файла.": "Classic 176.7: CI 6/6, 5/5 unit, four full 5v5 matches, 52 synergies, three exact public files.",
+  "Движения героев · Cloudflare Pages": "Hero motion · Cloudflare Pages",
+  "Живое окружение и характеры": "Living environment and personalities",
+  "Исправление ног опубликовано. В работе пространственный звук воды и кустов, сценки Майка и Кицунэ.": "Grounded motion released. Spatial water and foliage sounds, Mayk and Kitsune vignettes are in progress.",
+  "Classic 176.8 (#174): постановка ног при движущейся атаке остальных восьми героев.": "Classic 176.8 (#174): grounded moving strikes for eight additional heroes.",
+  "Classic 176.8: CI 6/6, реальная 3D-сцена всех десяти моделей, три точных публичных файла.": "Classic 176.8: CI 6/6, real 3D scene with all ten models, three exact public files."
 }
