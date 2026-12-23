@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 175.6 · Боевые контакты и FAST AUTO QA (#162) · Cloudflare Pages
 
-**Обновлено:** 23.12.2026, 08:49 (Израиль)
+**Обновлено:** 23.12.2026, 08:55 (Израиль)
 
 **Очередь:** 77,6% закрытых пунктов · 45 готово / 8 в работе / 5 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** Final04 / визуальная гибель / RU-EN · Параллельные тестовые кандидаты Final04 в финальном CI; устранение проваливания героев при смерти — отдельный тест #164.
+**Сейчас:** Final04 / визуальная гибель / RU-EN · Параллельные тестовые кандидаты Final04: парный 5×5 совпал, визуальная приёмка ожидается; гибель всех 10 героев проверена в 3D; интеграция впереди.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -31,7 +31,7 @@
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-4 — пять сложностей](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L104) — готово · Проверено и выполнено.
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-5 — производительность и приёмка](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L105) — готово · Проверено и выполнено.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [COMBAT READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L110) — готово · Проверено и выполнено.
-- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO-DEATH-VISUAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — в работе · PR #164, 4/4 unit; целевой реальный 3D тест десяти героев, публикации нет.
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO-DEATH-VISUAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — в работе · 4/4 unit и браузерный тест 10 героев пройдены; плавное исчезновение на земле, прежние 7 с до возрождения. Полный CI после интеграции.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · Два контрпредмета опубликованы в 174.8, дальнейшие сборки и связки остаются.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L113) — в работе · Мастерство, задания, титулы и коллекционные печати опубликованы; остальные косметические/совместные анимации остаются.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — готово · Проверено и выполнено.
@@ -68,7 +68,7 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SAKURA-BRAND-TYPOGRAPHY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L171) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [LIVING CITY → существующее лобби, Dancing Heroes Lobby и коллекции](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L173) — ожидает
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [SMART REPLAY → после устойчивого журнала событий AUTO QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L174) — ожидает
-- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L180) — в работе · Настоящие desktop/mobile 3D и контакты пройдены; итоговый кандидат 175.7 проверяется полным парным 5×5. Визуальная приёмка ещё не получена.
+- Интеграция готового комплекта Codex · Classic · [FINAL04-INTEGRATION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L180) — в работе · Парный 5×5 совпал (18:38), desktop/mobile 3D пройдены. CI повторяется после корректировки старого теста ZIP; ожидается визуальная приёмка.
 - Срочное рекламное видео · Patreon · [OFFICIAL GAMEPLAY TEASER 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L184) — готово · Проверено и выполнено.
 - Срочное рекламное видео · Patreon · [DAY & NIGHT SHOWCASE 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L186) — готово · Проверено и выполнено.
 - LAST CITY Classic · RU/EN — полная локализация · [CLASSIC-LOCALIZATION-RU-EN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L190) — в работе · 760 фраз, включая HUD, питомцев, мастерство, сборки, статус; 7/7 unit. Полная локализация и браузерная проверка впереди.
@@ -90,6 +90,8 @@
 
 ## Проверки
 
+- Final04 175.7: парные 5×5, 1118,08 игровых секунд, состояние совпало; desktop/mobile LOD и анимации проверены.
+- Гибель героев: 4/4 unit и 40 поз десяти реальных ригов; прежний респаун 7 с.
 - Гибель героев: 4/4 unit проб тела, зазора, fade и детерминированных частиц; реальная 3D проверка впереди.
 - Раздел статуса: 39 исторических записей и 91 тест превышали 12/15, исправлен генератор; полный журнал остаётся в PROGRESS.md.
 - Final04: реальные desktop/mobile LOD, Revive, Break/Reform и MAYK; 25 урона, 0,192 с на исходной и новой модели.
@@ -103,11 +105,10 @@
 - FAST AUTO QA #161: точные 4/4 unit подтверждены повторно, merge b153162e; игра не изменена.
 - PREMIUM COMBAT FX: реальные сцены блока 25, атаки питомца 36 и замаха 25; прежние повреждения и тайминги сохранены.
 - Night Hunt #160: 4 пары полных 5×5 до победы, длительность +5,57–40,50%, три разных исхода, выявленных нарушений навигации/защищённых зон нет; баланс предварительный, реальные аппаратные FPS не измерены.
-- FAST AUTO QA #161: 4 unit, x1/x30 на реальной Classic 175.4 за 12 игровых секунд с равными состояниями; сравнение старых логов без повторных матчей.
-- Кандидат 175.5: реальные мобильные 3D риги, 101 контакт, 10 волков, 4 аудиобуфера, законная награда, ноль выявленных нарушений сухого берега/коллизий/защиты и возврат. 12 unit/asset.
 
 ## Блокеры и действия
 
+- Final04 ожидает визуальной приёмки владельца и полного CI.
 - Физические Android/RTX FPS и APK не подтверждены.
 - Онлайн пока только концепция.
 - Отсутствуют готовые согласованные модели восьми запрошенных питомцев; не подменять их.
