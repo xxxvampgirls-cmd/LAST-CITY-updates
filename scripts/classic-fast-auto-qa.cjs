@@ -100,7 +100,8 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  const maxSeconds=+(process.env.QA_SECONDS||2400),scenario=process.env.QA_SCENARIO||'start',qaMemory=process.env.QA_MEMORY==='1';
  assert.ok(maxSeconds>0&&maxSeconds<=2400);
  assert.ok(['start','pet-scout'].includes(scenario));
- const species=process.env.PET||'fox',nightOption=process.env.QA_NIGHT_HUNT||'auto';
+ const species=process.env.PET||'fox',nightOption=process.env.QA_NIGHT_HUNT||'auto',final04Option=process.env.QA_FINAL04||'auto';
+ assert.ok(['0','1','auto'].includes(final04Option),'invalid QA_FINAL04');
  assert.ok(['0','1','auto'].includes(nightOption),'invalid QA_NIGHT_HUNT');
  for(const [map,team,seed] of cases){const runs=[];for(const speed of speeds){
  const page=await browser.newPage({ignoreHTTPSErrors:true,viewport:{width:1280,height:760}});
@@ -108,7 +109,7 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  await page.addInitScript(()=>{window.requestAnimationFrame=()=>0;Object.defineProperty(performance,'now',{value:()=>0});let seed=137;Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);});
  if(process.env.CLASSIC_VENDOR_DIR)await page.route(/^https:\/\/cdn\.jsdelivr\.net\/npm\/(?:babylonjs|babylonjs-loaders)@9\.39\.0\//,r=>r.fulfill({path:path.resolve(process.env.CLASSIC_VENDOR_DIR||path.resolve(__dirname,'../../p95/vendor'),new URL(r.request().url()).pathname.split('/').pop()),contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}}));
  await page.addInitScript({content: 'window.__classicQaNightSample='+sampleNightHunt.toString()+';window.__classicQaNightDamage='+recordNightDamage.toString()+';'});
- const res=await page.goto(origin+'/?v=fast-auto-qa&gpu=0'+(nightOption==='auto'?'':'&nightHunt='+nightOption),{waitUntil:'domcontentloaded',timeout:55000});
+ const res=await page.goto(origin+'/?v=fast-auto-qa&gpu=0'+(nightOption==='auto'?'':'&nightHunt='+nightOption)+(final04Option==='auto'?'':'&final04='+final04Option),{waitUntil:'domcontentloaded',timeout:55000});
  const response=await res.body(), hash=crypto.createHash('sha1').update('blob '+response.length+'\0').update(response).digest('hex');
  console.log('HTML',hash);if(process.env.EXPECT_INDEX)assert.equal(hash,process.env.EXPECT_INDEX,'deployment changed');
  await page.waitForFunction(()=> typeof update==='function'&&typeof bot==='function'&&typeof window.ClassicHeroDrive?.reset==='function'&&!!document.querySelector('#lobby button'),null,{timeout:35000});

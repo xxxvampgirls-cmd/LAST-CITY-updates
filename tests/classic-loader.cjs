@@ -35,7 +35,9 @@ if(name==='touch-range'){
 }
 if(name==='touch-fallback')await p.route('**/LAST_CITY_anatomy_v2.zip',r=>r.request().headers().range?r.fulfill({status:416,body:'test: byte ranges disabled'}):r.continue());
 if(name==='touch-fallback')await p.route(/\/classic-hero-mobile\/oni\.glb(?:\?|$)/,r=>r.fulfill({status:404,body:'test: compact Oni unavailable'}));
-await p.goto('http://127.0.0.1:'+server.address().port+'/?gpu=0',{waitUntil:'domcontentloaded'});
+// This case explicitly exercises the retained legacy ZIP-range cancellation path.
+// Final04's default Sakura GLBs deliberately bypass that archive (covered separately).
+await p.goto('http://127.0.0.1:'+server.address().port+'/?gpu=0'+(name==='touch-range'?'&final04=0':''),{waitUntil:'domcontentloaded'});
 await p.locator('#skipIntro').click({timeout:1800}).catch(()=>{});await p.locator('button.lc-v2-play').click();const loader=p.locator('#assetLoading');await loader.waitFor({state:'visible'});
 if(await loader.getAttribute('data-arena')!==String(map))throw Error('map');
 const art=['sakura-twilight.webp','tokyo.svg','chimera.svg','citadel.svg','last-city.svg'][map];
