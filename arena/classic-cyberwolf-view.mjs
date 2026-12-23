@@ -1,3 +1,4 @@
+import {makeCorpseContact} from './classic-hero-death.mjs?v=1';
 import {floorContact} from './classic-feet.mjs?v=monster1';
 const sat=x=>Math.max(0,Math.min(1,x)),smooth=t=>t*t*(3-2*t);
 const GAIT={Walk:42,Return:45,Run:62,Circle:44,Stalk:45};
@@ -58,7 +59,14 @@ export function createCyberwolfView(B,scene,height,species='cyberwolf'){
   const foot=skin?floorContact(skin,r,height,2.2):null;
   const warning=new B.Mesh('cyberwolf pounce warning',scene);warning.material=alertMat;warning.isPickable=false;warning.setEnabled(false);
   const u={r,warning,a,names,targets,meshes,lo,scale,phase:0,travel:z.travel||0,serial:-1,active:null};
-  u.obs=scene.onBeforeRenderObservable.add(()=>{if(u.r.isEnabled()&&u.plant)foot?.();});
+  u.obs=scene.onBeforeRenderObservable.add(()=>{
+   if(!u.r.isEnabled()||!u.plant)return;
+   if(u.sakuraLord){
+    // The native Lord's broad armored feet exceed the single-mesh sole probe.
+    u.groundContact??=makeCorpseContact(meshes.filter(m=>m.skeleton&&m.getTotalVertices()),r,height);
+    const y=r.position.y;u.groundContact(0);r.position.y=y+Math.max(0,Math.min(5,r.position.y-y));
+   }else foot?.();
+  });
   return u;
  }
  function discard(u){
@@ -155,7 +163,7 @@ export function createCyberwolfView(B,scene,height,species='cyberwolf'){
     const p=k.target.position,q=k.target.rotationQuaternion;
     B.Vector3.LerpToRef(k.p,p,smooth(alpha),p);B.Quaternion.SlerpToRef(k.q,q,smooth(alpha),q);
    }else u.blend=false;
-   u.clip=clip;u.plant=!drone&&!['Lunge','Charge','Death','Respawn'].includes(mode);warn(u,z,v.time);
+   u.sakuraLord=lord&&w.index===0;u.clip=clip;u.plant=!drone&&!['Lunge','Charge','Death','Respawn'].includes(mode);warn(u,z,v.time);
   }
   motes(zs,v.time,v);
  }

@@ -34,6 +34,7 @@ on:
       - 'tests/classic-bot-pet-support*'
       - 'tests/classic-pet-emotions*'
       - 'tests/classic-night-hunt*'
+      - 'tests/classic-boss-contact-browser.cjs'
       - 'tests/classic-final04-*'
       - 'tests/classic-hero-death*'
       - 'tests/classic-localization*'
@@ -175,6 +176,7 @@ jobs:
           node --test tests/classic-night-hunt.test.cjs tests/classic-night-hunt-asset.test.cjs
           node tests/classic-night-hunt-browser.cjs
           node tests/classic-night-hunt-contact-browser.cjs
+          node tests/classic-boss-contact-browser.cjs
           node --test tests/classic-fast-auto-qa-compare.test.cjs tests/classic-fast-auto-qa-night.test.cjs
           node --test tests/classic-team-combo.test.cjs
           node tests/classic-team-combo-browser.cjs
