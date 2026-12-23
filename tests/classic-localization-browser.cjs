@@ -7,7 +7,8 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
   const p=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,ignoreHTTPSErrors:true}),errors=[];
   p.on('pageerror',e=>errors.push(e.message));
   await p.addInitScript(()=>{Element.prototype.requestFullscreen=async()=>{};localStorage.setItem('last-city-profile-v03',JSON.stringify({hero:1,map:0,tutorial:'complete'}))});
-  if(process.env.CLASSIC_VENDOR)await p.route('https://**/*',r=>{const name=new URL(r.request().url()).pathname.split('/').pop(),f=path.join(process.env.CLASSIC_VENDOR,name);if(name==='status-data.json'||name==='status-data.en.json')return r.fulfill({path:path.resolve(__dirname,'..',name),contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'}});return fs.existsSync(f)?r.fulfill({path:f,contentType:'text/javascript'}):r.abort()});
+  if(process.env.CLASSIC_VENDOR)await p.route('https://**/*',r=>{const f=path.join(process.env.CLASSIC_VENDOR,new URL(r.request().url()).pathname.split('/').pop());return fs.existsSync(f)?r.fulfill({path:f,contentType:'text/javascript'}):r.abort()});
+  await p.route('https://raw.githubusercontent.com/**/status-data*.json',r=>r.fulfill({path:path.resolve(__dirname,'..',new URL(r.request().url()).pathname.split('/').pop()),contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'}}));
   await p.goto(origin+'/?gpu=0',{waitUntil:'domcontentloaded',timeout:70000});
   await p.locator('#skipIntro').click({timeout:2000}).catch(()=>{});
   await p.locator('[data-classic-language=en]').click();

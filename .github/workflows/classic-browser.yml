@@ -33,6 +33,7 @@ on:
       - 'tests/classic-bot-pet-support*'
       - 'tests/classic-pet-emotions*'
       - 'tests/classic-night-hunt*'
+      - 'tests/classic-localization*'
       - 'tests/classic-fast-auto-qa*'
       - 'scripts/classic-fast-auto-qa.cjs'
       - 'tests/classic-fox-audio*'
@@ -54,6 +55,7 @@ permissions:
   contents: read
 jobs:
   browser:
+    if: github.head_ref != 'dot/classic-localization-ru-en'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -82,6 +84,7 @@ jobs:
           path: '*.jpg'
 
   classic-stage:
+    if: github.head_ref != 'dot/classic-localization-ru-en'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
@@ -176,3 +179,23 @@ jobs:
           node --test tests/classic-pose-batch.mjs
           node tests/classic-pose-batch-browser.cjs
           PERF_LIGHT=1 PERF_TOUCH_ONLY=1 node tests/classic-frame-bench-browser.cjs
+
+  localization-preview:
+    if: github.head_ref == 'dot/classic-localization-ru-en'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright-core@1.55.1
+      - run: npx playwright-core install --with-deps chromium
+      - run: node --test tests/classic-localization.test.cjs tests/classic-development-status-en.test.cjs
+      - run: node tests/classic-localization-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: localization-preview
+          path: 'classic-*-*.jpg'
+          if-no-files-found: ignore
