@@ -17,10 +17,118 @@
     'Тануки':.82, 'Серебряный ниндзя':.80, 'Хранитель леса':1.04, 'Кицунэ':.88,
     'Лавовый голем':1.20, 'Энергоголем':1.12
   };
+  // Small local nature Foley. River texture is continuous (no ocean-like
+  // swells): layered filtered turbulence plus short, dispersed droplets.
+  const sat=v=>Math.max(0,Math.min(1,v));
+  const smooth=v=>{v=sat(v);return v*v*(3-2*v);};
+  function seeded(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
+  function waterBuffer(c){
+    const rate=Math.min(c.sampleRate,24000),n=Math.round(rate*8),overlap=Math.round(rate*.18);
+    const b=c.createBuffer(1,n,rate),data=b.getChannelData(0),raw=new Float32Array(n+overlap),rnd=seeded(538127);
+    let fast=0,mid=0,low=0,detail=0,next=0;
+    const bubbles=Array.from({length:3},()=>({amp:0,phase:0,hz:0,fall:0}));
+    let bi=0;
+    for(let i=0;i<raw.length;i++){
+      const noise=rnd()*2-1;
+      fast+=.37*(noise-fast);mid+=.071*(noise-mid);low+=.015*(noise-low);
+      detail+=.006*((rnd()*2-1)-detail);
+      if(i>=next){
+        const v=bubbles[bi++%bubbles.length];
+        v.amp=.035+rnd()*.077;v.phase=rnd()*Math.PI*2;v.hz=530+rnd()*1340;v.fall=Math.exp(-1/(rate*(.008+rnd()*.017)));
+        next=i+Math.round(rate*(.025+rnd()*.093));
+      }
+      let trickle=0;
+      for(const v of bubbles){
+        v.phase+=Math.PI*2*v.hz/rate;v.hz*=.99995;
+        trickle+=Math.sin(v.phase)*v.amp;v.amp*=v.fall;
+      }
+      raw[i]=(.46*(fast-mid)+.27*(mid-low)+.065*(noise-fast)+.11*low)*(1+detail*.42)+trickle;
+    }
+    // Crossfade tail into the loop entrance; no click or periodic fade to silence.
+    for(let i=0;i<n;i++){const u=i<overlap?smooth(i/overlap):1;data[i]=i<overlap?raw[n+i]*(1-u)+raw[i]*u:raw[i];}
+    return b;
+  }
+  function rustleBuffer(c,variant){
+    const rate=Math.min(c.sampleRate,24000),n=Math.round(rate*(.33+.034*variant)),b=c.createBuffer(1,n,rate),data=b.getChannelData(0);
+    const rnd=seeded(63187+variant*1739),bursts=Array.from({length:5+variant},(_,i)=>({at:.016+i*.045+rnd()*.043,width:.012+rnd()*.037,amp:.28+rnd()*.72}));
+    let fast=0,mid=0,low=0;
+    for(let i=0;i<n;i++){
+      const w=rnd()*2-1,t=i/rate;fast+=.55*(w-fast);mid+=.12*(w-mid);low+=.025*(w-low);
+      let grains=0;for(const v of bursts){const x=(t-v.at)/v.width;grains+=Math.exp(-x*x)*v.amp;}
+      const edge=Math.min(1,i/(rate*.008),(n-1-i)/(rate*.024));
+      data[i]=((fast-mid)*.65+(mid-low)*.17+(w-fast)*.16)*grains*edge*.65;
+    }
+    return b;
+  }
+  function nearestWater(river,p,size){
+    // The river follows the map diagonal; refine along the real curved centre.
+    const max=Number.isFinite(size)?size:1600,limit=t=>Math.max(0,Math.min(max,t));
+    let t=limit((p.x+p.y)*.5),best=river.stream(t),d=Math.hypot(best.x-p.x,best.y-p.y);
+    for(const step of [128,48,18,6]){
+      const left=limit(t-step),right=limit(t+step);
+      for(const at of [left,right]){const v=river.stream(at),q=Math.hypot(v.x-p.x,v.y-p.y);if(q<d){best=v;d=q;t=at;}}
+    }
+    return {source:best,range:Math.max(0,d-35)};
+  }
+  function natureFoley(){
+    let water=null,waterBody=null,rustleBodies=[],position=null,contact=null,walk=0,last=-Infinity,variant=0;
+    const rustles=new Set();
+    function stopWater(){if(!water)return;const {o,level,c}=water;water=null;level.gain.setTargetAtTime(0,c.currentTime,.045);try{o.stop(c.currentTime+.18)}catch{}}
+    function stop(){
+      stopWater();position=contact=null;walk=0;last=-Infinity;
+      for(const v of rustles){v.level.gain.setTargetAtTime(0,v.c.currentTime,.025);try{v.o.stop(v.c.currentTime+.10)}catch{}}
+      rustles.clear();
+    }
+    function updateWater(s,c,out,p){
+      if(!s.river?.stream){stopWater();return;}
+      const {source,range}=nearestWater(s.river,p,s.size),amount=1-smooth((range-12)/280);
+      if(!water&&amount<=.001)return;
+      if(water&&water.c!==c){stopWater();waterBody=null;}
+      if(!water){
+        waterBody??=waterBuffer(c);
+        const o=c.createBufferSource(),filter=c.createBiquadFilter(),level=c.createGain(),pan=c.createStereoPanner?.();
+        o.buffer=waterBody;o.loop=true;filter.type='lowpass';filter.frequency.value=1500;filter.Q.value=.35;level.gain.value=0;
+        o.connect(filter).connect(level);if(pan)level.connect(pan).connect(out);else level.connect(out);
+        o.onended=()=>{o.disconnect();filter.disconnect();level.disconnect();pan?.disconnect();};
+        water={o,filter,level,pan,c};o.start(c.currentTime);
+      }
+      const t=c.currentTime,night=sat(Number(s.night)||0);
+      water.level.gain.setTargetAtTime(.30*amount*(1-night*.12),t,.16);
+      water.filter.frequency.setTargetAtTime(950+3200*amount,t,.19);
+      water.pan?.pan.setTargetAtTime(Math.max(-.85,Math.min(.85,(s.pan?.(source)??0)*1.22)),t,.14);
+    }
+    function brush(s,c,out,p,zone,strength){
+      // The source is the local player/bush contact, never another hero.
+      if(rustles.size>=2)return;
+      const i=variant++%4,o=c.createBufferSource(),level=c.createGain(),pan=c.createStereoPanner?.();
+      rustleBodies[i]??=rustleBuffer(c,i);o.buffer=rustleBodies[i];level.gain.value=.27+.12*strength;
+      o.connect(level);if(pan){pan.pan.value=(s.pan?.(zone)??0)*.65;level.connect(pan).connect(out);}else level.connect(out);
+      const voice={o,level,c};rustles.add(voice);
+      o.onended=()=>{rustles.delete(voice);o.disconnect();level.disconnect();pan?.disconnect();};
+      o.start(c.currentTime);
+    }
+    function updateBrush(s,c,out,p){
+      const t=c.currentTime,prior=position,d=prior?.hero===p?Math.hypot(p.x-prior.x,p.y-prior.y):0;
+      position={hero:p,x:p.x,y:p.y};
+      let zone=null,depth=-Infinity;
+      for(const b of s.bushes??[]){const v=(b.r||0)+5-Math.hypot(p.x-b.x,p.y-b.y);if(v>0&&v>depth){depth=v;zone=b;}}
+      const entering=zone&&zone!==contact;contact=zone;
+      if(!zone||d>48||prior?.hero!==p){walk=0;return;}
+      if(d<=.45)return;
+      walk+=d;
+      if((entering||walk>=24)&&t-last>=.29){brush(s,c,out,p,zone,sat(depth/18));walk=0;last=t;}
+    }
+    return {stop,tick(s){
+      const c=s.ctx,p=s.player,out=s.output?.('ambience');
+      if(!s.on||s.map!==0||!s.match||s.paused||!p||p.hp<=0||!out||c?.state!=='running'||document.hidden){stop();return;}
+      updateWater(s,c,out,p);updateBrush(s,c,out,p);
+    }};
+  }
   function createClassicQuietAudio(get) {
     let lastRobot=-Infinity, active=0, pos=null, walked=0, lastStep=0, stepSide=0, musicAt=0, musicStep=0;
     let menu=null, menuGain=null, menuGoal=null, menuPending=false, badMenu=false, pauseMusic=null, matchStart=0, inBattle=false;
     let ambient=null, ambientBody=null;
+    const nature=natureFoley();
     let battle=null,battleGain=null,battleWanted=false,battlePending=null,badBattle=false;
     // Background music shares the existing music slider, not the combat FX bus.
     function wantsBattle(s){return !!(s.on&&s.match&&!s.paused&&!document.hidden&&s.map===0);}
@@ -133,6 +241,7 @@
       }
     }
     function stopAmbience() {
+      nature.stop();
       if(!ambient)return;
       const {voice,filter,level,c}=ambient;
       level.gain.setTargetAtTime(0,c.currentTime,.05);
@@ -143,12 +252,14 @@
       const s=get(),c=s.ctx,out=s.output?.('ambience');
       if(!s.on||!out||c.state!=='running'||document.hidden)return;
       const night=map===0?Math.max(0,Math.min(1,Number(s.night)||0)):0;
-      if(ambient?.map===map){
-        if(Math.abs(night-(ambient.night??0))>.025){ambient.night=night;ambient.filter.frequency.setTargetAtTime(470-night*210,c.currentTime,1.2);ambient.level.gain.setTargetAtTime(.19-night*.045,c.currentTime,1.2)}
+      // Sakura's old global surf-like noise is now a quiet diffuse breeze.
+      // Running water itself is local and follows the real river.
+      const local=map===0&&!!s.environment,pitch=local?570:[470,185,320,620,245][map]??470,volume=local?.038:.19;
+      if(ambient?.map===map&&ambient.local===local){
+        if(Math.abs(night-(ambient.night??0))>.025){ambient.night=night;ambient.filter.frequency.setTargetAtTime(pitch-night*210,c.currentTime,1.2);ambient.level.gain.setTargetAtTime(volume*(1-night*.24),c.currentTime,1.2)}
         return;
       }
       stopAmbience();
-      const pitch=[470,185,320,620,245][map]??470;
       if(!ambientBody){
         const rate=c.sampleRate, n=rate*4;
         ambientBody=c.createBuffer(1,n,rate);
@@ -163,18 +274,18 @@
       }
       const voice=c.createBufferSource(),filter=c.createBiquadFilter(),level=c.createGain();
       voice.buffer=ambientBody;voice.loop=true;filter.type='bandpass';filter.frequency.value=pitch-night*210;filter.Q.value=.65;
-      level.gain.value=0;level.gain.setTargetAtTime(.19-night*.045,c.currentTime,.2);
+      level.gain.value=0;level.gain.setTargetAtTime(local?volume*(1-night*.24):.19-night*.045,c.currentTime,.2);
       voice.connect(filter).connect(level).connect(out);
       voice.onended=()=>{voice.disconnect();filter.disconnect();level.disconnect();};
-      voice.start();ambient={map,voice,filter,level,c,night};
+      voice.start();ambient={map,voice,filter,level,c,night,local};
     }
     function tick() {
       const s=get(),c=s.ctx;
       syncBattle();
       if(!s.on||!c||document.hidden){pos=null;walked=0;stopAmbience();return;}
       if(s.match!==inBattle)sync();
-      if(!s.match||s.paused){pos=null;walked=0;if(!s.preview)stopAmbience();return;}
-      ambience(s.map||0);
+      if(!s.match||s.paused){pos=null;walked=0;if(!s.preview)stopAmbience();else nature.stop();return;}
+      ambience(s.map||0);nature.tick(s);
       if(!s.player||s.player.hp<=0){pos=null;walked=0;return;}
       const p=s.player, t=performance.now();
       const d=pos&&pos.hero===p?Math.hypot(p.x-pos.x,p.y-pos.y):0;
