@@ -36,7 +36,7 @@ const server=http.createServer((req,res)=>{
    await fullBox(page.locator('.lc-lobby-maprail .lc-v2-links [data-page="pets"]'));
    assert.match(await shortcut.innerText(),/Пельмешек/);
    await page.locator('.lc-lobby-maprail [data-page="settings"]').tap();
-   await page.locator('#lobbyAudio').tap();
+   assert.equal(await page.evaluate(()=>soundOn),true,'sound must be enabled by default');
    await page.waitForFunction(()=>quietAudio.menuTime()>.45);
    await page.locator('#lobby [data-page=home]:visible').first().tap();
    const goodPreview=species=>page.waitForFunction(s=>{
