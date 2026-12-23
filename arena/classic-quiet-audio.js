@@ -21,6 +21,35 @@
     let lastRobot=-Infinity, active=0, pos=null, walked=0, lastStep=0, stepSide=0, musicAt=0, musicStep=0;
     let menu=null, menuGain=null, menuGoal=null, menuPending=false, badMenu=false, pauseMusic=null, matchStart=0, inBattle=false;
     let ambient=null, ambientBody=null;
+    let battle=null,battleGain=null,battleWanted=false,battlePending=null,badBattle=false;
+    // Background music shares the existing music slider, not the combat FX bus.
+    function wantsBattle(s){return !!(s.on&&s.match&&!s.paused&&!document.hidden&&s.map===0);}
+    function syncBattle(force=false){
+      const s=get(),c=s.ctx,wanted=wantsBattle(s),changed=wanted!==battleWanted;
+      battleWanted=wanted;
+      if(!wanted){
+        if(battle&&!battle.paused)battle.pause();
+        if(battle&&!s.match&&battle.currentTime>0)battle.currentTime=0;
+        return;
+      }
+      if(!c||badBattle||!s.output?.('music'))return;
+      if(!battle){
+        battle=new Audio('./sakura-battle.mp3?v=1762');battle.loop=true;
+        battle.addEventListener('error',()=>{badBattle=true;battle.pause();},{once:true});
+        battleGain=c.createGain();battleGain.gain.value=0;
+        c.createMediaElementSource(battle).connect(battleGain).connect(s.output('music'));
+      }
+      if(changed||force){
+        if(changed)battleGain.gain.setValueAtTime(0,c.currentTime);
+        battleGain.gain.setTargetAtTime(.20,c.currentTime,.4);
+        if(battle.paused&&!battlePending){
+          battlePending=battle.play().catch(()=>{}).finally(()=>{
+            battlePending=null;if(!wantsBattle(get()))battle.pause();
+          });
+        }
+      }
+    }
+    function stopBattle(){battleWanted=false;if(battle&&!battle.paused)battle.pause();}
     const lastVariation=new Map(), cueTimes=new Map();
     function handleEnd(o,...nodes) {
       ++active;
@@ -74,6 +103,7 @@
     }
     function sync(force=false) {
       const s=get(),c=s.ctx;
+      syncBattle(force);
       if(!s.on||!c) return;
       if(s.match!==inBattle && c.state==='running'){
         inBattle=s.match;
@@ -140,6 +170,7 @@
     }
     function tick() {
       const s=get(),c=s.ctx;
+      syncBattle();
       if(!s.on||!c||document.hidden){pos=null;walked=0;stopAmbience();return;}
       if(s.match!==inBattle)sync();
       if(!s.match||s.paused){pos=null;walked=0;if(!s.preview)stopAmbience();return;}
@@ -153,7 +184,7 @@
       if(d>.45&&d<=48&&walked>=distance&&t-lastStep>=175){
         walked=0;lastStep=t;step(s.surface?.(p),p.spec?.name);
       }
-      if(c.state==='running'&&c.currentTime>=musicAt&&c.currentTime>=matchStart){
+      if(s.map!==0&&c.state==='running'&&c.currentTime>=musicAt&&c.currentTime>=matchStart){
         const map=Math.max(0,Math.min(4,s.map||0)), line=palettes[map], note=phrase[musicStep++%phrase.length];
         musicAt=c.currentTime+.69+map*.024;
         if(note!==null)tone([line[note]],.038,false,null,'music');
@@ -169,8 +200,8 @@
         if(b.kind==='tower')cue(0,8,b);
         if(b.kind==='minion'&&performance.now()-lastRobot>2000){lastRobot=performance.now();cue(0,11,b);}
       },
-      stop(){stopAmbience();clearTimeout(pauseMusic);menu?.pause();menuGoal=null;},
-      dispose(){stopAmbience();clearInterval(timer);clearTimeout(pauseMusic);menu?.pause();}
+      stop(){stopBattle();stopAmbience();clearTimeout(pauseMusic);menu?.pause();menuGoal=null;},
+      dispose(){stopBattle();stopAmbience();clearInterval(timer);clearTimeout(pauseMusic);menu?.pause();}
     };
   }
   window.createClassicQuietAudio=createClassicQuietAudio;
