@@ -169,5 +169,10 @@
   "Недельные испытания и косметические титулы": "Weekly challenges and cosmetic titles",
   "Тактические повторы опубликованы. Недельные испытания и сохранение наград проверены локально; далее CI.": "Tactical replays released. Weekly challenges and reward persistence passed local checks; CI is next.",
   "Classic 177.2 (#178): реальные тактические повторы событий матча.": "Classic 177.2 (#178): recorded tactical match-event replays.",
-  "Classic 177.2: CI 6/6, unit 3/3, фактическая запись 3D и мобильный просмотр 2D, скрытая информация исключена.": "Classic 177.2: CI 6/6, unit 3/3, actual 3D recording and mobile 2D playback, hidden information excluded."
+  "Classic 177.2: CI 6/6, unit 3/3, фактическая запись 3D и мобильный просмотр 2D, скрытая информация исключена.": "Classic 177.2: CI 6/6, unit 3/3, actual 3D recording and mobile 2D playback, hidden information excluded.",
+  "Недельные испытания · Cloudflare Pages": "Weekly challenges · Cloudflare Pages",
+  "Индивидуальная специализация десяти героев": "Individual specializations for ten heroes",
+  "Недельные испытания опубликованы. Специализации проверены в четырёх контрольных матчах; далее CI.": "Weekly challenges released. Specializations passed four control matches; CI is next.",
+  "Classic 177.3 (#179): еженедельные испытания и постоянные косметические титулы.": "Classic 177.3 (#179): weekly challenges and permanent cosmetic titles.",
+  "Classic 177.3: CI 6/6, unit 6/6, мобильный итог матча и сохранение титула, обычная награда.": "Classic 177.3: CI 6/6, unit 6/6, mobile match result and title persistence, normal rewards."
 }
