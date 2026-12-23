@@ -556,7 +556,222 @@ E — спутник	E — companion
 Инкубатор	Incubator
 не вылупился	Not hatched
 Язык	Language
-Русский	Russian`;
+Русский	Russian
+Лисёнок	Fox cub
+Верный и настороженный. Держится рядом с героем.	Loyal and alert. Stays close to the hero.
+Пельмешек	Pelmeshek
+Любопытный непоседа. Обнюхивает тропы, играет и быстро догоняет.	Curious and restless. Sniffs trails, plays and catches up quickly.
+Пончик	Ponchik
+Панда	Panda
+Любит бамбук и короткий сон. Переваливается с лапы на лапу, а знакомым машет лапкой.	Loves bamboo and short naps. Ambles along and waves to familiar friends.
+Умка	Umka
+Белый медвежонок	Polar bear cub
+Робкий следопыт. Принюхивается к новым местам, осторожно выглядывает и при встрече застенчиво поднимает лапку.	A shy tracker. Sniffs new places, peeks out carefully and timidly raises a paw when greeting friends.
+Улыбашка	Ulybashka
+Лесной зверёк	Woodland creature
+Весело прыгает, бережёт цветок сакуры и протягивает его встретившемуся другу.	Jumps cheerfully, treasures a sakura flower and offers it to a new friend.
+Шустрик	Shustrik
+Сурикат	Meerkat
+Любопытный разведчик. Встаёт столбиком, осматривает тропы и салютует соседу лапкой.	A curious scout. Stands upright, surveys trails and salutes neighbors with a paw.
+Тигрица	Tigritsa
+Белая тигрица	White tigress
+Любопытная и смелая. Потягивается перед прогулкой, изучает следы и приветствует других поднятой лапой.	Curious and brave. Stretches before walking, studies tracks and greets others with a raised paw.
+Полосатик	Polosatik
+Енот	Raccoon
+Дотошный следопыт: принюхивается, моет лапы на привале и здоровается коротким поклоном.	A meticulous tracker: sniffs around, washes paws during breaks and greets others with a short bow.
+Удар бамбука	Bamboo Strike
+Перехват	Intercept
+Золотой след	Golden Trail
+По следу	On the Trail
+Дар сакуры	Sakura Gift
+Снежный прыжок	Snow Leap
+Ледяная волна	Ice Wave
+Знакомство	Introduction
+Первое доверие	First Trust
+Добрые друзья	Good Friends
+Верный спутник	Loyal Companion
+Родные души	Kindred Spirits
+Связь сакуры	Sakura Bond
+Лисья радость	Fox Joy
+Хранитель друга	Friend's Guardian
+Испытанная дружба	Tested Friendship
+Неразлучные	Inseparable
+Присесть	Sit down
+Внимание	Alert
+Радостный прыжок	Joyful Leap
+Угощение	Treat
+Позвать друга	Call a friend
+Бамбук	Bamboo
+Помахать лапкой	Wave
+Принюхаться	Sniff
+Застенчивый привет	Shy greeting
+Цветок сакуры	Sakura flower
+Подарить цветок	Offer flower
+Осмотреться	Look around
+Салют лапкой	Paw salute
+Потянуться	Stretch
+Приветствие	Greeting
+Умыться	Groom
+Поклон	Bow
+Свободные движения	Free movement
+Радость встречи	Joyful meeting
+Обычный	Common
+Лепесток сакуры	Sakura Petal
+Редкий	Rare
+Лунный нефрит	Moon Jade
+Легендарный	Legendary
+Алое энсо	Crimson Enso
+Первый бой	First Battle
+Победа дня	Victory of the Day
+Два сражения	Two Battles
+Ученик сакуры	Sakura Apprentice
+Страж цитадели	Citadel Guard
+Легенда LAST CITY	LAST CITY Legend
+Луч рассвета	Dawn Ray
+Путь воина	Warrior's Path
+Орден алого круга	Order of the Crimson Circle
+Золотая добыча	Golden Spoils
++10 монет в добыче	+10 loot coins
+Импульс плазмы	Plasma Pulse
+Навыки −15% перезарядки	Abilities: −15% cooldown
+Энергобарьер	Energy Barrier
+Поглощает 45 урона	Absorbs 45 damage
+След волка	Wolf's Trail
+Скорость +8%	Movement speed +8%
+Ремонтный импульс	Repair Pulse
+До +48 HP за 6 сек.	Up to +48 HP over 6s
+Рудное лезвие	Ore Blade
++6 к обычной атаке	+6 basic attack damage
+Обновления и разработка	Updates and development
+не определена	Unknown
+Обновить статус	Refresh status
+Полная очередь на GitHub	Full queue on GitHub
+Доступно новое обновление	A new update is available
+Версии совпадают	Versions match
+Не удалось подтвердить наличие обновления	Could not confirm update availability
+Доля закрытых пунктов очереди	Completed queue items
+нет подтверждённой оценки	No confirmed estimate
+В работе	In progress
+Ожидает	Waiting
+Полная очередь	Full queue
+История обновлений	Update history
+Результаты проверок	Test results
+Блокеры и действия	Blockers and actions
+Требуемых действий не зафиксировано.	No required actions recorded.
+Проверяю статус…	Checking status…
+Статус обновлён	Status updated
+Нет связи. Показаны последние сохранённые данные.	Offline. Showing the last saved data.
+Не удалось загрузить статус. Попробуй ещё раз.	Could not load status. Try again.
+WASD · движение　/　C · камера　/　F · модуль	WASD · move　/　C · camera　/　F · module
+Качество	Quality
+Лимит FPS	FPS limit
+Время суток · Сад сакуры	Time of day · Sakura Garden
+Слабые вспышки	Reduced flashes
+Без тряски	No screen shake
+Разработчик · T	Developer · T
+Исходный ракурс	Reset view
+Развернуть камеру	Rotate camera
+Буря	Storm
+Уворот	Dodge
+Раскол	Shatter
+Сильная атака	Heavy attack
+Лорд на арене	Lord on the field
+Союзная осада	Allied siege
+Вражеская осада	Enemy siege
+Осадная волна за захват	Siege wave for capture
+I · Захватите с союзниками	I · Capture with allies
+II · Броня +8%	II · Armor +8%
+III · Броня +16%	III · Armor +16%
+Захватите с союзниками	Capture with allies
+Сопровождайте по центру	Escort down mid
+Защитите центр	Defend mid
+Показать осаду на карте	Show siege on map
+Показать логово Лорда	Show Lord's lair
+к базе	to base
+охота	hunt
+охрана	guard
+отряд	squad
+рядом	nearby
+поиск	searching
+сидит	sitting
+дозор	lookout
+спит	sleeping
+след	trail
+атака	attack
+отскок	bounce
+верхней	top
+средней	mid
+нижней	bottom
+верхнюю	top
+среднюю	mid
+нижнюю	bottom
+Испытание выполнено: Лорд захвачен	Challenge complete: Lord captured
+Испытание не выполнено: Лорд не захвачен вашей командой	Challenge failed: your team did not capture the Lord
+Соберитесь с союзниками у логова Лорда, прежде чем начать бой.	Group up at the Lord's lair before engaging.
+Если открыто несколько линий, остановите ближайшую к базе волну и позовите союзников на вторую.	If several lanes are open, stop the wave closest to your base and call allies to the second lane.
+Если открыто несколько линий, идите за волной, которая уже ближе к вражеской базе.	If several lanes are open, follow the wave closest to the enemy base.
+Если соперник возьмёт Лорда, соберитесь у средней башни и остановите осаду.	If the enemy captures the Lord, regroup at the mid tower and stop the siege.
+После захвата Лорда сопровождайте осадного миньона по центру.	After capturing the Lord, escort the siege minion down mid.
+Перед атакой на башню дождитесь своей волны миньонов.	Wait for your minion wave before attacking a tower.
+Ключевые цели	Key objectives
+На следующий матч	For the next match
+Подойди к цели	Move closer to the target
+Боевые эффекты и шаги	Combat effects and footsteps
+Музыка	Music
+Окружение	Environment
+Интерфейс	Interface
+Тест героев	Hero testing
+Тестирование героев Classic DEV	Classic DEV hero testing
+Анимация	Animation
+Камера	Camera
+Скорость теста	Test speed
+Поиск анимации	Search animations
+Название или ID клипа	Clip name or ID
+Союзники	Allies
+Противники	Enemies
+Игровая	Game view
+Спереди	Front
+Сбоку	Side
+Сзади	Back
+Крупно	Close-up
+Кадр клипа	Clip frame
+Проиграть	Play
+Движение лисёнка	Fox cub movement
+Ожидание	Idle
+Смотрит	Looking
+Бег	Run
+Прыжок	Jump
+Сидит	Sitting
+Авто: спутник в матче	Auto: companion in match
+Не удалось получить движения лисёнка.	Could not load fox cub movements.
+Авто: движения матча	Auto: match actions
+Не удалось получить список анимаций.	Could not load animation list.
+Не удалось переключить героя.	Could not switch hero.
+Параметр не применился.	Setting was not applied.
+Скелет	Skeleton
+Коллизии	Collisions
+Тест существ	Creature testing
+Classic DEV: тест существ	Classic DEV: creature testing
+Существо	Creature
+Скорость матча (DEV)	Match speed (DEV)
+Показать коллизии	Show collisions
+Модель	Model
+Текущий клип	Current clip
+Поведение	Behavior
+Угроза	Threat
+Выбрать существо	Choose creature
+Авто: поведение матча	Auto: match behavior
+Не удалось прочитать состояние матча.	Could not read match state.
+Не удалось применить настройку.	Could not apply setting.
+Вожак ночной стаи	Night Pack Alpha
+Ночной охотник	Night Hunter
+СКРЫТНОСТЬ · В КУСТАХ	CONCEALED · IN BUSHES
+РАСКРЫТ · В КУСТАХ	REVEALED · IN BUSHES
+прикрытие	cover
+перехват	intercept
+Длинные тени · следующий матч	Long shadows · next match
+Разрушено башен:	Towers destroyed:
+Захваты Лорда:	Lord captures:`;
  const dictionary=Object.freeze(Object.fromEntries(pairs.split('\n').map(row=>row.split('\t'))));
  const patterns=[
   [/^Золото матча: (\d+) ◈$/,m=>'Match gold: '+m[1]+' ◈'],
@@ -600,7 +815,27 @@ E — спутник	E — companion
   [/^(.+) · (разрушение, покиньте мост|аварийно восстановлен)$/,(m,t)=>t(m[1])+' · '+(m[2]==='аварийно восстановлен'?'emergency repair complete':'collapsing, leave the bridge')],
   [/^(.+) разрушен · ищите другой переход$/,(m,t)=>t(m[1])+' destroyed · find another crossing'],
   [/^(.+) восстановлен$/,(m,t)=>t(m[1])+' repaired'],
-  [/^(.+) атакует$/,(m,t)=>t(m[1])+' attacking']
+  [/^(.+) атакует$/,(m,t)=>t(m[1])+' attacking'],
+  [/^Лорд через (.+)$/,m=>'Lord in '+m[1]],
+  [/^Фаза матча: (.+)$/,(m,t)=>'Match phase: '+t(m[1])],
+  [/^Возрождение · (.+)$/,(m,t)=>'Respawn · '+t(m[1])],
+  [/^При сильном давлении вернитесь на (верхнюю|среднюю|нижнюю) линию до падения последней башни\.$/,(m,t)=>'Under heavy pressure, return to '+t(m[1])+' lane before the last tower falls.'],
+  [/^Когда путь открыт, идите с миньонами к базе по (верхней|средней|нижней) линии\.$/,(m,t)=>'Once the path is open, advance with your minions toward the base along '+t(m[1])+' lane.'],
+  [/^Установленная версия: (.+)$/,(m,t)=>'Installed version: '+t(m[1])],
+  [/^Опубликована: (.+)$/,(m,t)=>'Published: '+t(m[1])],
+  [/^Закрыто (\d+) из (\d+) · В работе (\d+) · Ожидают (\d+)$/,m=>'Completed '+m[1]+' of '+m[2]+' · Active '+m[3]+' · Waiting '+m[4]],
+  [/^(\d+(?:[.,]\d+)?)% закрытых пунктов, не готовность игры\.$/,m=>m[1].replace(',','.')+'% of queue items completed, not overall game readiness.'],
+  [/^Оценка времени: (.+)$/,(m,t)=>'Estimated time: '+t(m[1])],
+  [/^Данные на (.+) \(Израиль\)$/,m=>'Updated '+m[1]+' (Israel)'],
+  [/^(\d+) из (\d+) клипов$/,m=>m[1]+' of '+m[2]+' clips'],
+  [/^Вариант: (.+)$/,(m,t)=>'Variant: '+t(m[1])],
+  [/^(\d+) матчей$/,m=>m[1]+' matches'],
+  [/^(\d+) побед$/,m=>m[1]+' wins'],
+  [/^(\d+) мед\.$/,m=>m[1]+' medals'],
+  [/^(\d+) у нас$/,m=>m[1]+' ours'],
+  [/^(\d+) у соперника$/,m=>m[1]+' enemy'],
+  [/^мы (\d+)$/,m=>'ours '+m[1]],
+  [/^соперник (\d+)$/,m=>'enemy '+m[1]]
  ];
  function create(storage,initial){
   function valid(v){return v==='en'||v==='ru'}

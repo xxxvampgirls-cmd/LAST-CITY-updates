@@ -50,3 +50,12 @@ test('presentation binding restores original text on RU switch and handles later
  l.setLanguage('ru');assert.equal(track(node,'text','Recall'),'На базу');
  assert.equal(track(node,'aria-label','Камера'),'Камера');
 });
+test('lobby collections, monster ability, recap and dynamic status strings use accurate English',()=>{
+ const l=L.create(null,'en');
+ for(const [ru,en] of [
+  ['Пончик','Ponchik'],['Удар бамбука','Bamboo Strike'],['Рудное лезвие','Ore Blade'],
+  ['Лорд через 0:16','Lord in 0:16'],['При сильном давлении вернитесь на верхнюю линию до падения последней башни.','Under heavy pressure, return to top lane before the last tower falls.'],
+  ['Закрыто 45 из 57 · В работе 7 · Ожидают 5','Completed 45 of 57 · Active 7 · Waiting 5'],
+  ['Установленная версия: 175.6','Installed version: 175.6'],
+  ['Яйца','Eggs'],['Талисманы Сакуры','Sakura Talismans']])assert.equal(l.text(ru),en,ru);
+});
