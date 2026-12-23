@@ -219,7 +219,7 @@
 }
 /* Art-only stage sourced from the shared Classic cinematic environment plate. */
 #lobby:has(.lc-cinema-home[data-map-index="0"]){
- background:url('lobby-art/sakura-twilight.webp') center/cover no-repeat,url('sakura-cinematic-v2.webp') center/cover no-repeat #1b1028!important;
+ background:linear-gradient(var(--lc-lobby-atmo,transparent),var(--lc-lobby-atmo,transparent)),url('lobby-art/sakura-twilight.webp') center/cover no-repeat,url('sakura-cinematic-v2.webp') center/cover no-repeat #1b1028!important;
 }
 @media(orientation:portrait) and (max-width:900px){
  #lobby:has(.lc-cinema-home[data-map-index="0"]){background-position:33% center!important}
@@ -268,10 +268,10 @@
 }
 /* Reframe the illustration instead of vertically stretching it on a phone. */
 @media(orientation:portrait) and (max-width:900px){
- #lobby:has(.lc-cinema-home[data-map-index="0"]){background-size:auto 134%,cover!important;background-position:29% bottom,33% center!important}
+ #lobby:has(.lc-cinema-home[data-map-index="0"]){background-size:cover,auto 134%,cover!important;background-position:center,29% bottom,33% center!important}
 }
 @media(orientation:portrait) and (max-height:660px){
- #lobby:has(.lc-cinema-home[data-map-index="0"]){background-size:auto 156%,cover!important;background-position:27% bottom,33% center!important}
+ #lobby:has(.lc-cinema-home[data-map-index="0"]){background-size:cover,auto 156%,cover!important;background-position:center,27% bottom,33% center!important}
  #lobby .lc-cinema-home .lc-v2-character .lc-v2-companion{min-height:44px;padding:2px 5px!important;grid-template-columns:25px minmax(0,1fr) 7px;gap:3px}
  #lobby .lc-cinema-home .lc-v2-character .lc-v2-companion img{width:25px;height:25px}
  #lobby .lc-cinema-home .lc-v2-character .lc-v2-companion small{font-size:8px}
