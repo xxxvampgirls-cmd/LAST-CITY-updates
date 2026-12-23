@@ -201,5 +201,10 @@
   "Пакетная доводка анимаций питомцев": "Batch companion animation refinement",
   "Мобильный HUD опубликован. Восемь моделей проверены, контакт лап трёх питомцев исправлен локально; подготовка CI.": "Mobile HUD released. Eight models audited, paw contact fixed locally for three companions; preparing CI.",
   "Classic 177.8 (#184): крупная атака, дуга навыков, отдельный телепорт, размер и прозрачность.": "Classic 177.8 (#184): larger attack, skill arc, dedicated Recall, size and opacity.",
-  "Classic 177.8: CI 6/6, четыре мобильных размера, покупки, мост и телепорт; портрет 60×52.": "Classic 177.8: CI 6/6, four mobile sizes, purchase, bridge and Recall; portrait 60×52."
+  "Classic 177.8: CI 6/6, четыре мобильных размера, покупки, мост и телепорт; портрет 60×52.": "Classic 177.8: CI 6/6, four mobile sizes, purchase, bridge and Recall; portrait 60×52.",
+  "Опора лап питомцев · Cloudflare Pages": "Companion paw contact · Cloudflare Pages",
+  "Проверка поз и окружения": "Pose and environment audit",
+  "Пакетная проверка восьми питомцев и коррекция опоры трёх опубликованы. Далее адресная проверка движений героев и объектов.": "Batch audit of eight companions and contact correction for three released. Next: targeted hero and environment motion audit.",
+  "Classic 177.9 (#185): пакетный аудит восьми моделей и естественная опора лап трёх питомцев.": "Classic 177.9 (#185): batch audit of eight models and improved paw contact for three companions.",
+  "Classic 177.9: CI 6/6, 94 клипа, 1222 выборки Blender, 216 контрольных WebGL-поз.": "Classic 177.9: CI 6/6, 94 clips, 1222 Blender samples, 216 controlled WebGL poses."
 }
