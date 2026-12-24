@@ -1,0 +1,42 @@
+[
+  {
+    "clip": "walk_husky_adaptive_foreleg_safe",
+    "source": "walk_husky_adaptive",
+    "endpointRmsHeight": 6.831597738161375e-05,
+    "maxEndpointShiftHeight": 0.0002357346908771475,
+    "rootLiftMax": 0.030758937751135727,
+    "meanVerticalError": -6.656880921349012e-05
+  },
+  {
+    "clip": "run_husky_adaptive_foreleg_safe",
+    "source": "run_husky_adaptive",
+    "endpointRmsHeight": 9.54638843198153e-05,
+    "maxEndpointShiftHeight": 0.00030958667211191814,
+    "rootLiftMax": 0.011520026013172462,
+    "meanVerticalError": -8.949386323397931e-05
+  },
+  {
+    "clip": "jump_husky_adaptive_foreleg_safe",
+    "source": "jump_husky_adaptive",
+    "endpointRmsHeight": 9.996967451908801e-05,
+    "maxEndpointShiftHeight": 0.0005876811178768763,
+    "rootLiftMax": 0.012241012042439634,
+    "meanVerticalError": -0.00011320400243793607
+  },
+  {
+    "clip": "land_husky_adaptive_foreleg_safe",
+    "source": "land_husky_adaptive",
+    "endpointRmsHeight": 7.293786806226214e-05,
+    "maxEndpointShiftHeight": 0.0003817443299254348,
+    "rootLiftMax": 0.013457559268258989,
+    "meanVerticalError": -4.211855783937537e-05
+  },
+  {
+    "clip": "land_husky_source_arc_foreleg_safe",
+    "source": "land_husky_source_arc",
+    "endpointRmsHeight": 7.293786872954873e-05,
+    "maxEndpointShiftHeight": 0.00038174436384626756,
+    "rootLiftMax": 0.013457559268089312,
+    "meanVerticalError": -4.211855836561603e-05
+  }
+]
