@@ -1,0 +1,369 @@
+{
+  "schema": "last-city-anatomy-qa-v1",
+  "file": "Volchok-Curious-Lab.glb",
+  "sha256": "530d60ddc9bf6a1c843cb308a5a5a3b4e52f5bce7bb0bfde94fb462d29df616b",
+  "profile": {
+    "species": "wolf",
+    "character": "Volchok",
+    "axis": "+Z forward, +Y up",
+    "headBone": "Head",
+    "height": 2.8893669,
+    "noseLevel": 1.85,
+    "noseTestX": 0.05,
+    "muzzle": {
+      "xMax": 0.27,
+      "yMin": 1.55,
+      "yMax": 1.96,
+      "zMin": 0.9
+    },
+    "landmarks": {
+      "backOfSkull": [
+        0,
+        2.02,
+        0.55
+      ],
+      "stop": [
+        0,
+        2.05,
+        1.04
+      ],
+      "nose": [
+        0,
+        1.85,
+        1.254
+      ],
+      "upperJaw": [
+        0,
+        1.75,
+        1.19
+      ],
+      "lowerJaw": [
+        0,
+        1.65,
+        1.12
+      ],
+      "jawHingeL": [
+        0.32,
+        1.72,
+        0.7
+      ],
+      "jawHingeR": [
+        -0.32,
+        1.72,
+        0.7
+      ]
+    },
+    "pawBones": [
+      "ForeToe.L",
+      "ForeToe.R",
+      "HindToe.L",
+      "HindToe.R"
+    ],
+    "pawMasks": {
+      "xMin": 0.13,
+      "yMax": 0.23,
+      "frontZ": 0.16,
+      "backZ": -0.15
+    },
+    "thresholds": {
+      "muzzleHeadWeightMin": 0.995,
+      "muzzleMorphMaxHeightRatio": 0.003,
+      "noseConcavityMaxHeightRatio": 0.001,
+      "noseProjectionMinHeightRatio": 0.09,
+      "poseEdgeCompressionMinP01": 0.65,
+      "poseEdgeStretchMaxP99": 1.5,
+      "groundPenetrationMaxHeightRatio": 0.005
+    },
+    "note": "This is an artist-marked pilot profile, not an anthropometric universal or medical measurement. Reference landmarks need visual review after sculpt before acceptance. Stance limits are pilot engineering screens, not clinical ranges or a proof of game-world contact.",
+    "stanceScreenLimits": {
+      "walk": [
+        0.12,
+        0.35
+      ],
+      "trot": [
+        0.2,
+        0.55
+      ],
+      "run": [
+        0.25,
+        0.7
+      ]
+    }
+  },
+  "bones": 38,
+  "sampleHz": 120,
+  "rest": [
+    {
+      "lod": "LOD0",
+      "vertices": 8729,
+      "triangles": 14250,
+      "muzzleVertices": 486,
+      "weightErrorMax": 1.7881393432617188e-07,
+      "muzzleHeadWeightMin": 1.0,
+      "muzzleMorphMaxHeightRatio": 0.0,
+      "noseCenter": 1.5763075351715088,
+      "noseSideMax": 1.570671796798706,
+      "noseConcavityHeightRatio": 0.0,
+      "noseProjectionHeightRatio": 0.16367205427112042,
+      "flags": []
+    },
+    {
+      "lod": "LOD1",
+      "vertices": 3464,
+      "triangles": 4912,
+      "muzzleVertices": 214,
+      "weightErrorMax": 1.1920928955078125e-07,
+      "muzzleHeadWeightMin": 1.0,
+      "muzzleMorphMaxHeightRatio": 0.0,
+      "noseCenter": 1.576869010925293,
+      "noseSideMax": 1.5713273286819458,
+      "noseConcavityHeightRatio": 0.0,
+      "noseProjectionHeightRatio": 0.15963166544901963,
+      "flags": []
+    }
+  ],
+  "clips": [
+    {
+      "clip": "curious_paw_20",
+      "lod": "LOD0",
+      "samples": 337,
+      "duration": 2.799999952316284,
+      "floorHeightRatio": 0.002012775204435008,
+      "edgeStretchP99": 1.2790646999379067,
+      "edgeCompressionP01": 0.7343445085579079,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.4416666421152295,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6328006741106739,
+          "p99": 1.2727762340186215,
+          "compressionTime": 0.7666666536104111,
+          "stretchTime": 1.0083333161615189
+        },
+        "hindLegs": {
+          "p01": 0.8373764547887022,
+          "p99": 1.1019072239884347,
+          "compressionTime": 0.6416666557391484,
+          "stretchTime": 0.6416666557391484
+        },
+        "head": {
+          "p01": 0.7129095529579892,
+          "p99": 1.363692389680155,
+          "compressionTime": 1.4416666421152295,
+          "stretchTime": 1.4416666421152295
+        },
+        "tail": {
+          "p01": 0.8483632172015648,
+          "p99": 1.0929689737349348,
+          "compressionTime": 0.6416666557391484,
+          "stretchTime": 0.6416666557391484
+        },
+        "trunk": {
+          "p01": 0.6931981470264493,
+          "p99": 1.373097047373467,
+          "compressionTime": 0.9166666510559264,
+          "stretchTime": 1.8833333012603577
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.47181008902077154
+      ],
+      "pawPhaseVelocity": [
+        0.01078610942096004,
+        0.008863706004155633,
+        0.011281425226670702,
+        0.08106433579259
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "curious_paw_20",
+      "lod": "LOD1",
+      "samples": 337,
+      "duration": 2.799999952316284,
+      "floorHeightRatio": 0.002417976749603018,
+      "edgeStretchP99": 1.2455054560644605,
+      "edgeCompressionP01": 0.7324005970242736,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.4416666421152295,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6610044998950046,
+          "p99": 1.254435863434828,
+          "compressionTime": 1.0083333161615189,
+          "stretchTime": 1.0083333161615189
+        },
+        "hindLegs": {
+          "p01": 0.8428799606014432,
+          "p99": 1.0933508606942328,
+          "compressionTime": 0.6416666557391484,
+          "stretchTime": 0.6416666557391484
+        },
+        "head": {
+          "p01": 0.7056461290077951,
+          "p99": 1.2621762454523964,
+          "compressionTime": 1.4416666421152295,
+          "stretchTime": 1.4416666421152295
+        },
+        "tail": {
+          "p01": 0.8337093574369413,
+          "p99": 1.0842495428161383,
+          "compressionTime": 0.6416666557391484,
+          "stretchTime": 0.6416666557391484
+        },
+        "trunk": {
+          "p01": 0.6895532016834488,
+          "p99": 1.3950824991420872,
+          "compressionTime": 0.8833333182902563,
+          "stretchTime": 1.8833333012603577
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.4658753709198813
+      ],
+      "pawPhaseVelocity": [
+        0.010584488528024147,
+        0.009536839616034286,
+        0.011127015390774868,
+        0.0826444983253684
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "curious_paw_31",
+      "lod": "LOD0",
+      "samples": 337,
+      "duration": 2.799999952316284,
+      "floorHeightRatio": 0.002012775204435008,
+      "edgeStretchP99": 1.2681734453174078,
+      "edgeCompressionP01": 0.74551391810916,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.4416666421152295,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6324977249105899,
+          "p99": 1.2799608747426043,
+          "compressionTime": 0.7249999876533235,
+          "stretchTime": 1.8666666348775227
+        },
+        "hindLegs": {
+          "p01": 0.8373764547887022,
+          "p99": 1.1019072239884347,
+          "compressionTime": 0.6416666557391484,
+          "stretchTime": 0.6416666557391484
+        },
+        "head": {
+          "p01": 0.7129095529579892,
+          "p99": 1.3469767063383062,
+          "compressionTime": 1.4416666421152295,
+          "stretchTime": 1.4416666421152295
+        },
+        "tail": {
+          "p01": 0.8483632172015648,
+          "p99": 1.0929689737349348,
+          "compressionTime": 0.6416666557391484,
+          "stretchTime": 0.6416666557391484
+        },
+        "trunk": {
+          "p01": 0.6830230047263761,
+          "p99": 1.3908080684203838,
+          "compressionTime": 0.7999999863760812,
+          "stretchTime": 1.9999999659402028
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.4599406528189911
+      ],
+      "pawPhaseVelocity": [
+        0.01078610942096004,
+        0.008863706004155633,
+        0.011281425226670702,
+        0.11117339631750625
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "curious_paw_31",
+      "lod": "LOD1",
+      "samples": 337,
+      "duration": 2.799999952316284,
+      "floorHeightRatio": 0.002417976749603018,
+      "edgeStretchP99": 1.237254532920684,
+      "edgeCompressionP01": 0.737004146604593,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.4416666421152295,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6540029087998741,
+          "p99": 1.2550358865681408,
+          "compressionTime": 1.0083333161615189,
+          "stretchTime": 1.0083333161615189
+        },
+        "hindLegs": {
+          "p01": 0.8428799606014432,
+          "p99": 1.0933508606942328,
+          "compressionTime": 0.6416666557391484,
+          "stretchTime": 0.6416666557391484
+        },
+        "head": {
+          "p01": 0.7056461290077951,
+          "p99": 1.2621762454523964,
+          "compressionTime": 1.4416666421152295,
+          "stretchTime": 1.4416666421152295
+        },
+        "tail": {
+          "p01": 0.8337093574369413,
+          "p99": 1.0842495428161383,
+          "compressionTime": 0.6416666557391484,
+          "stretchTime": 0.6416666557391484
+        },
+        "trunk": {
+          "p01": 0.6838703862722844,
+          "p99": 1.4141776998668358,
+          "compressionTime": 0.7999999863760812,
+          "stretchTime": 1.9999999659402028
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.456973293768546
+      ],
+      "pawPhaseVelocity": [
+        0.010584488528024147,
+        0.009536839616034286,
+        0.011127015390774868,
+        0.11252120841041541
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    }
+  ],
+  "manualReviewRequired": [
+    "skull silhouette front/side/three-quarter",
+    "muzzle & eyes compared with approved reference",
+    "body weight transfer, contacts and timing",
+    "game world foot slip at real travel speed",
+    "visual acceptance by owner"
+  ],
+  "regionalReviewCount": 0,
+  "regionalReviewScreen": {
+    "p01Below": 0.6,
+    "p99Above": 1.55,
+    "note": "Regional warning requires manual visual check of joint volume."
+  },
+  "technicalPass": true
+}

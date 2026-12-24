@@ -1,0 +1,334 @@
+[
+  {
+    "clip": "walk",
+    "before": [
+      {
+        "lod": 0,
+        "frames": 126,
+        "contactFrac": [
+          0.8809523809523809,
+          0.8571428571428571,
+          0.9682539682539683,
+          0.8888888888888888
+        ],
+        "noGeometricSupportFrac": 0.0,
+        "maxMinPadGap": 0.010552250473458305,
+        "supportCountHistogram": [
+          0,
+          0,
+          5,
+          41,
+          80
+        ]
+      },
+      {
+        "lod": 1,
+        "frames": 126,
+        "contactFrac": [
+          0.8253968253968254,
+          0.8253968253968254,
+          0.9444444444444444,
+          0.8809523809523809
+        ],
+        "noGeometricSupportFrac": 0.0,
+        "maxMinPadGap": 0.011764649501695385,
+        "supportCountHistogram": [
+          0,
+          0,
+          5,
+          56,
+          65
+        ]
+      }
+    ],
+    "after": [
+      {
+        "lod": 0,
+        "frames": 126,
+        "contactFrac": [
+          0.6111111111111112,
+          0.9603174603174603,
+          0.6031746031746031,
+          0.9682539682539683
+        ],
+        "noGeometricSupportFrac": 0.0,
+        "maxMinPadGap": 0.04626154107794223,
+        "supportCountHistogram": [
+          0,
+          0,
+          7,
+          94,
+          25
+        ]
+      },
+      {
+        "lod": 1,
+        "frames": 126,
+        "contactFrac": [
+          0.5873015873015873,
+          0.9682539682539683,
+          0.5952380952380952,
+          0.9682539682539683
+        ],
+        "noGeometricSupportFrac": 0.0,
+        "maxMinPadGap": 0.0448769941407696,
+        "supportCountHistogram": [
+          0,
+          0,
+          7,
+          97,
+          22
+        ]
+      }
+    ]
+  },
+  {
+    "clip": "run",
+    "before": [
+      {
+        "lod": 0,
+        "frames": 67,
+        "contactFrac": [
+          0.1791044776119403,
+          0.4626865671641791,
+          0.29850746268656714,
+          0.43283582089552236
+        ],
+        "noGeometricSupportFrac": 0.0,
+        "maxMinPadGap": 0.08095109767964513,
+        "supportCountHistogram": [
+          0,
+          42,
+          25,
+          0,
+          0
+        ]
+      },
+      {
+        "lod": 1,
+        "frames": 67,
+        "contactFrac": [
+          0.1791044776119403,
+          0.4626865671641791,
+          0.29850746268656714,
+          0.43283582089552236
+        ],
+        "noGeometricSupportFrac": 0.0,
+        "maxMinPadGap": 0.07690493592052164,
+        "supportCountHistogram": [
+          0,
+          42,
+          25,
+          0,
+          0
+        ]
+      }
+    ],
+    "after": [
+      {
+        "lod": 0,
+        "frames": 67,
+        "contactFrac": [
+          0.19402985074626866,
+          0.5373134328358209,
+          0.34328358208955223,
+          0.7014925373134329
+        ],
+        "noGeometricSupportFrac": 0.0,
+        "maxMinPadGap": 0.06279957568895421,
+        "supportCountHistogram": [
+          0,
+          20,
+          44,
+          1,
+          2
+        ]
+      },
+      {
+        "lod": 1,
+        "frames": 67,
+        "contactFrac": [
+          0.1791044776119403,
+          0.5373134328358209,
+          0.34328358208955223,
+          0.6865671641791045
+        ],
+        "noGeometricSupportFrac": 0.0,
+        "maxMinPadGap": 0.05948611267956853,
+        "supportCountHistogram": [
+          0,
+          21,
+          43,
+          2,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "clip": "jump",
+    "before": [
+      {
+        "lod": 0,
+        "frames": 112,
+        "contactFrac": [
+          0.5357142857142857,
+          0.5178571428571429,
+          0.5535714285714286,
+          0.5178571428571429
+        ],
+        "noGeometricSupportFrac": 0.4375,
+        "maxMinPadGap": 0.48286376582785223,
+        "supportCountHistogram": [
+          49,
+          1,
+          5,
+          1,
+          56
+        ]
+      },
+      {
+        "lod": 1,
+        "frames": 112,
+        "contactFrac": [
+          0.5357142857142857,
+          0.5267857142857143,
+          0.5535714285714286,
+          0.5178571428571429
+        ],
+        "noGeometricSupportFrac": 0.42857142857142855,
+        "maxMinPadGap": 0.482212663096391,
+        "supportCountHistogram": [
+          48,
+          2,
+          5,
+          1,
+          56
+        ]
+      }
+    ],
+    "after": [
+      {
+        "lod": 0,
+        "frames": 112,
+        "contactFrac": [
+          0.375,
+          0.5446428571428571,
+          0.4017857142857143,
+          0.5267857142857143
+        ],
+        "noGeometricSupportFrac": 0.41964285714285715,
+        "maxMinPadGap": 0.46286910047634244,
+        "supportCountHistogram": [
+          47,
+          2,
+          20,
+          7,
+          36
+        ]
+      },
+      {
+        "lod": 1,
+        "frames": 112,
+        "contactFrac": [
+          0.30357142857142855,
+          0.5446428571428571,
+          0.4017857142857143,
+          0.5267857142857143
+        ],
+        "noGeometricSupportFrac": 0.41964285714285715,
+        "maxMinPadGap": 0.4612246882420645,
+        "supportCountHistogram": [
+          47,
+          2,
+          23,
+          9,
+          31
+        ]
+      }
+    ]
+  },
+  {
+    "clip": "land",
+    "before": [
+      {
+        "lod": 0,
+        "frames": 162,
+        "contactFrac": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "noGeometricSupportFrac": 0.0,
+        "maxMinPadGap": 0.010670977634917207,
+        "supportCountHistogram": [
+          0,
+          0,
+          0,
+          0,
+          162
+        ]
+      },
+      {
+        "lod": 1,
+        "frames": 162,
+        "contactFrac": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "noGeometricSupportFrac": 0.0,
+        "maxMinPadGap": 0.009000095233866835,
+        "supportCountHistogram": [
+          0,
+          0,
+          0,
+          0,
+          162
+        ]
+      }
+    ],
+    "after": [
+      {
+        "lod": 0,
+        "frames": 162,
+        "contactFrac": [
+          0.9135802469135802,
+          1.0,
+          0.9135802469135802,
+          1.0
+        ],
+        "noGeometricSupportFrac": 0.0,
+        "maxMinPadGap": 0.03716712091456765,
+        "supportCountHistogram": [
+          0,
+          0,
+          14,
+          0,
+          148
+        ]
+      },
+      {
+        "lod": 1,
+        "frames": 162,
+        "contactFrac": [
+          0.9135802469135802,
+          1.0,
+          0.9135802469135802,
+          1.0
+        ],
+        "noGeometricSupportFrac": 0.0,
+        "maxMinPadGap": 0.03420641671839814,
+        "supportCountHistogram": [
+          0,
+          0,
+          14,
+          0,
+          148
+        ]
+      }
+    ]
+  }
+]
