@@ -315,5 +315,12 @@
   "Десять питомцев опубликованы. Пушинка подготовлена и ожидает визуальной приёмки; HUD проходит CI.": "Ten pets published. Pushinka awaits visual review; HUD is in CI.",
   "Орешек · Cloudflare Pages": "Oreshek · Cloudflare Pages",
   "Десять в игре, Пушинка ждёт визуальной приёмки; ещё пять требуют доводки.": "Ten in the game; Pushinka awaits visual review; five still need refinement.",
-  "Пушинка ожидает визуальной приёмки; пять новых питомцев требуют доводки.": "Pushinka awaits visual review; five new pets still need refinement."
+  "Пушинка ожидает визуальной приёмки; пять новых питомцев требуют доводки.": "Pushinka awaits visual review; five new pets still need refinement.",
+  "Classic 179.1 (#198): компактный боевой HUD с центрированными пиктограммами и быстрыми командами.": "Classic 179.1 (#198): compact combat HUD with centered icons and quick team commands.",
+  "CI 6/6; 20 SVG, шесть экранов и реальный 3D-бой, тач 44–46px, основная атака 72.6px.": "CI 6/6; 20 SVG icons, six displays, real 3D combat, 44–46px touch area and 72.6px main attack.",
+  "Пушинка и Волчок — визуальная приёмка": "Pushinka and Volchok — visual review",
+  "Десять питомцев опубликованы; две новые модели ожидают визуальной приёмки.": "Ten pets published; two new models await visual review.",
+  "Компактный HUD · Cloudflare Pages": "Compact HUD · Cloudflare Pages",
+  "Десять в игре; Пушинка и Волчок ожидают приёмки, ещё четыре требуют доводки.": "Ten in game; Pushinka and Volchok await review, four still need refinement.",
+  "Пушинка и Волчок ожидают визуальной приёмки; четыре питомца требуют доводки.": "Pushinka and Volchok await visual review; four pets still need refinement."
 }
