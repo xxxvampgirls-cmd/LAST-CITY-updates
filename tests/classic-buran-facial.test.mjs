@@ -22,3 +22,13 @@ test('combat and quiet expression differ, no gameplay/root changes',()=>{
 });
 
 test('authored howl opens mouth, sleep closes eyes and breathing persists',()=>{let a=petFacePose('buran',1.1,'howl',1.1,1);assert.ok(a.MouthOpen>.9);assert.equal(petFacePose('buran',4,'sleep',4,1).Blink,1);assert.equal(petFacePose('buran',4,'sleep',4,1).MouthOpen,0);});
+
+test('Buran uses connected anatomical deform bones, not independently translated paw controls', async()=>{
+ const fs=await import('node:fs');const b=fs.readFileSync(new URL('../arena/classic/companions/buran.glb',import.meta.url));
+ const j=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());const skin=j.skins[0];assert.equal(skin.joints.length,38);
+ const jointSet=new Set(skin.joints),parents=new Map();for(let i=0;i<j.nodes.length;i++)for(const c of j.nodes[i].children||[])parents.set(c,i);
+ for(const i of skin.joints)if(i!==skin.skeleton)assert.ok(jointSet.has(parents.get(i)));
+ for(const side of ['L','R'])for(const name of ['Scapula','Humerus','Forearm','Metacarpus','ForeToe','Femur','Tibia','Metatarsus','HindToe'])assert.ok(j.nodes.some(n=>n.name===name+'.'+side));
+ assert.equal(j.animations.length,35);for(const anim of j.animations)for(const ch of anim.channels)if(ch.target.path==='translation')assert.equal(ch.target.node,skin.skeleton);
+ for(const m of j.meshes)assert.deepEqual(m.extras.targetNames,['Blink','SoftSmile','Breath','AlertBrow','MouthOpen']);
+});
