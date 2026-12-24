@@ -66,6 +66,10 @@ on:
       - 'tests/classic-buran-default*'
       - 'tests/classic-oreshek*'
       - 'tests/classic-hohotala*'
+      - 'tests/classic-pet-batch-*'
+      - 'tests/classic-pushinka*'
+      - 'tests/classic-volchok*'
+      - 'tests/classic-persik*'
       - 'tests/classic-frame-bench*'
       - 'tests/classic-pose-batch*'
       - 'arena/audio/classic/contact/**'
@@ -221,6 +225,9 @@ jobs:
           node tests/classic-oreshek-browser.cjs
           node --test tests/classic-hohotala.test.cjs
           node tests/classic-hohotala-browser.cjs
+          node --test tests/classic-pushinka.test.cjs tests/classic-volchok.test.cjs tests/classic-persik.test.cjs
+          node tests/classic-pet-batch-browser.cjs
+          node tests/classic-pet-batch-stride-browser.cjs
           node tests/classic-companion-rig-browser.cjs
           node --test tests/classic-companion-social.cjs
           node --test tests/classic-pet-loot.cjs

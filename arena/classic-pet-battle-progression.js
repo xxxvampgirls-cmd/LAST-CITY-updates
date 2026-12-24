@@ -76,7 +76,10 @@
   polar:Object.freeze({name:'Умка',title:'Ледяная волна',damage:20,size:108,cap:2,recharge:32,color:'#89deff',tone:630,frost:2}),
   buran:Object.freeze({name:'Буран',title:'Снежная буря',damage:14,size:120,cap:3,recharge:34,color:'#b9e9ff',tone:630,frost:1.25}),
   oreshek:Object.freeze({name:'Орешек',title:'Дальняя атака',damage:34,size:158,cap:1,recharge:30,color:'#efbd69',tone:730}),
-  hohotala:Object.freeze({name:'Хохотала',title:'Ослабляющий смех',size:106,cap:2,recharge:34,color:'#e9b68e',tone:245,weaken:2})
+  pushinka:Object.freeze({name:'Пушинка',title:'Ледяное исцеление',size:104,recharge:30,color:'#b9f5f2',tone:540,support:'heal',heal:30}),
+  volchok:Object.freeze({name:'Волчок',title:'Охотничий зов',size:105,recharge:32,color:'#efbd69',tone:730,support:'hunt'}),
+  hohotala:Object.freeze({name:'Хохотала',title:'Ослабляющий смех',size:106,cap:2,recharge:34,color:'#e9b68e',tone:245,weaken:2}),
+  persik:Object.freeze({name:'Персик',title:'Огненный вихрь',damage:24,size:104,cap:3,recharge:30,color:'#ffad72',tone:485})
  });
  const profile=id=>Object.hasOwn(profiles,id)?profiles[id]:null;
  function special(id,owner,pet,units,time,visible,lineClear,hidden=()=>false){
@@ -88,7 +91,7 @@
     pet.interceptUntil=time+3;
    }else if(kit.support==='heal'){
     if(!within(owner,pet,kit.size)||!lineClear(pet,owner)||!Number.isFinite(owner.max))return null;
-    const heal=Math.min(45,owner.max-owner.hp);
+    const heal=Math.min(kit.heal??45,owner.max-owner.hp);
     if(heal<1)return null;
     owner.hp+=heal;pet.flameReadyAt=time+kit.recharge;
     return {profile:kit,targets:[],heal};
@@ -102,6 +105,11 @@
     pet.reconUntil=time+kit.recon;pet.reconRange=kit.size;pet.reconTargets=new Set(targets);
     pet.flameReadyAt=time+kit.recharge;
     return {profile:kit,targets};
+   }else if(kit.support==='hunt'){
+    if(!within(owner,pet,kit.size)||!lineClear(pet,owner))return null;
+    const hunting=units.some(z=>z.kind==='camp'&&z.team===2&&z.hp>0&&within(owner,z,kit.size)&&within(pet,z,kit.size)&&visible(z)&&lineClear(pet,z)&&lineClear(owner,z));
+    if(!hunting)return null;
+    owner.petHuntUntil=time+4;pet.huntPoseUntil=time+1.2;
    }else pet.lootRushUntil=time+5;
    pet.flameReadyAt=time+kit.recharge;
    return {profile:kit,targets:[]};
@@ -131,14 +139,18 @@
  // Existing level-7 support kits need context, not a mandatory enemy target.
  function botSupportIntent(kit,owner,c={}){
   if(!kit||!owner||!c.safe)return false;
+  if(kit.support==='hunt')return !!(c.active&&c.hunting&&!c.duel);
   if(c.duel)return !!(c.active&&c.fight); // preserve the existing duel behavior
   if(kit.support==='loot')return !!(c.active&&!c.fight&&c.legalLoot);
-  if(kit.support==='heal')return owner.max>0&&owner.max-owner.hp>=45&&(owner.hp<=owner.max*.70||c.active&&c.fight);
+  if(kit.support==='heal')return owner.max>0&&owner.max-owner.hp>=(kit.heal??45)&&(owner.hp<=owner.max*.70||c.active&&c.fight);
   return !!(c.active&&c.fight);
+ }
+ function damageScale(attacker,target,origin,time){
+  if(attacker?.kind!=='hero'||origin!==attacker||!Number.isFinite(time))return 1;
+  return (attacker.petWeakenUntil>time?.88:1)*(attacker.petHuntUntil>time&&target?.kind==='camp'&&target.team===2?1.12:1);
  }
  const lootPace=(owner,pet,time)=>scoutActive(owner,pet)&&owner.petBattleLevel===7&&
   (pet.state==='loot'||pet.state==='follow'&&pet.ownerId===owner.team*5+owner.i)&&pet.coinGoal&&!pet.coinGoal.claimed&&pet.lootRushUntil>time?1.32:1;
- function damageScale(attacker,target,origin,time){return attacker?.kind==='hero'&&origin===attacker&&Number.isFinite(time)&&attacker.petWeakenUntil>time?.88:1;}
  return Object.freeze({pounce,lootPace,botSupportIntent,level,award,slow,speed,guard,scan,sees,flames,flameDamage,profile,special,status,damageScale});
 });
 

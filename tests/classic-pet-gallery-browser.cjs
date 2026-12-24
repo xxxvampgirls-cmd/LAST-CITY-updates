@@ -63,9 +63,9 @@ const server=http.createServer((req,res)=>{
       observed[0].skeletons.length===1&&observed[0].getActiveMeshes().data.some(m=>{
         if(!m?.isEnabled())return false;
         // The approved Oreshek file stores its node names as LOD0 / LOD1, not species-prefixed names.
-        if(s==='oreshek'){
+        if(s==='oreshek'||s==='pushinka'||s==='volchok'||s==='hohotala'||s==='persik'){
           if(!/^LOD1$/i.test(m.name)||!m.skeleton||!m.getTotalVertices())return false;
-          for(let n=m;n;n=n.parent)if(n.name==='companion-oreshek')return true;
+          for(let n=m;n;n=n.parent)if(n.name==='companion-'+s)return true;
           return false;
         }
         return new RegExp(s+((s==='panda'||s==='polar'||s==='smile'||s==='shustrik'||s==='tigritsa'||s==='polosatik')?'(?:_mesh)?_LOD0':'_LOD1'),'i').test(m.name);
@@ -92,7 +92,7 @@ const server=http.createServer((req,res)=>{
    await actual('smile');
    assert.deepEqual([...new Set(requests)],['cat.glb','panda.glb','polar.glb','smile.glb']);
    if(process.env.PET_GALLERY_SHOTS&&touch)await preview.screenshot({path:process.env.PET_GALLERY_SHOTS+'/pet-gallery-smile-'+width+'.jpg',quality:92});
-   assert.equal(await page.locator('[data-companion]').count(),11);
+   assert.equal(await page.locator('[data-companion]').count(),14);
    await click(page.locator('[data-companion=shustrik]'));
    await actual('shustrik');
    if(touch)await pickerInView('After selecting Shustrik');
@@ -117,6 +117,23 @@ const server=http.createServer((req,res)=>{
    if(touch)await pickerInView('After selecting Oreshek');
    assert.deepEqual([...new Set(requests)],['cat.glb','panda.glb','polar.glb','smile.glb','shustrik.glb','tigritsa.glb','polosatik.glb','oreshek.glb']);
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('last-city-profile-v03')).companions[0]),'oreshek');
+   await click(page.locator('[data-companion=pushinka]'));
+   await actual('pushinka');
+   if(touch)await pickerInView('After selecting Pushinka');
+   assert.deepEqual([...new Set(requests)],['cat.glb','panda.glb','polar.glb','smile.glb','shustrik.glb','tigritsa.glb','polosatik.glb','oreshek.glb','pushinka.glb']);
+   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('last-city-profile-v03')).companions[0]),'pushinka');
+   await click(page.locator('[data-companion=volchok]'));
+   await actual('volchok');
+   if(touch)await pickerInView('After selecting Volchok');
+   assert.deepEqual([...new Set(requests)],['cat.glb','panda.glb','polar.glb','smile.glb','shustrik.glb','tigritsa.glb','polosatik.glb','oreshek.glb','pushinka.glb','volchok.glb']);
+   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('last-city-profile-v03')).companions[0]),'volchok');
+   await click(page.locator('[data-companion=hohotala]'));
+   await actual('hohotala');
+   await click(page.locator('[data-companion=persik]'));
+   await actual('persik');
+   if(touch)await pickerInView('After selecting Hohotala');
+   assert.deepEqual([...new Set(requests)],['cat.glb','panda.glb','polar.glb','smile.glb','shustrik.glb','tigritsa.glb','polosatik.glb','oreshek.glb','pushinka.glb','volchok.glb','hohotala.glb','persik.glb']);
+   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('last-city-profile-v03')).companions[0]),'persik');
 
    await click(page.locator('[data-companion=fox]'));
    await actual('fox');

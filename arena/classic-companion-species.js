@@ -16,7 +16,10 @@
   {id:'polosatik',name:'Полосатик',kind:'Енот',text:'Дотошный следопыт: принюхивается, моет лапы на привале и здоровается коротким поклоном.'},
   {id:'buran',name:'Буран',kind:'Щенок хаски',text:'Смелый снежный следопыт. Принюхивается, радостно подпрыгивает и любит угощения.'},
   {id:'oreshek',name:'Орешек',kind:'Бельчонок',text:'Шустрый лесной друг. Любит орехи, осторожно осматривается и приветствует хозяина лапками.'},
-  {id:'hohotala',name:'Хохотала',kind:'Гиена',text:'Жизнерадостная проказница. Наблюдает за врагами и поднимает настроение.'}
+  {id:'pushinka',name:'Пушинка',kind:'Песец',text:'Нежная снежная путешественница. Заботится о хозяине и любит приветствовать друзей.'},
+  {id:'volchok',name:'Волчок',kind:'Волчонок',text:'Смелый охотник. Изучает следы и защищает своего друга.'},
+  {id:'hohotala',name:'Хохотала',kind:'Гиена',text:'Жизнерадостная проказница. Наблюдает за врагами и поднимает настроение.'},
+  {id:'persik',name:'Персик',kind:'Шпиц',text:'Пылкий и пушистый. Любит весёлые прыжки и угощения.'}
  ].map(Object.freeze);
  Object.freeze(entries);
  const validId=id=>Number.isInteger(id)&&id>=0&&id<10;
@@ -32,8 +35,13 @@
  const hyenaClips=new Set(['walk','run','jump','idle','attack','greet','sniff','eat','look','curious','sad','laugh','bark','howl','help_owner','idle_alt']);
  const hyenaAliases=Object.freeze({trot:'walk',land:'idle',victory:'laugh',groom:'eat',whimper:'sad',nosy:'curious','play-bow':'curious',play_bow:'curious',stretch:'curious',defend:'look',alert:'look',combat:'look',caution:'look',assist:'help_owner',scan:'look',reunion:'greet',wake:'greet'});
  function clip(kind,p){
-  if(kind==='hohotala'){
-   const select=k=>hyenaClips.has(k)?k:(Object.hasOwn(hyenaAliases,k)?hyenaAliases[k]:'idle');
+  if(['hohotala','volchok','pushinka','persik'].includes(kind)){
+   const select=k=>{
+    if(kind==='volchok'&&k==='sit')return 'sit';
+    if(k==='victory'&&kind!=='hohotala')return kind==='pushinka'?'greet':'jump';
+    if(kind==='volchok'&&k==='laugh')return 'greet';
+    return hyenaClips.has(k)?k:(Object.hasOwn(hyenaAliases,k)?hyenaAliases[k]:'idle');
+   };
    if(p.testClip)return select(p.testClip);
    if(p.attack)return 'attack';
    if(p.summon)return 'jump';
