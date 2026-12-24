@@ -6,3 +6,9 @@ Oreshek: Gobkit, Squirrel, https://gobkit.com/freebies/animal006/Squirrel.glb ; 
 Source file Squirrel.glb SHA-256 3ab524a913649fb08cc1fc264173a21ea04363f6f89d0d128eaaaa1ed714676f.
 Adapted for LAST CITY: juvenile proportions, materials, authored gesture/animation refinements, grounded rebake, model optimization and LOD.
 Pushinka: Gobkit CC0 Fox, Animal Pack Vol.4, https://gobkit.com/freebies/animal006/Fox.glb; source SHA256 6b21cee3fbfc1c84510b020d9bc75e69a4f6401e7715109f25fdcce4fe10f6bf. Adapted mesh proportions, snow palette, eye material, nine baked clips.
+
+Volchok: Quaternius, Wolf, CC0 https://poly.pizza/m/P1gU3Qkr9r. Modified juvenile proportions, materials, animation rebake and LOD.
+Persik: Quaternius, Shiba Inu, CC0 https://poly.pizza/m/y4wdQpg767. Modified juvenile Spitz proportions, materials, animation rebake and LOD.
+Saharok: Quaternius, Husky, CC0 https://poly.pizza/m/wcWiuEqwzq. Independently modified Samoyed proportions, materials, animation rebake and LOD.
+Hohotala: Hyena by Animundo (animundo.app), CC BY 4.0, https://animundo.app/en-us/animals/hyena/ ; https://creativecommons.org/licenses/by/4.0/ . Modified cub shape, eye material, spot placement, animation clips and LOD.
+Rychka: Lynx by Animundo (animundo.app), CC BY 4.0, https://animundo.app/en-us/animals/lynx/ ; https://creativecommons.org/licenses/by/4.0/ . Modified kitten shape, eye material, tuft and spot placement, animation clips and LOD.

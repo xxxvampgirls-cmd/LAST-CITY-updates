@@ -1,10 +1,10 @@
-import './classic-companion-species.js?v=pushinka1';
+import './classic-companion-species.js?v=petroster1';
 import {floorContact} from './classic-feet.mjs?v=monster1';
 
 // Vuena's CC0 sample supplies species-specific skins, skeletons and clips.
 // Model files stay local; the active 3D pool only loads species actually used.
-const modelFiles={cat:'cat.glb',owl:'owl.glb',panda:'panda.glb',polar:'polar.glb',smile:'smile.glb',shustrik:'shustrik.glb',tigritsa:'tigritsa.glb',polosatik:'polosatik.glb',buran:'buran.glb',oreshek:'oreshek.glb',pushinka:'pushinka.glb'};
-const fitHeight={cat:20,owl:23,panda:25,polar:25,smile:23,shustrik:24,tigritsa:23,polosatik:22,buran:22,oreshek:20,pushinka:21};
+const modelFiles={cat:'cat.glb',owl:'owl.glb',panda:'panda.glb',polar:'polar.glb',smile:'smile.glb',shustrik:'shustrik.glb',tigritsa:'tigritsa.glb',polosatik:'polosatik.glb',buran:'buran.glb',oreshek:'oreshek.glb',pushinka:'pushinka.glb',volchok:'volchok.glb',hohotala:'hohotala.glb',persik:'persik.glb',rychka:'rychka.glb',saharok:'saharok.glb'};
+const fitHeight={cat:20,owl:23,panda:25,polar:25,smile:23,shustrik:24,tigritsa:23,polosatik:22,buran:22,oreshek:20,pushinka:21,volchok:23,hohotala:22,persik:20,rychka:22,saharok:24};
 export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
  const file=modelFiles[species];
  if(!file)throw new RangeError('Unknown companion model: '+species);
@@ -38,7 +38,7 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
   // Only the three confirmed native clips penetrate the floor. Use the existing
   // bounded sole probe, retaining authored lift and all mesh/animation data.
   let terrain=null,center=0;
-  const mesh=['panda','polar','smile','buran'].includes(species)&&a.meshes.find(m=>m.name.includes(lod)&&m.skeleton&&m.getTotalVertices());
+  const mesh=['panda','polar','smile','buran','volchok','hohotala','persik','rychka','saharok'].includes(species)&&a.meshes.find(m=>m.name.includes(lod)&&m.skeleton&&m.getTotalVertices());
   const contact=mesh?floorContact(mesh,root,(x,z)=>terrain(x,z)-center,3.5):null;
   let g=null,key,lastX,lastY,prev,yaw,elapsed=0,mix=1,phase=0,altitude=0;
   return {
@@ -77,7 +77,7 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
     if(key!=='fly'&&altitude<.03)altitude=0;
     // Buran's re-baked ground stance has a small negative contact margin in Babylon
     // on sloping terrain; half a world unit is under 3% of his fixed height.
-    const soleMargin=species==='buran'&&grounded?.5*k:0;
+    const soleMargin=['buran','volchok','hohotala','persik','rychka','saharok'].includes(species)&&grounded?.5*k:0;
     root.position.set(p.x,altitude+soleMargin,p.y);root.setEnabled(true);
     if(grounded&&contact&&groundY&&key!=='fly'){
      terrain=groundY;center=terrain(p.x,p.y);

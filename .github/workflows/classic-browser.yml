@@ -209,7 +209,11 @@ jobs:
           node tests/classic-siege-escort-browser.cjs
           node --test tests/classic-weapon-kit.cjs
           KITSUNE_MATCH=1 node tests/classic-kitsune-grip-browser.cjs
-          node --test tests/classic-selectable-pets.cjs tests/classic-pet-pair.test.cjs tests/classic-pushinka.test.cjs
+          node --test tests/classic-selectable-pets.cjs tests/classic-pet-pair.test.cjs tests/classic-pushinka.test.cjs tests/classic-pet-roster-final.test.cjs
+          node tests/classic-pet-roster-final-browser.cjs
+          PET=volchok QA_PET_LINEUP=volchok,hohotala,persik,rychka,saharok,volchok,hohotala,persik,rychka,saharok QA_ORIGIN=http://127.0.0.1:8765 QA_SPEEDS=30 EXPECT_INDEX=$(git hash-object arena/index.html) node scripts/classic-fast-auto-qa.cjs 0:0:811,0:1:811 > /tmp/classic-qa-pet-roster.log
+          cat /tmp/classic-qa-pet-roster.log
+          node -e 'const r=require("node:fs").readFileSync("/tmp/classic-qa-pet-roster.log","utf8").split("\n").filter(x=>x.startsWith("{")).map(JSON.parse).filter(x=>x.petRoster);require("node:assert/strict").equal(r.length,2);for(const m of r){require("node:assert/strict").ok(m.over && m.winner!==null && !m.metrics.damagedProtectedStructure && !m.metrics.wolfBlockedTerrain)}'
           node tests/classic-companion-rig-browser.cjs
           node --test tests/classic-companion-social.cjs
           node --test tests/classic-pet-loot.cjs
