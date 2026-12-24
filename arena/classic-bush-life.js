@@ -48,7 +48,7 @@
  // pet-to-pet social system: one companion acts, its owner responds.
  const exchanges=Object.freeze({
   fox:['idle_alt','sit'],cat:['eat','sit'],panda:['eat','wave'],polar:['sniff','shy'],
-  smile:['blossom','offer'],shustrik:['lookout','greet'],tigritsa:['stretch','greet'],polosatik:['wash','greet'],buran:['sniff','jump'],oreshek:['eat','greet'],pushinka:['sniff','greet'],volchok:['sniff','jump'],hohotala:['sniff','greet'],persik:['sniff','jump'],rychka:['sniff','greet'],saharok:['sniff','jump']
+  smile:['blossom','offer'],shustrik:['lookout','greet'],tigritsa:['stretch','greet'],polosatik:['wash','greet'],buran:['sniff','greet'],oreshek:['eat','greet'],pushinka:['sniff','greet'],volchok:['sniff','jump'],hohotala:['sniff','greet'],persik:['sniff','jump'],rychka:['sniff','greet'],saharok:['sniff','jump']
  });
  function createOwnerMoment(){return {restAt:null,nextAt:0,lastTime:null,scene:null}}
  function ownerStep(s,o){

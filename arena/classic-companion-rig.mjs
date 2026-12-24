@@ -1,3 +1,4 @@
+import {bindPetFace} from './classic-pet-facial.mjs?v=1';
 import './classic-companion-species.js?v=petroster1';
 import {floorContact} from './classic-feet.mjs?v=monster1';
 
@@ -40,6 +41,7 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
   let terrain=null,center=0;
   const mesh=['panda','polar','smile','buran','volchok','hohotala','persik','rychka','saharok'].includes(species)&&a.meshes.find(m=>m.name.includes(lod)&&m.skeleton&&m.getTotalVertices());
   const contact=mesh?floorContact(mesh,root,(x,z)=>terrain(x,z)-center,3.5):null;
+  const face=bindPetFace(root,species);
   let g=null,key,lastX,lastY,prev,yaw,elapsed=0,mix=1,phase=0,altitude=0;
   return {
    root,clips,triangles,get action(){return key},
@@ -51,8 +53,8 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
     const k=p.scale||1;root.scaling.setAll(scale*k);
     const wanted=globalThis.ClassicCompanionSpecies.clip(species,p);
     const next=clips.get(wanted)||clips.get('idle');
-    const moving=!p.testClip&&(wanted==='walk'||wanted==='run'||wanted==='fly'&&p.speed>3&&!p.summon);
-    const stride=(species==='buran'?(wanted==='run'?24:15):species==='oreshek'||species==='pushinka'?(wanted==='run'?21:13):species==='polosatik'?(wanted==='run'?22:14):species==='tigritsa'?(wanted==='run'?24:16):species==='shustrik'?(wanted==='run'?20:14):species==='smile'?(wanted==='run'?18:12):species==='polar'?(wanted==='run'?22:15):species==='panda'?(wanted==='run'?19:13):wanted==='fly'?41:wanted==='run'?23:12)*k;
+    const moving=!p.testClip&&(wanted==='walk'||wanted==='run'||wanted==='trot'||wanted==='fly'&&p.speed>3&&!p.summon);
+    const stride=(species==='buran'?(wanted==='run'?24.4:wanted==='trot'?18.8:18):species==='oreshek'||species==='pushinka'?(wanted==='run'?21:13):species==='polosatik'?(wanted==='run'?22:14):species==='tigritsa'?(wanted==='run'?24:16):species==='shustrik'?(wanted==='run'?20:14):species==='smile'?(wanted==='run'?18:12):species==='polar'?(wanted==='run'?22:15):species==='panda'?(wanted==='run'?19:13):wanted==='fly'?41:wanted==='run'?23:12)*k;
     const dist=Math.hypot(p.x-(lastX??p.x),p.y-(lastY??p.y));
     lastX=p.x;lastY=p.y;
     if(moving&&dist<40)phase=(phase+dist/stride)%1;
@@ -63,7 +65,8 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
      g.start(false,1,g.from,g.to);g.pause();
     }else elapsed+=dt;
     const duration=Math.max(.08,(g.to-g.from)/(g.targetedAnimations[0]?.animation.framePerSecond||30));
-    const cycle=moving?phase:['attack','jump','wave','shy','offer','greet'].includes(key)?Math.min(elapsed/duration,1):(elapsed/duration)%1;
+    const oneShot=['attack','jump','wave','shy','offer','greet'].includes(key)||species==='buran'&&['victory','wake','howl','bark','surprise','laugh','play_bow','stretch','help_owner','dodge_left','dodge_right','accelerate','brake','death'].includes(key);
+    const cycle=moving?phase:oneShot?Math.min(elapsed/duration,1):(elapsed/duration)%1;
     g.goToFrame(g.from+(g.to-g.from)*cycle);
     if(mix<1){
      mix=Math.min(1,mix+dt/.16);const b=mix*mix*(3-2*mix);
@@ -72,6 +75,7 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
       V.LerpToRef(n.position,n.target.position,b,n.target.position);
      }
     }
+    face?.update(t,key,elapsed);
     const lift=key==='fly'?11*k:0;
     altitude+=(lift-altitude)*(1-Math.exp(-dt*8));
     if(key!=='fly'&&altitude<.03)altitude=0;
@@ -84,7 +88,7 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
      contact();root.position.y=Math.max(altitude+soleMargin,root.position.y);
     }
    },
-   hide(){root.setEnabled(false);g?.stop();g=null;prev=yaw=lastX=lastY=undefined;elapsed=phase=altitude=0;},
+   hide(){face?.hide();root.setEnabled(false);g?.stop();g=null;prev=yaw=lastX=lastY=undefined;elapsed=phase=altitude=0;},
    dispose(){a.dispose();root.dispose();}
   };
  }catch(e){a.dispose();root.dispose();throw e;}

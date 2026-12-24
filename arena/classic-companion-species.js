@@ -38,6 +38,7 @@
   if(p.testClip)return p.testClip==='run'&&kind==='owl'?'fly':p.testClip;
   if(p.attack)return 'attack';
   if(p.summon)return kind==='owl'?'fly':'jump';
+  if(kind==='buran'&&p.speed>=46&&p.speed<=70)return 'trot';
   if(p.speed>3)return p.speed>(kind==='owl'?76:70)?(kind==='owl'?'fly':'run'):'walk';
   if(['volchok','hohotala','persik','rychka','saharok'].includes(kind)){
    const feline=['hohotala','rychka'].includes(kind);
@@ -48,7 +49,17 @@
    if(p.state==='jump'||p.state==='victory')return 'jump';
    return !feline&&['look','alert','caution','combat','assist'].includes(p.state)?'idle_alt':'idle';
   }
-  if(kind==='buran'||kind==='oreshek'||kind==='pushinka'){
+  if(kind==='buran'){
+   if(['sleep','lie'].includes(p.state))return 'sleep';
+   if(p.state==='whimper')return 'sad';
+   if(p.state==='curious'||p.state==='nosy')return 'curious';
+   if(p.state==='play-bow')return 'play_bow';
+   if(['sniff','eat','greet','wake','look','jump','victory','stretch','bark','howl','laugh'].includes(p.state))return p.state;
+   if(p.state==='groom')return 'eat';
+   if(p.state==='assist')return 'help_owner';
+   return ['alert','caution','combat'].includes(p.state)?'defend':'idle';
+  }
+  if(kind==='oreshek'||kind==='pushinka'){
    if(['sleep','sit','lie','whimper'].includes(p.state))return 'idle';
    if(['sniff','curious','nosy'].includes(p.state))return 'sniff';
    if(['eat','groom'].includes(p.state))return 'eat';
