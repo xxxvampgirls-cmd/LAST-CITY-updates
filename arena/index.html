@@ -646,7 +646,7 @@ body.inmatch .skills #petBattleUltimate:before,body.inmatch .skills #petBattleUl
 <script src="classic-mastery.js?v=weekly1773"></script><script src="classic-pet-bond.js?v=roster1"></script><script src="classic-pet-collection.js?v=1"></script><script src="classic-pet-emotions.js?v=1"></script><script type="module" src="classic-hero-death.mjs?v=1"></script><script src="classic-night-hunt.js?v=1"></script><script src="classic-night-hunt-audio.js?v=1"></script><script src="classic-premium-mixer.js?v=1"></script><script src="classic-recorded-contacts.js?v=1"></script><script src="classic-frontline-audio.js?v=1"></script><script src="classic-minion-readability.js?v=2"></script><script src="classic-ranged-audio.js?v=1"></script><script src="classic-ultimate-audio.js?v=1"></script><script src="classic-economy-audio.js?v=1"></script><script src="classic-neutral-foley.js?v=1"></script><script src="classic-footsteps.js?v=1"></script><script src="classic-quiet-audio.js?v=nature1769"></script><script src="classic-fox-audio.js?v=smile1"></script><script src="classic-companion-species.js?v=roster8"></script><link rel="stylesheet" href="classic-companion-cards.css?v=picker1"><script src="classic-fox-pose.js?v=raccoon1"></script><script src="classic-pet-loot.js?v=fetch2"></script><script src="classic-camp-boons.js?v=1"></script><script src="classic-bot-siege-defense.js?v=tactical2"></script><script src="classic-companion-social.js?v=raccoon1"></script><script src="classic-fox-party.js?v=bot-support1"></script><link rel="stylesheet" href="classic-character-dev.css?v=living1"><script src="classic-character-dev.js?v=living1"></script><script src="classic-hero-drive.js?v=cast1"></script><script src="concept-art.js"></script><script src="apk-minion.js"></script><script src="mesh-loader.js?v=172"></script><script defer src="https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js"></script><script defer src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js"></script><script src="classic-cyberwolf.js?v=1"></script><script src="classic-scarab.js?v=1"></script><script src="classic-mechanical-lord.js?v=clock1"></script><script src="classic-plasma-beast.js?v=1"></script><script src="classic-hunter-drone.js?v=1"></script><link rel="stylesheet" href="classic-monster-dev.css?v=1"><script src="classic-monster-dev.js?v=1"></script><script src="classic-living-respawn.js?v=locale1"></script><script src="classic-tutorial.js?v=3"></script><script src="classic-monster-spawn-audio.js?v=mix1-1"></script><script type="module" src="babylon-engine.mjs?v=boss-contact1781"></script><script type="module" src="visual-engine.mjs?v=23"></script><script>
 'use strict';
 const $=id=>document.getElementById(id),C=$('game'),g=C.getContext('2d'),colors=['#55cbfa','#ff6667'];let CW=1280,CH=720,uiSafe={left:0,right:0,top:0,bottom:0},menuOpen=false,exitOpen=false,rotateBlocked=false,portraitAllowed=false;
-const CLASSIC_RELEASE='178.2';
+const CLASSIC_RELEASE='178.3';
 document.title='LAST CITY Classic '+CLASSIC_RELEASE+' — Sakura Citadel';for(const label of document.querySelectorAll('[data-classic-version]'))label.textContent=CLASSIC_RELEASE;
 const MAPS=[
  {name:'Сад сакуры',size:3000,ground:'#9db482',road:'#f5eee0',edge:'#bbc1a1',rock:'#6e8075',leaf:'#477447',accent:'#e3a2bf',bend:0,camps:6,desc:'Расширенная арена: просторные фланги и отдельные площадки штабов.'},
@@ -3123,7 +3123,7 @@ async function startLobbyViewer(){
   const footWidth=Math.min(1.48,Math.max(.7,span.x*scale*.68));
   groundShadow('hero contact',root.position.x,0,footWidth*1.10,Math.max(.85,footWidth*.92),.88);
   const heroCast=groundShadow('hero cast',root.position.x-.40,.41,footWidth*2.15,Math.max(1.5,footWidth*1.9),.50);heroCast.rotation.y=-.62;
-  let fox=null,foxShadow=null,foxCast=null;
+  let fox=null,foxShadow=null,foxCast=null,petSeal=null;
   const renderInitial=performance.now();
   function fit(){if(scene.isDisposed)return;engine.resize();const aspect=Math.max(.12,engine.getRenderWidth()/Math.max(1,engine.getRenderHeight()));const half=home?Math.max(1.20,Math.max(horizontal+.29,1.38)/aspect):Math.max(1.28,horizontal*1.35/aspect);camera.orthoTop=half;camera.orthoBottom=-half;camera.orthoLeft=-half*aspect;camera.orthoRight=half*aspect}
   // Use only the equipped species, with its original animated model. The hero does not wait for the pet.
@@ -3134,6 +3134,8 @@ async function startLobbyViewer(){
     const pet=await (species==='fox'?mod.loadAnimatedFox(B,scene):mod.loadCompanionRig(B,scene,species));
     if(token!==lobbyGeneration||scene.isDisposed){if(!scene.isDisposed)pet.dispose();return}
     fox=pet;foxShadow=groundShadow('companion contact',1.09,.27,.78,.88,.87);foxCast=groundShadow('companion cast',.85,.55,1.10,1.12,.46);foxCast.rotation.y=-.62;
+    const rarity=mapPick===0?equippedSeal(+canvas.dataset.heroId,species):'';
+    if(rarity){try{const ornaments=await import('./classic-talisman-showcase.mjs?v=1783');if(token===lobbyGeneration&&!scene.isDisposed)petSeal=ornaments.createTalismanShowcase(B,scene,rarity,{size:.50})}catch(e){console.warn('Companion seal unavailable',e)}}
    }catch(e){if(token===lobbyGeneration)console.warn('Lobby companion unavailable',e)}})()}
   fit();observer=new ResizeObserver(fit);observer.observe(canvas);scene.onDisposeObservable.addOnce(()=>observer.disconnect());
   a.animationGroups.forEach(g=>g.stop());const idleName=canvas.dataset.file==='mayk.glb'?'Sword_Idle':previewHero===8?'Pistol_Idle_Loop':'Idle_Loop';const idle=a.animationGroups.find(g=>g.name===idleName)||a.animationGroups.find(g=>/idle|stand/i.test(g.name));idle?.start(true,.8);if(reduced)idle?.pause();
@@ -3203,7 +3205,7 @@ async function startLobbyViewer(){
     root.rotation.y=pose?.phase?Math.sin(Math.PI*pose.phase)*.13:0;
     if(view)view.greeting=greeting?{phase:greeting.heroPhase,clip:fox?.action||null}:null;
    }
-   if(fox){try{const portrait=matchMedia('(orientation:portrait)').matches,x=1.10,z=portrait?-.04:.32,lift=portrait&&mapPick===0?(innerHeight<640?.22:.12):0;fox.update({x,y:z,angle:Math.PI/2-.22,scale:.036,speed:0,state:t%18>15?'look':'sit',testClip:greeting?.clip||null,shelterLift:lift},t,()=>lift);if(foxShadow)foxShadow.position.set(x,lift-.008,z);if(foxCast)foxCast.position.set(x-.24,lift-.009,z+.21)}catch(e){console.warn('Lobby fox animation',e);fox.hide();fox=null;if(foxShadow)foxShadow.setEnabled(false);if(foxCast)foxCast.setEnabled(false)}}
+   if(fox){try{const portrait=matchMedia('(orientation:portrait)').matches,x=1.10,z=portrait?-.04:.32,lift=portrait&&mapPick===0?(innerHeight<640?.22:.12):0;fox.update({x,y:z,angle:Math.PI/2-.22,scale:.036,speed:0,state:t%18>15?'look':'sit',testClip:greeting?.clip||null,shelterLift:lift},t,()=>lift);if(foxShadow)foxShadow.position.set(x,lift-.008,z);if(foxCast)foxCast.position.set(x-.24,lift-.009,z+.21);petSeal?.update(x-.40,lift+.38,z-.08,t,reduced)}catch(e){console.warn('Lobby fox animation',e);fox.hide();fox=null;petSeal?.hide();if(foxShadow)foxShadow.setEnabled(false);if(foxCast)foxCast.setEnabled(false)}}
    scene.render()
   });
  }catch(e){if(token===lobbyGeneration)console.warn('Full-body preview: using matching model render',e);if(scene&&!scene.isDisposed)scene.dispose();if(engine){engine.dispose();lobbyViewer=lobbyViewer.filter(v=>v.engine!==engine)}}
@@ -3347,7 +3349,7 @@ if(page==='pets'){
  const preview=$('hub').querySelector('[data-pet-preview]'),species=companionFor(selected).id;
  if(preview){
   const request=petGalleryRequest=new AbortController();
-  import('./classic-pet-gallery.mjs?v=bond-roster1').then(mod=>mod.mountPetGallery(preview,{species,enabled:want3D&&!inMatch,signal:request.signal})).catch(()=>{
+  import('./classic-pet-gallery.mjs?v=seal1783').then(mod=>mod.mountPetGallery(preview,{species,enabled:want3D&&!inMatch,signal:request.signal})).catch(()=>{
    if(request.signal.aborted)return;
    preview.dataset.state='fallback';preview.querySelector('[data-pet-preview-status]').textContent='3D недоступно · изображение модели';
   });
