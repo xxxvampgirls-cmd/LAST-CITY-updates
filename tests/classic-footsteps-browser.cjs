@@ -25,23 +25,25 @@ const server=http.createServer((req,res)=>{
   await page.addInitScript(()=>{
     window.footProbe=[];
     const connect=AudioNode.prototype.connect, gainFor=new WeakMap();
+    const recordedGrass=b=>b?.sampleRate===22050&&b.duration>=.24&&b.duration<=.30;
+    const footBuffer=b=>b?.sampleRate===32000||recordedGrass(b);
     AudioNode.prototype.connect=function(destination,...rest){
       if(destination===this.context?.destination&&!window.footAnalyser){
         const meter=this.context.createAnalyser();meter.fftSize=1024;
         connect.call(this,meter);window.footAnalyser=meter;
       }
-      if(this instanceof AudioBufferSourceNode&&this.buffer?.sampleRate===32000)gainFor.set(this,destination.gain?.value??1);
+      if(this instanceof AudioBufferSourceNode&&footBuffer(this.buffer))gainFor.set(this,destination.gain?.value??1);
       return connect.call(this,destination,...rest);
     };
     const start=AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start=function(...args){
-      if(this.buffer?.sampleRate===32000){
+      if(footBuffer(this.buffer)){
        const x=this.buffer.getChannelData(0), gain=gainFor.get(this);
        let sum=0,peak=0,dx=0;
        for(let i=0;i<x.length;i++){sum+=x[i]*x[i];peak=Math.max(peak,Math.abs(x[i]));if(i)dx+=(x[i]-x[i-1])**2;}
        let surface=null;
        if(location.pathname==='/')surface=classicSoundSurface(player);
-       footProbe.push({surface,rms:gain*Math.sqrt(sum/x.length),peak:gain*peak,edge:Math.sqrt(dx/sum),ms:1000*x.length/32000});
+       footProbe.push({surface,rms:gain*Math.sqrt(sum/x.length),peak:gain*peak,edge:Math.sqrt(dx/sum),ms:1000*x.length/this.buffer.sampleRate,rate:this.buffer.sampleRate,recordedGrass:recordedGrass(this.buffer)});
       }
       return Reflect.apply(start,this,args);
     };
@@ -76,7 +78,7 @@ const server=http.createServer((req,res)=>{
   assert.ok(engine.distance>=20);
   const legacy={stone:.018617,grass:.015929,sand:.022399,snow:.023671,wood:.015265,water:.021707};
   const walkDb=engine.walkSteps.map(s=>20*Math.log10(s.rms/(legacy[s.surface]*.88)));
-  assert.ok(walkDb.every(n=>n<=-5&&n>=-7),JSON.stringify({engine,walkDb}));
+  assert.ok(walkDb.every((n,i)=>engine.walkSteps[i].recordedGrass?n<=-8&&n>=-11:n<=-5&&n>=-7),JSON.stringify({engine,walkDb}));
   assert.notEqual(engine.walkSteps[0].peak,engine.walkSteps[1].peak);
   await page.goto('http://127.0.0.1:'+server.address().port+'/audio-studio.html',{waitUntil:'domcontentloaded'});
   const level=page.evaluate(()=>new Promise(resolve=>{
@@ -98,6 +100,8 @@ const server=http.createServer((req,res)=>{
   }
   const recorded=await page.evaluate(()=>footProbe.slice());
   assert.equal(recorded.length,7);
+  assert.equal(recorded[2].recordedGrass,true,'Studio uses actual recorded grass variation');
+  assert.ok(recorded.filter(s=>s.recordedGrass).length===1,'other Studio surfaces preserve original bank');
   assert.ok(Math.abs(recorded[0].edge-recorded[1].edge)>.1);
   assert.ok(new Set(recorded.slice(1).map(s=>s.ms)).size>=5);
   assert.deepEqual(issues,[]);console.log(JSON.stringify({touch,distance:engine.distance,walkDb,walkSteps:engine.walkSteps,heroes:10,studioPeak,studioPreviewCount:7}));

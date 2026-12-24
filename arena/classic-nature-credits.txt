@@ -1,0 +1,7 @@
+LAST CITY Classic 178.9 — recorded Sakura Garden nature sounds
+All original recordings below are released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+Water: "Swale" by Siddharth Patil (Ksd5), https://commons.wikimedia.org/wiki/File:Swale.ogg — original Ogg, SHA256 b71def4798508e588229a5f801fefaed9ac51c5dbad224274123c92e6d183fff; source 5.0–17.0s.
+Foliage: "Rustling foliage.WAV" by DDT197, https://freesound.org/people/DDT197/sounds/445788/ — public CC0 preview, SHA256 08d88f108d77109f8c99061019fe2ac9061b703ff02056e22e719200b326f2b8; source 5.88–6.31s and 7.48–7.93s.
+Foliage: "foliage leaves rustle brush movement.flac" by kyles, https://freesound.org/people/kyles/sounds/637547/ — public CC0 preview, SHA256 9239c21a736914a7edd8ebe68ff8153284f0952ee58b96249aa03f72d507986c; source 34.30–34.72s and 44.54–45.00s.
+Grass: "WALKING THROUGH GRASS.wav" by trexlasso, https://freesound.org/people/trexlasso/sounds/630006/ — public CC0 preview, SHA256 048ec6ba57cfb47a2829bd5ae6fd1e53d229ff52117947f0dad6187e22534b11; six original footfalls.
+Edited for LAST CITY: selected actual passages, mono conversion, high-pass/low-pass filtering, level normalization, fades, river crossfade and resampling; no voices or music. Original commercial-use licenses retained. PCM data is embedded in classic-nature-recordings.js for offline-compatible instant playback; no third-party runtime requests.

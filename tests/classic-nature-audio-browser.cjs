@@ -6,6 +6,7 @@ const {chromium}=require('playwright-core');
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
   const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.addScriptTag({path:path.resolve(__dirname,'../arena/classic-nature-recordings.js')});
   await page.addScriptTag({path:path.resolve(__dirname,'../arena/classic-quiet-audio.js')});
   const result=await page.evaluate(async()=>{
    const rate=48000;
@@ -37,10 +38,10 @@ const {chromium}=require('playwright-core');
   assert.ok(w.nearLeft[0]>w.nearLeft[1]*1.2&&w.nearRight[1]>w.nearRight[0]*1.2,'opposite banks give opposite stereo direction');
   assert.ok(total(w.mid)<total(w.nearLeft)&&total(w.mid)>total(w.far)*1.2,'natural mid-distance attenuation');
   assert.ok(total(w.farAgain)<total(w.nearLeft)*.4,'river disappears at distance');
-  assert.ok(w.detail>.065&&w.peak<.12,'running-water texture has audible mid/high detail without overpowering');
+  assert.ok(w.detail>.065&&w.peak<.018&&total(w.nearLeft)<.0045,'recorded stream remains distinct and quiet');
   assert.ok(total(b.entry)>total(b.quiet)*2&&total(b.move)>total(b.quiet)*1.7,'leaf entry and continued movement both audible');
   assert.ok(total(b.rest)<total(b.entry)*.45&&b.detail>w.detail,'leaf contact is transient and brighter than water');
-  assert.ok(b.peak<.18&&b.peak>w.peak*.5,'leaf contact is audible without excessive peaks');
+  assert.ok(b.peak<.02&&b.peak>w.peak*.4&&total(b.entry)<.0055,'recorded leaf contact is audible without rough peaks');
   assert.deepEqual(errors,[]);
   console.log('PASS real stereo distance / bank panning / brush contact / silence while stationary');
  }finally{await browser.close();}

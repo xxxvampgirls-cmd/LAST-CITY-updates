@@ -146,6 +146,7 @@ jobs:
           node tests/classic-footsteps-browser.cjs
           node --test tests/classic-nature-audio.test.cjs
           node tests/classic-nature-audio-browser.cjs
+          node tests/classic-nature-live-browser.cjs
       - name: Real lobby choreography
         if: matrix.suite == 'lobby'
         run: |

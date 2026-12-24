@@ -85,7 +85,7 @@
       if(!water&&amount<=.001)return;
       if(water&&water.c!==c){stopWater();waterBody=null;}
       if(!water){
-        waterBody??=waterBuffer(c);
+        waterBody??=window.ClassicNatureRecordings?.buffer(c,'river')??waterBuffer(c);
         const o=c.createBufferSource(),filter=c.createBiquadFilter(),level=c.createGain(),pan=c.createStereoPanner?.();
         o.buffer=waterBody;o.loop=true;filter.type='lowpass';filter.frequency.value=1500;filter.Q.value=.35;level.gain.value=0;
         o.connect(filter).connect(level);if(pan)level.connect(pan).connect(out);else level.connect(out);
@@ -93,15 +93,15 @@
         water={o,filter,level,pan,c};o.start(c.currentTime);
       }
       const t=c.currentTime,night=sat(Number(s.night)||0);
-      water.level.gain.setTargetAtTime(.30*amount*(1-night*.12),t,.16);
-      water.filter.frequency.setTargetAtTime(950+3200*amount,t,.19);
+      water.level.gain.setTargetAtTime(.14*amount*(1-night*.12),t,.22);
+      water.filter.frequency.setTargetAtTime(1000+2600*amount,t,.22);
       water.pan?.pan.setTargetAtTime(Math.max(-.85,Math.min(.85,(s.pan?.(source)??0)*1.22)),t,.14);
     }
     function brush(s,c,out,p,zone,strength){
       // The source is the local player/bush contact, never another hero.
       if(rustles.size>=2)return;
       const i=variant++%4,o=c.createBufferSource(),level=c.createGain(),pan=c.createStereoPanner?.();
-      rustleBodies[i]??=rustleBuffer(c,i);o.buffer=rustleBodies[i];level.gain.value=.27+.12*strength;
+      rustleBodies[i]??=window.ClassicNatureRecordings?.buffer(c,'bush',i)??rustleBuffer(c,i);o.buffer=rustleBodies[i];level.gain.value=.16+.07*strength;
       o.connect(level);if(pan){pan.pan.value=(s.pan?.(zone)??0)*.65;level.connect(pan).connect(out);}else level.connect(out);
       const voice={o,level,c};rustles.add(voice);
       o.onended=()=>{rustles.delete(voice);o.disconnect();level.disconnect();pan?.disconnect();};
@@ -116,7 +116,7 @@
       if(!zone||d>48||prior?.hero!==p){walk=0;return;}
       if(d<=.45)return;
       walk+=d;
-      if((entering||walk>=24)&&t-last>=.29){brush(s,c,out,p,zone,sat(depth/18));walk=0;last=t;}
+      if((entering||walk>=30)&&t-last>=.36){brush(s,c,out,p,zone,sat(depth/18));walk=0;last=t;}
     }
     return {stop,tick(s){
       const c=s.ctx,p=s.player,out=s.output?.('ambience');
@@ -202,7 +202,7 @@
       lastVariation.set(id,choice);
       const mass=gaitMass[voice];
       const o=c.createBufferSource(),g=c.createGain(),pan=c.createStereoPanner?.();
-      o.buffer=footsteps.buffer(c,kind,voice,choice);o.playbackRate.value=.97+choice*.012;
+      o.buffer=((s.map===0||s.preview)&&kind==='grass'?window.ClassicNatureRecordings?.buffer(c,'grass',choice):null)??footsteps.buffer(c,kind,voice,choice);o.playbackRate.value=.97+choice*.012;
       g.gain.value=.47*mass;
       o.connect(g);
       if(pan){pan.pan.value=source ? (s.pan?.(source)??0) : .12*(stepSide?1:-1);g.connect(pan).connect(out);handleEnd(o,g,pan);}

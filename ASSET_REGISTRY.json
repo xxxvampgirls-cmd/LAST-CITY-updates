@@ -305,6 +305,22 @@
       "license": "Original LAST CITY artwork; adapted motion Mesh2Motion CC0 1.0; see companions/LICENSE.txt",
       "status": "published_verified_classic_1788",
       "release_commit": "83976eb70b350059485e6d9325c4b9fd2b72ae5f"
+    },
+    {
+      "id": "sakura-natural-recordings-1789",
+      "kind": "recorded_nonmusical_audio_bank",
+      "path": "arena/classic-nature-recordings.js",
+      "credits": "arena/classic-nature-credits.txt",
+      "license": "CC0-1.0",
+      "bytes": 688593,
+      "sha256": "0ccc0eae72226ca4906f6a1e37bacd76f4dc696787b502bc7b74c5de6c3be83d",
+      "status": "candidate_verified_local_pending_ci",
+      "source": [
+        "https://commons.wikimedia.org/wiki/File:Swale.ogg",
+        "https://freesound.org/people/DDT197/sounds/445788/",
+        "https://freesound.org/people/kyles/sounds/637547/",
+        "https://freesound.org/people/trexlasso/sounds/630006/"
+      ]
     }
   ]
 }
