@@ -1,0 +1,492 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-24T12:50:32Z",
+  "release": {
+    "version": "179.1",
+    "label": "Compact HUD · Cloudflare Pages",
+    "commit": "5169a90b420e0b1eaa9038a885652189dc578728"
+  },
+  "current": {
+    "title": "LIVING PETS SYSTEM",
+    "stage": "Anatomy Lab — Volchok reference model",
+    "progress": "Reworking the skull, muzzle and limb movement; new models remain unpublished."
+  },
+  "estimate": null,
+  "tasks": [
+    {
+      "title": "MINION-SHADOW",
+      "group": "After the current optimization — Minion Fix & Pet Evolution",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 70
+    },
+    {
+      "title": "MINION-FLOOR-BADGE",
+      "group": "After the current optimization — Minion Fix & Pet Evolution",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 71
+    },
+    {
+      "title": "PET-SCALE",
+      "group": "After the current optimization — Minion Fix & Pet Evolution",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 76
+    },
+    {
+      "title": "PET-ABILITIES",
+      "group": "After the current optimization — Minion Fix & Pet Evolution",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 78
+    },
+    {
+      "title": "PET-AI",
+      "group": "After the current optimization — Minion Fix & Pet Evolution",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 80
+    },
+    {
+      "title": "PET-FX/QA",
+      "group": "After the current optimization — Minion Fix & Pet Evolution",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 81
+    },
+    {
+      "title": "SAKURA-MARROW-INTAKE",
+      "group": "After MINION-SHADOW and PET EVOLUTION · SAKURA-MARROW (Dot)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 85
+    },
+    {
+      "title": "SAKURA-MARROW-ADAPTER",
+      "group": "After MINION-SHADOW and PET EVOLUTION · SAKURA-MARROW (Dot)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 86
+    },
+    {
+      "title": "SAKURA-MARROW-QA",
+      "group": "After MINION-SHADOW and PET EVOLUTION · SAKURA-MARROW (Dot)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 87
+    },
+    {
+      "title": "MATCH EXPERIENCE",
+      "group": "After SAKURA-MARROW · MATCH EXPERIENCE + RECALL",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 93
+    },
+    {
+      "title": "RECALL",
+      "group": "After SAKURA-MARROW · MATCH EXPERIENCE + RECALL",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 94
+    },
+    {
+      "title": "TACTICAL-1 — individual AI",
+      "group": "After MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 101
+    },
+    {
+      "title": "TACTICAL-2 — team AI",
+      "group": "After MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 102
+    },
+    {
+      "title": "TACTICAL-3 — hero and pet",
+      "group": "After MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 103
+    },
+    {
+      "title": "TACTICAL-4 — five difficulty levels",
+      "group": "After MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 104
+    },
+    {
+      "title": "TACTICAL-5 — performance and acceptance testing",
+      "group": "After MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 105
+    },
+    {
+      "title": "COMBAT READABILITY",
+      "group": "After TACTICAL INTELLIGENCE · combat quality and progression",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 110
+    },
+    {
+      "title": "HERO-DEATH-VISUAL",
+      "group": "After TACTICAL INTELLIGENCE · combat quality and progression",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 111
+    },
+    {
+      "title": "HERO STRATEGY",
+      "group": "After TACTICAL INTELLIGENCE · combat quality and progression",
+      "state": "active",
+      "progress": "176.3/177.4/177.5: builds, counters, four paths and ten combos implemented; broader balance needs observation.",
+      "line": 112
+    },
+    {
+      "title": "LONG-TERM PROGRESSION",
+      "group": "After TACTICAL INTELLIGENCE · combat quality and progression",
+      "state": "active",
+      "progress": "Mastery, challenges, titles and collections released; remaining costumes and paired animations require assets.",
+      "line": 113
+    },
+    {
+      "title": "LIVING-PETS-FOX",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 117
+    },
+    {
+      "title": "LIVING-PETS-ROSTER",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "active",
+      "progress": "Ten pets in the game; new models deferred until the anatomy reference model is accepted.",
+      "line": 118
+    },
+    {
+      "title": "LIVING-PETS-EMOTIONS",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "active",
+      "progress": "175.4: individual victory emotes and reactions to owners shipped. Further joint dances, outfits and missing models remain.",
+      "line": 119
+    },
+    {
+      "title": "LIVING-PETS-BOND",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "active",
+      "progress": "Ten friendship levels and individual emotes for nine available pets; further costumes and paired animations require assets.",
+      "line": 120
+    },
+    {
+      "title": "LIVING-PETS-COLLECTION",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 121
+    },
+    {
+      "title": "LIVING-PETS-TACTICAL",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 122
+    },
+    {
+      "title": "LIVING-PETS-QA",
+      "group": "LAST CITY Classic — LIVING PETS SYSTEM",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 123
+    },
+    {
+      "title": "BATTLEFIELD-CAMPS",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 128
+    },
+    {
+      "title": "BATTLEFIELD-LORD",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 129
+    },
+    {
+      "title": "BATTLEFIELD-MATCH",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 130
+    },
+    {
+      "title": "BATTLEFIELD-WORLD",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 131
+    },
+    {
+      "title": "BATTLEFIELD-DAY-NIGHT",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 132
+    },
+    {
+      "title": "BATTLEFIELD-NIGHT-HUNT",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 133
+    },
+    {
+      "title": "BATTLEFIELD-DUEL-OF-HONOR",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 134
+    },
+    {
+      "title": "BATTLEFIELD-QA",
+      "group": "LAST CITY Classic — LIVING BATTLEFIELD",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 135
+    },
+    {
+      "title": "GRAPHICS-PRESETS",
+      "group": "Sakura Garden graphics settings · required adjustment before PREMIUM TERRAIN",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 139
+    },
+    {
+      "title": "HERO SHADOWS & RECALL READABILITY",
+      "group": "Sakura Garden graphics settings · required adjustment before PREMIUM TERRAIN",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 141
+    },
+    {
+      "title": "PREMIUM TERRAIN DESIGN",
+      "group": "LAST CITY — PREMIUM TERRAIN DESIGN (after the complete fourth stage)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 145
+    },
+    {
+      "title": "AUTO QA → overall Classic acceptance",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 151
+    },
+    {
+      "title": "PREMIUM COMBAT FX → existing combat effects, audio and PET-FX/QA",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 153
+    },
+    {
+      "title": "HERO PERSONALITY → existing hero movement tasks",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "active",
+      "progress": "177.0–178.1: ten gestures, eight paired scenes, contact audits; further clips require assets.",
+      "line": 154
+    },
+    {
+      "title": "HERO EVOLUTION → in-match hero progression",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "active",
+      "progress": "177.4: four specializations for all ten heroes; eight controlled 5v5s; broad balance not established.",
+      "line": 155
+    },
+    {
+      "title": "COMBO SYSTEM → after basic hero abilities and PET EVOLUTION",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "active",
+      "progress": "177.5: ten schools and pet synergy, six controlled 5v5s; broad balance not established.",
+      "line": 156
+    },
+    {
+      "title": "DYNAMIC MAP EVENTS → LIVING BATTLEFIELD",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 157
+    },
+    {
+      "title": "WORLD MAP OVERHAUL",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 161
+    },
+    {
+      "title": "RIVER-DEPTH",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 165
+    },
+    {
+      "title": "RIVER-HAZE-SHADOW",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 166
+    },
+    {
+      "title": "BRIDGE-CONTEXT-ATTACK",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 167
+    },
+    {
+      "title": "BRIDGE-ALL-HEROES",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 168
+    },
+    {
+      "title": "EXPERIMENTS-DEFAULT-ON",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 169
+    },
+    {
+      "title": "FOX-SHELTER-JUMP",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 170
+    },
+    {
+      "title": "SAKURA-BRAND-TYPOGRAPHY",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 171
+    },
+    {
+      "title": "LIVING CITY → existing lobby, Dancing Heroes Lobby and collections",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 173
+    },
+    {
+      "title": "SMART REPLAY → after a reliable AUTO QA event log",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 174
+    },
+    {
+      "title": "FINAL04-INTEGRATION",
+      "group": "Integration of the completed Codex asset pack · Classic",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 180
+    },
+    {
+      "title": "OFFICIAL GAMEPLAY TEASER 001",
+      "group": "Urgent promotional video · Patreon",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 184
+    },
+    {
+      "title": "DAY & NIGHT SHOWCASE 001",
+      "group": "Urgent promotional video · Patreon",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 186
+    },
+    {
+      "title": "CLASSIC-LOCALIZATION-RU-EN",
+      "group": "LAST CITY Classic · RU/EN — full localization",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 190
+    },
+    {
+      "title": "FIRST-EXPERIENCE-DEMO",
+      "group": "LAST CITY — FIRST EXPERIENCE · standalone free Patreon demo",
+      "state": "active",
+      "progress": "Corrected 176.1: ten original heroes, real WebGL, movement and initial audio verified. Awaiting the owner’s re-upload.",
+      "line": 194
+    },
+    {
+      "title": "CLASSIC-MENU-MUSIC-DEFAULT",
+      "group": "LAST CITY Classic — menu music",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 198
+    },
+    {
+      "title": "CLASSIC-FIRST-AUDIO-UNLOCK",
+      "group": "LAST CITY Classic — menu music",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 200
+    },
+    {
+      "title": "CLASSIC-SAKURA-BATTLE-MUSIC",
+      "group": "LAST CITY Classic — menu music",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 201
+    }
+  ],
+  "history": [
+    "Classic 179.1 (#198): compact combat HUD with centered icons and quick team commands.",
+    "Classic 179.0 (#197): Oreshek is selectable in game; Buran remains the default companion.",
+    "Classic 178.9 (#196): real recordings of water, foliage and grass; softer spatial sound in Sakura Garden.",
+    "Classic 178.8 (#195): Buran with a closed mouth and animated eyes and brows, default for all ten Sakura Garden heroes without a saved choice. Other pets remain available.",
+    "Classic 178.4 (#190): talisman counter, reward archive and lobby title.",
+    "Classic 178.3 (#189): three visual talisman rarities beside the companion.",
+    "Classic 178.2 (#188): actual video of match highlights.",
+    "Classic 178.1 (#187): natural Lord and Guardian contact.",
+    "Classic 178.0 (#186): natural night wolf contact, leap and death.",
+    "Classic 177.9 (#185): batch audit of eight models and improved paw contact for three companions.",
+    "Classic 177.8 (#184): larger attack, skill arc, dedicated Recall, size and opacity.",
+    "Classic 177.7 (#183): Energy Golem and Ore Beetle remain above ground on death."
+  ],
+  "tests": [
+    "Anatomy Lab #199: 70 clip/LOD checks found 4 compression flags in run and wake. Browser runtime not verified.",
+    "Local Hohotala: 15/15 unit, real 3D owner and bot, duel isolation, 5v5 15:12.7 (58.9s wall time).",
+    "Persik: 12,954 poses in both LODs without paw overlaps and 560 real Babylon samples.",
+    "CI 6/6; 20 SVG icons, six displays, real 3D combat, 44–46px touch area and 72.6px main attack.",
+    "CI 6/6, real 3D contacts and Oreshek abilities, full 5v5 seed137 in 17:55.7 (44.8s wall time).",
+    "CI 6/6; identical 48 kHz test: river −11.4 dB, bushes −8 dB, grass −3.7 dB. A real mobile-viewport 3D match verified river approach, bush contact and silence while stationary.",
+    "CI 6/6, full 5v5 in 13:04, 33 local checks, closed mouth and Buran motion verified in real 3D match; published HTML and GLB match the checked candidate.",
+    "Classic 178.7 draft #193: CI 6/6, 360 skinned 3D contact samples, five owner and bot skills, two full 5v5 matches (12:44 and 15:09.5), no error metrics.",
+    "Volchok, Hohotala, Rychka, Persik, Saharok: 56 clips, two LODs, actual mobile gallery without errors; combat not yet tested.",
+    "Pushinka: 25/25 tests, real 3D player and bot healing, full 21:35 match, 18 heals, no error metrics.",
+    "Pushinka: nine clips, 274 grounding samples, 2700 triangles and two materials; gallery tested, combat not yet tested.",
+    "Ten new rigs simultaneously; both bot abilities tested in 3D, without fallback or errors.",
+    "Two candidates: 8/8 tests, two full 5v5 matches, fixed size at all seven levels, real 3D abilities dealing 14/34 damage; not released.",
+    "Oreshek (candidate): nine clips, 274 samples, corrected grounding, real gallery without errors; not released.",
+    "Buran (candidate): 12 clips, 1,018 samples of both LODs, real gallery without errors; not released."
+  ],
+  "blockers": [
+    "New pets deferred until one anatomy reference model passes visual review.",
+    "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
+    "Physical Android/RTX FPS and APK are unverified.",
+    "Online multiplayer remains a concept only."
+  ],
+  "sources": {
+    "queueBlob": "38c35986687e80c2001edda06b5ba18d3ec5c77d",
+    "progressBlob": "0af665c785fc0c313b3759f762103619fd1189dc"
+  }
+}
