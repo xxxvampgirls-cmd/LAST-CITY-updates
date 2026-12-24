@@ -1,0 +1,23 @@
+{
+  "species": "wolf",
+  "character": "Volchok",
+  "axis": "+Z forward, +Y up",
+  "headBone": "Head",
+  "height": 2.8893669,
+  "noseLevel": 1.85,
+  "noseTestX": 0.05,
+  "muzzle": {"xMax": 0.27, "yMin": 1.55, "yMax": 1.96, "zMin": 0.9},
+  "landmarks": {
+    "backOfSkull": [0,2.02,0.55],
+    "stop": [0,2.05,1.04],
+    "nose": [0,1.85,1.254],
+    "upperJaw": [0,1.75,1.19],
+    "lowerJaw": [0,1.65,1.12],
+    "jawHingeL": [0.32,1.72,0.70],
+    "jawHingeR": [-0.32,1.72,0.70]
+  },
+  "pawBones":["ForeToe.L","ForeToe.R","HindToe.L","HindToe.R"],
+  "pawMasks":{"xMin":0.13,"yMax":0.23,"frontZ":0.16,"backZ":-0.15},
+  "thresholds":{"muzzleHeadWeightMin":0.995,"muzzleMorphMaxHeightRatio":0.003,"noseConcavityMaxHeightRatio":0.001,"noseProjectionMinHeightRatio":0.09,"poseEdgeCompressionMinP01":0.65,"poseEdgeStretchMaxP99":1.5,"groundPenetrationMaxHeightRatio":0.005},
+  "note":"This is an artist-marked pilot profile, not an anthropometric universal or medical measurement. Reference landmarks need visual review after sculpt before acceptance."
+}
