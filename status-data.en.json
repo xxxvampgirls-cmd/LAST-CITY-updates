@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T07:41:00Z",
+  "updatedAt": "2026-12-24T09:20:20Z",
   "release": {
-    "version": "178.4",
-    "label": "Unified rewards interface · Cloudflare Pages",
-    "commit": "99445aac9d59bc9ba1fda1e432a30b2d0aa6190f"
+    "version": "178.8",
+    "label": "Buran — closed mouth, gameplay pilot · Cloudflare Pages",
+    "commit": "83976eb70b350059485e6d9325c4b9fd2b72ae5f"
   },
   "current": {
     "title": "LIVING PETS SYSTEM",
-    "stage": "Buran: new connected anatomical skeleton",
-    "progress": "38 joints, all 418 sampled bone points within mesh; skin weights rebuilt, 35 clips, real 3D review video. PR #194 is in new CI. Seven other models await rework."
+    "stage": "Buran — gameplay pilot published",
+    "progress": "Nine pets are available. Seven remaining models require art and motion refinement."
   },
   "estimate": null,
   "tasks": [
@@ -164,7 +164,7 @@
       "title": "LIVING-PETS-ROSTER",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "active",
-      "progress": "Eight live pets. New Buran passed basic Babylon QA; completing the benchmark appearance and movement before scaling.",
+      "progress": "Nine in game; Buran published in 178.8. Seven remaining models require refinement and visual approval.",
       "line": 118
     },
     {
@@ -178,7 +178,7 @@
       "title": "LIVING-PETS-BOND",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "active",
-      "progress": "10 friendship levels and 3 emotes for all 8 existing companions shipped. Additional costumes and joint animations need assets.",
+      "progress": "Ten friendship levels and individual emotes for nine available pets; further costumes and paired animations require assets.",
       "line": 120
     },
     {
@@ -449,6 +449,7 @@
     }
   ],
   "history": [
+    "Classic 178.8 (#195): Buran with a closed mouth and animated eyes and brows, default for all ten Sakura Garden heroes without a saved choice. Other pets remain available.",
     "Classic 178.4 (#190): talisman counter, reward archive and lobby title.",
     "Classic 178.3 (#189): three visual talisman rarities beside the companion.",
     "Classic 178.2 (#188): actual video of match highlights.",
@@ -459,13 +460,10 @@
     "Classic 177.7 (#183): Energy Golem and Ore Beetle remain above ground on death.",
     "Classic 177.6 (#182): smooth evening and moonlight main menu cycle.",
     "Classic 177.5 (#181): ten elemental combos, hero-companion link, Storm Seal slow.",
-    "Classic 177.4 (#180): individual fourth specialization for each of ten heroes.",
-    "Classic 177.3 (#179): weekly challenges and permanent cosmetic titles."
+    "Classic 177.4 (#180): individual fourth specialization for each of ten heroes."
   ],
   "tests": [
-    "Buran: 17/17 unit checks, 2240 Babylon poses, 448 paw overlap checks, 64 targeted death poses. CI for latest head is not complete.",
-    "Buran: sampled bounding-box paw overlaps during jump 8→0; front paw p99 strain 3.605→1.372. 16/16 local checks; new CI pending.",
-    "Buran: local 16/16 checks, 35 clips at both LODs, reduced paw drift; PR #194 match validation is not complete.",
+    "CI 6/6, full 5v5 in 13:04, 33 local checks, closed mouth and Buran motion verified in real 3D match; published HTML and GLB match the checked candidate.",
     "Classic 178.7 draft #193: CI 6/6, 360 skinned 3D contact samples, five owner and bot skills, two full 5v5 matches (12:44 and 15:09.5), no error metrics.",
     "Volchok, Hohotala, Rychka, Persik, Saharok: 56 clips, two LODs, actual mobile gallery without errors; combat not yet tested.",
     "Pushinka: 25/25 tests, real 3D player and bot healing, full 21:35 match, 18 heals, no error metrics.",
@@ -480,14 +478,13 @@
     "Classic 178.2: CI 6/6, 5 unit tests, actual WebGL recording and decoding; 60 draw calls in each A/B/B/A window."
   ],
   "blockers": [
-    "Complete CI for the new anatomical PR #194 and visual acceptance of eight models.",
+    "Seven new pets require art and animation refinement and visual approval.",
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
     "Physical Android/RTX FPS and APK are unverified.",
-    "Online multiplayer remains a concept only.",
-    "New visual approval after art refinement and tests of all eight pets."
+    "Online multiplayer remains a concept only."
   ],
   "sources": {
-    "queueBlob": "05ace800ef4cd3fe292fcfc6e62aecbfd910324d",
-    "progressBlob": "f516488dd3fcf2ad2c8619293d4517b9fb9c74f3"
+    "queueBlob": "d21744dc5b41c1cb386dc419d8f00738bfb571ad",
+    "progressBlob": "0eb383003274fbb3398d644ecb8d0ab477d9bd0f"
   }
 }

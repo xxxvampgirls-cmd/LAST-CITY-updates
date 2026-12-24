@@ -293,5 +293,13 @@
   "Буран: новый связанный анатомический скелет": "Buran: new connected anatomical skeleton",
   "38 суставов, все 418 контрольных точек внутри модели; веса пересчитаны, 35 клипов, реальное видео. PR #194 проходит новый CI. Семь других моделей ожидают переработки.": "38 joints, all 418 sampled bone points within mesh; skin weights rebuilt, 35 clips, real 3D review video. PR #194 is in new CI. Seven other models await rework.",
   "Буран: 17/17 unit, 2240 контрольных поз Babylon, 448 проверок перекрытия лап, новая гибель 64 позы. CI текущего head ещё не завершён.": "Buran: 17/17 unit checks, 2240 Babylon poses, 448 paw overlap checks, 64 targeted death poses. CI for latest head is not complete.",
-  "Нужно закончить CI нового анатомического PR #194 и визуальную приёмку восьми моделей.": "Complete CI for the new anatomical PR #194 and visual acceptance of eight models."
+  "Нужно закончить CI нового анатомического PR #194 и визуальную приёмку восьми моделей.": "Complete CI for the new anatomical PR #194 and visual acceptance of eight models.",
+  "Classic 178.8 (#195): Буран с закрытой пастью, живыми глазами и бровями, по умолчанию у всех 10 героев Сада сакуры без сохранённого выбора. Остальные питомцы доступны.": "Classic 178.8 (#195): Buran with a closed mouth and animated eyes and brows, default for all ten Sakura Garden heroes without a saved choice. Other pets remain available.",
+  "CI 6/6, полный 5×5 13:04, 33 локальные проверки, в настоящем 3D матче подтверждены закрытая пасть и движения Бурана; опубликованный HTML и GLB совпадают с проверенным кандидатом.": "CI 6/6, full 5v5 in 13:04, 33 local checks, closed mouth and Buran motion verified in real 3D match; published HTML and GLB match the checked candidate.",
+  "Буран — игровой пилот опубликован": "Buran — gameplay pilot published",
+  "Девять питомцев в игре. Семь остальных моделей ожидают художественной и анимационной доводки.": "Nine pets are available. Seven remaining models require art and motion refinement.",
+  "Буран — закрытая пасть, игровой пилот · Cloudflare Pages": "Buran — closed mouth, gameplay pilot · Cloudflare Pages",
+  "Девять в игре; Буран опубликован в 178.8. Семь других моделей требуют доводки и визуальной приёмки.": "Nine in game; Buran published in 178.8. Seven remaining models require refinement and visual approval.",
+  "10 уровней дружбы и индивидуальные эмоции девяти доступных питомцев; дополнительные костюмы и парные анимации требуют ассетов.": "Ten friendship levels and individual emotes for nine available pets; further costumes and paired animations require assets.",
+  "Семь новых питомцев требуют художественной и анимационной доводки и визуальной приёмки.": "Seven new pets require art and animation refinement and visual approval."
 }
