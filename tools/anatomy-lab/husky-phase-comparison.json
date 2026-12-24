@@ -1,0 +1,219 @@
+{
+  "method": "Actual near-floor skinned pad masks, source 60Hz and target 120Hz, not contact force. Different source geometric masks and no game-world movement. Intervals approximated by sample boundaries.",
+  "labels": [
+    "Front left",
+    "Front right",
+    "Rear left",
+    "Rear right"
+  ],
+  "comparisons": [
+    {
+      "source": {
+        "clip": "AnimalArmature|Walk",
+        "duration": 1.0416666269302368,
+        "noMarkedSupport": 0.0,
+        "supportFractions": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "longestNoMarkedSupportStart": null,
+        "longestNoMarkedSupportEnd": null,
+        "firstContactAfter": null,
+        "firstFullContactTime": null
+      },
+      "baseline": {
+        "clip": "walk",
+        "duration": 1.0416666269302368,
+        "noMarkedSupport": 0.0,
+        "supportFractions": [
+          0.728,
+          0.696,
+          0.688,
+          0.688
+        ],
+        "longestNoMarkedSupportStart": null,
+        "longestNoMarkedSupportEnd": null,
+        "firstContactAfter": null,
+        "firstFullContactTime": null
+      },
+      "fit": {
+        "clip": "walk_husky_adaptive",
+        "duration": 1.0416666269302368,
+        "noMarkedSupport": 0.0,
+        "supportFractions": [
+          0.568,
+          0.52,
+          0.784,
+          0.792
+        ],
+        "longestNoMarkedSupportStart": null,
+        "longestNoMarkedSupportEnd": null,
+        "firstContactAfter": null,
+        "firstFullContactTime": null
+      }
+    },
+    {
+      "source": {
+        "clip": "AnimalArmature|Gallop",
+        "duration": 0.5416666865348816,
+        "noMarkedSupport": 0.15151515151515152,
+        "supportFractions": [
+          0.3939393939393939,
+          0.30303030303030304,
+          0.21212121212121213,
+          0.24242424242424243
+        ],
+        "longestNoMarkedSupportStart": 0.459595976453839,
+        "longestNoMarkedSupportEnd": 0.5416666865348816,
+        "firstContactAfter": null,
+        "firstFullContactTime": null
+      },
+      "baseline": {
+        "clip": "run",
+        "duration": 0.5416666865348816,
+        "noMarkedSupport": 0.0,
+        "supportFractions": [
+          0.5151515151515151,
+          0.5,
+          0.4696969696969697,
+          0.42424242424242425
+        ],
+        "longestNoMarkedSupportStart": null,
+        "longestNoMarkedSupportEnd": null,
+        "firstContactAfter": null,
+        "firstFullContactTime": null
+      },
+      "fit": {
+        "clip": "run_husky_adaptive",
+        "duration": 0.5416666865348816,
+        "noMarkedSupport": 0.06060606060606061,
+        "supportFractions": [
+          0.5303030303030303,
+          0.3333333333333333,
+          0.5,
+          0.5454545454545454
+        ],
+        "longestNoMarkedSupportStart": 0.5006313314943603,
+        "longestNoMarkedSupportEnd": 0.5252525445186731,
+        "firstContactAfter": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "firstFullContactTime": null
+      }
+    },
+    {
+      "source": {
+        "clip": "AnimalArmature|Gallop_Jump",
+        "duration": 0.9166666865348816,
+        "noMarkedSupport": 0.6785714285714286,
+        "supportFractions": [
+          0.19642857142857142,
+          0.08928571428571429,
+          0.08928571428571429,
+          0.08928571428571429
+        ],
+        "longestNoMarkedSupportStart": 0.5074404871889523,
+        "longestNoMarkedSupportEnd": 0.9166666865348816,
+        "firstContactAfter": null,
+        "firstFullContactTime": null
+      },
+      "baseline": {
+        "clip": "jump",
+        "duration": 0.9166666865348816,
+        "noMarkedSupport": 0.4594594594594595,
+        "supportFractions": [
+          0.46846846846846846,
+          0.46846846846846846,
+          0.4954954954954955,
+          0.5045045045045045
+        ],
+        "longestNoMarkedSupportStart": 0.2312312362430332,
+        "longestNoMarkedSupportEnd": 0.6524024165428437,
+        "firstContactAfter": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "firstFullContactTime": 0.6854354502918484
+      },
+      "fit": {
+        "clip": "jump_husky_adaptive",
+        "duration": 0.9166666865348816,
+        "noMarkedSupport": 0.5495495495495496,
+        "supportFractions": [
+          0.14414414414414414,
+          0.04504504504504504,
+          0.26126126126126126,
+          0.2972972972972973
+        ],
+        "longestNoMarkedSupportStart": 0.49549550623507116,
+        "longestNoMarkedSupportEnd": 0.9166666865348816,
+        "firstContactAfter": null,
+        "firstFullContactTime": null
+      }
+    },
+    {
+      "source": {
+        "clip": "AnimalArmature|Jump_ToIdle",
+        "duration": 1.3333333730697632,
+        "noMarkedSupport": 0.5185185185185185,
+        "supportFractions": [
+          0.41975308641975306,
+          0.2839506172839506,
+          0.2716049382716049,
+          0.2716049382716049
+        ],
+        "longestNoMarkedSupportStart": 0.49382717521102343,
+        "longestNoMarkedSupportEnd": 0.9547325387413119,
+        "firstContactAfter": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "firstFullContactTime": 1.0534979737835166
+      },
+      "baseline": {
+        "clip": "land",
+        "duration": 1.3333333730697632,
+        "noMarkedSupport": 0.0,
+        "supportFractions": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "longestNoMarkedSupportStart": null,
+        "longestNoMarkedSupportEnd": null,
+        "firstContactAfter": null,
+        "firstFullContactTime": null
+      },
+      "fit": {
+        "clip": "land_husky_adaptive",
+        "duration": 1.3333333730697632,
+        "noMarkedSupport": 0.3167701863354037,
+        "supportFractions": [
+          0.5590062111801242,
+          0.45962732919254656,
+          0.45962732919254656,
+          0.40372670807453415
+        ],
+        "longestNoMarkedSupportStart": 0.5051759984922706,
+        "longestNoMarkedSupportEnd": 0.9192546857810169,
+        "firstContactAfter": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "firstFullContactTime": 1.002070423238766
+      }
+    }
+  ]
+}
