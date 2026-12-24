@@ -251,5 +251,9 @@
   "Черновик PR #191: реальные 3D модели, способности 7 уровня и опора проверены; CI и визуальная приёмка впереди.": "Draft PR #191: real 3D models, level-seven abilities and grounding checked; CI and visual acceptance pending.",
   "Восемь в опубликованной игре; два новых питомца в тестовом PR #191; шесть моделей остаются.": "Eight in production; two new pets in test PR #191; six models remain.",
   "Два кандидата: 8/8 тестов, два полных матча 5×5, стабильный размер на 7 уровнях, реальные 3D способности 14/34 урона; не опубликованы.": "Two candidates: 8/8 tests, two full 5v5 matches, fixed size at all seven levels, real 3D abilities dealing 14/34 damage; not released.",
-  "10 новых ригов одновременно, оба навыка ботов проверены в 3D; без fallback и ошибок.": "Ten new rigs simultaneously; both bot abilities tested in 3D, without fallback or errors."
+  "10 новых ригов одновременно, оба навыка ботов проверены в 3D; без fallback и ошибок.": "Ten new rigs simultaneously; both bot abilities tested in 3D, without fallback or errors.",
+  "Три новых питомца — тесты и визуальная приёмка": "Three new pets — testing and visual acceptance",
+  "Буран и Орешек в черновике 178.5 #191, Пушинка проверена в реальной галерее; основная 178.4.": "Buran and Oreshek in draft 178.5 PR #191, Pushinka checked in the real gallery; production 178.4.",
+  "Восемь в игре, Буран и Орешек в тестовом PR #191, Пушинка в галерее, ещё пять моделей остаются.": "Eight in production, Buran and Oreshek in test PR #191, Pushinka in the gallery, five other models remain.",
+  "Пушинка: 9 клипов, 274 отсчёта опоры, 2700 треугольников и 2 материала; галерея проверена, бой не тестировался.": "Pushinka: nine clips, 274 grounding samples, 2700 triangles and two materials; gallery tested, combat not yet tested."
 }

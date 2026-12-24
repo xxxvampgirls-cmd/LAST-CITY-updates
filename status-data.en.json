@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T02:31:33Z",
+  "updatedAt": "2026-12-24T02:38:54Z",
   "release": {
     "version": "178.4",
     "label": "Unified rewards interface · Cloudflare Pages",
@@ -8,8 +8,8 @@
   },
   "current": {
     "title": "LIVING PETS SYSTEM",
-    "stage": "Buran and Oreshek — test integration and visual acceptance",
-    "progress": "Draft PR #191: real 3D models, level-seven abilities and grounding checked; CI and visual acceptance pending."
+    "stage": "Three new pets — testing and visual acceptance",
+    "progress": "Buran and Oreshek in draft 178.5 PR #191, Pushinka checked in the real gallery; production 178.4."
   },
   "estimate": null,
   "tasks": [
@@ -164,7 +164,7 @@
       "title": "LIVING-PETS-ROSTER",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "active",
-      "progress": "Eight in production; two new pets in test PR #191; six models remain.",
+      "progress": "Eight in production, Buran and Oreshek in test PR #191, Pushinka in the gallery, five other models remain.",
       "line": 118
     },
     {
@@ -463,6 +463,7 @@
     "Classic 177.3 (#179): weekly challenges and permanent cosmetic titles."
   ],
   "tests": [
+    "Pushinka: nine clips, 274 grounding samples, 2700 triangles and two materials; gallery tested, combat not yet tested.",
     "Ten new rigs simultaneously; both bot abilities tested in 3D, without fallback or errors.",
     "Two candidates: 8/8 tests, two full 5v5 matches, fixed size at all seven levels, real 3D abilities dealing 14/34 damage; not released.",
     "Oreshek (candidate): nine clips, 274 samples, corrected grounding, real gallery without errors; not released.",
@@ -476,8 +477,7 @@
     "Classic 177.9: CI 6/6, 94 clips, 1222 Blender samples, 216 controlled WebGL poses.",
     "Classic 177.8: CI 6/6, four mobile sizes, purchase, bridge and Recall; portrait 60×52.",
     "Classic 177.7: CI 6/6, two forest monsters retain ground contact and original respawn.",
-    "Classic 177.6: CI 6/6, unit 2/2, mobile 3D scenario, continuous music and hero selection.",
-    "Classic 177.5: CI 6/6, unit 7/7, mobile RU/EN, three paired 5v5 matches with no comparator violations."
+    "Classic 177.6: CI 6/6, unit 2/2, mobile 3D scenario, continuous music and hero selection."
   ],
   "blockers": [
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
@@ -486,7 +486,7 @@
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "04b8d457961a4df79a4ca3e5a5f884fe886e07b0",
-    "progressBlob": "ce38d22a59a43bff211cda10bf370e98a44b46b3"
+    "queueBlob": "d893ffca31588e959881d60119faa6a58f4a525c",
+    "progressBlob": "bbb87e77084f5ed38b64a40565a550f363604f0f"
   }
 }
