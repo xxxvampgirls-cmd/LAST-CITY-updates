@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T06:29:00Z",
+  "updatedAt": "2026-12-24T06:57:00Z",
   "release": {
     "version": "178.4",
     "label": "Unified rewards interface · Cloudflare Pages",
@@ -8,8 +8,8 @@
   },
   "current": {
     "title": "LIVING PETS SYSTEM",
-    "stage": "Buran benchmark: new 3D model and facial pilot",
-    "progress": "New Buran: 49 bones, 2 LODs, 12 clips, 768 Babylon poses. Facial and individual movement refinement underway; scale to the others after acceptance. Live 178.4."
+    "stage": "Buran: new art benchmark and match validation",
+    "progress": "35 motions, 5 facial morphs, 2 LODs. Comparison video ready. PR #194 is under review; seven other models await rework. Live 178.4."
   },
   "estimate": null,
   "tasks": [
@@ -463,6 +463,7 @@
     "Classic 177.3 (#179): weekly challenges and permanent cosmetic titles."
   ],
   "tests": [
+    "Buran: local 16/16 checks, 35 clips at both LODs, reduced paw drift; PR #194 match validation is not complete.",
     "Classic 178.7 draft #193: CI 6/6, 360 skinned 3D contact samples, five owner and bot skills, two full 5v5 matches (12:44 and 15:09.5), no error metrics.",
     "Volchok, Hohotala, Rychka, Persik, Saharok: 56 clips, two LODs, actual mobile gallery without errors; combat not yet tested.",
     "Pushinka: 25/25 tests, real 3D player and bot healing, full 21:35 match, 18 heals, no error metrics.",
@@ -476,10 +477,10 @@
     "Classic 178.2: four additional full 5v5 matches, normal/signature IDs 3/8, seed 811; no comparator violations.",
     "Classic 178.2: CI 6/6, 5 unit tests, actual WebGL recording and decoding; 60 draw calls in each A/B/B/A window.",
     "Classic 178.1: CI 6/6, 144 paired WebGL poses, 75 contact violations → 0; 16 environment scenes.",
-    "Classic 178.0: CI 6/6, 288 controlled WebGL poses, 113 contact violations → 0.",
-    "Classic 177.9: CI 6/6, 94 clips, 1222 Blender samples, 216 controlled WebGL poses."
+    "Classic 178.0: CI 6/6, 288 controlled WebGL poses, 113 contact violations → 0."
   ],
   "blockers": [
+    "CI results and visual acceptance of all eight new models are required before publishing.",
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
     "Physical Android/RTX FPS and APK are unverified.",
     "Online multiplayer remains a concept only.",
