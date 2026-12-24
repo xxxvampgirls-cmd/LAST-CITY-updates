@@ -326,3 +326,5 @@ PR #115, #112, #106, #105, #102, #93: head уже входит в историю
 - 24.12: #200 exact head 94fd97230dddd53bf6836d25ceccee0b862d471e, CI 51662659244 6/6; merge 3d341555e3fb82b5c8fb98f9c176b8ca0b136331, Cloudflare Classic 179.2 HTML/GLB verified.
 
 - 24.12: planned dot/pets-batch-1793, base main 2fe4830b0c55791c08585635ae6c9cd11dc2390d, local only, three verified pilots; visual/CI gate. Do not merge obsolete multi-pet candidates.
+
+- 24.12: #201 head d88456d663a49e26600d9e3ede719b37c850ceac, CI 51669356388 6/6; merge 94ca6b611b03829c90acbf464db59bc9f46545dd, Cloudflare Classic 179.3 HTML and all three GLB verified.

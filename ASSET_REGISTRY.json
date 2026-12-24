@@ -375,7 +375,8 @@
         4912
       ],
       "license": "Original LAST CITY art, own anatomical corrections and CC0 motion references; see companion LICENSE.txt",
-      "status": "local_group_verified_pending_visual_and_ci"
+      "status": "published_verified_classic_1793",
+      "release_commit": "94ca6b611b03829c90acbf464db59bc9f46545dd"
     },
     {
       "id": "pushinka-anatomy-pilot-1793",
@@ -391,7 +392,8 @@
         4768
       ],
       "license": "Original LAST CITY art, own anatomical corrections and CC0 motion references; see companion LICENSE.txt",
-      "status": "local_group_verified_pending_visual_and_ci"
+      "status": "published_verified_classic_1793",
+      "release_commit": "94ca6b611b03829c90acbf464db59bc9f46545dd"
     },
     {
       "id": "persik-anatomy-pilot-1793",
@@ -407,7 +409,8 @@
         4150
       ],
       "license": "Original LAST CITY art, own anatomical corrections and CC0 motion references; see companion LICENSE.txt",
-      "status": "local_group_verified_pending_visual_and_ci"
+      "status": "published_verified_classic_1793",
+      "release_commit": "94ca6b611b03829c90acbf464db59bc9f46545dd"
     }
   ]
 }

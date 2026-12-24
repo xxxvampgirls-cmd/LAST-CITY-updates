@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 179.2 · Хохотала · Cloudflare Pages
+**Опубликовано:** Classic 179.3 · Волчок, Пушинка, Персик · Cloudflare Pages
 
-**Обновлено:** 24.12.2026, 22:58 (Израиль)
+**Обновлено:** 24.12.2026, 23:51 (Израиль)
 
 **Очередь:** 85,5% закрытых пунктов · 53 готово / 9 в работе / 0 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** LIVING PETS SYSTEM · Anatomy Lab — группа питомцев Волчок, Пушинка и Персик: проверка движений и подготовка к общему обновлению.
+**Сейчас:** LIVING BATTLEFIELD / LIVING PETS SYSTEM · Ночная охота и Орешек Новые замечания владельца: тактика стай, возрождение героев и беличьи прыжки.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -35,9 +35,9 @@
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · 176.3/177.4/177.5: сборки, контрпредметы, 4 ветки и 10 комбинаций реализованы; широкий баланс требует наблюдений.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L113) — в работе · Мастерство, задания, титулы и коллекции опубликованы; оставшиеся костюмы и совместные анимации требуют ассетов.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — в работе · Десять в игре; новые модели отложены до принятия анатомического эталона.
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — в работе · 14 спутников в игре; осталось подготовить Рычьку и Сахарка.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L119) — в работе · 175.4: опубликованы индивидуальные эмоции победы и реакции на хозяина. Доп. совместные танцы/костюмы и недостающие модели остаются.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-BOND](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — в работе · 10 уровней дружбы и индивидуальные эмоции девяти доступных питомцев; дополнительные костюмы и парные анимации требуют ассетов.
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-BOND](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — в работе · 10 уровней дружбы; индивидуальные эмоции 14 доступных питомцев, дополнительные косметические ассеты в очереди.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-COLLECTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L121) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-TACTICAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L122) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L123) — готово · Проверено и выполнено.
@@ -79,6 +79,7 @@
 
 ## История обновлений
 
+- Classic 179.3: три новых питомца, CI 6/6; файлы Cloudflare проверены.
 - Classic 179.2: Хохотала — 16 движений, проверенный пилот.
 - Classic 179.1 (#198): компактный боевой HUD с центрированными пиктограммами и быстрыми командами.
 - Classic 179.0 (#197): Орешек доступен в игре; Буран остаётся питомцем по умолчанию.
@@ -90,10 +91,10 @@
 - Classic 178.1 (#187): естественная опора Лорда и Хранителя.
 - Classic 178.0 (#186): естественная опора ночных волков, прыжок и гибель.
 - Classic 177.9 (#185): пакетный аудит восьми моделей и естественная опора лап трёх питомцев.
-- Classic 177.8 (#184): крупная атака, дуга навыков, отдельный телепорт, размер и прозрачность.
 
 ## Проверки
 
+- Три питомца: реальный 3D, навыки, контакт лап и полный матч 5×5; CI 6/6.
 - Хохотала: CI 6/6, 19 unit, 3D, полный матч 5×5; файлы Cloudflare совпали.
 - Волчок v4: 12954 поз при 120 Гц, 70 основных сочетаний без флагов, 20 локальных предупреждений; библиотека GLB 3/3, реальные Blender импорты.
 - Волчок v3: 70 сочетаний клип/LOD, 12954 поз, основные флаги 5→0, локальные предупреждения 55→24; визуальная приёмка и Babylon ещё предстоят.
@@ -108,10 +109,10 @@
 - Волчок, Хохотала, Рычька, Персик, Сахарок: 56 клипов, 2 LOD, подлинная мобильная галерея без ошибок; бой ещё не проверен.
 - Пушинка: 25/25 тестов, реальное 3D исцеление владельца и бота, 21:35 полный матч, 18 исцелений, без метрик ошибок.
 - Пушинка: 9 клипов, 274 отсчёта опоры, 2700 треугольников и 2 материала; галерея проверена, бой не тестировался.
-- 10 новых ригов одновременно, оба навыка ботов проверены в 3D; без fallback и ошибок.
 
 ## Блокеры и действия
 
+- Рычька и Сахарок: нужна стабильная реконструкция оригинальных моделей; аппаратные FPS не измерены.
 - Новые питомцы: требуется проверка движений в игре; аппаратные FPS не измерены.
 - Новые питомцы отложены до визуальной приёмки одного анатомического эталона.
 - Демо 176.1 ожидает повторной загрузки владельцем в отдельный Cloudflare Pages-проект.
