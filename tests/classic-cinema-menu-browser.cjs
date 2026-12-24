@@ -51,7 +51,7 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.evaluate(()=>$('hub').scrollHeight<=$('hub').clientHeight+2),true);
   if(process.env.CINEMA_SHOTS)await page.screenshot({path:process.env.CINEMA_SHOTS+'/menu-'+w+'x'+h+'.jpg',type:'jpeg',quality:83});
   if(w>=844){
-   const panels={heroes:'Герои',pets:'Спутник для',chests:'Киберяйцо',challenge:'Испытания кланов',setup:'Подготовка к бою',tasks:'Задания',settings:'Настройки'};
+   const panels={heroes:'Герои',pets:'Спутник для',chests:'Талисманы Сакуры',challenge:'Испытания кланов',setup:'Подготовка к бою',tasks:'Задания',settings:'Настройки'};
    for(const [key,title] of Object.entries(panels)){
     await click(home.locator('[data-page='+key+']').first());
     await page.locator('#hub h2').filter({hasText:title}).first().waitFor({timeout:12000});

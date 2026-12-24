@@ -8,7 +8,22 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
  'use strict';
  const KEY='classic.language.v1',CYR=/[А-Яа-яЁё]/;
- const pairs=`Размер кнопок	Button size
+ const pairs=`закрыт	locked
+Талисманы	Talismans
+Архив наград	Legacy rewards
+Печати наследия	Legacy seals
+Печать наследия	Legacy seal
+печать наследия	legacy seal
+К талисманам	To talismans
+Наследие клана	Clan legacy
+Прежние печати и монеты сохранены. Это отдельный архив, не коллекция талисманов Сакуры.	Your previous seals and coins are preserved. This is a separate archive, not the Sakura Talisman collection.
+Талисманы украшают лобби и галерею, не меняют характеристики. Прежние награды хранятся отдельно в архиве.	Talismans decorate the lobby and gallery without changing stats. Previous rewards are kept in the archive.
+Раскрыть печать наследия	Reveal legacy seal
+Стоимость 100 монет. Содержит 40–120 монет или печать наследия. Только внутриигровая валюта, без платежей.	Costs 100 coins. Contains 40–120 coins or a legacy seal. In-game currency only, no payments.
+Три последовательных уровня сложности на обычной арене с ботами. Лорд появляется раньше. Цель — захватить его своей командой за 5 минут, не погибнув трижды. За каждый успех — печать наследия.	Three consecutive bot-arena difficulty levels. The Lord spawns earlier. Capture him within five minutes without dying three times. Earn a legacy seal for each success.
+Печать добавлена в архив наград.	Seal added to the legacy rewards archive.
+Спутник добавлен в коллекцию. За повторную печать начисляются монеты.	Companion added to the collection. Duplicate seals award coins.
+Размер кнопок	Button size
 Прозрачность кнопок	Button opacity
 Компактные	Compact
 Обычные	Normal
@@ -875,6 +890,10 @@ Classic DEV: тест существ	Classic DEV: creature testing
   [/^3D: (.+)$/,(m,t)=>'3D: '+t(m[1])],
   [/^Сменить спутника: (.+)$/,(m,t)=>'Change companion: '+t(m[1])],
   [/^Медалей (\d+)$/,m=>m[1]+' medals'],
+  [/^Недель (\d+)$/,m=>m[1]+' weeks'],
+  [/^Талисманы: (\d+)$/,m=>'Talismans: '+m[1]],
+  [/^Печати наследия · (\d+)$/,m=>'Legacy seals · '+m[1]],
+  [/^Раскрой печать выбранного героя: (.+?)\. Если спутник получен, начисляется (\d+) монет\.$/,(m,t)=>'Reveal a seal for the selected hero: '+t(m[1])+'. If the companion is owned, receive '+m[2]+' coins.'],
   [/^Матчей (\d+)$/,m=>m[1]+' matches'],
   [/^Побед (\d+)$/,m=>m[1]+' wins'],
   [/^(\d+) персонажей$/,m=>m[1]+' characters'],
@@ -894,6 +913,7 @@ Classic DEV: тест существ	Classic DEV: creature testing
   [/^золото (\d+)$/,m=>'gold '+m[1]],
   [/^командный счёт (\d+\s*:\s*\d+)$/,m=>'team score '+m[1]],
   [/^Награда: (\d+) ◈$/,m=>'Reward: '+m[1]+' ◈'],
+  [/^Награда: (\d+) ◈ \+ печать наследия$/,m=>'Reward: '+m[1]+' ◈ + legacy seal'],
   [/^Монеты: (\d+)$/,m=>'Coins: '+m[1]],
   [/^Яйца: (\d+)$/,m=>'Eggs: '+m[1]],
   [/^Победы: (\d+)$/,m=>'Wins: '+m[1]],

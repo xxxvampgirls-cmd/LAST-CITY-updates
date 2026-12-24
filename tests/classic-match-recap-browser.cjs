@@ -58,7 +58,7 @@ const server=http.createServer((req,res)=>{
    assert.match(text,challenge?(win?/Испытание выполнено: Лорд захвачен/:/Испытание не выполнено/):win?/по средней линии/:/нижнюю линию/);
    assert.equal(await recap.getByText('На следующий матч',{exact:true}).count(),1);
    assert.match(await result.innerText(),win?/ПОБЕДА/:/ПОРАЖЕНИЕ/);
-   if(challenge)assert.equal((await result.innerText()).includes('киберяйцо'),win);
+   if(challenge)assert.equal((await result.innerText()).includes('печать наследия'),win);
    for(const label of ['В ЛОББИ','Повторить']){
     const button=result.getByRole('button',{name:label,exact:true});
     assert.ok(await button.isVisible());
