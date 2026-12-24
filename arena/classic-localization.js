@@ -642,6 +642,14 @@ E — спутник	E — companion
 Тигрица	Tigritsa
 Белая тигрица	White tigress
 Любопытная и смелая. Потягивается перед прогулкой, изучает следы и приветствует других поднятой лапой.	Curious and brave. Stretches before walking, studies tracks and greets others with a raised paw.
+Буран	Buran
+Щенок хаски	Husky puppy
+Смелый снежный следопыт. Принюхивается, радостно подпрыгивает и любит угощения.	A brave snowy tracker. Sniffs, jumps joyfully and loves treats.
+Орешек	Oreshek
+Бельчонок	Baby squirrel
+Шустрый лесной друг. Любит орехи, осторожно осматривается и приветствует хозяина лапками.	A nimble woodland friend. Loves nuts, looks around carefully and greets his owner with his paws.
+Снежная буря	Snowstorm
+Дальняя атака	Ranged Strike
 Полосатик	Polosatik
 Енот	Raccoon
 Дотошный следопыт: принюхивается, моет лапы на привале и здоровается коротким поклоном.	A meticulous tracker: sniffs around, washes paws during breaks and greets others with a short bow.

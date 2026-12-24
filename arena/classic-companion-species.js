@@ -13,7 +13,9 @@
   {id:'smile',name:'Улыбашка',kind:'Лесной зверёк',text:'Весело прыгает, бережёт цветок сакуры и протягивает его встретившемуся другу.'},
   {id:'shustrik',name:'Шустрик',kind:'Сурикат',text:'Любопытный разведчик. Встаёт столбиком, осматривает тропы и салютует соседу лапкой.'},
   {id:'tigritsa',name:'Тигрица',kind:'Белая тигрица',text:'Любопытная и смелая. Потягивается перед прогулкой, изучает следы и приветствует других поднятой лапой.'},
-  {id:'polosatik',name:'Полосатик',kind:'Енот',text:'Дотошный следопыт: принюхивается, моет лапы на привале и здоровается коротким поклоном.'}
+  {id:'polosatik',name:'Полосатик',kind:'Енот',text:'Дотошный следопыт: принюхивается, моет лапы на привале и здоровается коротким поклоном.'},
+  {id:'buran',name:'Буран',kind:'Щенок хаски',text:'Смелый снежный следопыт. Принюхивается, радостно подпрыгивает и любит угощения.'},
+  {id:'oreshek',name:'Орешек',kind:'Бельчонок',text:'Шустрый лесной друг. Любит орехи, осторожно осматривается и приветствует хозяина лапками.'}
  ].map(Object.freeze);
  Object.freeze(entries);
  const validId=id=>Number.isInteger(id)&&id>=0&&id<10;
@@ -31,6 +33,14 @@
   if(p.attack)return 'attack';
   if(p.summon)return kind==='owl'?'fly':'jump';
   if(p.speed>3)return p.speed>(kind==='owl'?76:70)?(kind==='owl'?'fly':'run'):'walk';
+  if(kind==='buran'||kind==='oreshek'){
+   if(['sleep','sit','lie','whimper'].includes(p.state))return 'idle';
+   if(['sniff','curious','nosy'].includes(p.state))return 'sniff';
+   if(['eat','groom'].includes(p.state))return 'eat';
+   if(p.state==='greet'||p.state==='play-bow')return kind==='buran'?'jump':'greet';
+   if(p.state==='jump'||p.state==='victory')return 'jump';
+   return kind==='buran'&&['look','alert','caution','combat','assist'].includes(p.state)?'idle_alt':'idle';
+  }
   if(kind==='panda'&&p.state==='bamboo')return 'eat';
   if(kind==='panda'&&p.state==='greet')return 'wave';
   if(kind==='polar'&&p.state==='greet')return 'shy';

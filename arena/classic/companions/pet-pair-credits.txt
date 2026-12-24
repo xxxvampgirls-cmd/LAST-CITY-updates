@@ -1,0 +1,7 @@
+LAST CITY Classic — Buran and Oreshek
+Source models released under CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/).
+Buran: Quaternius, Husky, https://poly.pizza/m/wcWiuEqwzq
+Source file Husky.glb SHA-256 a1e107ec4c2c62ce8cad86f750a7f6f9f2065c691dc6f88fce39667d3f4877eb.
+Oreshek: Gobkit, Squirrel, https://gobkit.com/freebies/animal006/Squirrel.glb ; catalog https://gobkit.com/api/free
+Source file Squirrel.glb SHA-256 3ab524a913649fb08cc1fc264173a21ea04363f6f89d0d128eaaaa1ed714676f.
+Adapted for LAST CITY: juvenile proportions, materials, authored gesture/animation refinements, grounded rebake, model optimization and LOD.

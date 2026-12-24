@@ -60,7 +60,7 @@ const server=http.createServer((req,res)=>{
     const engines=window.BABYLON?.EngineStore.Instances||[];
     const observed=engines.flatMap(e=>e.scenes).filter(x=>x.metadata?.classicPetGallery);
     return preview?.dataset.state==='ready'&&!c?.hidden&&observed.length===1&&observed[0].metadata.classicPetGallery===s&&
-      observed[0].skeletons.length===1&&observed[0].getActiveMeshes().data.some(m=>m?.isEnabled()&&new RegExp(s+((s==='panda'||s==='polar'||s==='smile'||s==='shustrik'||s==='tigritsa'||s==='polosatik')?'(?:_mesh)?_LOD0':'_LOD1'),'i').test(m.name))&&observed[0].getFrameId()>1;
+      observed[0].skeletons.length===1&&observed[0].getActiveMeshes().data.some(m=>m?.isEnabled()&&new RegExp(s+((s==='panda'||s==='polar'||s==='smile'||s==='shustrik'||s==='tigritsa'||s==='polosatik'||s==='oreshek')?'(?:_mesh)?_LOD0':'_LOD1'),'i').test(m.name))&&observed[0].getFrameId()>1;
    },species,{timeout:45000});
    await actual('fox');
    assert.ok(foxDownloads.length>0);
@@ -83,7 +83,7 @@ const server=http.createServer((req,res)=>{
    await actual('smile');
    assert.deepEqual([...new Set(requests)],['cat.glb','panda.glb','polar.glb','smile.glb']);
    if(process.env.PET_GALLERY_SHOTS&&touch)await preview.screenshot({path:process.env.PET_GALLERY_SHOTS+'/pet-gallery-smile-'+width+'.jpg',quality:92});
-   assert.equal(await page.locator('[data-companion]').count(),8);
+   assert.deepEqual(await page.locator('[data-companion]').evaluateAll(es=>es.map(e=>e.dataset.companion)),['fox','cat','panda','polar','smile','shustrik','tigritsa','polosatik','buran','oreshek']);
    await click(page.locator('[data-companion=shustrik]'));
    await actual('shustrik');
    if(touch)await pickerInView('After selecting Shustrik');
@@ -103,6 +103,12 @@ const server=http.createServer((req,res)=>{
    assert.deepEqual([...new Set(requests)],['cat.glb','panda.glb','polar.glb','smile.glb','shustrik.glb','tigritsa.glb','polosatik.glb']);
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('last-city-profile-v03')).companions[0]),'polosatik');
    if(process.env.PET_GALLERY_SHOTS)await preview.screenshot({path:process.env.PET_GALLERY_SHOTS+'/polosatik-gallery-'+width+'.jpg',quality:92});
+   for(const species of ['buran','oreshek']){
+    await click(page.locator('[data-companion='+species+']'));await actual(species);
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('last-city-profile-v03')).companions[0]),species);
+    if(touch)await pickerInView('After selecting '+species);
+   }
+   assert.deepEqual([...new Set(requests)],['cat.glb','panda.glb','polar.glb','smile.glb','shustrik.glb','tigritsa.glb','polosatik.glb','buran.glb','oreshek.glb']);
    await click(page.locator('[data-companion=fox]'));
    await actual('fox');
    await page.route('**/classic/companions/cat.glb',route=>route.abort());
@@ -130,7 +136,7 @@ const server=http.createServer((req,res)=>{
    await click(page.locator('[data-companion=cat]'));
    assert.equal(await page.locator('[data-companion=cat]').getAttribute('aria-pressed'),'true');
    assert.deepEqual(errors,[]);
-   console.log(width,height,'eight real companion rigs, model-error fallback, disposed route, 2D cards');
+   console.log(width,height,'ten real companion rigs, model-error fallback, disposed route, 2D cards');
    await page.close();
    }finally{await browser.close();}
   }
