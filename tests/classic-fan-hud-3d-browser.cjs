@@ -16,7 +16,7 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  const all=await page.evaluate(()=>[...document.querySelectorAll('.skills button[data-command],#combatUtility button,#bridgeDirectControl')].filter(b=>!b.hidden).map(b=>{const r=b.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {key:b.dataset.command||b.id,w:r.width,h:r.height,hit:hit===b||b.contains(hit)}}));assert.ok(all.every(b=>b.hit),JSON.stringify(all));
  fs.mkdirSync('touch1778',{recursive:true});await page.screenshot({path:'touch1778/fan-3d-844.png'});
  await page.locator('#tacticButton').tap();assert.equal(await page.locator('#tacticPanel').isVisible(),true);assert.equal(await page.locator('#tacticExtra').evaluate(e=>e.open),false);await page.screenshot({path:'touch1778/fan-3d-orders.png'});
- await page.locator('[data-tactic=retreat]').tap();assert.equal(await page.locator('#tacticPanel').isVisible(),false);
+ await page.locator('#tacticExtra summary').tap();assert.equal(await page.locator('#tacticExtra').evaluate(e=>e.open),true);assert.ok(await page.locator('#tacticDifficulty').isVisible());await page.locator('#tacticExtra summary').tap();await page.locator('[data-tactic=retreat]').tap();assert.equal(await page.locator('#tacticPanel').isVisible(),false);
  console.log('REAL MATCH',JSON.stringify(all),'3D');
  assert.deepEqual(errors,[]);await page.close();
  }finally{await browser.close();await new Promise(r=>server.close(r))}})().catch(e=>{console.error(e);server.close();process.exitCode=1});
