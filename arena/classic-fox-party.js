@@ -48,6 +48,7 @@
       if(h.species==='cat')return {name:'Пельмешек/'+id,behind:31+f*8,side:(k%2?1:-1)*(37+f*8),curiosity:17+f*6,offset:f*TAU};
       if(h.species==='buran')return {name:'Буран/'+id,behind:40+f*7,side:(k%2?1:-1)*(35+f*6),curiosity:12+f*5,offset:f*TAU};
       if(h.species==='oreshek')return {name:'Орешек/'+id,behind:31+f*7,side:(k%2?1:-1)*(38+f*6),curiosity:16+f*6,offset:f*TAU};
+      if(h.species==='pushinka')return {name:'Пушинка/'+id,behind:34+f*6,side:(k%2?1:-1)*(32+f*5),curiosity:9+f*4,offset:f*TAU};
       if(h.species==='polosatik')return {name:'Полосатик/'+id,behind:34+f*8,side:(k%2?1:-1)*(37+f*6),curiosity:14+f*6,offset:f*TAU};
       if(h.species==='tigritsa')return {name:'Тигрица/'+id,behind:37+f*7,side:(k%2?1:-1)*(36+f*8),curiosity:11+f*6,offset:f*TAU};
       if(h.species==='shustrik')return {name:'Шустрик/'+id,behind:34+f*7,side:(k%2?1:-1)*(39+f*7),curiosity:14+f*7,offset:f*TAU};

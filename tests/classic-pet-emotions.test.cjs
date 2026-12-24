@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),test=require('node:test'),C=require('../arena/classic-pet-emotions.js');
-const clips={fox:'jump',cat:'call',panda:'wave',polar:'shy',smile:'offer',shustrik:'greet',tigritsa:'greet',polosatik:'greet',buran:'jump',oreshek:'greet'};
+const clips={fox:'jump',cat:'call',panda:'wave',polar:'shy',smile:'offer',shustrik:'greet',tigritsa:'greet',polosatik:'greet',buran:'jump',oreshek:'greet',pushinka:'greet'};
 test('individual actual celebration clips and bounded resting pose, never owl',()=>{
  for(const [id,clip] of Object.entries(clips)){
   assert.equal(C.emotionClip(id,{pose:'victory',age:.3,terminal:true}),clip);

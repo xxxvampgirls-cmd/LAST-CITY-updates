@@ -6,11 +6,11 @@ test('qualified completed rewards are earned once, old eggs and currencies are e
  for(const x of [{id:'match-1',eligible:true},{id:'training',eligible:false},{id:'',eligible:true}])assert.equal(C.earn(s,x).gained,0);
  assert.ok(!('coins'in s)&&!('eggs'in s)&&!('hp'in s)&&!('atk'in s));
 });
-test('rarity boundary exactly 65/28/7; deterministic draw distribution and ten known species',()=>{
+test('rarity boundary exactly 65/28/7; deterministic draw distribution and eleven known species',()=>{
  assert.ok(C);assert.equal(C.rarityFor(0),'common');assert.equal(C.rarityFor(.649999),'common');assert.equal(C.rarityFor(.65),'rare');assert.equal(C.rarityFor(.929999),'rare');assert.equal(C.rarityFor(.93),'legendary');assert.equal(C.rarityFor(.99999),'legendary');
  const count={common:0,rare:0,legendary:0},species=new Set();
  for(let i=0;i<10000;i++){const item=C.draw('test-seed',i);count[item.rarity]++;species.add(item.species)}
- assert.deepEqual([...species].sort(),['fox','cat','panda','polar','smile','shustrik','tigritsa','polosatik','buran','oreshek'].sort());for(const [k,n] of Object.entries({common:6500,rare:2800,legendary:700}))assert.ok(Math.abs(count[k]-n)<150,JSON.stringify(count));
+ assert.deepEqual([...species].sort(),['fox','cat','panda','polar','smile','shustrik','tigritsa','polosatik','buran','oreshek','pushinka'].sort());for(const [k,n] of Object.entries({common:6500,rare:2800,legendary:700}))assert.ok(Math.abs(count[k]-n)<150,JSON.stringify(count));
 });
 test('opening commits one collectible, cannot reroll on reload or equip unowned; per hero and species',()=>{
  assert.ok(C);let a=C.earn(null,{id:'x-first',eligible:true}).state;const first=C.open(a);assert.equal(first.ok,true);assert.equal(first.state.pending,0);assert.equal(first.state.opened,1);assert.equal(C.open(first.state).ok,false);

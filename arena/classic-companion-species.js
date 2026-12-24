@@ -15,7 +15,8 @@
   {id:'tigritsa',name:'Тигрица',kind:'Белая тигрица',text:'Любопытная и смелая. Потягивается перед прогулкой, изучает следы и приветствует других поднятой лапой.'},
   {id:'polosatik',name:'Полосатик',kind:'Енот',text:'Дотошный следопыт: принюхивается, моет лапы на привале и здоровается коротким поклоном.'},
   {id:'buran',name:'Буран',kind:'Щенок хаски',text:'Смелый снежный следопыт. Принюхивается, радостно подпрыгивает и любит угощения.'},
-  {id:'oreshek',name:'Орешек',kind:'Бельчонок',text:'Шустрый лесной друг. Любит орехи, осторожно осматривается и приветствует хозяина лапками.'}
+  {id:'oreshek',name:'Орешек',kind:'Бельчонок',text:'Шустрый лесной друг. Любит орехи, осторожно осматривается и приветствует хозяина лапками.'},
+  {id:'pushinka',name:'Пушинка',kind:'Песец',text:'Нежная снежная путешественница. Заботится о хозяине и любит приветствовать друзей.'}
  ].map(Object.freeze);
  Object.freeze(entries);
  const validId=id=>Number.isInteger(id)&&id>=0&&id<10;
@@ -33,7 +34,7 @@
   if(p.attack)return 'attack';
   if(p.summon)return kind==='owl'?'fly':'jump';
   if(p.speed>3)return p.speed>(kind==='owl'?76:70)?(kind==='owl'?'fly':'run'):'walk';
-  if(kind==='buran'||kind==='oreshek'){
+  if(kind==='buran'||kind==='oreshek'||kind==='pushinka'){
    if(['sleep','sit','lie','whimper'].includes(p.state))return 'idle';
    if(['sniff','curious','nosy'].includes(p.state))return 'sniff';
    if(['eat','groom'].includes(p.state))return 'eat';

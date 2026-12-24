@@ -1,11 +1,11 @@
-import { loadCompanionRig } from './classic-companion-rig.mjs?v=pet-pair1';
+import { loadCompanionRig } from './classic-companion-rig.mjs?v=pushinka1';
 import { foxVariantIndex } from './classic-fox-variants.mjs?v=1';
 import { loadAnimatedFox, makeFoxPrototype } from './fox-prototype.mjs?v=fox-shelter1';
 
 const POSE_BASE={sit:'sit',lie:'sleep',sleep:'sleep',sniff:'eat',alert:'assist',crouch:'assist',reunion:'jump',victory:'jump'};
 const PREVIEW_CLIP={walk:'walk',trot:'walk',run:'run',wander:'walk',...POSE_BASE};
 const PREVIEW_SPEED={walk:42,trot:70,run:112,wander:32};
-const speciesOf=p=>p?.species==='cat'||p?.species==='owl'||p?.species==='panda'||p?.species==='polar'||p?.species==='smile'||p?.species==='shustrik'||p?.species==='tigritsa'||p?.species==='polosatik'||p?.species==='buran'||p?.species==='oreshek'?p.species:'fox';
+const speciesOf=p=>p?.species==='cat'||p?.species==='owl'||p?.species==='panda'||p?.species==='polar'||p?.species==='smile'||p?.species==='shustrik'||p?.species==='tigritsa'||p?.species==='polosatik'||p?.species==='buran'||p?.species==='oreshek'||p?.species==='pushinka'?p.species:'fox';
 function byPriority(a,b) { return a.priority-b.priority; }
 
 // One rig per visible pet, reused by ID. Aim the budget at the player pet first.
@@ -138,7 +138,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
         else if(activePose==='stretch')p.state='stretch';
         else if(activePose==='sniff')p.state='curious';
       }
-      if(species==='buran'||species==='oreshek'){
+      if(species==='buran'||species==='oreshek'||species==='pushinka'){
         if(social||activePose==='play-bow')p.state='greet';
         else if(activePose==='sniff')p.state='sniff';
         else if(activePose==='groom')p.state='eat';
@@ -154,7 +154,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
       if(species==='polar'&&preview==='sniff')p.testClip='sniff';
       if(species==='polar'&&preview==='crouch')p.testClip='shy';
       if(species==='panda'&&preview==='groom')p.testClip='eat';
-      if((species==='buran'||species==='oreshek')&&preview){
+      if((species==='buran'||species==='oreshek'||species==='pushinka')&&preview){
        const motion={groom:'eat',sniff:'sniff','play-bow':species==='buran'?'jump':'greet',scan:species==='buran'?'idle_alt':'idle',sit:'idle',lie:'idle',sleep:'idle',alert:species==='buran'?'idle_alt':'idle',crouch:'idle'};
        p.testClip=motion[preview]||p.testClip;
       }
