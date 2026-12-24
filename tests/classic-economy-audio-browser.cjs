@@ -67,6 +67,7 @@ const server=http.createServer((req,res)=>{
   assert.ok(purchase.gold>=80&&purchase.gold<90);assert.equal(purchase.items,1);
   assert.ok(purchase.clips.includes(231));
   await page.evaluate(()=>{leave();profile.eggs=1;go('chests');window.preEgg=economyProbe.length;});
+  await page.locator('#legacyRewards summary').click();
   await page.locator('#lobby [data-action="hatch"]').click();
   await page.locator('#rewardFX').waitFor({state:'visible'});
   const hatch=await page.evaluate(()=>({eggs:profile.eggs,clips:economyProbe.slice(preEgg).filter(x=>[357,518,683].includes(x))}));

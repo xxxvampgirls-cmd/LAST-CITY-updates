@@ -5,7 +5,7 @@ test('Classic homepage uses the new isolated cinema layout and six real destinat
  assert.match(source,/classic-cinema-menu\.css/);
  assert.match(home,/lc-cinema-home/);
  assert.match(home,/lobbyMaps\(\).*heroPreview\(h,lvl\).*homeCompanion\(\).*lc-roster-strip/);
- for(const [page,name] of [['heroes','Герои'],['pets','Спутники'],['chests','Инкубатор'],['challenge','Испытания'],['setup','Снаряжение'],['tasks','Задания']]){
+ for(const [page,name] of [['heroes','Герои'],['pets','Спутники'],['chests','Талисманы'],['challenge','Испытания'],['setup','Снаряжение'],['tasks','Задания']]){
   assert.ok(home.includes("['"+page+"','"+name+"']"),'missing live '+page+' destination');
  }
  assert.match(source,/if\(page==='tasks'\).*data-action="guide".*data-page="challenge"/);
