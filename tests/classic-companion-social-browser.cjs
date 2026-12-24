@@ -18,7 +18,7 @@ const server=http.createServer((req,res)=>{
    const f=path.join(vendor,new URL(r.request().url()).pathname.split('/').pop());
    return fs.existsSync(f)?r.fulfill({path:f,contentType:'text/javascript'}):r.abort();
   });
-  await page.goto('http://127.0.0.1:'+server.address().port+'/?gpu=0&quality=low',{waitUntil:'domcontentloaded'});
+  await page.goto('http://127.0.0.1:'+server.address().port+'/?gpu=0&quality=low&petDefault=fox',{waitUntil:'domcontentloaded'});
   await page.locator('#lobby [data-action="play"]').tap();
   await page.waitForFunction(()=>window.LAST_CITY_TEST&&inMatch&&time>=.25&&modernRenderer?.info().riggedHeroes===10,null,{timeout:120000});
   for(const extra of ['cat','owl']){

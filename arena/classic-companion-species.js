@@ -13,24 +13,36 @@
   {id:'smile',name:'Улыбашка',kind:'Лесной зверёк',text:'Весело прыгает, бережёт цветок сакуры и протягивает его встретившемуся другу.'},
   {id:'shustrik',name:'Шустрик',kind:'Сурикат',text:'Любопытный разведчик. Встаёт столбиком, осматривает тропы и салютует соседу лапкой.'},
   {id:'tigritsa',name:'Тигрица',kind:'Белая тигрица',text:'Любопытная и смелая. Потягивается перед прогулкой, изучает следы и приветствует других поднятой лапой.'},
-  {id:'polosatik',name:'Полосатик',kind:'Енот',text:'Дотошный следопыт: принюхивается, моет лапы на привале и здоровается коротким поклоном.'}
+  {id:'polosatik',name:'Полосатик',kind:'Енот',text:'Дотошный следопыт: принюхивается, моет лапы на привале и здоровается коротким поклоном.'},
+  {id:'buran',name:'Буран',kind:'Щенок хаски',text:'Смелый снежный следопыт. Принюхивается, радостно подпрыгивает и любит угощения.'}
  ].map(Object.freeze);
  Object.freeze(entries);
  const validId=id=>Number.isInteger(id)&&id>=0&&id<10;
  const byId=id=>entries.find(x=>x.id===id)||entries[0];
- const selected=(prefs,id)=>byId(validId(id)&&prefs&&Object.hasOwn(prefs,id)?prefs[id]:null);
- function equip(prefs,id,kind){
+ const selected=(prefs,id,defaultId='fox')=>byId(validId(id)&&prefs&&Object.hasOwn(prefs,id)?prefs[id]:defaultId);
+ function equip(prefs,id,kind,defaultId='fox'){
   if(!validId(id)||!entries.some(x=>x.id===kind))return prefs;
   const next={};
-  for(let i=0;i<10;i++){const current=selected(prefs,i);if(current.id!=='fox')next[i]=current.id;}
-  if(kind==='fox')delete next[id];else next[id]=kind;
+  for(let i=0;i<10;i++){if(!prefs||!Object.hasOwn(prefs,i))continue;const current=selected(prefs,i,defaultId);if(current.id!==defaultId)next[i]=current.id;}
+  if(kind===defaultId)delete next[id];else next[id]=kind;
   return next;
  }
  function clip(kind,p){
   if(p.testClip)return p.testClip==='run'&&kind==='owl'?'fly':p.testClip;
   if(p.attack)return 'attack';
   if(p.summon)return kind==='owl'?'fly':'jump';
+  if(kind==='buran'&&p.speed>=30&&p.speed<=70)return 'trot';
   if(p.speed>3)return p.speed>(kind==='owl'?76:70)?(kind==='owl'?'fly':'run'):'walk';
+  if(kind==='buran'){
+   if(['sleep','lie'].includes(p.state))return 'sleep';
+   if(p.state==='whimper')return 'sad';
+   if(p.state==='curious'||p.state==='nosy')return 'curious';
+   if(p.state==='play-bow')return 'play_bow';
+   if(['sniff','eat','greet','wake','look','jump','victory','stretch','bark','howl','laugh'].includes(p.state))return p.state;
+   if(p.state==='groom')return 'eat';
+   if(p.state==='assist')return 'help_owner';
+   return ['alert','caution','combat'].includes(p.state)?'defend':'idle';
+  }
   if(kind==='panda'&&p.state==='bamboo')return 'eat';
   if(kind==='panda'&&p.state==='greet')return 'wave';
   if(kind==='polar'&&p.state==='greet')return 'shy';

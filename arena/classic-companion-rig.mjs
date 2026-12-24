@@ -1,10 +1,10 @@
-import './classic-companion-species.js?v=raccoon1';
+import './classic-companion-species.js?v=buran1788';
 import {floorContact} from './classic-feet.mjs?v=monster1';
 
 // Vuena's CC0 sample supplies species-specific skins, skeletons and clips.
 // Model files stay local; the active 3D pool only loads species actually used.
-const modelFiles={cat:'cat.glb',owl:'owl.glb',panda:'panda.glb',polar:'polar.glb',smile:'smile.glb',shustrik:'shustrik.glb',tigritsa:'tigritsa.glb',polosatik:'polosatik.glb'};
-const fitHeight={cat:20,owl:23,panda:25,polar:25,smile:23,shustrik:24,tigritsa:23,polosatik:22};
+const modelFiles={cat:'cat.glb',owl:'owl.glb',panda:'panda.glb',polar:'polar.glb',smile:'smile.glb',shustrik:'shustrik.glb',tigritsa:'tigritsa.glb',polosatik:'polosatik.glb',buran:'buran.glb'};
+const fitHeight={cat:20,owl:23,panda:25,polar:25,smile:23,shustrik:24,tigritsa:23,polosatik:22,buran:22};
 export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
  const file=modelFiles[species];
  if(!file)throw new RangeError('Unknown companion model: '+species);
@@ -34,11 +34,12 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
   a.animationGroups.forEach(g=>g.stop());
   const targets=[...new Set(a.animationGroups.flatMap(g=>g.targetedAnimations.map(s=>s.target)))].filter(n=>n.rotationQuaternion&&n.position)
    .map(target=>({target,rotation:new B.Quaternion(),position:new V()}));
+  const faceTargets=species==='buran'?a.meshes.filter(m=>m.morphTargetManager).flatMap(m=>Array.from({length:m.morphTargetManager.numTargets},(_,i)=>({target:m.morphTargetManager.getTarget(i),prev:0}))):[];
   root.setEnabled(false);
   // Only the three confirmed native clips penetrate the floor. Use the existing
   // bounded sole probe, retaining authored lift and all mesh/animation data.
   let terrain=null,center=0;
-  const mesh=['panda','polar','smile'].includes(species)&&a.meshes.find(m=>m.name.includes(lod)&&m.skeleton&&m.getTotalVertices());
+  const mesh=['panda','polar','smile','buran'].includes(species)&&a.meshes.find(m=>m.name.includes(lod)&&m.skeleton&&m.getTotalVertices());
   const contact=mesh?floorContact(mesh,root,(x,z)=>terrain(x,z)-center,3.5):null;
   let g=null,key,lastX,lastY,prev,yaw,elapsed=0,mix=1,phase=0,altitude=0;
   return {
@@ -51,19 +52,20 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
     const k=p.scale||1;root.scaling.setAll(scale*k);
     const wanted=globalThis.ClassicCompanionSpecies.clip(species,p);
     const next=clips.get(wanted)||clips.get('idle');
-    const moving=!p.testClip&&(wanted==='walk'||wanted==='run'||wanted==='fly'&&p.speed>3&&!p.summon);
-    const stride=(species==='polosatik'?(wanted==='run'?22:14):species==='tigritsa'?(wanted==='run'?24:16):species==='shustrik'?(wanted==='run'?20:14):species==='smile'?(wanted==='run'?18:12):species==='polar'?(wanted==='run'?22:15):species==='panda'?(wanted==='run'?19:13):wanted==='fly'?41:wanted==='run'?23:12)*k;
+    const moving=!p.testClip&&(wanted==='walk'||wanted==='run'||wanted==='trot'||wanted==='fly'&&p.speed>3&&!p.summon);
+    const stride=(species==='buran'?(wanted==='run'?13.1:wanted==='trot'?9.4:8.4):species==='polosatik'?(wanted==='run'?22:14):species==='tigritsa'?(wanted==='run'?24:16):species==='shustrik'?(wanted==='run'?20:14):species==='smile'?(wanted==='run'?18:12):species==='polar'?(wanted==='run'?22:15):species==='panda'?(wanted==='run'?19:13):wanted==='fly'?41:wanted==='run'?23:12)*k;
     const dist=Math.hypot(p.x-(lastX??p.x),p.y-(lastY??p.y));
     lastX=p.x;lastY=p.y;
     if(moving&&dist<40)phase=(phase+dist/stride)%1;
     if(g!==next){
      mix=g?0:1;
-     if(g)for(const n of targets){n.rotation.copyFrom(n.target.rotationQuaternion);n.position.copyFrom(n.target.position);}
+     if(g){for(const n of targets){n.rotation.copyFrom(n.target.rotationQuaternion);n.position.copyFrom(n.target.position);}for(const n of faceTargets)n.prev=n.target.influence;}
      g?.stop();g=next;key=g.name.toLowerCase();elapsed=0;
      g.start(false,1,g.from,g.to);g.pause();
     }else elapsed+=dt;
     const duration=Math.max(.08,(g.to-g.from)/(g.targetedAnimations[0]?.animation.framePerSecond||30));
-    const cycle=moving?phase:['attack','jump','wave','shy','offer','greet'].includes(key)?Math.min(elapsed/duration,1):(elapsed/duration)%1;
+    const oneShot=['attack','jump','wave','shy','offer','greet'].includes(key)||species==='buran'&&['victory','wake','howl','bark','surprise','laugh','play_bow','stretch','help_owner','dodge_left','dodge_right','accelerate','brake','death'].includes(key);
+    const cycle=moving?phase:oneShot?Math.min(elapsed/duration,1):(elapsed/duration)%1;
     g.goToFrame(g.from+(g.to-g.from)*cycle);
     if(mix<1){
      mix=Math.min(1,mix+dt/.16);const b=mix*mix*(3-2*mix);
@@ -71,7 +73,9 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
       B.Quaternion.SlerpToRef(n.rotation,n.target.rotationQuaternion,b,n.target.rotationQuaternion);
       V.LerpToRef(n.position,n.target.position,b,n.target.position);
      }
+     for(const n of faceTargets)n.target.influence=n.prev+(n.target.influence-n.prev)*b;
     }
+    for(const n of faceTargets)if(n.target.name==='MouthOpen'||n.target.name==='MouthClearance')n.target.influence=0;
     const lift=key==='fly'?11*k:0;
     altitude+=(lift-altitude)*(1-Math.exp(-dt*8));
     if(key!=='fly'&&altitude<.03)altitude=0;

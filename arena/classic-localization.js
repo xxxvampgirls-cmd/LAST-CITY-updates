@@ -643,6 +643,10 @@ E — спутник	E — companion
 Белая тигрица	White tigress
 Любопытная и смелая. Потягивается перед прогулкой, изучает следы и приветствует других поднятой лапой.	Curious and brave. Stretches before walking, studies tracks and greets others with a raised paw.
 Полосатик	Polosatik
+Буран	Buran
+Щенок хаски	Husky puppy
+Снежная буря	Snowstorm
+Смелый снежный следопыт. Принюхивается, радостно подпрыгивает и любит угощения.	Brave snowy tracker. Sniffs around, jumps for joy and loves treats.
 Енот	Raccoon
 Дотошный следопыт: принюхивается, моет лапы на привале и здоровается коротким поклоном.	A meticulous tracker: sniffs around, washes paws during breaks and greets others with a short bow.
 Удар бамбука	Bamboo Strike

@@ -21,7 +21,7 @@ const server=http.createServer((req,res)=>{
     const f=path.join(process.env.CLASSIC_VENDOR,new URL(r.request().url()).pathname.split('/').pop());
     return fs.existsSync(f)?r.fulfill({path:f,contentType:'text/javascript'}):r.abort();
    });
-   await page.goto('http://127.0.0.1:'+server.address().port+'/?quality=low',{waitUntil:'domcontentloaded'});
+   await page.goto('http://127.0.0.1:'+server.address().port+'/?quality=low&petDefault=fox',{waitUntil:'domcontentloaded'});
    await page.locator('#lobby [data-hero="0"][title="Сакура"]').click();
    const play=page.locator('#lobby [data-action="play"]');
    if(touch)await play.tap();else await play.click();

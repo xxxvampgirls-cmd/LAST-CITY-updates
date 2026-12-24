@@ -28,3 +28,11 @@ The approved character sheet served as visual reference only; no external 3D ass
 Polosatik (polosatik.glb and polosatik.webp) is an original LAST CITY Classic asset.
 Source generator, skin and animations: tools/classic-polosatik.py.
 The approved character sheet served as visual reference only; no external 3D assets are included.
+
+Buran (buran.glb and buran.webp): original LAST CITY artwork and locally reconstructed painted geometry.
+TripoSR MIT https://github.com/VAST-AI-Research/TripoSR used offline, not redistributed.
+Motion adaptation: Mesh2Motion CC0 1.0 https://github.com/Mesh2Motion/mesh2motion-app/blob/main/LICENSE-CC0.MD
+Source ref 653a969 static/animations/fox-animations.glb, blob 0eeb784b709a138a14d82cdb55c883c4b6aafa74,
+SHA-256 80e80641a5692a14aba7616a46d2a28d3595479764887c578c766b99dba8a0d0; individual assets at 342da14956893dab0d2a4687588c2ce09f423e01.
+Connected canine rig, Blender offline weighting, foot contact and facial morph refinements by LAST CITY. Both mouth-opening morphs disabled per owner request.
+Earlier source reference: Quaternius Husky CC0 https://poly.pizza/m/wcWiuEqwzq (not the reconstructed mesh).
