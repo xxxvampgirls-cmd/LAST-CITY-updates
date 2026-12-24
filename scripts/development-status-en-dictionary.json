@@ -268,5 +268,10 @@
   "Три новых питомца прошли CI 6/6. Остальные пять интегрированы в черновик #193; 32/32 локальных тестов, проверка CI продолжается. Основная 178.4.": "Three new pets passed CI 6/6. Five more integrated in draft #193; 32/32 local tests passed, CI underway. Live 178.4.",
   "Восемь в игре; все восемь новых в черновиках. Три прошли бой и CI, пять ожидают финальной проверки CI. Требуется визуальная приёмка.": "Eight live; all eight new pets in drafts. Three passed combat and CI, five await final CI. Visual acceptance required.",
   "Classic 178.7, черновик #193: 32/32 затронутых unit, код и модели интегрированы; 3D бой и два полных 5×5 в CI, результат ожидается.": "Classic 178.7 draft #193: 32/32 targeted unit tests, code and models integrated; 3D battle and two full 5v5 matches in CI, result pending.",
-  "Визуальная приёмка восьми новых питомцев и завершение CI #193 до публикации.": "Visual approval of eight new pets and completion of CI #193 before publication."
+  "Визуальная приёмка восьми новых питомцев и завершение CI #193 до публикации.": "Visual approval of eight new pets and completion of CI #193 before publication.",
+  "Все восемь новых питомцев проверены в бою": "All eight new companions verified in combat",
+  "Черновики #191–193 CI 6/6 каждый. Все 16 спутников в тестовой сборке, новые модели ожидают визуальной приёмки. Основная 178.4.": "Drafts #191–193 each passed CI 6/6. All 16 companions are in the test build; new models await visual acceptance. Live 178.4.",
+  "Восемь в игре; все восемь новых проверены в бою и CI. Требуется визуальная приёмка перед публикацией.": "Eight live; all eight new companions passed combat and CI. Visual acceptance required before release.",
+  "Classic 178.7, черновик #193: CI 6/6, 360 отсчётов 3D опоры, пять навыков владельца и ботов, два полных 5×5 12:44 и 15:09,5, метрики ошибок пустые.": "Classic 178.7 draft #193: CI 6/6, 360 skinned 3D contact samples, five owner and bot skills, two full 5v5 matches (12:44 and 15:09.5), no error metrics.",
+  "Визуальная приёмка восьми новых питомцев перед публикацией.": "Visual acceptance of eight new pets before release."
 }
