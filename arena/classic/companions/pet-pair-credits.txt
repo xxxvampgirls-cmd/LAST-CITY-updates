@@ -1,0 +1,17 @@
+LAST CITY Classic — Buran and Oreshek
+Source models released under CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/).
+Buran: Quaternius, Husky, https://poly.pizza/m/wcWiuEqwzq
+Source file Husky.glb SHA-256 a1e107ec4c2c62ce8cad86f750a7f6f9f2065c691dc6f88fce39667d3f4877eb.
+Oreshek: Gobkit, Squirrel, https://gobkit.com/freebies/animal006/Squirrel.glb ; catalog https://gobkit.com/api/free
+Source file Squirrel.glb SHA-256 3ab524a913649fb08cc1fc264173a21ea04363f6f89d0d128eaaaa1ed714676f.
+Adapted for LAST CITY: juvenile proportions, materials, authored gesture/animation refinements, grounded rebake, model optimization and LOD.
+Pushinka: Gobkit CC0 Fox, Animal Pack Vol.4, https://gobkit.com/freebies/animal006/Fox.glb; source SHA256 6b21cee3fbfc1c84510b020d9bc75e69a4f6401e7715109f25fdcce4fe10f6bf. Adapted mesh proportions, snow palette, eye material, nine baked clips.
+
+Volchok: Quaternius, Wolf, CC0 https://poly.pizza/m/P1gU3Qkr9r. Modified juvenile proportions, materials, animation rebake and LOD.
+Persik: Quaternius, Shiba Inu, CC0 https://poly.pizza/m/y4wdQpg767. Modified juvenile Spitz proportions, materials, animation rebake and LOD.
+Saharok: Quaternius, Husky, CC0 https://poly.pizza/m/wcWiuEqwzq. Independently modified Samoyed proportions, materials, animation rebake and LOD.
+Hohotala: Hyena by Animundo (animundo.app), CC BY 4.0, https://animundo.app/en-us/animals/hyena/ ; https://creativecommons.org/licenses/by/4.0/ . Modified cub shape, eye material, spot placement, animation clips and LOD.
+Rychka: Lynx by Animundo (animundo.app), CC BY 4.0, https://animundo.app/en-us/animals/lynx/ ; https://creativecommons.org/licenses/by/4.0/ . Modified kitten shape, eye material, tuft and spot placement, animation clips and LOD.
+
+Buran anatomical revision (24 Dec 2026): original LAST CITY stylized artwork and locally reconstructed geometry/painted atlas; TripoSR MIT https://github.com/VAST-AI-Research/TripoSR (offline build tool, not shipped). Previous Quaternius model attribution preserved as historical reference only. New 38-joint connected deformation rig fitted from original model anatomy; Blender Rigify Wolf anatomy reference and Blender bone heat weighting used offline, no Blender runtime assets or code bundled.
+Motion references and adapted clips: Mesh2Motion art/rig/animation assets CC0 1.0 Universal https://github.com/Mesh2Motion/mesh2motion-app/blob/main/LICENSE-CC0.MD ; pinned bundle ref 653a969 static/animations/fox-animations.glb, blob 0eeb784b709a138a14d82cdb55c883c4b6aafa74, SHA256 80e80641a5692a14aba7616a46d2a28d3595479764887c578c766b99dba8a0d0; individual assets at 342da14956893dab0d2a4687588c2ce09f423e01. Retargeted via measured paw trajectories, connected anatomical chains, custom expressions, phase and ground correction. Public-domain Eadweard Muybridge Animal Locomotion (1887) as gait study, not imported as game art.

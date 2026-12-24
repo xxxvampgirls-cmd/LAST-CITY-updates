@@ -1,7 +1,7 @@
 /* Free earned Sakura talismans. Cosmetic collection only — no changes to legacy eggs or combat. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.ClassicPetCollection=api})(globalThis,function(){
  'use strict';
- const species=Object.freeze(['fox','cat','panda','polar','smile','shustrik','tigritsa','polosatik']);
+ const species=Object.freeze(['fox','cat','panda','polar','smile','shustrik','tigritsa','polosatik','buran','oreshek','pushinka','volchok','hohotala','persik','rychka','saharok']);
  const rarities=Object.freeze([{id:'common',name:'Обычный',seal:'Лепесток сакуры',chance:65},{id:'rare',name:'Редкий',seal:'Лунный нефрит',chance:28},{id:'legendary',name:'Легендарный',seal:'Алое энсо',chance:7}].map(Object.freeze));
  const object=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
  const number=n=>Number.isSafeInteger(n)&&n>=0?Math.min(n,1000000):0;

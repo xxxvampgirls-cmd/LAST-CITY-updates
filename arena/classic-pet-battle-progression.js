@@ -25,7 +25,7 @@
   target.petSlowUntil=Math.max(target.petSlowUntil||0,time+1.25);
   return true;
  }
- const speed=(unit,time,dash=false)=>dash?1:unit?.petFrostUntil>time?.7:unit?.petSlowUntil>time?.82:1;
+ const speed=(unit,time,dash=false)=>dash?1:unit?.petFrostUntil>time?.7:unit?.petSlowUntil>time?.82:unit?.petHasteUntil>time?1.12:1;
  // An emergency one-hit barrier; it does not create a second timed shield.
  function guard(owner,pet,attacker,damage,time,lineClear){
   if(owner?.kind!=='hero'||!(owner.hp>0)||!(owner.max>0)||!(owner.team===0||owner.team===1)||
@@ -73,6 +73,14 @@
   polosatik:Object.freeze({name:'Полосатик',title:'По следу',size:142,cap:2,recon:2.2,cone:.87,recharge:29,color:'#98eed3',tone:565,support:'recon'}),
   smile:Object.freeze({name:'Улыбашка',title:'Дар сакуры',size:70,recharge:34,color:'#ff9fcf',tone:540,support:'heal'}),
   tigritsa:Object.freeze({name:'Тигрица',title:'Снежный прыжок',size:54,cap:1,recharge:28,color:'#d7ecff',tone:315,damage:44,pounce:true}),
+  buran:Object.freeze({name:'Буран',title:'Снежная буря',damage:14,size:120,cap:3,recharge:34,color:'#b9e9ff',tone:630,frost:1.25}),
+  oreshek:Object.freeze({name:'Орешек',title:'Дальняя атака',damage:34,size:158,cap:1,recharge:30,color:'#efbd69',tone:730}),
+  pushinka:Object.freeze({name:'Пушинка',title:'Ледяное исцеление',size:104,recharge:30,color:'#b9f5f2',tone:540,support:'heal',heal:30}),
+  volchok:Object.freeze({name:'Волчок',title:'Охотничий зов',size:105,recharge:32,color:'#efbd69',tone:730,support:'hunt'}),
+  hohotala:Object.freeze({name:'Хохотала',title:'Ослабляющий смех',size:106,cap:2,recharge:34,color:'#e9b68e',tone:245,weaken:2}),
+  persik:Object.freeze({name:'Персик',title:'Огненный вихрь',damage:24,size:104,cap:3,recharge:30,color:'#ffad72',tone:485}),
+  rychka:Object.freeze({name:'Рычька',title:'Прерывающий рык',size:84,cap:1,recharge:34,color:'#efcf98',tone:245,stun:.65,interrupt:true}),
+  saharok:Object.freeze({name:'Сахарок',title:'Попутный ветер',size:105,cap:2,recharge:32,color:'#b9f5f2',tone:540,support:'haste'}),
   polar:Object.freeze({name:'Умка',title:'Ледяная волна',damage:20,size:108,cap:2,recharge:32,color:'#89deff',tone:630,frost:2})
  });
  const profile=id=>Object.hasOwn(profiles,id)?profiles[id]:null;
@@ -85,7 +93,7 @@
     pet.interceptUntil=time+3;
    }else if(kit.support==='heal'){
     if(!within(owner,pet,kit.size)||!lineClear(pet,owner)||!Number.isFinite(owner.max))return null;
-    const heal=Math.min(45,owner.max-owner.hp);
+    const heal=Math.min(kit.heal??45,owner.max-owner.hp);
     if(heal<1)return null;
     owner.hp+=heal;pet.flameReadyAt=time+kit.recharge;
     return {profile:kit,targets:[],heal};
@@ -99,6 +107,20 @@
     pet.reconUntil=time+kit.recon;pet.reconRange=kit.size;pet.reconTargets=new Set(targets);
     pet.flameReadyAt=time+kit.recharge;
     return {profile:kit,targets};
+   }else if(kit.support==='hunt'){
+    if(!within(owner,pet,kit.size)||!lineClear(pet,owner))return null;
+    const hunting=units.some(z=>z.kind==='camp'&&z.team===2&&z.hp>0&&within(owner,z,kit.size)&&within(pet,z,kit.size)&&visible(z)&&lineClear(pet,z)&&lineClear(owner,z));
+    if(!hunting)return null;
+    owner.petHuntUntil=time+4;
+   }else if(kit.support==='haste'){
+    if(!within(owner,pet,kit.size)||!lineClear(pet,owner))return null;
+    const allies=[...new Set(units)].filter(z=>z!==owner&&z.kind==='hero'&&z.team===owner.team&&z.hp>0&&within(pet,z,kit.size)&&lineClear(pet,z))
+     .sort((a,b)=>Math.hypot(a.x-pet.x,a.y-pet.y)-Math.hypot(b.x-pet.x,b.y-pet.y)).slice(0,kit.cap);
+    if(!allies.length)return null;
+    allies.unshift(owner);
+    for(const ally of allies)ally.petHasteUntil=Math.max(ally.petHasteUntil||0,time+2.5);
+    pet.flameReadyAt=time+kit.recharge;
+    return {profile:kit,targets:[],allies};
    }else pet.lootRushUntil=time+5;
    pet.flameReadyAt=time+kit.recharge;
    return {profile:kit,targets:[]};
@@ -122,17 +144,32 @@
   if(!(target?.hp>0))return;
   if(kit.stun)target.petStunUntil=Math.max(target.petStunUntil||0,time+kit.stun);
   if(kit.frost)target.petFrostUntil=Math.max(target.petFrostUntil||0,time+kit.frost);
+  if(kit.weaken)target.petWeakenUntil=Math.max(target.petWeakenUntil||0,time+kit.weaken);
+ }
+ // Scale actual hero-origin damage only. No pet, minion, boss or economic modifier.
+ function damageScale(attacker,target,origin,time){
+  if(attacker?.kind!=='hero'||origin!==attacker||!Number.isFinite(time))return 1;
+  const weakness=attacker.petWeakenUntil>time?.88:1;
+  return weakness*(attacker.petHuntUntil>time&&target?.kind==='camp'&&target.team===2?1.12:1);
+ }
+ function interrupt(kit,target,time,pending,cancelRecall){
+  if(!kit?.interrupt||target?.kind!=='hero'||!(target.hp>0)||!Number.isFinite(time))return pending;
+  cancelRecall(target);
+  target.strikeEnd=time;target.castUntil=time;target.swing=0;
+  return pending.filter(hit=>hit.a!==target);
  }
  // Existing level-7 support kits need context, not a mandatory enemy target.
  function botSupportIntent(kit,owner,c={}){
   if(!kit||!owner||!c.safe)return false;
+  if(kit.support==='hunt')return !!(c.active&&c.hunting&&!c.duel);
+  if(kit.support==='haste')return !!(c.active&&c.allies&&c.fight&&!c.duel);
   if(c.duel)return !!(c.active&&c.fight); // preserve the existing duel behavior
   if(kit.support==='loot')return !!(c.active&&!c.fight&&c.legalLoot);
-  if(kit.support==='heal')return owner.max>0&&owner.max-owner.hp>=45&&(owner.hp<=owner.max*.70||c.active&&c.fight);
+  if(kit.support==='heal')return owner.max>0&&owner.max-owner.hp>=(kit.heal??45)&&(owner.hp<=owner.max*.70||c.active&&c.fight);
   return !!(c.active&&c.fight);
  }
  const lootPace=(owner,pet,time)=>scoutActive(owner,pet)&&owner.petBattleLevel===7&&
   (pet.state==='loot'||pet.state==='follow'&&pet.ownerId===owner.team*5+owner.i)&&pet.coinGoal&&!pet.coinGoal.claimed&&pet.lootRushUntil>time?1.32:1;
- return Object.freeze({pounce,lootPace,botSupportIntent,level,award,slow,speed,guard,scan,sees,flames,flameDamage,profile,special,status});
+ return Object.freeze({pounce,lootPace,botSupportIntent,level,award,slow,speed,guard,scan,sees,flames,flameDamage,profile,special,status,damageScale,interrupt});
 });
 

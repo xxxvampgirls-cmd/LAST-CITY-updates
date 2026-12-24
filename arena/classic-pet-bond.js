@@ -12,7 +12,15 @@
   smile:Object.freeze([label('sit','Присесть',2),label('blossom','Цветок сакуры',4),label('offer','Подарить цветок',7)]),
   shustrik:Object.freeze([label('sit','Присесть',2),label('lookout','Осмотреться',4),label('greet','Салют лапкой',7)]),
   tigritsa:Object.freeze([label('sit','Присесть',2),label('stretch','Потянуться',4),label('greet','Приветствие',7)]),
-  polosatik:Object.freeze([label('sit','Присесть',2),label('wash','Умыться',4),label('greet','Поклон',7)])
+  polosatik:Object.freeze([label('sit','Присесть',2),label('wash','Умыться',4),label('greet','Поклон',7)]),
+  buran:Object.freeze([label('sniff','Принюхаться',2),label('eat','Угощение',4),label('jump','Радостный прыжок',7)]),
+  oreshek:Object.freeze([label('sniff','Принюхаться',2),label('eat','Угощение',4),label('greet','Приветствие',7)]),
+  pushinka:Object.freeze([label('sniff','Принюхаться',2),label('eat','Угощение',4),label('greet','Приветствие',7)]),
+  volchok:Object.freeze([label('sniff','Принюхаться',2),label('eat','Угощение',4),label('jump','Радостный прыжок',7)]),
+  hohotala:Object.freeze([label('sniff','Принюхаться',2),label('eat','Угощение',4),label('greet','Приветствие',7)]),
+  persik:Object.freeze([label('sniff','Принюхаться',2),label('eat','Угощение',4),label('jump','Радостный прыжок',7)]),
+  rychka:Object.freeze([label('sniff','Принюхаться',2),label('eat','Угощение',4),label('greet','Приветствие',7)]),
+  saharok:Object.freeze([label('sniff','Принюхаться',2),label('eat','Угощение',4),label('jump','Радостный прыжок',7)])
  });
  const supports=species=>typeof species==='string'&&Object.hasOwn(catalog,species);
  const base=label('','Свободные движения',1);

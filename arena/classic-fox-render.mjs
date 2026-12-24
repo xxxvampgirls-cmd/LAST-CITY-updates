@@ -1,11 +1,11 @@
-import { loadCompanionRig } from './classic-companion-rig.mjs?v=ground-contact1';
+import { loadCompanionRig } from './classic-companion-rig.mjs?v=petroster1';
 import { foxVariantIndex } from './classic-fox-variants.mjs?v=1';
 import { loadAnimatedFox, makeFoxPrototype } from './fox-prototype.mjs?v=fox-shelter1';
 
 const POSE_BASE={sit:'sit',lie:'sleep',sleep:'sleep',sniff:'eat',alert:'assist',crouch:'assist',reunion:'jump',victory:'jump'};
 const PREVIEW_CLIP={walk:'walk',trot:'walk',run:'run',wander:'walk',...POSE_BASE};
 const PREVIEW_SPEED={walk:42,trot:70,run:112,wander:32};
-const speciesOf=p=>p?.species==='cat'||p?.species==='owl'||p?.species==='panda'||p?.species==='polar'||p?.species==='smile'||p?.species==='shustrik'||p?.species==='tigritsa'||p?.species==='polosatik'?p.species:'fox';
+const speciesOf=p=>p?.species==='cat'||p?.species==='owl'||p?.species==='panda'||p?.species==='polar'||p?.species==='smile'||p?.species==='shustrik'||p?.species==='tigritsa'||p?.species==='polosatik'||p?.species==='buran'||p?.species==='oreshek'||p?.species==='pushinka'||['volchok','hohotala','persik','rychka','saharok'].includes(p?.species)?p.species:'fox';
 function byPriority(a,b) { return a.priority-b.priority; }
 
 // One rig per visible pet, reused by ID. Aim the budget at the player pet first.
@@ -125,7 +125,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
         else if(activePose==='stretch')p.state='look';
       }
       if(species==='smile'){
-        if(social||activePose==='play-bow')p.state='greet';
+        if(social||activePose==='play-bow')p.state=species==='buran'&&activePose==='play-bow'?'play-bow':'greet';
         else if(activePose==='groom')p.state='blossom';
       }
       if(species==='polosatik'){
@@ -134,9 +134,14 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
         else if(activePose==='sniff')p.state='nosy';
       }
       if(species==='tigritsa'){
-        if(social||activePose==='play-bow')p.state='greet';
+        if(social||activePose==='play-bow')p.state=species==='buran'&&activePose==='play-bow'?'play-bow':'greet';
         else if(activePose==='stretch')p.state='stretch';
         else if(activePose==='sniff')p.state='curious';
+      }
+      if(['buran','oreshek','pushinka','volchok','hohotala','persik','rychka','saharok'].includes(species)){
+        if(social||activePose==='play-bow')p.state=species==='buran'&&activePose==='play-bow'?'play-bow':'greet';
+        else if(activePose==='sniff')p.state='sniff';
+        else if(activePose==='groom')p.state='eat';
       }
       if(species==='shustrik'&&social)p.state='greet';
       p.attack=!preview&&Boolean(pet.attack);
@@ -149,6 +154,14 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
       if(species==='polar'&&preview==='sniff')p.testClip='sniff';
       if(species==='polar'&&preview==='crouch')p.testClip='shy';
       if(species==='panda'&&preview==='groom')p.testClip='eat';
+      if((['buran','oreshek','pushinka','volchok','hohotala','persik','rychka','saharok'].includes(species))&&preview){
+       const motion={groom:'eat',sniff:'sniff','play-bow':['buran','volchok','persik','saharok'].includes(species)?'jump':'greet',scan:['buran','volchok','persik','saharok'].includes(species)?'idle_alt':'idle',sit:'idle',lie:'idle',sleep:'idle',alert:['buran','volchok','persik','saharok'].includes(species)?'idle_alt':'idle',crouch:'idle'};
+       p.testClip=motion[preview]||p.testClip;
+      }
+      if(species==='buran'&&preview){
+       const own={trot:'trot','play-bow':'play_bow',scan:'look',sleep:'sleep',lie:'sleep',alert:'defend'};
+       p.testClip=own[preview]||p.testClip;
+      }
       const emotion=!pet.testClip&&globalThis.ClassicPetEmotions?.emotionClip(species,{pose:activePose,terminal:pet.terminal,age:activePose==='victory'?celebrationAge:ages,speed:p.speed,attacking:p.attack,preview:!!preview,social:!!social});
       if(emotion){p.testClip=emotion;if(pet.terminal&&activePose==='victory'){p.attack=false;p.summon=false;p.speed=0;p.state=emotion==='idle'||emotion==='idle_alt'?'idle':'victory';}}
       p.summon=!emotion&&(Boolean(pet.summon)||(p.state==='victory'&&pet.actionAge<.65));p.walk=p.speed>3;

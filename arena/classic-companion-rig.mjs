@@ -1,10 +1,11 @@
-import './classic-companion-species.js?v=raccoon1';
+import {bindPetFace} from './classic-pet-facial.mjs?v=1';
+import './classic-companion-species.js?v=petroster1';
 import {floorContact} from './classic-feet.mjs?v=monster1';
 
 // Vuena's CC0 sample supplies species-specific skins, skeletons and clips.
 // Model files stay local; the active 3D pool only loads species actually used.
-const modelFiles={cat:'cat.glb',owl:'owl.glb',panda:'panda.glb',polar:'polar.glb',smile:'smile.glb',shustrik:'shustrik.glb',tigritsa:'tigritsa.glb',polosatik:'polosatik.glb'};
-const fitHeight={cat:20,owl:23,panda:25,polar:25,smile:23,shustrik:24,tigritsa:23,polosatik:22};
+const modelFiles={cat:'cat.glb',owl:'owl.glb',panda:'panda.glb',polar:'polar.glb',smile:'smile.glb',shustrik:'shustrik.glb',tigritsa:'tigritsa.glb',polosatik:'polosatik.glb',buran:'buran.glb',oreshek:'oreshek.glb',pushinka:'pushinka.glb',volchok:'volchok.glb',hohotala:'hohotala.glb',persik:'persik.glb',rychka:'rychka.glb',saharok:'saharok.glb'};
+const fitHeight={cat:20,owl:23,panda:25,polar:25,smile:23,shustrik:24,tigritsa:23,polosatik:22,buran:22,oreshek:20,pushinka:21,volchok:23,hohotala:22,persik:20,rychka:22,saharok:24};
 export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
  const file=modelFiles[species];
  if(!file)throw new RangeError('Unknown companion model: '+species);
@@ -38,8 +39,9 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
   // Only the three confirmed native clips penetrate the floor. Use the existing
   // bounded sole probe, retaining authored lift and all mesh/animation data.
   let terrain=null,center=0;
-  const mesh=['panda','polar','smile'].includes(species)&&a.meshes.find(m=>m.name.includes(lod)&&m.skeleton&&m.getTotalVertices());
+  const mesh=['panda','polar','smile','buran','volchok','hohotala','persik','rychka','saharok'].includes(species)&&a.meshes.find(m=>m.name.includes(lod)&&m.skeleton&&m.getTotalVertices());
   const contact=mesh?floorContact(mesh,root,(x,z)=>terrain(x,z)-center,3.5):null;
+  const face=bindPetFace(root,species);
   let g=null,key,lastX,lastY,prev,yaw,elapsed=0,mix=1,phase=0,altitude=0;
   return {
    root,clips,triangles,get action(){return key},
@@ -51,8 +53,8 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
     const k=p.scale||1;root.scaling.setAll(scale*k);
     const wanted=globalThis.ClassicCompanionSpecies.clip(species,p);
     const next=clips.get(wanted)||clips.get('idle');
-    const moving=!p.testClip&&(wanted==='walk'||wanted==='run'||wanted==='fly'&&p.speed>3&&!p.summon);
-    const stride=(species==='polosatik'?(wanted==='run'?22:14):species==='tigritsa'?(wanted==='run'?24:16):species==='shustrik'?(wanted==='run'?20:14):species==='smile'?(wanted==='run'?18:12):species==='polar'?(wanted==='run'?22:15):species==='panda'?(wanted==='run'?19:13):wanted==='fly'?41:wanted==='run'?23:12)*k;
+    const moving=!p.testClip&&(wanted==='walk'||wanted==='run'||wanted==='trot'||wanted==='fly'&&p.speed>3&&!p.summon);
+    const stride=(species==='buran'?(wanted==='run'?13.1:wanted==='trot'?9.4:8.4):species==='oreshek'||species==='pushinka'?(wanted==='run'?21:13):species==='polosatik'?(wanted==='run'?22:14):species==='tigritsa'?(wanted==='run'?24:16):species==='shustrik'?(wanted==='run'?20:14):species==='smile'?(wanted==='run'?18:12):species==='polar'?(wanted==='run'?22:15):species==='panda'?(wanted==='run'?19:13):wanted==='fly'?41:wanted==='run'?23:12)*k;
     const dist=Math.hypot(p.x-(lastX??p.x),p.y-(lastY??p.y));
     lastX=p.x;lastY=p.y;
     if(moving&&dist<40)phase=(phase+dist/stride)%1;
@@ -63,7 +65,8 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
      g.start(false,1,g.from,g.to);g.pause();
     }else elapsed+=dt;
     const duration=Math.max(.08,(g.to-g.from)/(g.targetedAnimations[0]?.animation.framePerSecond||30));
-    const cycle=moving?phase:['attack','jump','wave','shy','offer','greet'].includes(key)?Math.min(elapsed/duration,1):(elapsed/duration)%1;
+    const oneShot=['attack','jump','wave','shy','offer','greet'].includes(key)||species==='buran'&&['victory','wake','howl','bark','surprise','laugh','play_bow','stretch','help_owner','dodge_left','dodge_right','accelerate','brake','death'].includes(key);
+    const cycle=moving?phase:oneShot?Math.min(elapsed/duration,1):(elapsed/duration)%1;
     g.goToFrame(g.from+(g.to-g.from)*cycle);
     if(mix<1){
      mix=Math.min(1,mix+dt/.16);const b=mix*mix*(3-2*mix);
@@ -72,16 +75,20 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
       V.LerpToRef(n.position,n.target.position,b,n.target.position);
      }
     }
+    face?.update(t,key,elapsed);
     const lift=key==='fly'?11*k:0;
     altitude+=(lift-altitude)*(1-Math.exp(-dt*8));
     if(key!=='fly'&&altitude<.03)altitude=0;
-    root.position.set(p.x,altitude,p.y);root.setEnabled(true);
+    // Buran's re-baked ground stance has a small negative contact margin in Babylon
+    // on sloping terrain; half a world unit is under 3% of his fixed height.
+    const soleMargin=['buran','volchok','hohotala','persik','rychka','saharok'].includes(species)&&grounded?.5*k:0;
+    root.position.set(p.x,altitude+soleMargin,p.y);root.setEnabled(true);
     if(grounded&&contact&&groundY&&key!=='fly'){
      terrain=groundY;center=terrain(p.x,p.y);
-     contact();root.position.y=Math.max(altitude,root.position.y);
+     contact();root.position.y=Math.max(altitude+soleMargin,root.position.y);
     }
    },
-   hide(){root.setEnabled(false);g?.stop();g=null;prev=yaw=lastX=lastY=undefined;elapsed=phase=altitude=0;},
+   hide(){face?.hide();root.setEnabled(false);g?.stop();g=null;prev=yaw=lastX=lastY=undefined;elapsed=phase=altitude=0;},
    dispose(){a.dispose();root.dispose();}
   };
  }catch(e){a.dispose();root.dispose();throw e;}
