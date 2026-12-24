@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T09:20:20Z",
+  "updatedAt": "2026-12-24T10:10:35Z",
   "release": {
-    "version": "178.8",
-    "label": "Buran — closed mouth, gameplay pilot · Cloudflare Pages",
-    "commit": "83976eb70b350059485e6d9325c4b9fd2b72ae5f"
+    "version": "178.9",
+    "label": "Natural sounds of Sakura Garden · Cloudflare Pages",
+    "commit": "b5a6c0de0250303f806b49c29884e31efd29c140"
   },
   "current": {
     "title": "LIVING PETS SYSTEM",
-    "stage": "Buran — gameplay pilot published",
-    "progress": "Nine pets are available. Seven remaining models require art and motion refinement."
+    "stage": "Oreshek — visually approved, integration verification",
+    "progress": "Nine pets in the published game. New Oreshek visually approved, publishing after technical verification."
   },
   "estimate": null,
   "tasks": [
@@ -164,7 +164,7 @@
       "title": "LIVING-PETS-ROSTER",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "active",
-      "progress": "Nine in game; Buran published in 178.8. Seven remaining models require refinement and visual approval.",
+      "progress": "Nine in game; new Oreshek visually approved and in integration. Six remaining models need refinement.",
       "line": 118
     },
     {
@@ -449,6 +449,7 @@
     }
   ],
   "history": [
+    "Classic 178.9 (#196): real recordings of water, foliage and grass; softer spatial sound in Sakura Garden.",
     "Classic 178.8 (#195): Buran with a closed mouth and animated eyes and brows, default for all ten Sakura Garden heroes without a saved choice. Other pets remain available.",
     "Classic 178.4 (#190): talisman counter, reward archive and lobby title.",
     "Classic 178.3 (#189): three visual talisman rarities beside the companion.",
@@ -459,10 +460,10 @@
     "Classic 177.8 (#184): larger attack, skill arc, dedicated Recall, size and opacity.",
     "Classic 177.7 (#183): Energy Golem and Ore Beetle remain above ground on death.",
     "Classic 177.6 (#182): smooth evening and moonlight main menu cycle.",
-    "Classic 177.5 (#181): ten elemental combos, hero-companion link, Storm Seal slow.",
-    "Classic 177.4 (#180): individual fourth specialization for each of ten heroes."
+    "Classic 177.5 (#181): ten elemental combos, hero-companion link, Storm Seal slow."
   ],
   "tests": [
+    "CI 6/6; identical 48 kHz test: river −11.4 dB, bushes −8 dB, grass −3.7 dB. A real mobile-viewport 3D match verified river approach, bush contact and silence while stationary.",
     "CI 6/6, full 5v5 in 13:04, 33 local checks, closed mouth and Buran motion verified in real 3D match; published HTML and GLB match the checked candidate.",
     "Classic 178.7 draft #193: CI 6/6, 360 skinned 3D contact samples, five owner and bot skills, two full 5v5 matches (12:44 and 15:09.5), no error metrics.",
     "Volchok, Hohotala, Rychka, Persik, Saharok: 56 clips, two LODs, actual mobile gallery without errors; combat not yet tested.",
@@ -478,13 +479,13 @@
     "Classic 178.2: CI 6/6, 5 unit tests, actual WebGL recording and decoding; 60 draw calls in each A/B/B/A window."
   ],
   "blockers": [
-    "Seven new pets require art and animation refinement and visual approval.",
+    "Six new pets require art and animation refinement and visual approval.",
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
     "Physical Android/RTX FPS and APK are unverified.",
     "Online multiplayer remains a concept only."
   ],
   "sources": {
-    "queueBlob": "d21744dc5b41c1cb386dc419d8f00738bfb571ad",
-    "progressBlob": "0eb383003274fbb3398d644ecb8d0ab477d9bd0f"
+    "queueBlob": "27b6b70bd1941bfc8ade92ae7d923cae78750a6b",
+    "progressBlob": "9be2682b4af4788825f96892e7bda420c2d7ecc1"
   }
 }

@@ -314,13 +314,14 @@
       "license": "CC0-1.0",
       "bytes": 688593,
       "sha256": "0ccc0eae72226ca4906f6a1e37bacd76f4dc696787b502bc7b74c5de6c3be83d",
-      "status": "candidate_verified_local_pending_ci",
+      "status": "published_verified_classic_1789",
       "source": [
         "https://commons.wikimedia.org/wiki/File:Swale.ogg",
         "https://freesound.org/people/DDT197/sounds/445788/",
         "https://freesound.org/people/kyles/sounds/637547/",
         "https://freesound.org/people/trexlasso/sounds/630006/"
-      ]
+      ],
+      "release_commit": "b5a6c0de0250303f806b49c29884e31efd29c140"
     }
   ]
 }
