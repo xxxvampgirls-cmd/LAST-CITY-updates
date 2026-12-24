@@ -199,3 +199,9 @@
 - [Animation Mentor — Don Kim, quadruped walk](https://www.animationmentor.com/blog/tutorial-how-to-animate-a-quadruped-walk-cycle/), [Nathaniel Seymour, animals in motion](https://www.animationmentor.com/blog/tutorial-animate-animals-in-motion/page/2/?et_blog=): видео-референс, контакт, перенос веса, лопатки, таз, хвост, блокинг и плавная доработка, проверка клипов при реальном перемещении.
 - [Sheridan College — Dog Skeletal Anatomy](https://ltsa.sheridancollege.ca/apps/vettech/), [DigiMorph — gray wolf skull](https://digimorph.org/specimens/Canis_lupus_lycaon/): визуальные учебные ориентиры черепа, носовой балки, верхней/нижней челюсти и костей лап. Не скачивать или копировать защищённые модели. В игре использовать собственную художественную форму.
 Встроено в существующую лабораторию draft #199. Пороговые проверки — инструмент диагностики, а не доказательство художественного качества. Пилот Волчка не принят.
+
+### 24.12 · Disney и передние лапы — Motion Library
+- [Disney News: Making of The Lion King](https://news.disney.com/making-of-lion-king) — команда опиралась на реальные наблюдения животных и референсы походки/потягивания/моргания; перенесён принцип работы, не защищённые модели и кадры.
+- [Disney Animation: Animation](https://disneyanimation.com/process/animation/) — anticipation, weight, timing, follow-through, secondary action; учтено движение лопатки и последовательность опоры.
+- [Animation Mentor: Quadruped Walk](https://www.animationmentor.com/blog/tutorial-how-to-animate-a-quadruped-walk-cycle/) — отдельные фазы локтя, запястья/пальцев, перенос веса и контакт. Не переносить кошачьи пропорции на псовых.
+Добавлено в учебные материалы существующей Anatomy Lab. Встроены схемы фаз опоры и собственная библиотека GLB с редактированием ключа; источники не копируются в игру.

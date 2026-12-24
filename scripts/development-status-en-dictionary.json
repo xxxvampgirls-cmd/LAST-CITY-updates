@@ -336,5 +336,8 @@
   "Новые питомцы отложены до визуальной приёмки одного анатомического эталона.": "New pets deferred until one anatomy reference model passes visual review.",
   "Anatomy Lab — Волчок v3 на визуальной приёмке": "Anatomy Lab — Volchok v3 in visual review",
   "Полностью переработана одна модель, 35 клипов; реальный игровой тест ещё впереди.": "One model fully reworked, 35 clips; real game testing still pending.",
-  "Волчок v3: 70 сочетаний клип/LOD, 12954 поз, основные флаги 5→0, локальные предупреждения 55→24; визуальная приёмка и Babylon ещё предстоят.": "Volchok v3: 70 clip/LOD combinations, 12,954 poses, primary flags 5→0, regional warnings 55→24; visual review and Babylon test pending."
+  "Волчок v3: 70 сочетаний клип/LOD, 12954 поз, основные флаги 5→0, локальные предупреждения 55→24; визуальная приёмка и Babylon ещё предстоят.": "Volchok v3: 70 clip/LOD combinations, 12,954 poses, primary flags 5→0, regional warnings 55→24; visual review and Babylon test pending.",
+  "Anatomy Lab — Волчок v4, библиотека движений": "Anatomy Lab — Volchok v4 and motion library",
+  "Нос, хвост и передние лапы исправлены в кандидате; локальная лаборатория передана на проверку.": "Nose, tail and forelimbs revised in the candidate; the local lab is delivered for testing.",
+  "Волчок v4: 12954 поз при 120 Гц, 70 основных сочетаний без флагов, 20 локальных предупреждений; библиотека GLB 3/3, реальные Blender импорты.": "Volchok v4: 12,954 poses at 120 Hz, 70 primary combinations without flags, 20 regional warnings; GLB library 3/3 and real Blender imports."
 }
