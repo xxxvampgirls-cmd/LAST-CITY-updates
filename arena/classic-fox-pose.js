@@ -33,6 +33,8 @@
   smile:['весельчак',1.18,.91,['groom','play-bow','scan','groom','sit','stretch','play-bow','sleep']],
   shustrik:['разведчик',1.26,1.23,['scan','wander','sniff','scan','sit','ear-twitch','stretch']],
   tigritsa:['смелая следопытка',1.12,1.16,['stretch','sniff','play-bow','scan','stretch','sit','tail-wag']],
+  buran:['снежный следопыт',1.10,1.05,['sniff','play-bow','scan','groom','sit','sniff']],
+  oreshek:['шустрый лесной друг',1.31,1.08,['sniff','groom','play-bow','scan','sniff','sit']],
   polosatik:['дотошный',1.18,1.09,['groom','sniff','groom','scan','sit','tail-wag','sleep']]
  };
  const duration=pose=>durations[pose]||durations.idle;
