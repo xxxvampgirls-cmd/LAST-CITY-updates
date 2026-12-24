@@ -50,6 +50,7 @@ on:
       - 'tests/classic-footsteps*'
       - 'tests/classic-shop-tray-browser.cjs'
       - 'tests/classic-thumb-hud-browser.cjs'
+      - 'tests/classic-fan-hud-3d-browser.cjs'
       - 'tests/classic-companion-contact-browser.cjs'
       - 'tests/classic-hero-strategy*.cjs'
       - 'tests/classic-hero-evolution*.cjs'
@@ -162,6 +163,7 @@ jobs:
           node tests/classic-first-guide-browser.cjs
           node tests/classic-shop-tray-browser.cjs
           node tests/classic-thumb-hud-browser.cjs
+          node tests/classic-fan-hud-3d-browser.cjs
           node --test tests/classic-hero-strategy.cjs
           node tests/classic-hero-strategy-browser.cjs
           node --test tests/classic-hero-evolution.test.cjs

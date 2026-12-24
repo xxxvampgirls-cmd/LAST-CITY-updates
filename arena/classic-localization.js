@@ -399,6 +399,7 @@ Babylon.js не загрузился	Babylon.js failed to load
 Выйти из полного экрана	Exit fullscreen
 Оконный режим	Windowed mode
 Команды отряду	Squad commands
+Дополнительно	More
 Сначала выберите вражескую цель	Select an enemy target first
 ⚔ Вызвать на дуэль	⚔ Challenge to duel
 Дуэль доступна в режиме 3D	Duels are available in 3D mode
