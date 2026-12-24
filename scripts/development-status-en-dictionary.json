@@ -221,5 +221,11 @@
   "Косметические награды и живое меню": "Cosmetic rewards and living lobby",
   "Запись и просмотр игровых видео опубликованы. Далее — применение существующих косметических наград.": "Game video recording and playback released. Next: applying existing cosmetic rewards.",
   "Classic 178.2 (#188): реальные видео лучших моментов матча.": "Classic 178.2 (#188): actual video of match highlights.",
-  "Classic 178.2: CI 6/6, 5 unit, реальная запись WebGL и декодирование видео; 60 draw calls в каждом окне A/B/B/A.": "Classic 178.2: CI 6/6, 5 unit tests, actual WebGL recording and decoding; 60 draw calls in each A/B/B/A window."
+  "Classic 178.2: CI 6/6, 5 unit, реальная запись WebGL и декодирование видео; 60 draw calls в каждом окне A/B/B/A.": "Classic 178.2: CI 6/6, 5 unit tests, actual WebGL recording and decoding; 60 draw calls in each A/B/B/A window.",
+  "Талисманы в 3D-лобби · Cloudflare Pages": "Talismans in the 3D lobby · Cloudflare Pages",
+  "Награды мастерства": "Mastery rewards",
+  "Талисманы отображаются в 3D-лобби и галерее; далее — косметические награды мастерства.": "Talismans appear in the 3D lobby and gallery; next: cosmetic mastery rewards.",
+  "Classic 178.3 (#189): три визуальные редкости талисманов рядом с питомцем.": "Classic 178.3 (#189): three visual talisman rarities beside the companion.",
+  "Classic 178.3: CI 6/6, два unit и реальный WebGL лобби/галереи, три редкости, сохранение и снятие.": "Classic 178.3: CI 6/6, two unit tests and real WebGL lobby/gallery, three rarities, persistence and unequip.",
+  "Classic 178.2: четыре дополнительных полных 5×5, normal/signature ID 3/8, seed 811; компаратор без нарушений.": "Classic 178.2: four additional full 5v5 matches, normal/signature IDs 3/8, seed 811; no comparator violations."
 }

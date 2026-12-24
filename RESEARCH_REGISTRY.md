@@ -162,3 +162,6 @@
 ## 24.12 · SMART REPLAY — запись игровой камеры
 - [W3C Media Capture from DOM Elements](https://www.w3.org/TR/mediacapture-fromelement/) и [MediaStream Recording](https://www.w3.org/TR/mediastream-recording/): браузерный API, без внешней зависимости. Отдельные timeslice blobs не обязаны воспроизводиться; использовать отдельно завершённые сегменты. Не сохранять скрытое состояние противника; реальная игровая камера, not re-simulation. 
 - Classic 178.2: фактическое декодирование и просмотр двух WebM сегментов проверены; в сравнении одинаковой WebGL сцены 60 draw calls при записи и без неё, разница времени нестабильна. Поэтому opt-in, аппаратный FPS не подтверждён.
+ 
+## 24.12 · LIVING CITY — визуальные награды талисманов
+- [Babylon DynamicTexture](https://doc.babylonjs.com/features/featuresDeepDive/materials/using/dynamicTexture) и [прозрачные материалы](https://doc.babylonjs.com/features/featuresDeepDive/materials/advanced/transparent_rendering/): существующий API Babylon, один Canvas 256×256, текстурированный прозрачный billboard в текущем лобби/галерее. Не создавать новый рендерер, динамический свет, отдельный цикл, внешние ресурсы или дополнительные физические сущности. Печать только из нормализованной существующей коллекции, без боевой механики.
