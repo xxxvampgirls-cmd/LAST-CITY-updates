@@ -12,4 +12,13 @@ class AuditTests(unittest.TestCase):
   self.assertTrue(all(not r['flags'] for r in after['rest']))
   self.assertEqual({r['clip'] for r in after['clips'] if r['flags']},{'run','wake'})
   self.assertFalse(after['technicalPass']);self.assertEqual(len(after['manualReviewRequired']),5)
+ def test_full_anatomy_pilot(self):
+  before=json.loads(Path('volchok-before-120hz.json').read_text());after=json.loads(Path('Volchok-Anatomy-Review.json').read_text())
+  self.assertEqual(before['sampleHz'],120);self.assertEqual(after['sampleHz'],120);self.assertEqual(len(after['clips']),70)
+  self.assertEqual(sum(r['samples'] for r in after['clips']),12954)
+  self.assertTrue(after['technicalPass']);self.assertEqual(after['visualAcceptance'],'pending');self.assertFalse(after['runtimeGameVerified'])
+  self.assertLess(after['regionalReviewCount'],before['regionalReviewCount'])
+  b={(x['clip'],x['lod']):x for x in before['stance']}
+  for row in after['stance']:
+   self.assertLess(row['stanceResidualRmsHeightPerSecond'],b[(row['clip'],row['lod'])]['stanceResidualRmsHeightPerSecond'])
 if __name__=='__main__':unittest.main()
