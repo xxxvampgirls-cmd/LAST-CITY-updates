@@ -1,0 +1,14 @@
+[
+  {
+    "clip": "sit_anatomical_forward_paws",
+    "rootLiftMax": 0.2806889555050017,
+    "minPelvisY": 0.739288406758172,
+    "toeRmsHeight": 0.03332958243522504
+  },
+  {
+    "clip": "sit_anatomical_deep",
+    "rootLiftMax": 0.34993233702522564,
+    "minPelvisY": 0.7395676818951464,
+    "toeRmsHeight": 0.058819984667267844
+  }
+]

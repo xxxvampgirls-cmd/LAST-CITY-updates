@@ -1,0 +1,30 @@
+[
+  {
+    "clip": "walk_husky_adaptive_foreleg_safe_hind_safe",
+    "source": "walk_husky_adaptive_foreleg_safe",
+    "endpointRmsHeight": 0.00017894518597037372,
+    "maxEndpointShiftHeight": 0.00033732632873197463,
+    "rootLiftMax": 0.003052659102128816
+  },
+  {
+    "clip": "run_husky_adaptive_foreleg_safe_soft_hind_safe",
+    "source": "run_husky_adaptive_foreleg_safe_soft",
+    "endpointRmsHeight": 0.00016613458735522505,
+    "maxEndpointShiftHeight": 0.0003076905708594474,
+    "rootLiftMax": 0.027278136372352404
+  },
+  {
+    "clip": "jump_husky_adaptive_foreleg_clear_soft_hind_safe",
+    "source": "jump_husky_adaptive_foreleg_clear_soft",
+    "endpointRmsHeight": 0.0025526447307994238,
+    "maxEndpointShiftHeight": 0.014881716639617827,
+    "rootLiftMax": 0.020021594024421215
+  },
+  {
+    "clip": "land_husky_source_arc_foreleg_safe_soft_hind_safe",
+    "source": "land_husky_source_arc_foreleg_safe_soft",
+    "endpointRmsHeight": 0.00011336196804585753,
+    "maxEndpointShiftHeight": 0.00032135264960475254,
+    "rootLiftMax": 0.042808652057674035
+  }
+]

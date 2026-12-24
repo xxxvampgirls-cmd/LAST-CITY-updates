@@ -1,0 +1,14 @@
+[
+  {
+    "clip": "sit_cc0_seated_anatomy",
+    "goalRmsHeight": 0.0629523618525117,
+    "rootLiftMax": 0.20459755433419294,
+    "minPelvisY": 0.8169775346691657
+  },
+  {
+    "clip": "sit_cc0_safe_seated_anatomy",
+    "goalRmsHeight": 0.026472612709479645,
+    "rootLiftMax": 0.10043886142779884,
+    "minPelvisY": 0.8435354385012444
+  }
+]
