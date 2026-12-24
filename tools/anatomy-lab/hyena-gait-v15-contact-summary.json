@@ -1,0 +1,90 @@
+[
+  {
+    "clip": "walk",
+    "rows": [
+      {
+        "lod": 0,
+        "sampleCount": 126,
+        "stanceRmse": 0.005093714304191006,
+        "stanceMaxError": 0.012143287812237946,
+        "actualAirFraction": 0.0,
+        "flightSamples": [],
+        "flightDurationApprox": 0.0,
+        "sourceAirFraction": 0.0,
+        "baselineOptimalStanceSlipHeightPerSec": 0.24944869602479286,
+        "plannedStanceSlipHeightPerSec": 0.0029723694203028965,
+        "actualMinGap": 0.008902249771031424,
+        "stanceMaxGap": 0.02037567859391735
+      },
+      {
+        "lod": 1,
+        "sampleCount": 126,
+        "stanceRmse": 0.0056409579909391305,
+        "stanceMaxError": 0.012177586139346719,
+        "actualAirFraction": 0.0,
+        "flightSamples": [],
+        "flightDurationApprox": 0.0,
+        "sourceAirFraction": 0.0,
+        "baselineOptimalStanceSlipHeightPerSec": 0.25144732181275914,
+        "plannedStanceSlipHeightPerSec": 0.002817191290944442,
+        "actualMinGap": 0.00886706101522364,
+        "stanceMaxGap": 0.024276380420071103
+      }
+    ]
+  },
+  {
+    "clip": "run",
+    "rows": [
+      {
+        "lod": 0,
+        "sampleCount": 67,
+        "stanceRmse": 0.005109382381854394,
+        "stanceMaxError": 0.012113901737058397,
+        "actualAirFraction": 0.14925373134328357,
+        "flightSamples": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62
+        ],
+        "flightDurationApprox": 0.08207071008104266,
+        "sourceAirFraction": 0.0,
+        "baselineOptimalStanceSlipHeightPerSec": 0.698499190969978,
+        "plannedStanceSlipHeightPerSec": 0.019070627059306376,
+        "actualMinGap": 0.008848879499140965,
+        "stanceMaxGap": 0.019335857590236864
+      },
+      {
+        "lod": 1,
+        "sampleCount": 67,
+        "stanceRmse": 0.005761989502138442,
+        "stanceMaxError": 0.012277243913982105,
+        "actualAirFraction": 0.14925373134328357,
+        "flightSamples": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62
+        ],
+        "flightDurationApprox": 0.08207071008104266,
+        "sourceAirFraction": 0.0,
+        "baselineOptimalStanceSlipHeightPerSec": 0.6730858474022896,
+        "plannedStanceSlipHeightPerSec": 0.01876323143001561,
+        "actualMinGap": 0.008576954473447335,
+        "stanceMaxGap": 0.02610323143383479
+      }
+    ]
+  }
+]
