@@ -1,4 +1,4 @@
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),lib=require('./animation-library.js');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),lib=require(require('node:fs').existsSync(require('node:path').join(__dirname,'animation-library.js'))?'./animation-library.js':'../../arena/animation-library.js');
 const p=process.env.LC_TEST_GLB||'../volchok-fix/Volchok-Anatomy-v4-Review.glb';
 const bytes=fs.readFileSync(p),info=lib.list(bytes);
 test('actual 35 clip and 38 joint inventory',()=>{assert.equal(info.clips.length,35);assert.equal(info.joints.length,38);const one=lib.exportClip(bytes,2);assert.equal(lib.list(one).clips.length,1);assert.ok(one.length<bytes.length);assert.equal(lib.read(one).j.meshes.length,lib.read(bytes).j.meshes.length)});
