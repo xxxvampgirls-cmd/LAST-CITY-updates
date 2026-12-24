@@ -289,5 +289,9 @@
   "Буран: исправлены фронтальные пропорции и траектории лап": "Buran: corrected frontal proportions and paw trajectories",
   "Шире силуэт, укорочены ноги, при прыжке и беге не найдено перекрытия лап. Видео отправлено. PR #194 обновлён; матч и семь других питомцев ещё требуют проверки.": "Wider silhouette, shorter legs, no paw overlap found in jump and run. Review video sent. PR #194 updated; match and seven other pets still require verification.",
   "Буран: при прыжке контрольные перекрытия лап 8→0; p99 деформации передних лап 3,605→1,372. 16/16 локальных проверок; новый CI ожидается.": "Buran: sampled bounding-box paw overlaps during jump 8→0; front paw p99 strain 3.605→1.372. 16/16 local checks; new CI pending.",
-  "Нужна проверка актуального PR #194 и визуальная приёмка всех восьми новых моделей.": "Latest PR #194 must pass validation and all eight new models require visual acceptance."
+  "Нужна проверка актуального PR #194 и визуальная приёмка всех восьми новых моделей.": "Latest PR #194 must pass validation and all eight new models require visual acceptance.",
+  "Буран: новый связанный анатомический скелет": "Buran: new connected anatomical skeleton",
+  "38 суставов, все 418 контрольных точек внутри модели; веса пересчитаны, 35 клипов, реальное видео. PR #194 проходит новый CI. Семь других моделей ожидают переработки.": "38 joints, all 418 sampled bone points within mesh; skin weights rebuilt, 35 clips, real 3D review video. PR #194 is in new CI. Seven other models await rework.",
+  "Буран: 17/17 unit, 2240 контрольных поз Babylon, 448 проверок перекрытия лап, новая гибель 64 позы. CI текущего head ещё не завершён.": "Buran: 17/17 unit checks, 2240 Babylon poses, 448 paw overlap checks, 64 targeted death poses. CI for latest head is not complete.",
+  "Нужно закончить CI нового анатомического PR #194 и визуальную приёмку восьми моделей.": "Complete CI for the new anatomical PR #194 and visual acceptance of eight models."
 }
