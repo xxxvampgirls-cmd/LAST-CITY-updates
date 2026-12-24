@@ -263,5 +263,10 @@
   "Восемь питомцев — проверенная графика и подготовка боевых профилей": "Eight pets — verified art and combat profile preparation",
   "Три в черновиках #191/#192 с CI 6/6. Пять новых моделей проверены в реальной 3D-галерее, ждут боя. Основная 178.4.": "Three in drafts #191/#192 with CI 6/6. Five new models tested in the real 3D gallery, combat pending. Production 178.4.",
   "Восемь в игре; восемь новых кандидатов. Три проверены в бою, пять пока в галерее; требуется визуальная приёмка.": "Eight in production; eight new candidates. Three tested in combat, five in gallery only; visual acceptance required.",
-  "Волчок, Хохотала, Рычька, Персик, Сахарок: 56 клипов, 2 LOD, подлинная мобильная галерея без ошибок; бой ещё не проверен.": "Volchok, Hohotala, Rychka, Persik, Saharok: 56 clips, two LODs, actual mobile gallery without errors; combat not yet tested."
+  "Волчок, Хохотала, Рычька, Персик, Сахарок: 56 клипов, 2 LOD, подлинная мобильная галерея без ошибок; бой ещё не проверен.": "Volchok, Hohotala, Rychka, Persik, Saharok: 56 clips, two LODs, actual mobile gallery without errors; combat not yet tested.",
+  "Все 16 спутников в тестовой ветке": "All 16 companions in the test branch",
+  "Три новых питомца прошли CI 6/6. Остальные пять интегрированы в черновик #193; 32/32 локальных тестов, проверка CI продолжается. Основная 178.4.": "Three new pets passed CI 6/6. Five more integrated in draft #193; 32/32 local tests passed, CI underway. Live 178.4.",
+  "Восемь в игре; все восемь новых в черновиках. Три прошли бой и CI, пять ожидают финальной проверки CI. Требуется визуальная приёмка.": "Eight live; all eight new pets in drafts. Three passed combat and CI, five await final CI. Visual acceptance required.",
+  "Classic 178.7, черновик #193: 32/32 затронутых unit, код и модели интегрированы; 3D бой и два полных 5×5 в CI, результат ожидается.": "Classic 178.7 draft #193: 32/32 targeted unit tests, code and models integrated; 3D battle and two full 5v5 matches in CI, result pending.",
+  "Визуальная приёмка восьми новых питомцев и завершение CI #193 до публикации.": "Visual approval of eight new pets and completion of CI #193 before publication."
 }

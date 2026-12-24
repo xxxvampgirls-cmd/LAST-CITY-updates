@@ -293,3 +293,8 @@ PR #115, #112, #106, #105, #102, #93: head уже входит в историю
 ## Classic · PET-SCALE (20.12.2026)
 
 - `classic/pet-fixed-size` — [PR #124](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/pull/124), head `0eca968280a878600cea045d1df190cd5ae6a048`, только `arena/index.html`. Правка размера питомцев; браузерное сравнение пройдено, кандидат до CI/Render, не удалять. Не смешивать с 3D-ветками Codex и последующими PET-ABILITIES.
+
+## 24.12 · Living Pets, рабочие ветки Dot
+- PR #191 `dot/pet-pair-1785-review`, ffe755f7927a6b675dfcceb9473ae18a4adedfc6, CI 6/6, ждёт визуальной приёмки.
+- PR #192 `dot/pushinka-1786-review`, a486eb53abca02b41ed7f267c977469295a5a3e9, CI 6/6, ждёт визуальной приёмки.
+- PR #193 `dot/pet-roster-1787-review`, 24f19a37eff67028757140bd1fd971e2aedaeeec, CI 51501497230 ожидается, не сливать до приёмки.
