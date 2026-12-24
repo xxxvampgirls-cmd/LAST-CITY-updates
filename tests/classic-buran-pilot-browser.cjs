@@ -21,22 +21,23 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  const variants=['buran'];const results=[];
  for(let j=0;j<variants.length;j++){
  const species=variants[j],t=140+j*30;
- await page.evaluate(({species,t})=>{const h=player,f=classicFoxParty.foxes[heroStyle(h)];h.companionSpecies=species;Object.assign(f,{species,x:h.x,y:h.y+27,visible:true,state:'sit',speed:0,moving:false,shelter:null,shelterAlpha:1,shelterLift:0,shelterJump:false,pose:null,poseAge:0,attack:false,summon:false,terminal:false,coinGoal:null,social:null});ownerMomentState=ClassicBushLife.createOwnerMoment();bushLifeState=ClassicBushLife.create();time=t;renderClock=time;h.walk=t+100;draw()},{species,t});
+ await page.evaluate(({species,t})=>{const h=player,f=classicFoxParty.foxes[heroStyle(h)];h.companionSpecies=species;Object.assign(f,{species,x:h.x,y:h.y+27,visible:true,state:'sit',angle:0,speed:0,moving:false,shelter:null,shelterAlpha:1,shelterLift:0,shelterJump:false,pose:null,poseAge:0,attack:false,summon:false,terminal:false,coinGoal:null,social:null});ownerMomentState=ClassicBushLife.createOwnerMoment();bushLifeState=ClassicBushLife.create();time=t;renderClock=time;h.walk=t+100;draw()},{species,t});
  await page.waitForFunction(species=>modernRenderer.info().partyFoxStats?.companions?.some(c=>c.id==='fox-1'&&c.species===species)&&modernRenderer.info().partyFoxStats?.animated>0,species,{timeout:45000});
  const result=await page.evaluate(({species,t})=>{
  const B=BABYLON,scene=B.EngineStore.Instances.flatMap(e=>e.scenes).find(s=>s.getTransformNodeByName('custom-hero-1')),h=player,f=classicFoxParty.foxes[heroStyle(h)];
  const root=scene.transformNodes.find(n=>n.name==='companion-'+species&&n.isEnabled()&&Math.hypot(n.position.x-f.x,n.position.z-f.y)<3);if(!root)throw Error('missing '+species);
  const inspect=()=>{let min=Infinity,max=-Infinity;const meshes=[];for(const m of root.getChildMeshes()){if(!m.skeleton||!m.isEnabled()||!m.getTotalVertices())continue;const p=m.getPositionData(true,true),mat=m.computeWorldMatrix(true),v=new B.Vector3;for(let i=0;i<p.length;i+=3){B.Vector3.TransformCoordinatesFromFloatsToRef(p[i],p[i+1],p[i+2],mat,v);const y=v.y-modernRenderer.height(v.x,v.z);min=Math.min(min,y);max=Math.max(max,y)}meshes.push(m.name)}const face=root.getChildMeshes().find(m=>m.isEnabled()&&m.morphTargetManager)?.morphTargetManager;return{min,max,meshes,scale:root.scaling.asArray(),morphs:face?.numTargets,clip:modernRenderer.info().partyFoxStats.companions.find(c=>c.id==='fox-1')?.clip}};
+ const overlaps=()=>{const m=root.getChildMeshes().find(m=>m.isEnabled()&&m.skeleton&&m.getTotalVertices());const rest=m.getVerticesData(B.VertexBuffer.PositionKind),sk=m.getPositionData(true,true);const groups=[];for(const sx of [-1,1])for(const sz of [-1,1]){const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];let n=0;for(let i=0;i<rest.length;i+=3){if(rest[i]*sx<=.14||rest[i+1]>=.33||rest[i+2]*sz<=.22)continue;n++;for(let d=0;d<3;d++){lo[d]=Math.min(lo[d],sk[i+d]);hi[d]=Math.max(hi[d],sk[i+d]);}}if(n<5)throw Error('Missing paw geometry');groups.push({lo,hi})}let count=0;for(let i=0;i<4;i++)for(let k=i+1;k<4;k++)if([0,1,2].every(d=>groups[i].lo[d]<groups[k].hi[d]&&groups[k].lo[d]<groups[i].hi[d]))count++;return count};
  const rows=[];let tt=t;
- for(const [state,speed,frames] of [['walk',42,24],['trot',60,24],['run',112,24],['attack',0,24]]){
+ for(const [state,speed,frames] of [['walk',18,24],['trot',42,24],['run',112,24],['attack',0,24],['jump',0,32],['land',0,40]]){
  Object.assign(f,{state,speed,moving:speed>0,walk:speed>0,attack:false});pet.summoned=false;
- if(state==='attack'){devFoxClip='attack'}else devFoxClip=null;
+ if(['attack','jump','land'].includes(state)){devFoxClip=state}else devFoxClip=null;
  const samples=[];
- for(let k=0;k<frames;k++){tt+=1/30;time=tt;renderClock=tt;f.x=h.x+Math.min(65,k*speed/30);f.y=h.y+27;draw();scene.render();samples.push(inspect())}
+ for(let k=0;k<frames;k++){tt+=1/30;time=tt;renderClock=tt;f.x=h.x+Math.min(65,k*speed/30);f.y=h.y+27;draw();scene.render();samples.push({...inspect(),overlap:overlaps()})}
  rows.push({state,samples});
  }
  devFoxClip=null;return {species,rows}
  },{species,t});results.push(result);console.log('PET',species,JSON.stringify(result.rows.map(r=>({state:r.state,min:Math.min(...r.samples.map(v=>v.min)),max:Math.max(...r.samples.map(v=>v.max)),clips:[...new Set(r.samples.map(v=>v.clip))]}))));if(process.env.PET_CONTACT_SHOTS){fs.mkdirSync(process.env.PET_CONTACT_SHOTS,{recursive:true});fs.writeFileSync(path.join(process.env.PET_CONTACT_SHOTS,'pet-runtime.json'),JSON.stringify(results));await page.screenshot({path:path.join(process.env.PET_CONTACT_SHOTS,species+'-attack.png')})}
  }
- assert.deepEqual(errors,[]);assert.ok(results.every(r=>r.rows.every(row=>row.samples.every(v=>Number.isFinite(v.min)&&v.min>=-.55&&v.clip===row.state&&v.meshes.length===1&&v.morphs===5))), 'Paw geometry penetrates ground');console.log('PET CONTACT AUDIT DONE');await page.close();
+ assert.deepEqual(errors,[]);assert.ok(results.every(r=>r.rows.every(row=>row.samples.every(v=>Number.isFinite(v.min)&&v.min>=-.55&&v.clip===row.state&&v.meshes.length===1&&v.morphs===5&&v.overlap===0))), 'Paw geometry penetrates ground');console.log('PET CONTACT AUDIT DONE');await page.close();
  }finally{await browser.close();await new Promise(r=>server.close(r))}})().catch(e=>{console.error(e);server.close();process.exitCode=1});

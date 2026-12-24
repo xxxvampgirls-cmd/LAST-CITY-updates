@@ -38,7 +38,7 @@
   if(p.testClip)return p.testClip==='run'&&kind==='owl'?'fly':p.testClip;
   if(p.attack)return 'attack';
   if(p.summon)return kind==='owl'?'fly':'jump';
-  if(kind==='buran'&&p.speed>=46&&p.speed<=70)return 'trot';
+  if(kind==='buran'&&p.speed>=30&&p.speed<=70)return 'trot';
   if(p.speed>3)return p.speed>(kind==='owl'?76:70)?(kind==='owl'?'fly':'run'):'walk';
   if(['volchok','hohotala','persik','rychka','saharok'].includes(kind)){
    const feline=['hohotala','rychka'].includes(kind);

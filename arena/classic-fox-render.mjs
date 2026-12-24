@@ -125,7 +125,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
         else if(activePose==='stretch')p.state='look';
       }
       if(species==='smile'){
-        if(social||activePose==='play-bow')p.state='greet';
+        if(social||activePose==='play-bow')p.state=species==='buran'&&activePose==='play-bow'?'play-bow':'greet';
         else if(activePose==='groom')p.state='blossom';
       }
       if(species==='polosatik'){
@@ -134,12 +134,12 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
         else if(activePose==='sniff')p.state='nosy';
       }
       if(species==='tigritsa'){
-        if(social||activePose==='play-bow')p.state='greet';
+        if(social||activePose==='play-bow')p.state=species==='buran'&&activePose==='play-bow'?'play-bow':'greet';
         else if(activePose==='stretch')p.state='stretch';
         else if(activePose==='sniff')p.state='curious';
       }
       if(['buran','oreshek','pushinka','volchok','hohotala','persik','rychka','saharok'].includes(species)){
-        if(social||activePose==='play-bow')p.state='greet';
+        if(social||activePose==='play-bow')p.state=species==='buran'&&activePose==='play-bow'?'play-bow':'greet';
         else if(activePose==='sniff')p.state='sniff';
         else if(activePose==='groom')p.state='eat';
       }
@@ -157,6 +157,10 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
       if((['buran','oreshek','pushinka','volchok','hohotala','persik','rychka','saharok'].includes(species))&&preview){
        const motion={groom:'eat',sniff:'sniff','play-bow':['buran','volchok','persik','saharok'].includes(species)?'jump':'greet',scan:['buran','volchok','persik','saharok'].includes(species)?'idle_alt':'idle',sit:'idle',lie:'idle',sleep:'idle',alert:['buran','volchok','persik','saharok'].includes(species)?'idle_alt':'idle',crouch:'idle'};
        p.testClip=motion[preview]||p.testClip;
+      }
+      if(species==='buran'&&preview){
+       const own={trot:'trot','play-bow':'play_bow',scan:'look',sleep:'sleep',lie:'sleep',alert:'defend'};
+       p.testClip=own[preview]||p.testClip;
       }
       const emotion=!pet.testClip&&globalThis.ClassicPetEmotions?.emotionClip(species,{pose:activePose,terminal:pet.terminal,age:activePose==='victory'?celebrationAge:ages,speed:p.speed,attacking:p.attack,preview:!!preview,social:!!social});
       if(emotion){p.testClip=emotion;if(pet.terminal&&activePose==='victory'){p.attack=false;p.summon=false;p.speed=0;p.state=emotion==='idle'||emotion==='idle_alt'?'idle':'victory';}}
