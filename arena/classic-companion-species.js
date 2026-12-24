@@ -16,7 +16,12 @@
   {id:'polosatik',name:'Полосатик',kind:'Енот',text:'Дотошный следопыт: принюхивается, моет лапы на привале и здоровается коротким поклоном.'},
   {id:'buran',name:'Буран',kind:'Щенок хаски',text:'Смелый снежный следопыт. Принюхивается, радостно подпрыгивает и любит угощения.'},
   {id:'oreshek',name:'Орешек',kind:'Бельчонок',text:'Шустрый лесной друг. Любит орехи, осторожно осматривается и приветствует хозяина лапками.'},
-  {id:'pushinka',name:'Пушинка',kind:'Песец',text:'Нежная снежная путешественница. Заботится о хозяине и любит приветствовать друзей.'}
+  {id:'pushinka',name:'Пушинка',kind:'Песец',text:'Нежная снежная путешественница. Заботится о хозяине и любит приветствовать друзей.'},
+  {id:'volchok',name:'Волчок',kind:'Волчонок',text:'Смелый охотник. Изучает следы и защищает своего друга.'},
+  {id:'hohotala',name:'Хохотала',kind:'Гиена',text:'Жизнерадостная проказница. Наблюдает за врагами и поднимает настроение.'},
+  {id:'persik',name:'Персик',kind:'Шпиц',text:'Пылкий и пушистый. Любит весёлые прыжки и угощения.'},
+  {id:'rychka',name:'Рычька',kind:'Рысёнок',text:'Внимательная и отважная. Прислушивается и предупреждает об опасности.'},
+  {id:'saharok',name:'Сахарок',kind:'Самоед',text:'Добрый снежный друг. Радуется встречам и спешит на помощь.'}
  ].map(Object.freeze);
  Object.freeze(entries);
  const validId=id=>Number.isInteger(id)&&id>=0&&id<10;
@@ -34,6 +39,15 @@
   if(p.attack)return 'attack';
   if(p.summon)return kind==='owl'?'fly':'jump';
   if(p.speed>3)return p.speed>(kind==='owl'?76:70)?(kind==='owl'?'fly':'run'):'walk';
+  if(['volchok','hohotala','persik','rychka','saharok'].includes(kind)){
+   const feline=['hohotala','rychka'].includes(kind);
+   if(['sleep','sit','lie','whimper'].includes(p.state))return feline?'sleep':'idle';
+   if(['sniff','curious','nosy'].includes(p.state))return 'sniff';
+   if(['eat','groom'].includes(p.state))return 'eat';
+   if(p.state==='greet'||p.state==='play-bow')return feline?'greet':'jump';
+   if(p.state==='jump'||p.state==='victory')return 'jump';
+   return !feline&&['look','alert','caution','combat','assist'].includes(p.state)?'idle_alt':'idle';
+  }
   if(kind==='buran'||kind==='oreshek'||kind==='pushinka'){
    if(['sleep','sit','lie','whimper'].includes(p.state))return 'idle';
    if(['sniff','curious','nosy'].includes(p.state))return 'sniff';
