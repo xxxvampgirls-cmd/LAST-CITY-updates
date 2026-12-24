@@ -71,3 +71,15 @@ test('compound mastery and daily challenge strings translate every segment',()=>
  assert.equal(l.text('До следующего ранга 100 XP · Не влияет на боевые характеристики.'),'Next rank in 100 XP · Does not affect combat stats.');
  assert.equal(l.text('0 / 3 сегодня · обновление в 00:00 UTC · медали открывают титулы'),'0 / 3 today · Refresh at 00:00 UTC · Medals unlock titles');
 });
+test('current talismans and legacy archive are distinct, including weekly titles and challenge rewards',()=>{
+ const l=L.create(null,'en');
+ const pairs={
+  'Талисманы: 2':'Talismans: 2',
+  'Печати наследия · 9':'Legacy seals · 9',
+  'Наследие клана · Кицунэ · закрыт':'Clan legacy · Kitsune · locked',
+  'Недель 4':'4 weeks',
+  'Награда: 150 ◈ + печать наследия':'Reward: 150 ◈ + legacy seal',
+  'Архив наград':'Legacy rewards'
+ };
+ for(const [ru,en] of Object.entries(pairs))assert.equal(l.text(ru),en);
+});
