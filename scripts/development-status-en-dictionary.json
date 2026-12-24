@@ -273,5 +273,9 @@
   "Черновики #191–193 CI 6/6 каждый. Все 16 спутников в тестовой сборке, новые модели ожидают визуальной приёмки. Основная 178.4.": "Drafts #191–193 each passed CI 6/6. All 16 companions are in the test build; new models await visual acceptance. Live 178.4.",
   "Восемь в игре; все восемь новых проверены в бою и CI. Требуется визуальная приёмка перед публикацией.": "Eight live; all eight new companions passed combat and CI. Visual acceptance required before release.",
   "Classic 178.7, черновик #193: CI 6/6, 360 отсчётов 3D опоры, пять навыков владельца и ботов, два полных 5×5 12:44 и 15:09,5, метрики ошибок пустые.": "Classic 178.7 draft #193: CI 6/6, 360 skinned 3D contact samples, five owner and bot skills, two full 5v5 matches (12:44 and 15:09.5), no error metrics.",
-  "Визуальная приёмка восьми новых питомцев перед публикацией.": "Visual acceptance of eight new pets before release."
+  "Визуальная приёмка восьми новых питомцев перед публикацией.": "Visual acceptance of eight new pets before release.",
+  "Художественная переработка восьми новых питомцев": "Art refinement of eight new pets",
+  "Боевые проверки и CI 6/6 пройдены, но внешний вид отклонён. Переработка по оригинальным концептам LAST CITY; основная 178.4.": "Combat checks and CI 6/6 passed, but the appearance was rejected. Refining the original LAST CITY concept art; live version 178.4.",
+  "Восемь в игре; восемь новых проверены в бою, но внешность требует переработки. Публикация отложена.": "Eight live pets; eight new pets combat-tested but their appearance requires revision. Release postponed.",
+  "Новая визуальная приёмка после художественной переработки восьми питомцев.": "New visual approval after art refinement of eight pets."
 }
