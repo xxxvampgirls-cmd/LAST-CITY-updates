@@ -1,0 +1,34 @@
+[
+  {
+    "clip": "feline_walk_fit",
+    "sourceClip": "walk",
+    "duration": 0.800000011920929,
+    "rootCorrectionHeight": 0.01889702556782538,
+    "endpointRmsHeight": 0.005808594257155926,
+    "strength": 0.9
+  },
+  {
+    "clip": "feline_run_fit",
+    "sourceClip": "run",
+    "duration": 0.5333333611488342,
+    "rootCorrectionHeight": 0.026417974747105825,
+    "endpointRmsHeight": 0.004314681689025583,
+    "strength": 0.8
+  },
+  {
+    "clip": "feline_jump_fit",
+    "sourceClip": "jump",
+    "duration": 1.3333333730697632,
+    "rootCorrectionHeight": 0.014525600126472225,
+    "endpointRmsHeight": 1.3632990084723927e-06,
+    "strength": 0.65
+  },
+  {
+    "clip": "feline_sit_fit",
+    "sourceClip": "sit",
+    "duration": 2.0,
+    "rootCorrectionHeight": 0.03060767271190584,
+    "endpointRmsHeight": 3.967885943048784e-06,
+    "strength": 0.65
+  }
+]

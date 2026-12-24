@@ -1,0 +1,81 @@
+{
+  "schema": "last-city-source-registry-v1",
+  "scope": "Private laboratory only; originals retained, no game integration",
+  "files": [
+    {
+      "repo": "Vuena/free-low-poly-animals-cc0",
+      "path": "GLB/animal_cat.glb",
+      "sha": "96578232e0f61d6fd4d0365c7f987369ef4029f1",
+      "out": "cat-vuena.glb",
+      "license": "CC0-1.0",
+      "author": "Vuena",
+      "source": "https://github.com/Vuena/free-low-poly-animals-cc0/blob/main/LICENSE.txt",
+      "sha256": "326acc214d5f700940df3313647464a5a74356c96eb412d4c841de0e8cbb1d6e",
+      "bytes": 942024
+    },
+    {
+      "repo": "trebeljahr/quaternius-showcase",
+      "path": "public/glb/animals_pack/Alpaca.glb",
+      "sha": "792a5519086eaa185a6c8041292273f1b43e1534",
+      "out": "alpaca.glb",
+      "license": "CC0-1.0",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+      "sha256": "7af78b392e3ce2a03e1a6ed0cee090ab95fadfca55f05e2978c1a590b05f0796",
+      "bytes": 647464
+    },
+    {
+      "repo": "trebeljahr/quaternius-showcase",
+      "path": "public/glb/animals_pack/Husky.glb",
+      "sha": "1e93d4432adbc6ba85bca43f0af4771f9c20e821",
+      "out": "husky.glb",
+      "license": "CC0-1.0",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+      "sha256": "b2cb13fa470367cdfa3fb90184f13ccb65f256e009bd4dbc26121f0c541d0cda",
+      "bytes": 577176
+    },
+    {
+      "repo": "trebeljahr/quaternius-showcase",
+      "path": "public/glb/animals_pack/Stag.glb",
+      "sha": "18927223c253a8ac497a442c1a419d3c287fb84c",
+      "out": "stag.glb",
+      "license": "CC0-1.0",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+      "sha256": "34818768f3e9298c9580ea79bfca2b79854a36877888a5e1e5df374b015f9e89",
+      "bytes": 685176
+    }
+  ],
+  "licenseEvidence": [
+    {
+      "repo": "Vuena/free-low-poly-animals-cc0",
+      "path": "LICENSE.txt",
+      "out": "VUENA-CC0.txt",
+      "sha": "2a2319d6feb4be80d823e651616f59f237a4ee6d"
+    },
+    {
+      "repo": "Vuena/free-low-poly-animals-cc0",
+      "path": "README.md",
+      "out": "VUENA-README.md",
+      "sha": "76c3c7f034c929ab3d54bef96025600012b2b002"
+    },
+    {
+      "repo": "trebeljahr/quaternius-showcase",
+      "path": "LICENSES.md",
+      "out": "QUATERNIUS-SHOWCASE-LICENSES.md",
+      "sha": "bed8b3f67c7446e4d48aaa0d24ea19943c23065b"
+    },
+    {
+      "repo": "Quaternius/quaternius.github.io",
+      "path": "packs/ultimateanimatedanimals.html",
+      "out": "QUATERNIUS-PACK-SOURCE.html",
+      "sha": "a3596be063f99075f8f2910a5a69a962448f8c0c"
+    }
+  ],
+  "notes": [
+    "Vuena explicitly says authored procedural clips, not motion capture.",
+    "Quaternius pack uses similar common rig families; 50 native model clips is not 50 unique motions.",
+    "Cat fit uses feline-native source and target template separately."
+  ]
+}
