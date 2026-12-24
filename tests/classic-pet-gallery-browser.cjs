@@ -60,7 +60,16 @@ const server=http.createServer((req,res)=>{
     const engines=window.BABYLON?.EngineStore.Instances||[];
     const observed=engines.flatMap(e=>e.scenes).filter(x=>x.metadata?.classicPetGallery);
     return preview?.dataset.state==='ready'&&!c?.hidden&&observed.length===1&&observed[0].metadata.classicPetGallery===s&&
-      observed[0].skeletons.length===1&&observed[0].getActiveMeshes().data.some(m=>m?.isEnabled()&&new RegExp(s+((s==='panda'||s==='polar'||s==='smile'||s==='shustrik'||s==='tigritsa'||s==='polosatik')?'(?:_mesh)?_LOD0':'_LOD1'),'i').test(m.name))&&observed[0].getFrameId()>1;
+      observed[0].skeletons.length===1&&observed[0].getActiveMeshes().data.some(m=>{
+        if(!m?.isEnabled())return false;
+        // The approved Oreshek file stores its node names as LOD0 / LOD1, not species-prefixed names.
+        if(s==='oreshek'){
+          if(!/^LOD1$/i.test(m.name)||!m.skeleton||!m.getTotalVertices())return false;
+          for(let n=m;n;n=n.parent)if(n.name==='companion-oreshek')return true;
+          return false;
+        }
+        return new RegExp(s+((s==='panda'||s==='polar'||s==='smile'||s==='shustrik'||s==='tigritsa'||s==='polosatik')?'(?:_mesh)?_LOD0':'_LOD1'),'i').test(m.name);
+      })&&observed[0].getFrameId()>1;
    },species,{timeout:45000});
    await actual('fox');
    assert.ok(foxDownloads.length>0);
@@ -136,7 +145,7 @@ const server=http.createServer((req,res)=>{
    await click(page.locator('[data-companion=cat]'));
    assert.equal(await page.locator('[data-companion=cat]').getAttribute('aria-pressed'),'true');
    assert.deepEqual(errors,[]);
-   console.log(width,height,'eight real companion rigs, model-error fallback, disposed route, 2D cards');
+   console.log(width,height,'nine real companion rigs, model-error fallback, disposed route, 2D cards');
    await page.close();
    }finally{await browser.close();}
   }
