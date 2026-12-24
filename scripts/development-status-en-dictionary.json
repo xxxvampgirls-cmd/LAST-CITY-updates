@@ -227,5 +227,12 @@
   "Талисманы отображаются в 3D-лобби и галерее; далее — косметические награды мастерства.": "Talismans appear in the 3D lobby and gallery; next: cosmetic mastery rewards.",
   "Classic 178.3 (#189): три визуальные редкости талисманов рядом с питомцем.": "Classic 178.3 (#189): three visual talisman rarities beside the companion.",
   "Classic 178.3: CI 6/6, два unit и реальный WebGL лобби/галереи, три редкости, сохранение и снятие.": "Classic 178.3: CI 6/6, two unit tests and real WebGL lobby/gallery, three rarities, persistence and unequip.",
-  "Classic 178.2: четыре дополнительных полных 5×5, normal/signature ID 3/8, seed 811; компаратор без нарушений.": "Classic 178.2: four additional full 5v5 matches, normal/signature IDs 3/8, seed 811; no comparator violations."
+  "Classic 178.2: четыре дополнительных полных 5×5, normal/signature ID 3/8, seed 811; компаратор без нарушений.": "Classic 178.2: four additional full 5v5 matches, normal/signature IDs 3/8, seed 811; no comparator violations.",
+  "Единый интерфейс наград · Cloudflare Pages": "Unified rewards interface · Cloudflare Pages",
+  "Проверенные модели питомцев": "Validated companion models",
+  "Единый интерфейс наград опубликован; восемь новых согласованных моделей остаются зависимостью.": "Unified rewards interface released; eight new approved models remain dependencies.",
+  "Classic 178.4 (#190): счётчик талисманов, архив наград и титул в лобби.": "Classic 178.4 (#190): talisman counter, reward archive and lobby title.",
+  "Classic 178.4: CI 6/6, локальные проверки RU/EN, наград, звука и пяти сценариев результата.": "Classic 178.4: CI 6/6, local RU/EN, rewards, audio and five result scenarios.",
+  "Шесть из списка 14 и два ранее согласованных питомца готовы; восемь именованных моделей остаются.": "Six of the named 14 and two previously approved companions shipped; eight named models remain.",
+  "Мастерство, задания, титулы и коллекции опубликованы; оставшиеся костюмы и совместные анимации требуют ассетов.": "Mastery, challenges, titles and collections released; remaining costumes and paired animations require assets."
 }

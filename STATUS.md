@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 178.3 · Талисманы в 3D-лобби · Cloudflare Pages
+**Опубликовано:** Classic 178.4 · Единый интерфейс наград · Cloudflare Pages
 
-**Обновлено:** 24.12.2026, 02:01 (Израиль)
+**Обновлено:** 24.12.2026, 03:33 (Израиль)
 
 **Очередь:** 83,9% закрытых пунктов · 52 готово / 6 в работе / 4 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** LONG-TERM PROGRESSION · Награды мастерства Талисманы отображаются в 3D-лобби и галерее; далее — косметические награды мастерства.
+**Сейчас:** LIVING PETS SYSTEM · Проверенные модели питомцев Единый интерфейс наград опубликован; восемь новых согласованных моделей остаются зависимостью.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -33,9 +33,9 @@
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [COMBAT READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L110) — готово · Проверено и выполнено.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO-DEATH-VISUAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — готово · Проверено и выполнено.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · 176.5: три специализации ульты и платные ролевые сборки; командные комбинации остаются.
-- После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L113) — в работе · Мастерство, задания, титулы и коллекционные печати опубликованы; остальные косметические/совместные анимации остаются.
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L113) — в работе · Мастерство, задания, титулы и коллекции опубликованы; оставшиеся костюмы и совместные анимации требуют ассетов.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — в работе · Восемь существующих готовы; 8 недостающих из 14 требуют согласованных моделей, не подменять.
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — в работе · Шесть из списка 14 и два ранее согласованных питомца готовы; восемь именованных моделей остаются.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L119) — в работе · 175.4: опубликованы индивидуальные эмоции победы и реакции на хозяина. Доп. совместные танцы/костюмы и недостающие модели остаются.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-BOND](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — в работе · 10 уровней и 3 эмоции на всех 8 существующих опубликованы. Дополнительные костюмы и совместные анимации требуют ассетов.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-COLLECTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L121) — готово · Проверено и выполнено.
@@ -79,6 +79,7 @@
 
 ## История обновлений
 
+- Classic 178.4 (#190): счётчик талисманов, архив наград и титул в лобби.
 - Classic 178.3 (#189): три визуальные редкости талисманов рядом с питомцем.
 - Classic 178.2 (#188): реальные видео лучших моментов матча.
 - Classic 178.1 (#187): естественная опора Лорда и Хранителя.
@@ -90,10 +91,10 @@
 - Classic 177.5 (#181): десять сочетаний стихий, связь героя и питомца, Грозовая печать с замедлением.
 - Classic 177.4 (#180): индивидуальная четвёртая специализация каждого из десяти героев.
 - Classic 177.3 (#179): еженедельные испытания и постоянные косметические титулы.
-- Classic 177.2 (#178): реальные тактические повторы событий матча.
 
 ## Проверки
 
+- Classic 178.4: CI 6/6, локальные проверки RU/EN, наград, звука и пяти сценариев результата.
 - Classic 178.3: CI 6/6, два unit и реальный WebGL лобби/галереи, три редкости, сохранение и снятие.
 - Classic 178.2: четыре дополнительных полных 5×5, normal/signature ID 3/8, seed 811; компаратор без нарушений.
 - Classic 178.2: CI 6/6, 5 unit, реальная запись WebGL и декодирование видео; 60 draw calls в каждом окне A/B/B/A.
@@ -108,7 +109,6 @@
 - Classic 177.3: CI 6/6, unit 6/6, мобильный итог матча и сохранение титула, обычная награда.
 - Classic 177.2: CI 6/6, unit 3/3, фактическая запись 3D и мобильный просмотр 2D, скрытая информация исключена.
 - Classic 177.1: CI 6/6, unit, реальный мобильный экран, непрерывная музыка и возврат к танцу.
-- Classic 177.0: CI 6/6, 8/8 unit, реальные модели десяти героев и восьми питомцев, пять точных публичных файлов.
 
 ## Блокеры и действия
 

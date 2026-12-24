@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T00:01:49Z",
+  "updatedAt": "2026-12-24T01:33:34Z",
   "release": {
-    "version": "178.3",
-    "label": "Talismans in the 3D lobby · Cloudflare Pages",
-    "commit": "3f1029c555a24e67f643ec84d566890e38639e63"
+    "version": "178.4",
+    "label": "Unified rewards interface · Cloudflare Pages",
+    "commit": "99445aac9d59bc9ba1fda1e432a30b2d0aa6190f"
   },
   "current": {
-    "title": "LONG-TERM PROGRESSION",
-    "stage": "Mastery rewards",
-    "progress": "Talismans appear in the 3D lobby and gallery; next: cosmetic mastery rewards."
+    "title": "LIVING PETS SYSTEM",
+    "stage": "Validated companion models",
+    "progress": "Unified rewards interface released; eight new approved models remain dependencies."
   },
   "estimate": null,
   "tasks": [
@@ -150,7 +150,7 @@
       "title": "LONG-TERM PROGRESSION",
       "group": "After TACTICAL INTELLIGENCE · combat quality and progression",
       "state": "active",
-      "progress": "Mastery, quests, titles and collectible seals shipped; further cosmetics and joint animations remain.",
+      "progress": "Mastery, challenges, titles and collections released; remaining costumes and paired animations require assets.",
       "line": 113
     },
     {
@@ -164,7 +164,7 @@
       "title": "LIVING-PETS-ROSTER",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "active",
-      "progress": "Eight existing models are ready; the eight missing requested models require approval. Do not substitute them.",
+      "progress": "Six of the named 14 and two previously approved companions shipped; eight named models remain.",
       "line": 118
     },
     {
@@ -449,6 +449,7 @@
     }
   ],
   "history": [
+    "Classic 178.4 (#190): talisman counter, reward archive and lobby title.",
     "Classic 178.3 (#189): three visual talisman rarities beside the companion.",
     "Classic 178.2 (#188): actual video of match highlights.",
     "Classic 178.1 (#187): natural Lord and Guardian contact.",
@@ -459,10 +460,10 @@
     "Classic 177.6 (#182): smooth evening and moonlight main menu cycle.",
     "Classic 177.5 (#181): ten elemental combos, hero-companion link, Storm Seal slow.",
     "Classic 177.4 (#180): individual fourth specialization for each of ten heroes.",
-    "Classic 177.3 (#179): weekly challenges and permanent cosmetic titles.",
-    "Classic 177.2 (#178): recorded tactical match-event replays."
+    "Classic 177.3 (#179): weekly challenges and permanent cosmetic titles."
   ],
   "tests": [
+    "Classic 178.4: CI 6/6, local RU/EN, rewards, audio and five result scenarios.",
     "Classic 178.3: CI 6/6, two unit tests and real WebGL lobby/gallery, three rarities, persistence and unequip.",
     "Classic 178.2: four additional full 5v5 matches, normal/signature IDs 3/8, seed 811; no comparator violations.",
     "Classic 178.2: CI 6/6, 5 unit tests, actual WebGL recording and decoding; 60 draw calls in each A/B/B/A window.",
@@ -476,8 +477,7 @@
     "Classic 177.4: CI 6/6, unit 5/5, mobile RU/EN, four control matches with no detected regressions.",
     "Classic 177.3: CI 6/6, unit 6/6, mobile match result and title persistence, normal rewards.",
     "Classic 177.2: CI 6/6, unit 3/3, actual 3D recording and mobile 2D playback, hidden information excluded.",
-    "Classic 177.1: CI 6/6, unit test, actual mobile screen, continuous music and return to dance.",
-    "Classic 177.0: CI 6/6, 8/8 unit, actual ten hero and eight companion models, five exact public files."
+    "Classic 177.1: CI 6/6, unit test, actual mobile screen, continuous music and return to dance."
   ],
   "blockers": [
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
@@ -486,7 +486,7 @@
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "ac53d5c45c9b916f4dbc3f1df23abcd8354d9e0e",
-    "progressBlob": "56295091dc78aaa38ce97ec4551a280c6ccace54"
+    "queueBlob": "1878d0a772cfd2969efc0603b5e63e330fe76631",
+    "progressBlob": "becc0048090a1a4a02f63a91ee70352516aac5f3"
   }
 }
