@@ -75,7 +75,8 @@
   tigritsa:Object.freeze({name:'Тигрица',title:'Снежный прыжок',size:54,cap:1,recharge:28,color:'#d7ecff',tone:315,damage:44,pounce:true}),
   polar:Object.freeze({name:'Умка',title:'Ледяная волна',damage:20,size:108,cap:2,recharge:32,color:'#89deff',tone:630,frost:2}),
   buran:Object.freeze({name:'Буран',title:'Снежная буря',damage:14,size:120,cap:3,recharge:34,color:'#b9e9ff',tone:630,frost:1.25}),
-  oreshek:Object.freeze({name:'Орешек',title:'Дальняя атака',damage:34,size:158,cap:1,recharge:30,color:'#efbd69',tone:730})
+  oreshek:Object.freeze({name:'Орешек',title:'Дальняя атака',damage:34,size:158,cap:1,recharge:30,color:'#efbd69',tone:730}),
+  hohotala:Object.freeze({name:'Хохотала',title:'Ослабляющий смех',size:106,cap:2,recharge:34,color:'#e9b68e',tone:245,weaken:2})
  });
  const profile=id=>Object.hasOwn(profiles,id)?profiles[id]:null;
  function special(id,owner,pet,units,time,visible,lineClear,hidden=()=>false){
@@ -110,6 +111,7 @@
    within(pet,z,kit.size)&&visible(z)&&lineClear(pet,z)).sort((a,b)=>Math.hypot(a.x-pet.x,a.y-pet.y)-Math.hypot(b.x-pet.x,b.y-pet.y)).slice(0,kit.cap);
   if(!targets.length)return null;
   pet.flameReadyAt=time+kit.recharge;
+  if(kit.weaken)pet.laughPoseUntil=time+1.25;
   if(kit.pounce){pet.pounceAt=time+.3;pet.pounceTarget=targets[0];}
   return {profile:kit,targets};
  }
@@ -124,6 +126,7 @@
   if(!(target?.hp>0))return;
   if(kit.stun)target.petStunUntil=Math.max(target.petStunUntil||0,time+kit.stun);
   if(kit.frost)target.petFrostUntil=Math.max(target.petFrostUntil||0,time+kit.frost);
+  if(kit.weaken)target.petWeakenUntil=Math.max(target.petWeakenUntil||0,time+kit.weaken);
  }
  // Existing level-7 support kits need context, not a mandatory enemy target.
  function botSupportIntent(kit,owner,c={}){
@@ -135,6 +138,7 @@
  }
  const lootPace=(owner,pet,time)=>scoutActive(owner,pet)&&owner.petBattleLevel===7&&
   (pet.state==='loot'||pet.state==='follow'&&pet.ownerId===owner.team*5+owner.i)&&pet.coinGoal&&!pet.coinGoal.claimed&&pet.lootRushUntil>time?1.32:1;
- return Object.freeze({pounce,lootPace,botSupportIntent,level,award,slow,speed,guard,scan,sees,flames,flameDamage,profile,special,status});
+ function damageScale(attacker,target,origin,time){return attacker?.kind==='hero'&&origin===attacker&&Number.isFinite(time)&&attacker.petWeakenUntil>time?.88:1;}
+ return Object.freeze({pounce,lootPace,botSupportIntent,level,award,slow,speed,guard,scan,sees,flames,flameDamage,profile,special,status,damageScale});
 });
 

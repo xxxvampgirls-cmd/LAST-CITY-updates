@@ -35,7 +35,8 @@
   tigritsa:['смелая следопытка',1.12,1.16,['stretch','sniff','play-bow','scan','stretch','sit','tail-wag']],
   polosatik:['дотошный',1.18,1.09,['groom','sniff','groom','scan','sit','tail-wag','sleep']],
   buran:['снежный следопыт',1.10,1.0,['sniff','scan','play-bow','stretch','sit','sleep']],
-  oreshek:['шустрый лесной друг',1.31,1.08,['sniff','groom','play-bow','scan','sniff','sit']]
+  oreshek:['шустрый лесной друг',1.31,1.08,['sniff','groom','play-bow','scan','sniff','sit']],
+  hohotala:['гиена',1.00,0.92,['sniff','groom','play-bow','scan','sit','sniff']]
  };
  const duration=pose=>durations[pose]||durations.idle;
  function empty(out){for(const k of channels)out[k]=0;return out;}

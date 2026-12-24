@@ -92,7 +92,7 @@ const server=http.createServer((req,res)=>{
    await actual('smile');
    assert.deepEqual([...new Set(requests)],['cat.glb','panda.glb','polar.glb','smile.glb']);
    if(process.env.PET_GALLERY_SHOTS&&touch)await preview.screenshot({path:process.env.PET_GALLERY_SHOTS+'/pet-gallery-smile-'+width+'.jpg',quality:92});
-   assert.equal(await page.locator('[data-companion]').count(),10);
+   assert.equal(await page.locator('[data-companion]').count(),11);
    await click(page.locator('[data-companion=shustrik]'));
    await actual('shustrik');
    if(touch)await pickerInView('After selecting Shustrik');

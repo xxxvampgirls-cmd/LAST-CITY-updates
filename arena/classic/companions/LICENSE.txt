@@ -38,3 +38,5 @@ Connected canine rig, Blender offline weighting, foot contact and facial morph r
 Earlier source reference: Quaternius Husky CC0 https://poly.pizza/m/wcWiuEqwzq (not the reconstructed mesh).
 
 Oreshek — original LAST CITY character design, original concept image conditioned local MIT TripoSR reconstruction, manually repaired/sculpted symmetry, weights and face. Motion retargeted through Oreshek's independently fitted 38-joint rig from LAST CITY Buran animations derived/adapted from CC0 Mesh2Motion sources above. No external commercial assets or paid service. All original users' project artwork remains their own.
+
+Hohotala: original LAST CITY stylized artwork, locally reconstructed and anatomically rigged; motion derived from Mesh2Motion CC0 1.0 and authored species-adapted v15 motions. 38 joints, 16 motion pilot; no new third-party model.

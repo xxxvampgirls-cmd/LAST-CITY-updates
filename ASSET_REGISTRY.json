@@ -341,6 +341,24 @@
       "license": "Original LAST CITY artwork; adapted motion Mesh2Motion CC0 1.0; see companions/LICENSE.txt",
       "status": "published_verified_classic_1790",
       "release_commit": "4b212e90ebd9a0690577998e5e4faf8bf3e68575"
+    },
+    {
+      "id": "hohotala-v15-pilot-1792",
+      "kind": "character-pet",
+      "path": "arena/classic/companions/hohotala.glb",
+      "ref": "dot/hohotala-v15-pilot-1792",
+      "bytes": 7854096,
+      "sha256": "d8fdfe44566139f071646d74fd3a0058b716d71694413c23884197b3a0258d8f",
+      "blob": "f2df1f9d3d2e20df69a889724b522d4a98c80c0d",
+      "joints": 38,
+      "animations": 16,
+      "lod_triangles": [
+        12526,
+        4258
+      ],
+      "morph_targets": 35,
+      "license": "Original LAST CITY artwork; adapted motion Mesh2Motion CC0 1.0 and own anatomy/pose correction; see companions/LICENSE.txt",
+      "status": "local_3d_and_full_match_verified_pending_ci"
     }
   ]
 }

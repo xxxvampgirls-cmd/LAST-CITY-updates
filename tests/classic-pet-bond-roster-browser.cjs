@@ -17,7 +17,7 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  await page.locator('#result [data-action="leave"]').tap();await page.locator('#lobby .lc-v2-companion').tap();assert.match(await page.locator('.lc-pet-bond').getAttribute('aria-label'),/Пончик/);
  // Explicit UI-only fixture ranks, not played matches.
  await page.evaluate(()=>{for(const species of Object.keys(ClassicPetBond.catalog))for(let i=0;i<21;i++)profile.petBond=ClassicPetBond.award(profile.petBond,{id:'roster-fixture-'+species+'-'+i,hero:1,win:true,eligible:true,species}).state;save();want3D=true;renderHub()});
- const clips={panda:'wave',cat:'call',polar:'shy',smile:'offer',shustrik:'greet',tigritsa:'greet',polosatik:'greet',buran:'victory',oreshek:'greet',fox:'jump'};
+ const clips={panda:'wave',cat:'call',polar:'shy',smile:'offer',shustrik:'greet',tigritsa:'greet',polosatik:'greet',buran:'victory',oreshek:'greet',hohotala:'greet',fox:'jump'};
  const preview=page.locator('[data-pet-preview]');
  for(const [species,clip] of Object.entries(clips)){
   const card=page.locator('[data-companion="'+species+'"]');await card.scrollIntoViewIfNeeded();await card.tap();
@@ -31,5 +31,5 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  await page.screenshot({path:path.join(__dirname,'bond-roster-320.png')});
  await page.reload({waitUntil:'domcontentloaded'});assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(ClassicPetBond.catalog).map(s=>[s,ClassicPetBond.view(ClassicPetBond.normalize(profile.petBond),1,s).emote]))),clips);
  assert.equal(await page.evaluate(()=>profile.pets[1]),2);
- assert.deepEqual(errs,[]);console.log('PASS controlled panda result, qualified companion-only reward, eight distinct actual 3D clips, one gallery scene, selection/save and mobile');
+ assert.deepEqual(errs,[]);console.log('PASS controlled panda result, qualified companion-only reward, eleven distinct actual 3D clips, one gallery scene, selection/save and mobile');
 }finally{await browser.close();await new Promise(r=>server.close(r))}})().catch(e=>{console.error(e);server.close();process.exitCode=1});
