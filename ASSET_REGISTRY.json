@@ -358,7 +358,8 @@
       ],
       "morph_targets": 35,
       "license": "Original LAST CITY artwork; adapted motion Mesh2Motion CC0 1.0 and own anatomy/pose correction; see companions/LICENSE.txt",
-      "status": "local_3d_and_full_match_verified_pending_ci"
+      "status": "published_verified_classic_1792",
+      "release_commit": "3d341555e3fb82b5c8fb98f9c176b8ca0b136331"
     }
   ]
 }

@@ -339,5 +339,11 @@
   "Волчок v3: 70 сочетаний клип/LOD, 12954 поз, основные флаги 5→0, локальные предупреждения 55→24; визуальная приёмка и Babylon ещё предстоят.": "Volchok v3: 70 clip/LOD combinations, 12,954 poses, primary flags 5→0, regional warnings 55→24; visual review and Babylon test pending.",
   "Anatomy Lab — Волчок v4, библиотека движений": "Anatomy Lab — Volchok v4 and motion library",
   "Нос, хвост и передние лапы исправлены в кандидате; локальная лаборатория передана на проверку.": "Nose, tail and forelimbs revised in the candidate; the local lab is delivered for testing.",
-  "Волчок v4: 12954 поз при 120 Гц, 70 основных сочетаний без флагов, 20 локальных предупреждений; библиотека GLB 3/3, реальные Blender импорты.": "Volchok v4: 12,954 poses at 120 Hz, 70 primary combinations without flags, 20 regional warnings; GLB library 3/3 and real Blender imports."
+  "Волчок v4: 12954 поз при 120 Гц, 70 основных сочетаний без флагов, 20 локальных предупреждений; библиотека GLB 3/3, реальные Blender импорты.": "Volchok v4: 12,954 poses at 120 Hz, 70 primary combinations without flags, 20 regional warnings; GLB library 3/3 and real Blender imports.",
+  "Хохотала · Cloudflare Pages": "Hohotala · Cloudflare Pages",
+  "Anatomy Lab — группа питомцев": "Anatomy Lab — pet batch",
+  "Волчок, Пушинка и Персик: проверка движений и подготовка к общему обновлению.": "Volchok, Pushinka and Persik: motion validation and preparation for a grouped update.",
+  "Classic 179.2: Хохотала — 16 движений, проверенный пилот.": "Classic 179.2: Hohotala — 16 motions, verified pilot.",
+  "Хохотала: CI 6/6, 19 unit, 3D, полный матч 5×5; файлы Cloudflare совпали.": "Hohotala: CI 6/6, 19 unit tests, 3D, full 5×5 match; Cloudflare files matched.",
+  "Новые питомцы: требуется проверка движений в игре; аппаратные FPS не измерены.": "New pets: in-game motion verification required; physical-device FPS not measured."
 }

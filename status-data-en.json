@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T14:02:02Z",
+  "updatedAt": "2026-12-24T20:58:50Z",
   "release": {
-    "version": "179.1",
-    "label": "Compact HUD · Cloudflare Pages",
-    "commit": "5169a90b420e0b1eaa9038a885652189dc578728"
+    "version": "179.2",
+    "label": "Hohotala · Cloudflare Pages",
+    "commit": "3d341555e3fb82b5c8fb98f9c176b8ca0b136331"
   },
   "current": {
     "title": "LIVING PETS SYSTEM",
-    "stage": "Anatomy Lab — Volchok v4 and motion library",
-    "progress": "Nose, tail and forelimbs revised in the candidate; the local lab is delivered for testing."
+    "stage": "Anatomy Lab — pet batch",
+    "progress": "Volchok, Pushinka and Persik: motion validation and preparation for a grouped update."
   },
   "estimate": null,
   "tasks": [
@@ -449,6 +449,7 @@
     }
   ],
   "history": [
+    "Classic 179.2: Hohotala — 16 motions, verified pilot.",
     "Classic 179.1 (#198): compact combat HUD with centered icons and quick team commands.",
     "Classic 179.0 (#197): Oreshek is selectable in game; Buran remains the default companion.",
     "Classic 178.9 (#196): real recordings of water, foliage and grass; softer spatial sound in Sakura Garden.",
@@ -459,10 +460,10 @@
     "Classic 178.1 (#187): natural Lord and Guardian contact.",
     "Classic 178.0 (#186): natural night wolf contact, leap and death.",
     "Classic 177.9 (#185): batch audit of eight models and improved paw contact for three companions.",
-    "Classic 177.8 (#184): larger attack, skill arc, dedicated Recall, size and opacity.",
-    "Classic 177.7 (#183): Energy Golem and Ore Beetle remain above ground on death."
+    "Classic 177.8 (#184): larger attack, skill arc, dedicated Recall, size and opacity."
   ],
   "tests": [
+    "Hohotala: CI 6/6, 19 unit tests, 3D, full 5×5 match; Cloudflare files matched.",
     "Volchok v4: 12,954 poses at 120 Hz, 70 primary combinations without flags, 20 regional warnings; GLB library 3/3 and real Blender imports.",
     "Volchok v3: 70 clip/LOD combinations, 12,954 poses, primary flags 5→0, regional warnings 55→24; visual review and Babylon test pending.",
     "Anatomy Lab #199: 70 clip/LOD checks found 4 compression flags in run and wake. Browser runtime not verified.",
@@ -476,10 +477,10 @@
     "Volchok, Hohotala, Rychka, Persik, Saharok: 56 clips, two LODs, actual mobile gallery without errors; combat not yet tested.",
     "Pushinka: 25/25 tests, real 3D player and bot healing, full 21:35 match, 18 heals, no error metrics.",
     "Pushinka: nine clips, 274 grounding samples, 2700 triangles and two materials; gallery tested, combat not yet tested.",
-    "Ten new rigs simultaneously; both bot abilities tested in 3D, without fallback or errors.",
-    "Two candidates: 8/8 tests, two full 5v5 matches, fixed size at all seven levels, real 3D abilities dealing 14/34 damage; not released."
+    "Ten new rigs simultaneously; both bot abilities tested in 3D, without fallback or errors."
   ],
   "blockers": [
+    "New pets: in-game motion verification required; physical-device FPS not measured.",
     "New pets deferred until one anatomy reference model passes visual review.",
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
     "Physical Android/RTX FPS and APK are unverified.",
