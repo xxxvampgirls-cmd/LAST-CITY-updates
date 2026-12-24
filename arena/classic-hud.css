@@ -334,3 +334,40 @@ body.inmatch #stage #tacticPanel [data-tactic=defend] {background:#314d62af}
 body.inmatch #stage #tacticPanel [data-tactic=attack] {background:#633f39af}
 body.inmatch #stage #combatUtility #module[data-cooldown]:not([data-cooldown=""])::before {opacity:.35}
 body.inmatch #stage #combatUtility #module[data-cooldown]:not([data-cooldown=""])::after {content:attr(data-cooldown);position:absolute;font:800 16px/1 system-ui;color:#fff1cb;text-shadow:0 1px 3px #000}
+
+/* Optical alignment: invisible full-size touch targets, smaller centered medals. */
+body.inmatch #stage #combatUtility button,
+body.inmatch #stage #combatUtility #tacticButton,
+body.inmatch #stage #tacticPanel [data-tactic],
+body.inmatch #stage #tacticExtra summary {
+  position:relative;background:transparent!important;border:0!important;
+  --medal-bg:#122a3880;--medal-edge:#ebcc937d;
+}
+body.inmatch #stage #combatUtility button::before,
+body.inmatch #stage #combatUtility #tacticButton::before,
+body.inmatch #stage #tacticPanel [data-tactic]::before,
+body.inmatch #stage #tacticExtra summary::before {
+  position:absolute;inset:0;margin:auto;width:40px;height:40px;box-sizing:border-box;
+  border:1px solid var(--medal-edge);border-radius:50%;
+  background:var(--utility-glyph) center/22px no-repeat,var(--medal-bg);
+  pointer-events:none;
+}
+body.inmatch #stage #tacticPanel [data-tactic]::before,
+body.inmatch #stage #tacticExtra summary::before {width:38px;height:38px;background-size:21px,auto}
+body.inmatch #stage #tacticPanel [data-tactic=rally] {--medal-bg:#254d49af}
+body.inmatch #stage #tacticPanel [data-tactic=retreat] {--medal-bg:#473d51af}
+body.inmatch #stage #tacticPanel [data-tactic=lord] {--medal-bg:#51472daf}
+body.inmatch #stage #tacticPanel [data-tactic=defend] {--medal-bg:#314d62af}
+body.inmatch #stage #tacticPanel [data-tactic=attack] {--medal-bg:#633f39af}
+body.inmatch #stage #combatUtility #targetMode.active,
+body.inmatch #stage #combatUtility #tacticButton[aria-expanded=true] {--medal-edge:#ffdc93;--medal-bg:#304e56b0}
+body.inmatch #stage #combatUtility #home.lc-recall-casting::after,
+body.inmatch #stage #combatUtility #module[data-cooldown]:not([data-cooldown=""])::after {
+  inset:0;margin:auto;display:grid;place-items:center;pointer-events:none;
+}
+body.inmatch #stage .skills button[data-command]::before {inset:12%;background-size:60%,auto}
+body.inmatch #stage .skills button[data-command=hit]::before {inset:5%;background-size:61%,auto}
+body.inmatch #stage .skills button[data-command].recharging::before {background-size:60%,auto}
+body.inmatch #stage #tacticPanel {background:#10233069;border-color:#ceb37b43}
+/* Keep the contextual bridge caption from bleeding through the translucent command fan. */
+body.inmatch #stage:has(#tacticPanel:not([hidden])) #bridgeDirectControl {visibility:hidden;pointer-events:none}

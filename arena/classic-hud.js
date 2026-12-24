@@ -116,8 +116,10 @@
     block: '<path d="M32 5C24 11 16 13 10 13c0 24 3 33 22 46C51 46 54 37 54 13 48 13 40 11 32 5Zm0 8 14 6c0 12-3 21-14 30Z"/>',
     shop: '<path d="M10 26h44l-5 27H15Z" fill="none" stroke-width="5"/><path d="M22 27a10 10 0 0 1 20-8v8M32 34v9" stroke-width="5" fill="none"/>'
   };
+  const glyphCentre={hit:[-2,-1],heavy:[-1.5,1],ult:[-.79,-1.5],pet:[0,0],dash:[-3,0],dodge:[-1.57,1.54],block:[0,0],shop:[0,.62],home:[0,-2],module:[0,0],targetMode:[0,0],tacticButton:[3,.06],rally:[0,-2],retreat:[.5,0],lord:[0,-2],defend:[0,0],attack:[0,-.5],more:[0,0],targetHero:[0,0],targetTower:[0,3.5]};
   function icon(key) {
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#fff1cb" stroke="#fff1cb" stroke-linejoin="round" stroke-linecap="round">' + glyphs[key] + '</svg>';
+    const [cx,cy]=glyphCentre[key]||[0,0];
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + cx + ' ' + cy + ' 64 64" fill="#fff1cb" stroke="#fff1cb" stroke-linejoin="round" stroke-linecap="round">' + glyphs[key] + '</svg>';
     return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
   }
   function hudPreference(id,label,key,options,defaultValue){const wrapper=document.createElement("label"),input=document.createElement("select");wrapper.id=id==="classicHudSize"?"lcHudSize":"lcHudOpacity";input.id=id;for(const [value,title]of options){const option=new Option(title,value);input.add(option)}wrapper.append(document.createTextNode(label),input);toolbar.insertBefore(wrapper,el("resumeMenu"));let saved=defaultValue;try{const v=localStorage.getItem(key);if(options.some(([value])=>value===v))saved=v}catch{}input.value=saved;const apply=()=>{stage.dataset[id==="classicHudSize"?"hudSize":"hudOpacity"]=input.value;try{localStorage.setItem(key,input.value)}catch{}};input.addEventListener("change",apply);apply()}
