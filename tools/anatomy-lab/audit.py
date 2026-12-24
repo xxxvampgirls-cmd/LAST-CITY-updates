@@ -90,6 +90,8 @@ def audit(file,profile,hz=24):
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('glb');p.add_argument('profile');p.add_argument('out');p.add_argument('--hz',type=int,default=24);a=p.parse_args();r=audit(a.glb,json.loads(Path(a.profile).read_text()),a.hz);from stance_audit import audit_stance
  r['stance']=audit_stance(a.glb,r['profile'])
+ from joint_angles import angles
+ r['jointAnatomy']=angles(a.glb,a.hz)
  limits=r['profile'].get('stanceScreenLimits',{'walk':[.12,.35],'trot':[.20,.55],'run':[.25,.70]})
  for row in r['stance']:
   rms,p95=limits[row['clip']];row['flags']=['stanceResidual'] if row['stanceResidualRmsHeightPerSecond']>rms or row['stanceResidualP95HeightPerSecond']>p95 else []

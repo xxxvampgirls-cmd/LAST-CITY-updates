@@ -1,0 +1,6717 @@
+{
+  "schema": "last-city-anatomy-qa-v1",
+  "file": "Volchok-Anatomy-v4-Review.glb",
+  "sha256": "aca15abea10f7a5c512aceb1042d7189ef0c29a1be36f8602f0fd08ec3ac72e8",
+  "profile": {
+    "species": "wolf",
+    "character": "Volchok",
+    "axis": "+Z forward, +Y up",
+    "headBone": "Head",
+    "height": 2.8893669,
+    "noseLevel": 1.85,
+    "noseTestX": 0.05,
+    "muzzle": {
+      "xMax": 0.27,
+      "yMin": 1.55,
+      "yMax": 1.96,
+      "zMin": 0.9
+    },
+    "landmarks": {
+      "backOfSkull": [
+        0,
+        2.02,
+        0.55
+      ],
+      "stop": [
+        0,
+        2.05,
+        1.04
+      ],
+      "nose": [
+        0,
+        1.85,
+        1.254
+      ],
+      "upperJaw": [
+        0,
+        1.75,
+        1.19
+      ],
+      "lowerJaw": [
+        0,
+        1.65,
+        1.12
+      ],
+      "jawHingeL": [
+        0.32,
+        1.72,
+        0.7
+      ],
+      "jawHingeR": [
+        -0.32,
+        1.72,
+        0.7
+      ]
+    },
+    "pawBones": [
+      "ForeToe.L",
+      "ForeToe.R",
+      "HindToe.L",
+      "HindToe.R"
+    ],
+    "pawMasks": {
+      "xMin": 0.13,
+      "yMax": 0.23,
+      "frontZ": 0.16,
+      "backZ": -0.15
+    },
+    "thresholds": {
+      "muzzleHeadWeightMin": 0.995,
+      "muzzleMorphMaxHeightRatio": 0.003,
+      "noseConcavityMaxHeightRatio": 0.001,
+      "noseProjectionMinHeightRatio": 0.09,
+      "poseEdgeCompressionMinP01": 0.65,
+      "poseEdgeStretchMaxP99": 1.5,
+      "groundPenetrationMaxHeightRatio": 0.005
+    },
+    "note": "This is an artist-marked pilot profile, not an anthropometric universal or medical measurement. Reference landmarks need visual review after sculpt before acceptance. Stance limits are pilot engineering screens, not clinical ranges or a proof of game-world contact.",
+    "stanceScreenLimits": {
+      "walk": [
+        0.12,
+        0.35
+      ],
+      "trot": [
+        0.2,
+        0.55
+      ],
+      "run": [
+        0.25,
+        0.7
+      ]
+    }
+  },
+  "bones": 38,
+  "sampleHz": 120,
+  "rest": [
+    {
+      "lod": "LOD0",
+      "vertices": 8729,
+      "triangles": 14250,
+      "muzzleVertices": 486,
+      "weightErrorMax": 1.7881393432617188e-07,
+      "muzzleHeadWeightMin": 1.0,
+      "muzzleMorphMaxHeightRatio": 0.0,
+      "noseCenter": 1.5763075351715088,
+      "noseSideMax": 1.570671796798706,
+      "noseConcavityHeightRatio": 0.0,
+      "noseProjectionHeightRatio": 0.16367205427112042,
+      "flags": []
+    },
+    {
+      "lod": "LOD1",
+      "vertices": 3464,
+      "triangles": 4912,
+      "muzzleVertices": 214,
+      "weightErrorMax": 1.1920928955078125e-07,
+      "muzzleHeadWeightMin": 1.0,
+      "muzzleMorphMaxHeightRatio": 0.0,
+      "noseCenter": 1.576869010925293,
+      "noseSideMax": 1.5713273286819458,
+      "noseConcavityHeightRatio": 0.0,
+      "noseProjectionHeightRatio": 0.15963166544901963,
+      "flags": []
+    }
+  ],
+  "clips": [
+    {
+      "clip": "idle",
+      "lod": "LOD0",
+      "samples": 401,
+      "duration": 3.3333332538604736,
+      "floorHeightRatio": 0.003114847554909282,
+      "edgeStretchP99": 1.143825333686707,
+      "edgeCompressionP01": 0.8039010932686039,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.4333332991600036,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7363509646377391,
+          "p99": 1.1935067457976325,
+          "compressionTime": 1.5999999618530274,
+          "stretchTime": 1.5999999618530274
+        },
+        "hindLegs": {
+          "p01": 0.8894990065334205,
+          "p99": 1.0534276360719053,
+          "compressionTime": 1.5999999618530274,
+          "stretchTime": 1.5999999618530274
+        },
+        "head": {
+          "p01": 0.6960658165604031,
+          "p99": 1.3264340271666237,
+          "compressionTime": 1.4333332991600036,
+          "stretchTime": 1.4333332991600036
+        },
+        "tail": {
+          "p01": 0.8920571607097276,
+          "p99": 1.0509007542744417,
+          "compressionTime": 1.5916666287183763,
+          "stretchTime": 1.2916666358709337
+        },
+        "trunk": {
+          "p01": 0.8019744081195944,
+          "p99": 1.144611151710042,
+          "compressionTime": 1.5666666293144227,
+          "stretchTime": 1.5999999618530274
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0005432888533168934,
+        0.00021781951530873604,
+        0.0005433175379142887,
+        0.0002178376435941969
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "idle",
+      "lod": "LOD1",
+      "samples": 401,
+      "duration": 3.3333332538604736,
+      "floorHeightRatio": 0.0036679373150039062,
+      "edgeStretchP99": 1.1396863650324245,
+      "edgeCompressionP01": 0.8024430923597277,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.4333332991600036,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7962383474207217,
+          "p99": 1.1714915026635182,
+          "compressionTime": 1.5999999618530274,
+          "stretchTime": 1.5999999618530274
+        },
+        "hindLegs": {
+          "p01": 0.8957977779201215,
+          "p99": 1.0609044682386737,
+          "compressionTime": 1.5999999618530274,
+          "stretchTime": 1.5999999618530274
+        },
+        "head": {
+          "p01": 0.694942438751769,
+          "p99": 1.2727199258610953,
+          "compressionTime": 1.4333332991600036,
+          "stretchTime": 1.4333332991600036
+        },
+        "tail": {
+          "p01": 0.8832404329540344,
+          "p99": 1.0576235133700571,
+          "compressionTime": 1.5999999618530274,
+          "stretchTime": 1.1916666382551193
+        },
+        "trunk": {
+          "p01": 0.8082037176524474,
+          "p99": 1.1357771918441,
+          "compressionTime": 1.5999999618530274,
+          "stretchTime": 1.5999999618530274
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0005599338949480062,
+        0.00023598559853272815,
+        0.0005599629521171131,
+        0.00023601471583487864
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "walk",
+      "lod": "LOD0",
+      "samples": 126,
+      "duration": 1.0416666269302368,
+      "floorHeightRatio": 0.0031148662542063803,
+      "edgeStretchP99": 1.1973904186296658,
+      "edgeCompressionP01": 0.7840587234943143,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.2916666555404663,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.5708469751105727,
+          "p99": 1.3802345261000604,
+          "compressionTime": 0.39166665172576903,
+          "stretchTime": 0.39166665172576903
+        },
+        "hindLegs": {
+          "p01": 0.7501394465769149,
+          "p99": 1.094586461614382,
+          "compressionTime": 0.6166666431427001,
+          "stretchTime": 0.5583333120346069
+        },
+        "head": {
+          "p01": 0.9637148019486951,
+          "p99": 1.0606440380232423,
+          "compressionTime": 0.39166665172576903,
+          "stretchTime": 0.25833332347869875
+        },
+        "tail": {
+          "p01": 0.8256302179795464,
+          "p99": 1.076154681289183,
+          "compressionTime": 0.5833333110809326,
+          "stretchTime": 0.39166665172576903
+        },
+        "trunk": {
+          "p01": 0.6091341498428653,
+          "p99": 1.4062518460705764,
+          "compressionTime": 0.2666666564941406,
+          "stretchTime": 0.24999999046325683
+        }
+      },
+      "contactFractions": [
+        0.753968253968254,
+        0.7698412698412699,
+        0.753968253968254,
+        0.7698412698412699
+      ],
+      "pawPhaseVelocity": [
+        0.3099468693283876,
+        0.30913899972371917,
+        0.30739247579055573,
+        0.2902211025354287
+      ],
+      "regionalWarnings": [
+        "frontLegs"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "walk",
+      "lod": "LOD1",
+      "samples": 126,
+      "duration": 1.0416666269302368,
+      "floorHeightRatio": 0.003167781187869534,
+      "edgeStretchP99": 1.2025884902377133,
+      "edgeCompressionP01": 0.771671968129807,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.6499999752044677,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6015682944002584,
+          "p99": 1.3238681556757268,
+          "compressionTime": 0.37499998569488524,
+          "stretchTime": 0.37499998569488524
+        },
+        "hindLegs": {
+          "p01": 0.7561205866225925,
+          "p99": 1.1001529369326204,
+          "compressionTime": 0.6166666431427001,
+          "stretchTime": 0.5583333120346069
+        },
+        "head": {
+          "p01": 0.9775173406393202,
+          "p99": 1.031696833401779,
+          "compressionTime": 0.39166665172576903,
+          "stretchTime": 0.25833332347869875
+        },
+        "tail": {
+          "p01": 0.8167014874281013,
+          "p99": 1.0778966954386386,
+          "compressionTime": 0.6166666431427001,
+          "stretchTime": 0.38333331871032716
+        },
+        "trunk": {
+          "p01": 0.5565390663803139,
+          "p99": 1.4014708169856296,
+          "compressionTime": 0.2666666564941406,
+          "stretchTime": 0.7833333034515381
+        }
+      },
+      "contactFractions": [
+        0.746031746031746,
+        0.7698412698412699,
+        0.753968253968254,
+        0.7698412698412699
+      ],
+      "pawPhaseVelocity": [
+        0.3096781364379954,
+        0.31040897199936485,
+        0.3071039289093201,
+        0.29132203650575894
+      ],
+      "regionalWarnings": [
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "trot",
+      "lod": "LOD0",
+      "samples": 109,
+      "duration": 0.8999999761581421,
+      "floorHeightRatio": 0.0031148435050100424,
+      "edgeStretchP99": 1.2590420990911089,
+      "edgeCompressionP01": 0.7083981049615709,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.2666666596024125,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.5451646970009668,
+          "p99": 1.401368236141263,
+          "compressionTime": 0.7333333139066344,
+          "stretchTime": 0.7333333139066344
+        },
+        "hindLegs": {
+          "p01": 0.743950236018573,
+          "p99": 1.094858879674208,
+          "compressionTime": 0.6999999814563328,
+          "stretchTime": 0.8999999761581421
+        },
+        "head": {
+          "p01": 0.9649357117755339,
+          "p99": 1.0624572666949499,
+          "compressionTime": 0.7333333139066344,
+          "stretchTime": 0.23333332715211091
+        },
+        "tail": {
+          "p01": 0.8104650225116764,
+          "p99": 1.099411000355936,
+          "compressionTime": 0.2666666596024125,
+          "stretchTime": 0.7333333139066344
+        },
+        "trunk": {
+          "p01": 0.571477513541394,
+          "p99": 1.4124847463075971,
+          "compressionTime": 0.2499999933772617,
+          "stretchTime": 0.1749999953640832
+        }
+      },
+      "contactFractions": [
+        0.6513761467889908,
+        0.6513761467889908,
+        0.6422018348623854,
+        0.6513761467889908
+      ],
+      "pawPhaseVelocity": [
+        0.4154087740408569,
+        0.4010873857764917,
+        0.4144128143564687,
+        0.4073614085312171
+      ],
+      "regionalWarnings": [
+        "frontLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "trot",
+      "lod": "LOD1",
+      "samples": 109,
+      "duration": 0.8999999761581421,
+      "floorHeightRatio": 0.0035278881753990866,
+      "edgeStretchP99": 1.252353294091706,
+      "edgeCompressionP01": 0.6975324362331435,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.2583333264898371,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.584266175444871,
+          "p99": 1.3389067414023228,
+          "compressionTime": 0.7333333139066344,
+          "stretchTime": 0.7333333139066344
+        },
+        "hindLegs": {
+          "p01": 0.7491768638887568,
+          "p99": 1.0973669794279983,
+          "compressionTime": 0.6999999814563328,
+          "stretchTime": 0.3749999900658926
+        },
+        "head": {
+          "p01": 0.9794341843580548,
+          "p99": 1.0364098435995375,
+          "compressionTime": 0.7333333139066344,
+          "stretchTime": 0.23333332715211091
+        },
+        "tail": {
+          "p01": 0.8138191814612681,
+          "p99": 1.1078115514520699,
+          "compressionTime": 0.6999999814563328,
+          "stretchTime": 0.7333333139066344
+        },
+        "trunk": {
+          "p01": 0.5033021248163376,
+          "p99": 1.4522633498528965,
+          "compressionTime": 0.1666666622515078,
+          "stretchTime": 0.6499999827808804
+        }
+      },
+      "contactFractions": [
+        0.6422018348623854,
+        0.6513761467889908,
+        0.6422018348623854,
+        0.6513761467889908
+      ],
+      "pawPhaseVelocity": [
+        0.41497293765602294,
+        0.402942813718904,
+        0.4139521246283988,
+        0.4097790709516238
+      ],
+      "regionalWarnings": [
+        "frontLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "run",
+      "lod": "LOD0",
+      "samples": 67,
+      "duration": 0.5416666865348816,
+      "floorHeightRatio": 0.00311484422029079,
+      "edgeStretchP99": 1.2850574637546743,
+      "edgeCompressionP01": 0.6950752943974878,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.1477272781458768,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.5167893937327367,
+          "p99": 1.4115565641340597,
+          "compressionTime": 0.37752526637279626,
+          "stretchTime": 0.4103535504052134
+        },
+        "hindLegs": {
+          "p01": 0.7344271860748001,
+          "p99": 1.1062049855411162,
+          "compressionTime": 0.12310606512156401,
+          "stretchTime": 0.0
+        },
+        "head": {
+          "p01": 0.8768997529729067,
+          "p99": 1.2615622841777783,
+          "compressionTime": 0.18055556217829388,
+          "stretchTime": 0.37752526637279626
+        },
+        "tail": {
+          "p01": 0.7556670781646914,
+          "p99": 1.1485477084346185,
+          "compressionTime": 0.09027778108914694,
+          "stretchTime": 0.13131313612966827
+        },
+        "trunk": {
+          "p01": 0.5390696857224488,
+          "p99": 1.4440307904112588,
+          "compressionTime": 0.1969697041945024,
+          "stretchTime": 0.15593434915398108
+        }
+      },
+      "contactFractions": [
+        0.582089552238806,
+        0.6417910447761194,
+        0.5671641791044776,
+        0.6268656716417911
+      ],
+      "pawPhaseVelocity": [
+        0.6171386710716878,
+        0.6131877395718192,
+        0.6151150469794778,
+        0.5801895712367227
+      ],
+      "regionalWarnings": [
+        "frontLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "run",
+      "lod": "LOD1",
+      "samples": 67,
+      "duration": 0.5416666865348816,
+      "floorHeightRatio": 0.0031148443338444177,
+      "edgeStretchP99": 1.271831978315918,
+      "edgeCompressionP01": 0.6834519155598744,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.15593434915398108,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.5849084303776668,
+          "p99": 1.4428568694143193,
+          "compressionTime": 0.4103535504052134,
+          "stretchTime": 0.40214647939710907
+        },
+        "hindLegs": {
+          "p01": 0.7490973508388944,
+          "p99": 1.1163508259095263,
+          "compressionTime": 0.11489899411345975,
+          "stretchTime": 0.12310606512156401
+        },
+        "head": {
+          "p01": 0.8703117957470125,
+          "p99": 1.1965779075731042,
+          "compressionTime": 0.0738636390729384,
+          "stretchTime": 0.4185606214133176
+        },
+        "tail": {
+          "p01": 0.7137098652864599,
+          "p99": 1.1351983607987084,
+          "compressionTime": 0.05744949705672987,
+          "stretchTime": 0.0984848520972512
+        },
+        "trunk": {
+          "p01": 0.5117922873486376,
+          "p99": 1.4531977912708596,
+          "compressionTime": 0.18876263318639813,
+          "stretchTime": 0.35290405334848346
+        }
+      },
+      "contactFractions": [
+        0.582089552238806,
+        0.6417910447761194,
+        0.5671641791044776,
+        0.6268656716417911
+      ],
+      "pawPhaseVelocity": [
+        0.6162357834881238,
+        0.614690375450619,
+        0.6145198805353537,
+        0.5825186491964994
+      ],
+      "regionalWarnings": [
+        "frontLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "jump",
+      "lod": "LOD0",
+      "samples": 112,
+      "duration": 0.9166666865348816,
+      "floorHeightRatio": 0.003114851367921511,
+      "edgeStretchP99": 1.2066093240931814,
+      "edgeCompressionP01": 0.807096444898325,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.39639640498805695,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.5723883715587578,
+          "p99": 1.309564800184401,
+          "compressionTime": 0.15690691030777254,
+          "stretchTime": 0.15690691030777254
+        },
+        "hindLegs": {
+          "p01": 0.7979240246761743,
+          "p99": 1.1970260513842157,
+          "compressionTime": 0.2972973037410427,
+          "stretchTime": 0.4294294387370617
+        },
+        "head": {
+          "p01": 0.7662498132014443,
+          "p99": 1.1840539211062844,
+          "compressionTime": 0.4211711802998105,
+          "stretchTime": 0.3220720790527962
+        },
+        "tail": {
+          "p01": 0.8341075660118447,
+          "p99": 1.128765451719305,
+          "compressionTime": 0.355105112801801,
+          "stretchTime": 0.5615615737330807
+        },
+        "trunk": {
+          "p01": 0.737754193769042,
+          "p99": 1.310440341823944,
+          "compressionTime": 0.5863363490448342,
+          "stretchTime": 0.4294294387370617
+        }
+      },
+      "contactFractions": [
+        0.5714285714285714,
+        0.5267857142857143,
+        0.5535714285714286,
+        0.5267857142857143
+      ],
+      "pawPhaseVelocity": [
+        0.48432111892404506,
+        0.3839545874957242,
+        0.5313791208182964,
+        0.40317363244708826
+      ],
+      "regionalWarnings": [
+        "frontLegs"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "jump",
+      "lod": "LOD1",
+      "samples": 112,
+      "duration": 0.9166666865348816,
+      "floorHeightRatio": 0.003119274479908397,
+      "edgeStretchP99": 1.1953365411732964,
+      "edgeCompressionP01": 0.7964646479629678,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.4294294387370617,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.645285586119207,
+          "p99": 1.2971426828827148,
+          "compressionTime": 0.15690691030777254,
+          "stretchTime": 0.15690691030777254
+        },
+        "hindLegs": {
+          "p01": 0.8079539118006693,
+          "p99": 1.202749862882894,
+          "compressionTime": 0.2972973037410427,
+          "stretchTime": 0.5863363490448342
+        },
+        "head": {
+          "p01": 0.782856017893053,
+          "p99": 1.1347451123085877,
+          "compressionTime": 0.39639640498805695,
+          "stretchTime": 0.3220720790527962
+        },
+        "tail": {
+          "p01": 0.8337702604131667,
+          "p99": 1.1328984448336037,
+          "compressionTime": 0.38813814655080575,
+          "stretchTime": 0.5285285399840759
+        },
+        "trunk": {
+          "p01": 0.687024490276514,
+          "p99": 1.2828668382356454,
+          "compressionTime": 0.5863363490448342,
+          "stretchTime": 0.4211711802998105
+        }
+      },
+      "contactFractions": [
+        0.5714285714285714,
+        0.5267857142857143,
+        0.5535714285714286,
+        0.5267857142857143
+      ],
+      "pawPhaseVelocity": [
+        0.4830811156803028,
+        0.3823011532174843,
+        0.5304106743101401,
+        0.4015295872824128
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "land",
+      "lod": "LOD0",
+      "samples": 162,
+      "duration": 1.3333333730697632,
+      "floorHeightRatio": 0.0031148553862321636,
+      "edgeStretchP99": 1.1316091097513028,
+      "edgeCompressionP01": 0.8469700822089072,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.3312629498309971,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6109059226680447,
+          "p99": 1.2832134560084945,
+          "compressionTime": 0.3312629498309971,
+          "stretchTime": 0.3312629498309971
+        },
+        "hindLegs": {
+          "p01": 0.8988435852486328,
+          "p99": 1.0498875148742794,
+          "compressionTime": 0.3312629498309971,
+          "stretchTime": 0.3312629498309971
+        },
+        "head": {
+          "p01": 0.7260704832018728,
+          "p99": 1.2778203735868796,
+          "compressionTime": 0.5714285884584699,
+          "stretchTime": 0.5714285884584699
+        },
+        "tail": {
+          "p01": 0.8999847052561195,
+          "p99": 1.0548595440402664,
+          "compressionTime": 0.3312629498309971,
+          "stretchTime": 0.3312629498309971
+        },
+        "trunk": {
+          "p01": 0.8390311360799043,
+          "p99": 1.146660154901597,
+          "compressionTime": 0.3312629498309971,
+          "stretchTime": 0.339544523576772
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.009201586390552803,
+        0.005413140403179113,
+        0.009201586390552803,
+        0.005413139361371826
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "land",
+      "lod": "LOD1",
+      "samples": 162,
+      "duration": 1.3333333730697632,
+      "floorHeightRatio": 0.0031158531199495924,
+      "edgeStretchP99": 1.1364416530282793,
+      "edgeCompressionP01": 0.8294007154760088,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.3312629498309971,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6823065901754249,
+          "p99": 1.2714157872997276,
+          "compressionTime": 0.3312629498309971,
+          "stretchTime": 0.3312629498309971
+        },
+        "hindLegs": {
+          "p01": 0.9045956307383921,
+          "p99": 1.056561141140137,
+          "compressionTime": 0.3312629498309971,
+          "stretchTime": 0.3312629498309971
+        },
+        "head": {
+          "p01": 0.7273498395672227,
+          "p99": 1.2364912362427758,
+          "compressionTime": 0.5714285884584699,
+          "stretchTime": 0.5714285884584699
+        },
+        "tail": {
+          "p01": 0.8925378519685188,
+          "p99": 1.046093171484726,
+          "compressionTime": 0.3312629498309971,
+          "stretchTime": 0.3312629498309971
+        },
+        "trunk": {
+          "p01": 0.8283998783857022,
+          "p99": 1.1359643169688283,
+          "compressionTime": 0.3312629498309971,
+          "stretchTime": 0.3312629498309971
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.009286314874011265,
+        0.0063960955584467915,
+        0.009286315249907874,
+        0.006396094667849022
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "attack",
+      "lod": "LOD0",
+      "samples": 141,
+      "duration": 1.1666666269302368,
+      "floorHeightRatio": 0.0031148445370455333,
+      "edgeStretchP99": 1.2012217444751232,
+      "edgeCompressionP01": 0.781909008772984,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.5249999821186065,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.5729394763336376,
+          "p99": 1.3516098377924242,
+          "compressionTime": 0.5999999795641218,
+          "stretchTime": 0.5999999795641218
+        },
+        "hindLegs": {
+          "p01": 0.8080010251611929,
+          "p99": 1.0850032068729434,
+          "compressionTime": 0.39999998637608114,
+          "stretchTime": 0.39166665332657946
+        },
+        "head": {
+          "p01": 0.7839537751581706,
+          "p99": 1.2186092605403926,
+          "compressionTime": 0.5249999821186065,
+          "stretchTime": 0.5249999821186065
+        },
+        "tail": {
+          "p01": 0.81611826573737,
+          "p99": 1.0742169189214923,
+          "compressionTime": 0.39999998637608114,
+          "stretchTime": 0.23333332538604734
+        },
+        "trunk": {
+          "p01": 0.7694641526913537,
+          "p99": 1.196666346825568,
+          "compressionTime": 0.2999999897820609,
+          "stretchTime": 0.6333333117621285
+        }
+      },
+      "contactFractions": [
+        1.0,
+        0.6099290780141844,
+        1.0,
+        0.6028368794326241
+      ],
+      "pawPhaseVelocity": [
+        0.006523349037323679,
+        0.09703681438515047,
+        0.006661225879156584,
+        0.09628041160381842
+      ],
+      "regionalWarnings": [
+        "frontLegs"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "attack",
+      "lod": "LOD1",
+      "samples": 141,
+      "duration": 1.1666666269302368,
+      "floorHeightRatio": 0.003114871996109928,
+      "edgeStretchP99": 1.1885279803648807,
+      "edgeCompressionP01": 0.7637171937023173,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.5249999821186065,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6463502407764152,
+          "p99": 1.3817868095563532,
+          "compressionTime": 0.6333333117621285,
+          "stretchTime": 0.5999999795641218
+        },
+        "hindLegs": {
+          "p01": 0.817346767454509,
+          "p99": 1.092301063285115,
+          "compressionTime": 0.39999998637608114,
+          "stretchTime": 0.39999998637608114
+        },
+        "head": {
+          "p01": 0.7860957660779366,
+          "p99": 1.1848986375051458,
+          "compressionTime": 0.5249999821186065,
+          "stretchTime": 0.5249999821186065
+        },
+        "tail": {
+          "p01": 0.7984383963060973,
+          "p99": 1.0571865165218055,
+          "compressionTime": 0.39999998637608114,
+          "stretchTime": 0.23333332538604734
+        },
+        "trunk": {
+          "p01": 0.7837178074628945,
+          "p99": 1.1810330485930813,
+          "compressionTime": 0.21666665928704396,
+          "stretchTime": 0.5999999795641218
+        }
+      },
+      "contactFractions": [
+        1.0,
+        0.6028368794326241,
+        1.0,
+        0.5886524822695035
+      ],
+      "pawPhaseVelocity": [
+        0.006381723679719427,
+        0.09799378735257105,
+        0.0065189485641249795,
+        0.09705772864070697
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "death",
+      "lod": "LOD0",
+      "samples": 126,
+      "duration": 1.0416666269302368,
+      "floorHeightRatio": 0.00311485013307154,
+      "edgeStretchP99": 1.242822749577733,
+      "edgeCompressionP01": 0.6917688674519822,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.033333293914795,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.8727826831276109,
+          "p99": 1.1059005421411279,
+          "compressionTime": 0.8749999666213989,
+          "stretchTime": 0.8749999666213989
+        },
+        "hindLegs": {
+          "p01": 0.6958678452307705,
+          "p99": 1.118094707650348,
+          "compressionTime": 1.0416666269302368,
+          "stretchTime": 1.0416666269302368
+        },
+        "head": {
+          "p01": 0.6911974489546614,
+          "p99": 1.3491196430527017,
+          "compressionTime": 0.8166666355133056,
+          "stretchTime": 1.0416666269302368
+        },
+        "tail": {
+          "p01": 0.7315976497152514,
+          "p99": 1.144568104383552,
+          "compressionTime": 1.0416666269302368,
+          "stretchTime": 1.0083332948684691
+        },
+        "trunk": {
+          "p01": 0.5867619434101593,
+          "p99": 1.2889413170935995,
+          "compressionTime": 1.0166666278839112,
+          "stretchTime": 1.0083332948684691
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.043784268792257976,
+        0.035339983163462034,
+        0.04358931476966106,
+        0.034585215879371814
+      ],
+      "regionalWarnings": [
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "death",
+      "lod": "LOD1",
+      "samples": 126,
+      "duration": 1.0416666269302368,
+      "floorHeightRatio": 0.0031148604804450424,
+      "edgeStretchP99": 1.2233480067163998,
+      "edgeCompressionP01": 0.6759189957161049,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.033333293914795,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.8189253751700326,
+          "p99": 1.0854919649167638,
+          "compressionTime": 1.0416666269302368,
+          "stretchTime": 0.8749999666213989
+        },
+        "hindLegs": {
+          "p01": 0.7116457645529277,
+          "p99": 1.1171966588552777,
+          "compressionTime": 1.0416666269302368,
+          "stretchTime": 1.0416666269302368
+        },
+        "head": {
+          "p01": 0.6950496675773762,
+          "p99": 1.2724341804734938,
+          "compressionTime": 0.8833332996368408,
+          "stretchTime": 0.8999999656677246
+        },
+        "tail": {
+          "p01": 0.6841758410029709,
+          "p99": 1.121143356196009,
+          "compressionTime": 1.0416666269302368,
+          "stretchTime": 0.9833332958221436
+        },
+        "trunk": {
+          "p01": 0.5929777597721387,
+          "p99": 1.2603686015592213,
+          "compressionTime": 1.0416666269302368,
+          "stretchTime": 1.0083332948684691
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.043751098390343884,
+        0.03533715846398519,
+        0.04352264774633577,
+        0.03461667820811596
+      ],
+      "regionalWarnings": [
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "sleep",
+      "lod": "LOD0",
+      "samples": 433,
+      "duration": 3.5999999046325684,
+      "floorHeightRatio": 0.004150047831698634,
+      "edgeStretchP99": 1.330552606788638,
+      "edgeCompressionP01": 0.6876288825761998,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.0,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.5568136631217953,
+          "p99": 1.3744856548273954,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "hindLegs": {
+          "p01": 0.7138780155839329,
+          "p99": 1.113696567871463,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "head": {
+          "p01": 0.6677709395321539,
+          "p99": 1.4966909995972908,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "tail": {
+          "p01": 0.7369246530767138,
+          "p99": 1.1820709946996033,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "trunk": {
+          "p01": 0.6677711826242135,
+          "p99": 1.313294718325474,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "regionalWarnings": [
+        "frontLegs"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "sleep",
+      "lod": "LOD1",
+      "samples": 433,
+      "duration": 3.5999999046325684,
+      "floorHeightRatio": 0.0031148787553100686,
+      "edgeStretchP99": 1.3097959581616387,
+      "edgeCompressionP01": 0.6681230606739881,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.0,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.639091888443512,
+          "p99": 1.4120471621901756,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "hindLegs": {
+          "p01": 0.729966831094006,
+          "p99": 1.1175452958449963,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "head": {
+          "p01": 0.675918995716114,
+          "p99": 1.3851709338423666,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "tail": {
+          "p01": 0.6964804083177517,
+          "p99": 1.1310951676091379,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "trunk": {
+          "p01": 0.6095676795515311,
+          "p99": 1.3075432330661168,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "howl",
+      "lod": "LOD0",
+      "samples": 266,
+      "duration": 2.200000047683716,
+      "floorHeightRatio": 0.003114856753543651,
+      "edgeStretchP99": 1.194511706165418,
+      "edgeCompressionP01": 0.7463833727368897,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.9547170018250087,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.9041735320243626,
+          "p99": 1.065577588848803,
+          "compressionTime": 1.2535849328310984,
+          "stretchTime": 1.2535849328310984
+        },
+        "hindLegs": {
+          "p01": 0.7378105145275546,
+          "p99": 1.1086836124153723,
+          "compressionTime": 0.7222641665980502,
+          "stretchTime": 1.419622672278926
+        },
+        "head": {
+          "p01": 0.7469626788729885,
+          "p99": 1.3074746373437098,
+          "compressionTime": 1.0294339845765312,
+          "stretchTime": 0.9547170018250087
+        },
+        "tail": {
+          "p01": 0.7503253900143323,
+          "p99": 1.1255398203227407,
+          "compressionTime": 0.0,
+          "stretchTime": 0.7554717144876156
+        },
+        "trunk": {
+          "p01": 0.7172461494061564,
+          "p99": 1.2510155521602457,
+          "compressionTime": 0.7222641665980502,
+          "stretchTime": 0.29056604403369835
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        2.7587341866297375e-07,
+        0.009904260290696488,
+        3.39497177329137e-07,
+        0.00990433275294075
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "howl",
+      "lod": "LOD1",
+      "samples": 266,
+      "duration": 2.200000047683716,
+      "floorHeightRatio": 0.0032546922349344014,
+      "edgeStretchP99": 1.1806468849621727,
+      "edgeCompressionP01": 0.7479578086831479,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.0211320976041398,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.8817916519799954,
+          "p99": 1.0704739195284878,
+          "compressionTime": 1.220377384941533,
+          "stretchTime": 1.2535849328310984
+        },
+        "hindLegs": {
+          "p01": 0.7457618504734311,
+          "p99": 1.112830822997544,
+          "compressionTime": 0.7222641665980502,
+          "stretchTime": 0.7222641665980502
+        },
+        "head": {
+          "p01": 0.7639007450059534,
+          "p99": 1.2439273273337594,
+          "compressionTime": 1.2784905937482727,
+          "stretchTime": 0.9796226627421829
+        },
+        "tail": {
+          "p01": 0.70412420018579,
+          "p99": 1.0974924912980695,
+          "compressionTime": 0.15773585247543623,
+          "stretchTime": 0.0
+        },
+        "trunk": {
+          "p01": 0.6920845049675572,
+          "p99": 1.227876547626899,
+          "compressionTime": 0.16603773944782763,
+          "stretchTime": 0.2158490612821759
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        2.7574141406694456e-07,
+        0.009852543030231697,
+        3.391873114093e-07,
+        0.009852615852287305
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "greet",
+      "lod": "LOD0",
+      "samples": 176,
+      "duration": 1.4500000476837158,
+      "floorHeightRatio": 0.003269153006321961,
+      "edgeStretchP99": 1.2482834516790242,
+      "edgeCompressionP01": 0.744904978819198,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.6214285918644497,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6210030236196221,
+          "p99": 1.3320383457544762,
+          "compressionTime": 0.7208571665627616,
+          "stretchTime": 0.7291428811209543
+        },
+        "hindLegs": {
+          "p01": 0.8175322262117559,
+          "p99": 1.076775421867728,
+          "compressionTime": 0.7291428811209543,
+          "stretchTime": 0.7291428811209543
+        },
+        "head": {
+          "p01": 0.7013713106260321,
+          "p99": 1.33952659812796,
+          "compressionTime": 0.6214285918644497,
+          "stretchTime": 0.6214285918644497
+        },
+        "tail": {
+          "p01": 0.8269709488004612,
+          "p99": 1.1236034911128818,
+          "compressionTime": 0.7291428811209543,
+          "stretchTime": 0.4805714443751744
+        },
+        "trunk": {
+          "p01": 0.7432867964886858,
+          "p99": 1.2722743865472042,
+          "compressionTime": 0.6877143083299909,
+          "stretchTime": 1.0025714615413122
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.002157720406463151,
+        0.015136798171107968,
+        0.0017538138765031367,
+        0.01630636753866993
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "greet",
+      "lod": "LOD1",
+      "samples": 176,
+      "duration": 1.4500000476837158,
+      "floorHeightRatio": 0.003114843552934954,
+      "edgeStretchP99": 1.2292287033240699,
+      "edgeCompressionP01": 0.7380214727414464,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.6214285918644497,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6932462549282828,
+          "p99": 1.3697019396483003,
+          "compressionTime": 0.7208571665627616,
+          "stretchTime": 0.7291428811209543
+        },
+        "hindLegs": {
+          "p01": 0.8293910185596659,
+          "p99": 1.091399185405202,
+          "compressionTime": 0.7291428811209543,
+          "stretchTime": 0.7291428811209543
+        },
+        "head": {
+          "p01": 0.6963505850556744,
+          "p99": 1.2613163850554723,
+          "compressionTime": 0.6214285918644497,
+          "stretchTime": 0.6214285918644497
+        },
+        "tail": {
+          "p01": 0.807061050738859,
+          "p99": 1.1318749923289388,
+          "compressionTime": 0.7291428811209543,
+          "stretchTime": 0.4557143007005964
+        },
+        "trunk": {
+          "p01": 0.7333777088923744,
+          "p99": 1.2802973711822705,
+          "compressionTime": 0.5302857317243304,
+          "stretchTime": 1.052285748890468
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.002220709604848157,
+        0.015220568067452917,
+        0.0017834408079857329,
+        0.01627420843536581
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "idle_alt",
+      "lod": "LOD0",
+      "samples": 401,
+      "duration": 3.3333332538604736,
+      "floorHeightRatio": 0.0032719179525505615,
+      "edgeStretchP99": 1.2447316140802145,
+      "edgeCompressionP01": 0.7441148790394649,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.4333332991600036,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6193725746728319,
+          "p99": 1.332275981030735,
+          "compressionTime": 1.633333294391632,
+          "stretchTime": 1.6999999594688415
+        },
+        "hindLegs": {
+          "p01": 0.817684927419254,
+          "p99": 1.0766488716532303,
+          "compressionTime": 1.6999999594688415,
+          "stretchTime": 1.6999999594688415
+        },
+        "head": {
+          "p01": 0.6960658165603999,
+          "p99": 1.3264340271666293,
+          "compressionTime": 1.4333332991600036,
+          "stretchTime": 1.4333332991600036
+        },
+        "tail": {
+          "p01": 0.8272490911761478,
+          "p99": 1.1124982321680443,
+          "compressionTime": 1.6999999594688415,
+          "stretchTime": 0.6833333170413971
+        },
+        "trunk": {
+          "p01": 0.743981197800535,
+          "p99": 1.2718249175548557,
+          "compressionTime": 1.633333294391632,
+          "stretchTime": 2.9999999284744265
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0010661794411924012,
+        0.006613017282758313,
+        0.0008803027716610108,
+        0.007129996336142721
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "idle_alt",
+      "lod": "LOD1",
+      "samples": 401,
+      "duration": 3.3333332538604736,
+      "floorHeightRatio": 0.0031148470450082515,
+      "edgeStretchP99": 1.2278749822219241,
+      "edgeCompressionP01": 0.74092336587697,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.4333332991600036,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6918178762261692,
+          "p99": 1.369953724748936,
+          "compressionTime": 1.633333294391632,
+          "stretchTime": 1.6999999594688415
+        },
+        "hindLegs": {
+          "p01": 0.8294663104843509,
+          "p99": 1.0913581407521415,
+          "compressionTime": 1.6999999594688415,
+          "stretchTime": 1.6999999594688415
+        },
+        "head": {
+          "p01": 0.6949424387517729,
+          "p99": 1.2727199258610957,
+          "compressionTime": 1.4333332991600036,
+          "stretchTime": 1.4333332991600036
+        },
+        "tail": {
+          "p01": 0.8071049180528853,
+          "p99": 1.1124423067992952,
+          "compressionTime": 1.6999999594688415,
+          "stretchTime": 2.4666666078567507
+        },
+        "trunk": {
+          "p01": 0.7328708268761599,
+          "p99": 1.27420859738933,
+          "compressionTime": 1.983333286046982,
+          "stretchTime": 2.1999999475479126
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0010916086939656677,
+        0.006649551473314681,
+        0.0008919388485586614,
+        0.007116245827146716
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "sniff",
+      "lod": "LOD0",
+      "samples": 481,
+      "duration": 4.0,
+      "floorHeightRatio": 0.0031148462682423043,
+      "edgeStretchP99": 1.1896348083260357,
+      "edgeCompressionP01": 0.7796861296578342,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.7166666666666666,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7361521960278004,
+          "p99": 1.1937214884915643,
+          "compressionTime": 1.9,
+          "stretchTime": 1.9
+        },
+        "hindLegs": {
+          "p01": 0.8894529395073535,
+          "p99": 1.0534495272946458,
+          "compressionTime": 1.9,
+          "stretchTime": 1.9
+        },
+        "head": {
+          "p01": 0.6719434734485041,
+          "p99": 1.326490750793843,
+          "compressionTime": 1.7166666666666666,
+          "stretchTime": 1.7166666666666666
+        },
+        "tail": {
+          "p01": 0.8926364541110273,
+          "p99": 1.0394156783755473,
+          "compressionTime": 1.9,
+          "stretchTime": 1.9
+        },
+        "trunk": {
+          "p01": 0.796252523433711,
+          "p99": 1.201844862760128,
+          "compressionTime": 2.0,
+          "stretchTime": 1.9833333333333334
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.00045360311445990316,
+        0.0001816502327330182,
+        0.0004536275462798321,
+        0.0001816774757840952
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "sniff",
+      "lod": "LOD1",
+      "samples": 481,
+      "duration": 4.0,
+      "floorHeightRatio": 0.0036672136523797044,
+      "edgeStretchP99": 1.1705091260422038,
+      "edgeCompressionP01": 0.7859906860197725,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.7166666666666666,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7960726422107035,
+          "p99": 1.1716039180204543,
+          "compressionTime": 1.9,
+          "stretchTime": 1.9
+        },
+        "hindLegs": {
+          "p01": 0.8957543509894654,
+          "p99": 1.0609234179573224,
+          "compressionTime": 1.9,
+          "stretchTime": 1.9
+        },
+        "head": {
+          "p01": 0.6859229575468476,
+          "p99": 1.2628897521438112,
+          "compressionTime": 1.7166666666666666,
+          "stretchTime": 1.7166666666666666
+        },
+        "tail": {
+          "p01": 0.8831943233044521,
+          "p99": 1.034401864064166,
+          "compressionTime": 1.9,
+          "stretchTime": 1.9
+        },
+        "trunk": {
+          "p01": 0.8024506541782622,
+          "p99": 1.1987687680759003,
+          "compressionTime": 1.9,
+          "stretchTime": 2.0
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0004674451209410335,
+        0.00019670345509226815,
+        0.00046746962562599776,
+        0.00019673050858096187
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "eat",
+      "lod": "LOD0",
+      "samples": 322,
+      "duration": 2.6666667461395264,
+      "floorHeightRatio": 0.0031148480581440425,
+      "edgeStretchP99": 1.178950017415827,
+      "edgeCompressionP01": 0.7939398389970846,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.1464174796487683,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7363748055415246,
+          "p99": 1.1934893897498358,
+          "compressionTime": 1.279335448303698,
+          "stretchTime": 1.279335448303698
+        },
+        "hindLegs": {
+          "p01": 0.8895127424556474,
+          "p99": 1.053421138107709,
+          "compressionTime": 1.279335448303698,
+          "stretchTime": 1.279335448303698
+        },
+        "head": {
+          "p01": 0.7023012436633974,
+          "p99": 1.3130490630944656,
+          "compressionTime": 1.1464174796487683,
+          "stretchTime": 1.1464174796487683
+        },
+        "tail": {
+          "p01": 0.8926935854240371,
+          "p99": 1.0394073079839492,
+          "compressionTime": 1.279335448303698,
+          "stretchTime": 1.279335448303698
+        },
+        "trunk": {
+          "p01": 0.7993526831863483,
+          "p99": 1.1814720423962077,
+          "compressionTime": 1.2876428213446311,
+          "stretchTime": 1.4288681630404938
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0006750374241690276,
+        0.0002698693043378821,
+        0.0006750725421998253,
+        0.00026990969876365087
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "eat",
+      "lod": "LOD1",
+      "samples": 322,
+      "duration": 2.6666667461395264,
+      "floorHeightRatio": 0.0036693892836071255,
+      "edgeStretchP99": 1.156854114532705,
+      "edgeCompressionP01": 0.7968483695252282,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.1464174796487683,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7962587530043985,
+          "p99": 1.1714777737589528,
+          "compressionTime": 1.279335448303698,
+          "stretchTime": 1.279335448303698
+        },
+        "hindLegs": {
+          "p01": 0.8958106698883891,
+          "p99": 1.0608988460942432,
+          "compressionTime": 1.279335448303698,
+          "stretchTime": 1.279335448303698
+        },
+        "head": {
+          "p01": 0.6973094216064348,
+          "p99": 1.2597616020977993,
+          "compressionTime": 1.1464174796487683,
+          "stretchTime": 1.1464174796487683
+        },
+        "tail": {
+          "p01": 0.8832540835748086,
+          "p99": 1.034293980989965,
+          "compressionTime": 1.279335448303698,
+          "stretchTime": 1.279335448303698
+        },
+        "trunk": {
+          "p01": 0.8082143969524402,
+          "p99": 1.1653482944398517,
+          "compressionTime": 1.2544133291808988,
+          "stretchTime": 1.4787124012860926
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0006956932919561389,
+        0.0002928752396052535,
+        0.000695728836330211,
+        0.00029291371198229534
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "look",
+      "lod": "LOD0",
+      "samples": 301,
+      "duration": 2.5,
+      "floorHeightRatio": 0.0032719179525505615,
+      "edgeStretchP99": 1.2447314912832954,
+      "edgeCompressionP01": 0.74415749597961,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.075,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6193829731448601,
+          "p99": 1.332264974287829,
+          "compressionTime": 1.2333333333333334,
+          "stretchTime": 1.2666666666666666
+        },
+        "hindLegs": {
+          "p01": 0.8176893252109724,
+          "p99": 1.0766419990599927,
+          "compressionTime": 1.2666666666666666,
+          "stretchTime": 1.2666666666666666
+        },
+        "head": {
+          "p01": 0.6960658165604025,
+          "p99": 1.3264340271666248,
+          "compressionTime": 1.075,
+          "stretchTime": 1.075
+        },
+        "tail": {
+          "p01": 0.8271843512683383,
+          "p99": 1.1106265532998127,
+          "compressionTime": 1.2666666666666666,
+          "stretchTime": 1.9083333333333332
+        },
+        "trunk": {
+          "p01": 0.7439859789564879,
+          "p99": 1.2710440246424153,
+          "compressionTime": 1.2333333333333334,
+          "stretchTime": 1.1583333333333332
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0013964119760061361,
+        0.008811602399744644,
+        0.0011549240885106783,
+        0.009495560398156085
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "look",
+      "lod": "LOD1",
+      "samples": 301,
+      "duration": 2.5,
+      "floorHeightRatio": 0.0031148469554425884,
+      "edgeStretchP99": 1.227626969957394,
+      "edgeCompressionP01": 0.7409168961858359,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.075,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6918265613999542,
+          "p99": 1.3699355312350698,
+          "compressionTime": 1.2333333333333334,
+          "stretchTime": 1.2666666666666666
+        },
+        "hindLegs": {
+          "p01": 0.8294734264711245,
+          "p99": 1.0913562518479138,
+          "compressionTime": 1.2666666666666666,
+          "stretchTime": 1.2666666666666666
+        },
+        "head": {
+          "p01": 0.6949429334832136,
+          "p99": 1.2727199258610964,
+          "compressionTime": 1.075,
+          "stretchTime": 1.075
+        },
+        "tail": {
+          "p01": 0.8071131504753924,
+          "p99": 1.1036774305869355,
+          "compressionTime": 1.2666666666666666,
+          "stretchTime": 0.8833333333333333
+        },
+        "trunk": {
+          "p01": 0.7328476504480257,
+          "p99": 1.2779787593214555,
+          "compressionTime": 1.4916666666666667,
+          "stretchTime": 1.2
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0014307934145097237,
+        0.00886023152437725,
+        0.001170558516608238,
+        0.009477255466023788
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "bark",
+      "lod": "LOD0",
+      "samples": 85,
+      "duration": 0.699999988079071,
+      "floorHeightRatio": 0.003114844402772458,
+      "edgeStretchP99": 1.095518679341727,
+      "edgeCompressionP01": 0.8792991897076917,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.38333332680520554,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.77938509350471,
+          "p99": 1.1635750164705885,
+          "compressionTime": 0.699999988079071,
+          "stretchTime": 0.699999988079071
+        },
+        "hindLegs": {
+          "p01": 0.9103399440919058,
+          "p99": 1.0456987289783806,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "head": {
+          "p01": 0.89490920238305,
+          "p99": 1.0971113824796297,
+          "compressionTime": 0.38333332680520554,
+          "stretchTime": 0.38333332680520554
+        },
+        "tail": {
+          "p01": 0.9133381684038462,
+          "p99": 1.0380259516290813,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "trunk": {
+          "p01": 0.831432340079617,
+          "p99": 1.120708794959568,
+          "compressionTime": 0.699999988079071,
+          "stretchTime": 0.4083333263794581
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.003765681647876005,
+        0.0025015495139035734,
+        0.0037659173928300794,
+        0.0025015531460897715
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "bark",
+      "lod": "LOD1",
+      "samples": 85,
+      "duration": 0.699999988079071,
+      "floorHeightRatio": 0.0037366007079160353,
+      "edgeStretchP99": 1.0839606556097272,
+      "edgeCompressionP01": 0.8768492771241022,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.38333332680520554,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.8324210360502503,
+          "p99": 1.146199557163905,
+          "compressionTime": 0.699999988079071,
+          "stretchTime": 0.0
+        },
+        "hindLegs": {
+          "p01": 0.9163575989901461,
+          "p99": 1.051083411238722,
+          "compressionTime": 0.699999988079071,
+          "stretchTime": 0.0
+        },
+        "head": {
+          "p01": 0.8938229704096832,
+          "p99": 1.084308007422458,
+          "compressionTime": 0.38333332680520554,
+          "stretchTime": 0.38333332680520554
+        },
+        "tail": {
+          "p01": 0.9046578179480698,
+          "p99": 1.0379860966122119,
+          "compressionTime": 0.699999988079071,
+          "stretchTime": 0.5333333242507208
+        },
+        "trunk": {
+          "p01": 0.8393785532743862,
+          "p99": 1.1115638230998466,
+          "compressionTime": 0.29999999489103046,
+          "stretchTime": 0.43333332595371066
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0037620741199103146,
+        0.0026758938494702627,
+        0.0037623117295453815,
+        0.0026759994694000163
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "curious",
+      "lod": "LOD0",
+      "samples": 217,
+      "duration": 1.7999999523162842,
+      "floorHeightRatio": 0.0032719179525505615,
+      "edgeStretchP99": 1.2713806864537165,
+      "edgeCompressionP01": 0.7346821841851019,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.7749999794695113,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6193902347049033,
+          "p99": 1.3322429992343277,
+          "compressionTime": 0.8666666437078405,
+          "stretchTime": 0.8999999761581421
+        },
+        "hindLegs": {
+          "p01": 0.8176982107506078,
+          "p99": 1.0766300221327483,
+          "compressionTime": 0.8999999761581421,
+          "stretchTime": 0.9333333086084437
+        },
+        "head": {
+          "p01": 0.6639774651759912,
+          "p99": 1.4083929600798542,
+          "compressionTime": 0.7749999794695113,
+          "stretchTime": 0.7749999794695113
+        },
+        "tail": {
+          "p01": 0.8274354762276367,
+          "p99": 1.1239903255838688,
+          "compressionTime": 0.9333333086084437,
+          "stretchTime": 0.5999999841054281
+        },
+        "trunk": {
+          "p01": 0.7418957657254638,
+          "p99": 1.2720289036117758,
+          "compressionTime": 0.8666666437078405,
+          "stretchTime": 1.2916666324491854
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0019095705426927557,
+        0.012233819071492284,
+        0.001569486469188681,
+        0.013185776918215885
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "curious",
+      "lod": "LOD1",
+      "samples": 217,
+      "duration": 1.7999999523162842,
+      "floorHeightRatio": 0.003114845714317934,
+      "edgeStretchP99": 1.252778372934944,
+      "edgeCompressionP01": 0.7288538548335423,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.7749999794695113,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6918437942642188,
+          "p99": 1.3699172695799866,
+          "compressionTime": 0.8999999761581421,
+          "stretchTime": 0.9333333086084437
+        },
+        "hindLegs": {
+          "p01": 0.8294877924259005,
+          "p99": 1.0913524312717895,
+          "compressionTime": 0.8999999761581421,
+          "stretchTime": 0.8999999761581421
+        },
+        "head": {
+          "p01": 0.6768628851250266,
+          "p99": 1.3184431315608665,
+          "compressionTime": 0.7749999794695113,
+          "stretchTime": 0.7749999794695113
+        },
+        "tail": {
+          "p01": 0.8071297690454726,
+          "p99": 1.1327854261676928,
+          "compressionTime": 0.8999999761581421,
+          "stretchTime": 0.5666666516551265
+        },
+        "trunk": {
+          "p01": 0.7329030559178571,
+          "p99": 1.2803926474489735,
+          "compressionTime": 1.06666663840965,
+          "stretchTime": 1.366666630462364
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0019578406794687176,
+        0.012301366461520316,
+        0.0015917625313878068,
+        0.013160320869229023
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "surprise",
+      "lod": "LOD0",
+      "samples": 109,
+      "duration": 0.8999999761581421,
+      "floorHeightRatio": 0.003114848773343642,
+      "edgeStretchP99": 1.1586320304148776,
+      "edgeCompressionP01": 0.8420024651751363,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.43333332185392026,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7363748273591402,
+          "p99": 1.1934893796186041,
+          "compressionTime": 0.43333332185392026,
+          "stretchTime": 0.43333332185392026
+        },
+        "hindLegs": {
+          "p01": 0.8895127384606307,
+          "p99": 1.0534211565430704,
+          "compressionTime": 0.43333332185392026,
+          "stretchTime": 0.43333332185392026
+        },
+        "head": {
+          "p01": 0.924075335387094,
+          "p99": 1.282169081370149,
+          "compressionTime": 0.46666665430422183,
+          "stretchTime": 0.46666665430422183
+        },
+        "tail": {
+          "p01": 0.8926936032174569,
+          "p99": 1.0394073070936671,
+          "compressionTime": 0.43333332185392026,
+          "stretchTime": 0.43333332185392026
+        },
+        "trunk": {
+          "p01": 0.7995732103469,
+          "p99": 1.1557754121676092,
+          "compressionTime": 0.43333332185392026,
+          "stretchTime": 0.43333332185392026
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0020030723022795263,
+        0.0008018253309214192,
+        0.0020031339567578264,
+        0.0008019619817364573
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "surprise",
+      "lod": "LOD1",
+      "samples": 109,
+      "duration": 0.8999999761581421,
+      "floorHeightRatio": 0.0036679850152994973,
+      "edgeStretchP99": 1.1331229710171087,
+      "edgeCompressionP01": 0.8400373162831019,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.43333332185392026,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7962587592679542,
+          "p99": 1.1714777492381723,
+          "compressionTime": 0.43333332185392026,
+          "stretchTime": 0.43333332185392026
+        },
+        "hindLegs": {
+          "p01": 0.8958106544383247,
+          "p99": 1.0608988490518751,
+          "compressionTime": 0.43333332185392026,
+          "stretchTime": 0.43333332185392026
+        },
+        "head": {
+          "p01": 0.9428915509235956,
+          "p99": 1.2434036965770368,
+          "compressionTime": 0.43333332185392026,
+          "stretchTime": 0.46666665430422183
+        },
+        "tail": {
+          "p01": 0.8832540999902037,
+          "p99": 1.0342939896512642,
+          "compressionTime": 0.43333332185392026,
+          "stretchTime": 0.43333332185392026
+        },
+        "trunk": {
+          "p01": 0.8082183206983122,
+          "p99": 1.143598553096115,
+          "compressionTime": 0.43333332185392026,
+          "stretchTime": 0.43333332185392026
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.002064460502772798,
+        0.0008687879775865564,
+        0.002064523095264406,
+        0.0008689109598504031
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "sad",
+      "lod": "LOD0",
+      "samples": 241,
+      "duration": 2.0,
+      "floorHeightRatio": 0.003114849277815073,
+      "edgeStretchP99": 1.201042908480632,
+      "edgeCompressionP01": 0.7807278183133042,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.8583333333333333,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7364046256874545,
+          "p99": 1.1934676952981564,
+          "compressionTime": 0.9666666666666667,
+          "stretchTime": 0.9666666666666667
+        },
+        "hindLegs": {
+          "p01": 0.8895298958428817,
+          "p99": 1.0534130523908787,
+          "compressionTime": 0.9666666666666667,
+          "stretchTime": 0.9666666666666667
+        },
+        "head": {
+          "p01": 0.6596666212089326,
+          "p99": 1.3377870477236589,
+          "compressionTime": 0.8583333333333333,
+          "stretchTime": 0.8583333333333333
+        },
+        "tail": {
+          "p01": 0.891964439461657,
+          "p99": 1.0653940776728013,
+          "compressionTime": 0.9666666666666667,
+          "stretchTime": 1.0
+        },
+        "trunk": {
+          "p01": 0.7994317888443936,
+          "p99": 1.1621865159376434,
+          "compressionTime": 0.9666666666666667,
+          "stretchTime": 0.9666666666666667
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0009009393515803389,
+        0.0003607808739334278,
+        0.0009009660801887055,
+        0.00036082310804107893
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "sad",
+      "lod": "LOD1",
+      "samples": 241,
+      "duration": 2.0,
+      "floorHeightRatio": 0.0036680549511864174,
+      "edgeStretchP99": 1.1759102617885306,
+      "edgeCompressionP01": 0.7856349985696299,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.8583333333333333,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7962842601043798,
+          "p99": 1.1714605917232983,
+          "compressionTime": 0.9666666666666667,
+          "stretchTime": 0.9666666666666667
+        },
+        "hindLegs": {
+          "p01": 0.8958267438476016,
+          "p99": 1.0608918291526424,
+          "compressionTime": 0.9666666666666667,
+          "stretchTime": 0.9666666666666667
+        },
+        "head": {
+          "p01": 0.6862507504534525,
+          "p99": 1.2829723505763964,
+          "compressionTime": 0.8583333333333333,
+          "stretchTime": 0.8583333333333333
+        },
+        "tail": {
+          "p01": 0.8832711688021745,
+          "p99": 1.0498076301155932,
+          "compressionTime": 0.9666666666666667,
+          "stretchTime": 1.0
+        },
+        "trunk": {
+          "p01": 0.8081876683786489,
+          "p99": 1.1517480347912545,
+          "compressionTime": 0.9666666666666667,
+          "stretchTime": 0.9666666666666667
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0009285502066859917,
+        0.0003909047328878946,
+        0.0009285771441711124,
+        0.0003909436321611665
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "fear",
+      "lod": "LOD0",
+      "samples": 139,
+      "duration": 1.149999976158142,
+      "floorHeightRatio": 0.0031148472314410434,
+      "edgeStretchP99": 1.277739155783094,
+      "edgeCompressionP01": 0.7082827401627553,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.6916666523269985,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6377594202900453,
+          "p99": 1.2614019042949445,
+          "compressionTime": 0.7166666518086973,
+          "stretchTime": 0.6833333191664324
+        },
+        "hindLegs": {
+          "p01": 0.6173188068162508,
+          "p99": 1.2947888176751123,
+          "compressionTime": 0.6916666523269985,
+          "stretchTime": 0.6916666523269985
+        },
+        "head": {
+          "p01": 0.7511757294896615,
+          "p99": 1.139181807303741,
+          "compressionTime": 0.5916666544002036,
+          "stretchTime": 0.5583333217579386
+        },
+        "tail": {
+          "p01": 0.789991181664716,
+          "p99": 1.0661866228450894,
+          "compressionTime": 0.6916666523269985,
+          "stretchTime": 0.4749999901522761
+        },
+        "trunk": {
+          "p01": 0.6837202924253794,
+          "p99": 1.4398512203890215,
+          "compressionTime": 0.6916666523269985,
+          "stretchTime": 0.6916666523269985
+        }
+      },
+      "contactFractions": [
+        0.7985611510791367,
+        1.0,
+        0.762589928057554,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.4302593573471322,
+        0.07003971873562181,
+        0.6091762953437989,
+        0.08842720176530854
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "fear",
+      "lod": "LOD1",
+      "samples": 139,
+      "duration": 1.149999976158142,
+      "floorHeightRatio": 0.0031353630013825043,
+      "edgeStretchP99": 1.258725499874283,
+      "edgeCompressionP01": 0.7308516604565464,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.6916666523269985,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7025515156883511,
+          "p99": 1.2443398783194624,
+          "compressionTime": 0.6916666523269985,
+          "stretchTime": 0.7249999849692635
+        },
+        "hindLegs": {
+          "p01": 0.6095198762418842,
+          "p99": 1.2670195856578288,
+          "compressionTime": 0.6916666523269985,
+          "stretchTime": 0.6916666523269985
+        },
+        "head": {
+          "p01": 0.7800042239708792,
+          "p99": 1.157177394080258,
+          "compressionTime": 0.5916666544002036,
+          "stretchTime": 0.5583333217579386
+        },
+        "tail": {
+          "p01": 0.7795864077944494,
+          "p99": 1.0570188052122806,
+          "compressionTime": 0.3333333264226499,
+          "stretchTime": 0.6916666523269985
+        },
+        "trunk": {
+          "p01": 0.7004095116023271,
+          "p99": 1.4358136551735323,
+          "compressionTime": 0.5916666544002036,
+          "stretchTime": 0.6916666523269985
+        }
+      },
+      "contactFractions": [
+        0.7985611510791367,
+        1.0,
+        0.762589928057554,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.4306540661831009,
+        0.07010629203668474,
+        0.6095806671101578,
+        0.08876493938386475
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "laugh",
+      "lod": "LOD0",
+      "samples": 187,
+      "duration": 1.5499999523162842,
+      "floorHeightRatio": 0.0031148475827617395,
+      "edgeStretchP99": 1.1089605110153533,
+      "edgeCompressionP01": 0.8603193540582382,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.6333333138496645,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.736461193150372,
+          "p99": 1.193426472425647,
+          "compressionTime": 0.7249999776963264,
+          "stretchTime": 0.7249999776963264
+        },
+        "hindLegs": {
+          "p01": 0.8895624806769562,
+          "p99": 1.0533976303838413,
+          "compressionTime": 0.7249999776963264,
+          "stretchTime": 0.7249999776963264
+        },
+        "head": {
+          "p01": 0.9136973446291199,
+          "p99": 1.1145021791602663,
+          "compressionTime": 0.8916666392357119,
+          "stretchTime": 0.9249999715435889
+        },
+        "tail": {
+          "p01": 0.8919922712171006,
+          "p99": 1.0438255482646706,
+          "compressionTime": 0.7249999776963264,
+          "stretchTime": 0.7499999769272343
+        },
+        "trunk": {
+          "p01": 0.802022456371859,
+          "p99": 1.1445640120626148,
+          "compressionTime": 0.7249999776963264,
+          "stretchTime": 0.7583333100042036
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0011626662370475163,
+        0.0004655039983537695,
+        0.0011627026770054288,
+        0.00046558791962269516
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "laugh",
+      "lod": "LOD1",
+      "samples": 187,
+      "duration": 1.5499999523162842,
+      "floorHeightRatio": 0.0036685591677627265,
+      "edgeStretchP99": 1.0961223630898502,
+      "edgeCompressionP01": 0.8525867185677602,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.6249999807726953,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7963326803181887,
+          "p99": 1.171428031936105,
+          "compressionTime": 0.7249999776963264,
+          "stretchTime": 0.7249999776963264
+        },
+        "hindLegs": {
+          "p01": 0.8958573058395171,
+          "p99": 1.0608784921578926,
+          "compressionTime": 0.7249999776963264,
+          "stretchTime": 0.7249999776963264
+        },
+        "head": {
+          "p01": 0.9152067278359939,
+          "p99": 1.0957182302120634,
+          "compressionTime": 0.7749999761581421,
+          "stretchTime": 0.9249999715435889
+        },
+        "tail": {
+          "p01": 0.8762483861697439,
+          "p99": 1.041127606024232,
+          "compressionTime": 0.7499999769272343,
+          "stretchTime": 0.7333333107732958
+        },
+        "trunk": {
+          "p01": 0.8082646901175327,
+          "p99": 1.135723482946477,
+          "compressionTime": 0.7249999776963264,
+          "stretchTime": 0.7249999776963264
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0011982565973797069,
+        0.000504693373896962,
+        0.0011982933379008937,
+        0.0005047710752116417
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "play_bow",
+      "lod": "LOD0",
+      "samples": 253,
+      "duration": 2.0999999046325684,
+      "floorHeightRatio": 0.003114846892827226,
+      "edgeStretchP99": 1.2840930597593672,
+      "edgeCompressionP01": 0.7788743353833406,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.9083332920831347,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.542834492532592,
+          "p99": 1.3771217825744884,
+          "compressionTime": 2.0999999046325684,
+          "stretchTime": 1.6999999227977933
+        },
+        "hindLegs": {
+          "p01": 0.9097617422823058,
+          "p99": 1.0461393372799934,
+          "compressionTime": 0.09999999545869373,
+          "stretchTime": 0.09999999545869373
+        },
+        "head": {
+          "p01": 0.6998969053505717,
+          "p99": 1.3775309943821332,
+          "compressionTime": 0.8999999591282436,
+          "stretchTime": 0.9083332920831347
+        },
+        "tail": {
+          "p01": 0.911705137060723,
+          "p99": 1.0949111140922085,
+          "compressionTime": 0.09999999545869373,
+          "stretchTime": 1.1999999455043246
+        },
+        "trunk": {
+          "p01": 0.7462216916415739,
+          "p99": 1.4136628393855033,
+          "compressionTime": 1.266666609143454,
+          "stretchTime": 1.208333278459216
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.9565217391304348
+      ],
+      "pawPhaseVelocity": [
+        0.01570045209523265,
+        0.1062814461707258,
+        0.015700518323867287,
+        0.11485903308761278
+      ],
+      "regionalWarnings": [
+        "frontLegs"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "play_bow",
+      "lod": "LOD1",
+      "samples": 253,
+      "duration": 2.0999999046325684,
+      "floorHeightRatio": 0.003114842873950272,
+      "edgeStretchP99": 1.246239668544707,
+      "edgeCompressionP01": 0.7691894419622298,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.8999999591282436,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6304437284896014,
+          "p99": 1.4297185273641633,
+          "compressionTime": 2.0999999046325684,
+          "stretchTime": 1.1999999455043246
+        },
+        "hindLegs": {
+          "p01": 0.915525053438576,
+          "p99": 1.0513976253400552,
+          "compressionTime": 0.09999999545869373,
+          "stretchTime": 0.09999999545869373
+        },
+        "head": {
+          "p01": 0.7024387533884212,
+          "p99": 1.3042150654010534,
+          "compressionTime": 0.8999999591282436,
+          "stretchTime": 0.8999999591282436
+        },
+        "tail": {
+          "p01": 0.9040307243999625,
+          "p99": 1.0781113379661067,
+          "compressionTime": 0.09999999545869373,
+          "stretchTime": 1.1999999455043246
+        },
+        "trunk": {
+          "p01": 0.7231532899605817,
+          "p99": 1.3620912865809685,
+          "compressionTime": 1.1999999455043246,
+          "stretchTime": 1.1999999455043246
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.9565217391304348
+      ],
+      "pawPhaseVelocity": [
+        0.01566174469659212,
+        0.10610864310823964,
+        0.015661812118077982,
+        0.114752292426922
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "stretch",
+      "lod": "LOD0",
+      "samples": 301,
+      "duration": 2.5,
+      "floorHeightRatio": 0.003114850818303836,
+      "edgeStretchP99": 1.2449346043405036,
+      "edgeCompressionP01": 0.7785586620585024,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.075,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.542834492532592,
+          "p99": 1.3772215526458775,
+          "compressionTime": 2.5,
+          "stretchTime": 2.0
+        },
+        "hindLegs": {
+          "p01": 0.909857104664602,
+          "p99": 1.0461644832211825,
+          "compressionTime": 0.13333333333333333,
+          "stretchTime": 0.13333333333333333
+        },
+        "head": {
+          "p01": 0.6959332015454126,
+          "p99": 1.3285231715629713,
+          "compressionTime": 1.075,
+          "stretchTime": 1.075
+        },
+        "tail": {
+          "p01": 0.9115145447119988,
+          "p99": 1.0974992889316972,
+          "compressionTime": 0.13333333333333333,
+          "stretchTime": 1.4333333333333333
+        },
+        "trunk": {
+          "p01": 0.7463912565452286,
+          "p99": 1.41570386002048,
+          "compressionTime": 1.5,
+          "stretchTime": 0.4666666666666667
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.9568106312292359
+      ],
+      "pawPhaseVelocity": [
+        0.012546142917130645,
+        0.08890451430383833,
+        0.012546158262636798,
+        0.09632601720491409
+      ],
+      "regionalWarnings": [
+        "frontLegs"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "stretch",
+      "lod": "LOD1",
+      "samples": 301,
+      "duration": 2.5,
+      "floorHeightRatio": 0.0031148429926613486,
+      "edgeStretchP99": 1.2410848094018072,
+      "edgeCompressionP01": 0.7737545195533568,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.075,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6304437284896013,
+          "p99": 1.4297676343711083,
+          "compressionTime": 2.5,
+          "stretchTime": 1.4333333333333333
+        },
+        "hindLegs": {
+          "p01": 0.9155369348321185,
+          "p99": 1.051350867850845,
+          "compressionTime": 0.13333333333333333,
+          "stretchTime": 0.13333333333333333
+        },
+        "head": {
+          "p01": 0.6950501623457834,
+          "p99": 1.2724341804734887,
+          "compressionTime": 1.075,
+          "stretchTime": 1.075
+        },
+        "tail": {
+          "p01": 0.9041510811670129,
+          "p99": 1.078756380179138,
+          "compressionTime": 0.13333333333333333,
+          "stretchTime": 1.4333333333333333
+        },
+        "trunk": {
+          "p01": 0.7231748422623371,
+          "p99": 1.362188202823014,
+          "compressionTime": 1.4333333333333333,
+          "stretchTime": 0.4666666666666667
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.9534883720930233
+      ],
+      "pawPhaseVelocity": [
+        0.01251566455299966,
+        0.08878303651816852,
+        0.012515679381008785,
+        0.09625882770338087
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "defend",
+      "lod": "LOD0",
+      "samples": 115,
+      "duration": 0.949999988079071,
+      "floorHeightRatio": 0.0031148467883980947,
+      "edgeStretchP99": 1.2159252988034621,
+      "edgeCompressionP01": 0.738572067896344,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.5916666592422284,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6417195721723594,
+          "p99": 1.2542516187249493,
+          "compressionTime": 0.5583333263271733,
+          "stretchTime": 0.5666666595559371
+        },
+        "hindLegs": {
+          "p01": 0.6430585880694436,
+          "p99": 1.2529433363738203,
+          "compressionTime": 0.5916666592422284,
+          "stretchTime": 0.5916666592422284
+        },
+        "head": {
+          "p01": 0.854610446024002,
+          "p99": 1.1037590846973477,
+          "compressionTime": 0.49166666049706303,
+          "stretchTime": 0.4666666608107717
+        },
+        "tail": {
+          "p01": 0.8074114281029221,
+          "p99": 1.0640233763126672,
+          "compressionTime": 0.5916666592422284,
+          "stretchTime": 0.3916666617518977
+        },
+        "trunk": {
+          "p01": 0.7120648607010611,
+          "p99": 1.3423837681697972,
+          "compressionTime": 0.5916666592422284,
+          "stretchTime": 0.5916666592422284
+        }
+      },
+      "contactFractions": [
+        0.808695652173913,
+        1.0,
+        0.7478260869565218,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.4640995313522971,
+        0.07876093996942783,
+        0.6618254638199796,
+        0.100098126387662
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "defend",
+      "lod": "LOD1",
+      "samples": 115,
+      "duration": 0.949999988079071,
+      "floorHeightRatio": 0.0032640257917526004,
+      "edgeStretchP99": 1.2151825522266262,
+      "edgeCompressionP01": 0.7479332407399667,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.5916666592422284,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7061402176896053,
+          "p99": 1.2380334724153617,
+          "compressionTime": 0.5583333263271733,
+          "stretchTime": 0.5916666592422284
+        },
+        "hindLegs": {
+          "p01": 0.634744609612935,
+          "p99": 1.2411513694713334,
+          "compressionTime": 0.5916666592422284,
+          "stretchTime": 0.5916666592422284
+        },
+        "head": {
+          "p01": 0.8823382952032616,
+          "p99": 1.0757548226341995,
+          "compressionTime": 0.49166666049706303,
+          "stretchTime": 0.45833332758200795
+        },
+        "tail": {
+          "p01": 0.788700221809775,
+          "p99": 1.0531778507173124,
+          "compressionTime": 0.266666663320441,
+          "stretchTime": 0.40833332820942525
+        },
+        "trunk": {
+          "p01": 0.7148151440784515,
+          "p99": 1.3489804681075142,
+          "compressionTime": 0.49166666049706303,
+          "stretchTime": 0.5916666592422284
+        }
+      },
+      "contactFractions": [
+        0.808695652173913,
+        1.0,
+        0.7478260869565218,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.46451828278392193,
+        0.07885834326232516,
+        0.6622259426925067,
+        0.10051204463572544
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "help_owner",
+      "lod": "LOD0",
+      "samples": 164,
+      "duration": 1.350000023841858,
+      "floorHeightRatio": 0.0031148490419681033,
+      "edgeStretchP99": 1.1831348266557105,
+      "edgeCompressionP01": 0.7975627495982706,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.5797546114658285,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7364767440606613,
+          "p99": 1.1934151240886441,
+          "compressionTime": 0.6542944900828637,
+          "stretchTime": 0.6542944900828637
+        },
+        "hindLegs": {
+          "p01": 0.8895713377510888,
+          "p99": 1.0533934418126978,
+          "compressionTime": 0.6542944900828637,
+          "stretchTime": 0.6542944900828637
+        },
+        "head": {
+          "p01": 0.6796071364976843,
+          "p99": 1.4369422007097876,
+          "compressionTime": 0.5797546114658285,
+          "stretchTime": 0.5797546114658285
+        },
+        "tail": {
+          "p01": 0.8927493614199671,
+          "p99": 1.0396594589769703,
+          "compressionTime": 0.6542944900828637,
+          "stretchTime": 0.7288343686998988
+        },
+        "trunk": {
+          "p01": 0.8020217265427048,
+          "p99": 1.1480753500955774,
+          "compressionTime": 0.6294478638771853,
+          "stretchTime": 0.6542944900828637
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0013323470488613898,
+        0.0005299308199912125,
+        0.0013323962814011413,
+        0.00052997562863717
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "help_owner",
+      "lod": "LOD1",
+      "samples": 164,
+      "duration": 1.350000023841858,
+      "floorHeightRatio": 0.0036733958255079865,
+      "edgeStretchP99": 1.1681869990372065,
+      "edgeCompressionP01": 0.7913079062343477,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.5797546114658285,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7963459731447146,
+          "p99": 1.1714190660723975,
+          "compressionTime": 0.6542944900828637,
+          "stretchTime": 0.6542944900828637
+        },
+        "hindLegs": {
+          "p01": 0.895865604669323,
+          "p99": 1.06087486549517,
+          "compressionTime": 0.6542944900828637,
+          "stretchTime": 0.6542944900828637
+        },
+        "head": {
+          "p01": 0.6882819697973371,
+          "p99": 1.3272357030056694,
+          "compressionTime": 0.5797546114658285,
+          "stretchTime": 0.5797546114658285
+        },
+        "tail": {
+          "p01": 0.883312431339195,
+          "p99": 1.0345789656078956,
+          "compressionTime": 0.6542944900828637,
+          "stretchTime": 0.6542944900828637
+        },
+        "trunk": {
+          "p01": 0.8082731175520018,
+          "p99": 1.1429437479781224,
+          "compressionTime": 0.6294478638771853,
+          "stretchTime": 0.6625766988180898
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.001372948768711172,
+        0.0005776560147017233,
+        0.001372998504183251,
+        0.0005776987592643023
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "victory",
+      "lod": "LOD0",
+      "samples": 187,
+      "duration": 1.5499999523162842,
+      "floorHeightRatio": 0.00311484032798107,
+      "edgeStretchP99": 1.2203355622939291,
+      "edgeCompressionP01": 0.8000861347210615,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.6583333130805723,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.5976680788211798,
+          "p99": 1.2942470311247327,
+          "compressionTime": 0.23333332615513955,
+          "stretchTime": 0.2416666592321088
+        },
+        "hindLegs": {
+          "p01": 0.7976827942165517,
+          "p99": 1.1979650041412286,
+          "compressionTime": 0.524999983849064,
+          "stretchTime": 0.7583333100042036
+        },
+        "head": {
+          "p01": 0.6875975388224914,
+          "p99": 1.3286434702538792,
+          "compressionTime": 0.6666666461575416,
+          "stretchTime": 0.6666666461575416
+        },
+        "tail": {
+          "p01": 0.8339855124752146,
+          "p99": 1.1333416548481294,
+          "compressionTime": 0.6083333146187567,
+          "stretchTime": 0.9833333030823738
+        },
+        "trunk": {
+          "p01": 0.7525870361475144,
+          "p99": 1.320357547981583,
+          "compressionTime": 0.958333303851466,
+          "stretchTime": 0.7333333107732958
+        }
+      },
+      "contactFractions": [
+        0.7700534759358288,
+        0.7486631016042781,
+        0.6470588235294118,
+        0.7486631016042781
+      ],
+      "pawPhaseVelocity": [
+        0.2614210668433839,
+        0.1802033646950125,
+        0.3007639582075701,
+        0.2091270627888407
+      ],
+      "regionalWarnings": [
+        "frontLegs"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "victory",
+      "lod": "LOD1",
+      "samples": 187,
+      "duration": 1.5499999523162842,
+      "floorHeightRatio": 0.0032395705085531325,
+      "edgeStretchP99": 1.1998663987593898,
+      "edgeCompressionP01": 0.7909587802339983,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.6666666461575416,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6683651031937212,
+          "p99": 1.2793449725695907,
+          "compressionTime": 0.23333332615513955,
+          "stretchTime": 0.23333332615513955
+        },
+        "hindLegs": {
+          "p01": 0.8076813059293481,
+          "p99": 1.212621701118714,
+          "compressionTime": 0.524999983849064,
+          "stretchTime": 0.991666636159343
+        },
+        "head": {
+          "p01": 0.6852034708152684,
+          "p99": 1.2727292336227063,
+          "compressionTime": 0.6666666461575416,
+          "stretchTime": 0.6666666461575416
+        },
+        "tail": {
+          "p01": 0.8331786869286868,
+          "p99": 1.140353679247587,
+          "compressionTime": 0.6583333130805723,
+          "stretchTime": 0.9749999700054045
+        },
+        "trunk": {
+          "p01": 0.6917071430507963,
+          "p99": 1.286658375690277,
+          "compressionTime": 0.15833332846241613,
+          "stretchTime": 0.7249999776963264
+        }
+      },
+      "contactFractions": [
+        0.7700534759358288,
+        0.7486631016042781,
+        0.6417112299465241,
+        0.7486631016042781
+      ],
+      "pawPhaseVelocity": [
+        0.26080175169839376,
+        0.18034542165503462,
+        0.3004016294743368,
+        0.2098606518545594
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "dodge_left",
+      "lod": "LOD0",
+      "samples": 76,
+      "duration": 0.6200000047683716,
+      "floorHeightRatio": 0.0031148503586699624,
+      "edgeStretchP99": 1.2052616149457687,
+      "edgeCompressionP01": 0.742898838562493,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.36373333613077796,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6460072231586218,
+          "p99": 1.24728470109131,
+          "compressionTime": 0.36373333613077796,
+          "stretchTime": 0.36373333613077796
+        },
+        "hindLegs": {
+          "p01": 0.6625120125470073,
+          "p99": 1.220628055750375,
+          "compressionTime": 0.3720000028610229,
+          "stretchTime": 0.36373333613077796
+        },
+        "head": {
+          "p01": 0.8713784873284075,
+          "p99": 1.1857041246876137,
+          "compressionTime": 0.3224000024795532,
+          "stretchTime": 0.3224000024795532
+        },
+        "tail": {
+          "p01": 0.8139646696623687,
+          "p99": 1.0603028061570607,
+          "compressionTime": 0.16533333460489907,
+          "stretchTime": 0.25626666863759356
+        },
+        "trunk": {
+          "p01": 0.7022508392327984,
+          "p99": 1.2761656093604945,
+          "compressionTime": 0.36373333613077796,
+          "stretchTime": 0.36373333613077796
+        }
+      },
+      "contactFractions": [
+        0.8421052631578947,
+        1.0,
+        0.7236842105263158,
+        0.9473684210526315
+      ],
+      "pawPhaseVelocity": [
+        0.550950399985496,
+        0.10721165671458972,
+        0.9003070073191293,
+        0.15464777517218561
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "dodge_left",
+      "lod": "LOD1",
+      "samples": 76,
+      "duration": 0.6200000047683716,
+      "floorHeightRatio": 0.0035034044999647787,
+      "edgeStretchP99": 1.2049191740395697,
+      "edgeCompressionP01": 0.7464014333244707,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.36373333613077796,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7088582423878519,
+          "p99": 1.2392625497191918,
+          "compressionTime": 0.355466669400533,
+          "stretchTime": 0.3885333363215128
+        },
+        "hindLegs": {
+          "p01": 0.6523914622624891,
+          "p99": 1.2172205844636652,
+          "compressionTime": 0.36373333613077796,
+          "stretchTime": 0.36373333613077796
+        },
+        "head": {
+          "p01": 0.8414514355708689,
+          "p99": 1.1707481328193388,
+          "compressionTime": 0.29760000228881833,
+          "stretchTime": 0.29760000228881833
+        },
+        "tail": {
+          "p01": 0.8016740228280125,
+          "p99": 1.0504459867962217,
+          "compressionTime": 0.16533333460489907,
+          "stretchTime": 0.2645333353678385
+        },
+        "trunk": {
+          "p01": 0.6996215626534475,
+          "p99": 1.2940673763688055,
+          "compressionTime": 0.27280000209808347,
+          "stretchTime": 0.36373333613077796
+        }
+      },
+      "contactFractions": [
+        0.8421052631578947,
+        1.0,
+        0.7236842105263158,
+        0.9473684210526315
+      ],
+      "pawPhaseVelocity": [
+        0.5507473537578981,
+        0.10730076565299415,
+        0.9013174980902168,
+        0.1552065983648613
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "dodge_right",
+      "lod": "LOD0",
+      "samples": 76,
+      "duration": 0.6200000047683716,
+      "floorHeightRatio": 0.0031148480559592307,
+      "edgeStretchP99": 1.2033867389926647,
+      "edgeCompressionP01": 0.7447485419677188,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.36373333613077796,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.647503064884903,
+          "p99": 1.254571054078783,
+          "compressionTime": 0.355466669400533,
+          "stretchTime": 0.36373333613077796
+        },
+        "hindLegs": {
+          "p01": 0.6625120125470073,
+          "p99": 1.220628055750375,
+          "compressionTime": 0.3720000028610229,
+          "stretchTime": 0.36373333613077796
+        },
+        "head": {
+          "p01": 0.8696535134546977,
+          "p99": 1.180295105484868,
+          "compressionTime": 0.29760000228881833,
+          "stretchTime": 0.3224000024795532
+        },
+        "tail": {
+          "p01": 0.8139646693418906,
+          "p99": 1.060302808915669,
+          "compressionTime": 0.16533333460489907,
+          "stretchTime": 0.25626666863759356
+        },
+        "trunk": {
+          "p01": 0.7033921324027207,
+          "p99": 1.2679873186449078,
+          "compressionTime": 0.36373333613077796,
+          "stretchTime": 0.36373333613077796
+        }
+      },
+      "contactFractions": [
+        0.8421052631578947,
+        1.0,
+        0.7236842105263158,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.5445474508567137,
+        0.11170327785542856,
+        0.8965229114054629,
+        0.12085637106360442
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "dodge_right",
+      "lod": "LOD1",
+      "samples": 76,
+      "duration": 0.6200000047683716,
+      "floorHeightRatio": 0.003225474327589833,
+      "edgeStretchP99": 1.2059153052097646,
+      "edgeCompressionP01": 0.7500581380992354,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.36373333613077796,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7191928281219597,
+          "p99": 1.235394886777723,
+          "compressionTime": 0.355466669400533,
+          "stretchTime": 0.33066666920979815
+        },
+        "hindLegs": {
+          "p01": 0.6523914622624891,
+          "p99": 1.2172205844636652,
+          "compressionTime": 0.36373333613077796,
+          "stretchTime": 0.36373333613077796
+        },
+        "head": {
+          "p01": 0.8432186161128167,
+          "p99": 1.1802265265756775,
+          "compressionTime": 0.29760000228881833,
+          "stretchTime": 0.29760000228881833
+        },
+        "tail": {
+          "p01": 0.8016740188809599,
+          "p99": 1.050445982449854,
+          "compressionTime": 0.16533333460489907,
+          "stretchTime": 0.2645333353678385
+        },
+        "trunk": {
+          "p01": 0.740185383808616,
+          "p99": 1.2841653956815395,
+          "compressionTime": 0.355466669400533,
+          "stretchTime": 0.36373333613077796
+        }
+      },
+      "contactFractions": [
+        0.8421052631578947,
+        1.0,
+        0.7236842105263158,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.5443201105459164,
+        0.1123323788009171,
+        0.8975039424301637,
+        0.12131622132930793
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "wake",
+      "lod": "LOD0",
+      "samples": 181,
+      "duration": 1.5,
+      "floorHeightRatio": 0.0031148527075435467,
+      "edgeStretchP99": 1.330552606788638,
+      "edgeCompressionP01": 0.6876288825761875,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.0,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.5568136631217953,
+          "p99": 1.3744856548273954,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "hindLegs": {
+          "p01": 0.7135359825156979,
+          "p99": 1.113735379637188,
+          "compressionTime": 0.1,
+          "stretchTime": 0.06666666666666667
+        },
+        "head": {
+          "p01": 0.6677709395321533,
+          "p99": 1.496690999597299,
+          "compressionTime": 0.075,
+          "stretchTime": 0.2
+        },
+        "tail": {
+          "p01": 0.7369103731603296,
+          "p99": 1.1820710206814788,
+          "compressionTime": 0.06666666666666667,
+          "stretchTime": 0.03333333333333333
+        },
+        "trunk": {
+          "p01": 0.6677403389395212,
+          "p99": 1.3133417225962585,
+          "compressionTime": 0.058333333333333334,
+          "stretchTime": 0.06666666666666667
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.02308168489160445,
+        0.03426719179972577,
+        0.02447981225259252,
+        0.03394529089569002
+      ],
+      "regionalWarnings": [
+        "frontLegs"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "wake",
+      "lod": "LOD1",
+      "samples": 181,
+      "duration": 1.5,
+      "floorHeightRatio": 0.0031148564130663806,
+      "edgeStretchP99": 1.3098399079409169,
+      "edgeCompressionP01": 0.6681065850929673,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.06666666666666667,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.639091888443512,
+          "p99": 1.4120471621901756,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "hindLegs": {
+          "p01": 0.7299043860923068,
+          "p99": 1.1175640112488254,
+          "compressionTime": 0.06666666666666667,
+          "stretchTime": 0.06666666666666667
+        },
+        "head": {
+          "p01": 0.6759189957160971,
+          "p99": 1.3851709338423666,
+          "compressionTime": 0.2,
+          "stretchTime": 0.0
+        },
+        "tail": {
+          "p01": 0.6964740344257457,
+          "p99": 1.1310951809567527,
+          "compressionTime": 0.06666666666666667,
+          "stretchTime": 0.03333333333333333
+        },
+        "trunk": {
+          "p01": 0.6095489781039678,
+          "p99": 1.30758605976006,
+          "compressionTime": 0.06666666666666667,
+          "stretchTime": 0.06666666666666667
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.023124605318876224,
+        0.034148203327145965,
+        0.024540971491209908,
+        0.03382144540061883
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "accelerate",
+      "lod": "LOD0",
+      "samples": 79,
+      "duration": 0.6499999761581421,
+      "floorHeightRatio": 0.0031148497992352898,
+      "edgeStretchP99": 1.2746666565862455,
+      "edgeCompressionP01": 0.7259828583905988,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.42499998441109293,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7589883627002249,
+          "p99": 1.218750267397855,
+          "compressionTime": 0.374999986245082,
+          "stretchTime": 0.39166665230041897
+        },
+        "hindLegs": {
+          "p01": 0.5965514819638663,
+          "p99": 1.304035601155329,
+          "compressionTime": 0.39166665230041897,
+          "stretchTime": 0.39166665230041897
+        },
+        "head": {
+          "p01": 0.9870954215830258,
+          "p99": 1.0469593624084268,
+          "compressionTime": 0.41666665138342446,
+          "stretchTime": 0.6499999761581421
+        },
+        "tail": {
+          "p01": 0.7860295039913295,
+          "p99": 1.1131226161794685,
+          "compressionTime": 0.39166665230041897,
+          "stretchTime": 0.42499998441109293
+        },
+        "trunk": {
+          "p01": 0.5852524351351216,
+          "p99": 1.5315664406626248,
+          "compressionTime": 0.42499998441109293,
+          "stretchTime": 0.42499998441109293
+        }
+      },
+      "contactFractions": [
+        0.7848101265822784,
+        1.0,
+        0.7848101265822784,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.30812275927579796,
+        0.21787189464429227,
+        1.7361015746490789,
+        0.25430667186084516
+      ],
+      "regionalWarnings": [
+        "hindLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "accelerate",
+      "lod": "LOD1",
+      "samples": 79,
+      "duration": 0.6499999761581421,
+      "floorHeightRatio": 0.003114851057686466,
+      "edgeStretchP99": 1.2836773995601771,
+      "edgeCompressionP01": 0.7332907678628542,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.42499998441109293,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7597810374336412,
+          "p99": 1.2198086199546518,
+          "compressionTime": 0.358333320189745,
+          "stretchTime": 0.39166665230041897
+        },
+        "hindLegs": {
+          "p01": 0.6061287964317076,
+          "p99": 1.2897582581535518,
+          "compressionTime": 0.39166665230041897,
+          "stretchTime": 0.39166665230041897
+        },
+        "head": {
+          "p01": 0.9899432220904879,
+          "p99": 1.0290642665787044,
+          "compressionTime": 0.5166666477154463,
+          "stretchTime": 0.6499999761581421
+        },
+        "tail": {
+          "p01": 0.7821614906713262,
+          "p99": 1.1097730399002261,
+          "compressionTime": 0.39166665230041897,
+          "stretchTime": 0.42499998441109293
+        },
+        "trunk": {
+          "p01": 0.5674004388562139,
+          "p99": 1.5078827505443877,
+          "compressionTime": 0.42499998441109293,
+          "stretchTime": 0.39166665230041897
+        }
+      },
+      "contactFractions": [
+        0.7848101265822784,
+        1.0,
+        0.7848101265822784,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.3075000313197063,
+        0.21784744723258456,
+        1.7342128603637827,
+        0.2554258936578294
+      ],
+      "regionalWarnings": [
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "brake",
+      "lod": "LOD0",
+      "samples": 79,
+      "duration": 0.6499999761581421,
+      "floorHeightRatio": 0.0031148502845574845,
+      "edgeStretchP99": 1.1607497899723287,
+      "edgeCompressionP01": 0.8018610406181829,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.033333332110673956,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6783552277323425,
+          "p99": 1.2409171193436088,
+          "compressionTime": 0.13333332844269583,
+          "stretchTime": 0.13333332844269583
+        },
+        "hindLegs": {
+          "p01": 0.6692400777324481,
+          "p99": 1.191596900203759,
+          "compressionTime": 0.42499998441109293,
+          "stretchTime": 0.42499998441109293
+        },
+        "head": {
+          "p01": 0.9812417380933814,
+          "p99": 1.0475285092711142,
+          "compressionTime": 0.15833332752570128,
+          "stretchTime": 0.4499999834940984
+        },
+        "tail": {
+          "p01": 0.8373475668839108,
+          "p99": 1.046418055031416,
+          "compressionTime": 0.42499998441109293,
+          "stretchTime": 0.2416666578023862
+        },
+        "trunk": {
+          "p01": 0.6308725372251747,
+          "p99": 1.29815528315956,
+          "compressionTime": 0.016666666055336978,
+          "stretchTime": 0.033333332110673956
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        0.620253164556962,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.2669439035411337,
+        0.2707810822417551,
+        0.8560739686872612,
+        0.22771973585679356
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "brake",
+      "lod": "LOD1",
+      "samples": 79,
+      "duration": 0.6499999761581421,
+      "floorHeightRatio": 0.0035104510957441677,
+      "edgeStretchP99": 1.1606917726762076,
+      "edgeCompressionP01": 0.800435982042822,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.04166666513834245,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7249773053379577,
+          "p99": 1.2343989824936987,
+          "compressionTime": 0.12499999541502733,
+          "stretchTime": 0.12499999541502733
+        },
+        "hindLegs": {
+          "p01": 0.6796050979787546,
+          "p99": 1.1908165784887654,
+          "compressionTime": 0.42499998441109293,
+          "stretchTime": 0.42499998441109293
+        },
+        "head": {
+          "p01": 0.9871731493285085,
+          "p99": 1.0293672233259306,
+          "compressionTime": 0.15833332752570128,
+          "stretchTime": 0.033333332110673956
+        },
+        "tail": {
+          "p01": 0.8079508414141192,
+          "p99": 1.0455632990692258,
+          "compressionTime": 0.44166665046642994,
+          "stretchTime": 0.2249999917470492
+        },
+        "trunk": {
+          "p01": 0.592172424639763,
+          "p99": 1.2880330017293689,
+          "compressionTime": 0.04166666513834245,
+          "stretchTime": 0.024999999083005466
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        0.620253164556962,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.2665450257963414,
+        0.27108104100094227,
+        0.8568362273381271,
+        0.22917116317346403
+      ],
+      "regionalWarnings": [
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "turn_left",
+      "lod": "LOD0",
+      "samples": 100,
+      "duration": 0.8199999928474426,
+      "floorHeightRatio": 0.003114849472237081,
+      "edgeStretchP99": 1.197836300338416,
+      "edgeCompressionP01": 0.7922159250162399,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.4224242387395917,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6682811631527759,
+          "p99": 1.2596823793393523,
+          "compressionTime": 0.16565656421160457,
+          "stretchTime": 0.16565656421160457
+        },
+        "hindLegs": {
+          "p01": 0.8179895274088482,
+          "p99": 1.0983744975276455,
+          "compressionTime": 0.7868686800051218,
+          "stretchTime": 0.5383838336877149
+        },
+        "head": {
+          "p01": 0.8589119723508363,
+          "p99": 1.3023435095008986,
+          "compressionTime": 0.4224242387395917,
+          "stretchTime": 0.4224242387395917
+        },
+        "tail": {
+          "p01": 0.8502848487124735,
+          "p99": 1.0694818605733916,
+          "compressionTime": 0.47212120800307306,
+          "stretchTime": 0.7371717107416405
+        },
+        "trunk": {
+          "p01": 0.6141923054593641,
+          "p99": 1.3130486783927702,
+          "compressionTime": 0.07454545389522206,
+          "stretchTime": 0.38929292589727077
+        }
+      },
+      "contactFractions": [
+        0.74,
+        1.0,
+        1.0,
+        0.98
+      ],
+      "pawPhaseVelocity": [
+        0.3683012542620285,
+        0.32383233924634086,
+        0.3724821873947151,
+        0.34340592801665637
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "turn_left",
+      "lod": "LOD1",
+      "samples": 100,
+      "duration": 0.8199999928474426,
+      "floorHeightRatio": 0.0034291421415242195,
+      "edgeStretchP99": 1.2013008490125843,
+      "edgeCompressionP01": 0.7631680187553261,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.4224242387395917,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7053713177467806,
+          "p99": 1.2502610840840698,
+          "compressionTime": 0.45555555158191263,
+          "stretchTime": 0.16565656421160457
+        },
+        "hindLegs": {
+          "p01": 0.8311725803576397,
+          "p99": 1.0937260224284318,
+          "compressionTime": 0.8199999928474426,
+          "stretchTime": 0.4969696926348138
+        },
+        "head": {
+          "p01": 0.8062060249331607,
+          "p99": 1.255335303541875,
+          "compressionTime": 0.4224242387395917,
+          "stretchTime": 0.4224242387395917
+        },
+        "tail": {
+          "p01": 0.8365141885600765,
+          "p99": 1.0619271796410914,
+          "compressionTime": 0.7454545389522207,
+          "stretchTime": 0.7123232261098997
+        },
+        "trunk": {
+          "p01": 0.5664985897992921,
+          "p99": 1.3164353384991974,
+          "compressionTime": 0.09939393852696275,
+          "stretchTime": 0.397575754107851
+        }
+      },
+      "contactFractions": [
+        0.74,
+        1.0,
+        1.0,
+        0.98
+      ],
+      "pawPhaseVelocity": [
+        0.3677218043956708,
+        0.32399028026851845,
+        0.37177924925102435,
+        0.34381114056536793
+      ],
+      "regionalWarnings": [
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "turn_right",
+      "lod": "LOD0",
+      "samples": 100,
+      "duration": 0.8199999928474426,
+      "floorHeightRatio": 0.003114849472237081,
+      "edgeStretchP99": 1.2092284333383574,
+      "edgeCompressionP01": 0.7909428745377081,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.397575754107851,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6682811631527759,
+          "p99": 1.2596823793393523,
+          "compressionTime": 0.16565656421160457,
+          "stretchTime": 0.16565656421160457
+        },
+        "hindLegs": {
+          "p01": 0.8179895274088482,
+          "p99": 1.0983744975276455,
+          "compressionTime": 0.7868686800051218,
+          "stretchTime": 0.5383838336877149
+        },
+        "head": {
+          "p01": 0.8578102245953049,
+          "p99": 1.3083516860607982,
+          "compressionTime": 0.397575754107851,
+          "stretchTime": 0.397575754107851
+        },
+        "tail": {
+          "p01": 0.8521879162965424,
+          "p99": 1.069579601374883,
+          "compressionTime": 0.7703030235839613,
+          "stretchTime": 0.7371717107416405
+        },
+        "trunk": {
+          "p01": 0.6141923054593641,
+          "p99": 1.3239147263673776,
+          "compressionTime": 0.07454545389522206,
+          "stretchTime": 0.397575754107851
+        }
+      },
+      "contactFractions": [
+        0.74,
+        1.0,
+        1.0,
+        0.98
+      ],
+      "pawPhaseVelocity": [
+        0.3683012542620285,
+        0.32383233924634086,
+        0.3724821873947151,
+        0.34340592801665637
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "turn_right",
+      "lod": "LOD1",
+      "samples": 100,
+      "duration": 0.8199999928474426,
+      "floorHeightRatio": 0.0034291421415242195,
+      "edgeStretchP99": 1.2091763665092483,
+      "edgeCompressionP01": 0.7633498652750984,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.4224242387395917,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7053713177467806,
+          "p99": 1.2502610840840698,
+          "compressionTime": 0.45555555158191263,
+          "stretchTime": 0.16565656421160457
+        },
+        "hindLegs": {
+          "p01": 0.8311725803576397,
+          "p99": 1.0937260224284318,
+          "compressionTime": 0.8199999928474426,
+          "stretchTime": 0.4969696926348138
+        },
+        "head": {
+          "p01": 0.8013840590604497,
+          "p99": 1.2717649779126818,
+          "compressionTime": 0.397575754107851,
+          "stretchTime": 0.397575754107851
+        },
+        "tail": {
+          "p01": 0.8365141885600765,
+          "p99": 1.06142490951183,
+          "compressionTime": 0.7454545389522207,
+          "stretchTime": 0.7123232261098997
+        },
+        "trunk": {
+          "p01": 0.5664985897992921,
+          "p99": 1.3164353384991974,
+          "compressionTime": 0.09939393852696275,
+          "stretchTime": 0.397575754107851
+        }
+      },
+      "contactFractions": [
+        0.74,
+        1.0,
+        1.0,
+        0.98
+      ],
+      "pawPhaseVelocity": [
+        0.3677218043956708,
+        0.32399028026851845,
+        0.37177924925102435,
+        0.34381114056536793
+      ],
+      "regionalWarnings": [
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "hit_left",
+      "lod": "LOD0",
+      "samples": 82,
+      "duration": 0.6666666865348816,
+      "floorHeightRatio": 0.003114847111035253,
+      "edgeStretchP99": 1.1881650298936046,
+      "edgeCompressionP01": 0.7585497326270284,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.4115226460091862,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6489386292800687,
+          "p99": 1.2442732562723458,
+          "compressionTime": 0.37860083432845126,
+          "stretchTime": 0.39506174016881873
+        },
+        "hindLegs": {
+          "p01": 0.6628085037873316,
+          "p99": 1.1999776248090508,
+          "compressionTime": 0.4197530989293699,
+          "stretchTime": 0.4197530989293699
+        },
+        "head": {
+          "p01": 0.7180210862088664,
+          "p99": 1.3229393533902645,
+          "compressionTime": 0.28806585220643033,
+          "stretchTime": 0.28806585220643033
+        },
+        "tail": {
+          "p01": 0.8314486153073161,
+          "p99": 1.0581024480142514,
+          "compressionTime": 0.4115226460091862,
+          "stretchTime": 0.27160494636606286
+        },
+        "trunk": {
+          "p01": 0.7170814965394214,
+          "p99": 1.2215864773916356,
+          "compressionTime": 0.37860083432845126,
+          "stretchTime": 0.3127572109669815
+        }
+      },
+      "contactFractions": [
+        0.8780487804878049,
+        1.0,
+        0.7560975609756098,
+        0.9512195121951219
+      ],
+      "pawPhaseVelocity": [
+        0.46334793976996164,
+        0.09828619080270953,
+        0.7568078590949816,
+        0.1390567966598607
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "hit_left",
+      "lod": "LOD1",
+      "samples": 82,
+      "duration": 0.6666666865348816,
+      "floorHeightRatio": 0.003473608407048988,
+      "edgeStretchP99": 1.1769527053114326,
+      "edgeCompressionP01": 0.7637665160574394,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.4115226460091862,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7116070724645972,
+          "p99": 1.2367539594837635,
+          "compressionTime": 0.37860083432845126,
+          "stretchTime": 0.4197530989293699
+        },
+        "hindLegs": {
+          "p01": 0.6791131765648135,
+          "p99": 1.2044289763062195,
+          "compressionTime": 0.4362140047697374,
+          "stretchTime": 0.4115226460091862
+        },
+        "head": {
+          "p01": 0.7201663443357129,
+          "p99": 1.2614119711676683,
+          "compressionTime": 0.28806585220643033,
+          "stretchTime": 0.28806585220643033
+        },
+        "tail": {
+          "p01": 0.8069785468612727,
+          "p99": 1.048851013232388,
+          "compressionTime": 0.46090536353028855,
+          "stretchTime": 0.28806585220643033
+        },
+        "trunk": {
+          "p01": 0.7023955598211465,
+          "p99": 1.2359115412232833,
+          "compressionTime": 0.28806585220643033,
+          "stretchTime": 0.4115226460091862
+        }
+      },
+      "contactFractions": [
+        0.8780487804878049,
+        1.0,
+        0.7560975609756098,
+        0.9390243902439024
+      ],
+      "pawPhaseVelocity": [
+        0.46314184991958335,
+        0.09838680342554648,
+        0.7576248216261335,
+        0.13951677198417797
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "hit_right",
+      "lod": "LOD0",
+      "samples": 82,
+      "duration": 0.6666666865348816,
+      "floorHeightRatio": 0.003114844700263576,
+      "edgeStretchP99": 1.1882656932614168,
+      "edgeCompressionP01": 0.756588727803973,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.4115226460091862,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6479860432929806,
+          "p99": 1.252644169916886,
+          "compressionTime": 0.37860083432845126,
+          "stretchTime": 0.39506174016881873
+        },
+        "hindLegs": {
+          "p01": 0.6628085037873316,
+          "p99": 1.1999776248090508,
+          "compressionTime": 0.4197530989293699,
+          "stretchTime": 0.4197530989293699
+        },
+        "head": {
+          "p01": 0.7203665028677912,
+          "p99": 1.3216709615663331,
+          "compressionTime": 0.28806585220643033,
+          "stretchTime": 0.28806585220643033
+        },
+        "tail": {
+          "p01": 0.8314486153073161,
+          "p99": 1.0581024511203023,
+          "compressionTime": 0.4115226460091862,
+          "stretchTime": 0.27160494636606286
+        },
+        "trunk": {
+          "p01": 0.7159836463796478,
+          "p99": 1.2172737096616133,
+          "compressionTime": 0.39506174016881873,
+          "stretchTime": 0.4115226460091862
+        }
+      },
+      "contactFractions": [
+        0.8658536585365854,
+        1.0,
+        0.7560975609756098,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.460978286387503,
+        0.10223574592592184,
+        0.7512793899402003,
+        0.10841168607577774
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "hit_right",
+      "lod": "LOD1",
+      "samples": 82,
+      "duration": 0.6666666865348816,
+      "floorHeightRatio": 0.0031239257383887534,
+      "edgeStretchP99": 1.1783851109275503,
+      "edgeCompressionP01": 0.7640585943850031,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.4115226460091862,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.720405317834631,
+          "p99": 1.2347082135987149,
+          "compressionTime": 0.37860083432845126,
+          "stretchTime": 0.36213992848808385
+        },
+        "hindLegs": {
+          "p01": 0.6791131765648135,
+          "p99": 1.2044289763062195,
+          "compressionTime": 0.4362140047697374,
+          "stretchTime": 0.4115226460091862
+        },
+        "head": {
+          "p01": 0.7201663443357215,
+          "p99": 1.258611653999527,
+          "compressionTime": 0.28806585220643033,
+          "stretchTime": 0.28806585220643033
+        },
+        "tail": {
+          "p01": 0.8069785468612727,
+          "p99": 1.0488510128405877,
+          "compressionTime": 0.46090536353028855,
+          "stretchTime": 0.28806585220643033
+        },
+        "trunk": {
+          "p01": 0.7358484058955932,
+          "p99": 1.230199156352584,
+          "compressionTime": 0.37037038140826756,
+          "stretchTime": 0.4197530989293699
+        }
+      },
+      "contactFractions": [
+        0.8658536585365854,
+        1.0,
+        0.7560975609756098,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.4607627924423626,
+        0.10284141020629178,
+        0.7520503552792539,
+        0.10877662086330023
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    }
+  ],
+  "manualReviewRequired": [
+    "skull silhouette front/side/three-quarter",
+    "muzzle & eyes compared with approved reference",
+    "body weight transfer, contacts and timing",
+    "game world foot slip at real travel speed",
+    "visual acceptance by owner"
+  ],
+  "regionalReviewCount": 20,
+  "regionalReviewScreen": {
+    "p01Below": 0.6,
+    "p99Above": 1.55,
+    "note": "Regional warning requires manual visual check of joint volume."
+  },
+  "technicalPass": true,
+  "stance": [
+    {
+      "clip": "walk",
+      "lod": 0,
+      "duration": 1.0416666269302368,
+      "speed": 0.5847867581954985,
+      "worldStrideForFit23": 4.848991503055004,
+      "contactSamples": 350,
+      "stanceResidualRmsHeightPerSecond": 0.07553842573442505,
+      "stanceResidualP95HeightPerSecond": 0.19560767693601266,
+      "contactFractions": [
+        0.688,
+        0.688,
+        0.696,
+        0.728
+      ],
+      "flags": []
+    },
+    {
+      "clip": "walk",
+      "lod": 1,
+      "duration": 1.0416666269302368,
+      "speed": 0.583994183267946,
+      "worldStrideForFit23": 4.8424195534761605,
+      "contactSamples": 350,
+      "stanceResidualRmsHeightPerSecond": 0.07556223037722061,
+      "stanceResidualP95HeightPerSecond": 0.19556359529777745,
+      "contactFractions": [
+        0.688,
+        0.688,
+        0.696,
+        0.728
+      ],
+      "flags": []
+    },
+    {
+      "clip": "trot",
+      "lod": 0,
+      "duration": 0.8999999761581421,
+      "speed": 1.0160403109488902,
+      "worldStrideForFit23": 7.279114978261635,
+      "contactSamples": 254,
+      "stanceResidualRmsHeightPerSecond": 0.15641316007456965,
+      "stanceResidualP95HeightPerSecond": 0.4435176071305033,
+      "contactFractions": [
+        0.5555555555555556,
+        0.5833333333333334,
+        0.6111111111111112,
+        0.6018518518518519
+      ],
+      "flags": []
+    },
+    {
+      "clip": "trot",
+      "lod": 1,
+      "duration": 0.8999999761581421,
+      "speed": 1.0107499800697781,
+      "worldStrideForFit23": 7.2412139950751095,
+      "contactSamples": 255,
+      "stanceResidualRmsHeightPerSecond": 0.15961127090644117,
+      "stanceResidualP95HeightPerSecond": 0.4426650504655238,
+      "contactFractions": [
+        0.5555555555555556,
+        0.5833333333333334,
+        0.6111111111111112,
+        0.6111111111111112
+      ],
+      "flags": []
+    },
+    {
+      "clip": "run",
+      "lod": 0,
+      "duration": 0.5416666865348816,
+      "speed": 1.7932299727323229,
+      "worldStrideForFit23": 7.732025158547337,
+      "contactSamples": 126,
+      "stanceResidualRmsHeightPerSecond": 0.2306278800594899,
+      "stanceResidualP95HeightPerSecond": 0.6176417148004569,
+      "contactFractions": [
+        0.42424242424242425,
+        0.4696969696969697,
+        0.5,
+        0.5151515151515151
+      ],
+      "flags": []
+    },
+    {
+      "clip": "run",
+      "lod": 1,
+      "duration": 0.5416666865348816,
+      "speed": 1.7892570091127689,
+      "worldStrideForFit23": 7.714894586826198,
+      "contactSamples": 126,
+      "stanceResidualRmsHeightPerSecond": 0.2305437494922502,
+      "stanceResidualP95HeightPerSecond": 0.6153754340173369,
+      "contactFractions": [
+        0.42424242424242425,
+        0.4696969696969697,
+        0.5,
+        0.5151515151515151
+      ],
+      "flags": []
+    }
+  ],
+  "jointAnatomy": {
+    "rest": {
+      "front.L": {
+        "lengths": [
+          0.2927456233660891,
+          0.32526911934581204,
+          0.3234192325759248,
+          0.15394804318340663
+        ],
+        "angles": [
+          21.327602676413143,
+          25.18241551092343,
+          6.184380071301968
+        ]
+      },
+      "hind.L": {
+        "lengths": [
+          0.41258332491752503,
+          0.4813782296697683,
+          0.19723082923316024
+        ],
+        "angles": [
+          50.42729104821384,
+          62.152215757278015
+        ]
+      },
+      "front.R": {
+        "lengths": [
+          0.2927456233660891,
+          0.32526911934581204,
+          0.3234192325759248,
+          0.15394804318340663
+        ],
+        "angles": [
+          21.327602676413143,
+          25.18241551092343,
+          6.184380071301968
+        ]
+      },
+      "hind.R": {
+        "lengths": [
+          0.41258332491752503,
+          0.4813782296697683,
+          0.19723082923316024
+        ],
+        "angles": [
+          50.42729104821384,
+          62.152215757278015
+        ]
+      }
+    },
+    "clips": [
+      {
+        "clip": "idle",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              37.384889617726245,
+              45.03312988084688,
+              8.46440634746159
+            ],
+            "max": [
+              41.05838550148561,
+              50.83886944079298,
+              10.07688886260251
+            ],
+            "maxTime": [
+              1.5999999618530274,
+              1.5999999618530274,
+              1.5999999618530274
+            ]
+          },
+          "hind.L": {
+            "min": [
+              62.99907882837657,
+              67.80051583044866
+            ],
+            "max": [
+              67.8662408193502,
+              69.1821451513815
+            ],
+            "maxTime": [
+              1.5999999618530274,
+              1.5999999618530274
+            ]
+          },
+          "front.R": {
+            "min": [
+              37.38501293574861,
+              45.03325232324878,
+              8.464436602143527
+            ],
+            "max": [
+              41.05842566274994,
+              50.838924501515,
+              10.076907014770171
+            ],
+            "maxTime": [
+              1.5999999618530274,
+              1.5999999618530274,
+              1.5999999618530274
+            ]
+          },
+          "hind.R": {
+            "min": [
+              62.99916657220495,
+              67.80054669679758
+            ],
+            "max": [
+              67.86631325402205,
+              69.18216053933492
+            ],
+            "maxTime": [
+              1.5999999618530274,
+              1.5999999618530274
+            ]
+          }
+        }
+      },
+      {
+        "clip": "walk",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              2.7509607619072165,
+              1.2057672844093241,
+              6.17045878850901
+            ],
+            "max": [
+              85.79545938014742,
+              72.51641738552247,
+              17.75989714763732
+            ],
+            "maxTime": [
+              0.8083333024978637,
+              0.8749999666213989,
+              0.8749999666213989
+            ]
+          },
+          "hind.L": {
+            "min": [
+              47.71378785592476,
+              58.48815757161031
+            ],
+            "max": [
+              97.08485042364673,
+              73.22052318384753
+            ],
+            "maxTime": [
+              0.09166666316986084,
+              0.158333327293396
+            ]
+          },
+          "front.R": {
+            "min": [
+              9.231948281694972,
+              25.203943344135244,
+              6.166071878096233
+            ],
+            "max": [
+              88.19440931537983,
+              77.87440640290463,
+              28.909327364589572
+            ],
+            "maxTime": [
+              0.2666666564941406,
+              0.3333333206176758,
+              0.35833331966400145
+            ]
+          },
+          "hind.R": {
+            "min": [
+              44.74789161936567,
+              56.349209621093976
+            ],
+            "max": [
+              100.70646129857462,
+              73.41010255378498
+            ],
+            "maxTime": [
+              0.6166666431427001,
+              0.6833333072662353
+            ]
+          }
+        }
+      },
+      {
+        "clip": "trot",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              2.7355696591565737,
+              1.007452518686442,
+              6.171118166437924
+            ],
+            "max": [
+              90.8495214432867,
+              77.87536276054522,
+              29.00283567127468
+            ],
+            "maxTime": [
+              0.5999999841054281,
+              0.6999999814563328,
+              0.6666666490060312
+            ]
+          },
+          "hind.L": {
+            "min": [
+              43.81761103816618,
+              55.21626123909906
+            ],
+            "max": [
+              102.51822338125716,
+              73.89048053892617
+            ],
+            "maxTime": [
+              0.2666666596024125,
+              0.3666666569533172
+            ]
+          },
+          "front.R": {
+            "min": [
+              2.6382832949508863,
+              1.2856710833088105,
+              6.168286489484187
+            ],
+            "max": [
+              91.02878113763315,
+              77.87535848691633,
+              29.002835742703127
+            ],
+            "maxTime": [
+              0.1666666622515078,
+              0.2666666596024125,
+              0.23333332715211091
+            ]
+          },
+          "hind.R": {
+            "min": [
+              44.49747680928532,
+              55.82451683590264
+            ],
+            "max": [
+              102.38685980683799,
+              73.8919414991139
+            ],
+            "maxTime": [
+              0.6999999814563328,
+              0.7999999788072374
+            ]
+          }
+        }
+      },
+      {
+        "clip": "run",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              2.801701909249453,
+              1.3563914594485833,
+              6.177088720257197
+            ],
+            "max": [
+              85.5577783809584,
+              77.85834831443881,
+              28.986570398998214
+            ],
+            "maxTime": [
+              0.35290405334848346,
+              0.38573233738090057,
+              0.38573233738090057
+            ]
+          },
+          "hind.L": {
+            "min": [
+              51.77213357203026,
+              60.896495506521795
+            ],
+            "max": [
+              98.18256778658471,
+              73.65147016848417
+            ],
+            "maxTime": [
+              0.13131313612966827,
+              0.1969697041945024
+            ]
+          },
+          "front.R": {
+            "min": [
+              2.3089294756779837,
+              1.3386721166635887,
+              6.175953174646815
+            ],
+            "max": [
+              80.26765765696166,
+              74.58482902554415,
+              18.071574789415475
+            ],
+            "maxTime": [
+              0.22159091721881521,
+              0.3200757693160664,
+              0.3200757693160664
+            ]
+          },
+          "hind.R": {
+            "min": [
+              42.08734341922997,
+              54.04352212967239
+            ],
+            "max": [
+              98.6021783653274,
+              73.39251966148566
+            ],
+            "maxTime": [
+              0.03282828403241707,
+              0.12310606512156401
+            ]
+          }
+        }
+      },
+      {
+        "clip": "jump",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              6.503351047083899,
+              20.482032675696274,
+              6.1663857177255945
+            ],
+            "max": [
+              40.36277093754572,
+              60.95538221399979,
+              12.822142646725094
+            ],
+            "maxTime": [
+              0.3303303374900474,
+              0.15690691030777254,
+              0.15690691030777254
+            ]
+          },
+          "hind.L": {
+            "min": [
+              41.03840786969849,
+              56.54213126126282
+            ],
+            "max": [
+              88.84262279192782,
+              74.4368850287708
+            ],
+            "maxTime": [
+              0.2972973037410427,
+              0.38813814655080575
+            ]
+          },
+          "front.R": {
+            "min": [
+              4.177022530217164,
+              18.788617128200002,
+              6.172569564551621
+            ],
+            "max": [
+              57.4939707945619,
+              72.06654567958363,
+              17.67373188899519
+            ],
+            "maxTime": [
+              0.7184684840408532,
+              0.15690691030777254,
+              0.15690691030777254
+            ]
+          },
+          "hind.R": {
+            "min": [
+              53.58472386231425,
+              63.11366848991607
+            ],
+            "max": [
+              68.28408186455096,
+              71.54977776491063
+            ],
+            "maxTime": [
+              0.39639640498805695,
+              0.4211711802998105
+            ]
+          }
+        }
+      },
+      {
+        "clip": "land",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              21.02607541944131,
+              24.81942892869398,
+              6.167834053641191
+            ],
+            "max": [
+              33.58874187987699,
+              63.29731294341093,
+              14.004332768891766
+            ],
+            "maxTime": [
+              0.19047619615282332,
+              0.3312629498309971,
+              0.3312629498309971
+            ]
+          },
+          "hind.L": {
+            "min": [
+              50.25794826120079,
+              62.049192478581666
+            ],
+            "max": [
+              66.46943619118068,
+              68.82275363034552
+            ],
+            "maxTime": [
+              0.3312629498309971,
+              0.3312629498309971
+            ]
+          },
+          "front.R": {
+            "min": [
+              21.02607541944131,
+              24.81942892869398,
+              6.167834053641191
+            ],
+            "max": [
+              33.58874188032137,
+              63.29731294337242,
+              14.004333354291356
+            ],
+            "maxTime": [
+              0.19047619615282332,
+              0.3312629498309971,
+              0.3312629498309971
+            ]
+          },
+          "hind.R": {
+            "min": [
+              50.25794826120079,
+              62.049192478581666
+            ],
+            "max": [
+              66.46943619118068,
+              68.82275363034552
+            ],
+            "maxTime": [
+              0.3312629498309971,
+              0.3312629498309971
+            ]
+          }
+        }
+      },
+      {
+        "clip": "attack",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              24.669590973103034,
+              40.70730403129028,
+              7.4127962853979
+            ],
+            "max": [
+              38.2663419099777,
+              65.18894360152895,
+              14.335907015623093
+            ],
+            "maxTime": [
+              0.2666666575840541,
+              0.5999999795641218,
+              0.5999999795641218
+            ]
+          },
+          "hind.L": {
+            "min": [
+              68.66540889986126,
+              70.74930353854026
+            ],
+            "max": [
+              82.49886450077793,
+              72.48818583445767
+            ],
+            "maxTime": [
+              0.39999998637608114,
+              0.2999999897820609
+            ]
+          },
+          "front.R": {
+            "min": [
+              19.185222905548752,
+              38.28064419946601,
+              6.984071279887879
+            ],
+            "max": [
+              35.10176690086587,
+              66.65452408930723,
+              14.662610456446597
+            ],
+            "maxTime": [
+              0.2666666575840541,
+              0.6333333117621285,
+              0.6333333117621285
+            ]
+          },
+          "hind.R": {
+            "min": [
+              67.07370374341062,
+              69.66377311631605
+            ],
+            "max": [
+              80.22959996140597,
+              71.55385465751074
+            ],
+            "maxTime": [
+              0.39999998637608114,
+              0.2999999897820609
+            ]
+          }
+        }
+      },
+      {
+        "clip": "death",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              21.327193958608877,
+              25.18224919764234,
+              6.166377518674764
+            ],
+            "max": [
+              47.90529545523639,
+              32.09926324356678,
+              6.343199559134687
+            ],
+            "maxTime": [
+              1.0416666269302368,
+              0.8083333024978637,
+              0.8166666355133056
+            ]
+          },
+          "hind.L": {
+            "min": [
+              50.427291862366324,
+              62.152213047982535
+            ],
+            "max": [
+              95.78866405368022,
+              73.47363966879001
+            ],
+            "maxTime": [
+              1.0416666269302368,
+              1.0416666269302368
+            ]
+          },
+          "front.R": {
+            "min": [
+              21.327215447389953,
+              25.182270682958695,
+              6.166405677381484
+            ],
+            "max": [
+              63.00108443755701,
+              41.25665109024407,
+              7.735337229317521
+            ],
+            "maxTime": [
+              1.0416666269302368,
+              0.8749999666213989,
+              0.8749999666213989
+            ]
+          },
+          "hind.R": {
+            "min": [
+              50.427291862366346,
+              62.15221304798255
+            ],
+            "max": [
+              104.03774236779684,
+              74.76663572052287
+            ],
+            "maxTime": [
+              1.0166666278839112,
+              1.0416666269302368
+            ]
+          }
+        }
+      },
+      {
+        "clip": "sleep",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              12.836053983255741,
+              66.87923125337507,
+              14.68011981671223
+            ],
+            "max": [
+              12.836053983255741,
+              66.87923125337507,
+              14.68011981671223
+            ],
+            "maxTime": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "hind.L": {
+            "min": [
+              97.42180386083486,
+              73.07844253512164
+            ],
+            "max": [
+              97.42180386083486,
+              73.07844253512164
+            ],
+            "maxTime": [
+              0.0,
+              0.0
+            ]
+          },
+          "front.R": {
+            "min": [
+              12.836054807190804,
+              66.87923125337507,
+              14.680119118290966
+            ],
+            "max": [
+              12.836054807190804,
+              66.87923125337507,
+              14.680119118290966
+            ],
+            "maxTime": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "hind.R": {
+            "min": [
+              97.42180386083486,
+              73.07844253512164
+            ],
+            "max": [
+              97.42180386083486,
+              73.07844253512164
+            ],
+            "maxTime": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      {
+        "clip": "howl",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              30.361088368028238,
+              20.43244854609964,
+              6.353322421480774
+            ],
+            "max": [
+              36.86373935273721,
+              20.595621148494377,
+              6.361357866818936
+            ],
+            "maxTime": [
+              1.220377384941533,
+              0.29056604403369835,
+              0.1328301915582621
+            ]
+          },
+          "hind.L": {
+            "min": [
+              93.4900425858184,
+              74.18629487295178
+            ],
+            "max": [
+              93.49005270498652,
+              74.1862989164392
+            ],
+            "maxTime": [
+              0.7222641665980502,
+              0.7554717144876156
+            ]
+          },
+          "front.R": {
+            "min": [
+              30.361068858098413,
+              20.432441817990977,
+              6.353322793981274
+            ],
+            "max": [
+              36.8637347417663,
+              20.59561229964029,
+              6.361358552570978
+            ],
+            "maxTime": [
+              1.220377384941533,
+              0.29056604403369835,
+              0.1328301915582621
+            ]
+          },
+          "hind.R": {
+            "min": [
+              93.49007686203964,
+              74.18629527194678
+            ],
+            "max": [
+              93.4900818149841,
+              74.18629561463675
+            ],
+            "maxTime": [
+              1.3116981416378382,
+              1.2784905937482727
+            ]
+          }
+        }
+      },
+      {
+        "clip": "greet",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              6.3960823348458025,
+              58.89818283128205,
+              12.126978950520137
+            ],
+            "max": [
+              10.97579972943705,
+              61.64072812640767,
+              12.952381375518849
+            ],
+            "maxTime": [
+              1.4500000476837158,
+              0.7208571665627616,
+              0.7208571665627616
+            ]
+          },
+          "hind.L": {
+            "min": [
+              72.09942987834484,
+              69.91133870615886
+            ],
+            "max": [
+              77.4524302985257,
+              70.88986073225678
+            ],
+            "maxTime": [
+              0.7291428811209543,
+              0.7291428811209543
+            ]
+          },
+          "front.R": {
+            "min": [
+              4.423739680040275,
+              54.664108638333914,
+              10.701939195051363
+            ],
+            "max": [
+              9.187661514462064,
+              56.385188588347056,
+              11.15602810804189
+            ],
+            "maxTime": [
+              1.4500000476837158,
+              0.8534285994938442,
+              0.8948571722848074
+            ]
+          },
+          "hind.R": {
+            "min": [
+              77.17542274026647,
+              72.36872293451476
+            ],
+            "max": [
+              81.54729153553701,
+              72.75071920542908
+            ],
+            "maxTime": [
+              0.7291428811209543,
+              0.7291428811209543
+            ]
+          }
+        }
+      },
+      {
+        "clip": "idle_alt",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              6.5141824196516795,
+              59.06691930896621,
+              12.185445841629194
+            ],
+            "max": [
+              11.11856990482295,
+              61.8053826264279,
+              13.011472679545012
+            ],
+            "maxTime": [
+              0.0,
+              1.633333294391632,
+              1.633333294391632
+            ]
+          },
+          "hind.L": {
+            "min": [
+              72.03566816002987,
+              69.8739424871416
+            ],
+            "max": [
+              77.39332118449967,
+              70.86907393520067
+            ],
+            "maxTime": [
+              1.6999999594688415,
+              1.6999999594688415
+            ]
+          },
+          "front.R": {
+            "min": [
+              4.4745472065411915,
+              54.86722974276707,
+              10.765488589931495
+            ],
+            "max": [
+              9.299731582838696,
+              56.56312719867817,
+              11.215546782209156
+            ],
+            "maxTime": [
+              0.0,
+              1.9999999523162844,
+              2.133333282470703
+            ]
+          },
+          "hind.R": {
+            "min": [
+              77.16355903540277,
+              72.34772208926381
+            ],
+            "max": [
+              81.52886960150607,
+              72.73065794102932
+            ],
+            "maxTime": [
+              1.6999999594688415,
+              1.633333294391632
+            ]
+          }
+        }
+      },
+      {
+        "clip": "sniff",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              37.384889618145756,
+              45.033129923484886,
+              8.46440691917981
+            ],
+            "max": [
+              41.05522559072101,
+              50.85733216452854,
+              10.082274445615457
+            ],
+            "maxTime": [
+              1.9333333333333333,
+              1.9,
+              1.9
+            ]
+          },
+          "hind.L": {
+            "min": [
+              62.99907882837657,
+              67.80051583044866
+            ],
+            "max": [
+              67.87314755067743,
+              69.183894233299
+            ],
+            "maxTime": [
+              1.9,
+              1.9
+            ]
+          },
+          "front.R": {
+            "min": [
+              37.38501292433194,
+              45.03325232306513,
+              8.464436878497096
+            ],
+            "max": [
+              41.05527455228767,
+              50.85738104588319,
+              10.082289736991033
+            ],
+            "maxTime": [
+              1.9333333333333333,
+              1.9,
+              1.9
+            ]
+          },
+          "hind.R": {
+            "min": [
+              62.99916304705367,
+              67.80054667823227
+            ],
+            "max": [
+              67.87321405976297,
+              69.18390933383756
+            ],
+            "maxTime": [
+              1.9,
+              1.9
+            ]
+          }
+        }
+      },
+      {
+        "clip": "eat",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              37.38488961772626,
+              45.03312988084086,
+              8.464406198080534
+            ],
+            "max": [
+              41.05698866323,
+              50.83651548481445,
+              10.07617848974169
+            ],
+            "maxTime": [
+              1.2544133291808988,
+              1.279335448303698,
+              1.279335448303698
+            ]
+          },
+          "hind.L": {
+            "min": [
+              62.99907882837657,
+              67.80051583044866
+            ],
+            "max": [
+              67.86419818149956,
+              69.18162584802518
+            ],
+            "maxTime": [
+              1.279335448303698,
+              1.279335448303698
+            ]
+          },
+          "front.R": {
+            "min": [
+              37.38501367671551,
+              45.03325232305711,
+              8.464436878570693
+            ],
+            "max": [
+              41.05702608721193,
+              50.83657055321302,
+              10.076195860227106
+            ],
+            "maxTime": [
+              1.279335448303698,
+              1.279335448303698,
+              1.279335448303698
+            ]
+          },
+          "hind.R": {
+            "min": [
+              62.99916657220495,
+              67.80054669679758
+            ],
+            "max": [
+              67.86426565133166,
+              69.18164511562057
+            ],
+            "maxTime": [
+              1.279335448303698,
+              1.279335448303698
+            ]
+          }
+        }
+      },
+      {
+        "clip": "look",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              6.515132266827058,
+              59.06691930896621,
+              12.185445841629194
+            ],
+            "max": [
+              11.11856990482295,
+              61.804390090600066,
+              13.01108387717938
+            ],
+            "maxTime": [
+              0.0,
+              1.2333333333333334,
+              1.2333333333333334
+            ]
+          },
+          "hind.L": {
+            "min": [
+              72.03566816002987,
+              69.8739424871416
+            ],
+            "max": [
+              77.39056614751841,
+              70.86864774650687
+            ],
+            "maxTime": [
+              1.2666666666666666,
+              1.2666666666666666
+            ]
+          },
+          "front.R": {
+            "min": [
+              4.475035301445018,
+              54.86722974276707,
+              10.765488589931495
+            ],
+            "max": [
+              9.299731582838696,
+              56.56312718055247,
+              11.21554678102717
+            ],
+            "maxTime": [
+              0.0,
+              1.5,
+              1.6
+            ]
+          },
+          "hind.R": {
+            "min": [
+              77.16355903540277,
+              72.34772208926381
+            ],
+            "max": [
+              81.52762609622613,
+              72.730620517394
+            ],
+            "maxTime": [
+              1.2666666666666666,
+              1.2333333333333334
+            ]
+          }
+        }
+      },
+      {
+        "clip": "bark",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              37.38213158626575,
+              42.967829453667164,
+              7.976573482438046
+            ],
+            "max": [
+              38.30154764750641,
+              46.599604589881515,
+              8.86206696857947
+            ],
+            "maxTime": [
+              0.29999999489103046,
+              0.0,
+              0.0
+            ]
+          },
+          "hind.L": {
+            "min": [
+              64.17783516019155,
+              68.1958671792093
+            ],
+            "max": [
+              64.6178693809369,
+              68.34722674829491
+            ],
+            "maxTime": [
+              0.0,
+              0.0
+            ]
+          },
+          "front.R": {
+            "min": [
+              37.3831603518087,
+              42.96914788013844,
+              7.976873200139559
+            ],
+            "max": [
+              38.30277176785136,
+              46.60082232813043,
+              8.862389401206636
+            ],
+            "maxTime": [
+              0.29999999489103046,
+              0.0,
+              0.0
+            ]
+          },
+          "hind.R": {
+            "min": [
+              64.17744869418522,
+              68.19574733569999
+            ],
+            "max": [
+              64.61749432608778,
+              68.34711648081029
+            ],
+            "maxTime": [
+              0.699999988079071,
+              0.699999988079071
+            ]
+          }
+        }
+      },
+      {
+        "clip": "curious",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              6.517008849253454,
+              59.06691930896621,
+              12.185445841629194
+            ],
+            "max": [
+              11.11856990482295,
+              61.802754528243426,
+              13.010973744482069
+            ],
+            "maxTime": [
+              0.0,
+              0.8666666437078405,
+              0.8666666437078405
+            ]
+          },
+          "hind.L": {
+            "min": [
+              72.03566816002987,
+              69.8739424871416
+            ],
+            "max": [
+              77.38573936496587,
+              70.86785441029656
+            ],
+            "maxTime": [
+              0.9333333086084437,
+              0.9333333086084437
+            ]
+          },
+          "front.R": {
+            "min": [
+              4.4786081566882,
+              54.86722974276707,
+              10.765488589931495
+            ],
+            "max": [
+              9.299731582838696,
+              56.5635323981247,
+              11.214819874457925
+            ],
+            "maxTime": [
+              0.0,
+              1.06666663840965,
+              1.1666666357605546
+            ]
+          },
+          "hind.R": {
+            "min": [
+              77.16355903540277,
+              72.34772208926381
+            ],
+            "max": [
+              81.52511472705267,
+              72.73054586025947
+            ],
+            "maxTime": [
+              0.8999999761581421,
+              0.8999999761581421
+            ]
+          }
+        }
+      },
+      {
+        "clip": "surprise",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              37.38488961772628,
+              45.033129880838565,
+              8.464407189012988
+            ],
+            "max": [
+              41.05698668461368,
+              50.836511134046084,
+              10.076178695420698
+            ],
+            "maxTime": [
+              0.43333332185392026,
+              0.43333332185392026,
+              0.43333332185392026
+            ]
+          },
+          "hind.L": {
+            "min": [
+              62.99907882837657,
+              67.80051583044867
+            ],
+            "max": [
+              67.86419466596689,
+              69.18162653070439
+            ],
+            "maxTime": [
+              0.43333332185392026,
+              0.43333332185392026
+            ]
+          },
+          "front.R": {
+            "min": [
+              37.38501292432887,
+              45.033252322942666,
+              8.464436878497052
+            ],
+            "max": [
+              41.057026845835786,
+              50.836572211494946,
+              10.0761962468307
+            ],
+            "maxTime": [
+              0.43333332185392026,
+              0.43333332185392026,
+              0.43333332185392026
+            ]
+          },
+          "hind.R": {
+            "min": [
+              62.99916657220495,
+              67.80054669679755
+            ],
+            "max": [
+              67.8642671005953,
+              69.1816419000945
+            ],
+            "maxTime": [
+              0.43333332185392026,
+              0.43333332185392026
+            ]
+          }
+        }
+      },
+      {
+        "clip": "sad",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              37.384889619404156,
+              45.0331388018607,
+              8.46440778924886
+            ],
+            "max": [
+              41.05522559252057,
+              50.83356927923293,
+              10.075291440178754
+            ],
+            "maxTime": [
+              0.9666666666666667,
+              0.9666666666666667,
+              0.9666666666666667
+            ]
+          },
+          "hind.L": {
+            "min": [
+              62.99907882837657,
+              67.80051583044866
+            ],
+            "max": [
+              67.86163817815354,
+              69.18097718909885
+            ],
+            "maxTime": [
+              0.9666666666666667,
+              0.9666666666666667
+            ]
+          },
+          "front.R": {
+            "min": [
+              37.38501293408106,
+              45.03325232324879,
+              8.464436878515464
+            ],
+            "max": [
+              41.055271369721446,
+              50.8336303542988,
+              10.07530871508695
+            ],
+            "maxTime": [
+              0.9666666666666667,
+              0.9666666666666667,
+              0.9666666666666667
+            ]
+          },
+          "hind.R": {
+            "min": [
+              62.99916657220495,
+              67.80054669679758
+            ],
+            "max": [
+              67.86171079409388,
+              69.18099649183053
+            ],
+            "maxTime": [
+              0.9666666666666667,
+              0.9666666666666667
+            ]
+          }
+        }
+      },
+      {
+        "clip": "fear",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              32.11712103096612,
+              45.03312988083855,
+              8.464406627977233
+            ],
+            "max": [
+              62.62648633278895,
+              63.82582782997196,
+              14.503916917313243
+            ],
+            "maxTime": [
+              0.5583333217579386,
+              0.6833333191664324,
+              0.6583333196847336
+            ]
+          },
+          "hind.L": {
+            "min": [
+              62.999078828376554,
+              67.80051583044866
+            ],
+            "max": [
+              104.0389514056119,
+              100.90805327379329
+            ],
+            "maxTime": [
+              0.6916666523269985,
+              0.6916666523269985
+            ]
+          },
+          "front.R": {
+            "min": [
+              29.837814898462778,
+              45.033252323187575,
+              8.464436878497052
+            ],
+            "max": [
+              44.804645656447626,
+              57.78918316708578,
+              12.199171978866934
+            ],
+            "maxTime": [
+              0.8499999823777573,
+              0.6916666523269985,
+              0.7166666518086973
+            ]
+          },
+          "hind.R": {
+            "min": [
+              57.30984521376228,
+              64.85941949399408
+            ],
+            "max": [
+              104.0386094375542,
+              100.2490634911058
+            ],
+            "maxTime": [
+              0.3249999932620837,
+              0.3249999932620837
+            ]
+          }
+        }
+      },
+      {
+        "clip": "laugh",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              37.38488961813223,
+              45.03313203934642,
+              8.464406908931421
+            ],
+            "max": [
+              41.05190874107555,
+              50.82798731303075,
+              10.073607910997731
+            ],
+            "maxTime": [
+              0.7249999776963264,
+              0.7249999776963264,
+              0.7249999776963264
+            ]
+          },
+          "hind.L": {
+            "min": [
+              62.99907882837657,
+              67.80051583044866
+            ],
+            "max": [
+              67.85678267047686,
+              69.17974662370524
+            ],
+            "maxTime": [
+              0.7249999776963264,
+              0.7249999776963264
+            ]
+          },
+          "front.R": {
+            "min": [
+              37.38501614455884,
+              45.03325232343247,
+              8.464436878570693
+            ],
+            "max": [
+              41.05195546022986,
+              50.828042430224166,
+              10.073623286110852
+            ],
+            "maxTime": [
+              0.7249999776963264,
+              0.7249999776963264,
+              0.7249999776963264
+            ]
+          },
+          "hind.R": {
+            "min": [
+              62.99916657220495,
+              67.80054669679758
+            ],
+            "max": [
+              67.85685527604358,
+              69.17976215585733
+            ],
+            "maxTime": [
+              0.7249999776963264,
+              0.7249999776963264
+            ]
+          }
+        }
+      },
+      {
+        "clip": "play_bow",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              2.961343746448109,
+              41.873839173829985,
+              7.370900942193918
+            ],
+            "max": [
+              47.90795327454538,
+              68.38111128753168,
+              15.311992617495147
+            ],
+            "maxTime": [
+              0.16666665909782288,
+              2.0999999046325684,
+              2.0999999046325684
+            ]
+          },
+          "hind.L": {
+            "min": [
+              60.52581135725408,
+              66.90938680729467
+            ],
+            "max": [
+              64.73329497308443,
+              68.36490365173127
+            ],
+            "maxTime": [
+              0.09999999545869373,
+              0.09999999545869373
+            ]
+          },
+          "front.R": {
+            "min": [
+              2.96320981146247,
+              37.75690794883325,
+              6.864525061206861
+            ],
+            "max": [
+              43.21551027618568,
+              68.34633174868773,
+              15.295186844359023
+            ],
+            "maxTime": [
+              0.1333333272782583,
+              2.0999999046325684,
+              2.0999999046325684
+            ]
+          },
+          "hind.R": {
+            "min": [
+              60.52541848780243,
+              66.90925188482404
+            ],
+            "max": [
+              64.73290482018496,
+              68.36478932478802
+            ],
+            "maxTime": [
+              0.09999999545869373,
+              0.09999999545869373
+            ]
+          }
+        }
+      },
+      {
+        "clip": "stretch",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              2.963003205252565,
+              41.89805757787143,
+              7.3744235010890336
+            ],
+            "max": [
+              47.99377185185101,
+              68.38111128753167,
+              15.31199261749517
+            ],
+            "maxTime": [
+              0.2,
+              2.5,
+              2.5
+            ]
+          },
+          "hind.L": {
+            "min": [
+              60.56211136072382,
+              66.92850999065239
+            ],
+            "max": [
+              64.72397062936601,
+              68.3552685708138
+            ],
+            "maxTime": [
+              0.13333333333333333,
+              0.13333333333333333
+            ]
+          },
+          "front.R": {
+            "min": [
+              2.9616282230029065,
+              37.12561439360957,
+              6.795664776353265
+            ],
+            "max": [
+              43.00921566850429,
+              68.34633174868772,
+              15.295186844358998
+            ],
+            "maxTime": [
+              0.16666666666666666,
+              2.5,
+              2.5
+            ]
+          },
+          "hind.R": {
+            "min": [
+              60.56170622460495,
+              66.92836560849908
+            ],
+            "max": [
+              64.72358395829939,
+              68.3551581553873
+            ],
+            "maxTime": [
+              0.13333333333333333,
+              0.13333333333333333
+            ]
+          }
+        }
+      },
+      {
+        "clip": "defend",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              32.62858460850945,
+              45.033138802105626,
+              8.464408069766705
+            ],
+            "max": [
+              60.93803413715744,
+              63.40547143866667,
+              14.374220079745362
+            ],
+            "maxTime": [
+              0.45833332758200795,
+              0.5583333263271733,
+              0.5583333263271733
+            ]
+          },
+          "hind.L": {
+            "min": [
+              62.99907882837657,
+              67.80051583044866
+            ],
+            "max": [
+              104.03876520374254,
+              100.90644771853964
+            ],
+            "maxTime": [
+              0.6249999921572835,
+              0.6249999921572835
+            ]
+          },
+          "front.R": {
+            "min": [
+              30.594832034435377,
+              45.03325232318758,
+              8.464437159016144
+            ],
+            "max": [
+              44.34490150809652,
+              57.284443921042055,
+              12.044730808302477
+            ],
+            "maxTime": [
+              0.6916666579873938,
+              0.5583333263271733,
+              0.5833333260134647
+            ]
+          },
+          "hind.R": {
+            "min": [
+              57.433698737716654,
+              64.98680211948553
+            ],
+            "max": [
+              103.71727688931436,
+              97.23299541138937
+            ],
+            "maxTime": [
+              0.2583333300916772,
+              0.2583333300916772
+            ]
+          }
+        }
+      },
+      {
+        "clip": "help_owner",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              37.384889619404156,
+              45.033138802165716,
+              8.46440835028458
+            ],
+            "max": [
+              41.05100270878287,
+              50.82645063964546,
+              10.073144145437896
+            ],
+            "maxTime": [
+              0.6542944900828637,
+              0.6542944900828637,
+              0.6542944900828637
+            ]
+          },
+          "hind.L": {
+            "min": [
+              62.99907882837657,
+              67.80051583044866
+            ],
+            "max": [
+              67.85545942557613,
+              69.1794090404024
+            ],
+            "maxTime": [
+              0.6542944900828637,
+              0.6542944900828637
+            ]
+          },
+          "front.R": {
+            "min": [
+              37.385013714566995,
+              45.03325232324767,
+              8.46443687851516
+            ],
+            "max": [
+              41.05106247941294,
+              50.8265113514655,
+              10.07316258212397
+            ],
+            "maxTime": [
+              0.6542944900828637,
+              0.6542944900828637,
+              0.6542944900828637
+            ]
+          },
+          "hind.R": {
+            "min": [
+              62.99916657220495,
+              67.80054669679758
+            ],
+            "max": [
+              67.8555359801246,
+              69.17942904910964
+            ],
+            "maxTime": [
+              0.6542944900828637,
+              0.6542944900828637
+            ]
+          }
+        }
+      },
+      {
+        "clip": "victory",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              6.4738112836993045,
+              18.397707765291585,
+              6.166379973810077
+            ],
+            "max": [
+              40.33732784341829,
+              60.37219343328326,
+              12.63934425555103
+            ],
+            "maxTime": [
+              0.558333316156941,
+              0.25833332538604736,
+              0.25833332538604736
+            ]
+          },
+          "hind.L": {
+            "min": [
+              35.75306050754743,
+              51.496884744639196
+            ],
+            "max": [
+              88.89970584450971,
+              74.45924776745187
+            ],
+            "maxTime": [
+              0.524999983849064,
+              0.6583333130805723
+            ]
+          },
+          "front.R": {
+            "min": [
+              4.032960669534896,
+              16.892983743674655,
+              6.173639627879188
+            ],
+            "max": [
+              57.47615758239256,
+              68.93031473382247,
+              16.620679581601674
+            ],
+            "maxTime": [
+              1.2166666292375135,
+              0.23333332615513955,
+              0.23333332615513955
+            ]
+          },
+          "hind.R": {
+            "min": [
+              53.58512058919082,
+              63.11387888767251
+            ],
+            "max": [
+              68.31421674350935,
+              71.51473479618471
+            ],
+            "maxTime": [
+              0.6916666453884494,
+              0.7249999776963264
+            ]
+          }
+        }
+      },
+      {
+        "clip": "dodge_left",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              35.027668719131725,
+              45.03312988083859,
+              8.464406627977278
+            ],
+            "max": [
+              62.52308636539127,
+              64.64880944691562,
+              14.95570816706977
+            ],
+            "maxTime": [
+              0.29760000228881833,
+              0.355466669400533,
+              0.355466669400533
+            ]
+          },
+          "hind.L": {
+            "min": [
+              62.99907882837657,
+              67.80051583044866
+            ],
+            "max": [
+              104.03869288339192,
+              100.90576603506516
+            ],
+            "maxTime": [
+              0.3885333363215128,
+              0.3885333363215128
+            ]
+          },
+          "front.R": {
+            "min": [
+              30.18542817118035,
+              45.03325232294269,
+              8.464436878497096
+            ],
+            "max": [
+              41.6976784557196,
+              52.6849144184856,
+              10.528607148101003
+            ],
+            "maxTime": [
+              0.45466667016347245,
+              0.36373333613077796,
+              0.36373333613077796
+            ]
+          },
+          "hind.R": {
+            "min": [
+              57.82678969822823,
+              65.29371424925787
+            ],
+            "max": [
+              97.46416760595405,
+              70.56619265877427
+            ],
+            "maxTime": [
+              0.16533333460489907,
+              0.2645333353678385
+            ]
+          }
+        }
+      },
+      {
+        "clip": "dodge_right",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              32.284159721525114,
+              44.3591049266358,
+              8.243956062502704
+            ],
+            "max": [
+              53.10565296456401,
+              57.93394604017298,
+              12.4083910178109
+            ],
+            "maxTime": [
+              0.2893333355585734,
+              0.355466669400533,
+              0.355466669400533
+            ]
+          },
+          "hind.L": {
+            "min": [
+              62.99907882837657,
+              67.80051583044866
+            ],
+            "max": [
+              104.03869288339192,
+              100.90576603506516
+            ],
+            "maxTime": [
+              0.3885333363215128,
+              0.3885333363215128
+            ]
+          },
+          "front.R": {
+            "min": [
+              34.48440146345227,
+              45.03325232294265,
+              8.464436878497052
+            ],
+            "max": [
+              45.92556893628932,
+              60.50810496820279,
+              13.15921542386151
+            ],
+            "maxTime": [
+              0.45466667016347245,
+              0.355466669400533,
+              0.355466669400533
+            ]
+          },
+          "hind.R": {
+            "min": [
+              57.82678969822823,
+              65.29371424925787
+            ],
+            "max": [
+              97.46416760595405,
+              70.56619265877427
+            ],
+            "maxTime": [
+              0.16533333460489907,
+              0.2645333353678385
+            ]
+          }
+        }
+      },
+      {
+        "clip": "wake",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              12.836053983255741,
+              25.182416427058566,
+              6.1666262042496065
+            ],
+            "max": [
+              33.539567351402454,
+              66.87923125337507,
+              14.68011981671223
+            ],
+            "maxTime": [
+              0.9333333333333333,
+              0.0,
+              0.0
+            ]
+          },
+          "hind.L": {
+            "min": [
+              50.427291862366346,
+              62.152213047982535
+            ],
+            "max": [
+              97.48312967194342,
+              73.07844253512164
+            ],
+            "maxTime": [
+              0.1,
+              0.0
+            ]
+          },
+          "front.R": {
+            "min": [
+              12.836054807190804,
+              25.182416427058566,
+              6.166403175814561
+            ],
+            "max": [
+              32.31970140619614,
+              66.87923125337507,
+              14.680119118290966
+            ],
+            "maxTime": [
+              0.9666666666666667,
+              0.0,
+              0.0
+            ]
+          },
+          "hind.R": {
+            "min": [
+              50.427291862366346,
+              62.152213047982535
+            ],
+            "max": [
+              97.42180386083486,
+              73.07943183697154
+            ],
+            "maxTime": [
+              0.0,
+              0.1
+            ]
+          }
+        }
+      },
+      {
+        "clip": "accelerate",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              12.216721428833694,
+              28.065797080348304,
+              6.171247202288061
+            ],
+            "max": [
+              54.65747499920963,
+              57.67198801962948,
+              12.316231334120621
+            ],
+            "maxTime": [
+              0.3249999880790711,
+              0.358333320189745,
+              0.358333320189745
+            ]
+          },
+          "hind.L": {
+            "min": [
+              61.95536162647832,
+              67.07963791226526
+            ],
+            "max": [
+              104.03888767082488,
+              100.9078229519395
+            ],
+            "maxTime": [
+              0.42499998441109293,
+              0.42499998441109293
+            ]
+          },
+          "front.R": {
+            "min": [
+              24.97761028966698,
+              38.97012481808544,
+              7.183143400566034
+            ],
+            "max": [
+              70.9022160663347,
+              48.79636355440608,
+              9.4609011488115
+            ],
+            "maxTime": [
+              0.6499999761581421,
+              0.13333332844269583,
+              0.13333332844269583
+            ]
+          },
+          "hind.R": {
+            "min": [
+              50.59074123631791,
+              61.19789384722427
+            ],
+            "max": [
+              83.67077168913028,
+              72.84109149138679
+            ],
+            "maxTime": [
+              0.6499999761581421,
+              0.6499999761581421
+            ]
+          }
+        }
+      },
+      {
+        "clip": "brake",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              23.993556561744853,
+              25.387985300771273,
+              6.17265395630444
+            ],
+            "max": [
+              55.15306724530276,
+              55.63838518240191,
+              11.633513033149331
+            ],
+            "maxTime": [
+              0.3249999880790711,
+              0.358333320189745,
+              0.358333320189745
+            ]
+          },
+          "hind.L": {
+            "min": [
+              57.14205630206822,
+              64.24046685254343
+            ],
+            "max": [
+              104.03760578284084,
+              98.97103371518509
+            ],
+            "maxTime": [
+              0.42499998441109293,
+              0.42499998441109293
+            ]
+          },
+          "front.R": {
+            "min": [
+              17.086881758116533,
+              35.92633487168131,
+              6.656146519435695
+            ],
+            "max": [
+              71.55534968350423,
+              62.38980331523855,
+              13.975788804426458
+            ],
+            "maxTime": [
+              0.033333332110673956,
+              0.12499999541502733,
+              0.09999999633202186
+            ]
+          },
+          "hind.R": {
+            "min": [
+              51.19729515286081,
+              61.84819888100346
+            ],
+            "max": [
+              82.90966592550188,
+              73.10755000066082
+            ],
+            "maxTime": [
+              0.0,
+              0.06666666422134791
+            ]
+          }
+        }
+      },
+      {
+        "clip": "turn_left",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              11.101512666689137,
+              28.872461029752603,
+              6.183072493614711
+            ],
+            "max": [
+              75.04242050002173,
+              65.09059781774887,
+              15.010458031301281
+            ],
+            "maxTime": [
+              0.397575754107851,
+              0.45555555158191263,
+              0.45555555158191263
+            ]
+          },
+          "hind.L": {
+            "min": [
+              58.10519204403121,
+              64.49074974518203
+            ],
+            "max": [
+              80.70703775392766,
+              73.43664994770478
+            ],
+            "maxTime": [
+              0.4224242387395917,
+              0.48868686442423354
+            ]
+          },
+          "front.R": {
+            "min": [
+              12.378259202753275,
+              28.85046551856771,
+              6.182688620731062
+            ],
+            "max": [
+              74.53415000316004,
+              64.93486191120019,
+              14.796759171657266
+            ],
+            "maxTime": [
+              0.09111111031638253,
+              0.15737373600102436,
+              0.15737373600102436
+            ]
+          },
+          "hind.R": {
+            "min": [
+              58.225558591476506,
+              64.66606278795766
+            ],
+            "max": [
+              83.67077168913028,
+              73.18896247612444
+            ],
+            "maxTime": [
+              0.8199999928474426,
+              0.06626262568464183
+            ]
+          }
+        }
+      },
+      {
+        "clip": "turn_right",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              11.101512666689137,
+              28.872461029752603,
+              6.183072493614711
+            ],
+            "max": [
+              75.04242050002173,
+              65.09059781774887,
+              15.010458031301281
+            ],
+            "maxTime": [
+              0.397575754107851,
+              0.45555555158191263,
+              0.45555555158191263
+            ]
+          },
+          "hind.L": {
+            "min": [
+              58.10519204403121,
+              64.49074974518203
+            ],
+            "max": [
+              80.70703775392766,
+              73.43664994770478
+            ],
+            "maxTime": [
+              0.4224242387395917,
+              0.48868686442423354
+            ]
+          },
+          "front.R": {
+            "min": [
+              12.378259202753275,
+              28.85046551856771,
+              6.182688620731062
+            ],
+            "max": [
+              74.53415000316004,
+              64.93486191120019,
+              14.796759171657266
+            ],
+            "maxTime": [
+              0.09111111031638253,
+              0.15737373600102436,
+              0.15737373600102436
+            ]
+          },
+          "hind.R": {
+            "min": [
+              58.225558591476506,
+              64.66606278795766
+            ],
+            "max": [
+              83.67077168913028,
+              73.18896247612444
+            ],
+            "maxTime": [
+              0.8199999928474426,
+              0.06626262568464183
+            ]
+          }
+        }
+      },
+      {
+        "clip": "hit_left",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              35.30288631338871,
+              45.033138801860694,
+              8.464407789248817
+            ],
+            "max": [
+              62.27009195881188,
+              64.28173395246402,
+              14.84187360303909
+            ],
+            "maxTime": [
+              0.3209876638871652,
+              0.37860083432845126,
+              0.37860083432845126
+            ]
+          },
+          "hind.L": {
+            "min": [
+              62.999078828376554,
+              67.80051583044866
+            ],
+            "max": [
+              104.03888349421466,
+              100.90921871649334
+            ],
+            "maxTime": [
+              0.4444444576899211,
+              0.4444444576899211
+            ]
+          },
+          "front.R": {
+            "min": [
+              30.24705092818351,
+              45.03325232318758,
+              8.464436878497096
+            ],
+            "max": [
+              41.57692372317732,
+              52.55410223540458,
+              10.473525965027514
+            ],
+            "maxTime": [
+              0.5020576281312071,
+              0.37860083432845126,
+              0.37860083432845126
+            ]
+          },
+          "hind.R": {
+            "min": [
+              57.63594780126765,
+              65.21453278287701
+            ],
+            "max": [
+              92.52993267571946,
+              70.4484006453024
+            ],
+            "maxTime": [
+              0.15637860548349075,
+              0.2798353992862466
+            ]
+          }
+        }
+      },
+      {
+        "clip": "hit_right",
+        "sampleHz": 120,
+        "chains": {
+          "front.L": {
+            "min": [
+              32.50370948213157,
+              44.596474291251354,
+              8.312517617908167
+            ],
+            "max": [
+              52.8894231098483,
+              57.71366583593423,
+              12.347251317761009
+            ],
+            "maxTime": [
+              0.3127572109669815,
+              0.37860083432845126,
+              0.37860083432845126
+            ]
+          },
+          "hind.L": {
+            "min": [
+              62.999078828376554,
+              67.80051583044866
+            ],
+            "max": [
+              104.03888349421466,
+              100.90921871649334
+            ],
+            "maxTime": [
+              0.4444444576899211,
+              0.4444444576899211
+            ]
+          },
+          "front.R": {
+            "min": [
+              34.56054961019435,
+              45.03325232294267,
+              8.464436597978082
+            ],
+            "max": [
+              45.82063989637576,
+              60.44276298707002,
+              13.130190768697892
+            ],
+            "maxTime": [
+              0.47736626937065596,
+              0.37860083432845126,
+              0.37860083432845126
+            ]
+          },
+          "hind.R": {
+            "min": [
+              57.63594780126765,
+              65.21453278287701
+            ],
+            "max": [
+              92.52993267571946,
+              70.4484006453024
+            ],
+            "maxTime": [
+              0.15637860548349075,
+              0.2798353992862466
+            ]
+          }
+        }
+      }
+    ],
+    "note": "Segment bend angles; not universal anatomical limits. View together with silhouette, contact and deformation."
+  },
+  "visualAcceptance": "pending",
+  "runtimeGameVerified": false
+}
