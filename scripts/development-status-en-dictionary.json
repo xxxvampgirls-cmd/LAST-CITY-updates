@@ -246,5 +246,10 @@
   "Буран и Орешек — визуальная приёмка": "Buran and Oreshek — visual acceptance",
   "Два кандидата проверены в настоящей галерее; в матч не добавлены.": "Two candidates tested in the real gallery; not added to matches.",
   "Восемь действующих; Буран и Орешек готовы к визуальной приёмке, шесть других моделей остаются.": "Eight shipped; Buran and Oreshek ready for visual review, six other models remain.",
-  "Орешек (кандидат): 9 клипов, 274 отсчёта, исправленная опора, реальная галерея без ошибок; не опубликован.": "Oreshek (candidate): nine clips, 274 samples, corrected grounding, real gallery without errors; not released."
+  "Орешек (кандидат): 9 клипов, 274 отсчёта, исправленная опора, реальная галерея без ошибок; не опубликован.": "Oreshek (candidate): nine clips, 274 samples, corrected grounding, real gallery without errors; not released.",
+  "Буран и Орешек — тестовая интеграция и визуальная приёмка": "Buran and Oreshek — test integration and visual acceptance",
+  "Черновик PR #191: реальные 3D модели, способности 7 уровня и опора проверены; CI и визуальная приёмка впереди.": "Draft PR #191: real 3D models, level-seven abilities and grounding checked; CI and visual acceptance pending.",
+  "Восемь в опубликованной игре; два новых питомца в тестовом PR #191; шесть моделей остаются.": "Eight in production; two new pets in test PR #191; six models remain.",
+  "Два кандидата: 8/8 тестов, два полных матча 5×5, стабильный размер на 7 уровнях, реальные 3D способности 14/34 урона; не опубликованы.": "Two candidates: 8/8 tests, two full 5v5 matches, fixed size at all seven levels, real 3D abilities dealing 14/34 damage; not released.",
+  "10 новых ригов одновременно, оба навыка ботов проверены в 3D; без fallback и ошибок.": "Ten new rigs simultaneously; both bot abilities tested in 3D, without fallback or errors."
 }
