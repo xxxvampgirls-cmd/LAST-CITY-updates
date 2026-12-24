@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T12:50:32Z",
+  "updatedAt": "2026-12-24T13:19:04Z",
   "release": {
     "version": "179.1",
     "label": "Compact HUD · Cloudflare Pages",
@@ -8,8 +8,8 @@
   },
   "current": {
     "title": "LIVING PETS SYSTEM",
-    "stage": "Anatomy Lab — Volchok reference model",
-    "progress": "Reworking the skull, muzzle and limb movement; new models remain unpublished."
+    "stage": "Anatomy Lab — Volchok v3 in visual review",
+    "progress": "One model fully reworked, 35 clips; real game testing still pending."
   },
   "estimate": null,
   "tasks": [
@@ -463,6 +463,7 @@
     "Classic 177.7 (#183): Energy Golem and Ore Beetle remain above ground on death."
   ],
   "tests": [
+    "Volchok v3: 70 clip/LOD combinations, 12,954 poses, primary flags 5→0, regional warnings 55→24; visual review and Babylon test pending.",
     "Anatomy Lab #199: 70 clip/LOD checks found 4 compression flags in run and wake. Browser runtime not verified.",
     "Local Hohotala: 15/15 unit, real 3D owner and bot, duel isolation, 5v5 15:12.7 (58.9s wall time).",
     "Persik: 12,954 poses in both LODs without paw overlaps and 560 real Babylon samples.",
@@ -476,8 +477,7 @@
     "Pushinka: nine clips, 274 grounding samples, 2700 triangles and two materials; gallery tested, combat not yet tested.",
     "Ten new rigs simultaneously; both bot abilities tested in 3D, without fallback or errors.",
     "Two candidates: 8/8 tests, two full 5v5 matches, fixed size at all seven levels, real 3D abilities dealing 14/34 damage; not released.",
-    "Oreshek (candidate): nine clips, 274 samples, corrected grounding, real gallery without errors; not released.",
-    "Buran (candidate): 12 clips, 1,018 samples of both LODs, real gallery without errors; not released."
+    "Oreshek (candidate): nine clips, 274 samples, corrected grounding, real gallery without errors; not released."
   ],
   "blockers": [
     "New pets deferred until one anatomy reference model passes visual review.",
