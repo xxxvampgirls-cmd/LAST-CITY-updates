@@ -322,6 +322,25 @@
         "https://freesound.org/people/trexlasso/sounds/630006/"
       ],
       "release_commit": "b5a6c0de0250303f806b49c29884e31efd29c140"
+    },
+    {
+      "id": "oreshek-closed-mouth-1790",
+      "kind": "character-pet",
+      "path": "arena/classic/companions/oreshek.glb",
+      "ref": "dot/oreshek-1790",
+      "bytes": 4226704,
+      "sha256": "bad3ac54431adbae24c75e9fd4a24b6b0f10aaa759a7c64831bc3ea4869f4ddb",
+      "blob": "00ea2d5229cf0594da6dfe5993266e52d50f4208",
+      "joints": 38,
+      "animations": 35,
+      "lod_triangles": [
+        13974,
+        4750
+      ],
+      "morph_targets": 8,
+      "license": "Original LAST CITY artwork; adapted motion Mesh2Motion CC0 1.0; see companions/LICENSE.txt",
+      "status": "published_verified_classic_1790",
+      "release_commit": "4b212e90ebd9a0690577998e5e4faf8bf3e68575"
     }
   ]
 }

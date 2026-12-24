@@ -316,3 +316,5 @@ PR #115, #112, #106, #105, #102, #93: head уже входит в историю
 - 24.12: #196 head `b6f50ae04db1b546f21b6e88d4daf1aa22df7065`, CI 51558748775 6/6, merge `b5a6c0de0250303f806b49c29884e31efd29c140`, Cloudflare Classic 178.9 проверена.
 
 - 24.12: #197 dot/oreshek-1790 head `8dd2bcec81eed6ed54992f60589e9ff2dacf4a0e`, CI pending, визуально принят; 179.1 HUD в отдельном кандидате.
+
+- #197 точный head `79c2fe2fc3f4d9043dc5582d6ce6325c7c4321e1`, CI 51565172011 6/6, merge `4b212e90ebd9a0690577998e5e4faf8bf3e68575`, Cloudflare 179.0 проверена. #198 retarget main, exact head 2e5c1070006a5feecb9a7977e1758c7d73c73b44, CI 51567732746.
