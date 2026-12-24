@@ -1,0 +1,35 @@
+[
+  {
+    "clip": "sit_cc0_safe",
+    "donor": "Sit",
+    "duration": 2.925,
+    "amp": 0.51,
+    "groundCorrectionMax": 0.025476263685303285,
+    "endpointRmsHeight": 1.1231855524103446e-16,
+    "sourceSha256": "93cb6b1e671150abc6dddaf784d063f13d8b410308d2613ab060bdd6ba606baa",
+    "approach": 0.65,
+    "leave": 0.65
+  },
+  {
+    "clip": "sneak_cc0_safe",
+    "donor": "Sneak",
+    "duration": 1.5833333730697632,
+    "amp": 0.35,
+    "groundCorrectionMax": 0.007309840838560112,
+    "endpointRmsHeight": 1.1584967445792398e-16,
+    "sourceSha256": "93cb6b1e671150abc6dddaf784d063f13d8b410308d2613ab060bdd6ba606baa",
+    "approach": 0,
+    "leave": 0
+  },
+  {
+    "clip": "alert_cc0",
+    "donor": "Idle Alert",
+    "duration": 2.3583333730697635,
+    "amp": 0.68,
+    "groundCorrectionMax": 0.0020000131870178874,
+    "endpointRmsHeight": 1.0582547348802464e-16,
+    "sourceSha256": "93cb6b1e671150abc6dddaf784d063f13d8b410308d2613ab060bdd6ba606baa",
+    "approach": 0.2,
+    "leave": 0.2
+  }
+]

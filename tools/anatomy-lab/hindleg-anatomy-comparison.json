@@ -1,0 +1,629 @@
+{
+  "method": "Signed sagittal hind chain from actual world joint segments; target stifle negative, hock positive in rest pose. Engineering screen, not universal veterinary limit.",
+  "comparisons": [
+    {
+      "source": "walk_husky_adaptive_foreleg_safe",
+      "corrected": "walk_husky_adaptive_foreleg_safe_hind_safe",
+      "before": {
+        "L": {
+          "signedMin": [
+            -67.55526462263329,
+            -27.90685605050803
+          ],
+          "signedMax": [
+            28.821405699898865,
+            68.13545201840485
+          ],
+          "max3DAngle": [
+            73.3572573392561,
+            66.35067214295489
+          ],
+          "reverseStifleFrames": 31,
+          "reverseHockFrames": 37,
+          "worstReverseStifleTime": 0.9083332986831665,
+          "worstReverseHockTime": 0.7833333034515381,
+          "samples": 126
+        },
+        "R": {
+          "signedMin": [
+            -70.40057323038063,
+            -27.18028064346135
+          ],
+          "signedMax": [
+            29.04642777064277,
+            69.49089203044144
+          ],
+          "max3DAngle": [
+            75.08028872551154,
+            67.72505842197685
+          ],
+          "reverseStifleFrames": 35,
+          "reverseHockFrames": 39,
+          "worstReverseStifleTime": 0.37499998569488524,
+          "worstReverseHockTime": 0.24166665744781493,
+          "samples": 126
+        }
+      },
+      "after": {
+        "L": {
+          "signedMin": [
+            -68.90391776919716,
+            11.999999562168448
+          ],
+          "signedMax": [
+            -21.977091724194775,
+            67.9746483462762
+          ],
+          "max3DAngle": [
+            73.6805133825474,
+            66.1953437357863
+          ],
+          "reverseStifleFrames": 0,
+          "reverseHockFrames": 0,
+          "worstReverseStifleTime": 0.3333333206176758,
+          "worstReverseHockTime": 0.6999999732971192,
+          "samples": 126
+        },
+        "R": {
+          "signedMin": [
+            -70.46724530823917,
+            11.999999496115477
+          ],
+          "signedMax": [
+            -23.616672473370325,
+            69.36377721091974
+          ],
+          "max3DAngle": [
+            74.93219471230596,
+            67.60209692272394
+          ],
+          "reverseStifleFrames": 0,
+          "reverseHockFrames": 0,
+          "worstReverseStifleTime": 0.8749999666213989,
+          "worstReverseHockTime": 0.474999981880188,
+          "samples": 126
+        }
+      },
+      "beforeSkin": [
+        {
+          "lod": "LOD0",
+          "hindLegs": {
+            "p01": 0.4798619330284142,
+            "p99": 1.3276879615433115,
+            "compressionTime": 0.7499999713897705,
+            "stretchTime": 0.3666666526794434
+          },
+          "frontLegs": {
+            "p01": 0.7102211134307985,
+            "p99": 1.2289760066000897,
+            "compressionTime": 0.5916666440963745,
+            "stretchTime": 0.5749999780654907
+          },
+          "primaryFlags": [],
+          "pawAabbOverlaps": 0
+        },
+        {
+          "lod": "LOD1",
+          "hindLegs": {
+            "p01": 0.49558054537588797,
+            "p99": 1.3624868088081208,
+            "compressionTime": 0.7999999694824218,
+            "stretchTime": 0.8249999685287476
+          },
+          "frontLegs": {
+            "p01": 0.7471625400157316,
+            "p99": 1.2395794101606736,
+            "compressionTime": 0.5916666440963745,
+            "stretchTime": 0.5749999780654907
+          },
+          "primaryFlags": [],
+          "pawAabbOverlaps": 0
+        }
+      ],
+      "afterSkin": [
+        {
+          "lod": "LOD0",
+          "hindLegs": {
+            "p01": 0.6800478087552772,
+            "p99": 1.206677011207053,
+            "compressionTime": 0.6833333072662353,
+            "stretchTime": 0.5166666469573975
+          },
+          "frontLegs": {
+            "p01": 0.7102211134307985,
+            "p99": 1.2289760066000897,
+            "compressionTime": 0.5916666440963745,
+            "stretchTime": 0.5749999780654907
+          },
+          "primaryFlags": [],
+          "pawAabbOverlaps": 0
+        },
+        {
+          "lod": "LOD1",
+          "hindLegs": {
+            "p01": 0.6977322362459331,
+            "p99": 1.2441841799284248,
+            "compressionTime": 0.158333327293396,
+            "stretchTime": 0.5083333139419556
+          },
+          "frontLegs": {
+            "p01": 0.7471625400157316,
+            "p99": 1.2395794101606736,
+            "compressionTime": 0.5916666440963745,
+            "stretchTime": 0.5749999780654907
+          },
+          "primaryFlags": [],
+          "pawAabbOverlaps": 0
+        }
+      ]
+    },
+    {
+      "source": "run_husky_adaptive_foreleg_safe_soft",
+      "corrected": "run_husky_adaptive_foreleg_safe_soft_hind_safe",
+      "before": {
+        "L": {
+          "signedMin": [
+            -69.45294590726374,
+            4.92947222613255
+          ],
+          "signedMax": [
+            9.632656554927589,
+            51.43446377969951
+          ],
+          "max3DAngle": [
+            84.22212185630916,
+            49.981087635215175
+          ],
+          "reverseStifleFrames": 7,
+          "reverseHockFrames": 0,
+          "worstReverseStifleTime": 0.26262627225933655,
+          "worstReverseHockTime": 0.26262627225933655,
+          "samples": 67
+        },
+        "R": {
+          "signedMin": [
+            -81.22398038296575,
+            3.4928764871166664
+          ],
+          "signedMax": [
+            16.044137019547783,
+            53.21219547818602
+          ],
+          "max3DAngle": [
+            86.61536159628812,
+            53.64719667994387
+          ],
+          "reverseStifleFrames": 13,
+          "reverseHockFrames": 0,
+          "worstReverseStifleTime": 0.28724748528364935,
+          "worstReverseHockTime": 0.2954545562917536,
+          "samples": 67
+        }
+      },
+      "after": {
+        "L": {
+          "signedMin": [
+            -81.29657775566982,
+            11.999999686343841
+          ],
+          "signedMax": [
+            -16.35064221442709,
+            51.1895753314197
+          ],
+          "max3DAngle": [
+            84.76525450695715,
+            49.74983310017952
+          ],
+          "reverseStifleFrames": 0,
+          "reverseHockFrames": 0,
+          "worstReverseStifleTime": 0.4267676924214219,
+          "worstReverseHockTime": 0.2708333432674408,
+          "samples": 67
+        },
+        "R": {
+          "signedMin": [
+            -83.39242070279269,
+            12.000000032535386
+          ],
+          "signedMax": [
+            -15.066120112533348,
+            57.072526985273015
+          ],
+          "max3DAngle": [
+            86.65994523881864,
+            54.849377891513484
+          ],
+          "reverseStifleFrames": 0,
+          "reverseHockFrames": 0,
+          "worstReverseStifleTime": 0.4513889054457347,
+          "worstReverseHockTime": 0.2954545562917536,
+          "samples": 67
+        }
+      },
+      "beforeSkin": [
+        {
+          "lod": "LOD0",
+          "hindLegs": {
+            "p01": 0.5530502242829503,
+            "p99": 1.433846249874561,
+            "compressionTime": 0.26262627225933655,
+            "stretchTime": 0.28724748528364935
+          },
+          "frontLegs": {
+            "p01": 0.6282817986904221,
+            "p99": 1.3054636968565092,
+            "compressionTime": 0.459595976453839,
+            "stretchTime": 0.28724748528364935
+          },
+          "primaryFlags": [],
+          "pawAabbOverlaps": 0
+        },
+        {
+          "lod": "LOD1",
+          "hindLegs": {
+            "p01": 0.5785171974044077,
+            "p99": 1.414961058666682,
+            "compressionTime": 0.2708333432674408,
+            "stretchTime": 0.2954545562917536
+          },
+          "frontLegs": {
+            "p01": 0.6904696801921782,
+            "p99": 1.2962720215022112,
+            "compressionTime": 0.4185606214133176,
+            "stretchTime": 0.28724748528364935
+          },
+          "primaryFlags": [],
+          "pawAabbOverlaps": 0
+        }
+      ],
+      "afterSkin": [
+        {
+          "lod": "LOD0",
+          "hindLegs": {
+            "p01": 0.6735563892306886,
+            "p99": 1.265801112974394,
+            "compressionTime": 0.2708333432674408,
+            "stretchTime": 0.28724748528364935
+          },
+          "frontLegs": {
+            "p01": 0.6282817986904221,
+            "p99": 1.3054636863882314,
+            "compressionTime": 0.459595976453839,
+            "stretchTime": 0.28724748528364935
+          },
+          "primaryFlags": [],
+          "pawAabbOverlaps": 0
+        },
+        {
+          "lod": "LOD1",
+          "hindLegs": {
+            "p01": 0.7005395236605011,
+            "p99": 1.317851623727048,
+            "compressionTime": 0.2954545562917536,
+            "stretchTime": 0.2954545562917536
+          },
+          "frontLegs": {
+            "p01": 0.6904696801921782,
+            "p99": 1.2962720265947851,
+            "compressionTime": 0.4185606214133176,
+            "stretchTime": 0.28724748528364935
+          },
+          "primaryFlags": [],
+          "pawAabbOverlaps": 0
+        }
+      ]
+    },
+    {
+      "source": "jump_husky_adaptive_foreleg_clear_soft",
+      "corrected": "jump_husky_adaptive_foreleg_clear_soft_hind_safe",
+      "before": {
+        "L": {
+          "signedMin": [
+            -79.28519329404936,
+            -0.595306420043366
+          ],
+          "signedMax": [
+            10.637216653965332,
+            62.31894100326799
+          ],
+          "max3DAngle": [
+            90.73658793220709,
+            60.405614254914084
+          ],
+          "reverseStifleFrames": 18,
+          "reverseHockFrames": 0,
+          "worstReverseStifleTime": 0.37987988811355455,
+          "worstReverseHockTime": 0.37987988811355455,
+          "samples": 112
+        },
+        "R": {
+          "signedMin": [
+            -84.45559656219935,
+            -1.848471128674578
+          ],
+          "signedMax": [
+            16.26536209264316,
+            61.06527876592726
+          ],
+          "max3DAngle": [
+            86.5195056172359,
+            59.19263470215254
+          ],
+          "reverseStifleFrames": 23,
+          "reverseHockFrames": 1,
+          "worstReverseStifleTime": 0.37987988811355455,
+          "worstReverseHockTime": 0.37987988811355455,
+          "samples": 112
+        }
+      },
+      "after": {
+        "L": {
+          "signedMin": [
+            -87.96485040111757,
+            11.999999491530389
+          ],
+          "signedMax": [
+            -9.327586584806504,
+            62.36309467964846
+          ],
+          "max3DAngle": [
+            90.8064881631075,
+            60.44573397220303
+          ],
+          "reverseStifleFrames": 0,
+          "reverseHockFrames": 0,
+          "worstReverseStifleTime": 0.49549550623507116,
+          "worstReverseHockTime": 0.39639640498805695,
+          "samples": 112
+        },
+        "R": {
+          "signedMin": [
+            -84.4538880786423,
+            11.999999824982439
+          ],
+          "signedMax": [
+            -9.033068880617368,
+            61.08555866109046
+          ],
+          "max3DAngle": [
+            86.51566602100773,
+            59.2084231073529
+          ],
+          "reverseStifleFrames": 0,
+          "reverseHockFrames": 0,
+          "worstReverseStifleTime": 0.49549550623507116,
+          "worstReverseHockTime": 0.37162162967630336,
+          "samples": 112
+        }
+      },
+      "beforeSkin": [
+        {
+          "lod": "LOD0",
+          "hindLegs": {
+            "p01": 0.5142002245345815,
+            "p99": 1.4758029781350952,
+            "compressionTime": 0.3055555621782939,
+            "stretchTime": 0.37162162967630336
+          },
+          "frontLegs": {
+            "p01": 0.6015025392537091,
+            "p99": 1.2786867640241957,
+            "compressionTime": 0.4129129218625593,
+            "stretchTime": 0.4129129218625593
+          },
+          "primaryFlags": [],
+          "pawAabbOverlaps": 0
+        },
+        {
+          "lod": "LOD1",
+          "hindLegs": {
+            "p01": 0.5473514655994035,
+            "p99": 1.432732793760741,
+            "compressionTime": 0.23948949468028438,
+            "stretchTime": 0.38813814655080575
+          },
+          "frontLegs": {
+            "p01": 0.6841372748922531,
+            "p99": 1.2644513862783007,
+            "compressionTime": 0.4129129218625593,
+            "stretchTime": 0.2972973037410427
+          },
+          "primaryFlags": [],
+          "pawAabbOverlaps": 0
+        }
+      ],
+      "afterSkin": [
+        {
+          "lod": "LOD0",
+          "hindLegs": {
+            "p01": 0.6651309184262038,
+            "p99": 1.300882154358279,
+            "compressionTime": 0.2972973037410427,
+            "stretchTime": 0.48723724779781996
+          },
+          "frontLegs": {
+            "p01": 0.6015025369876558,
+            "p99": 1.278686764542736,
+            "compressionTime": 0.4129129218625593,
+            "stretchTime": 0.4129129218625593
+          },
+          "primaryFlags": [],
+          "pawAabbOverlaps": 0
+        },
+        {
+          "lod": "LOD1",
+          "hindLegs": {
+            "p01": 0.6954015210291418,
+            "p99": 1.3240890431907333,
+            "compressionTime": 0.4624624724860664,
+            "stretchTime": 0.4211711802998105
+          },
+          "frontLegs": {
+            "p01": 0.6841372755626905,
+            "p99": 1.264451387669199,
+            "compressionTime": 0.4129129218625593,
+            "stretchTime": 0.2972973037410427
+          },
+          "primaryFlags": [],
+          "pawAabbOverlaps": 0
+        }
+      ]
+    },
+    {
+      "source": "land_husky_source_arc_foreleg_safe_soft",
+      "corrected": "land_husky_source_arc_foreleg_safe_soft_hind_safe",
+      "before": {
+        "L": {
+          "signedMin": [
+            -90.4212046747879,
+            2.9846895657400796
+          ],
+          "signedMax": [
+            13.890102535064253,
+            89.24704800993842
+          ],
+          "max3DAngle": [
+            91.01077740240832,
+            85.90969479426583
+          ],
+          "reverseStifleFrames": 6,
+          "reverseHockFrames": 0,
+          "worstReverseStifleTime": 0.35610767106832186,
+          "worstReverseHockTime": 0.3643892448140968,
+          "samples": 162
+        },
+        "R": {
+          "signedMin": [
+            -83.97119228948523,
+            2.9415773949255786
+          ],
+          "signedMax": [
+            13.93938375912922,
+            85.98369368988696
+          ],
+          "max3DAngle": [
+            86.49663244985565,
+            82.97444404349665
+          ],
+          "reverseStifleFrames": 6,
+          "reverseHockFrames": 0,
+          "worstReverseStifleTime": 0.35610767106832186,
+          "worstReverseHockTime": 0.3643892448140968,
+          "samples": 162
+        }
+      },
+      "after": {
+        "L": {
+          "signedMin": [
+            -92.24208205464834,
+            12.000000180288486
+          ],
+          "signedMax": [
+            -12.801562401400261,
+            82.0000030461431
+          ],
+          "max3DAngle": [
+            92.73384149687628,
+            79.21082657887625
+          ],
+          "reverseStifleFrames": 0,
+          "reverseHockFrames": 0,
+          "worstReverseStifleTime": 0.5217391459838204,
+          "worstReverseHockTime": 0.3892339660514216,
+          "samples": 162
+        },
+        "R": {
+          "signedMin": [
+            -83.93406356899551,
+            11.999999708031178
+          ],
+          "signedMax": [
+            -12.804834983396487,
+            82.00000327170183
+          ],
+          "max3DAngle": [
+            86.4791196298405,
+            79.18206338643196
+          ],
+          "reverseStifleFrames": 0,
+          "reverseHockFrames": 0,
+          "worstReverseStifleTime": 0.5217391459838204,
+          "worstReverseHockTime": 0.38095239230564665,
+          "samples": 162
+        }
+      },
+      "beforeSkin": [
+        {
+          "lod": "LOD0",
+          "hindLegs": {
+            "p01": 0.5195949048022289,
+            "p99": 1.4259761303667886,
+            "compressionTime": 0.3643892448140968,
+            "stretchTime": 0.3643892448140968
+          },
+          "frontLegs": {
+            "p01": 0.606121607071958,
+            "p99": 1.2835199779278088,
+            "compressionTime": 0.39751553979719645,
+            "stretchTime": 0.39751553979719645
+          },
+          "primaryFlags": [],
+          "pawAabbOverlaps": 0
+        },
+        {
+          "lod": "LOD1",
+          "hindLegs": {
+            "p01": 0.5477433378446974,
+            "p99": 1.4074264368458018,
+            "compressionTime": 0.34782609732254693,
+            "stretchTime": 0.3643892448140968
+          },
+          "frontLegs": {
+            "p01": 0.6819729691773717,
+            "p99": 1.2383677924920062,
+            "compressionTime": 0.4968944247464956,
+            "stretchTime": 0.34782609732254693
+          },
+          "primaryFlags": [],
+          "pawAabbOverlaps": 0
+        }
+      ],
+      "afterSkin": [
+        {
+          "lod": "LOD0",
+          "hindLegs": {
+            "p01": 0.674715519100099,
+            "p99": 1.2639395973456986,
+            "compressionTime": 0.3726708185598717,
+            "stretchTime": 0.3726708185598717
+          },
+          "frontLegs": {
+            "p01": 0.6061215995661096,
+            "p99": 1.283519955102805,
+            "compressionTime": 0.39751553979719645,
+            "stretchTime": 0.39751553979719645
+          },
+          "primaryFlags": [],
+          "pawAabbOverlaps": 0
+        },
+        {
+          "lod": "LOD1",
+          "hindLegs": {
+            "p01": 0.7015760398449699,
+            "p99": 1.316289737566663,
+            "compressionTime": 0.3726708185598717,
+            "stretchTime": 0.3726708185598717
+          },
+          "frontLegs": {
+            "p01": 0.6819729691773717,
+            "p99": 1.2383677964999735,
+            "compressionTime": 0.4968944247464956,
+            "stretchTime": 0.34782609732254693
+          },
+          "primaryFlags": [],
+          "pawAabbOverlaps": 0
+        }
+      ]
+    }
+  ]
+}

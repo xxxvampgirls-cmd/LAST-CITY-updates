@@ -1,0 +1,30 @@
+[
+  {
+    "clip": "run_husky_adaptive_foreleg_safe_soft_to_jump_husky_adaptive_foreleg_clear_soft",
+    "duration": 0.16,
+    "rootLiftMax": 0.0,
+    "sourceTime": 0.5416666865348816,
+    "targetTime": 0.0
+  },
+  {
+    "clip": "jump_husky_adaptive_foreleg_clear_soft_to_run_husky_adaptive_foreleg_safe_soft",
+    "duration": 0.16,
+    "rootLiftMax": 0.0,
+    "sourceTime": 0.9166666865348816,
+    "targetTime": 0.0
+  },
+  {
+    "clip": "run_husky_adaptive_foreleg_safe_soft_to_land_husky_source_arc_foreleg_safe_soft",
+    "duration": 0.16,
+    "rootLiftMax": 0.0,
+    "sourceTime": 0.5416666865348816,
+    "targetTime": 0.0
+  },
+  {
+    "clip": "land_husky_source_arc_foreleg_safe_soft_to_idle",
+    "duration": 0.3,
+    "rootLiftMax": 0.0001562359131976629,
+    "sourceTime": 1.3333333730697632,
+    "targetTime": 0.0
+  }
+]

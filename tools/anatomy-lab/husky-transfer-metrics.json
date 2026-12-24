@@ -1,0 +1,86 @@
+[
+  {
+    "clip": "walk_husky_fit",
+    "source": "AnimalArmature|Walk",
+    "duration": 1.0416666269302368,
+    "strength": 0.7,
+    "legRatios": [
+      0.5896401863638856,
+      0.589640344147916,
+      0.6146312815656838,
+      0.6146312687525503
+    ],
+    "rootClearanceMax": 0.09350133143479633,
+    "endpointRmsHeight": 0.0018054977971574489,
+    "sourcePadGroundRangeHeight": [
+      0.030110952894785385,
+      0.0325924728760033,
+      0.03347356034944463,
+      0.033736868513390264
+    ],
+    "closedCycle": true
+  },
+  {
+    "clip": "run_husky_fit",
+    "source": "AnimalArmature|Gallop",
+    "duration": 0.5416666865348816,
+    "strength": 0.65,
+    "legRatios": [
+      0.5896401863638856,
+      0.589640344147916,
+      0.6146312815656838,
+      0.6146312687525503
+    ],
+    "rootClearanceMax": 0.058628342130031263,
+    "endpointRmsHeight": 0.0012573005528920829,
+    "sourcePadGroundRangeHeight": [
+      0.11863280937019295,
+      0.16328555025451075,
+      0.19420430879629588,
+      0.19775622911965987
+    ],
+    "closedCycle": true
+  },
+  {
+    "clip": "jump_husky_fit",
+    "source": "AnimalArmature|Gallop_Jump",
+    "duration": 0.9166666865348816,
+    "strength": 0.68,
+    "legRatios": [
+      0.5896401863638856,
+      0.589640344147916,
+      0.6146312815656838,
+      0.6146312687525503
+    ],
+    "rootClearanceMax": 0.04889173417405951,
+    "endpointRmsHeight": 0.008427540194379416,
+    "sourcePadGroundRangeHeight": [
+      0.30348399609085086,
+      0.37088929979303337,
+      0.40877794616929625,
+      0.40888746130060694
+    ],
+    "closedCycle": false
+  },
+  {
+    "clip": "land_husky_fit",
+    "source": "AnimalArmature|Jump_ToIdle",
+    "duration": 1.3333333730697632,
+    "strength": 0.6,
+    "legRatios": [
+      0.5896401863638856,
+      0.589640344147916,
+      0.6146312815656838,
+      0.6146312687525503
+    ],
+    "rootClearanceMax": 0.05871462036367375,
+    "endpointRmsHeight": 0.00526937935229356,
+    "sourcePadGroundRangeHeight": [
+      0.30322882848839394,
+      0.43986346249281905,
+      0.464742571299994,
+      0.46499055743424683
+    ],
+    "closedCycle": false
+  }
+]

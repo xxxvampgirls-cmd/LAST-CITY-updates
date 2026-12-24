@@ -1,0 +1,82 @@
+[
+  {
+    "clip": "run_cc0_fox_fit_20",
+    "samples": 121,
+    "sourceDuration": 0.5416666865348816,
+    "targetDuration": 0.5416666865348816,
+    "rootClearanceMax": 0.0,
+    "padTrajectoryRmsHeight": 0.00131888174652118,
+    "baseTorsoFlexSpan": 5.551115123125783e-16,
+    "fitTorsoFlexSpan": 0.0013571628346034093
+  },
+  {
+    "clip": "run_cc0_fox_fit_30",
+    "samples": 121,
+    "sourceDuration": 0.5416666865348816,
+    "targetDuration": 0.5416666865348816,
+    "rootClearanceMax": 0.0,
+    "padTrajectoryRmsHeight": 0.0013526997112903406,
+    "baseTorsoFlexSpan": 5.551115123125783e-16,
+    "fitTorsoFlexSpan": 0.002569017177981414
+  },
+  {
+    "clip": "run_cc0_fox_fit_45",
+    "samples": 121,
+    "sourceDuration": 0.5416666865348816,
+    "targetDuration": 0.5416666865348816,
+    "rootClearanceMax": 0.0,
+    "padTrajectoryRmsHeight": 0.0014390002488325678,
+    "baseTorsoFlexSpan": 5.551115123125783e-16,
+    "fitTorsoFlexSpan": 0.00505175282391801
+  },
+  {
+    "clip": "run_cc0_fox_fit_75",
+    "samples": 121,
+    "sourceDuration": 0.5416666865348816,
+    "targetDuration": 0.5416666865348816,
+    "rootClearanceMax": 0.0,
+    "padTrajectoryRmsHeight": 0.0034748867202089298,
+    "baseTorsoFlexSpan": 5.551115123125783e-16,
+    "fitTorsoFlexSpan": 0.012399712553923914
+  },
+  {
+    "clip": "jump_cc0_fox_fit_20",
+    "samples": 121,
+    "sourceDuration": 2.125,
+    "targetDuration": 0.9166666865348816,
+    "rootClearanceMax": 0.0,
+    "padTrajectoryRmsHeight": 0.000537632747078468,
+    "baseTorsoFlexSpan": 0.003070019237815691,
+    "fitTorsoFlexSpan": 0.005930198091330108
+  },
+  {
+    "clip": "jump_cc0_fox_fit_30",
+    "samples": 121,
+    "sourceDuration": 2.125,
+    "targetDuration": 0.9166666865348816,
+    "rootClearanceMax": 0.0,
+    "padTrajectoryRmsHeight": 0.0008879927003093822,
+    "baseTorsoFlexSpan": 0.003070019237815691,
+    "fitTorsoFlexSpan": 0.007708949963537215
+  },
+  {
+    "clip": "jump_cc0_fox_fit_45",
+    "samples": 121,
+    "sourceDuration": 2.125,
+    "targetDuration": 0.9166666865348816,
+    "rootClearanceMax": 0.0,
+    "padTrajectoryRmsHeight": 0.0017431701696117262,
+    "baseTorsoFlexSpan": 0.003070019237815691,
+    "fitTorsoFlexSpan": 0.010816564570460874
+  },
+  {
+    "clip": "jump_cc0_fox_fit_75",
+    "samples": 121,
+    "sourceDuration": 2.125,
+    "targetDuration": 0.9166666865348816,
+    "rootClearanceMax": 0.023516518684623417,
+    "padTrajectoryRmsHeight": 0.004595640330750532,
+    "baseTorsoFlexSpan": 0.003070019237815691,
+    "fitTorsoFlexSpan": 0.01859882980513905
+  }
+]

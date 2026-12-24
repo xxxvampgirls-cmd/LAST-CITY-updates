@@ -1,0 +1,1681 @@
+{
+  "schema": "last-city-anatomy-qa-v1",
+  "file": "Volchok-Foreleg-Final-Lab.glb",
+  "sha256": "ac16e7fb8783eb4a159ce6ed27ea0547a1c27476140e0af69e511294a3ee2b59",
+  "profile": {
+    "species": "wolf",
+    "character": "Volchok",
+    "axis": "+Z forward, +Y up",
+    "headBone": "Head",
+    "height": 2.8893669,
+    "noseLevel": 1.85,
+    "noseTestX": 0.05,
+    "muzzle": {
+      "xMax": 0.27,
+      "yMin": 1.55,
+      "yMax": 1.96,
+      "zMin": 0.9
+    },
+    "landmarks": {
+      "backOfSkull": [
+        0,
+        2.02,
+        0.55
+      ],
+      "stop": [
+        0,
+        2.05,
+        1.04
+      ],
+      "nose": [
+        0,
+        1.85,
+        1.254
+      ],
+      "upperJaw": [
+        0,
+        1.75,
+        1.19
+      ],
+      "lowerJaw": [
+        0,
+        1.65,
+        1.12
+      ],
+      "jawHingeL": [
+        0.32,
+        1.72,
+        0.7
+      ],
+      "jawHingeR": [
+        -0.32,
+        1.72,
+        0.7
+      ]
+    },
+    "pawBones": [
+      "ForeToe.L",
+      "ForeToe.R",
+      "HindToe.L",
+      "HindToe.R"
+    ],
+    "pawMasks": {
+      "xMin": 0.13,
+      "yMax": 0.23,
+      "frontZ": 0.16,
+      "backZ": -0.15
+    },
+    "thresholds": {
+      "muzzleHeadWeightMin": 0.995,
+      "muzzleMorphMaxHeightRatio": 0.003,
+      "noseConcavityMaxHeightRatio": 0.001,
+      "noseProjectionMinHeightRatio": 0.09,
+      "poseEdgeCompressionMinP01": 0.65,
+      "poseEdgeStretchMaxP99": 1.5,
+      "groundPenetrationMaxHeightRatio": 0.005
+    },
+    "note": "This is an artist-marked pilot profile, not an anthropometric universal or medical measurement. Reference landmarks need visual review after sculpt before acceptance. Stance limits are pilot engineering screens, not clinical ranges or a proof of game-world contact.",
+    "stanceScreenLimits": {
+      "walk": [
+        0.12,
+        0.35
+      ],
+      "trot": [
+        0.2,
+        0.55
+      ],
+      "run": [
+        0.25,
+        0.7
+      ]
+    }
+  },
+  "bones": 38,
+  "sampleHz": 120,
+  "rest": [
+    {
+      "lod": "LOD0",
+      "vertices": 8729,
+      "triangles": 14250,
+      "muzzleVertices": 486,
+      "weightErrorMax": 1.7881393432617188e-07,
+      "muzzleHeadWeightMin": 1.0,
+      "muzzleMorphMaxHeightRatio": 0.0,
+      "noseCenter": 1.5763075351715088,
+      "noseSideMax": 1.570671796798706,
+      "noseConcavityHeightRatio": 0.0,
+      "noseProjectionHeightRatio": 0.16367205427112042,
+      "flags": []
+    },
+    {
+      "lod": "LOD1",
+      "vertices": 3464,
+      "triangles": 4912,
+      "muzzleVertices": 214,
+      "weightErrorMax": 1.1920928955078125e-07,
+      "muzzleHeadWeightMin": 1.0,
+      "muzzleMorphMaxHeightRatio": 0.0,
+      "noseCenter": 1.576869010925293,
+      "noseSideMax": 1.5713273286819458,
+      "noseConcavityHeightRatio": 0.0,
+      "noseProjectionHeightRatio": 0.15963166544901963,
+      "flags": []
+    }
+  ],
+  "clips": [
+    {
+      "clip": "walk_husky_adaptive_foreleg_safe",
+      "lod": "LOD0",
+      "samples": 126,
+      "duration": 1.0416666269302368,
+      "floorHeightRatio": 0.0010383069058086186,
+      "edgeStretchP99": 1.2657861498404595,
+      "edgeCompressionP01": 0.7207500477600127,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.01666666603088379,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7102211134307985,
+          "p99": 1.2289760066000897,
+          "compressionTime": 0.5916666440963745,
+          "stretchTime": 0.5749999780654907
+        },
+        "hindLegs": {
+          "p01": 0.4798619330284142,
+          "p99": 1.3276879615433115,
+          "compressionTime": 0.7499999713897705,
+          "stretchTime": 0.3666666526794434
+        },
+        "head": {
+          "p01": 0.8457207452200167,
+          "p99": 1.1056645615430145,
+          "compressionTime": 0.316666654586792,
+          "stretchTime": 0.3999999847412109
+        },
+        "tail": {
+          "p01": 0.769166317167331,
+          "p99": 1.233249377251193,
+          "compressionTime": 0.02499999904632568,
+          "stretchTime": 0.07499999713897705
+        },
+        "trunk": {
+          "p01": 0.644565645146941,
+          "p99": 1.3729192823764729,
+          "compressionTime": 0.1499999942779541,
+          "stretchTime": 0.5666666450500488
+        }
+      },
+      "contactFractions": [
+        0.8968253968253969,
+        0.753968253968254,
+        0.9920634920634921,
+        0.7857142857142857
+      ],
+      "pawPhaseVelocity": [
+        0.5338907723991926,
+        0.3523254146091913,
+        0.5312883471974298,
+        0.3753625902144127
+      ],
+      "regionalWarnings": [
+        "hindLegs"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "walk_husky_adaptive_foreleg_safe",
+      "lod": "LOD1",
+      "samples": 126,
+      "duration": 1.0416666269302368,
+      "floorHeightRatio": 0.0010382746579740668,
+      "edgeStretchP99": 1.2577508855949824,
+      "edgeCompressionP01": 0.7123180196339924,
+      "pawAabbOverlaps": 0,
+      "worstTime": 1.033333293914795,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7471625400157316,
+          "p99": 1.2395794101606736,
+          "compressionTime": 0.5916666440963745,
+          "stretchTime": 0.5749999780654907
+        },
+        "hindLegs": {
+          "p01": 0.49558054537588797,
+          "p99": 1.3624868088081208,
+          "compressionTime": 0.7999999694824218,
+          "stretchTime": 0.8249999685287476
+        },
+        "head": {
+          "p01": 0.8750689805514874,
+          "p99": 1.0961109659054546,
+          "compressionTime": 0.8249999685287476,
+          "stretchTime": 0.3999999847412109
+        },
+        "tail": {
+          "p01": 0.7274298406904177,
+          "p99": 1.2913840718472696,
+          "compressionTime": 0.03333333206176758,
+          "stretchTime": 0.08333333015441895
+        },
+        "trunk": {
+          "p01": 0.5947379425345926,
+          "p99": 1.377728070974509,
+          "compressionTime": 0.5416666460037232,
+          "stretchTime": 0.02499999904632568
+        }
+      },
+      "contactFractions": [
+        0.8968253968253969,
+        0.7301587301587301,
+        0.9920634920634921,
+        0.746031746031746
+      ],
+      "pawPhaseVelocity": [
+        0.5350712747492574,
+        0.35366584416014146,
+        0.5324768459593404,
+        0.3772018861619416
+      ],
+      "regionalWarnings": [
+        "hindLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "run_husky_adaptive_foreleg_safe",
+      "lod": "LOD0",
+      "samples": 67,
+      "duration": 0.5416666865348816,
+      "floorHeightRatio": 0.0010382826592872233,
+      "edgeStretchP99": 1.3320835699822775,
+      "edgeCompressionP01": 0.6717184309653568,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.28724748528364935,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.5955570352233287,
+          "p99": 1.3069324063305525,
+          "compressionTime": 0.4349747634295262,
+          "stretchTime": 0.28724748528364935
+        },
+        "hindLegs": {
+          "p01": 0.5530502242829506,
+          "p99": 1.4338462498745608,
+          "compressionTime": 0.26262627225933655,
+          "stretchTime": 0.28724748528364935
+        },
+        "head": {
+          "p01": 0.8954419490600203,
+          "p99": 1.1109423156376645,
+          "compressionTime": 0.1969697041945024,
+          "stretchTime": 0.1969697041945024
+        },
+        "tail": {
+          "p01": 0.6754739003766189,
+          "p99": 1.403803871787114,
+          "compressionTime": 0.28724748528364935,
+          "stretchTime": 0.3446969823403792
+        },
+        "trunk": {
+          "p01": 0.5843292248813509,
+          "p99": 1.4298275033213816,
+          "compressionTime": 0.18876263318639813,
+          "stretchTime": 0.4185606214133176
+        }
+      },
+      "contactFractions": [
+        0.582089552238806,
+        0.5373134328358209,
+        0.6119402985074627,
+        0.746268656716418
+      ],
+      "pawPhaseVelocity": [
+        1.071742637861759,
+        1.150317352715101,
+        1.1551101972500106,
+        0.8378090312463745
+      ],
+      "regionalWarnings": [
+        "frontLegs",
+        "hindLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "run_husky_adaptive_foreleg_safe",
+      "lod": "LOD1",
+      "samples": 67,
+      "duration": 0.5416666865348816,
+      "floorHeightRatio": 0.001038290299148022,
+      "edgeStretchP99": 1.3167820809162578,
+      "edgeCompressionP01": 0.6666347280925592,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.2708333432674408,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6382601658663397,
+          "p99": 1.2978459460395497,
+          "compressionTime": 0.4349747634295262,
+          "stretchTime": 0.28724748528364935
+        },
+        "hindLegs": {
+          "p01": 0.5785171974044077,
+          "p99": 1.414961058666682,
+          "compressionTime": 0.2708333432674408,
+          "stretchTime": 0.2954545562917536
+        },
+        "head": {
+          "p01": 0.9177035538040227,
+          "p99": 1.0889353967540802,
+          "compressionTime": 0.4185606214133176,
+          "stretchTime": 0.18876263318639813
+        },
+        "tail": {
+          "p01": 0.6416525299222403,
+          "p99": 1.4084471028214498,
+          "compressionTime": 0.11489899411345975,
+          "stretchTime": 0.37752526637279626
+        },
+        "trunk": {
+          "p01": 0.5385810331618397,
+          "p99": 1.5023319676451108,
+          "compressionTime": 0.12310606512156401,
+          "stretchTime": 0.4185606214133176
+        }
+      },
+      "contactFractions": [
+        0.582089552238806,
+        0.5373134328358209,
+        0.6119402985074627,
+        0.7313432835820896
+      ],
+      "pawPhaseVelocity": [
+        1.071251167017674,
+        1.1552206583994056,
+        1.1543420421709152,
+        0.8418506000606615
+      ],
+      "regionalWarnings": [
+        "hindLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "jump_husky_adaptive_foreleg_safe",
+      "lod": "LOD0",
+      "samples": 112,
+      "duration": 0.9166666865348816,
+      "floorHeightRatio": 0.0010382917342959652,
+      "edgeStretchP99": 1.2823787927914674,
+      "edgeCompressionP01": 0.6717262867048849,
+      "pawAabbOverlaps": 3,
+      "worstTime": 0.39639640498805695,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.5395152401403829,
+          "p99": 1.3085806922754162,
+          "compressionTime": 0.4129129218625593,
+          "stretchTime": 0.4129129218625593
+        },
+        "hindLegs": {
+          "p01": 0.5142002245345811,
+          "p99": 1.4758029781350952,
+          "compressionTime": 0.3055555621782939,
+          "stretchTime": 0.37162162967630336
+        },
+        "head": {
+          "p01": 0.8552846716258432,
+          "p99": 1.1273302489405839,
+          "compressionTime": 0.39639640498805695,
+          "stretchTime": 0.39639640498805695
+        },
+        "tail": {
+          "p01": 0.6493772256541157,
+          "p99": 1.214936615758681,
+          "compressionTime": 0.2312312362430332,
+          "stretchTime": 0.578078090607583
+        },
+        "trunk": {
+          "p01": 0.5755344846976259,
+          "p99": 1.376139497316994,
+          "compressionTime": 0.39639640498805695,
+          "stretchTime": 0.39639640498805695
+        }
+      },
+      "contactFractions": [
+        0.3482142857142857,
+        0.14285714285714285,
+        0.25892857142857145,
+        0.26785714285714285
+      ],
+      "pawPhaseVelocity": [
+        0.8517285965393533,
+        0.6931344849625144,
+        0.8859467414940719,
+        0.7304601295106768
+      ],
+      "regionalWarnings": [
+        "frontLegs",
+        "hindLegs",
+        "trunk"
+      ],
+      "flags": [
+        "pawOverlap"
+      ]
+    },
+    {
+      "clip": "jump_husky_adaptive_foreleg_safe",
+      "lod": "LOD1",
+      "samples": 112,
+      "duration": 0.9166666865348816,
+      "floorHeightRatio": 0.0010382883394382968,
+      "edgeStretchP99": 1.2711247617311299,
+      "edgeCompressionP01": 0.6598173325831593,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.39639640498805695,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6167667764916386,
+          "p99": 1.278212137567298,
+          "compressionTime": 0.4211711802998105,
+          "stretchTime": 0.3055555621782939
+        },
+        "hindLegs": {
+          "p01": 0.5473514655994035,
+          "p99": 1.432732793760741,
+          "compressionTime": 0.23948949468028438,
+          "stretchTime": 0.38813814655080575
+        },
+        "head": {
+          "p01": 0.8880056519453642,
+          "p99": 1.083881991004455,
+          "compressionTime": 0.39639640498805695,
+          "stretchTime": 0.39639640498805695
+        },
+        "tail": {
+          "p01": 0.6153999124370819,
+          "p99": 1.2233177074956512,
+          "compressionTime": 0.2312312362430332,
+          "stretchTime": 0.5863363490448342
+        },
+        "trunk": {
+          "p01": 0.5666882752143478,
+          "p99": 1.4037676527832725,
+          "compressionTime": 0.39639640498805695,
+          "stretchTime": 0.355105112801801
+        }
+      },
+      "contactFractions": [
+        0.3392857142857143,
+        0.15178571428571427,
+        0.25892857142857145,
+        0.26785714285714285
+      ],
+      "pawPhaseVelocity": [
+        0.8517278089480061,
+        0.6999934432553956,
+        0.8857584699800973,
+        0.730730407634187
+      ],
+      "regionalWarnings": [
+        "hindLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "land_husky_adaptive_foreleg_safe",
+      "lod": "LOD0",
+      "samples": 162,
+      "duration": 1.3333333730697632,
+      "floorHeightRatio": 0.0010382704052053495,
+      "edgeStretchP99": 1.2359989807116163,
+      "edgeCompressionP01": 0.6987313338152247,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.3726708185598717,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.5490515500903497,
+          "p99": 1.2994255054194548,
+          "compressionTime": 0.4057971135429714,
+          "stretchTime": 0.4057971135429714
+        },
+        "hindLegs": {
+          "p01": 0.5195949048022289,
+          "p99": 1.4259761303667886,
+          "compressionTime": 0.3643892448140968,
+          "stretchTime": 0.3643892448140968
+        },
+        "head": {
+          "p01": 0.7256040035488754,
+          "p99": 1.2918579646803992,
+          "compressionTime": 0.5714285884584699,
+          "stretchTime": 0.5714285884584699
+        },
+        "tail": {
+          "p01": 0.6796258382041761,
+          "p99": 1.2162842248635328,
+          "compressionTime": 0.23188406488169794,
+          "stretchTime": 0.5797101622042449
+        },
+        "trunk": {
+          "p01": 0.6144722508924243,
+          "p99": 1.362179455831016,
+          "compressionTime": 0.13250517993239883,
+          "stretchTime": 0.9192546857810169
+        }
+      },
+      "contactFractions": [
+        0.46296296296296297,
+        0.5308641975308642,
+        0.4691358024691358,
+        0.5864197530864198
+      ],
+      "pawPhaseVelocity": [
+        0.6863993845467938,
+        0.5373845150549167,
+        0.6936311464147827,
+        0.5249200065424767
+      ],
+      "regionalWarnings": [
+        "frontLegs",
+        "hindLegs"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "land_husky_adaptive_foreleg_safe",
+      "lod": "LOD1",
+      "samples": 162,
+      "duration": 1.3333333730697632,
+      "floorHeightRatio": 0.0010382820796159622,
+      "edgeStretchP99": 1.247323590447922,
+      "edgeCompressionP01": 0.6918711508655816,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.35610767106832186,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6328299925125347,
+          "p99": 1.2559745405587392,
+          "compressionTime": 0.39751553979719645,
+          "stretchTime": 0.34782609732254693
+        },
+        "hindLegs": {
+          "p01": 0.5477433378446974,
+          "p99": 1.4074264368458018,
+          "compressionTime": 0.34782609732254693,
+          "stretchTime": 0.3643892448140968
+        },
+        "head": {
+          "p01": 0.7276310521588703,
+          "p99": 1.236219081907755,
+          "compressionTime": 0.5714285884584699,
+          "stretchTime": 0.5714285884584699
+        },
+        "tail": {
+          "p01": 0.6617134056510949,
+          "p99": 1.2236630092264968,
+          "compressionTime": 0.19875776989859822,
+          "stretchTime": 0.5797101622042449
+        },
+        "trunk": {
+          "p01": 0.5797770630759314,
+          "p99": 1.3016856393641976,
+          "compressionTime": 0.19047619615282332,
+          "stretchTime": 0.9192546857810169
+        }
+      },
+      "contactFractions": [
+        0.46296296296296297,
+        0.5246913580246914,
+        0.4691358024691358,
+        0.5864197530864198
+      ],
+      "pawPhaseVelocity": [
+        0.6871153801294454,
+        0.5400082099700599,
+        0.6943444829481972,
+        0.5256381575853762
+      ],
+      "regionalWarnings": [
+        "hindLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "land_husky_source_arc_foreleg_safe",
+      "lod": "LOD0",
+      "samples": 162,
+      "duration": 1.3333333730697632,
+      "floorHeightRatio": 0.0010382704052053495,
+      "edgeStretchP99": 1.2359989801770959,
+      "edgeCompressionP01": 0.6987313338152247,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.3726708185598717,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.5490515500903519,
+          "p99": 1.2994255054194541,
+          "compressionTime": 0.4057971135429714,
+          "stretchTime": 0.4057971135429714
+        },
+        "hindLegs": {
+          "p01": 0.5195949048022289,
+          "p99": 1.4259761303667886,
+          "compressionTime": 0.3643892448140968,
+          "stretchTime": 0.3643892448140968
+        },
+        "head": {
+          "p01": 0.725604002337428,
+          "p99": 1.2918579680806694,
+          "compressionTime": 0.5714285884584699,
+          "stretchTime": 0.5714285884584699
+        },
+        "tail": {
+          "p01": 0.6796258382041761,
+          "p99": 1.2162842416777724,
+          "compressionTime": 0.23188406488169794,
+          "stretchTime": 0.5797101622042449
+        },
+        "trunk": {
+          "p01": 0.6144722508924243,
+          "p99": 1.3621794558310156,
+          "compressionTime": 0.13250517993239883,
+          "stretchTime": 0.9192546857810169
+        }
+      },
+      "contactFractions": [
+        0.46296296296296297,
+        0.5308641975308642,
+        0.4691358024691358,
+        0.5864197530864198
+      ],
+      "pawPhaseVelocity": [
+        0.775576992237958,
+        0.6292402565105676,
+        0.7882881939787207,
+        0.6175454491005744
+      ],
+      "regionalWarnings": [
+        "frontLegs",
+        "hindLegs"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "land_husky_source_arc_foreleg_safe",
+      "lod": "LOD1",
+      "samples": 162,
+      "duration": 1.3333333730697632,
+      "floorHeightRatio": 0.0010382820796159622,
+      "edgeStretchP99": 1.247323590306846,
+      "edgeCompressionP01": 0.6918711508655816,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.35610767106832186,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6328299925125347,
+          "p99": 1.2559745405587355,
+          "compressionTime": 0.39751553979719645,
+          "stretchTime": 0.34782609732254693
+        },
+        "hindLegs": {
+          "p01": 0.5477433378446974,
+          "p99": 1.4074264368458018,
+          "compressionTime": 0.34782609732254693,
+          "stretchTime": 0.3643892448140968
+        },
+        "head": {
+          "p01": 0.7276310521588703,
+          "p99": 1.236219081907755,
+          "compressionTime": 0.5714285884584699,
+          "stretchTime": 0.5714285884584699
+        },
+        "tail": {
+          "p01": 0.6617134056510949,
+          "p99": 1.223663018910236,
+          "compressionTime": 0.19875776989859822,
+          "stretchTime": 0.5797101622042449
+        },
+        "trunk": {
+          "p01": 0.5797770630759314,
+          "p99": 1.301685638358483,
+          "compressionTime": 0.19047619615282332,
+          "stretchTime": 0.9192546857810169
+        }
+      },
+      "contactFractions": [
+        0.46296296296296297,
+        0.5246913580246914,
+        0.4691358024691358,
+        0.5864197530864198
+      ],
+      "pawPhaseVelocity": [
+        0.7762353887248287,
+        0.6314415684606158,
+        0.7889450077893603,
+        0.6181982543126843
+      ],
+      "regionalWarnings": [
+        "hindLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "jump_husky_adaptive_foreleg_clear",
+      "lod": "LOD0",
+      "samples": 112,
+      "duration": 0.9166666865348816,
+      "floorHeightRatio": 0.0010382917507201163,
+      "edgeStretchP99": 1.2823787927914674,
+      "edgeCompressionP01": 0.6717262867048849,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.39639640498805695,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.53951538666336,
+          "p99": 1.308580655461026,
+          "compressionTime": 0.4129129218625593,
+          "stretchTime": 0.4129129218625593
+        },
+        "hindLegs": {
+          "p01": 0.5142002245345815,
+          "p99": 1.4758029781350952,
+          "compressionTime": 0.3055555621782939,
+          "stretchTime": 0.37162162967630336
+        },
+        "head": {
+          "p01": 0.8552846716258432,
+          "p99": 1.1273302489319166,
+          "compressionTime": 0.39639640498805695,
+          "stretchTime": 0.39639640498805695
+        },
+        "tail": {
+          "p01": 0.6493772256541157,
+          "p99": 1.214936615758681,
+          "compressionTime": 0.2312312362430332,
+          "stretchTime": 0.578078090607583
+        },
+        "trunk": {
+          "p01": 0.5737427533143019,
+          "p99": 1.375633610796842,
+          "compressionTime": 0.3138138206155451,
+          "stretchTime": 0.39639640498805695
+        }
+      },
+      "contactFractions": [
+        0.3482142857142857,
+        0.14285714285714285,
+        0.25892857142857145,
+        0.26785714285714285
+      ],
+      "pawPhaseVelocity": [
+        0.8517285948442206,
+        0.6931344837305763,
+        0.8859467397665477,
+        0.7144729237230271
+      ],
+      "regionalWarnings": [
+        "frontLegs",
+        "hindLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "jump_husky_adaptive_foreleg_clear",
+      "lod": "LOD1",
+      "samples": 112,
+      "duration": 0.9166666865348816,
+      "floorHeightRatio": 0.0010382884892219575,
+      "edgeStretchP99": 1.2711247617311299,
+      "edgeCompressionP01": 0.6598173325831593,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.39639640498805695,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6167667764916386,
+          "p99": 1.2776188068233154,
+          "compressionTime": 0.4211711802998105,
+          "stretchTime": 0.3055555621782939
+        },
+        "hindLegs": {
+          "p01": 0.5473514655994035,
+          "p99": 1.432732793760741,
+          "compressionTime": 0.23948949468028438,
+          "stretchTime": 0.38813814655080575
+        },
+        "head": {
+          "p01": 0.8880056519453642,
+          "p99": 1.0838819909934405,
+          "compressionTime": 0.39639640498805695,
+          "stretchTime": 0.39639640498805695
+        },
+        "tail": {
+          "p01": 0.6153999124370819,
+          "p99": 1.2233177074956512,
+          "compressionTime": 0.2312312362430332,
+          "stretchTime": 0.5863363490448342
+        },
+        "trunk": {
+          "p01": 0.5667554906882054,
+          "p99": 1.400112410355519,
+          "compressionTime": 0.39639640498805695,
+          "stretchTime": 0.355105112801801
+        }
+      },
+      "contactFractions": [
+        0.3392857142857143,
+        0.15178571428571427,
+        0.25892857142857145,
+        0.26785714285714285
+      ],
+      "pawPhaseVelocity": [
+        0.8517278072442097,
+        0.6999934420454885,
+        0.8857584682438259,
+        0.7149723534954658
+      ],
+      "regionalWarnings": [
+        "hindLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "jump_husky_adaptive_foreleg_clear_soft",
+      "lod": "LOD0",
+      "samples": 112,
+      "duration": 0.9166666865348816,
+      "floorHeightRatio": 0.0010382917342959652,
+      "edgeStretchP99": 1.284793750482447,
+      "edgeCompressionP01": 0.6717262867048849,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.39639640498805695,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6015025392537091,
+          "p99": 1.2786867640241957,
+          "compressionTime": 0.4129129218625593,
+          "stretchTime": 0.4129129218625593
+        },
+        "hindLegs": {
+          "p01": 0.5142002245345815,
+          "p99": 1.4758029781350952,
+          "compressionTime": 0.3055555621782939,
+          "stretchTime": 0.37162162967630336
+        },
+        "head": {
+          "p01": 0.8553221094793885,
+          "p99": 1.1273302489697936,
+          "compressionTime": 0.39639640498805695,
+          "stretchTime": 0.39639640498805695
+        },
+        "tail": {
+          "p01": 0.6493772256541157,
+          "p99": 1.214936615758681,
+          "compressionTime": 0.2312312362430332,
+          "stretchTime": 0.578078090607583
+        },
+        "trunk": {
+          "p01": 0.5448614648598684,
+          "p99": 1.37675317304,
+          "compressionTime": 0.39639640498805695,
+          "stretchTime": 0.39639640498805695
+        }
+      },
+      "contactFractions": [
+        0.3482142857142857,
+        0.14285714285714285,
+        0.25892857142857145,
+        0.26785714285714285
+      ],
+      "pawPhaseVelocity": [
+        0.8517285931493906,
+        0.693403431686013,
+        0.8859467380393253,
+        0.715617432865235
+      ],
+      "regionalWarnings": [
+        "hindLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "jump_husky_adaptive_foreleg_clear_soft",
+      "lod": "LOD1",
+      "samples": 112,
+      "duration": 0.9166666865348816,
+      "floorHeightRatio": 0.0010481481534831128,
+      "edgeStretchP99": 1.2667819386283568,
+      "edgeCompressionP01": 0.6598173325831593,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.39639640498805695,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6841372748922531,
+          "p99": 1.2644513862783007,
+          "compressionTime": 0.4129129218625593,
+          "stretchTime": 0.2972973037410427
+        },
+        "hindLegs": {
+          "p01": 0.5473514655994035,
+          "p99": 1.432732793760741,
+          "compressionTime": 0.23948949468028438,
+          "stretchTime": 0.38813814655080575
+        },
+        "head": {
+          "p01": 0.8871164162904414,
+          "p99": 1.0838819910029809,
+          "compressionTime": 0.39639640498805695,
+          "stretchTime": 0.39639640498805695
+        },
+        "tail": {
+          "p01": 0.615399912437082,
+          "p99": 1.2233177074956512,
+          "compressionTime": 0.2312312362430332,
+          "stretchTime": 0.5863363490448342
+        },
+        "trunk": {
+          "p01": 0.512337564309885,
+          "p99": 1.4100527842739745,
+          "compressionTime": 0.4046546634253081,
+          "stretchTime": 0.36336337123905216
+        }
+      },
+      "contactFractions": [
+        0.3392857142857143,
+        0.15178571428571427,
+        0.25892857142857145,
+        0.26785714285714285
+      ],
+      "pawPhaseVelocity": [
+        0.8517278055407163,
+        0.7002620136392357,
+        0.8857584665078568,
+        0.7154870002201688
+      ],
+      "regionalWarnings": [
+        "hindLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "land_husky_source_arc_foreleg_safe_soft",
+      "lod": "LOD0",
+      "samples": 162,
+      "duration": 1.3333333730697632,
+      "floorHeightRatio": 0.0010382704052053495,
+      "edgeStretchP99": 1.2356631219063703,
+      "edgeCompressionP01": 0.6978372317684483,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.38095239230564665,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.606121607071958,
+          "p99": 1.2835199779278088,
+          "compressionTime": 0.39751553979719645,
+          "stretchTime": 0.39751553979719645
+        },
+        "hindLegs": {
+          "p01": 0.5195949048022289,
+          "p99": 1.4259761303667886,
+          "compressionTime": 0.3643892448140968,
+          "stretchTime": 0.3643892448140968
+        },
+        "head": {
+          "p01": 0.725604002337428,
+          "p99": 1.2918579680806694,
+          "compressionTime": 0.5714285884584699,
+          "stretchTime": 0.5714285884584699
+        },
+        "tail": {
+          "p01": 0.6796258382041761,
+          "p99": 1.2162842416777169,
+          "compressionTime": 0.23188406488169794,
+          "stretchTime": 0.5797101622042449
+        },
+        "trunk": {
+          "p01": 0.5841303152611853,
+          "p99": 1.362179455831016,
+          "compressionTime": 0.39751553979719645,
+          "stretchTime": 0.9192546857810169
+        }
+      },
+      "contactFractions": [
+        0.46296296296296297,
+        0.5308641975308642,
+        0.4691358024691358,
+        0.5864197530864198
+      ],
+      "pawPhaseVelocity": [
+        0.7755769913183536,
+        0.6296104243139146,
+        0.7882881928275381,
+        0.6185765450701977
+      ],
+      "regionalWarnings": [
+        "hindLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "land_husky_source_arc_foreleg_safe_soft",
+      "lod": "LOD1",
+      "samples": 162,
+      "duration": 1.3333333730697632,
+      "floorHeightRatio": 0.0010382813095153878,
+      "edgeStretchP99": 1.2473555515986536,
+      "edgeCompressionP01": 0.6918711508655816,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.35610767106832186,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6819729691773717,
+          "p99": 1.2383677924920062,
+          "compressionTime": 0.4968944247464956,
+          "stretchTime": 0.34782609732254693
+        },
+        "hindLegs": {
+          "p01": 0.5477433378446974,
+          "p99": 1.4074264368458018,
+          "compressionTime": 0.34782609732254693,
+          "stretchTime": 0.3643892448140968
+        },
+        "head": {
+          "p01": 0.7276310521588703,
+          "p99": 1.236219081907755,
+          "compressionTime": 0.5714285884584699,
+          "stretchTime": 0.5714285884584699
+        },
+        "tail": {
+          "p01": 0.6617134056510949,
+          "p99": 1.2236630189102027,
+          "compressionTime": 0.19875776989859822,
+          "stretchTime": 0.5797101622042449
+        },
+        "trunk": {
+          "p01": 0.5664113733555319,
+          "p99": 1.3227537548713901,
+          "compressionTime": 0.39751553979719645,
+          "stretchTime": 0.38095239230564665
+        }
+      },
+      "contactFractions": [
+        0.46296296296296297,
+        0.5246913580246914,
+        0.4691358024691358,
+        0.5864197530864198
+      ],
+      "pawPhaseVelocity": [
+        0.7762353877838338,
+        0.6318886217289658,
+        0.7889450066372985,
+        0.6190802662896818
+      ],
+      "regionalWarnings": [
+        "hindLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "run_husky_adaptive_foreleg_safe_soft",
+      "lod": "LOD0",
+      "samples": 67,
+      "duration": 0.5416666865348816,
+      "floorHeightRatio": 0.0010382826592872233,
+      "edgeStretchP99": 1.3321184000396502,
+      "edgeCompressionP01": 0.671718430965356,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.28724748528364935,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6282817986904221,
+          "p99": 1.3054636968565092,
+          "compressionTime": 0.459595976453839,
+          "stretchTime": 0.28724748528364935
+        },
+        "hindLegs": {
+          "p01": 0.5530502242829503,
+          "p99": 1.433846249874561,
+          "compressionTime": 0.26262627225933655,
+          "stretchTime": 0.28724748528364935
+        },
+        "head": {
+          "p01": 0.8954419490600201,
+          "p99": 1.110942315637664,
+          "compressionTime": 0.1969697041945024,
+          "stretchTime": 0.1969697041945024
+        },
+        "tail": {
+          "p01": 0.6754739003766194,
+          "p99": 1.403803871787114,
+          "compressionTime": 0.28724748528364935,
+          "stretchTime": 0.3446969823403792
+        },
+        "trunk": {
+          "p01": 0.5843292248813522,
+          "p99": 1.4388925218251374,
+          "compressionTime": 0.18876263318639813,
+          "stretchTime": 0.4103535504052134
+        }
+      },
+      "contactFractions": [
+        0.582089552238806,
+        0.5373134328358209,
+        0.6119402985074627,
+        0.746268656716418
+      ],
+      "pawPhaseVelocity": [
+        1.0717426378582118,
+        1.1513376942175217,
+        1.1551101973331797,
+        0.8376471772186801
+      ],
+      "regionalWarnings": [
+        "hindLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "run_husky_adaptive_foreleg_safe_soft",
+      "lod": "LOD1",
+      "samples": 67,
+      "duration": 0.5416666865348816,
+      "floorHeightRatio": 0.0010382897348696328,
+      "edgeStretchP99": 1.315116256188664,
+      "edgeCompressionP01": 0.6666347280925592,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.2708333432674408,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.6904696801921782,
+          "p99": 1.2962720215022112,
+          "compressionTime": 0.4185606214133176,
+          "stretchTime": 0.28724748528364935
+        },
+        "hindLegs": {
+          "p01": 0.5785171974044077,
+          "p99": 1.414961058666682,
+          "compressionTime": 0.2708333432674408,
+          "stretchTime": 0.2954545562917536
+        },
+        "head": {
+          "p01": 0.9177035538040228,
+          "p99": 1.0889353967540802,
+          "compressionTime": 0.4185606214133176,
+          "stretchTime": 0.18876263318639813
+        },
+        "tail": {
+          "p01": 0.6416525299222403,
+          "p99": 1.4084471028214498,
+          "compressionTime": 0.11489899411345975,
+          "stretchTime": 0.37752526637279626
+        },
+        "trunk": {
+          "p01": 0.5385810331618397,
+          "p99": 1.5035164777995125,
+          "compressionTime": 0.12310606512156401,
+          "stretchTime": 0.4185606214133176
+        }
+      },
+      "contactFractions": [
+        0.582089552238806,
+        0.5373134328358209,
+        0.6119402985074627,
+        0.7313432835820896
+      ],
+      "pawPhaseVelocity": [
+        1.0712511670156668,
+        1.1558389046053748,
+        1.154342042255646,
+        0.8417340908194387
+      ],
+      "regionalWarnings": [
+        "hindLegs",
+        "trunk"
+      ],
+      "flags": []
+    },
+    {
+      "clip": "run_husky_adaptive_foreleg_safe_soft_to_jump_husky_adaptive_foreleg_clear_soft",
+      "lod": "LOD0",
+      "samples": 21,
+      "duration": 0.1599999964237213,
+      "floorHeightRatio": 0.0011438372818137696,
+      "edgeStretchP99": 1.1357000784763311,
+      "edgeCompressionP01": 0.8827220650676476,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.1599999964237213,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7899562013598519,
+          "p99": 1.161008415255422,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "hindLegs": {
+          "p01": 0.8269689537081693,
+          "p99": 1.1303597266918002,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "head": {
+          "p01": 0.9152068485374654,
+          "p99": 1.053627034705779,
+          "compressionTime": 0.1599999964237213,
+          "stretchTime": 0.1599999964237213
+        },
+        "tail": {
+          "p01": 0.9191053886670563,
+          "p99": 1.064765465963097,
+          "compressionTime": 0.0239999994635582,
+          "stretchTime": 0.0
+        },
+        "trunk": {
+          "p01": 0.8701506091833525,
+          "p99": 1.20833128720944,
+          "compressionTime": 0.1599999964237213,
+          "stretchTime": 0.1599999964237213
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.13166394703165368,
+        0.047953777920105335,
+        0.06214040622245652,
+        0.0074103275726038935
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "run_husky_adaptive_foreleg_safe_soft_to_jump_husky_adaptive_foreleg_clear_soft",
+      "lod": "LOD1",
+      "samples": 21,
+      "duration": 0.1599999964237213,
+      "floorHeightRatio": 0.001522500320741249,
+      "edgeStretchP99": 1.1427414351815641,
+      "edgeCompressionP01": 0.8810481592116302,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.1599999964237213,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7832022066707388,
+          "p99": 1.1468187608121108,
+          "compressionTime": 0.0,
+          "stretchTime": 0.1599999964237213
+        },
+        "hindLegs": {
+          "p01": 0.8420518814419413,
+          "p99": 1.2029610635330863,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "head": {
+          "p01": 0.9368342813699622,
+          "p99": 1.04651891039374,
+          "compressionTime": 0.1599999964237213,
+          "stretchTime": 0.1599999964237213
+        },
+        "tail": {
+          "p01": 0.9162054696863033,
+          "p99": 1.0795241742108175,
+          "compressionTime": 0.07999999821186066,
+          "stretchTime": 0.007999999821186066
+        },
+        "trunk": {
+          "p01": 0.8641214633407878,
+          "p99": 1.209326248861659,
+          "compressionTime": 0.1599999964237213,
+          "stretchTime": 0.1599999964237213
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.132005930878746,
+        0.04786949778106557,
+        0.06222594175753804,
+        0.007959293345500475
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "jump_husky_adaptive_foreleg_clear_soft_to_run_husky_adaptive_foreleg_safe_soft",
+      "lod": "LOD0",
+      "samples": 21,
+      "duration": 0.1599999964237213,
+      "floorHeightRatio": 0.001713030140316838,
+      "edgeStretchP99": 1.1326352023526598,
+      "edgeCompressionP01": 0.881859533922765,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.0,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.781293703000543,
+          "p99": 1.161008415255422,
+          "compressionTime": 0.0,
+          "stretchTime": 0.1599999964237213
+        },
+        "hindLegs": {
+          "p01": 0.8269689537081676,
+          "p99": 1.1303597266917962,
+          "compressionTime": 0.1599999964237213,
+          "stretchTime": 0.1599999964237213
+        },
+        "head": {
+          "p01": 0.9151311737556701,
+          "p99": 1.0538766888268325,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "tail": {
+          "p01": 0.9193240245154902,
+          "p99": 1.064765465963097,
+          "compressionTime": 0.1599999964237213,
+          "stretchTime": 0.1599999964237213
+        },
+        "trunk": {
+          "p01": 0.8757241821688224,
+          "p99": 1.2083184825956501,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.12363938235148034,
+        0.05399616932858068,
+        0.059343243821962786,
+        0.07074517700197921
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "jump_husky_adaptive_foreleg_clear_soft_to_run_husky_adaptive_foreleg_safe_soft",
+      "lod": "LOD1",
+      "samples": 21,
+      "duration": 0.1599999964237213,
+      "floorHeightRatio": 0.002021871091432236,
+      "edgeStretchP99": 1.1398612107762518,
+      "edgeCompressionP01": 0.8791872468797897,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.0,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7832022066707397,
+          "p99": 1.145598756174185,
+          "compressionTime": 0.1599999964237213,
+          "stretchTime": 0.007999999821186066
+        },
+        "hindLegs": {
+          "p01": 0.8420518814419412,
+          "p99": 1.2029610635330872,
+          "compressionTime": 0.1599999964237213,
+          "stretchTime": 0.1599999964237213
+        },
+        "head": {
+          "p01": 0.9366885176910746,
+          "p99": 1.0470263503930797,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "tail": {
+          "p01": 0.9169926946059422,
+          "p99": 1.0796812478647901,
+          "compressionTime": 0.11999999731779099,
+          "stretchTime": 0.1439999967813492
+        },
+        "trunk": {
+          "p01": 0.8798796157309324,
+          "p99": 1.2075032209354541,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.12389059796404263,
+        0.05398382574705658,
+        0.05931332272513411,
+        0.07157943118621587
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "run_husky_adaptive_foreleg_safe_soft_to_land_husky_source_arc_foreleg_safe_soft",
+      "lod": "LOD0",
+      "samples": 21,
+      "duration": 0.1599999964237213,
+      "floorHeightRatio": 0.0011222687231190374,
+      "edgeStretchP99": 1.125138894035482,
+      "edgeCompressionP01": 0.8838167130539435,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.0,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7899562013598519,
+          "p99": 1.161008415255422,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "hindLegs": {
+          "p01": 0.8269689537081693,
+          "p99": 1.1303597266918002,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "head": {
+          "p01": 0.919493165423928,
+          "p99": 1.0501705795646792,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "tail": {
+          "p01": 0.919218895246319,
+          "p99": 1.064765465963097,
+          "compressionTime": 0.015999999642372132,
+          "stretchTime": 0.0
+        },
+        "trunk": {
+          "p01": 0.8808300191852853,
+          "p99": 1.183052745827567,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.04367350516074793,
+        0.03710459719398399,
+        0.12312262850593032,
+        0.04654700105363022
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "run_husky_adaptive_foreleg_safe_soft_to_land_husky_source_arc_foreleg_safe_soft",
+      "lod": "LOD1",
+      "samples": 21,
+      "duration": 0.1599999964237213,
+      "floorHeightRatio": 0.0015755450716769916,
+      "edgeStretchP99": 1.13078519237317,
+      "edgeCompressionP01": 0.881613207721705,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.0,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7823685458760525,
+          "p99": 1.1406542755003006,
+          "compressionTime": 0.1599999964237213,
+          "stretchTime": 0.0
+        },
+        "hindLegs": {
+          "p01": 0.8384714950521149,
+          "p99": 1.2029610635330863,
+          "compressionTime": 0.0959999978542328,
+          "stretchTime": 0.0
+        },
+        "head": {
+          "p01": 0.9397240965374093,
+          "p99": 1.0438994388614171,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "tail": {
+          "p01": 0.918373962882416,
+          "p99": 1.0794821172629911,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "trunk": {
+          "p01": 0.8807916168722497,
+          "p99": 1.18551351989245,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.0438010174662475,
+        0.03677860825912669,
+        0.12328324158463773,
+        0.046417008610152785
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "land_husky_source_arc_foreleg_safe_soft_to_idle",
+      "lod": "LOD0",
+      "samples": 38,
+      "duration": 0.30000001192092896,
+      "floorHeightRatio": 0.0003435016221487087,
+      "edgeStretchP99": 1.072579540856432,
+      "edgeCompressionP01": 0.8933921960710073,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.30000001192092896,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.7952175100610526,
+          "p99": 1.1504451626794248,
+          "compressionTime": 0.30000001192092896,
+          "stretchTime": 0.30000001192092896
+        },
+        "hindLegs": {
+          "p01": 0.9204137629468304,
+          "p99": 1.0420982489862922,
+          "compressionTime": 0.30000001192092896,
+          "stretchTime": 0.30000001192092896
+        },
+        "head": {
+          "p01": 0.9534657048921256,
+          "p99": 1.0706462729684663,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "tail": {
+          "p01": 0.9229922738922492,
+          "p99": 1.071563641735519,
+          "compressionTime": 0.30000001192092896,
+          "stretchTime": 0.0
+        },
+        "trunk": {
+          "p01": 0.8400942938329924,
+          "p99": 1.1107230047933838,
+          "compressionTime": 0.30000001192092896,
+          "stretchTime": 0.30000001192092896
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.01628856118846042,
+        0.014551134797549643,
+        0.016288446954770462,
+        0.01455153898514184
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    },
+    {
+      "clip": "land_husky_source_arc_foreleg_safe_soft_to_idle",
+      "lod": "LOD1",
+      "samples": 38,
+      "duration": 0.30000001192092896,
+      "floorHeightRatio": 0.0011729320168912467,
+      "edgeStretchP99": 1.0679608483414365,
+      "edgeCompressionP01": 0.8857342373723079,
+      "pawAabbOverlaps": 0,
+      "worstTime": 0.30000001192092896,
+      "regions": {
+        "frontLegs": {
+          "p01": 0.8452887728998517,
+          "p99": 1.1367309220515036,
+          "compressionTime": 0.30000001192092896,
+          "stretchTime": 0.30000001192092896
+        },
+        "hindLegs": {
+          "p01": 0.9257885659155114,
+          "p99": 1.0459515933700496,
+          "compressionTime": 0.30000001192092896,
+          "stretchTime": 0.30000001192092896
+        },
+        "head": {
+          "p01": 0.9604197078088087,
+          "p99": 1.0512748661377846,
+          "compressionTime": 0.0,
+          "stretchTime": 0.0
+        },
+        "tail": {
+          "p01": 0.9156478141064189,
+          "p99": 1.0798230921071374,
+          "compressionTime": 0.30000001192092896,
+          "stretchTime": 0.0
+        },
+        "trunk": {
+          "p01": 0.8456941796787562,
+          "p99": 1.107201860934535,
+          "compressionTime": 0.30000001192092896,
+          "stretchTime": 0.30000001192092896
+        }
+      },
+      "contactFractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pawPhaseVelocity": [
+        0.01643818889205507,
+        0.015060563188907871,
+        0.0164380770470317,
+        0.01506071320480486
+      ],
+      "regionalWarnings": [],
+      "flags": []
+    }
+  ],
+  "manualReviewRequired": [
+    "skull silhouette front/side/three-quarter",
+    "muzzle & eyes compared with approved reference",
+    "body weight transfer, contacts and timing",
+    "game world foot slip at real travel speed",
+    "visual acceptance by owner"
+  ],
+  "regionalReviewCount": 18,
+  "regionalReviewScreen": {
+    "p01Below": 0.6,
+    "p99Above": 1.55,
+    "note": "Regional warning requires manual visual check of joint volume."
+  },
+  "technicalPass": false
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "clip": "jump_husky_adaptive_foreleg_clear_soft",
+    "rmsToeErrorHeight": 0.001139566920758762,
+    "rootLiftMax": 0.0
+  },
+  {
+    "clip": "land_husky_source_arc_foreleg_safe_soft",
+    "rmsToeErrorHeight": 0.0012811755396686167,
+    "rootLiftMax": 5.585795007524014e-08
+  }
+]

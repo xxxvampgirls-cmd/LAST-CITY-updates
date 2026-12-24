@@ -1,0 +1,16 @@
+{
+  "status": "manual mapping draft, no automatic retargeting",
+  "source": "Mesh2Motion CC0 fox (53 skin joints)",
+  "target": "LAST CITY Volchok v4 (38 joints)",
+  "roles": [
+    {"role":"pelvis and root", "source":["root","hips"],"target":["Root","Pelvis"],"method":"relative global frame and measured travel; no copying absolute translation"},
+    {"role":"spine and chest", "source":["spine_1","spine_2","spine_3","chest","stomach"],"target":["Lumbar","Thorax","Chest"],"method":"distribute relative sagittal flexion through target chain; preserve skull geometry"},
+    {"role":"neck and head", "source":["spine_4","spine_5","head","nose"],"target":["NeckBase","NeckUpper","Head"],"method":"relative rotations and eye line; muzzle remains rigid"},
+    {"role":"forelimb left", "source":["front_leg_shoulder_l","front_leg_upper_l","front_leg_lower_l","front_leg_ankle_l","front_leg_foot_l","front_leg_tip_l"],"target":["Scapula.L","Humerus.L","Forearm.L","Metacarpus.L","ForeToe.L"],"method":"skinned pad target with anatomical joint constraints; source 6 vs target 5"},
+    {"role":"hindlimb left", "source":["back_leg_pelvis_l","back_leg_upper_l","back_leg_lower_l","back_leg_ankle_l","back_leg_foot_l","back_leg_toe_l","back_leg_tip_l"],"target":["Pelvis","Femur.L","Tibia.L","Metatarsus.L","HindToe.L"],"method":"derive contact, toe-off and target paths; don't copy local Euler rotations"},
+    {"role":"opposite limbs", "source":["left names _l / right names _r"],"target":["left .L / right .R"],"method":"physical X side and measured parent transforms; confirm orientation"},
+    {"role":"ears and tail", "source":["ear_1_l","ear_2_l","ear_tip_l","tail_1","tail_2","tail_3","tail_4","tail_tip"],"target":["Ear1.L","Ear2.L","Ear3.L","Tail1","Tail2","Tail3","Tail4","Tail5","Tail6"],"method":"resample dynamic arc across different chain lengths, preserve tip shape"},
+    {"role":"mouth", "source":["mouth","mouth_tip"],"target":[],"method":"omit jaw opening on Volchok per user preference, retain eye and brow expression"}
+  ],
+  "nextExperiment": "derive front/aft spine bend and root height profile from original CC0 Run, fit Volchok's shorter legs with actual pad contact and check front/side; apply only in the lab."
+}

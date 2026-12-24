@@ -1,0 +1,46 @@
+{
+  "sourceSha256": "cfaa424a160614b25c4703ad2f3bac3e5d46291ac4024e177509a4433002f43c",
+  "profile": "temporary feline template engineering screen, not Volchok profile or medical anatomy",
+  "meshHeight": 2.2172546447703745,
+  "clips": [
+    {
+      "clip": "feline_walk_fit",
+      "samples": 98,
+      "edgeCompressionP01": 0.7972098233093525,
+      "edgeStretchP99": 1.3297423088386753,
+      "floorHeightRatio": -0.0010499174211940192,
+      "pawAabbOverlap": 0,
+      "flags": []
+    },
+    {
+      "clip": "feline_run_fit",
+      "samples": 66,
+      "edgeCompressionP01": 0.7378957700639703,
+      "edgeStretchP99": 1.364427477696495,
+      "floorHeightRatio": -8.4513156400028e-05,
+      "pawAabbOverlap": 0,
+      "flags": []
+    },
+    {
+      "clip": "feline_jump_fit",
+      "samples": 162,
+      "edgeCompressionP01": 0.7755037513198373,
+      "edgeStretchP99": 1.2527202256662726,
+      "floorHeightRatio": 0.00045102476762710127,
+      "pawAabbOverlap": 0,
+      "flags": []
+    },
+    {
+      "clip": "feline_sit_fit",
+      "samples": 241,
+      "edgeCompressionP01": 0.5947369370293581,
+      "edgeStretchP99": 1.1653512089638662,
+      "floorHeightRatio": 0.0004510032962343997,
+      "pawAabbOverlap": 0,
+      "flags": [
+        "compression"
+      ]
+    }
+  ],
+  "technicalPass": false
+}

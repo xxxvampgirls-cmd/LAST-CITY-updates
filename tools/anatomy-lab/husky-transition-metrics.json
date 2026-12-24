@@ -1,0 +1,30 @@
+[
+  {
+    "clip": "run_husky_adaptive_to_jump_husky_adaptive",
+    "duration": 0.16,
+    "rootLiftMax": 0.0,
+    "sourceTime": 0.5416666865348816,
+    "targetTime": 0.0
+  },
+  {
+    "clip": "jump_husky_adaptive_to_run_husky_adaptive",
+    "duration": 0.16,
+    "rootLiftMax": 0.0,
+    "sourceTime": 0.9166666865348816,
+    "targetTime": 0.0
+  },
+  {
+    "clip": "run_husky_adaptive_to_land_husky_adaptive",
+    "duration": 0.16,
+    "rootLiftMax": 0.0,
+    "sourceTime": 0.5416666865348816,
+    "targetTime": 0.0
+  },
+  {
+    "clip": "land_husky_adaptive_to_idle",
+    "duration": 0.3,
+    "rootLiftMax": 0.00016458510098079694,
+    "sourceTime": 1.3333333730697632,
+    "targetTime": 0.0
+  }
+]

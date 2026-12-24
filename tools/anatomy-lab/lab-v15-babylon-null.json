@@ -1,0 +1,42 @@
+{
+  "engine": "9.39.0",
+  "renderer": "NullEngine only, no GPU or browser visual/speed assertion",
+  "results": [
+    {
+      "file": "actual-pet-studies/Hohotala-Gait-Smooth-Lab.glb",
+      "animation": "walk_hyena_v15",
+      "bones": 38,
+      "clips": 4,
+      "morphs": [
+        22,
+        22
+      ],
+      "activeCorrectiveSamples": 58,
+      "maxCorrectiveWeight": 1
+    },
+    {
+      "file": "actual-pet-studies/Hohotala-Gait-Smooth-Lab.glb",
+      "animation": "run_hyena_v15",
+      "bones": 38,
+      "clips": 4,
+      "morphs": [
+        22,
+        22
+      ],
+      "activeCorrectiveSamples": 50,
+      "maxCorrectiveWeight": 1
+    },
+    {
+      "file": "actual-pet-studies/Hohotala-FullJump-13-Lab.glb",
+      "animation": "jump_hyena_full_v15",
+      "bones": 38,
+      "clips": 1,
+      "morphs": [
+        21,
+        21
+      ],
+      "activeCorrectiveSamples": 70,
+      "maxCorrectiveWeight": 1
+    }
+  ]
+}

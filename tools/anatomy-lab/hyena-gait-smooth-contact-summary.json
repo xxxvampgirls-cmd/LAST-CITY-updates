@@ -1,0 +1,57 @@
+[
+  {
+    "clip": "run",
+    "rows": [
+      {
+        "lod": 0,
+        "sampleCount": 67,
+        "stanceRmse": 0.005111946283101831,
+        "stanceMaxError": 0.012121538985823688,
+        "actualAirFraction": 0.14925373134328357,
+        "flightSamples": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62
+        ],
+        "flightDurationApprox": 0.08207071008104266,
+        "sourceAirFraction": 0.0,
+        "baselineOptimalStanceSlipHeightPerSec": 0.698499190969978,
+        "plannedStanceSlipHeightPerSec": 0.019177896911296625,
+        "actualMinGap": 0.008848879499140965,
+        "stanceMaxGap": 0.019335857590236864
+      },
+      {
+        "lod": 1,
+        "sampleCount": 67,
+        "stanceRmse": 0.005762244401670344,
+        "stanceMaxError": 0.0122771608825879,
+        "actualAirFraction": 0.14925373134328357,
+        "flightSamples": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62
+        ],
+        "flightDurationApprox": 0.08207071008104266,
+        "sourceAirFraction": 0.0,
+        "baselineOptimalStanceSlipHeightPerSec": 0.6730858474022896,
+        "plannedStanceSlipHeightPerSec": 0.018761432585505163,
+        "actualMinGap": 0.008576954473447335,
+        "stanceMaxGap": 0.02610323143383479
+      }
+    ]
+  }
+]

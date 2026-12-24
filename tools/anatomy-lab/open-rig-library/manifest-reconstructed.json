@@ -1,0 +1,293 @@
+[
+  {
+    "rig": "fox",
+    "file": "open-rig-library/fox-reference.glb",
+    "joints": 53,
+    "motions": 21,
+    "keyCount": 20740,
+    "clips": [
+      {
+        "i": 0,
+        "name": "Bark",
+        "channels": 159,
+        "duration": 2.75
+      },
+      {
+        "i": 1,
+        "name": "Bite",
+        "channels": 159,
+        "duration": 0.8333333134651184
+      },
+      {
+        "i": 2,
+        "name": "Death",
+        "channels": 159,
+        "duration": 1.4166666269302368
+      },
+      {
+        "i": 3,
+        "name": "Fall",
+        "channels": 159,
+        "duration": 0.5
+      },
+      {
+        "i": 4,
+        "name": "Fetch",
+        "channels": 159,
+        "duration": 1.1666666269302368
+      },
+      {
+        "i": 5,
+        "name": "Flip",
+        "channels": 159,
+        "duration": 3.6666667461395264
+      },
+      {
+        "i": 6,
+        "name": "Howl",
+        "channels": 159,
+        "duration": 2.8333332538604736
+      },
+      {
+        "i": 7,
+        "name": "Idle Alert",
+        "channels": 159,
+        "duration": 1.9583333730697632
+      },
+      {
+        "i": 8,
+        "name": "Idle",
+        "channels": 159,
+        "duration": 1.625
+      },
+      {
+        "i": 9,
+        "name": "Jump",
+        "channels": 159,
+        "duration": 2.125
+      },
+      {
+        "i": 10,
+        "name": "Play Bow",
+        "channels": 159,
+        "duration": 4.125
+      },
+      {
+        "i": 11,
+        "name": "Rest Pose",
+        "channels": 159,
+        "duration": 0.25
+      },
+      {
+        "i": 12,
+        "name": "Run",
+        "channels": 159,
+        "duration": 0.5416666865348816
+      },
+      {
+        "i": 13,
+        "name": "Scratch_Ear",
+        "channels": 159,
+        "duration": 3.3333332538604736
+      },
+      {
+        "i": 14,
+        "name": "Shake_Off",
+        "channels": 159,
+        "duration": 3.7083332538604736
+      },
+      {
+        "i": 15,
+        "name": "Sit",
+        "channels": 159,
+        "duration": 1.625
+      },
+      {
+        "i": 16,
+        "name": "Sleep",
+        "channels": 159,
+        "duration": 7.5
+      },
+      {
+        "i": 17,
+        "name": "Sneak",
+        "channels": 159,
+        "duration": 1.5833333730697632
+      },
+      {
+        "i": 18,
+        "name": "Swim",
+        "channels": 159,
+        "duration": 0.7916666865348816
+      },
+      {
+        "i": 19,
+        "name": "Trot",
+        "channels": 159,
+        "duration": 0.625
+      },
+      {
+        "i": 20,
+        "name": "Walk",
+        "channels": 159,
+        "duration": 0.9166666865348816
+      }
+    ]
+  },
+  {
+    "rig": "horse",
+    "file": "open-rig-library/horse-reference.glb",
+    "joints": 56,
+    "motions": 14,
+    "keyCount": 17896,
+    "clips": [
+      {
+        "i": 0,
+        "name": "Death",
+        "channels": 168,
+        "duration": 1.5
+      },
+      {
+        "i": 1,
+        "name": "Eating",
+        "channels": 168,
+        "duration": 2.633333444595337
+      },
+      {
+        "i": 2,
+        "name": "Head_But",
+        "channels": 168,
+        "duration": 0.9666666388511658
+      },
+      {
+        "i": 3,
+        "name": "Idle",
+        "channels": 168,
+        "duration": 2.633333444595337
+      },
+      {
+        "i": 4,
+        "name": "Kick",
+        "channels": 168,
+        "duration": 1.2999999523162842
+      },
+      {
+        "i": 5,
+        "name": "lay_to_idle",
+        "channels": 168,
+        "duration": 2.6666667461395264
+      },
+      {
+        "i": 6,
+        "name": "Rear",
+        "channels": 168,
+        "duration": 2.9000000953674316
+      },
+      {
+        "i": 7,
+        "name": "Rest_Pose",
+        "channels": 168,
+        "duration": 0.9333333373069763
+      },
+      {
+        "i": 8,
+        "name": "Run",
+        "channels": 168,
+        "duration": 0.4333333373069763
+      },
+      {
+        "i": 9,
+        "name": "Sleep",
+        "channels": 168,
+        "duration": 1.9666666984558105
+      },
+      {
+        "i": 10,
+        "name": "Trot",
+        "channels": 168,
+        "duration": 0.6666666865348816
+      },
+      {
+        "i": 11,
+        "name": "Turn_Left",
+        "channels": 168,
+        "duration": 4.633333206176758
+      },
+      {
+        "i": 12,
+        "name": "Turn_Right",
+        "channels": 168,
+        "duration": 4.633333206176758
+      },
+      {
+        "i": 13,
+        "name": "Walk",
+        "channels": 168,
+        "duration": 0.9333333373069763
+      }
+    ]
+  },
+  {
+    "rig": "bird",
+    "file": "open-rig-library/bird-reference.glb",
+    "joints": 55,
+    "motions": 9,
+    "keyCount": 5722,
+    "clips": [
+      {
+        "i": 0,
+        "name": "Death",
+        "channels": 165,
+        "duration": 1.6666666269302368
+      },
+      {
+        "i": 1,
+        "name": "Flap",
+        "channels": 165,
+        "duration": 0.5416666865348816
+      },
+      {
+        "i": 2,
+        "name": "Glide",
+        "channels": 165,
+        "duration": 0.5416666865348816
+      },
+      {
+        "i": 3,
+        "name": "Hop",
+        "channels": 165,
+        "duration": 0.8333333134651184
+      },
+      {
+        "i": 4,
+        "name": "Idle",
+        "channels": 165,
+        "duration": 1.1666666269302368
+      },
+      {
+        "i": 5,
+        "name": "Land",
+        "channels": 165,
+        "duration": 1.6666666269302368
+      },
+      {
+        "i": 6,
+        "name": "Rest Pose",
+        "channels": 165,
+        "duration": 0.3333333432674408
+      },
+      {
+        "i": 7,
+        "name": "Take_Off",
+        "channels": 165,
+        "duration": 1.3333333730697632
+      },
+      {
+        "i": 8,
+        "name": "Walk",
+        "channels": 165,
+        "duration": 0.4166666567325592
+      }
+    ]
+  }
+]

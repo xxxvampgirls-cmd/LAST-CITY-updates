@@ -1,0 +1,60 @@
+[
+  {
+    "clip": "curious_paw_20",
+    "rows": [
+      {
+        "lod": 0,
+        "samples": 337,
+        "groundedMaxHeight": 0.018251323444195118,
+        "groundedMinHeight": 0.005913589845372019,
+        "groundedXZDriftMax": 0.02444037401642976,
+        "liftMax": 0.18229483513408978,
+        "liftedSamples": 146,
+        "surfaceCentroidBarycentricMin": 0.3162239020070128,
+        "centroidInsideCount": 146,
+        "note": "Surface centroid only; no mass or dynamics model"
+      },
+      {
+        "lod": 1,
+        "samples": 337,
+        "groundedMaxHeight": 0.02013011215095185,
+        "groundedMinHeight": 0.00706265382862167,
+        "groundedXZDriftMax": 0.023978582491699353,
+        "liftMax": 0.1834930595250302,
+        "liftedSamples": 146,
+        "surfaceCentroidBarycentricMin": 0.31748704586297466,
+        "centroidInsideCount": 146,
+        "note": "Surface centroid only; no mass or dynamics model"
+      }
+    ]
+  },
+  {
+    "clip": "curious_paw_31",
+    "rows": [
+      {
+        "lod": 0,
+        "samples": 337,
+        "groundedMaxHeight": 0.018251323444195118,
+        "groundedMinHeight": 0.005913589845372019,
+        "groundedXZDriftMax": 0.02444037401642976,
+        "liftMax": 0.23748868401884776,
+        "liftedSamples": 158,
+        "surfaceCentroidBarycentricMin": 0.3126556611145833,
+        "centroidInsideCount": 158,
+        "note": "Surface centroid only; no mass or dynamics model"
+      },
+      {
+        "lod": 1,
+        "samples": 337,
+        "groundedMaxHeight": 0.02013011215095185,
+        "groundedMinHeight": 0.00706265382862167,
+        "groundedXZDriftMax": 0.023978582491699353,
+        "liftMax": 0.23803922555717275,
+        "liftedSamples": 157,
+        "surfaceCentroidBarycentricMin": 0.31392019357735224,
+        "centroidInsideCount": 157,
+        "note": "Surface centroid only; no mass or dynamics model"
+      }
+    ]
+  }
+]
