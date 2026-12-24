@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T02:56:28Z",
+  "updatedAt": "2026-12-24T03:12:09Z",
   "release": {
     "version": "178.4",
     "label": "Unified rewards interface · Cloudflare Pages",
@@ -8,8 +8,8 @@
   },
   "current": {
     "title": "LIVING PETS SYSTEM",
-    "stage": "Three new pets — test branches and visual acceptance",
-    "progress": "Buran and Oreshek: CI 6/6. Pushinka: separate PR #192, combat tested, CI running. Production 178.4."
+    "stage": "Eight pets — verified art and combat profile preparation",
+    "progress": "Three in drafts #191/#192 with CI 6/6. Five new models tested in the real 3D gallery, combat pending. Production 178.4."
   },
   "estimate": null,
   "tasks": [
@@ -164,7 +164,7 @@
       "title": "LIVING-PETS-ROSTER",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "active",
-      "progress": "Eight in production; three new pets in test PRs #191 and #192. Five models remain.",
+      "progress": "Eight in production; eight new candidates. Three tested in combat, five in gallery only; visual acceptance required.",
       "line": 118
     },
     {
@@ -463,6 +463,7 @@
     "Classic 177.3 (#179): weekly challenges and permanent cosmetic titles."
   ],
   "tests": [
+    "Volchok, Hohotala, Rychka, Persik, Saharok: 56 clips, two LODs, actual mobile gallery without errors; combat not yet tested.",
     "Pushinka: 25/25 tests, real 3D player and bot healing, full 21:35 match, 18 heals, no error metrics.",
     "Pushinka: nine clips, 274 grounding samples, 2700 triangles and two materials; gallery tested, combat not yet tested.",
     "Ten new rigs simultaneously; both bot abilities tested in 3D, without fallback or errors.",
@@ -476,8 +477,7 @@
     "Classic 178.1: CI 6/6, 144 paired WebGL poses, 75 contact violations → 0; 16 environment scenes.",
     "Classic 178.0: CI 6/6, 288 controlled WebGL poses, 113 contact violations → 0.",
     "Classic 177.9: CI 6/6, 94 clips, 1222 Blender samples, 216 controlled WebGL poses.",
-    "Classic 177.8: CI 6/6, four mobile sizes, purchase, bridge and Recall; portrait 60×52.",
-    "Classic 177.7: CI 6/6, two forest monsters retain ground contact and original respawn."
+    "Classic 177.8: CI 6/6, four mobile sizes, purchase, bridge and Recall; portrait 60×52."
   ],
   "blockers": [
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
@@ -486,7 +486,7 @@
     "Approved models for eight requested pets are missing; do not substitute them."
   ],
   "sources": {
-    "queueBlob": "bf5d88ffc655f520ec241290c81111d83f452b08",
-    "progressBlob": "38f4a85df1bc7062a7c0efbffd3aaff1d8e3882e"
+    "queueBlob": "e151a5055d67399d483484c6739fac3d0c73400e",
+    "progressBlob": "40962262fcb8f4902933ff338cbaf9dc5560477e"
   }
 }

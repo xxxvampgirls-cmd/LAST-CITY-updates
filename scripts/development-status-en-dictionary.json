@@ -259,5 +259,9 @@
   "Три новых питомца — тестовые ветки и визуальная приёмка": "Three new pets — test branches and visual acceptance",
   "Буран и Орешек: CI 6/6. Пушинка: отдельный PR #192, бой проверен, CI выполняется. Основная 178.4.": "Buran and Oreshek: CI 6/6. Pushinka: separate PR #192, combat tested, CI running. Production 178.4.",
   "Восемь в игре, три новых в тестовых PR #191 и #192. Ещё пять моделей остаются.": "Eight in production; three new pets in test PRs #191 and #192. Five models remain.",
-  "Пушинка: 25/25 тестов, реальное 3D исцеление владельца и бота, 21:35 полный матч, 18 исцелений, без метрик ошибок.": "Pushinka: 25/25 tests, real 3D player and bot healing, full 21:35 match, 18 heals, no error metrics."
+  "Пушинка: 25/25 тестов, реальное 3D исцеление владельца и бота, 21:35 полный матч, 18 исцелений, без метрик ошибок.": "Pushinka: 25/25 tests, real 3D player and bot healing, full 21:35 match, 18 heals, no error metrics.",
+  "Восемь питомцев — проверенная графика и подготовка боевых профилей": "Eight pets — verified art and combat profile preparation",
+  "Три в черновиках #191/#192 с CI 6/6. Пять новых моделей проверены в реальной 3D-галерее, ждут боя. Основная 178.4.": "Three in drafts #191/#192 with CI 6/6. Five new models tested in the real 3D gallery, combat pending. Production 178.4.",
+  "Восемь в игре; восемь новых кандидатов. Три проверены в бою, пять пока в галерее; требуется визуальная приёмка.": "Eight in production; eight new candidates. Three tested in combat, five in gallery only; visual acceptance required.",
+  "Волчок, Хохотала, Рычька, Персик, Сахарок: 56 клипов, 2 LOD, подлинная мобильная галерея без ошибок; бой ещё не проверен.": "Volchok, Hohotala, Rychka, Persik, Saharok: 56 clips, two LODs, actual mobile gallery without errors; combat not yet tested."
 }
