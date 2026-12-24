@@ -62,6 +62,7 @@ on:
       - 'tests/classic-companion-social*'
       - 'tests/classic-pet-loot*'
       - 'tests/classic-selectable-pets*'
+      - 'tests/classic-buran-default*'
       - 'tests/classic-frame-bench*'
       - 'tests/classic-pose-batch*'
       - 'arena/audio/classic/contact/**'
@@ -209,7 +210,8 @@ jobs:
           node tests/classic-siege-escort-browser.cjs
           node --test tests/classic-weapon-kit.cjs
           KITSUNE_MATCH=1 node tests/classic-kitsune-grip-browser.cjs
-          node --test tests/classic-selectable-pets.cjs
+          node --test tests/classic-selectable-pets.cjs tests/classic-buran-default.test.cjs
+          node tests/classic-buran-default-browser.cjs
           node tests/classic-companion-rig-browser.cjs
           node --test tests/classic-companion-social.cjs
           node --test tests/classic-pet-loot.cjs

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "completeness": "initial_partial_inventory",
   "rules": [
     "Before new downloads, inventory local project, donor archives and relevant remote branches.",
@@ -286,6 +286,24 @@
       "license": "FWS US public domain howl; CC BY 2.5 large-dog growl Faragó et al (2010); original foley",
       "credits": "arena/night-hunt-credits.txt",
       "status": "decoded_verified_candidate_awaiting_visual_acceptance_and_CI"
+    },
+    {
+      "id": "buran-closed-mouth-pilot-1788",
+      "kind": "character-pet",
+      "path": "arena/classic/companions/buran.glb",
+      "ref": "dot/buran-closed-mouth-pilot-1788",
+      "bytes": 3866292,
+      "sha256": "5553e8b8ced276e1ab4adc787daee9e742563920224a72f4df635e02269e284c",
+      "blob": "e5c6a910b94fc6ca9e05072ae2a1d1c4a246417c",
+      "joints": 38,
+      "animations": 35,
+      "lod_triangles": [
+        13194,
+        4932
+      ],
+      "morph_targets": 8,
+      "license": "Original LAST CITY artwork; adapted motion Mesh2Motion CC0 1.0; see companions/LICENSE.txt",
+      "status": "candidate_pending_ci_user_requested_default_closed_mouth_pilot"
     }
   ]
 }

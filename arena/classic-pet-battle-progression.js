@@ -73,7 +73,8 @@
   polosatik:Object.freeze({name:'Полосатик',title:'По следу',size:142,cap:2,recon:2.2,cone:.87,recharge:29,color:'#98eed3',tone:565,support:'recon'}),
   smile:Object.freeze({name:'Улыбашка',title:'Дар сакуры',size:70,recharge:34,color:'#ff9fcf',tone:540,support:'heal'}),
   tigritsa:Object.freeze({name:'Тигрица',title:'Снежный прыжок',size:54,cap:1,recharge:28,color:'#d7ecff',tone:315,damage:44,pounce:true}),
-  polar:Object.freeze({name:'Умка',title:'Ледяная волна',damage:20,size:108,cap:2,recharge:32,color:'#89deff',tone:630,frost:2})
+  polar:Object.freeze({name:'Умка',title:'Ледяная волна',damage:20,size:108,cap:2,recharge:32,color:'#89deff',tone:630,frost:2}),
+  buran:Object.freeze({name:'Буран',title:'Снежная буря',damage:14,size:120,cap:3,recharge:34,color:'#b9e9ff',tone:630,frost:1.25})
  });
  const profile=id=>Object.hasOwn(profiles,id)?profiles[id]:null;
  function special(id,owner,pet,units,time,visible,lineClear,hidden=()=>false){

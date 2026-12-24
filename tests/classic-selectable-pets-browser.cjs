@@ -26,7 +26,7 @@ const server=http.createServer((req,res)=>{
    return fs.existsSync(f)?r.fulfill({path:f,contentType:'text/javascript'}):r.abort();
   });
   const click=el=>config?el.tap():el.click();
-  await page.goto('http://127.0.0.1:'+server.address().port+'/?quality=low&gpu=0',{waitUntil:'domcontentloaded'});
+  await page.goto('http://127.0.0.1:'+server.address().port+'/?quality=low&gpu=0&petDefault=fox',{waitUntil:'domcontentloaded'});
   const open=()=>click(page.locator('#lobby [data-page="pets"]:visible').last());
   await open();
   await click(page.locator('.lc-pet-hero [data-hero="1"]'));
