@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T05:54:00Z",
+  "updatedAt": "2026-12-24T06:29:00Z",
   "release": {
     "version": "178.4",
     "label": "Unified rewards interface · Cloudflare Pages",
@@ -8,8 +8,8 @@
   },
   "current": {
     "title": "LIVING PETS SYSTEM",
-    "stage": "Art refinement of eight new pets",
-    "progress": "Combat checks and CI 6/6 passed, but the appearance was rejected. Refining the original LAST CITY concept art; live version 178.4."
+    "stage": "Buran benchmark: new 3D model and facial pilot",
+    "progress": "New Buran: 49 bones, 2 LODs, 12 clips, 768 Babylon poses. Facial and individual movement refinement underway; scale to the others after acceptance. Live 178.4."
   },
   "estimate": null,
   "tasks": [
@@ -164,7 +164,7 @@
       "title": "LIVING-PETS-ROSTER",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "active",
-      "progress": "Eight live pets; eight new pets combat-tested but their appearance requires revision. Release postponed.",
+      "progress": "Eight live pets. New Buran passed basic Babylon QA; completing the benchmark appearance and movement before scaling.",
       "line": 118
     },
     {
@@ -483,7 +483,7 @@
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
     "Physical Android/RTX FPS and APK are unverified.",
     "Online multiplayer remains a concept only.",
-    "New visual approval after art refinement of eight pets."
+    "New visual approval after art refinement and tests of all eight pets."
   ],
   "sources": {
     "queueBlob": "05ace800ef4cd3fe292fcfc6e62aecbfd910324d",

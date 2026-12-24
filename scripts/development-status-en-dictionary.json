@@ -277,5 +277,9 @@
   "Художественная переработка восьми новых питомцев": "Art refinement of eight new pets",
   "Боевые проверки и CI 6/6 пройдены, но внешний вид отклонён. Переработка по оригинальным концептам LAST CITY; основная 178.4.": "Combat checks and CI 6/6 passed, but the appearance was rejected. Refining the original LAST CITY concept art; live version 178.4.",
   "Восемь в игре; восемь новых проверены в бою, но внешность требует переработки. Публикация отложена.": "Eight live pets; eight new pets combat-tested but their appearance requires revision. Release postponed.",
-  "Новая визуальная приёмка после художественной переработки восьми питомцев.": "New visual approval after art refinement of eight pets."
+  "Новая визуальная приёмка после художественной переработки восьми питомцев.": "New visual approval after art refinement of eight pets.",
+  "Эталон Бурана: новая 3D-модель и лицевой пилот": "Buran benchmark: new 3D model and facial pilot",
+  "Новый Буран: 49 костей, 2 LOD, 12 клипов, 768 поз Babylon. В работе мимика и индивидуальная пластика, остальные после проверки эталона. Основная 178.4.": "New Buran: 49 bones, 2 LODs, 12 clips, 768 Babylon poses. Facial and individual movement refinement underway; scale to the others after acceptance. Live 178.4.",
+  "Восемь в игре. Новая модель Бурана прошла базовый Babylon QA; завершается эталон внешности и движений перед масштабированием.": "Eight live pets. New Buran passed basic Babylon QA; completing the benchmark appearance and movement before scaling.",
+  "Новая визуальная приёмка после художественной переработки и тестов всех восьми питомцев.": "New visual approval after art refinement and tests of all eight pets."
 }
