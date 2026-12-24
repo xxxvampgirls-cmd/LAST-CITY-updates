@@ -1,0 +1,68 @@
+[
+  {
+    "clip": "play_bow_cc0",
+    "donor": "Play Bow",
+    "duration": 4.745,
+    "amp": 0.72,
+    "groundCorrectionMax": 0.009267331981543642,
+    "endpointRmsHeight": 1.0731249944284151e-05,
+    "sourceSha256": "93cb6b1e671150abc6dddaf784d063f13d8b410308d2613ab060bdd6ba606baa",
+    "approach": 0.22,
+    "leave": 0.4
+  },
+  {
+    "clip": "sit_cc0",
+    "donor": "Sit",
+    "duration": 2.925,
+    "amp": 0.72,
+    "groundCorrectionMax": 0.03349390991994794,
+    "endpointRmsHeight": 1.1163427585824615e-16,
+    "sourceSha256": "93cb6b1e671150abc6dddaf784d063f13d8b410308d2613ab060bdd6ba606baa",
+    "approach": 0.65,
+    "leave": 0.65
+  },
+  {
+    "clip": "sneak_cc0",
+    "donor": "Sneak",
+    "duration": 1.5833333730697632,
+    "amp": 0.56,
+    "groundCorrectionMax": 0.011594841085609956,
+    "endpointRmsHeight": 1.162379527809379e-16,
+    "sourceSha256": "93cb6b1e671150abc6dddaf784d063f13d8b410308d2613ab060bdd6ba606baa",
+    "approach": 0,
+    "leave": 0
+  },
+  {
+    "clip": "shake_off_cc0",
+    "donor": "Shake_Off",
+    "duration": 4.108333253860474,
+    "amp": 0.63,
+    "groundCorrectionMax": 0.028271902436285717,
+    "endpointRmsHeight": 0.0007923566967807117,
+    "sourceSha256": "93cb6b1e671150abc6dddaf784d063f13d8b410308d2613ab060bdd6ba606baa",
+    "approach": 0.2,
+    "leave": 0.2
+  },
+  {
+    "clip": "scratch_ear_cc0",
+    "donor": "Scratch_Ear",
+    "duration": 4.733333253860474,
+    "amp": 0.53,
+    "groundCorrectionMax": 0.026354734377709958,
+    "endpointRmsHeight": 1.1038801775969923e-16,
+    "sourceSha256": "93cb6b1e671150abc6dddaf784d063f13d8b410308d2613ab060bdd6ba606baa",
+    "approach": 0.7,
+    "leave": 0.7
+  },
+  {
+    "clip": "sniff_low_cc0",
+    "donor": "Fetch",
+    "duration": 1.866666626930237,
+    "amp": 0.61,
+    "groundCorrectionMax": 0.0064741167696943745,
+    "endpointRmsHeight": 1.0278095165099332e-16,
+    "sourceSha256": "93cb6b1e671150abc6dddaf784d063f13d8b410308d2613ab060bdd6ba606baa",
+    "approach": 0.35,
+    "leave": 0.35
+  }
+]

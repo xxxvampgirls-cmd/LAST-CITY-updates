@@ -1,0 +1,38 @@
+[
+  {
+    "clip": "idle_to_play_bow_cc0",
+    "duration": 0.42,
+    "rootLiftMax": 0.00013881129952469343,
+    "source": "idle",
+    "target": "play_bow_cc0",
+    "sourceTime": 0.0,
+    "targetTime": 0.0
+  },
+  {
+    "clip": "play_bow_cc0_to_idle",
+    "duration": 0.42,
+    "rootLiftMax": 0.00013587892454638864,
+    "source": "play_bow_cc0",
+    "target": "idle",
+    "sourceTime": 4.744999885559082,
+    "targetTime": 0.0
+  },
+  {
+    "clip": "idle_to_sneak_cc0_safe",
+    "duration": 0.42,
+    "rootLiftMax": 0.004603375716654427,
+    "source": "idle",
+    "target": "sneak_cc0_safe",
+    "sourceTime": 0.0,
+    "targetTime": 0.0
+  },
+  {
+    "clip": "sneak_cc0_safe_to_idle",
+    "duration": 0.42,
+    "rootLiftMax": 0.004278514648706444,
+    "source": "sneak_cc0_safe",
+    "target": "idle",
+    "sourceTime": 1.5833333730697632,
+    "targetTime": 0.0
+  }
+]
