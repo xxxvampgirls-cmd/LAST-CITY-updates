@@ -54,7 +54,7 @@ const server=http.createServer((req,res)=>{
    await shortcut.tap();
    assert.match(await page.locator('.lc-companion-picker h2').innerText(),/Сакура/);
    assert.equal(await page.locator('[data-companion=cat]').getAttribute('aria-pressed'),'true');
-   assert.equal(await page.locator('.lc-companion-picker button[data-companion]').count(),9);
+   assert.equal(await page.locator('.lc-companion-picker button[data-companion]').count(),10);
    assert.equal(await page.locator('[data-companion=owl]').count(),0);
    assert.deepEqual(await page.evaluate(()=>[companionFor(1).id,profile.pets[1],profile.coins]),['fox',4,777]);
    await page.locator('[data-companion=panda]').tap();

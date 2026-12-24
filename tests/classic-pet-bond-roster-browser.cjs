@@ -17,7 +17,7 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  await page.locator('#result [data-action="leave"]').tap();await page.locator('#lobby .lc-v2-companion').tap();assert.match(await page.locator('.lc-pet-bond').getAttribute('aria-label'),/Пончик/);
  // Explicit UI-only fixture ranks, not played matches.
  await page.evaluate(()=>{for(const species of Object.keys(ClassicPetBond.catalog))for(let i=0;i<21;i++)profile.petBond=ClassicPetBond.award(profile.petBond,{id:'roster-fixture-'+species+'-'+i,hero:1,win:true,eligible:true,species}).state;save();want3D=true;renderHub()});
- const clips={panda:'wave',cat:'call',polar:'shy',smile:'offer',shustrik:'greet',tigritsa:'greet',polosatik:'greet',buran:'victory',fox:'jump'};
+ const clips={panda:'wave',cat:'call',polar:'shy',smile:'offer',shustrik:'greet',tigritsa:'greet',polosatik:'greet',buran:'victory',oreshek:'greet',fox:'jump'};
  const preview=page.locator('[data-pet-preview]');
  for(const [species,clip] of Object.entries(clips)){
   const card=page.locator('[data-companion="'+species+'"]');await card.scrollIntoViewIfNeeded();await card.tap();

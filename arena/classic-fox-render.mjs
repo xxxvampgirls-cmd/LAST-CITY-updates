@@ -1,11 +1,11 @@
-import { loadCompanionRig } from './classic-companion-rig.mjs?v=buran1788';
+import { loadCompanionRig } from './classic-companion-rig.mjs?v=oreshek1790';
 import { foxVariantIndex } from './classic-fox-variants.mjs?v=1';
 import { loadAnimatedFox, makeFoxPrototype } from './fox-prototype.mjs?v=fox-shelter1';
 
 const POSE_BASE={sit:'sit',lie:'sleep',sleep:'sleep',sniff:'eat',alert:'assist',crouch:'assist',reunion:'jump',victory:'jump'};
 const PREVIEW_CLIP={walk:'walk',trot:'walk',run:'run',wander:'walk',...POSE_BASE};
 const PREVIEW_SPEED={walk:42,trot:70,run:112,wander:32};
-const speciesOf=p=>p?.species==='cat'||p?.species==='owl'||p?.species==='panda'||p?.species==='polar'||p?.species==='smile'||p?.species==='shustrik'||p?.species==='tigritsa'||p?.species==='polosatik'||p?.species==='buran'?p.species:'fox';
+const speciesOf=p=>p?.species==='cat'||p?.species==='owl'||p?.species==='panda'||p?.species==='polar'||p?.species==='smile'||p?.species==='shustrik'||p?.species==='tigritsa'||p?.species==='polosatik'||p?.species==='buran'||p?.species==='oreshek'?p.species:'fox';
 function byPriority(a,b) { return a.priority-b.priority; }
 
 // One rig per visible pet, reused by ID. Aim the budget at the player pet first.
@@ -139,10 +139,10 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
         else if(activePose==='sniff')p.state='curious';
       }
       if(species==='shustrik'&&social)p.state='greet';
-      if(species==='buran'){if(social)p.state='greet';else if(['sniff','play-bow','stretch','groom','whimper','wake'].includes(activePose))p.state=activePose;}
+      if(['buran','oreshek'].includes(species)){if(social)p.state='greet';else if(['sniff','play-bow','stretch','groom','whimper','wake'].includes(activePose))p.state=activePose;}
       p.attack=!preview&&Boolean(pet.attack);
       p.testClip=preview?(PREVIEW_CLIP[preview]||'idle'):pet.testClip||null;
-      if(species==='buran'&&preview)p.testClip=({trot:'trot',sniff:'sniff',scan:'look',groom:'eat','play-bow':'play_bow',sit:'idle',stretch:'stretch',alert:'defend',whimper:'sad',reunion:'greet',victory:'victory'})[preview]||p.testClip;
+      if(['buran','oreshek'].includes(species)&&preview)p.testClip=({trot:'trot',sniff:'sniff',scan:'look',groom:'eat','play-bow':'play_bow',sit:'idle',stretch:'stretch',alert:'defend',whimper:'sad',reunion:'greet',victory:'victory'})[preview]||p.testClip;
       if(species==='smile'&&preview==='groom')p.testClip='blossom';
       if(species==='smile'&&preview==='play-bow')p.testClip='offer';
       if(species==='polosatik'&&['groom','sniff','play-bow'].includes(preview))p.testClip=preview==='groom'?'wash':preview==='play-bow'?'greet':'sniff';

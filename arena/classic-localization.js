@@ -644,6 +644,10 @@ E — спутник	E — companion
 Любопытная и смелая. Потягивается перед прогулкой, изучает следы и приветствует других поднятой лапой.	Curious and brave. Stretches before walking, studies tracks and greets others with a raised paw.
 Полосатик	Polosatik
 Буран	Buran
+Орешек	Oreshek
+Бельчонок	Squirrel kitten
+Дальняя атака	Ranged attack
+Шустрый лесной друг. Любит орехи, осторожно осматривается и приветствует хозяина лапками.	A nimble woodland friend. Loves nuts, cautiously looks around and greets its owner with its paws.
 Щенок хаски	Husky puppy
 Снежная буря	Snowstorm
 Смелый снежный следопыт. Принюхивается, радостно подпрыгивает и любит угощения.	Brave snowy tracker. Sniffs around, jumps for joy and loves treats.

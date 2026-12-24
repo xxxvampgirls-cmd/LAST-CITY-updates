@@ -83,7 +83,7 @@ const server=http.createServer((req,res)=>{
    await actual('smile');
    assert.deepEqual([...new Set(requests)],['cat.glb','panda.glb','polar.glb','smile.glb']);
    if(process.env.PET_GALLERY_SHOTS&&touch)await preview.screenshot({path:process.env.PET_GALLERY_SHOTS+'/pet-gallery-smile-'+width+'.jpg',quality:92});
-   assert.equal(await page.locator('[data-companion]').count(),9);
+   assert.equal(await page.locator('[data-companion]').count(),10);
    await click(page.locator('[data-companion=shustrik]'));
    await actual('shustrik');
    if(touch)await pickerInView('After selecting Shustrik');
@@ -103,6 +103,12 @@ const server=http.createServer((req,res)=>{
    assert.deepEqual([...new Set(requests)],['cat.glb','panda.glb','polar.glb','smile.glb','shustrik.glb','tigritsa.glb','polosatik.glb']);
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('last-city-profile-v03')).companions[0]),'polosatik');
    if(process.env.PET_GALLERY_SHOTS)await preview.screenshot({path:process.env.PET_GALLERY_SHOTS+'/polosatik-gallery-'+width+'.jpg',quality:92});
+   await click(page.locator('[data-companion=oreshek]'));
+   await actual('oreshek');
+   if(touch)await pickerInView('After selecting Oreshek');
+   assert.deepEqual([...new Set(requests)],['cat.glb','panda.glb','polar.glb','smile.glb','shustrik.glb','tigritsa.glb','polosatik.glb','oreshek.glb']);
+   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('last-city-profile-v03')).companions[0]),'oreshek');
+
    await click(page.locator('[data-companion=fox]'));
    await actual('fox');
    await page.route('**/classic/companions/cat.glb',route=>route.abort());
