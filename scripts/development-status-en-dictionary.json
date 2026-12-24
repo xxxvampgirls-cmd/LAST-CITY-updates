@@ -322,5 +322,11 @@
   "Десять питомцев опубликованы; две новые модели ожидают визуальной приёмки.": "Ten pets published; two new models await visual review.",
   "Компактный HUD · Cloudflare Pages": "Compact HUD · Cloudflare Pages",
   "Десять в игре; Пушинка и Волчок ожидают приёмки, ещё четыре требуют доводки.": "Ten in game; Pushinka and Volchok await review, four still need refinement.",
-  "Пушинка и Волчок ожидают визуальной приёмки; четыре питомца требуют доводки.": "Pushinka and Volchok await visual review; four pets still need refinement."
+  "Пушинка и Волчок ожидают визуальной приёмки; четыре питомца требуют доводки.": "Pushinka and Volchok await visual review; four pets still need refinement.",
+  "Четыре питомца — визуальная приёмка": "Four pets — visual review",
+  "Десять питомцев опубликованы; четыре новые модели ожидают визуальной приёмки.": "Ten pets published; four new models await visual review.",
+  "Десять в игре; Пушинка, Волчок, Хохотала и Персик ждут приёмки, ещё два требуют доводки.": "Ten in game; Pushinka, Volchok, Hohotala and Persik await review, two still need refinement.",
+  "Локальная Хохотала: 15/15 unit, 3D игрок и бот, изоляция дуэлей, 5×5 15:12.7 (58.9 с теста).": "Local Hohotala: 15/15 unit, real 3D owner and bot, duel isolation, 5v5 15:12.7 (58.9s wall time).",
+  "Персик: 12954 позы обеих LOD без пересечения лап и 560 реальных Babylon-поз.": "Persik: 12,954 poses in both LODs without paw overlaps and 560 real Babylon samples.",
+  "Четыре модели ожидают визуальной приёмки; два питомца требуют доводки.": "Four models await visual review; two pets still need refinement."
 }

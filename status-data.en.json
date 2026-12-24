@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T11:16:06.548Z",
+  "updatedAt": "2026-12-24T11:37:56.960Z",
   "release": {
     "version": "179.1",
     "label": "Compact HUD · Cloudflare Pages",
@@ -8,8 +8,8 @@
   },
   "current": {
     "title": "LIVING PETS SYSTEM",
-    "stage": "Pushinka and Volchok — visual review",
-    "progress": "Ten pets published; two new models await visual review."
+    "stage": "Four pets — visual review",
+    "progress": "Ten pets published; four new models await visual review."
   },
   "estimate": null,
   "tasks": [
@@ -164,7 +164,7 @@
       "title": "LIVING-PETS-ROSTER",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
       "state": "active",
-      "progress": "Ten in game; Pushinka and Volchok await review, four still need refinement.",
+      "progress": "Ten in game; Pushinka, Volchok, Hohotala and Persik await review, two still need refinement.",
       "line": 118
     },
     {
@@ -463,6 +463,8 @@
     "Classic 177.7 (#183): Energy Golem and Ore Beetle remain above ground on death."
   ],
   "tests": [
+    "Local Hohotala: 15/15 unit, real 3D owner and bot, duel isolation, 5v5 15:12.7 (58.9s wall time).",
+    "Persik: 12,954 poses in both LODs without paw overlaps and 560 real Babylon samples.",
     "CI 6/6; 20 SVG icons, six displays, real 3D combat, 44–46px touch area and 72.6px main attack.",
     "CI 6/6, real 3D contacts and Oreshek abilities, full 5v5 seed137 in 17:55.7 (44.8s wall time).",
     "CI 6/6; identical 48 kHz test: river −11.4 dB, bushes −8 dB, grass −3.7 dB. A real mobile-viewport 3D match verified river approach, bush contact and silence while stationary.",
@@ -475,18 +477,16 @@
     "Two candidates: 8/8 tests, two full 5v5 matches, fixed size at all seven levels, real 3D abilities dealing 14/34 damage; not released.",
     "Oreshek (candidate): nine clips, 274 samples, corrected grounding, real gallery without errors; not released.",
     "Buran (candidate): 12 clips, 1,018 samples of both LODs, real gallery without errors; not released.",
-    "Classic 178.4: CI 6/6, local RU/EN, rewards, audio and five result scenarios.",
-    "Classic 178.3: CI 6/6, two unit tests and real WebGL lobby/gallery, three rarities, persistence and unequip.",
-    "Classic 178.2: four additional full 5v5 matches, normal/signature IDs 3/8, seed 811; no comparator violations."
+    "Classic 178.4: CI 6/6, local RU/EN, rewards, audio and five result scenarios."
   ],
   "blockers": [
-    "Pushinka and Volchok await visual review; four pets still need refinement.",
+    "Four models await visual review; two pets still need refinement.",
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
     "Physical Android/RTX FPS and APK are unverified.",
     "Online multiplayer remains a concept only."
   ],
   "sources": {
-    "queueBlob": "2103ccd9a7a9a4b73184e7f4a10ac4fe8ac1f77a",
-    "progressBlob": "9c5e58a5a9c5ab3e2b5546c8e1be2e9c55932792"
+    "queueBlob": "38c35986687e80c2001edda06b5ba18d3ec5c77d",
+    "progressBlob": "0af665c785fc0c313b3759f762103619fd1189dc"
   }
 }
