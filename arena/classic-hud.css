@@ -228,3 +228,146 @@ body.inmatch #stage {--hud-opacity:1}
 }
 #lcHudSize,#lcHudOpacity {display:flex;align-items:center;justify-content:space-between;gap:6px;color:#f0dfbd;grid-column:1/-1}
 #classicHudSize,#classicHudOpacity {min-height:36px;min-width:45%;background:#152535;color:#fff0cf;border:1px solid #b69b66;border-radius:6px}
+
+/* Sakura thumb fan. Two concentric arcs, no solid backing plate.
+   The painted medallions are smaller than the touch targets. */
+body.inmatch #stage {--hud-opacity:.85}
+body.inmatch #stage[data-hud-opacity="100"] {--hud-opacity:1}
+body.inmatch #stage[data-hud-opacity="85"] {--hud-opacity:.85}
+body.inmatch #stage[data-hud-opacity="70"] {--hud-opacity:.7}
+body.inmatch #stage .skills {width:calc(3.84 * var(--diam));height:calc(3.84 * var(--diam));}
+body.inmatch #stage .skills button[data-command] {
+  opacity:var(--hud-opacity);border-color:transparent!important;outline:0;
+  background:none!important;box-shadow:none!important;border-radius:50%;
+}
+body.inmatch #stage .skills button[data-command]::before {
+  inset:9%;border:1px solid #f2d8aabc;
+  background:var(--glyph) center/65% no-repeat,radial-gradient(circle at 50% 25%,var(--high),var(--base) 85%);
+  box-shadow:0 2px 5px #0006,inset 0 0 0 1px #ffffff24;
+}
+body.inmatch #stage .skills button[data-command=hit] {
+  --x:.01;--y:.01;width:calc(1.65 * var(--diam));height:calc(1.65 * var(--diam));
+  opacity:var(--hud-opacity);outline:0;
+}
+body.inmatch #stage .skills button[data-command=hit]::before {inset:3%;border:2px solid #ffe0a0;box-shadow:0 3px 8px #0007,inset 0 0 0 3px #f8bd6733}
+body.inmatch #stage .skills button[data-command=heavy] {--x:1.74;--y:.34}
+body.inmatch #stage .skills button[data-command=dash] {--x:1.33;--y:1.33}
+body.inmatch #stage .skills button[data-command=ult] {--x:.34;--y:1.74}
+body.inmatch #stage .skills button[data-command=block] {--x:2.8;--y:.34}
+body.inmatch #stage .skills button[data-command=dodge] {--x:2.07;--y:2.07}
+body.inmatch #stage .skills button[data-command=pet] {--x:.34;--y:2.8}
+body.inmatch #stage .skills button[data-command].recharging::before {opacity:.48;background:var(--glyph) center/65% no-repeat,conic-gradient(var(--flare) var(--charge),#263341 0)}
+body.inmatch #stage .skills button[data-command]:is(:active,:focus-visible,.recharging,.attacking) {opacity:1}
+body.inmatch #stage .skills button[data-command]:focus-visible {outline:2px solid #fff2cc}
+body.inmatch #stage .skills button[data-command=hit].attacking::before {box-shadow:0 0 14px #ffc770aa}
+body.inmatch #stage #combatUtility {gap:4px}
+body.inmatch #stage #combatUtility button {opacity:var(--hud-opacity);background:#11243385;border-color:#dbbf8b91;box-shadow:none}
+body.inmatch #stage #combatUtility #tacticButton {width:46px;min-width:46px;height:46px;min-height:46px;align-self:center;border-radius:50%;font:700 25px/1 system-ui;color:#ffe6a9;padding:0}
+body.inmatch #stage #combatUtility #tacticButton::before {display:none}
+body.inmatch #stage #combatUtility #tacticButton[hidden] {display:none}
+body.inmatch #stage #combatUtility button:is(:active,:focus-visible,.lc-recall-casting,.active,[aria-expanded=true]) {opacity:1}
+body.inmatch #stage #tacticPanel {
+  top:auto;right:auto;left:50%;transform:translateX(-50%);
+  bottom:calc(var(--bottom) + 58px);width:min(270px,calc(100vw - 20px));
+  max-height:calc(100% - 85px);overflow:auto;background:#102330dd;
+  border-color:#c9af7b9e;box-shadow:0 5px 18px #0005;padding:6px;gap:4px;
+}
+body.inmatch #stage #tacticPanel button {min-height:44px;background:#263d4ac2;border-color:#bca37a66;font-weight:650}
+body.inmatch #stage #tacticPanel button:focus-visible {outline:2px solid #ffdf92}
+@media (pointer:coarse),(max-width:920px),(max-height:540px) {
+ body.inmatch #stage {--diam:clamp(44px,10.8vmin,56px)}
+ body.inmatch #stage[data-hud-size=compact] {--diam:clamp(44px,10.4vmin,52px)}
+ body.inmatch #stage[data-hud-size=large] {--diam:clamp(46px,12vmin,62px)}
+ body.inmatch #stage #combatUtility button {width:48px;min-width:48px!important;height:48px;min-height:48px}
+ body.inmatch #stage #combatUtility #targetMode {width:58px;min-width:58px!important}
+ body.inmatch #stage #combatUtility #tacticButton {width:48px;min-width:48px!important;height:48px;min-height:48px}
+}
+@media (orientation:landscape) and (max-width:685px) {
+ body.inmatch #stage #combatUtility {left:39%;gap:3px}
+ body.inmatch #stage #combatUtility button {width:44px;min-width:44px!important;height:44px;min-height:44px}
+ body.inmatch #stage #combatUtility #targetMode {width:50px;min-width:50px!important}
+ body.inmatch #stage #combatUtility #tacticButton {width:44px;min-width:44px!important;height:44px;min-height:44px}
+}
+@media (orientation:portrait) and (max-width:480px) {
+ body.inmatch #stage #combatUtility #home {width:52px;min-width:52px!important}
+ body.inmatch #stage .skills {bottom:calc(var(--bottom) + 58px)}
+}
+@media (pointer:coarse),(max-width:920px),(max-height:540px) {
+ body.inmatch #stage #combatUtility button {font:700 9px/1.15 system-ui;overflow-wrap:normal;padding-inline:1px}
+ body.inmatch #stage #combatUtility button::before {width:19px;height:19px}
+ body.inmatch #stage #combatUtility #tacticButton {font:700 25px/1 system-ui}
+}
+body.inmatch #stage #tacticExtra {grid-column:1/-1;display:grid;gap:4px}
+body.inmatch #stage #tacticExtra summary {min-height:32px;padding:6px 5px;font:650 12px/1.4 system-ui;color:#e6d2af;cursor:pointer;text-align:center}
+body.inmatch #stage #tacticExtra[open]>button:not([hidden]) {display:block;width:100%;margin-bottom:3px}
+body.inmatch #stage #tacticExtra[open]>label {display:flex;align-items:center;justify-content:space-between;gap:4px}
+
+/* Icon revision: meaningful pictograms, no persistent text competing with combat. */
+body.inmatch #stage #combatUtility button {font-size:0;line-height:0;width:46px;min-width:46px!important;height:46px;min-height:46px;padding:0;display:grid;place-items:center;border-radius:50%;background:#122a3866;border-color:#ebcc936b}
+body.inmatch #stage #combatUtility button::before,
+body.inmatch #stage #combatUtility #tacticButton::before {content:"";display:block;width:26px;height:26px;background:var(--utility-glyph) center/contain no-repeat;pointer-events:none}
+body.inmatch #stage #combatUtility #tacticButton,
+body.inmatch #stage #combatUtility #home,
+body.inmatch #stage #combatUtility #targetMode {width:46px;min-width:46px!important;height:46px;min-height:46px;font-size:0}
+body.inmatch #stage #combatUtility #targetMode[data-target-pref=hero] {--utility-glyph:var(--target-hero)!important}
+body.inmatch #stage #combatUtility #targetMode[data-target-pref=tower] {--utility-glyph:var(--target-tower)!important}
+body.inmatch #stage #combatUtility #home.lc-recall-casting::before {opacity:.3}
+body.inmatch #stage #combatUtility #home.lc-recall-casting::after {content:attr(data-recall-seconds);position:absolute;font:800 16px/1 system-ui;color:#fff1cb;text-shadow:0 1px 3px #000}
+body.inmatch #stage #tacticPanel {width:min(294px,calc(100vw - 16px));max-width:none;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:5px;align-items:start;background:#1023309c;border-color:#ceb37b70;box-shadow:none;border-radius:32px;overflow:visible;max-height:none}
+body.inmatch #stage #tacticPanel [data-tactic],
+body.inmatch #stage #tacticExtra summary {font-size:0;min-height:44px;height:44px;width:100%;padding:0;display:grid;place-items:center;background:#263d4aba;border:1px solid #e4c38a87;border-radius:50%;color:#f6e5b7;cursor:pointer;position:relative;line-height:0}
+body.inmatch #stage #tacticPanel [data-tactic=attack] {grid-column:auto}
+body.inmatch #stage #tacticPanel [data-tactic]::before,
+body.inmatch #stage #tacticExtra summary::before {content:"";width:27px;height:27px;background:var(--utility-glyph) center/contain no-repeat;pointer-events:none}
+body.inmatch #stage #tacticExtra {grid-column:auto}
+body.inmatch #stage #tacticExtra summary {list-style:none}
+body.inmatch #stage #tacticExtra summary::-webkit-details-marker {display:none}
+body.inmatch #stage #tacticExtra[open] {grid-column:1/-1;background:#102330ed;border-radius:14px;padding:6px;max-height:min(160px,35vh);overflow:auto}
+body.inmatch #stage #tacticExtra[open] summary {width:44px;justify-self:end}
+body.inmatch #stage #tacticPanel:has(#tacticExtra[open]) {border-radius:15px}
+body.inmatch #stage #tacticPanel [data-tactic]:is(:focus-visible,:active),
+body.inmatch #stage #tacticExtra summary:focus-visible {outline:2px solid #ffe2a3;outline-offset:1px}
+body.inmatch #stage #tacticPanel [data-tactic=rally] {background:#254d49af}
+body.inmatch #stage #tacticPanel [data-tactic=retreat] {background:#473d51af}
+body.inmatch #stage #tacticPanel [data-tactic=lord] {background:#51472daf}
+body.inmatch #stage #tacticPanel [data-tactic=defend] {background:#314d62af}
+body.inmatch #stage #tacticPanel [data-tactic=attack] {background:#633f39af}
+body.inmatch #stage #combatUtility #module[data-cooldown]:not([data-cooldown=""])::before {opacity:.35}
+body.inmatch #stage #combatUtility #module[data-cooldown]:not([data-cooldown=""])::after {content:attr(data-cooldown);position:absolute;font:800 16px/1 system-ui;color:#fff1cb;text-shadow:0 1px 3px #000}
+
+/* Optical alignment: invisible full-size touch targets, smaller centered medals. */
+body.inmatch #stage #combatUtility button,
+body.inmatch #stage #combatUtility #tacticButton,
+body.inmatch #stage #tacticPanel [data-tactic],
+body.inmatch #stage #tacticExtra summary {
+  position:relative;background:transparent!important;border:0!important;
+  --medal-bg:#122a3880;--medal-edge:#ebcc937d;
+}
+body.inmatch #stage #combatUtility button::before,
+body.inmatch #stage #combatUtility #tacticButton::before,
+body.inmatch #stage #tacticPanel [data-tactic]::before,
+body.inmatch #stage #tacticExtra summary::before {
+  position:absolute;inset:0;margin:auto;width:40px;height:40px;box-sizing:border-box;
+  border:1px solid var(--medal-edge);border-radius:50%;
+  background:var(--utility-glyph) center/22px no-repeat,var(--medal-bg);
+  pointer-events:none;
+}
+body.inmatch #stage #tacticPanel [data-tactic]::before,
+body.inmatch #stage #tacticExtra summary::before {width:38px;height:38px;background-size:21px,auto}
+body.inmatch #stage #tacticPanel [data-tactic=rally] {--medal-bg:#254d49af}
+body.inmatch #stage #tacticPanel [data-tactic=retreat] {--medal-bg:#473d51af}
+body.inmatch #stage #tacticPanel [data-tactic=lord] {--medal-bg:#51472daf}
+body.inmatch #stage #tacticPanel [data-tactic=defend] {--medal-bg:#314d62af}
+body.inmatch #stage #tacticPanel [data-tactic=attack] {--medal-bg:#633f39af}
+body.inmatch #stage #combatUtility #targetMode.active,
+body.inmatch #stage #combatUtility #tacticButton[aria-expanded=true] {--medal-edge:#ffdc93;--medal-bg:#304e56b0}
+body.inmatch #stage #combatUtility #home.lc-recall-casting::after,
+body.inmatch #stage #combatUtility #module[data-cooldown]:not([data-cooldown=""])::after {
+  inset:0;margin:auto;display:grid;place-items:center;pointer-events:none;
+}
+body.inmatch #stage .skills button[data-command]::before {inset:12%;background-size:60%,auto}
+body.inmatch #stage .skills button[data-command=hit]::before {inset:5%;background-size:61%,auto}
+body.inmatch #stage .skills button[data-command].recharging::before {background-size:60%,auto}
+body.inmatch #stage #tacticPanel {background:#10233069;border-color:#ceb37b43}
+/* Keep the contextual bridge caption from bleeding through the translucent command fan. */
+body.inmatch #stage:has(#tacticPanel:not([hidden])) #bridgeDirectControl {visibility:hidden;pointer-events:none}

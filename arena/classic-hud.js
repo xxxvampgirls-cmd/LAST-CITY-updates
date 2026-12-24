@@ -116,17 +116,36 @@
     block: '<path d="M32 5C24 11 16 13 10 13c0 24 3 33 22 46C51 46 54 37 54 13 48 13 40 11 32 5Zm0 8 14 6c0 12-3 21-14 30Z"/>',
     shop: '<path d="M10 26h44l-5 27H15Z" fill="none" stroke-width="5"/><path d="M22 27a10 10 0 0 1 20-8v8M32 34v9" stroke-width="5" fill="none"/>'
   };
+  const glyphCentre={hit:[-2,-1],heavy:[-1.5,1],ult:[-.79,-1.5],pet:[0,0],dash:[-3,0],dodge:[-1.57,1.54],block:[0,0],shop:[0,.62],home:[0,-2],module:[0,0],targetMode:[0,0],tacticButton:[3,.06],rally:[0,-2],retreat:[.5,0],lord:[0,-2],defend:[0,0],attack:[0,-.5],more:[0,0],targetHero:[0,0],targetTower:[0,3.5]};
   function icon(key) {
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#fff1cb" stroke="#fff1cb" stroke-linejoin="round" stroke-linecap="round">' + glyphs[key] + '</svg>';
+    const [cx,cy]=glyphCentre[key]||[0,0];
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + cx + ' ' + cy + ' 64 64" fill="#fff1cb" stroke="#fff1cb" stroke-linejoin="round" stroke-linecap="round">' + glyphs[key] + '</svg>';
     return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
   }
   function hudPreference(id,label,key,options,defaultValue){const wrapper=document.createElement("label"),input=document.createElement("select");wrapper.id=id==="classicHudSize"?"lcHudSize":"lcHudOpacity";input.id=id;for(const [value,title]of options){const option=new Option(title,value);input.add(option)}wrapper.append(document.createTextNode(label),input);toolbar.insertBefore(wrapper,el("resumeMenu"));let saved=defaultValue;try{const v=localStorage.getItem(key);if(options.some(([value])=>value===v))saved=v}catch{}input.value=saved;const apply=()=>{stage.dataset[id==="classicHudSize"?"hudSize":"hudOpacity"]=input.value;try{localStorage.setItem(key,input.value)}catch{}};input.addEventListener("change",apply);apply()}
   hudPreference("classicHudSize","Размер кнопок","classic.hud.size",[["compact","Компактные"],["normal","Обычные"],["large","Крупные"]],"normal");
-  hudPreference("classicHudOpacity","Прозрачность кнопок","classic.hud.opacity",[["100","100%"],["85","85%"],["70","70%"]],"100");
+  hudPreference("classicHudOpacity","Прозрачность кнопок","classic.hud.fan.opacity",[["100","100%"],["85","85%"],["70","70%"]],"85");
   glyphs.home='<path d="M32 6 5 29h9v25h36V29h9Z" fill="none" stroke-width="5"/><path d="M26 53V36h12v17" fill="none" stroke-width="5"/>';
   glyphs.module='<path d="M33 4 12 34h17l-3 26 26-34H35z"/>';
   glyphs.targetMode='<circle cx="32" cy="32" r="18" fill="none" stroke-width="4"/><path d="M32 4v15m0 26v15M4 32h15m26 0h15" stroke-width="4" fill="none"/><circle cx="32" cy="32" r="4"/>';
-  for(const key of ["home","module","targetMode"])el(key)?.style.setProperty("--utility-glyph",icon(key));
+  // Icon-only utility and command wheel: original linework, distinct silhouettes.
+  glyphs.tacticButton='<path d="M14 57V8m2 3c12-13 22 12 40-1v28c-17 13-30-12-40 1" fill="none" stroke-width="5"/><path d="M15 57h16" fill="none" stroke-width="4"/>';
+  glyphs.rally='<circle cx="32" cy="14" r="7"/><circle cx="13" cy="30" r="5"/><circle cx="51" cy="30" r="5"/><path d="M18 53v-8c0-10 6-16 14-16s14 6 14 16v8ZM4 51v-9c0-5 4-8 9-8h1v17zm56 0v-9c0-5-4-8-9-8h-1v17z"/>';
+  glyphs.retreat='<path d="M30 8 6 32l24 24V41h17c7 0 10 4 12 11V34c0-9-5-13-14-13H30Z"/>';
+  glyphs.lord='<path d="M8 17l13 12L32 8l11 21 13-12-6 29H14Z" fill="none" stroke-width="4"/><path d="M14 52h36M26 36l6 6 6-6" fill="none" stroke-width="4"/><circle cx="32" cy="19" r="2"/>';
+  glyphs.defend='<path d="M32 5C23 11 15 13 7 13c1 24 6 35 25 46 19-11 24-22 25-46-8 0-16-2-25-8Z" fill="none" stroke-width="4"/><path d="M20 24v-8h7v6h10v-6h7v8l-4 6v15H24V30ZM31 33h3v9h-3z"/>';
+  glyphs.attack='<path d="m8 7 12 5 31 31-6 6L14 18Zm48 0-12 5-31 31 6 6 31-31Z"/><path d="m39 47 10-10m-34 0 10 10m23 1 8 8m-40-8-8 8" fill="none" stroke-width="5"/>';
+  glyphs.more='<circle cx="13" cy="32" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="51" cy="32" r="5"/>';
+  glyphs.targetHero='<circle cx="32" cy="22" r="9"/><path d="M14 49c0-13 9-19 18-19s18 6 18 19Z"/><path d="M32 3v6m-29 23h7m44 0h7m-29 23v6" fill="none" stroke-width="3"/>';
+  glyphs.targetTower='<path d="M15 13h9v8h16v-8h9v13l-6 7v20H21V33l-6-7Zm13 26v14h8V39Z"/><path d="M7 58h50" fill="none" stroke-width="3"/>';
+  for(const key of ["home","module","targetMode","tacticButton"])el(key)?.style.setProperty("--utility-glyph",icon(key));
+  el("module")?.setAttribute("title","Модуль");
+  el("module")?.setAttribute("aria-label","Модуль");
+  const targetMode=el("targetMode");
+  targetMode?.style.setProperty("--target-hero",icon("targetHero"));
+  targetMode?.style.setProperty("--target-tower",icon("targetTower"));
+  for(const command of ["rally","retreat","lord","defend","attack"])stage.querySelector('[data-tactic="'+command+'"]')?.style.setProperty("--utility-glyph",icon(command));
+  el("tacticExtra")?.querySelector("summary")?.style.setProperty("--utility-glyph",icon("more"));
   const shop = el('quickShop');
   shop.style.setProperty('--glyph', icon('shop'));
   shop.innerHTML = '<span id="lcGold"></span>';
