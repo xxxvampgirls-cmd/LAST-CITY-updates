@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T06:57:00Z",
+  "updatedAt": "2026-12-24T07:14:00Z",
   "release": {
     "version": "178.4",
     "label": "Unified rewards interface · Cloudflare Pages",
@@ -8,8 +8,8 @@
   },
   "current": {
     "title": "LIVING PETS SYSTEM",
-    "stage": "Buran: new art benchmark and match validation",
-    "progress": "35 motions, 5 facial morphs, 2 LODs. Comparison video ready. PR #194 is under review; seven other models await rework. Live 178.4."
+    "stage": "Buran: corrected frontal proportions and paw trajectories",
+    "progress": "Wider silhouette, shorter legs, no paw overlap found in jump and run. Review video sent. PR #194 updated; match and seven other pets still require verification."
   },
   "estimate": null,
   "tasks": [
@@ -463,6 +463,7 @@
     "Classic 177.3 (#179): weekly challenges and permanent cosmetic titles."
   ],
   "tests": [
+    "Buran: sampled bounding-box paw overlaps during jump 8→0; front paw p99 strain 3.605→1.372. 16/16 local checks; new CI pending.",
     "Buran: local 16/16 checks, 35 clips at both LODs, reduced paw drift; PR #194 match validation is not complete.",
     "Classic 178.7 draft #193: CI 6/6, 360 skinned 3D contact samples, five owner and bot skills, two full 5v5 matches (12:44 and 15:09.5), no error metrics.",
     "Volchok, Hohotala, Rychka, Persik, Saharok: 56 clips, two LODs, actual mobile gallery without errors; combat not yet tested.",
@@ -476,11 +477,10 @@
     "Classic 178.3: CI 6/6, two unit tests and real WebGL lobby/gallery, three rarities, persistence and unequip.",
     "Classic 178.2: four additional full 5v5 matches, normal/signature IDs 3/8, seed 811; no comparator violations.",
     "Classic 178.2: CI 6/6, 5 unit tests, actual WebGL recording and decoding; 60 draw calls in each A/B/B/A window.",
-    "Classic 178.1: CI 6/6, 144 paired WebGL poses, 75 contact violations → 0; 16 environment scenes.",
-    "Classic 178.0: CI 6/6, 288 controlled WebGL poses, 113 contact violations → 0."
+    "Classic 178.1: CI 6/6, 144 paired WebGL poses, 75 contact violations → 0; 16 environment scenes."
   ],
   "blockers": [
-    "CI results and visual acceptance of all eight new models are required before publishing.",
+    "Latest PR #194 must pass validation and all eight new models require visual acceptance.",
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
     "Physical Android/RTX FPS and APK are unverified.",
     "Online multiplayer remains a concept only.",
