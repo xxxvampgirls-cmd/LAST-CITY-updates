@@ -15,7 +15,8 @@
   {id:'tigritsa',name:'Тигрица',kind:'Белая тигрица',text:'Любопытная и смелая. Потягивается перед прогулкой, изучает следы и приветствует других поднятой лапой.'},
   {id:'polosatik',name:'Полосатик',kind:'Енот',text:'Дотошный следопыт: принюхивается, моет лапы на привале и здоровается коротким поклоном.'},
   {id:'buran',name:'Буран',kind:'Щенок хаски',text:'Смелый снежный следопыт. Принюхивается, радостно подпрыгивает и любит угощения.'},
-  {id:'oreshek',name:'Орешек',kind:'Бельчонок',text:'Шустрый лесной друг. Любит орехи, осторожно осматривается и приветствует хозяина лапками.'}
+  {id:'oreshek',name:'Орешек',kind:'Бельчонок',text:'Шустрый лесной друг. Любит орехи, осторожно осматривается и приветствует хозяина лапками.'},
+  {id:'hohotala',name:'Хохотала',kind:'Гиена',text:'Жизнерадостная проказница. Наблюдает за врагами и поднимает настроение.'}
  ].map(Object.freeze);
  Object.freeze(entries);
  const validId=id=>Number.isInteger(id)&&id>=0&&id<10;
@@ -28,7 +29,17 @@
   if(kind===defaultId)delete next[id];else next[id]=kind;
   return next;
  }
+ const hyenaClips=new Set(['walk','run','jump','idle','attack','greet','sniff','eat','look','curious','sad','laugh','bark','howl','help_owner','idle_alt']);
+ const hyenaAliases=Object.freeze({trot:'walk',land:'idle',victory:'laugh',groom:'eat',whimper:'sad',nosy:'curious','play-bow':'curious',play_bow:'curious',stretch:'curious',defend:'look',alert:'look',combat:'look',caution:'look',assist:'help_owner',scan:'look',reunion:'greet',wake:'greet'});
  function clip(kind,p){
+  if(kind==='hohotala'){
+   const select=k=>hyenaClips.has(k)?k:(Object.hasOwn(hyenaAliases,k)?hyenaAliases[k]:'idle');
+   if(p.testClip)return select(p.testClip);
+   if(p.attack)return 'attack';
+   if(p.summon)return 'jump';
+   if(p.speed>3)return p.speed>70?'run':'walk';
+   return select(p.state);
+  }
   if(p.testClip)return p.testClip==='run'&&kind==='owl'?'fly':p.testClip;
   if(p.attack)return 'attack';
   if(p.summon)return kind==='owl'?'fly':'jump';

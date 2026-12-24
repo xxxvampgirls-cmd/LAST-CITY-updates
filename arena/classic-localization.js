@@ -645,6 +645,10 @@ E — спутник	E — companion
 Любопытная и смелая. Потягивается перед прогулкой, изучает следы и приветствует других поднятой лапой.	Curious and brave. Stretches before walking, studies tracks and greets others with a raised paw.
 Полосатик	Polosatik
 Буран	Buran
+Хохотала	Hohotala
+Гиена	Hyena cub
+Жизнерадостная проказница. Наблюдает за врагами и поднимает настроение.	A cheerful prankster. Watches enemies and lifts spirits.
+Ослабляющий смех	Weakening Laugh
 Орешек	Oreshek
 Бельчонок	Squirrel kitten
 Дальняя атака	Ranged attack

@@ -320,3 +320,5 @@ PR #115, #112, #106, #105, #102, #93: head уже входит в историю
 - #197 точный head `79c2fe2fc3f4d9043dc5582d6ce6325c7c4321e1`, CI 51565172011 6/6, merge `4b212e90ebd9a0690577998e5e4faf8bf3e68575`, Cloudflare 179.0 проверена. #198 retarget main, exact head 2e5c1070006a5feecb9a7977e1758c7d73c73b44, CI 51567732746.
 
 - #198 exact head `2e5c1070006a5feecb9a7977e1758c7d73c73b44`, CI 51567732746 attempt 2, 6/6; merge `5169a90b420e0b1eaa9038a885652189dc578728`, Cloudflare 179.1 проверена.
+
+- 24.12: dot/hohotala-v15-pilot-1792 from main c8702d880c8fc5cb630da5dc975acdd567269235; Hohotala only, local 3D/19 unit/full match verified, release gate CI. Do not merge old rejected multi-pet candidates.

@@ -31,7 +31,7 @@ test('a springy cat sniffs more, while a watchful owl perches and scans',()=>{
 
 test('Classic retires the owl, preserving fallback and independent choices on old saves',()=>{
  const saved={0:'owl',1:'cat',2:'polosatik'};
- assert.equal(species.entries.length,10);
+ assert.equal(species.entries.length,11);
  assert.ok(!species.entries.some(x=>x.id==='owl'));
  assert.equal(species.selected(saved,0).id,'fox');
  assert.equal(species.selected(saved,1).id,'cat');
