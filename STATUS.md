@@ -4,11 +4,11 @@
 
 **Опубликовано:** Classic 178.4 · Единый интерфейс наград · Cloudflare Pages
 
-**Обновлено:** 24.12.2026, 04:06 (Израиль)
+**Обновлено:** 24.12.2026, 04:11 (Израиль)
 
 **Очередь:** 85,5% закрытых пунктов · 53 готово / 9 в работе / 0 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** LIVING PETS SYSTEM · Буран — визуальная приёмка Кандидат Бурана: 12 клипов, две LOD, реальная галерея. В матч не добавлен.
+**Сейчас:** LIVING PETS SYSTEM · Буран и Орешек — визуальная приёмка Два кандидата проверены в настоящей галерее; в матч не добавлены.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -35,7 +35,7 @@
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · 176.3/177.4/177.5: сборки, контрпредметы, 4 ветки и 10 комбинаций реализованы; широкий баланс требует наблюдений.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L113) — в работе · Мастерство, задания, титулы и коллекции опубликованы; оставшиеся костюмы и совместные анимации требуют ассетов.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — в работе · Восемь действующих; Буран подготовлен к визуальной приёмке, семь других моделей остаются.
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — в работе · Восемь действующих; Буран и Орешек готовы к визуальной приёмке, шесть других моделей остаются.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L119) — в работе · 175.4: опубликованы индивидуальные эмоции победы и реакции на хозяина. Доп. совместные танцы/костюмы и недостающие модели остаются.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-BOND](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — в работе · 10 уровней и 3 эмоции на всех 8 существующих опубликованы. Дополнительные костюмы и совместные анимации требуют ассетов.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-COLLECTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L121) — готово · Проверено и выполнено.
@@ -94,6 +94,7 @@
 
 ## Проверки
 
+- Орешек (кандидат): 9 клипов, 274 отсчёта, исправленная опора, реальная галерея без ошибок; не опубликован.
 - Буран (кандидат): 12 клипов, 1018 отсчётов обеих LOD, реальная галерея без ошибок; не опубликован.
 - Classic 178.4: CI 6/6, локальные проверки RU/EN, наград, звука и пяти сценариев результата.
 - Classic 178.3: CI 6/6, два unit и реальный WebGL лобби/галереи, три редкости, сохранение и снятие.
@@ -108,7 +109,6 @@
 - Classic 177.5: CI 6/6, unit 7/7, мобильный RU/EN, три парных 5×5 без выявленных нарушений компаратора.
 - Classic 177.4: CI 6/6, unit 5/5, мобильный RU/EN, четыре контрольных матча без выявленных регрессий.
 - Classic 177.3: CI 6/6, unit 6/6, мобильный итог матча и сохранение титула, обычная награда.
-- Classic 177.2: CI 6/6, unit 3/3, фактическая запись 3D и мобильный просмотр 2D, скрытая информация исключена.
 
 ## Блокеры и действия
 
