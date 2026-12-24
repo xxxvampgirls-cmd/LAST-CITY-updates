@@ -75,6 +75,7 @@
   tigritsa:Object.freeze({name:'Тигрица',title:'Снежный прыжок',size:54,cap:1,recharge:28,color:'#d7ecff',tone:315,damage:44,pounce:true}),
   buran:Object.freeze({name:'Буран',title:'Снежная буря',damage:14,size:120,cap:3,recharge:34,color:'#b9e9ff',tone:630,frost:1.25}),
   oreshek:Object.freeze({name:'Орешек',title:'Дальняя атака',damage:34,size:158,cap:1,recharge:30,color:'#efbd69',tone:730}),
+  pushinka:Object.freeze({name:'Пушинка',title:'Ледяное исцеление',size:104,recharge:30,color:'#b9f5f2',tone:540,support:'heal',heal:30}),
   polar:Object.freeze({name:'Умка',title:'Ледяная волна',damage:20,size:108,cap:2,recharge:32,color:'#89deff',tone:630,frost:2})
  });
  const profile=id=>Object.hasOwn(profiles,id)?profiles[id]:null;
@@ -87,7 +88,7 @@
     pet.interceptUntil=time+3;
    }else if(kit.support==='heal'){
     if(!within(owner,pet,kit.size)||!lineClear(pet,owner)||!Number.isFinite(owner.max))return null;
-    const heal=Math.min(45,owner.max-owner.hp);
+    const heal=Math.min(kit.heal??45,owner.max-owner.hp);
     if(heal<1)return null;
     owner.hp+=heal;pet.flameReadyAt=time+kit.recharge;
     return {profile:kit,targets:[],heal};
@@ -130,7 +131,7 @@
   if(!kit||!owner||!c.safe)return false;
   if(c.duel)return !!(c.active&&c.fight); // preserve the existing duel behavior
   if(kit.support==='loot')return !!(c.active&&!c.fight&&c.legalLoot);
-  if(kit.support==='heal')return owner.max>0&&owner.max-owner.hp>=45&&(owner.hp<=owner.max*.70||c.active&&c.fight);
+  if(kit.support==='heal')return owner.max>0&&owner.max-owner.hp>=(kit.heal??45)&&(owner.hp<=owner.max*.70||c.active&&c.fight);
   return !!(c.active&&c.fight);
  }
  const lootPace=(owner,pet,time)=>scoutActive(owner,pet)&&owner.petBattleLevel===7&&

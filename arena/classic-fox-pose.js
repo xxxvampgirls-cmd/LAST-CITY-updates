@@ -35,6 +35,7 @@
   tigritsa:['смелая следопытка',1.12,1.16,['stretch','sniff','play-bow','scan','stretch','sit','tail-wag']],
   buran:['снежный следопыт',1.10,1.05,['sniff','play-bow','scan','groom','sit','sniff']],
   oreshek:['шустрый лесной друг',1.31,1.08,['sniff','groom','play-bow','scan','sniff','sit']],
+  pushinka:['нежная путешественница',1.02,0.92,['sniff','groom','play-bow','scan','sit','sniff']],
   polosatik:['дотошный',1.18,1.09,['groom','sniff','groom','scan','sit','tail-wag','sleep']]
  };
  const duration=pose=>durations[pose]||durations.idle;

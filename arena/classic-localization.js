@@ -650,6 +650,10 @@ E — спутник	E — companion
 Шустрый лесной друг. Любит орехи, осторожно осматривается и приветствует хозяина лапками.	A nimble woodland friend. Loves nuts, looks around carefully and greets his owner with his paws.
 Снежная буря	Snowstorm
 Дальняя атака	Ranged Strike
+Пушинка	Pushinka
+Песец	Arctic fox
+Нежная снежная путешественница. Заботится о хозяине и любит приветствовать друзей.	A gentle snowy traveler. Cares for her owner and loves greeting friends.
+Ледяное исцеление	Frost Balm
 Полосатик	Polosatik
 Енот	Raccoon
 Дотошный следопыт: принюхивается, моет лапы на привале и здоровается коротким поклоном.	A meticulous tracker: sniffs around, washes paws during breaks and greets others with a short bow.

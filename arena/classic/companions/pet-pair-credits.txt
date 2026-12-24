@@ -5,3 +5,4 @@ Source file Husky.glb SHA-256 a1e107ec4c2c62ce8cad86f750a7f6f9f2065c691dc6f88fce
 Oreshek: Gobkit, Squirrel, https://gobkit.com/freebies/animal006/Squirrel.glb ; catalog https://gobkit.com/api/free
 Source file Squirrel.glb SHA-256 3ab524a913649fb08cc1fc264173a21ea04363f6f89d0d128eaaaa1ed714676f.
 Adapted for LAST CITY: juvenile proportions, materials, authored gesture/animation refinements, grounded rebake, model optimization and LOD.
+Pushinka: Gobkit CC0 Fox, Animal Pack Vol.4, https://gobkit.com/freebies/animal006/Fox.glb; source SHA256 6b21cee3fbfc1c84510b020d9bc75e69a4f6401e7715109f25fdcce4fe10f6bf. Adapted mesh proportions, snow palette, eye material, nine baked clips.
