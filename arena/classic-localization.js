@@ -645,13 +645,25 @@ E — спутник	E — companion
 Любопытная и смелая. Потягивается перед прогулкой, изучает следы и приветствует других поднятой лапой.	Curious and brave. Stretches before walking, studies tracks and greets others with a raised paw.
 Полосатик	Polosatik
 Буран	Buran
+Орешек	Oreshek
+Бельчонок	Squirrel kitten
+Дальняя атака	Ranged attack
+Пушинка	Pushinka
+Песец	Arctic fox
+Нежная снежная путешественница. Заботится о хозяине и любит приветствовать друзей.	A gentle snowy traveler. Cares for her owner and loves greeting friends.
+Ледяное исцеление	Frost Balm
+Волчок	Volchok
+Волчонок	Wolf pup
+Смелый охотник. Изучает следы и защищает своего друга.	A brave hunter. Follows tracks and protects his friend.
+Охотничий зов	Hunting Call
 Хохотала	Hohotala
 Гиена	Hyena cub
 Жизнерадостная проказница. Наблюдает за врагами и поднимает настроение.	A cheerful prankster. Watches enemies and lifts spirits.
 Ослабляющий смех	Weakening Laugh
-Орешек	Oreshek
-Бельчонок	Squirrel kitten
-Дальняя атака	Ranged attack
+Персик	Persik
+Шпиц	Spitz pup
+Пылкий и пушистый. Любит весёлые прыжки и угощения.	Spirited and fluffy. Loves cheerful jumps and treats.
+Огненный вихрь	Flame Vortex
 Шустрый лесной друг. Любит орехи, осторожно осматривается и приветствует хозяина лапками.	A nimble woodland friend. Loves nuts, cautiously looks around and greets its owner with its paws.
 Щенок хаски	Husky puppy
 Снежная буря	Snowstorm

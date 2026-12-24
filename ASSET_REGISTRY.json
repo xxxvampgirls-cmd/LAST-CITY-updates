@@ -360,6 +360,54 @@
       "license": "Original LAST CITY artwork; adapted motion Mesh2Motion CC0 1.0 and own anatomy/pose correction; see companions/LICENSE.txt",
       "status": "published_verified_classic_1792",
       "release_commit": "3d341555e3fb82b5c8fb98f9c176b8ca0b136331"
+    },
+    {
+      "id": "volchok-anatomy-pilot-1793",
+      "kind": "character-pet",
+      "path": "arena/classic/companions/volchok.glb",
+      "bytes": 11464960,
+      "sha256": "b67bdd3b252faaebdea6f5bfdd942e7dbc9ddf01370f5a59514b4ae088edcb9e",
+      "joints": 38,
+      "animations": 22,
+      "morph_targets": 50,
+      "lod_triangles": [
+        14250,
+        4912
+      ],
+      "license": "Original LAST CITY art, own anatomical corrections and CC0 motion references; see companion LICENSE.txt",
+      "status": "local_group_verified_pending_visual_and_ci"
+    },
+    {
+      "id": "pushinka-anatomy-pilot-1793",
+      "kind": "character-pet",
+      "path": "arena/classic/companions/pushinka.glb",
+      "bytes": 9320408,
+      "sha256": "37d679367648169abed8c1a89379deefd3ec751d97c91fb7b73bc788e247b465",
+      "joints": 38,
+      "animations": 16,
+      "morph_targets": 45,
+      "lod_triangles": [
+        14026,
+        4768
+      ],
+      "license": "Original LAST CITY art, own anatomical corrections and CC0 motion references; see companion LICENSE.txt",
+      "status": "local_group_verified_pending_visual_and_ci"
+    },
+    {
+      "id": "persik-anatomy-pilot-1793",
+      "kind": "character-pet",
+      "path": "arena/classic/companions/persik.glb",
+      "bytes": 9135864,
+      "sha256": "7ca7d643ab9749dd38f704db18513ef00147a4ec494acc8dd26592d1bf14b659",
+      "joints": 38,
+      "animations": 16,
+      "morph_targets": 45,
+      "lod_triangles": [
+        12208,
+        4150
+      ],
+      "license": "Original LAST CITY art, own anatomical corrections and CC0 motion references; see companion LICENSE.txt",
+      "status": "local_group_verified_pending_visual_and_ci"
     }
   ]
 }

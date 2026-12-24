@@ -15,7 +15,10 @@
   polosatik:Object.freeze([label('sit','Присесть',2),label('wash','Умыться',4),label('greet','Поклон',7)]),
   buran:Object.freeze([label('sniff','Принюхаться',2),label('greet','Приветствие',4),label('victory','Радостный прыжок',7)]),
   oreshek:Object.freeze([label('sniff','Принюхаться',2),label('eat','Угощение',4),label('greet','Приветствие',7)]),
-  hohotala:Object.freeze([label('sniff','Принюхаться',2),label('eat','Угощение',4),label('greet','Приветствие',7)])
+  pushinka:Object.freeze([label('sniff','Принюхаться',2),label('eat','Угощение',4),label('greet','Приветствие',7)]),
+  volchok:Object.freeze([label('sniff','Принюхаться',2),label('eat','Угощение',4),label('jump','Радостный прыжок',7)]),
+  hohotala:Object.freeze([label('sniff','Принюхаться',2),label('eat','Угощение',4),label('greet','Приветствие',7)]),
+  persik:Object.freeze([label('sniff','Принюхаться',2),label('eat','Угощение',4),label('jump','Радостный прыжок',7)])
  });
  const supports=species=>typeof species==='string'&&Object.hasOwn(catalog,species);
  const base=label('','Свободные движения',1);

@@ -324,3 +324,5 @@ PR #115, #112, #106, #105, #102, #93: head уже входит в историю
 - 24.12: dot/hohotala-v15-pilot-1792 from main c8702d880c8fc5cb630da5dc975acdd567269235; Hohotala only, local 3D/19 unit/full match verified, release gate CI. Do not merge old rejected multi-pet candidates.
 
 - 24.12: #200 exact head 94fd97230dddd53bf6836d25ceccee0b862d471e, CI 51662659244 6/6; merge 3d341555e3fb82b5c8fb98f9c176b8ca0b136331, Cloudflare Classic 179.2 HTML/GLB verified.
+
+- 24.12: planned dot/pets-batch-1793, base main 2fe4830b0c55791c08585635ae6c9cd11dc2390d, local only, three verified pilots; visual/CI gate. Do not merge obsolete multi-pet candidates.

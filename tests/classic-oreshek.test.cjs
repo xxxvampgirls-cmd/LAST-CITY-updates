@@ -3,7 +3,7 @@ const S=require('../arena/classic-companion-species.js'),P=require('../arena/cla
 test('Oreshek selectable without changing default Buran or saved choices',()=>{
  const a=S.equip({2:'fox'},1,'oreshek','buran');assert.deepEqual(a,{1:'oreshek',2:'fox'});
  assert.equal(S.selected(a,1,'buran').id,'oreshek');assert.equal(S.selected(a,0,'buran').id,'buran');assert.equal(S.selected({},0).id,'fox');
- assert.equal(S.entries.length,11);
+ assert.equal(S.entries.length,14);
 });
 test('the original bounded ranged pet kit, friendship, and species-specific clip states',()=>{
  assert.deepEqual(P.profile('oreshek'),{name:'Орешек',title:'Дальняя атака',damage:34,size:158,cap:1,recharge:30,color:'#efbd69',tone:730});
