@@ -32,9 +32,17 @@ function editRotation(buffer,index,node,sec,deltaDeg,radius=.08){
  a.samplers.push({input:add(g,ts.map(t=>[t]),1),output:add(g,rr,4),interpolation:'LINEAR'});c.sampler=a.samplers.length-1;
  return write(g)
 }
+// Preserve all original clips and curves. Only time coordinates of the experimental copy change.
+function retimeClip(buffer,index,speed,name){
+ const g=read(buffer),source=g.j.animations?.[index];
+ if(!source||!Number.isFinite(speed)||speed<.25||speed>4||typeof name!=='string'||!name.trim()||g.j.animations.some(a=>a.name===name))throw Error('Неверная скорость или имя эксперимента');
+ const a=clone(source);a.name=name;a.extras={...(a.extras||{}),lcExperiment:{source:source.name,speed,kind:'retime-only'}};
+ for(const s of a.samplers){const times=accessor(g,s.input,1);if(s.interpolation==='CUBICSPLINE')throw Error('CUBICSPLINE: изменение временных производных требует отдельного анализа');s.input=add(g,times.map(t=>[t[0]/speed]),1);}
+ g.j.animations.push(a);return write(g)
+}
 const profiles={canid:{name:'Псовые · волк / собака / лиса',description:'Лопатка переносит плечо; локоть направлен назад относительно плеча, запястье и пальцы сгибаются по фазам отрыва и контакта. Пятка задней лапы поднята.'},felid:{name:'Кошачьи · рысь / тигр / львёнок',description:'Лопатка активно скользит вдоль грудной клетки; мягкая постановка подушечек, корпус собирается и вытягивается в беге. Не переносить собачьи длины и допустимые углы без подгонки.'},other:{name:'Прочие четвероногие',description:'Профиль вида задаётся отдельно: фактические суставы, положения опорных пальцев и размеры звеньев. Не предполагать одинаковые пропорции.'}};
 const phases={walk:{duty:.64,offset:[0,.5,.75,.25]},trot:{duty:.49,offset:[0,.5,.5,0]},run:{duty:.42,offset:[0,.13,.51,.64]}};
 function phaseGrid(name,n=48){let g=phases[name];if(!g)throw Error('Unknown gait');return g.offset.map(o=>Array.from({length:n},(_,i)=>(i/n+o)%1<g.duty));}
 const category=n=>/^(idle|sleep|wake|sniff|eat|look|curious|sad|fear|laugh|howl|bark|greet)/i.test(n)?'Эмоции и отдых':/walk|trot|run|turn|brake|accelerate|dodge/i.test(n)?'Передвижение':/attack|jump|land|defend|hit|death|victory/i.test(n)?'Бой':'Прочее';
-return {read,write,list,exportClip,editRotation,profiles,phases,phaseGrid,category,quatMul,slerp}
+return {read,write,list,exportClip,editRotation,retimeClip,profiles,phases,phaseGrid,category,quatMul,slerp}
 });
