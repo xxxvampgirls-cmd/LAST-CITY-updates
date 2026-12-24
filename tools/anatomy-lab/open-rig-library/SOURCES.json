@@ -1,0 +1,299 @@
+{
+  "project": "Mesh2Motion/mesh2motion-app",
+  "repository": "https://github.com/Mesh2Motion/mesh2motion-app",
+  "tree": "342da14956893dab0d2a4687588c2ce09f423e01",
+  "license": "CC0-1.0 (model, rig and animation files); see original LICENSE-CC0.MD",
+  "assets": [
+    {
+      "path": "LICENSE-CC0.MD",
+      "sha": "94ad1fbd6db91a77e2890ebf92c868a1201308a6",
+      "size": 294
+    },
+    {
+      "path": "static/assets/bird/animations/death.glb",
+      "sha": "f368921999f5fbd6020caa564f40ff2400566aae",
+      "size": 56812
+    },
+    {
+      "path": "static/assets/bird/animations/flap.glb",
+      "sha": "bf65328557b4c1c4e8b42447ffe603d0b5c6351e",
+      "size": 50560
+    },
+    {
+      "path": "static/assets/bird/animations/glide.glb",
+      "sha": "e615e2aecf6aa86c2571a68b4a022708f45cdf50",
+      "size": 50760
+    },
+    {
+      "path": "static/assets/bird/animations/hop.glb",
+      "sha": "700f72ce2b4a92c1dd61a9a5238bde39ed1a4e91",
+      "size": 53280
+    },
+    {
+      "path": "static/assets/bird/animations/idle.glb",
+      "sha": "a43f476b6761bdea127fdfae1f193debabb45c4e",
+      "size": 50312
+    },
+    {
+      "path": "static/assets/bird/animations/land.glb",
+      "sha": "13f7d7b82709c01512ec264ccd356ba738bb6d92",
+      "size": 57632
+    },
+    {
+      "path": "static/assets/bird/animations/rest-pose.glb",
+      "sha": "469deb538199f8757873ebd0e452bc7607afb853",
+      "size": 48964
+    },
+    {
+      "path": "static/assets/bird/animations/take-off.glb",
+      "sha": "2fbacc8eb95de65ff0b5e180ecf0e9170b1b1e33",
+      "size": 56312
+    },
+    {
+      "path": "static/assets/bird/animations/walk.glb",
+      "sha": "c5cf5763d4551cc0c7747533413d4e8669f9a045",
+      "size": 50332
+    },
+    {
+      "path": "static/assets/bird/model.glb",
+      "sha": "89ad7d3495ac041547ebf5b896c63b3aab2e6b20",
+      "size": 128204
+    },
+    {
+      "path": "static/assets/bird/skeleton.glb",
+      "sha": "6a006b9d52438134376dd7a979a222278930e67f",
+      "size": 15740
+    },
+    {
+      "path": "static/assets/fox/animations/bark.glb",
+      "sha": "4e26ba216a4c8fd66230c328e75dd35dc2c93235",
+      "size": 51844
+    },
+    {
+      "path": "static/assets/fox/animations/bite.glb",
+      "sha": "2dedb5bd4caf59a7ceb621bc4e89c018b3aec062",
+      "size": 51092
+    },
+    {
+      "path": "static/assets/fox/animations/death.glb",
+      "sha": "8efd7b83de61b3635e21b4cd6369189cb865a91f",
+      "size": 54740
+    },
+    {
+      "path": "static/assets/fox/animations/fall.glb",
+      "sha": "b22478b07a8a67047e871ff21af33fad5dcab6e4",
+      "size": 48936
+    },
+    {
+      "path": "static/assets/fox/animations/fetch.glb",
+      "sha": "d54a467323924119805fcb67a2881e1985d54583",
+      "size": 52456
+    },
+    {
+      "path": "static/assets/fox/animations/flip.glb",
+      "sha": "8e5201215ae0d87fdd5c70b3f03114788b41a04e",
+      "size": 64572
+    },
+    {
+      "path": "static/assets/fox/animations/howl.glb",
+      "sha": "734f8fba2918e0ae8b7f22eed373f71a1ef75602",
+      "size": 53392
+    },
+    {
+      "path": "static/assets/fox/animations/idle-alert.glb",
+      "sha": "24c83b6b6f6c10641f7ce0710597374dbef587b8",
+      "size": 56128
+    },
+    {
+      "path": "static/assets/fox/animations/idle.glb",
+      "sha": "2d0ef965b22d226aef5fe1f0043fc22b8bb0a50b",
+      "size": 51788
+    },
+    {
+      "path": "static/assets/fox/animations/jump.glb",
+      "sha": "1514b4ac96b61cd2e7a0ea09f77611c9b224bb20",
+      "size": 54892
+    },
+    {
+      "path": "static/assets/fox/animations/play-bow.glb",
+      "sha": "427cbcd6d805159a40f717b65deda910d1ff838c",
+      "size": 60152
+    },
+    {
+      "path": "static/assets/fox/animations/rest-pose.glb",
+      "sha": "9e78008678a539c4213a7f96803e8606ca902155",
+      "size": 46976
+    },
+    {
+      "path": "static/assets/fox/animations/run.glb",
+      "sha": "cd86aa735fa4268d279e36bffb124b0fc5fc6606",
+      "size": 49428
+    },
+    {
+      "path": "static/assets/fox/animations/scratch-ear.glb",
+      "sha": "a098cbb0ad0d7c06e6e425ce9bc0de70f4b14425",
+      "size": 59048
+    },
+    {
+      "path": "static/assets/fox/animations/shake-off.glb",
+      "sha": "2a8b45e409694d9a3d37f9e94d456fbc313971ee",
+      "size": 64952
+    },
+    {
+      "path": "static/assets/fox/animations/sit.glb",
+      "sha": "a498fd96c718f6550b6ac690cafedd45abe40ee7",
+      "size": 50272
+    },
+    {
+      "path": "static/assets/fox/animations/sleep.glb",
+      "sha": "5dd08575fe185ddb1a920f9a067c5ca60f59e648",
+      "size": 53936
+    },
+    {
+      "path": "static/assets/fox/animations/sneak.glb",
+      "sha": "070e8f1d0d458e68d8c07c9b79ca4b14b3add1b7",
+      "size": 52044
+    },
+    {
+      "path": "static/assets/fox/animations/swim.glb",
+      "sha": "bf4488c92ae1df98086a890d64961bd0e527e420",
+      "size": 49748
+    },
+    {
+      "path": "static/assets/fox/animations/trot.glb",
+      "sha": "8b7733854feabb43751d68672adcb8686b7e2807",
+      "size": 50396
+    },
+    {
+      "path": "static/assets/fox/animations/walk.glb",
+      "sha": "d547aa001e8adf406704158f828da65e81b7c420",
+      "size": 50468
+    },
+    {
+      "path": "static/assets/fox/model.glb",
+      "sha": "752d2e18c044fe4b28682d9280a1cba968745d8e",
+      "size": 118104
+    },
+    {
+      "path": "static/assets/fox/skeleton.glb",
+      "sha": "3237c962a9d5f8a33311901abf8bddec6b02e667",
+      "size": 15088
+    },
+    {
+      "path": "static/assets/fox/variations/base.glb",
+      "sha": "1bb972b38618203eca4b8f3f9f4bca02c4eb3251",
+      "size": 116048
+    },
+    {
+      "path": "static/assets/fox/variations/cat.glb",
+      "sha": "a056a27d9cc7d95622dba9c99e480473d8faf0f1",
+      "size": 278180
+    },
+    {
+      "path": "static/assets/fox/variations/dog.glb",
+      "sha": "a1f257e75b758059daaf434d854e6bb2137c8dfa",
+      "size": 394128
+    },
+    {
+      "path": "static/assets/fox/variations/horse.glb",
+      "sha": "c8e6a599ca87efb5a521d67851336cd3e01e66d5",
+      "size": 138264
+    },
+    {
+      "path": "static/assets/fox/variations/panda.glb",
+      "sha": "23ed198d9334b7a1d17f5523d2cac023e8e33b7e",
+      "size": 142532
+    },
+    {
+      "path": "static/assets/horse/animations/death.glb",
+      "sha": "1cc0a51989e159a54adacceeeb111d956a50dcb7",
+      "size": 56752
+    },
+    {
+      "path": "static/assets/horse/animations/eating.glb",
+      "sha": "23fbf8be82fa8c30728607e9ee90a8cb1ab027b5",
+      "size": 57428
+    },
+    {
+      "path": "static/assets/horse/animations/headbut.glb",
+      "sha": "cdcbbcea44543aae6e3971ee20f0922fbdc1031e",
+      "size": 54248
+    },
+    {
+      "path": "static/assets/horse/animations/idle.glb",
+      "sha": "81a3c72be67fab47ae48f7c9fb52c9581170fb7f",
+      "size": 54896
+    },
+    {
+      "path": "static/assets/horse/animations/kick.glb",
+      "sha": "89301f5ce555a037cc5df24774cbee53982ed8a4",
+      "size": 55772
+    },
+    {
+      "path": "static/assets/horse/animations/lay-to-idle.glb",
+      "sha": "3f0def880e0f425c59ba47a67315eb846a44317b",
+      "size": 65044
+    },
+    {
+      "path": "static/assets/horse/animations/rear.glb",
+      "sha": "3849e6aed1187fbd141342b911ff9f2d2e621afe",
+      "size": 64036
+    },
+    {
+      "path": "static/assets/horse/animations/rest-pose.glb",
+      "sha": "f1661da98c505e4bbb5f39bdd44a340a59f4c027",
+      "size": 48932
+    },
+    {
+      "path": "static/assets/horse/animations/run.glb",
+      "sha": "f9ec1a26af547b2e3bebb5f5d4ccd18d61ec7ca9",
+      "size": 52160
+    },
+    {
+      "path": "static/assets/horse/animations/sleep.glb",
+      "sha": "535de166972a1e1f91a4bd960d4946b23abc4192",
+      "size": 49628
+    },
+    {
+      "path": "static/assets/horse/animations/trot.glb",
+      "sha": "99d812d680f43d86b2566b1dceb1844d1420f27e",
+      "size": 54680
+    },
+    {
+      "path": "static/assets/horse/animations/turn-left.glb",
+      "sha": "8bf1742529f71fd544af0df242d60807137b1634",
+      "size": 72444
+    },
+    {
+      "path": "static/assets/horse/animations/turn-right.glb",
+      "sha": "d9142746a923cf6d5ccf4465a89c8fc78ee9be65",
+      "size": 72396
+    },
+    {
+      "path": "static/assets/horse/animations/walk.glb",
+      "sha": "10999598270c7bf21eb70db12b4d4e7688281254",
+      "size": 55592
+    },
+    {
+      "path": "static/assets/horse/model.glb",
+      "sha": "e80b56682d04bff15ca550b76bc462c7e2a68fe4",
+      "size": 219744
+    },
+    {
+      "path": "static/assets/horse/skeleton.glb",
+      "sha": "6a401e6e88bc7fcfc31eead26d5e73657bf10b00",
+      "size": 15876
+    },
+    {
+      "path": "static/assets/manifest.json",
+      "sha": "c40255d3c6281cf3d33a3d151be2d615c84715af",
+      "size": 152004
+    }
+  ],
+  "decoder": {
+    "repo": "https://github.com/zeux/meshoptimizer",
+    "path": "js/meshopt_decoder_reference.js",
+    "sha": "0d5a72221a121dae37a9d4022ce9a2c38853aa80",
+    "license": "MIT; Arseny Kapoulkine and reference decoder by Jasper St. Pierre"
+  }
+}
