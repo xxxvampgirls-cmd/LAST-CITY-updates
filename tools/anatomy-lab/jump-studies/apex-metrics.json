@@ -1,0 +1,30 @@
+[
+  {
+    "clip": "jump",
+    "frontVerticalSeparationHeightRatio": 0.2495500282728474,
+    "hindRearwardReachHeightRatio": -0.02180760554608255,
+    "headForwardReachHeightRatio": 0.05887207088947315,
+    "suspensionFraction": 0.4594594594594595
+  },
+  {
+    "clip": "jump_airborne_pose_50",
+    "frontVerticalSeparationHeightRatio": 0.21922771068364313,
+    "hindRearwardReachHeightRatio": 0.1097005163534078,
+    "headForwardReachHeightRatio": 0.09214312869845605,
+    "suspensionFraction": 0.42342342342342343
+  },
+  {
+    "clip": "jump_airborne_pose_80",
+    "frontVerticalSeparationHeightRatio": 0.19362447135674987,
+    "hindRearwardReachHeightRatio": 0.18782317462670495,
+    "headForwardReachHeightRatio": 0.1110693491280044,
+    "suspensionFraction": 0.42342342342342343
+  },
+  {
+    "clip": "jump_airborne_pose_100",
+    "frontVerticalSeparationHeightRatio": 0.17404581095244964,
+    "hindRearwardReachHeightRatio": 0.23433867359913713,
+    "headForwardReachHeightRatio": 0.1231332371392048,
+    "suspensionFraction": 0.42342342342342343
+  }
+]
