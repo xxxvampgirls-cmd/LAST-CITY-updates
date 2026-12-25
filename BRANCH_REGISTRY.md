@@ -352,3 +352,5 @@ PR #115, #112, #106, #105, #102, #93: head уже входит в историю
 - #205 merged `4a646221e9bf273e9196e213bb548660da5d7304`; exact head 2a7d96828696c13bfd7624db8e0c5cf6d24dc9c4, CI 51774158128 attempt 2 6/6, actual Cloudflare seven file hashes confirmed. Art remains separate, first Ice Citadel.
 
 - dot/ice-citadel-1798 — отдельный кандидат Ледяной цитадели, базовая ветка main 0c533836b294034c0f1c581a6944b326158dc01f. Рельеф, симметричные мосты, сугробы, снег и лёд. Никаких изменений в Render, Evolution или остальных аренах. Визуальная приёмка и CI 6/6 before merge.
+
+- #206 merged `82558595b5ae30790ea180c361369e8157ff116d`; exact head 040c989aa71ccb01e299a70bf92e29784bdd5c2a; CI 51784131386 attempt 2 6/6, ten Cloudflare blobs confirmed. Next Ice follow-up (grottos, gardens, prints, gusts, alpine fortress) is a separate local test build awaiting visual acceptance; no release claim.

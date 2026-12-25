@@ -388,5 +388,13 @@
   "179.7 опубликована; текущий этап — художественное оформление Ледяной цитадели.": "179.7 is live; current stage: Ice Citadel environment art.",
   "Classic 179.7: пять карт 3000×3000, стратегическая основа четырёх арен, CI 6/6, Cloudflare проверен.": "Classic 179.7: five 3000×3000 maps, strategy foundation for four arenas, CI 6/6, Cloudflare verified.",
   "179.7: точный CI 6/6, семь файлов Cloudflare совпали с кандидатом; 80 маршрутов и четыре 5×5 проверены.": "179.7: exact CI 6/6, seven Cloudflare files match candidate; 80 routes and four 5×5 matches checked.",
-  "Новый визуальный этап ещё не прошёл приёмку и CI.": "New visual stage has not yet passed acceptance and CI."
+  "Новый визуальный этап ещё не прошёл приёмку и CI.": "New visual stage has not yet passed acceptance and CI.",
+  "Ледяная цитадель · горы и скользкий лёд": "Ice Citadel · highlands and slippery ice",
+  "Горная крепость, гроты, следы и метель": "Alpine fortress, grottoes, tracks and blizzard",
+  "179.8 опубликована. Следующий отдельный кандидат проверен локально и ожидает визуальной оценки новой крепости и CI.": "179.8 is live. The separate follow-up candidate has passed local tests and awaits visual acceptance of the new fortress and CI.",
+  "179.8 опубликована; следующая доработка Ледяной цитадели проходит визуальную приёмку.": "179.8 is live; the next Ice Citadel improvement awaits visual acceptance.",
+  "Classic 179.8: горный рельеф, подвесные мосты, снежные тропы и скользкий лёд; CI 6/6, Cloudflare проверена.": "Classic 179.8: mountain relief, suspension bridges, snowy trails and slippery ice; CI 6/6, Cloudflare verified.",
+  "179.8: точный CI 6/6, 10 файлов Cloudflare совпали; 102 маршрута, реальный 3D и полный 5×5.": "179.8: exact CI 6/6, 10 Cloudflare files match; 102 routes, real 3D and full 5×5 match.",
+  "Следующий кандидат: обе крепости в 3D днём и ночью, 8 входов в гроты, исчезновение следов, безопасный ветер и 4 сравнительных 5×5; локально.": "Follow-up candidate: both fortresses in 3D by day and night, 8 grotto entrances, fading tracks, safe gusts and 4 comparative 5×5 matches; local.",
+  "Доработка Ледяной цитадели ожидает визуальной приёмки новой крепости и итогового CI.": "Ice Citadel follow-up awaits visual acceptance of the new fortress and final CI."
 }
