@@ -220,3 +220,9 @@
 
 ### 25.12 · Ice Citadel follow-up
 Existing engine, existing licensed/original assets and original procedural geometry. Real terrain elevations, mirrored grotto entrances, bounded thin-instance footprint decals and deterministic matched night event. Original snow-capped slate roofs and masonry via six batched materials, no imported fortress or purchased asset. Preserve collider and graphic settings. Actual spatial and matched on/off tests before approval.
+
+### 25.12 · Ice Summit
+Original terrain detail, seamless cloud noise and render-only cliff shell; existing Babylon StandardMaterial, one opaque cloud plane plus one low-alpha cloud mask outside playable bounds, no new lights/dependency. Original snow-shrine geometry and textures, preserve collision; tests of periodic noise and continuous cliff perimeter. No external protected graphics or paid assets.
+
+### 25.12 17:34 · PREMIUM WORLD GRAPHICS SYSTEM
+Предыдущая визуальная версия Нео-Токио отклонена владельцем (3/10). Создан единый [LAST_CITY_WORLD_ART_BIBLE.md](LAST_CITY_WORLD_ART_BIBLE.md): исследования Wild Rift, Mobile Legends, Honor of Kings, Arcane, Genshin, Overwatch и ArtStation; материалы, архитектура, освещение и WORLD VISUAL QA. Сначала один эталонный рыночный квартал (реальная тестовая сборка), затем распространение. Внешние ресурсы только с проверенной коммерческой лицензией; контроль BEFORE/AFTER в одинаковых условиях; ≥9/10 — цель, не подтверждённая оценка. Оригинальный атлас четырёх материалов и карты Normal/ORM в тестовой ветке; библиотека остальных материалов, trim/splatting, KTX2 и замер на устройстве ещё не закончены. Без изменений баланса, навигации, стратегических объектов и Sakura Garden. CI не равно художественной приёмке; Neo не публиковать без одобрения.

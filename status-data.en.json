@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-25T13:13:09.335232+00:00",
+  "updatedAt": "2026-12-25T16:02:32.963141+00:00",
   "release": {
-    "version": "179.8",
-    "label": "Ice Citadel · highlands and slippery ice",
-    "commit": "82558595b5ae30790ea180c361369e8157ff116d"
+    "version": "179.9",
+    "label": "Ice Citadel · summit above clouds",
+    "commit": "048c969a44adf38fce3633bf5bc0992dbf1143ab"
   },
   "current": {
-    "title": "Ice Citadel",
-    "stage": "Alpine fortress, grottoes, tracks and blizzard",
-    "progress": "179.8 is live. The separate follow-up candidate has passed local tests and awaits visual acceptance of the new fortress and CI."
+    "title": "Neo-Tokyo",
+    "stage": "Neo-Tokyo reference district: materials, architecture, lighting and WORLD VISUAL QA",
+    "progress": "Ice Citadel is live; Neo-Tokyo is in a separate test build."
   },
   "estimate": null,
   "tasks": [
@@ -332,7 +332,7 @@
       "title": "WORLD MAP OVERHAUL — four remaining arenas",
       "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
       "state": "active",
-      "progress": "179.8 is live; the next Ice Citadel improvement awaits visual acceptance.",
+      "progress": "179.9 is live; next Neo-Tokyo, then Chimera and Last City.",
       "line": 162
     },
     {
@@ -456,6 +456,7 @@
     }
   ],
   "history": [
+    "Classic 179.9: summit above clouds, snowy shrines, grottoes, tracks and blizzard; CI 6/6, Cloudflare verified.",
     "Classic 179.8: mountain relief, suspension bridges, snowy trails and slippery ice; CI 6/6, Cloudflare verified.",
     "Classic 179.7: five 3000×3000 maps, strategy foundation for four arenas, CI 6/6, Cloudflare verified.",
     "Classic 179.6: purchased equipment, actual bonuses and available specialization; CI 6/6, Cloudflare verified.",
@@ -466,10 +467,10 @@
     "Classic 179.1 (#198): compact combat HUD with centered icons and quick team commands.",
     "Classic 179.0 (#197): Oreshek is selectable in game; Buran remains the default companion.",
     "Classic 178.9 (#196): real recordings of water, foliage and grass; softer spatial sound in Sakura Garden.",
-    "Classic 178.8 (#195): Buran with a closed mouth and animated eyes and brows, default for all ten Sakura Garden heroes without a saved choice. Other pets remain available.",
-    "Classic 178.4 (#190): talisman counter, reward archive and lobby title."
+    "Classic 178.8 (#195): Buran with a closed mouth and animated eyes and brows, default for all ten Sakura Garden heroes without a saved choice. Other pets remain available."
   ],
   "tests": [
+    "179.9: exact CI 6/6, 14 Cloudflare files match; 14/14 local tests, 3D day/night overview and 4 comparative 5×5 matches.",
     "179.8: exact CI 6/6, 10 Cloudflare files match; 102 routes, real 3D and full 5×5 match.",
     "Follow-up candidate: both fortresses in 3D by day and night, 8 grotto entrances, fading tracks, safe gusts and 4 comparative 5×5 matches; local.",
     "179.7: exact CI 6/6, seven Cloudflare files match candidate; 80 routes and four 5×5 matches checked.",
@@ -483,18 +484,17 @@
     "Volchok v4: 12,954 poses at 120 Hz, 70 primary combinations without flags, 20 regional warnings; GLB library 3/3 and real Blender imports.",
     "Volchok v3: 70 clip/LOD combinations, 12,954 poses, primary flags 5→0, regional warnings 55→24; visual review and Babylon test pending.",
     "Anatomy Lab #199: 70 clip/LOD checks found 4 compression flags in run and wake. Browser runtime not verified.",
-    "Local Hohotala: 15/15 unit, real 3D owner and bot, duel isolation, 5v5 15:12.7 (58.9s wall time).",
-    "Persik: 12,954 poses in both LODs without paw overlaps and 560 real Babylon samples."
+    "Local Hohotala: 15/15 unit, real 3D owner and bot, duel isolation, 5v5 15:12.7 (58.9s wall time)."
   ],
   "blockers": [
-    "Ice Citadel follow-up awaits visual acceptance of the new fortress and final CI.",
+    "Neo-Tokyo: previous version rated 3/10; reference district refinement, visual acceptance and CI required.",
     "Remaining pet work deferred to the end of the queue at the owner’s request.",
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
     "Physical Android/RTX FPS and APK are unverified.",
     "Online multiplayer remains a concept only."
   ],
   "sources": {
-    "queueBlob": "36df57ac469a6379988dcc67d018b6b3aecd24c7",
-    "progressBlob": "8996ef51e3e9b56cb56fc29aa350d5fb90e753f7"
+    "queueBlob": "20fbb7bb82c9015395555f530ff9a3df72754bfe",
+    "progressBlob": "831da7e9b9d67ce3fb3bba41b1b6df76112a0d9a"
   }
 }

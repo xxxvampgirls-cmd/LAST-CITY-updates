@@ -396,5 +396,15 @@
   "Classic 179.8: горный рельеф, подвесные мосты, снежные тропы и скользкий лёд; CI 6/6, Cloudflare проверена.": "Classic 179.8: mountain relief, suspension bridges, snowy trails and slippery ice; CI 6/6, Cloudflare verified.",
   "179.8: точный CI 6/6, 10 файлов Cloudflare совпали; 102 маршрута, реальный 3D и полный 5×5.": "179.8: exact CI 6/6, 10 Cloudflare files match; 102 routes, real 3D and full 5×5 match.",
   "Следующий кандидат: обе крепости в 3D днём и ночью, 8 входов в гроты, исчезновение следов, безопасный ветер и 4 сравнительных 5×5; локально.": "Follow-up candidate: both fortresses in 3D by day and night, 8 grotto entrances, fading tracks, safe gusts and 4 comparative 5×5 matches; local.",
-  "Доработка Ледяной цитадели ожидает визуальной приёмки новой крепости и итогового CI.": "Ice Citadel follow-up awaits visual acceptance of the new fortress and final CI."
+  "Доработка Ледяной цитадели ожидает визуальной приёмки новой крепости и итогового CI.": "Ice Citadel follow-up awaits visual acceptance of the new fortress and final CI.",
+  "Ледяная цитадель · вершина над облаками": "Ice Citadel · summit above clouds",
+  "Нео-Токио": "Neo-Tokyo",
+  "Уникальная городская архитектура и свет": "Unique urban architecture and lighting",
+  "Ледяная цитадель опубликована, работа над Нео-Токио идёт в отдельной тестовой сборке.": "Ice Citadel is live; Neo-Tokyo is in a separate test build.",
+  "179.9 опубликована; следующий этап Нео-Токио, затем Химера и Последний город.": "179.9 is live; next Neo-Tokyo, then Chimera and Last City.",
+  "Classic 179.9: вершина над облаками, снежные храмы, гроты, следы и метель; CI 6/6, Cloudflare проверена.": "Classic 179.9: summit above clouds, snowy shrines, grottoes, tracks and blizzard; CI 6/6, Cloudflare verified.",
+  "179.9: точный CI 6/6, 14 файлов Cloudflare совпали; локально 14/14 тестов, обзор 3D день/ночь и 4 сравнительных 5×5.": "179.9: exact CI 6/6, 14 Cloudflare files match; 14/14 local tests, 3D day/night overview and 4 comparative 5×5 matches.",
+  "Нео-Токио: после художественной доводки требуется визуальная приёмка и CI.": "Neo-Tokyo: visual acceptance and CI after art refinement.",
+  "Эталонный квартал Нео-Токио: материалы, архитектура, свет и WORLD VISUAL QA": "Neo-Tokyo reference district: materials, architecture, lighting and WORLD VISUAL QA",
+  "Нео-Токио: предыдущая версия 3/10; требуется улучшение эталона, визуальная приёмка и CI.": "Neo-Tokyo: previous version rated 3/10; reference district refinement, visual acceptance and CI required."
 }

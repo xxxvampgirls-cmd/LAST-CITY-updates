@@ -354,3 +354,5 @@ PR #115, #112, #106, #105, #102, #93: head уже входит в историю
 - dot/ice-citadel-1798 — отдельный кандидат Ледяной цитадели, базовая ветка main 0c533836b294034c0f1c581a6944b326158dc01f. Рельеф, симметричные мосты, сугробы, снег и лёд. Никаких изменений в Render, Evolution или остальных аренах. Визуальная приёмка и CI 6/6 before merge.
 
 - #206 merged `82558595b5ae30790ea180c361369e8157ff116d`; exact head 040c989aa71ccb01e299a70bf92e29784bdd5c2a; CI 51784131386 attempt 2 6/6, ten Cloudflare blobs confirmed. Next Ice follow-up (grottos, gardens, prints, gusts, alpine fortress) is a separate local test build awaiting visual acceptance; no release claim.
+
+- #207 merged `048c969a44adf38fce3633bf5bc0992dbf1143ab`; exact head 3271f6de44664ebb35cb7dd83f3ab565d562d682; CI 51805161946 6/6, 14 Cloudflare blobs confirmed. Neo-Tokyo separate test candidate.
