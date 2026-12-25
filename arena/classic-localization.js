@@ -322,6 +322,7 @@ Babylon.js не загрузился	Babylon.js failed to load
 Без подсказок	Without tips
 Инкубатор	Talisman shrine
 Снаряжение	Equipment
+Предметы	Items
 ТЕНИ	SHADOWS
 РАССВЕТА	OF DAWN
 не вылупился	Not unlocked
