@@ -195,6 +195,8 @@ WASD / ↑↓←→ · ЛКМ: идти · SPACE: атака · C: камера 
 Ночная охота · из гор слышен вой	Night Hunt · howls echo from the mountains
 Рассвет · стаи возвращаются в горы	Dawn · the packs return to the mountains
 Стая прикрывает раненого вожака	The pack protects its wounded leader
+Спутник испугался ночной стаи!	Your companion is scared of the night pack!
+Охотник погнался за испуганным спутником!	A hunter is chasing your frightened companion!
 Вожак пал · стая потеряла координацию	The alpha has fallen · the pack is disorganized
 Новый вожак собирает стаю	A new alpha rallies the pack
 Ночная стая заметила тебя!	The night pack spotted you!

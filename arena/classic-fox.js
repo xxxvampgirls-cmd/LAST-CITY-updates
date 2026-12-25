@@ -41,7 +41,12 @@ function freePetAI(h,p,dt){
  if(crossing){
    p.bite=null;p.enemy=null;p.pounceTarget=null;p.stuck=Math.min(p.stuck||0,1);set('return',crossing);
  }else if(home){
+   p.nightPanic=null;
    if(p.state!=='home'){p.interceptUntil=p.lootRushUntil=p.reconUntil=0;p.reconTargets?.clear();p.bite=null;p.enemy=null;p.commandUntil=0;set('home',origin)}
+ }else if(p.nightPanic&&time<p.nightPanic.until&&D(h,p.nightPanic.goal)<=110&&nightPetGoalLegal(p.nightPanic.goal,h,p)){
+   p.bite=null;p.enemy=null;p.pounceTarget=null;p.attackUntil=0;p.nextDecision=0;set('panic',p.nightPanic.goal);
+ }else if(p.state==='panic'){
+   p.nightPanic=null;p.think=time+.2;p.nextDecision=0;set('return',beside());
  }else if(pilot&&p.bite&&(dist>returnLimit||D(h,p.bite)>=targetLimit)){
    // The owner can leave range during the wind-up. Do not resolve a remote bite.
    p.bite=null;p.enemy=null;p.nextDecision=0;p.think=time+.2;
@@ -59,9 +64,10 @@ function freePetAI(h,p,dt){
    p.think=time+.2;
    const valid=z=>alive(z)&&battleTarget(z)&&z.kind!=='tower'&&z.kind!=='base'&&D(h,z)<targetLimit&&visibleTarget(z);
    const pool=command&&!protect?enemies(h.team).concat(camps,bosses,nightTargets()):enemies(h.team).concat(nightTargets().filter(w=>nightWolfThreat(w,h)));
-   const z=command&&p.enemy&&valid(p.enemy)?p.enemy:
+   const wolf=pilot&&h.petBattleLevel>=3&&!nightProtected(h)&&!hidden(h)?near(h,nightTargets(),Math.min(100,targetLimit),w=>nightWolfThreat(w,h)&&valid(w)&&lineClear(h,w)):null;
+   const z=wolf||(command&&p.enemy&&valid(p.enemy)?p.enemy:
     near(h,pool,protect?65:command?220:100,valid)||
-    (pilot&&!protect&&h.petBattleLevel>=3?near(h,camps,100,c=>c.kind==='camp'&&c.agg>time&&c.attacker===h&&valid(c)):null);
+    (pilot&&!protect&&h.petBattleLevel>=3?near(h,camps,100,c=>c.kind==='camp'&&c.agg>time&&c.attacker===h&&valid(c)):null));
    // Loot never overrides a live target, retreat, or actual bite animation.
    const coin=!z&&!low&&!protect&&!(h.walk>time)&&p.stuck<.65&&loot.length?
      ClassicPetLoot.summonedTarget(h,p,loot,time,(a,b)=>direct(a,b)):null;
@@ -89,7 +95,7 @@ function freePetAI(h,p,dt){
  }
  const x=p.x,y=p.y;
  if(p.goal&&D(p,p.goal)>6){
-  const pace=home||dist>leash?245:p.state==='explore'?72:p.state==='rebound'?95:167;
+  const pace=p.state==='panic'?215:home||dist>leash?245:p.state==='explore'?72:p.state==='rebound'?95:167;
   navigate(p,p.goal,dt*pace*(pilot&&dist<=leash?ClassicPetBattleProgress.lootPace(h,p,time):1));
  }
  else {p.goal=null;if(p.state==='explore')set('sniff')}

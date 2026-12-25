@@ -65,6 +65,8 @@ on:
       - 'tests/classic-selectable-pets*'
       - 'tests/classic-buran-default*'
       - 'tests/classic-oreshek*'
+      - 'tests/classic-hero-respawn.test.cjs'
+      - 'tests/classic-night-pet-evolution-browser.cjs'
       - 'tests/classic-hohotala*'
       - 'tests/classic-pet-batch-*'
       - 'tests/classic-pushinka*'
@@ -243,6 +245,7 @@ jobs:
         if: matrix.suite == 'behavior'
         run: |
           node --test tests/classic-hero-death.test.mjs
+          node --test tests/classic-hero-respawn.test.cjs
           node tests/classic-hero-death-browser.cjs
       - name: Final04 Sakura model preview
         if: matrix.suite == 'behavior'
@@ -271,6 +274,11 @@ jobs:
           name: final04-sakura-preview
           path: 'final04-*.jpg'
           if-no-files-found: ignore
+      - name: Night Hunt and squirrel presentation
+        if: matrix.suite == 'frame-pacing'
+        run: |
+          node tests/classic-night-pet-evolution-browser.cjs
+          node tests/classic-oreshek-scout-browser.cjs
       - name: Foreground frame timing
         if: matrix.suite == 'frame-pacing'
         run: |

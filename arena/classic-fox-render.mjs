@@ -1,4 +1,4 @@
-import { loadCompanionRig } from './classic-companion-rig.mjs?v=petbatch1793';
+import { loadCompanionRig } from './classic-companion-rig.mjs?v=night1794';
 import { foxVariantIndex } from './classic-fox-variants.mjs?v=1';
 import { loadAnimatedFox, makeFoxPrototype } from './fox-prototype.mjs?v=fox-shelter1';
 
@@ -154,6 +154,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
       const emotion=!pet.testClip&&globalThis.ClassicPetEmotions?.emotionClip(species,{pose:activePose,terminal:pet.terminal,age:activePose==='victory'?celebrationAge:ages,speed:p.speed,attacking:p.attack,preview:!!preview,social:!!social});
       if(emotion){p.testClip=emotion;if(pet.terminal&&activePose==='victory'){p.attack=false;p.summon=false;p.speed=0;p.state=emotion==='idle'||emotion==='idle_alt'?'idle':'victory';}}
       p.summon=!emotion&&(Boolean(pet.summon)||(p.state==='victory'&&pet.actionAge<.65));p.walk=p.speed>3;
+      if(species==='oreshek'&&!preview&&!p.attack&&!pet.terminal&&['look','jump'].includes(pet.scoutPose)){p.testClip=pet.scoutPose;if(pet.scoutPose==='look')p.speed=0;}
       const h=groundY?.(p.x,p.y)||0;
       if (pet.lead||fresh||Boolean(social)!==slot.social||candidates[i].priority<radius2*.31||time>=slot.nextPose) {
         slot.nextPose=time+1/18;slot.social=Boolean(social);

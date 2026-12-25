@@ -78,3 +78,13 @@ test('a companion takes an open lateral detour around a stationary hero',()=>{
   assert.ok(widest>21);
   assert.ok(fox.x>h.x-65,`fox remained behind blocker: ${fox.x}`);
 });
+test('Oreshek inspects a safe nearby ledge, pauses and returns immediately on combat',()=>{
+ const h={id:1,x:300,y:300,angle:0,team:0,role:'Боец',alive:true,species:'oreshek',scoutAllowed:true};
+ let chosen=0;const p=create({walkable:()=>true,scout:(f,h)=>{chosen++;return {x:h.x-45,y:h.y+25,raised:true}}});let observed=false,jumped=false;
+ for(let i=0;i<500;i++){p.update(dt,[h]);const f=p.foxes[0];assert.ok(Math.hypot(f.x-h.x,f.y-h.y)<115);if(f.scoutPose==='jump')jumped=true;if(f.scoutPose==='look'){observed=true;break;}}
+ assert.ok(chosen>0&&jumped&&observed,'lookout did not complete');const f=p.foxes[0];h.attacking=true;h.danger={x:350,y:300};p.update(dt,[h]);assert.equal(f.scout,null);assert.equal(f.scoutPose,null);assert.equal(f.state,'combat');step(p,[h],1);assert.ok(Math.hypot(f.x-h.x,f.y-h.y)<115);
+});
+test('scouting never accepts a blocked surface, excessive leash, or hidden owner',()=>{
+ const h={id:1,x:300,y:300,angle:0,team:0,role:'Боец',alive:true,species:'oreshek',scoutAllowed:true};
+ const p=create({walkable:(x,y)=>x<400,scout:()=>({x:450,y:300,raised:true})});step(p,[h],10);const f=p.foxes[0];assert.equal(f.scout,null);assert.ok(f.x<400);h.scoutAllowed=false;step(p,[h],5);assert.equal(f.scoutPose,null);
+});
