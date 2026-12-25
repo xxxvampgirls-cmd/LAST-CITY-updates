@@ -211,3 +211,7 @@
 - [Sciurus vulgaris — мышцы плечевого пояса](https://jurnalalse.iuls.ro/the-morpho-functional-peculiarities-of-the-synsarcosis-muscles-in-red-squirrels/) — подвижность лопатки и плеч.
 - [Конечности белок](https://pubmed.ncbi.nlm.nih.gov/9360319/), [микроКТ разгибателей задней лапы](https://www.sciencedirect.com/science/article/pii/S1616504719301211), [галоп и полускоки](https://pubmed.ncbi.nlm.nih.gov/30369092/).
 Использованы анатомические принципы для собственной модели и клипа, без копирования чужих моделей или видеозаписей; 35 клипов, обе LOD проверены.
+
+### 25.12 · Ice Citadel — environment art principles, not asset acquisition
+- [Blizzard, Diablo IV Quarterly Update March 2022](https://news.blizzard.com/en-us/article/23788294/diablo-iv-quarterly-updatemarch-2022): deliberate architecture, believable materials, coherent visual story and weather.
+- [Blizzard, Peeling Back the Varnish](https://news.blizzard.com/en-us/article/23964183/peeling-back-the-varnish-the-graphics-of-diablo-iv): directional snow on upward-facing surfaces, terrain material blending, independent quality levels. Use only principles to inform original LAST CITY terrain, no Blizzard textures/models/music/code. Existing Babylon renderer and original user-owned model resources; no new dependency. Validate mobile cost and navigation separately.

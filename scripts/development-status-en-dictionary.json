@@ -380,5 +380,13 @@
   "Classic 179.6: купленные предметы, фактические бонусы и доступное развитие; CI 6/6, Cloudflare сверена.": "Classic 179.6: purchased equipment, actual bonuses and available specialization; CI 6/6, Cloudflare verified.",
   "179.6: пять размеров магазина, клавиатура, реальные покупки, 14 unit, CI 6/6.": "179.6: five shop sizes, keyboard, actual purchases, 14 unit tests, CI 6/6.",
   "Четыре карты: 80 законных маршрутов, 4 полных 5×5, реальные WebGL-проверки; локальный прототип.": "Four maps: 80 legal routes, 4 full 5×5 matches, real WebGL checks; local prototype.",
-  "179.7: стратегический прототип четырёх карт ещё не опубликован.": "179.7: strategic prototype of four maps is not published yet."
+  "179.7: стратегический прототип четырёх карт ещё не опубликован.": "179.7: strategic prototype of four maps is not published yet.",
+  "Четыре стратегические арены · Cloudflare Pages": "Four strategic arenas · Cloudflare Pages",
+  "Ледяная цитадель": "Ice Citadel",
+  "Горный ландшафт и детали": "Mountain landscape and details",
+  "Стратегическая основа опубликована. В тестовой ветке готовится горный рельеф, снежные тропы, сугробы и подвесные мосты.": "Strategic foundation is live. Mountain relief, snowy trails, snowdrifts and suspension bridges are being prepared in a test build.",
+  "179.7 опубликована; текущий этап — художественное оформление Ледяной цитадели.": "179.7 is live; current stage: Ice Citadel environment art.",
+  "Classic 179.7: пять карт 3000×3000, стратегическая основа четырёх арен, CI 6/6, Cloudflare проверен.": "Classic 179.7: five 3000×3000 maps, strategy foundation for four arenas, CI 6/6, Cloudflare verified.",
+  "179.7: точный CI 6/6, семь файлов Cloudflare совпали с кандидатом; 80 маршрутов и четыре 5×5 проверены.": "179.7: exact CI 6/6, seven Cloudflare files match candidate; 80 routes and four 5×5 matches checked.",
+  "Новый визуальный этап ещё не прошёл приёмку и CI.": "New visual stage has not yet passed acceptance and CI."
 }

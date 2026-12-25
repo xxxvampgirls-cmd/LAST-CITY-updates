@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-25T10:21:19.038157+00:00",
+  "updatedAt": "2026-12-25T11:51:59.355543+00:00",
   "release": {
-    "version": "179.6",
-    "label": "Equipment and hero specialization · Cloudflare Pages",
-    "commit": "1a728f6e92ecc4e4c4805a3993fbb08e209a6939"
+    "version": "179.7",
+    "label": "Four strategic arenas · Cloudflare Pages",
+    "commit": "4a646221e9bf273e9196e213bb548660da5d7304"
   },
   "current": {
-    "title": "Four remaining arenas",
-    "stage": "Strategic foundation",
-    "progress": "3000×3000, distinct routes and shared team tactics verified locally; visual modernization continues."
+    "title": "Ice Citadel",
+    "stage": "Mountain landscape and details",
+    "progress": "Strategic foundation is live. Mountain relief, snowy trails, snowdrifts and suspension bridges are being prepared in a test build."
   },
   "estimate": null,
   "tasks": [
@@ -332,7 +332,7 @@
       "title": "WORLD MAP OVERHAUL — four remaining arenas",
       "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
       "state": "active",
-      "progress": "Strategic prototype: four full 5×5 matches, navigation and real WebGL; visual acceptance pending.",
+      "progress": "179.7 is live; current stage: Ice Citadel environment art.",
       "line": 162
     },
     {
@@ -456,6 +456,7 @@
     }
   ],
   "history": [
+    "Classic 179.7: five 3000×3000 maps, strategy foundation for four arenas, CI 6/6, Cloudflare verified.",
     "Classic 179.6: purchased equipment, actual bonuses and available specialization; CI 6/6, Cloudflare verified.",
     "Classic 179.5: Oreshek with anatomical jumps, articulated tail and rounded nose; CI 6/6, Cloudflare verified.",
     "Classic 179.4: stronger night packs, pet reactions, 5–15s respawn and Oreshek scouting; CI 6/6, Cloudflare verified.",
@@ -466,10 +467,10 @@
     "Classic 178.9 (#196): real recordings of water, foliage and grass; softer spatial sound in Sakura Garden.",
     "Classic 178.8 (#195): Buran with a closed mouth and animated eyes and brows, default for all ten Sakura Garden heroes without a saved choice. Other pets remain available.",
     "Classic 178.4 (#190): talisman counter, reward archive and lobby title.",
-    "Classic 178.3 (#189): three visual talisman rarities beside the companion.",
-    "Classic 178.2 (#188): actual video of match highlights."
+    "Classic 178.3 (#189): three visual talisman rarities beside the companion."
   ],
   "tests": [
+    "179.7: exact CI 6/6, seven Cloudflare files match candidate; 80 routes and four 5×5 matches checked.",
     "179.6: five shop sizes, keyboard, actual purchases, 14 unit tests, CI 6/6.",
     "Four maps: 80 legal routes, 4 full 5×5 matches, real WebGL checks; local prototype.",
     "179.5: 3,384 poses across two LODs, real 3D, CI 6/6; live HTML and GLB matches verified.",
@@ -483,18 +484,17 @@
     "Local Hohotala: 15/15 unit, real 3D owner and bot, duel isolation, 5v5 15:12.7 (58.9s wall time).",
     "Persik: 12,954 poses in both LODs without paw overlaps and 560 real Babylon samples.",
     "CI 6/6; 20 SVG icons, six displays, real 3D combat, 44–46px touch area and 72.6px main attack.",
-    "CI 6/6, real 3D contacts and Oreshek abilities, full 5v5 seed137 in 17:55.7 (44.8s wall time).",
-    "CI 6/6; identical 48 kHz test: river −11.4 dB, bushes −8 dB, grass −3.7 dB. A real mobile-viewport 3D match verified river approach, bush contact and silence while stationary."
+    "CI 6/6, real 3D contacts and Oreshek abilities, full 5v5 seed137 in 17:55.7 (44.8s wall time)."
   ],
   "blockers": [
-    "179.7: strategic prototype of four maps is not published yet.",
+    "New visual stage has not yet passed acceptance and CI.",
     "Remaining pet work deferred to the end of the queue at the owner’s request.",
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
     "Physical Android/RTX FPS and APK are unverified.",
     "Online multiplayer remains a concept only."
   ],
   "sources": {
-    "queueBlob": "5ea8a7963624f6ca4079552ceaa373974a480f41",
-    "progressBlob": "4b9016f08ab3efe79f19bb657680641baf8985f4"
+    "queueBlob": "199af3c1f46c4913acbc9f62360dfd74dbdef35c",
+    "progressBlob": "d565317e386d24c2ff28761a820c3cd7c37ffbab"
   }
 }
