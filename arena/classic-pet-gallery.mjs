@@ -42,7 +42,7 @@ export async function mountPetGallery(preview,{species,enabled,signal}){
   rim.intensity=.36;rim.diffuse=new B.Color3(.76,.86,1);
   const sceneRef=scene;
   const loaded=(async()=>{
-   const mod=await (species==='fox'?import('./fox-prototype.mjs?v=172'):import('./classic-companion-rig.mjs?v=night1794'));
+   const mod=await (species==='fox'?import('./fox-prototype.mjs?v=172'):import('./classic-companion-rig.mjs?v=ore1795'));
    if(signal.aborted||sceneRef.isDisposed)return null;
    const pet=await (species==='fox'?mod.loadAnimatedFox(B,sceneRef,{lod1:true}):mod.loadCompanionRig(B,sceneRef,species,{lod1:species!=='panda'&&species!=='polar'&&species!=='smile'&&species!=='shustrik'&&species!=='tigritsa'&&species!=='polosatik'}));
    if(signal.aborted||sceneRef.isDisposed){if(!sceneRef.isDisposed)pet.dispose();return null;}

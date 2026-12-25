@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "completeness": "initial_partial_inventory",
   "rules": [
     "Before new downloads, inventory local project, donor archives and relevant remote branches.",
@@ -423,6 +423,20 @@
       "license": "Original LAST CITY artwork, own corrected squirrel locomotion; source attribution unchanged",
       "status": "published_verified_classic_1794",
       "release_commit": "9e68f58096af9d9fc36f786989166d2aa3cf975d"
+    },
+    {
+      "id": "oreshek-anatomical-jump-rune-1795",
+      "kind": "character-pet",
+      "path": "arena/classic/companions/oreshek.glb",
+      "bytes": 4607536,
+      "sha256": "1627d96c60ec4bf57725f31ddb7eca5ce592483ca794f844b0e399e2f641991d",
+      "joints": 38,
+      "animations": 35,
+      "morph_targets": 8,
+      "triangles_lod0": 10044,
+      "triangles_lod1": 4142,
+      "license": "Original LAST CITY artwork; own anatomical squirrel animation, topology, nose, tail and rune; prior source attribution unchanged",
+      "status": "local_visual_accepted_qa_verified_ci_pending"
     }
   ]
 }

@@ -332,3 +332,5 @@ PR #115, #112, #106, #105, #102, #93: head уже входит в историю
 - 24.12: planned dot/night-hunt-squirrel-1794, base main c6381e6839d6ec9e6bd3f12eeca4071ac9b85f0c; local tested only; visual/CI gate.
 
 - 25.12: PR #202 head 3282b8c674e6eb4645cf7e8880f70514dd769434, CI 51732261918 6/6, merge 9e68f58096af9d9fc36f786989166d2aa3cf975d; Cloudflare 179.4 HTML/Орешек GLB сверены. 179.5 отдельная локальная доводка, не публиковать без приёмки/CI.
+
+- 25.12: planned dot/oreshek-anatomy-1795, base main bf3bf648fb14115696b67e96b418585da6e1cf90, exact GLB SHA256 1627d96c60ec4bf57725f31ddb7eca5ce592483ca794f844b0e399e2f641991d; local target QA pass; visual accepted, CI/publish pending.

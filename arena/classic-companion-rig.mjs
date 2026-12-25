@@ -9,7 +9,7 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
  const file=modelFiles[species];
  if(!file)throw new RangeError('Unknown companion model: '+species);
  const baseURL=new URL('./classic/companions/',import.meta.url).href;
- const a=await B.SceneLoader.LoadAssetContainerAsync(baseURL,file,scene);
+ const a=await B.SceneLoader.LoadAssetContainerAsync(baseURL,species==='oreshek'?file+'?v=ore1795':file,scene,undefined,species==='oreshek'?'.glb':undefined);
  const root=new B.TransformNode('companion-'+species,scene),offset=new B.TransformNode('companion-offset-'+species,scene);
  try{
   a.addAllToScene();offset.parent=root;
@@ -28,6 +28,11 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
   if(!triangles||!(max.y-min.y>.001))throw new Error('Invalid companion LOD bounds');
   for(const n of a.rootNodes)n.parent=offset;
   offset.position.set(-(min.x+max.x)/2,-min.y,-(min.z+max.z)/2);
+  // The independent long-tail mesh must not shift the owner's body anchor.
+  // Measured original Oreshek bind centers (same 20-unit fit and collision).
+  if(species==='oreshek'&&a.meshes.some(m=>m.material?.name==='Oreshek — tail fur'))
+    offset.position.z=lod==='LOD1'?.21468240022659302:.2163681983947754;
+
   const scale=fitHeight[species]/(max.y-min.y);
   const clips=new Map(a.animationGroups.map(g=>[g.name.toLowerCase(),g]));
   if(!clips.has('idle')||!clips.has('walk'))throw new Error('Missing companion skeleton clips');
