@@ -7,7 +7,7 @@ export function neoMode(w,p){
 export function neoCoverage(w,p,mode){
  if(w.index!==1||mode==='off')return 0;
  if(mode==='full')return 1;
- const d=Math.hypot(p.x-w.size/2,p.y-w.size/2);
+ const d=Math.hypot(p.x-w.size/2,p.y-w.size/2)/survey(w);
  return Math.max(Math.max(0,Math.min(1,(550-d)/140)),mode==='districts'?neoOuterCoverage(w,p):0);
 }
 // Mirrored station blocks straddle the two outer portions of the mid-lane.
@@ -24,9 +24,9 @@ export function neoOuterCoverage(w,p){
 export function neoOuterSites(w){
  const out=new Set(),[a,b]=neoOuterCenters(w),rocks=w.rocks??[];
  const d=(z,p)=>Math.hypot(z.x-p.x,z.y-p.y);
- const candidates=rocks.filter(z=>z.r>=22&&d(z,a)<217*survey(w)).sort((u,v)=>d(u,a)-d(v,a));
+ const candidates=rocks.filter(z=>z.r>=22&&d(z,a)<240*survey(w)).sort((u,v)=>d(u,a)-d(v,a));
  for(const z of candidates){
-  const mate=rocks.find(q=>q!==z&&q.r===z.r&&d(q,b)<217*survey(w)&&
+  const mate=rocks.find(q=>q!==z&&q.r===z.r&&d(q,b)<240*survey(w)&&
    Math.hypot(q.x+z.x-w.size,q.y+z.y-w.size)<.1);
   if(mate){out.add(z);out.add(mate);break}
  }
@@ -155,7 +155,7 @@ export function neoTransit(kind,tone='teal'){
 // mask lets the verified central pilot blend into unmodified districts.
 export function paintNeoCrossing(g,w,mode){
  if(mode==='off')return;
- const full=mode==='full',span=full?w.size:1120,center=w.size/2,origin=center-span/2;
+ const full=mode==='full',span=full?w.size:Math.round(1120*survey(w)),center=w.size/2,origin=center-span/2;
  const zone=document.createElement('canvas');zone.width=zone.height=span;
  const h=zone.getContext('2d');h.translate(-origin,-origin);h.fillStyle='#596878';h.fillRect(origin,origin,span,span);
  const paper=h.createLinearGradient(origin,origin,origin+span,origin+span);
@@ -277,7 +277,7 @@ export function paintNeoCrossing(g,w,mode){
  h.fillStyle='#a5c2c3';for(const i of [-1,0,1])h.fillRect(-10,i*5-1,20,2);
  h.restore();
  if(!full){h.globalCompositeOperation='destination-in';
-  const mask=h.createRadialGradient(center,center,406,center,center,550);
+  const mask=h.createRadialGradient(center,center,406*survey(w),center,center,550*survey(w));
   mask.addColorStop(0,'#fff');mask.addColorStop(1,'#fff0');h.fillStyle=mask;h.fillRect(origin,origin,span,span);}
  g.drawImage(zone,origin,origin,span,span);
  if(mode==='districts')paintNeoOuter(g,w);

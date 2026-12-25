@@ -1,4 +1,4 @@
-import {neoCoverage,neoSite,neoTransit,neoStationSites,neoOuterSites} from './classic-neo-tokyo.mjs?v=4';
+import {neoCoverage,neoSite,neoTransit,neoStationSites,neoOuterSites} from './classic-neo-tokyo.mjs?v=5';
 // Original LAST CITY environment kit. All large props stay within the simulation's rock sites.
 import * as T from './vendor/three.module.js';
 const TAU=Math.PI*2;
