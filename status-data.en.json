@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-25T09:04:37.298217+00:00",
+  "updatedAt": "2026-12-25T10:21:19.038157+00:00",
   "release": {
-    "version": "179.5",
-    "label": "Oreshek: anatomical jump and tail · Cloudflare Pages",
-    "commit": "46cb8af4fd5c5f8ccdc86c29c30ae4d22c46142f"
+    "version": "179.6",
+    "label": "Equipment and hero specialization · Cloudflare Pages",
+    "commit": "1a728f6e92ecc4e4c4805a3993fbb08e209a6939"
   },
   "current": {
-    "title": "HERO STRATEGY / HERO EVOLUTION",
-    "stage": "Equipment inventory and available specialization",
-    "progress": "Local checks completed; build 179.6 is being prepared for CI."
+    "title": "Four remaining arenas",
+    "stage": "Strategic foundation",
+    "progress": "3000×3000, distinct routes and shared team tactics verified locally; visual modernization continues."
   },
   "estimate": null,
   "tasks": [
@@ -143,7 +143,7 @@
       "title": "HERO STRATEGY",
       "group": "After TACTICAL INTELLIGENCE · combat quality and progression",
       "state": "active",
-      "progress": "Inventory and actual stat bonuses verified locally; CI pending.",
+      "progress": "Inventory and bonuses shipped in 179.6. Wider balance testing remains.",
       "line": 112
     },
     {
@@ -304,7 +304,7 @@
       "title": "HERO EVOLUTION → in-match hero progression",
       "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
       "state": "active",
-      "progress": "Level-five available specialization indicator verified locally.",
+      "progress": "Level-five indicator shipped in 179.6. Wider balance testing remains.",
       "line": 155
     },
     {
@@ -329,126 +329,134 @@
       "line": 161
     },
     {
-      "title": "RIVER-DEPTH",
+      "title": "WORLD MAP OVERHAUL — four remaining arenas",
       "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
-      "state": "done",
-      "progress": "Verified and completed.",
-      "line": 165
+      "state": "active",
+      "progress": "Strategic prototype: four full 5×5 matches, navigation and real WebGL; visual acceptance pending.",
+      "line": 162
     },
     {
-      "title": "RIVER-HAZE-SHADOW",
+      "title": "RIVER-DEPTH",
       "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
       "state": "done",
       "progress": "Verified and completed.",
       "line": 166
     },
     {
-      "title": "BRIDGE-CONTEXT-ATTACK",
+      "title": "RIVER-HAZE-SHADOW",
       "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
       "state": "done",
       "progress": "Verified and completed.",
       "line": 167
     },
     {
-      "title": "BRIDGE-ALL-HEROES",
+      "title": "BRIDGE-CONTEXT-ATTACK",
       "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
       "state": "done",
       "progress": "Verified and completed.",
       "line": 168
     },
     {
-      "title": "EXPERIMENTS-DEFAULT-ON",
+      "title": "BRIDGE-ALL-HEROES",
       "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
       "state": "done",
       "progress": "Verified and completed.",
       "line": 169
     },
     {
-      "title": "FOX-SHELTER-JUMP",
+      "title": "EXPERIMENTS-DEFAULT-ON",
       "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
       "state": "done",
       "progress": "Verified and completed.",
       "line": 170
     },
     {
-      "title": "SAKURA-BRAND-TYPOGRAPHY",
+      "title": "FOX-SHELTER-JUMP",
       "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
       "state": "done",
       "progress": "Verified and completed.",
       "line": 171
     },
     {
-      "title": "LIVING CITY → existing lobby, Dancing Heroes Lobby and collections",
+      "title": "SAKURA-BRAND-TYPOGRAPHY",
       "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
       "state": "done",
       "progress": "Verified and completed.",
-      "line": 173
+      "line": 172
     },
     {
-      "title": "SMART REPLAY → after a reliable AUTO QA event log",
+      "title": "LIVING CITY → existing lobby, Dancing Heroes Lobby and collections",
       "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
       "state": "done",
       "progress": "Verified and completed.",
       "line": 174
     },
     {
+      "title": "SMART REPLAY → after a reliable AUTO QA event log",
+      "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
+      "state": "done",
+      "progress": "Verified and completed.",
+      "line": 175
+    },
+    {
       "title": "FINAL04-INTEGRATION",
       "group": "Integration of the completed Codex asset pack · Classic",
       "state": "done",
       "progress": "Verified and completed.",
-      "line": 180
+      "line": 181
     },
     {
       "title": "OFFICIAL GAMEPLAY TEASER 001",
       "group": "Urgent promotional video · Patreon",
       "state": "done",
       "progress": "Verified and completed.",
-      "line": 184
+      "line": 185
     },
     {
       "title": "DAY & NIGHT SHOWCASE 001",
       "group": "Urgent promotional video · Patreon",
       "state": "done",
       "progress": "Verified and completed.",
-      "line": 186
+      "line": 187
     },
     {
       "title": "CLASSIC-LOCALIZATION-RU-EN",
       "group": "LAST CITY Classic · RU/EN — full localization",
       "state": "done",
       "progress": "Verified and completed.",
-      "line": 190
+      "line": 191
     },
     {
       "title": "FIRST-EXPERIENCE-DEMO",
       "group": "LAST CITY — FIRST EXPERIENCE · standalone free Patreon demo",
       "state": "waiting",
       "progress": "",
-      "line": 194
+      "line": 195
     },
     {
       "title": "CLASSIC-MENU-MUSIC-DEFAULT",
       "group": "LAST CITY Classic — menu music",
       "state": "done",
       "progress": "Verified and completed.",
-      "line": 198
+      "line": 199
     },
     {
       "title": "CLASSIC-FIRST-AUDIO-UNLOCK",
       "group": "LAST CITY Classic — menu music",
       "state": "done",
       "progress": "Verified and completed.",
-      "line": 200
+      "line": 201
     },
     {
       "title": "CLASSIC-SAKURA-BATTLE-MUSIC",
       "group": "LAST CITY Classic — menu music",
       "state": "done",
       "progress": "Verified and completed.",
-      "line": 201
+      "line": 202
     }
   ],
   "history": [
+    "Classic 179.6: purchased equipment, actual bonuses and available specialization; CI 6/6, Cloudflare verified.",
     "Classic 179.5: Oreshek with anatomical jumps, articulated tail and rounded nose; CI 6/6, Cloudflare verified.",
     "Classic 179.4: stronger night packs, pet reactions, 5–15s respawn and Oreshek scouting; CI 6/6, Cloudflare verified.",
     "Classic 179.3: three new pets, CI 6/6; Cloudflare files verified.",
@@ -459,10 +467,11 @@
     "Classic 178.8 (#195): Buran with a closed mouth and animated eyes and brows, default for all ten Sakura Garden heroes without a saved choice. Other pets remain available.",
     "Classic 178.4 (#190): talisman counter, reward archive and lobby title.",
     "Classic 178.3 (#189): three visual talisman rarities beside the companion.",
-    "Classic 178.2 (#188): actual video of match highlights.",
-    "Classic 178.1 (#187): natural Lord and Guardian contact."
+    "Classic 178.2 (#188): actual video of match highlights."
   ],
   "tests": [
+    "179.6: five shop sizes, keyboard, actual purchases, 14 unit tests, CI 6/6.",
+    "Four maps: 80 legal routes, 4 full 5×5 matches, real WebGL checks; local prototype.",
     "179.5: 3,384 poses across two LODs, real 3D, CI 6/6; live HTML and GLB matches verified.",
     "179.6: 10 build profiles, actual purchases, 5 specialization cases and 14 unit tests verified locally.",
     "179.4: 42 unit checks, 2 actual 3D checks, full 5v5 884.98s, CI 6/6.",
@@ -475,18 +484,17 @@
     "Persik: 12,954 poses in both LODs without paw overlaps and 560 real Babylon samples.",
     "CI 6/6; 20 SVG icons, six displays, real 3D combat, 44–46px touch area and 72.6px main attack.",
     "CI 6/6, real 3D contacts and Oreshek abilities, full 5v5 seed137 in 17:55.7 (44.8s wall time).",
-    "CI 6/6; identical 48 kHz test: river −11.4 dB, bushes −8 dB, grass −3.7 dB. A real mobile-viewport 3D match verified river approach, bush contact and silence while stationary.",
-    "CI 6/6, full 5v5 in 13:04, 33 local checks, closed mouth and Buran motion verified in real 3D match; published HTML and GLB match the checked candidate.",
-    "Classic 178.7 draft #193: CI 6/6, 360 skinned 3D contact samples, five owner and bot skills, two full 5v5 matches (12:44 and 15:09.5), no error metrics."
+    "CI 6/6; identical 48 kHz test: river −11.4 dB, bushes −8 dB, grass −3.7 dB. A real mobile-viewport 3D match verified river approach, bush contact and silence while stationary."
   ],
   "blockers": [
+    "179.7: strategic prototype of four maps is not published yet.",
     "Remaining pet work deferred to the end of the queue at the owner’s request.",
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
     "Physical Android/RTX FPS and APK are unverified.",
     "Online multiplayer remains a concept only."
   ],
   "sources": {
-    "queueBlob": "99fa2bbd07d4256a7aad05e0564409a8d0bf3227",
-    "progressBlob": "55ffd7deec00c1e4f28f0008bd9c1fcab8e10572"
+    "queueBlob": "5ea8a7963624f6ca4079552ceaa373974a480f41",
+    "progressBlob": "4b9016f08ab3efe79f19bb657680641baf8985f4"
   }
 }

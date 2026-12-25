@@ -342,3 +342,5 @@ PR #115, #112, #106, #105, #102, #93: head уже входит в историю
 - 25.12: dot/hero-loadout-1796, base main 23dba9cc7c24e62fa68afba0d4cc082ee2c835f2; actual shop inventory and evolution availability hint, 14 unit and browser scenarios verified locally; CI gate. No asset uploads.
 
 - #204 first head 3da80aa877416f7131fb7481eaecfa6a41ea08c2 CI 51760216927 5/6: shop Shift+Tab regression reproduced and corrected with accessible DOM focus order; retained original layout and added keyboard summary test. Repeat CI required.
+
+- #204 exact head 7b33cad00c4907be0607b138dc03665f53d45267, CI 51766381299 6/6, merge 1a728f6e92ecc4e4c4805a3993fbb08e209a6939; live index and localization verified.
