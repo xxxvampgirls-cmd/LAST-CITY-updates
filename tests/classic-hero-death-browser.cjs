@@ -22,7 +22,7 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
    hit(attacker,h,h.hp+150);renderClock=time;draw();window.auditHero=h;window.auditStart=began;
    return {dead:h.hp===0,fall:h.fallEnd-began,resp:h.resp-began,id};
   },id);
-  assert.ok(initial.dead,JSON.stringify(initial));assert.ok(Math.abs(initial.fall-1.5)<1e-6&&Math.abs(initial.resp-7)<1e-6);
+  assert.ok(initial.dead,JSON.stringify(initial));assert.ok(Math.abs(initial.fall-1.5)<1e-6&&Math.abs(initial.resp-5)<1e-6);
   for(const age of [.18,.55,.9,1.3]){
    const r=await page.evaluate(({id,age})=>{time=auditStart+age;renderClock=time;draw();return modernRenderer.info().deathAudit.find(h=>h.id===id)}, {id,age});
    assert.ok(r,JSON.stringify({id,age,r}));assert.ok(Number.isFinite(r.fullGap)&&r.probes>0&&r.probes<=1000);
@@ -54,6 +54,6 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  console.log(name+' death',JSON.stringify(corpse));assert.ok(corpse.dead&&Math.abs(corpse.delay-24)<1e-6&&corpse.hidden&&corpse.respawn,name+' life cycle changed');
  assert.ok(corpse.frames.filter(f=>f.enabled).every(f=>Number.isFinite(f.min)&&f.min>=-.65),name+' penetrates terrain: '+JSON.stringify(corpse.frames));
  }
- assert.deepEqual(errors,[]);console.log('PASS all ten hero corpses grounded including Final04 MAYK, fade and original 7-second respawn.');
+ assert.deepEqual(errors,[]);console.log('PASS all ten hero corpses grounded including Final04 MAYK, fade and early-match 5-second respawn.');
 }finally{await browser.close();await new Promise(r=>server.close(r))}})().catch(e=>{console.error(e);server.close();process.exitCode=1});
 
