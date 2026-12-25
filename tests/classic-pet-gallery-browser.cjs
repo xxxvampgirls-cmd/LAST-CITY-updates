@@ -22,7 +22,7 @@ const server=http.createServer((req,res)=>{
    const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch}),errors=[],requests=[],foxDownloads=[];
    page.on('response',r=>{if(r.url().endsWith('/Cute-Pets-Wildlife-FREE-Sample-CC0.zip'))foxDownloads.push([r.status(),r.headers()['content-length']])});
    page.on('pageerror',e=>errors.push(e.message));
-   page.on('request',r=>{if(/\/companions\/\w+\.glb$/.test(r.url()))requests.push(r.url().split('/').at(-1))});
+   page.on('request',r=>{const pathname=new URL(r.url()).pathname;if(/\/companions\/\w+\.glb$/.test(pathname))requests.push(pathname.split('/').at(-1))});
    if(vendor)await page.route('https://**/*',r=>{
     const f=path.join(vendor,new URL(r.request().url()).pathname.split('/').pop());
     return fs.existsSync(f)?r.fulfill({path:f,contentType:'text/javascript'}):r.abort();
