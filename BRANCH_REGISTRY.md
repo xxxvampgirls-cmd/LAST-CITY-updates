@@ -330,3 +330,5 @@ PR #115, #112, #106, #105, #102, #93: head уже входит в историю
 - 24.12: #201 head d88456d663a49e26600d9e3ede719b37c850ceac, CI 51669356388 6/6; merge 94ca6b611b03829c90acbf464db59bc9f46545dd, Cloudflare Classic 179.3 HTML and all three GLB verified.
 
 - 24.12: planned dot/night-hunt-squirrel-1794, base main c6381e6839d6ec9e6bd3f12eeca4071ac9b85f0c; local tested only; visual/CI gate.
+
+- 25.12: PR #202 head 3282b8c674e6eb4645cf7e8880f70514dd769434, CI 51732261918 6/6, merge 9e68f58096af9d9fc36f786989166d2aa3cf975d; Cloudflare 179.4 HTML/Орешек GLB сверены. 179.5 отдельная локальная доводка, не публиковать без приёмки/CI.

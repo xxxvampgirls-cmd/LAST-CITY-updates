@@ -421,7 +421,8 @@
       "joints": 38,
       "animations": 35,
       "license": "Original LAST CITY artwork, own corrected squirrel locomotion; source attribution unchanged",
-      "status": "local_verified_pending_visual_and_ci"
+      "status": "published_verified_classic_1794",
+      "release_commit": "9e68f58096af9d9fc36f786989166d2aa3cf975d"
     }
   ]
 }
