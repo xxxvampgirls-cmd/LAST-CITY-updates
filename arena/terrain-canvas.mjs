@@ -1,3 +1,4 @@
+import {paintIceSurface} from './ice-surface.mjs?v=1';
 import {paintNeoCrossing} from './classic-neo-tokyo.mjs?v=5';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function rng(seed){let n=seed>>>0;return()=>((n=Math.imul(1664525,n)+1013904223>>>0)/4294967296)}
@@ -8,6 +9,7 @@ function distPath(p,ps){let n=Infinity;for(let i=1;i<ps.length;i++)n=Math.min(n,
 function rgba(hex,alpha){let n=parseInt(hex.slice(1),16);return 'rgba('+[(n>>16)&255,(n>>8)&255,n&255,alpha].join(',')+')'}
 export function terrainCanvas(w,neo='off'){
  const c=document.createElement('canvas');c.lcWater=[];c.width=c.height=w.size>2600?3072:2048;let g=c.getContext('2d'),S=w.size,k=c.width/S,r=rng(8261+w.index);
+ if(w.ice)return paintIceSurface(w,c);
  g.scale(k,k);g.lineJoin='round';g.lineCap='round';g.fillStyle=['#72905e','#596d75','#535e62','#a7bec7','#637e6c'][w.index]||'#789a6b';g.fillRect(0,0,S,S);
  let palette=[['#b6bc79','#577b4e','#91ab69','#d0c78e'],['#7995a1','#40545e','#697d86','#8c9997'],['#68777b','#454e53','#7f8584','#74695b'],['#e3f0ee','#a1c2cb','#b2d0da','#8ea9bb'],['#a1ae7c','#4d7161','#7a8b73','#909e89']][w.index];
  for(let i=0;i<Math.round(S*S/2600);i++){let x=r()*S,y=r()*S,rr=20+r()*85;g.globalAlpha=.20+r()*.22;let grd=g.createRadialGradient(x,y,0,x,y,rr);let col=palette[i%palette.length];grd.addColorStop(0,rgba(col,1));grd.addColorStop(1,rgba(col,0));g.fillStyle=grd;g.fillRect(x-rr,y-rr,rr*2,rr*2)}

@@ -223,12 +223,13 @@
       const u=i/64, d=Math.sin(4*Math.PI*u)*Math.min(52,S*.026)+Math.sin(10*Math.PI*u)*8;
       return {x:u*S+d,y:u*S-d};
     });
-    routeLine(bg,river,'#277191',74/S);
+    if(typeof iceHighlands==='undefined'||!iceHighlands)routeLine(bg,river,'#277191',74/S);
     for (const path of paths) {
       routeLine(bg,path,'#252f2a',.046);
       routeLine(bg,path,'#9e926f',.035);
       routeLine(bg,path,'#cfb994',.014);
     }
+    if(typeof iceHighlands!=='undefined'&&iceHighlands)iceHighlands.paintMap(bg,true);
     lastPaths=paths;
   }
   function paintMap() {

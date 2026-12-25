@@ -208,7 +208,7 @@ WASD / ↑↓←→ · ЛКМ: идти · SPACE: атака · C: камера 
 Расширенная арена: просторные фланги и отдельные площадки штабов.	Expanded arena: wide flanks and separate headquarters plazas.
 Городские кварталы: прямые улицы, угловые обходы и быстрые засады.	City districts: straight streets, angular bypasses and quick ambushes.
 Промышленный комплекс: ломаные дороги, боковые коридоры и лагеря в отдельных секторах.	Industrial complex: angular roads, side corridors and dedicated camp sectors.
-Северная крепость: длинные фланги и петляющие заснеженные переходы.	Northern fortress: long flanks and winding snowy crossings.
+Горная крепость: снежные тропы, подвесные мосты и скользкий лёд.	Mountain fortress: snowy trails, suspension bridges and slippery ice.
 Древний город: извилистые дороги, развилки и развитая сеть лесных лагерей.	Ancient city: winding roads, junctions and a dense jungle camp network.
 Городская сеть проходов: больше стен и обходных путей, короткие засады.	City passage network: more walls, detours and short ambush routes.
 Промышленный комплекс: извилистые линии, дополнительные лагеря и фланги.	Industrial complex: winding lanes, extra camps and flanks.
