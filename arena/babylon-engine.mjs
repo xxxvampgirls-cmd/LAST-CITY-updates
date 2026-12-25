@@ -44,7 +44,7 @@ import {makeRoninPrototype} from './ronin-prototype.mjs?v=101';
 import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=fox-shelter1';
 import {makeHeroRig} from './hero-rig.mjs?v=living1';
 import {terrainCanvas} from './terrain-canvas.mjs?v=neo4';
-import {preparedTerrain} from './asset-cache.mjs?v=neo4';
+import {preparedTerrain} from './asset-cache.mjs?v=layout1797';
 import {createWorldArt} from './world-art.mjs?v=neo4';
 // The simulation retains its existing world coordinates. Babylon is the actual renderer;
 // the old environment kit supplies CPU-side mesh and instance data during migration.

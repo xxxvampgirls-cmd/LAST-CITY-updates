@@ -38,4 +38,12 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  });
  for(const m of parity){assert.equal(m.stock,5);assert.ok(m.assigned>=1,JSON.stringify(m));for(const key of ['ready','recall','tactics','petUntouched','owned','special','chose','order','start','held','cancelled','again','finish'])assert.ok(m[key],key+' '+JSON.stringify(m));}
  console.log('PASS four map tactical parity, real recall cancellation/completion and shop specialization',JSON.stringify(parity));
+ const terrain=await page.evaluate(async()=>{
+   const {preparedTerrain}=await import('./asset-cache.mjs?v=layout1797');
+   reset(2);const make=()=>({index:idx,size:S,paths:paths.map(p=>p.map(q=>({x:q.x,y:q.y}))),cross,rocks,bush,bases,camps,bosses});
+   const a=make(),b=make();b.paths[0][2].x+=110;b.paths[0][2].y+=45;
+   const first=await preparedTerrain(a),same=await preparedTerrain(make()),changed=await preparedTerrain(b),sameChanged=await preparedTerrain(b);
+   return {first:first.source,same:same.source,changed:changed.source,sameChanged:sameChanged.source,sameCanvas:first.canvas===same.canvas,newCanvas:changed.canvas!==first.canvas,width:changed.canvas.width};
+ });assert.ok(terrain.sameCanvas);assert.ok(terrain.newCanvas,'new lane geometry must not reuse same-size stale terrain');assert.equal(terrain.same,'RAM');assert.equal(terrain.sameChanged,'RAM');console.log('PASS terrain cache invalidates same-size layout changes',terrain);
+
  }finally{await browser.close();await new Promise(r=>server.close(r))}})().catch(e=>{console.error(e);server.close();process.exitCode=1});
