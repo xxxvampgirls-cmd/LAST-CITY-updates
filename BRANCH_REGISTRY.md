@@ -344,3 +344,5 @@ PR #115, #112, #106, #105, #102, #93: head уже входит в историю
 - #204 first head 3da80aa877416f7131fb7481eaecfa6a41ea08c2 CI 51760216927 5/6: shop Shift+Tab regression reproduced and corrected with accessible DOM focus order; retained original layout and added keyboard summary test. Repeat CI required.
 
 - #204 exact head 7b33cad00c4907be0607b138dc03665f53d45267, CI 51766381299 6/6, merge 1a728f6e92ecc4e4c4805a3993fbb08e209a6939; live index and localization verified.
+
+- 25.12: dot/four-arenas-strategy-1797, base 5e2c2476ad3b9d6c90077a3f18c7fee4e94400f4. Existing four maps share 3000×3000, authored strategic geometry, shared non-pet tactics and Recall. Local four natural matches and real WebGL tests verified. CI and visual acceptance before release.

@@ -53,6 +53,7 @@ on:
       - 'tests/classic-fan-hud-3d-browser.cjs'
       - 'tests/classic-companion-contact-browser.cjs'
       - 'tests/classic-hero-strategy*.cjs'
+      - 'tests/classic-map-strategy-browser.cjs'
       - 'tests/classic-hero-evolution*.cjs'
       - 'tests/classic-hero-signature.test.cjs'
       - 'tests/classic-ninja-*-browser.cjs'
@@ -95,6 +96,7 @@ jobs:
       - run: node --test tests/classic-lobby-maprail.cjs
       - run: node --test tests/classic-experiment-defaults.cjs
       - run: node tests/classic-lobby-maprail-browser.cjs
+      - run: node tests/classic-map-strategy-browser.cjs
       - run: node --test tests/classic-recorded-contacts.cjs
       - run: node tests/classic-recorded-contact-browser.cjs
       - run: node --test tests/classic-frontline-audio.cjs
