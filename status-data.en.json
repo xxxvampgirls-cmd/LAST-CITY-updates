@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-25T16:02:32.963141+00:00",
+  "updatedAt": "2026-12-25T16:36:24.764669+00:00",
   "release": {
     "version": "179.9",
     "label": "Ice Citadel · summit above clouds",
@@ -8,8 +8,8 @@
   },
   "current": {
     "title": "Neo-Tokyo",
-    "stage": "Neo-Tokyo reference district: materials, architecture, lighting and WORLD VISUAL QA",
-    "progress": "Ice Citadel is live; Neo-Tokyo is in a separate test build."
+    "stage": "Neo-Tokyo reference district: shared materials and WORLD VISUAL QA; then one Ice Citadel area",
+    "progress": "179.9 is live. Neo-Tokyo is in a separate test build; the winter reference comes next without geometry changes."
   },
   "estimate": null,
   "tasks": [
@@ -332,7 +332,7 @@
       "title": "WORLD MAP OVERHAUL — four remaining arenas",
       "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
       "state": "active",
-      "progress": "179.9 is live; next Neo-Tokyo, then Chimera and Last City.",
+      "progress": "Winter 179.9 is live; Neo reference, then one Ice visual reference, remaining areas and maps after acceptance.",
       "line": 162
     },
     {
@@ -470,6 +470,7 @@
     "Classic 178.8 (#195): Buran with a closed mouth and animated eyes and brows, default for all ten Sakura Garden heroes without a saved choice. Other pets remain available."
   ],
   "tests": [
+    "Neo-Tokyo: real Ultra 1280×720, 3 PBR materials, all 12 texture bindings ready, 10 heroes, 5/5 structural checks; visual acceptance pending.",
     "179.9: exact CI 6/6, 14 Cloudflare files match; 14/14 local tests, 3D day/night overview and 4 comparative 5×5 matches.",
     "179.8: exact CI 6/6, 10 Cloudflare files match; 102 routes, real 3D and full 5×5 match.",
     "Follow-up candidate: both fortresses in 3D by day and night, 8 grotto entrances, fading tracks, safe gusts and 4 comparative 5×5 matches; local.",
@@ -483,18 +484,17 @@
     "Hohotala: CI 6/6, 19 unit tests, 3D, full 5×5 match; Cloudflare files matched.",
     "Volchok v4: 12,954 poses at 120 Hz, 70 primary combinations without flags, 20 regional warnings; GLB library 3/3 and real Blender imports.",
     "Volchok v3: 70 clip/LOD combinations, 12,954 poses, primary flags 5→0, regional warnings 55→24; visual review and Babylon test pending.",
-    "Anatomy Lab #199: 70 clip/LOD checks found 4 compression flags in run and wake. Browser runtime not verified.",
-    "Local Hohotala: 15/15 unit, real 3D owner and bot, duel isolation, 5v5 15:12.7 (58.9s wall time)."
+    "Anatomy Lab #199: 70 clip/LOD checks found 4 compression flags in run and wake. Browser runtime not verified."
   ],
   "blockers": [
-    "Neo-Tokyo: previous version rated 3/10; reference district refinement, visual acceptance and CI required.",
+    "Neo-Tokyo: reference visual acceptance first; then winter BEFORE/AFTER at 68%, 78% and 100%.",
     "Remaining pet work deferred to the end of the queue at the owner’s request.",
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
     "Physical Android/RTX FPS and APK are unverified.",
     "Online multiplayer remains a concept only."
   ],
   "sources": {
-    "queueBlob": "20fbb7bb82c9015395555f530ff9a3df72754bfe",
-    "progressBlob": "831da7e9b9d67ce3fb3bba41b1b6df76112a0d9a"
+    "queueBlob": "6ed9bbc87767911727617812b74ac907d72a7b53",
+    "progressBlob": "8b469d6fffe8f032ba03ca12740dc6cf5a94157a"
   }
 }

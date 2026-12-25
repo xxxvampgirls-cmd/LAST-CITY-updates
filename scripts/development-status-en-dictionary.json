@@ -406,5 +406,10 @@
   "179.9: точный CI 6/6, 14 файлов Cloudflare совпали; локально 14/14 тестов, обзор 3D день/ночь и 4 сравнительных 5×5.": "179.9: exact CI 6/6, 14 Cloudflare files match; 14/14 local tests, 3D day/night overview and 4 comparative 5×5 matches.",
   "Нео-Токио: после художественной доводки требуется визуальная приёмка и CI.": "Neo-Tokyo: visual acceptance and CI after art refinement.",
   "Эталонный квартал Нео-Токио: материалы, архитектура, свет и WORLD VISUAL QA": "Neo-Tokyo reference district: materials, architecture, lighting and WORLD VISUAL QA",
-  "Нео-Токио: предыдущая версия 3/10; требуется улучшение эталона, визуальная приёмка и CI.": "Neo-Tokyo: previous version rated 3/10; reference district refinement, visual acceptance and CI required."
+  "Нео-Токио: предыдущая версия 3/10; требуется улучшение эталона, визуальная приёмка и CI.": "Neo-Tokyo: previous version rated 3/10; reference district refinement, visual acceptance and CI required.",
+  "Эталон Нео-Токио: общие материалы и WORLD VISUAL QA; затем один участок Ледяной цитадели": "Neo-Tokyo reference district: shared materials and WORLD VISUAL QA; then one Ice Citadel area",
+  "179.9 опубликована. Нео-Токио в отдельной тестовой сборке; зимний эталон следующий без изменения геометрии.": "179.9 is live. Neo-Tokyo is in a separate test build; the winter reference comes next without geometry changes.",
+  "Нео-Токио: сначала художественная приёмка эталона; затем зимний BEFORE/AFTER при 68%, 78% и 100%.": "Neo-Tokyo: reference visual acceptance first; then winter BEFORE/AFTER at 68%, 78% and 100%.",
+  "Зимняя 179.9 опубликована; эталон Neo, затем один визуальный эталон Ice, после приёмки остальные зоны и карты.": "Winter 179.9 is live; Neo reference, then one Ice visual reference, remaining areas and maps after acceptance.",
+  "Нео-Токио: реальный Ultra 1280×720, 3 PBR-материала, все 12 текстурных привязок готовы, 10 героев, 5/5 структурных проверок; художественная приёмка ещё не пройдена.": "Neo-Tokyo: real Ultra 1280×720, 3 PBR materials, all 12 texture bindings ready, 10 heroes, 5/5 structural checks; visual acceptance pending."
 }
