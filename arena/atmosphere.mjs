@@ -10,7 +10,7 @@ export function createAtmosphere(B,scene,mobile,fast){
  const petals=batch('sakura drift',B.MeshBuilder.CreatePlane('sakura flakes',{size:1},scene),'#ffc0d9',mobile?18:42,.83);
  // One shared soft smoke texture and one bounded, depth-tested billboard batch.
  // Texture creation is deterministic, once per renderer; all motion follows actual simulation life.
- let dust=null,dustTexture=null,dustColors=null,mist=null,mistTexture=null,towerDustCount=0,mistCount=0;
+ let dust=null,dustTexture=null,dustColors=null,mist=null,mistTexture=null,snow=null,towerDustCount=0,mistCount=0;
  function makeDust(){if(dust)return dust;dust=batch('tower stone dust',B.MeshBuilder.CreatePlane('tower dust sprites',{size:1},scene),'#b59d80',mobile?32:64,.86);
  dustTexture=new B.DynamicTexture('tower-dust-alpha',128,scene,false);
  const dc=dustTexture.getContext();dc.clearRect(0,0,128,128);
@@ -119,6 +119,12 @@ export function createAtmosphere(B,scene,mobile,fast){
    }
   }
  }
+ // A restrained alpine drift (one instanced plane mesh; no costly screen overlay or lights).
+ if(w.ice&&!fast&&v.fxBudget!=='Low'&&v.cw/v.scale<1450){if(!snow)snow=batch('alpine flakes',B.MeshBuilder.CreatePlane('alpine flakes',{size:1},scene),'#e4f0f4',mobile?18:36,.60);const radius=Math.min(430,v.cw/v.scale*.54+70),pitch=-Math.atan2(v.sin||.65,v.cos||.76),yaw=Math.atan2(-(v.sa||0),v.ca??1);for(let j=0;j<snow.max;j++){let a=j*2.39996,d=radius*Math.sqrt((j+.5)/snow.max),p=((t*.21+j*.137)%1+1)%1,x=cam.x+Math.cos(a)*d+p*26,z=cam.y+Math.sin(a)*d+p*12,y=height(x,z)+20+(1-p)*85,sz=.65+(j%4)*.20;put(snow,x,y,z,sz,sz,1,pitch,yaw,a+p)}}
+ // Snow crystals trail the skidding foot on actual marked ice, using the shared cheap batch.
+ if(w.ice&&v.iceSkids?.length&&v.cw/v.scale<1250){let n=0;for(const h of v.iceSkids){if(n>=(mobile?4:7)||Math.hypot(h.x-cam.x,h.y-cam.y)>400)continue;n++;for(let j=0;j<3&&blue.n<blue.max-24;j++){const u=((t*4.2+j*.31+h.id*.17)%1),d=4+u*15,dx=-Math.cos(h.heading)*d+Math.sin(h.heading)*(j-1)*3,dy=-Math.sin(h.heading)*d-Math.cos(h.heading)*(j-1)*3;put(blue,h.x+dx,height(h.x+dx,h.y+dy)+1.3+u*4,h.y+dy,.55+u*.5,.65,.55)}}}
+ // Small intermittent glints only on real frozen surfaces; preserve the combat pool.
+ if(w.ice&&!fast&&v.fxBudget!=='Low'&&v.cw/v.scale<1250){for(const p of w.ice.icePatches){if(blue.n>=blue.max-24||Math.hypot(p.x-cam.x,p.y-cam.y)>400)continue;let u=(t*.55+p.id*.27)%1;if(u>.17)continue;const x=p.x+Math.cos(p.angle)*p.rx*.24,z=p.y+Math.sin(p.angle)*p.rx*.24;put(blue,x,height(x,z)+.9,z,.65,.65,.65)}}
  for(let b of groups){b.mesh.setEnabled(b.n>0);b.mesh.thinInstanceCount=b.n;if(b.n)b.mesh.thinInstanceBufferUpdated('matrix')}}
  return {update,dustCount:()=>towerDustCount,mistCount:()=>mistCount,count:()=>groups.reduce((n,b)=>n+b.n,0),async prepare(sakura=false){if(sakura){makeDust();if(!fast)makeMist()}else {releaseDust();releaseMist()}for(let b of groups){b.mesh.setEnabled(true);b.mesh.thinInstanceCount=1;await b.mat.forceCompilationAsync(b.mesh,{useInstances:true});if(b===sparks||b===blue||b===red||b===debris||b===petals||b===dust)b.mat.freeze();b.mesh.thinInstanceCount=0;b.mesh.setEnabled(false)}},dispose(){releaseDust();releaseMist();for(let b of groups){b.mesh.dispose();b.mat.dispose()}}}
 }
