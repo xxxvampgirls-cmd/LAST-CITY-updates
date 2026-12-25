@@ -1,4 +1,4 @@
-import {paintIceSurface} from './ice-surface.mjs?v=1';
+import {paintIceSurface} from './ice-surface.mjs?v=summit3';
 import {paintNeoCrossing} from './classic-neo-tokyo.mjs?v=5';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function rng(seed){let n=seed>>>0;return()=>((n=Math.imul(1664525,n)+1013904223>>>0)/4294967296)}

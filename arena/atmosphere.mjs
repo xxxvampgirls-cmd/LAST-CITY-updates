@@ -10,7 +10,7 @@ export function createAtmosphere(B,scene,mobile,fast){
  const petals=batch('sakura drift',B.MeshBuilder.CreatePlane('sakura flakes',{size:1},scene),'#ffc0d9',mobile?18:42,.83);
  // One shared soft smoke texture and one bounded, depth-tested billboard batch.
  // Texture creation is deterministic, once per renderer; all motion follows actual simulation life.
- let dust=null,dustTexture=null,dustColors=null,mist=null,mistTexture=null,snow=null,towerDustCount=0,mistCount=0;
+ let dust=null,dustTexture=null,dustColors=null,mist=null,mistTexture=null,snow=null,wind=null,windMist=null,windTexture=null,towerDustCount=0,mistCount=0;
  function makeDust(){if(dust)return dust;dust=batch('tower stone dust',B.MeshBuilder.CreatePlane('tower dust sprites',{size:1},scene),'#b59d80',mobile?32:64,.86);
  dustTexture=new B.DynamicTexture('tower-dust-alpha',128,scene,false);
  const dc=dustTexture.getContext();dc.clearRect(0,0,128,128);
@@ -42,6 +42,7 @@ export function createAtmosphere(B,scene,mobile,fast){
  function put(b,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0){if(b.n>=b.max)return;sc.set(sx,sy,sz);pos.set(x,y,z);B.Quaternion.RotationYawPitchRollToRef(ry,rx,rz,rot);B.Matrix.ComposeToRef(sc,rot,pos,matrix);matrix.copyToArray(b.data,b.n++*16)}
  const battle=combat(B,scene,batch,put,sparks,debris,mobile);
  const money=treasury(B,scene,batch,put,mobile);
+ function makeWindMist(){if(windMist)return windMist;windMist=batch('night blizzard ribbons',B.MeshBuilder.CreatePlane('wind ribbons',{size:1},scene),'#dceef6',mobile?28:44,.75);windTexture=new B.DynamicTexture('wind-ribbon-alpha',{width:128,height:48},scene,false);const c=windTexture.getContext();c.clearRect(0,0,128,48);for(let i=0;i<5;i++){const x=20+i*22,y=24+Math.sin(i*1.8)*6;c.save();c.translate(x,y);c.scale(1,.37);const g=c.createRadialGradient(0,0,0,0,0,27);g.addColorStop(0,'rgba(230,247,255,.55)');g.addColorStop(.45,'rgba(212,237,248,.26)');g.addColorStop(1,'rgba(212,237,248,0)');c.fillStyle=g;c.fillRect(-27,-27,54,54);c.restore()}windTexture.hasAlpha=true;windTexture.update(false);windMist.mat.diffuseTexture=windTexture;windMist.mat.emissiveTexture=windTexture;windMist.mat.emissiveColor=B.Color3.White();windMist.mat.useAlphaFromDiffuseTexture=true;return windMist;}
  function update(v,w,height,sky=null){towerDustCount=0;mistCount=0;if(w.index!==0){releaseDust();releaseMist()}else {if(v.towerDust?.length&&!dust)makeDust();if((sky?.mist>.05||v.nightLairs?.length&&v.time%480>=330&&v.time%480<466)&&!mist&&!fast)makeMist()}for(let b of groups)b.n=0;let t=v.time||0,cam=v.cam;
  money(v,height);battle(v,height);
  if(dust&&w.index===0&&v.cw/v.scale<1550){
@@ -119,6 +120,10 @@ export function createAtmosphere(B,scene,mobile,fast){
    }
   }
  }
+ // Broad soft ribbons reveal the actual moving funnel rather than only isolated snow dots.
+
+ // Local tornado funnels: transparent flakes circle the real warning zone, one bounded batch.
+ if(w.ice&&v.iceWind?.vortices?.length){if(!wind)wind=batch('night blizzard',B.MeshBuilder.CreatePlane('wind flakes',{size:1},scene),'#e2f1f7',mobile?56:96,.68);const pitch=-Math.atan2(v.sin||.65,v.cos||.76),yaw=Math.atan2(-(v.sa||0),v.ca??1);for(const p of v.iceWind.vortices){if(Math.hypot(p.x-cam.x,p.y-cam.y)>Math.min(620,v.cw/v.scale*.7+120))continue;if(v.fxBudget!=='Low'){const b=makeWindMist(),m=mobile?6:10;for(let j=0;j<m;j++){const u=(j/m+t*.36)%1,a=j*2.39996+t*2.8,r=p.r*(.15+.44*u),sz=(p.active?68:36)*(.72+.38*u);put(b,p.x+Math.cos(a)*r,height(p.x,p.y)+8+u*(p.active?105:50),p.y+Math.sin(a)*r,sz,sz*.44,1,pitch,yaw,Math.sin(a)*.32)}}let n=mobile?(p.active?14:7):(p.active?24:11);if(v.fxBudget==='Low')n=6;for(let j=0;j<n&&wind.n<wind.max;j++){const u=(j/n+t*.52)%1,a=j*2.39996+t*(p.active?3.5:1.8),r=p.r*(.16+.44*u),x=p.x+Math.cos(a)*r,z=p.y+Math.sin(a)*r,y=height(p.x,p.y)+6+u*(p.active?86:42),sz=(p.active?4.2:2.4)*(1-u*.45);put(wind,x,y,z,sz,sz*.6,1,pitch,yaw,a)}}}
  // A restrained alpine drift (one instanced plane mesh; no costly screen overlay or lights).
  if(w.ice&&!fast&&v.fxBudget!=='Low'&&v.cw/v.scale<1450){if(!snow)snow=batch('alpine flakes',B.MeshBuilder.CreatePlane('alpine flakes',{size:1},scene),'#e4f0f4',mobile?18:36,.60);const radius=Math.min(430,v.cw/v.scale*.54+70),pitch=-Math.atan2(v.sin||.65,v.cos||.76),yaw=Math.atan2(-(v.sa||0),v.ca??1);for(let j=0;j<snow.max;j++){let a=j*2.39996,d=radius*Math.sqrt((j+.5)/snow.max),p=((t*.21+j*.137)%1+1)%1,x=cam.x+Math.cos(a)*d+p*26,z=cam.y+Math.sin(a)*d+p*12,y=height(x,z)+20+(1-p)*85,sz=.65+(j%4)*.20;put(snow,x,y,z,sz,sz,1,pitch,yaw,a+p)}}
  // Snow crystals trail the skidding foot on actual marked ice, using the shared cheap batch.
@@ -126,5 +131,5 @@ export function createAtmosphere(B,scene,mobile,fast){
  // Small intermittent glints only on real frozen surfaces; preserve the combat pool.
  if(w.ice&&!fast&&v.fxBudget!=='Low'&&v.cw/v.scale<1250){for(const p of w.ice.icePatches){if(blue.n>=blue.max-24||Math.hypot(p.x-cam.x,p.y-cam.y)>400)continue;let u=(t*.55+p.id*.27)%1;if(u>.17)continue;const x=p.x+Math.cos(p.angle)*p.rx*.24,z=p.y+Math.sin(p.angle)*p.rx*.24;put(blue,x,height(x,z)+.9,z,.65,.65,.65)}}
  for(let b of groups){b.mesh.setEnabled(b.n>0);b.mesh.thinInstanceCount=b.n;if(b.n)b.mesh.thinInstanceBufferUpdated('matrix')}}
- return {update,dustCount:()=>towerDustCount,mistCount:()=>mistCount,count:()=>groups.reduce((n,b)=>n+b.n,0),async prepare(sakura=false){if(sakura){makeDust();if(!fast)makeMist()}else {releaseDust();releaseMist()}for(let b of groups){b.mesh.setEnabled(true);b.mesh.thinInstanceCount=1;await b.mat.forceCompilationAsync(b.mesh,{useInstances:true});if(b===sparks||b===blue||b===red||b===debris||b===petals||b===dust)b.mat.freeze();b.mesh.thinInstanceCount=0;b.mesh.setEnabled(false)}},dispose(){releaseDust();releaseMist();for(let b of groups){b.mesh.dispose();b.mat.dispose()}}}
+ return {update,dustCount:()=>towerDustCount,mistCount:()=>mistCount,count:()=>groups.reduce((n,b)=>n+b.n,0),async prepare(sakura=false){if(sakura){makeDust();if(!fast)makeMist()}else {releaseDust();releaseMist()}for(let b of groups){b.mesh.setEnabled(true);b.mesh.thinInstanceCount=1;await b.mat.forceCompilationAsync(b.mesh,{useInstances:true});if(b===sparks||b===blue||b===red||b===debris||b===petals||b===dust)b.mat.freeze();b.mesh.thinInstanceCount=0;b.mesh.setEnabled(false)}},dispose(){releaseDust();releaseMist();windTexture?.dispose();for(let b of groups){b.mesh.dispose();b.mat.dispose()}}}
 }
