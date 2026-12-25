@@ -7,8 +7,11 @@ const root=path.resolve(__dirname,'../arena');
  await p.route('**/*',r=>{const u=new URL(r.request().url()),n=u.pathname==='/'?'index.html':u.pathname.slice(1),f=path.join(root,n);if(u.hostname==='last-city-classic.pages.dev'&&f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f,contentType:n.endsWith('.html')?'text/html; charset=utf-8':n.endsWith('.js')||n.endsWith('.mjs')?'text/javascript':n.endsWith('.css')?'text/css':'application/octet-stream'});return r.fulfill({status:404,body:''})});
  await p.goto('https://last-city-classic.pages.dev/?gpu=0',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>!!window.LAST_CITY_TEST);
  await p.evaluate(id=>{want3D=false;selected=id;mapPick=0;begin('classic',1,false,true);while(kickoffActive())update(1/60);time=100;player.lv=4;player.xp=210;returnCamera();paused=false;rotateBlocked=false;draw()},id);
+ assert.equal(await p.locator('#quickShop').getAttribute('data-evolution-ready'),null);
  await p.locator('#quickShop').tap();const tab=p.locator('[data-action=evolutionTab]');assert.equal(await tab.isVisible(),false);
- await p.evaluate(()=>{player.lv=5;player.xp=280;syncShop()});assert.equal(await tab.isVisible(),true);
+ await p.evaluate(()=>{player.lv=5;player.xp=280;nextHudUpdate=0;draw();syncShop()});assert.equal(await tab.isVisible(),true);
+ assert.equal(await p.locator('#quickShop').getAttribute('data-evolution-ready'),'true');assert.equal(await tab.getAttribute('data-evolution-ready'),'true');
+ assert.match(await p.locator('#heroEvolutionHint').textContent(),lang==='ru'?/усиление ульты/i:/ultimate specialization/i);
  await tab.tap();await p.waitForFunction(()=>document.querySelectorAll('[data-evolution]').length===4);
  assert.equal(await p.locator('#classicShopTitle').innerText(),lang==='en'?'Ultimate':'Ульта');
  if(w===844)await p.addStyleTag({content:'#shop .lc-evolution-choice .lc-evolution-preview{font-size:13px!important;letter-spacing:.35px}'}); // wider platform/accessibility font regression
@@ -20,7 +23,7 @@ const root=path.resolve(__dirname,'../arena');
  const start=await p.evaluate(()=>({gold:player.gold,hp:player.hp,max:player.max,ult:player.ult,inventory:inventory.length,extraAtk,extraHp}));
  await p.locator('[data-evolution="'+choice+'"]').tap();const chosen=await p.evaluate(()=>({gold:player.gold,hp:player.hp,max:player.max,ult:player.ult,inventory:inventory.length,extraAtk,extraHp,pick:player.heroEvolution,factor:heroEvolutionFactor(player)}));
  assert.equal(chosen.pick,choice);assert.equal(chosen.factor,(choice==='signature'?(id===1?1.18:.82):({normal:1,frequent:.9,burst:1.12})[choice]));delete chosen.pick;delete chosen.factor;assert.deepEqual(chosen,start);
- assert.equal(await p.locator('[data-evolution]:disabled').count(),4);
+ assert.equal(await p.locator('[data-evolution]:disabled').count(),4);assert.equal(await p.locator('#quickShop').getAttribute('data-evolution-ready'),null);assert.equal(await tab.getAttribute('data-evolution-ready'),null);
  await tab.tap();assert.equal(await p.locator('[data-buy]').count(),3);
  await p.locator('[data-action=closeShop]').tap();
  const cast=await p.evaluate(choice=>{let foe=heroes.find(x=>x.team!==side),ally=heroes.find(x=>x.team===side&&x!==player);let a=nearestFree(along(paths[1],.44),heroRadius(player));Object.assign(player,a,{angle:0,ult:0,shield:0});Object.assign(foe,{x:a.x+35,y:a.y,hp:foe.max,shield:0});Object.assign(ally,{x:a.x+30,y:a.y,shield:0});let preview=heroEvolutionPreview(player,choice);pendingHits.length=0;let now=time,hp=foe.hp;const cast=heroUltimate(player,[foe]);let queued=pendingHits[0];if(queued){time=queued.at+.001;resolveHits()}return {cast,queued:queued?.amount,damage:hp-foe.hp,cd:player.ult-now,preview,shield:player.shield?player.shield-now:0,ally:ally.shield?ally.shield-now:0}},choice);
@@ -29,4 +32,5 @@ const root=path.resolve(__dirname,'../arena');
  }
  console.log('PASS evolution mobile RU/EN, actual hits, cooldown, shield, death/restart');
  }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+
 

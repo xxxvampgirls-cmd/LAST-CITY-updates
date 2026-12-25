@@ -338,3 +338,5 @@ PR #115, #112, #106, #105, #102, #93: head уже входит в историю
 - 25.12: #203 exact head `cfe7f05553445471614d172a1def7c8ea2fd0eb8`, CI 51751832590 6/6 success, merge `46cb8af4fd5c5f8ccdc86c29c30ae4d22c46142f`. Trigger Cloudflare publication of the approved 179.5 tree; live verification pending. Render untouched.
 
 - 25.12: Cloudflare Classic 179.5 verified exact HTML and GLB. Main release confirmed.
+
+- 25.12: dot/hero-loadout-1796, base main 23dba9cc7c24e62fa68afba0d4cc082ee2c835f2; actual shop inventory and evolution availability hint, 14 unit and browser scenarios verified locally; CI gate. No asset uploads.
