@@ -336,3 +336,5 @@ PR #115, #112, #106, #105, #102, #93: head уже входит в историю
 - 25.12: planned dot/oreshek-anatomy-1795, base main bf3bf648fb14115696b67e96b418585da6e1cf90, exact GLB SHA256 1627d96c60ec4bf57725f31ddb7eca5ce592483ca794f844b0e399e2f641991d; local target QA pass; visual accepted, CI/publish pending.
 
 - 25.12: #203 exact head `cfe7f05553445471614d172a1def7c8ea2fd0eb8`, CI 51751832590 6/6 success, merge `46cb8af4fd5c5f8ccdc86c29c30ae4d22c46142f`. Trigger Cloudflare publication of the approved 179.5 tree; live verification pending. Render untouched.
+
+- 25.12: Cloudflare Classic 179.5 verified exact HTML and GLB. Main release confirmed.

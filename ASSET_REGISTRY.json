@@ -436,7 +436,8 @@
       "triangles_lod0": 10044,
       "triangles_lod1": 4142,
       "license": "Original LAST CITY artwork; own anatomical squirrel animation, topology, nose, tail and rune; prior source attribution unchanged",
-      "status": "local_visual_accepted_qa_verified_ci_pending"
+      "status": "published_verified_classic_1795",
+      "release_commit": "46cb8af4fd5c5f8ccdc86c29c30ae4d22c46142f"
     }
   ]
 }

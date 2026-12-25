@@ -2,13 +2,13 @@
 
 [Играть](https://last-city-classic.pages.dev/) · [Очередь](TASK_QUEUE.md) · [История проекта](PROGRESS.md) · [Данные игры](status-data.json)
 
-**Опубликовано:** Classic 179.4 · Ночная охота, возрождение и Орешек · Cloudflare Pages
+**Опубликовано:** Classic 179.5 · Орешек: анатомический прыжок и хвост · Cloudflare Pages
 
-**Обновлено:** 25.12.2026, 07:56 (Израиль)
+**Обновлено:** 25.12.2026, 11:04 (Израиль)
 
-**Очередь:** 85,5% закрытых пунктов · 53 готово / 9 в работе / 0 ждут. Это не оценка готовности всей игры.
+**Очередь:** 85,5% закрытых пунктов · 53 готово / 5 в работе / 4 ждут. Это не оценка готовности всей игры.
 
-**Сейчас:** LIVING PETS SYSTEM · Орешек: анатомический прыжок Доводка затылка, гибкий хвост и золотой узор; 179.5 ещё не опубликована.
+**Сейчас:** HERO STRATEGY / HERO EVOLUTION · Инвентарь и доступное развитие Локальные проверки закончены; следующая сборка 179.6 готовится к CI.
 
 **Оценка времени:** нет подтверждённой оценки
 
@@ -32,12 +32,12 @@
 - После MATCH EXPERIENCE + RECALL · LAST CITY Classic — TACTICAL INTELLIGENCE · [TACTICAL-5 — производительность и приёмка](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L105) — готово · Проверено и выполнено.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [COMBAT READABILITY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L110) — готово · Проверено и выполнено.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO-DEATH-VISUAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L111) — готово · Проверено и выполнено.
-- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · 176.3/177.4/177.5: сборки, контрпредметы, 4 ветки и 10 комбинаций реализованы; широкий баланс требует наблюдений.
+- После TACTICAL INTELLIGENCE · качество боя и прогресс · [HERO STRATEGY](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L112) — в работе · Инвентарь и фактические бонусы проверены локально; ожидается CI.
 - После TACTICAL INTELLIGENCE · качество боя и прогресс · [LONG-TERM PROGRESSION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L113) — в работе · Мастерство, задания, титулы и коллекции опубликованы; оставшиеся костюмы и совместные анимации требуют ассетов.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-FOX](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L117) — готово · Проверено и выполнено.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — в работе · 14 спутников в игре; осталось подготовить Рычьку и Сахарка.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L119) — в работе · 175.4: опубликованы индивидуальные эмоции победы и реакции на хозяина. Доп. совместные танцы/костюмы и недостающие модели остаются.
-- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-BOND](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — в работе · 10 уровней дружбы; индивидуальные эмоции 14 доступных питомцев, дополнительные косметические ассеты в очереди.
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-ROSTER](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L118) — ожидает
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-EMOTIONS](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L119) — ожидает
+- LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-BOND](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L120) — ожидает
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-COLLECTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L121) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-TACTICAL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L122) — готово · Проверено и выполнено.
 - LAST CITY Classic — LIVING PETS SYSTEM · [LIVING-PETS-QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L123) — готово · Проверено и выполнено.
@@ -55,7 +55,7 @@
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [AUTO QA → общая приёмка Classic](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L151) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [PREMIUM COMBAT FX → текущие боевые эффекты, аудио и PET-FX/QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L153) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO PERSONALITY → существующие задачи движений героев](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L154) — в работе · 177.0–178.1: 10 жестов, 8 парных сценок, аудиты опоры; новые клипы требуют ассетов.
-- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO EVOLUTION → развитие героя внутри матча](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L155) — в работе · 177.4: четыре специализации всех 10 героев; 8 контрольных 5×5; широкий баланс не доказан.
+- NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [HERO EVOLUTION → развитие героя внутри матча](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L155) — в работе · Индикатор доступного развития с 5-го уровня проверен локально.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [COMBO SYSTEM → после базовых способностей героев и PET EVOLUTION](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L156) — в работе · 177.5: десять школ и синергия с питомцами, 6 контрольных 5×5; широкий баланс не доказан.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [DYNAMIC MAP EVENTS → LIVING BATTLEFIELD](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L157) — готово · Проверено и выполнено.
 - NEXT GENERATION · расширение Classic (20.12.2026, 22:05 Израиль) · [WORLD MAP OVERHAUL](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L161) — готово · Проверено и выполнено.
@@ -72,13 +72,14 @@
 - Срочное рекламное видео · Patreon · [OFFICIAL GAMEPLAY TEASER 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L184) — готово · Проверено и выполнено.
 - Срочное рекламное видео · Patreon · [DAY & NIGHT SHOWCASE 001](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L186) — готово · Проверено и выполнено.
 - LAST CITY Classic · RU/EN — полная локализация · [CLASSIC-LOCALIZATION-RU-EN](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L190) — готово · Проверено и выполнено.
-- LAST CITY — FIRST EXPERIENCE · отдельное бесплатное демо Patreon · [FIRST-EXPERIENCE-DEMO](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L194) — в работе · Исправленная 176.1: десять оригинальных героев, настоящий WebGL, движение и первый звук проверены. Ожидается повторная загрузка владельцем.
+- LAST CITY — FIRST EXPERIENCE · отдельное бесплатное демо Patreon · [FIRST-EXPERIENCE-DEMO](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L194) — ожидает
 - LAST CITY Classic — музыка меню · [CLASSIC-MENU-MUSIC-DEFAULT](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L198) — готово · Проверено и выполнено.
 - LAST CITY Classic — музыка меню · [CLASSIC-FIRST-AUDIO-UNLOCK](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L200) — готово · Проверено и выполнено.
 - LAST CITY Classic — музыка меню · [CLASSIC-SAKURA-BATTLE-MUSIC](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/main/TASK_QUEUE.md#L201) — готово · Проверено и выполнено.
 
 ## История обновлений
 
+- Classic 179.5: Орешек с анатомическим прыжком, отдельным хвостом и округлым носом; CI 6/6, Cloudflare сверена.
 - Classic 179.4: усиленные ночные стаи, реакция питомцев, возрождение 5–15 с и разведка Орешка; CI 6/6, Cloudflare сверена.
 - Classic 179.3: три новых питомца, CI 6/6; файлы Cloudflare проверены.
 - Classic 179.2: Хохотала — 16 движений, проверенный пилот.
@@ -90,10 +91,11 @@
 - Classic 178.3 (#189): три визуальные редкости талисманов рядом с питомцем.
 - Classic 178.2 (#188): реальные видео лучших моментов матча.
 - Classic 178.1 (#187): естественная опора Лорда и Хранителя.
-- Classic 178.0 (#186): естественная опора ночных волков, прыжок и гибель.
 
 ## Проверки
 
+- 179.5: 3384 позы двух LOD, реальный 3D, CI 6/6; HTML и GLB на Cloudflare совпали.
+- 179.6: локально проверены 10 профилей сборок, реальные покупки, 5 сценариев развития и 14 unit-тестов.
 - 179.4: 42 unit, 2 реальные 3D проверки, полный 5×5 884,98 с, CI 6/6.
 - Три питомца: реальный 3D, навыки, контакт лап и полный матч 5×5; CI 6/6.
 - Хохотала: CI 6/6, 19 unit, 3D, полный матч 5×5; файлы Cloudflare совпали.
@@ -107,13 +109,10 @@
 - CI 6/6; одинаковый тест 48 кГц: река −11,4 дБ, кусты −8 дБ, трава −3,7 дБ. В настоящем мобильном 3D-матче проверены приближение к реке, касание куста и тишина при стоянии.
 - CI 6/6, полный 5×5 13:04, 33 локальные проверки, в настоящем 3D матче подтверждены закрытая пасть и движения Бурана; опубликованный HTML и GLB совпадают с проверенным кандидатом.
 - Classic 178.7, черновик #193: CI 6/6, 360 отсчётов 3D опоры, пять навыков владельца и ботов, два полных 5×5 12:44 и 15:09,5, метрики ошибок пустые.
-- Волчок, Хохотала, Рычька, Персик, Сахарок: 56 клипов, 2 LOD, подлинная мобильная галерея без ошибок; бой ещё не проверен.
-- Пушинка: 25/25 тестов, реальное 3D исцеление владельца и бота, 21:35 полный матч, 18 исцелений, без метрик ошибок.
 
 ## Блокеры и действия
 
-- 179.5: ожидаются окончательная визуальная приёмка Орешка и CI.
-- Рычька и Сахарок: нужна стабильная реконструкция оригинальных моделей; аппаратные FPS не измерены.
+- Остальные питомцы отложены в конец очереди по просьбе владельца.
 - Демо 176.1 ожидает повторной загрузки владельцем в отдельный Cloudflare Pages-проект.
 - Физические Android/RTX FPS и APK не подтверждены.
 - Онлайн пока только концепция.

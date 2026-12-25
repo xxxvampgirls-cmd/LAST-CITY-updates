@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-25T05:56:05Z",
+  "updatedAt": "2026-12-25T09:04:37.298217+00:00",
   "release": {
-    "version": "179.4",
-    "label": "Night Hunt, respawn and Oreshek · Cloudflare Pages",
-    "commit": "9e68f58096af9d9fc36f786989166d2aa3cf975d"
+    "version": "179.5",
+    "label": "Oreshek: anatomical jump and tail · Cloudflare Pages",
+    "commit": "46cb8af4fd5c5f8ccdc86c29c30ae4d22c46142f"
   },
   "current": {
-    "title": "LIVING PETS SYSTEM",
-    "stage": "Oreshek: anatomical leap",
-    "progress": "Posterior head refinement, flexible tail and golden marking; 179.5 is not published yet."
+    "title": "HERO STRATEGY / HERO EVOLUTION",
+    "stage": "Equipment inventory and available specialization",
+    "progress": "Local checks completed; build 179.6 is being prepared for CI."
   },
   "estimate": null,
   "tasks": [
@@ -143,7 +143,7 @@
       "title": "HERO STRATEGY",
       "group": "After TACTICAL INTELLIGENCE · combat quality and progression",
       "state": "active",
-      "progress": "176.3/177.4/177.5: builds, counters, four paths and ten combos implemented; broader balance needs observation.",
+      "progress": "Inventory and actual stat bonuses verified locally; CI pending.",
       "line": 112
     },
     {
@@ -163,22 +163,22 @@
     {
       "title": "LIVING-PETS-ROSTER",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
-      "state": "active",
-      "progress": "14 companions in the game; Rychka and Saharok still need preparation.",
+      "state": "waiting",
+      "progress": "",
       "line": 118
     },
     {
       "title": "LIVING-PETS-EMOTIONS",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
-      "state": "active",
-      "progress": "175.4: individual victory emotes and reactions to owners shipped. Further joint dances, outfits and missing models remain.",
+      "state": "waiting",
+      "progress": "",
       "line": 119
     },
     {
       "title": "LIVING-PETS-BOND",
       "group": "LAST CITY Classic — LIVING PETS SYSTEM",
-      "state": "active",
-      "progress": "10 friendship levels; individual emotes for 14 available companions, additional cosmetic assets queued.",
+      "state": "waiting",
+      "progress": "",
       "line": 120
     },
     {
@@ -304,7 +304,7 @@
       "title": "HERO EVOLUTION → in-match hero progression",
       "group": "NEXT GENERATION · Classic expansion (20 Dec 2026, 22:05 Israel)",
       "state": "active",
-      "progress": "177.4: four specializations for all ten heroes; eight controlled 5v5s; broad balance not established.",
+      "progress": "Level-five available specialization indicator verified locally.",
       "line": 155
     },
     {
@@ -422,8 +422,8 @@
     {
       "title": "FIRST-EXPERIENCE-DEMO",
       "group": "LAST CITY — FIRST EXPERIENCE · standalone free Patreon demo",
-      "state": "active",
-      "progress": "Corrected 176.1: ten original heroes, real WebGL, movement and initial audio verified. Awaiting the owner’s re-upload.",
+      "state": "waiting",
+      "progress": "",
       "line": 194
     },
     {
@@ -449,6 +449,7 @@
     }
   ],
   "history": [
+    "Classic 179.5: Oreshek with anatomical jumps, articulated tail and rounded nose; CI 6/6, Cloudflare verified.",
     "Classic 179.4: stronger night packs, pet reactions, 5–15s respawn and Oreshek scouting; CI 6/6, Cloudflare verified.",
     "Classic 179.3: three new pets, CI 6/6; Cloudflare files verified.",
     "Classic 179.2: Hohotala — 16 motions, verified pilot.",
@@ -459,10 +460,11 @@
     "Classic 178.4 (#190): talisman counter, reward archive and lobby title.",
     "Classic 178.3 (#189): three visual talisman rarities beside the companion.",
     "Classic 178.2 (#188): actual video of match highlights.",
-    "Classic 178.1 (#187): natural Lord and Guardian contact.",
-    "Classic 178.0 (#186): natural night wolf contact, leap and death."
+    "Classic 178.1 (#187): natural Lord and Guardian contact."
   ],
   "tests": [
+    "179.5: 3,384 poses across two LODs, real 3D, CI 6/6; live HTML and GLB matches verified.",
+    "179.6: 10 build profiles, actual purchases, 5 specialization cases and 14 unit tests verified locally.",
     "179.4: 42 unit checks, 2 actual 3D checks, full 5v5 884.98s, CI 6/6.",
     "Three pets: real 3D, abilities, paw contact and full 5×5 match; CI 6/6.",
     "Hohotala: CI 6/6, 19 unit tests, 3D, full 5×5 match; Cloudflare files matched.",
@@ -475,19 +477,16 @@
     "CI 6/6, real 3D contacts and Oreshek abilities, full 5v5 seed137 in 17:55.7 (44.8s wall time).",
     "CI 6/6; identical 48 kHz test: river −11.4 dB, bushes −8 dB, grass −3.7 dB. A real mobile-viewport 3D match verified river approach, bush contact and silence while stationary.",
     "CI 6/6, full 5v5 in 13:04, 33 local checks, closed mouth and Buran motion verified in real 3D match; published HTML and GLB match the checked candidate.",
-    "Classic 178.7 draft #193: CI 6/6, 360 skinned 3D contact samples, five owner and bot skills, two full 5v5 matches (12:44 and 15:09.5), no error metrics.",
-    "Volchok, Hohotala, Rychka, Persik, Saharok: 56 clips, two LODs, actual mobile gallery without errors; combat not yet tested.",
-    "Pushinka: 25/25 tests, real 3D player and bot healing, full 21:35 match, 18 heals, no error metrics."
+    "Classic 178.7 draft #193: CI 6/6, 360 skinned 3D contact samples, five owner and bot skills, two full 5v5 matches (12:44 and 15:09.5), no error metrics."
   ],
   "blockers": [
-    "179.5: final Oreshek visual acceptance and CI pending.",
-    "Rychka and Saharok: stable reconstruction of original models needed; physical-device FPS not measured.",
+    "Remaining pet work deferred to the end of the queue at the owner’s request.",
     "Demo 176.1 awaits the owner’s re-upload to the separate Cloudflare Pages project.",
     "Physical Android/RTX FPS and APK are unverified.",
     "Online multiplayer remains a concept only."
   ],
   "sources": {
-    "queueBlob": "7dee9f6d8947f46afd23a9dc496b331f0de57a5f",
-    "progressBlob": "85659f930ead8b2331e655f3b6c91e789befe7a8"
+    "queueBlob": "99fa2bbd07d4256a7aad05e0564409a8d0bf3227",
+    "progressBlob": "55ffd7deec00c1e4f28f0008bd9c1fcab8e10572"
   }
 }
