@@ -82,7 +82,15 @@ const server=http.createServer((req,res)=>{
     await shop.waitFor({state:'hidden'});
     assert.equal(await launcher.evaluate(e=>e===document.activeElement),true);
     assert.equal(await page.evaluate(()=>menuOpen),false);
-    await launcher.click();await page.keyboard.press('Shift+Tab');await shop.waitFor({state:'hidden'});
+    await launcher.click();
+    await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.dataset.action),'counterTab');
+    await page.keyboard.press('Tab');const summary=shop.locator('#classicShopLoadout summary');
+    assert.ok(await summary.evaluate(e=>e===document.activeElement),'inventory must be keyboard reachable');
+    await page.keyboard.press('Enter');assert.equal(await shop.locator('#classicShopLoadout').evaluate(e=>e.open),true);
+    await page.keyboard.press('Enter');assert.equal(await shop.locator('#classicShopLoadout').evaluate(e=>e.open),false);
+    await page.keyboard.press('Shift+Tab');await page.keyboard.press('Shift+Tab');
+    assert.ok(await close.evaluate(e=>e===document.activeElement));
+    await page.keyboard.press('Shift+Tab');await shop.waitFor({state:'hidden'});
    }else{
     // A genuine touch must hit Close rather than a game/DEV overlay.
     const hit=await close.evaluate(e=>{
