@@ -117,7 +117,8 @@ const server=http.createServer((req,res)=>{
     const {neoMode,neoCoverage,neoPad,neoOuterCenters,neoOuterSites}=await import('/classic-neo-tokyo.mjs');
     const neo=worldForRender(), district=neoMode(neo,new URLSearchParams());
     fail(district==='districts','Neo Tokyo central and outer districts must be enabled on map one');
-    fail(neoCoverage(neo,{x:1000,y:1000},district)===1&&neoCoverage(neo,{x:200,y:1800},district)===0,'pilot scope');
+    const center={x:neo.size*.5,y:neo.size*.5}, outside={x:neo.size*.1,y:neo.size*.9};
+    fail(neoCoverage(neo,center,district)===1&&neoCoverage(neo,outside,district)===0,'pilot scope');
     const goals=[...towers,...bases,...camps,...bosses];
     for(const side of [0,1]){
      const start=paths[1][side?paths[1].length-2:1];
@@ -143,7 +144,7 @@ const server=http.createServer((req,res)=>{
     const at=(canvas,p)=>[...canvas.getContext('2d').getImageData(
       Math.round(p.x*canvas.width/neo.size),Math.round(p.y*canvas.height/neo.size),1,1).data].join(',');
     fail(neoOuterCenters(neo).every(c=>at(prev,c)!==at(next,c)),'both peripheral atlas blocks must visibly change');
-    for(const p of [{x:1000,y:1000},{x:200,y:1800},{x:1700,y:1700}]){
+    for(const p of [center,outside,{x:neo.size*.85,y:neo.size*.85}]){
      fail(at(prev,p)===at(next,p),'out-of-scope atlas sample repainted');
     }
     prev.width=next.width=1;

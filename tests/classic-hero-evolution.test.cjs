@@ -1,8 +1,9 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const html=fs.readFileSync(require('node:path').resolve(__dirname,'../arena/index.html'),'utf8');
 function setup(){
- const ctx=vm.createContext({window:{axeNinja:true,classicLead:'Ниндзя'},mode:'classic',idx:0,inMatch:true,over:false,time:10,alive:h=>h.hp>0,tacticsEnabled:()=>ctx.mode==='classic'&&ctx.idx===0,campCooldown:(h,s)=>s*(h.boon||1),duelSameSpace:()=>true,D:()=>80,lineClear:()=>true,towerProtected:()=>false,sakuraReadability:()=>true,duelIn:()=>false,fx:[],pendingHits:[],motion:()=>{},heroStyle:()=>0,ultimateAudio:null,quietAudio:null,playTone:()=>{},heroes:[]});
+ const ctx=vm.createContext({window:{axeNinja:true,classicLead:'Ниндзя'},mode:'classic',idx:0,inMatch:true,over:false,time:10,alive:h=>h.hp>0,campCooldown:(h,s)=>s*(h.boon||1),duelSameSpace:()=>true,D:()=>80,lineClear:()=>true,towerProtected:()=>false,sakuraReadability:()=>true,duelIn:()=>false,fx:[],pendingHits:[],motion:()=>{},heroStyle:()=>0,ultimateAudio:null,quietAudio:null,playTone:()=>{},heroes:[]});
  const start=html.indexOf('const ULTIMATES=['),end=html.indexOf('const waveCells=',start);
+ vm.runInContext(html.match(/const tacticsEnabled=.*?;/)?.[0],ctx);
  vm.runInContext(html.slice(start,end),ctx);
  return ctx;
 }
@@ -14,7 +15,7 @@ test('choice unlocks at level 5, is player-only, match-local and irreversible',(
  assert.equal(c.chooseHeroEvolution(h,'frequent'),false);
  h.lv=5;assert.equal(c.chooseHeroEvolution(b,'burst'),false);
  assert.equal(c.chooseHeroEvolution(h,'invalid'),false);
- c.idx=1;assert.equal(c.chooseHeroEvolution(h,'burst'),false);c.idx=0;
+ for(c.idx=1;c.idx<5;c.idx++){const mapHero=hero();c.player=mapHero;assert.equal(c.chooseHeroEvolution(mapHero,'burst'),true);assert.equal(c.chooseHeroEvolution(mapHero,'frequent'),false);}c.idx=0;c.player=h;c.mode='challenge';assert.equal(c.chooseHeroEvolution(h,'burst'),false);c.mode='classic';
  c.over=true;assert.equal(c.chooseHeroEvolution(h,'burst'),false);c.over=false;
  h.hp=0;assert.equal(c.chooseHeroEvolution(h,'frequent'),false);h.hp=100;
  h.ult=19;assert.equal(c.chooseHeroEvolution(h,'frequent'),true);assert.equal(h.ult,19);
@@ -36,3 +37,4 @@ test('all ten ultimates preserve throughput and shield duty, actual cast matches
 test('unselected player and bots have unchanged cooldown, damage and timers',()=>{
  const c=setup(),h=hero(2),b=hero(7),enemy=hero(3);c.player=h;c.heroes=[h,b,enemy];assert.equal(c.heroUltimate(h,[enemy]),true);assert.equal(h.ult,26);assert.equal(c.pendingHits[0].amount,108);assert.equal(h.shield,14);assert.equal(c.heroUltimate(b,[enemy]),true);assert.equal(b.ult,26);assert.equal(c.pendingHits[1].amount,104);
 });
+
