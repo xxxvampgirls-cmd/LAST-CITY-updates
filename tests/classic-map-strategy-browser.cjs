@@ -11,11 +11,13 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
  reset(index);const routes=[];for(let team=0;team<2;team++){const h=heroes.find(x=>x.team===team&&x.i===1);const goals=[...camps.filter(x=>x.owner===team),...bosses,...towers.filter(x=>x.team===team&&x.rank===2)];
  for(const g of goals){const aim=nearestFree(g,heroRadius(h)),r=findRoute(h,aim);let len=0,last=h,illegal=0;for(const p of r){len+=D(last,p);if(!direct(last,p,heroRadius(h)))illegal++;last=p}routes.push({team,kind:g.kind,name:g.name??g.lane,dist:Math.round(len),miss:!!(!r.length||D(last,aim)>35),illegal})}}
  const spawn=heroes.map(h=>({team:h.team,free:free(h.x,h.y,heroRadius(h))}));const objectives=[...camps,...bosses].map(g=>({kind:g.kind,name:g.name,x:g.x,y:g.y,road:Math.round(Math.min(...paths.map(p=>pathDist(g,p)))),free:free(g.x,g.y,18)}));
- results.push({index,name:M.name,size:S,valid:validate(),lanes:paths.map(p=>Math.round(pathlen(p))),crosses:cross.length,base:[bases[0].x,bases[0].y],camps:camps.length,towers:towers.length,rocks:rocks.length,cover:bush.length,spawn,objectives,routes})}
+ const lights=lampObstacles(),unpaired=index===0?0:lights.filter(l=>!lights.some(q=>D(mirror(l),q)<.1)).length;
+ let lightCollisionMismatch=0;if(index!==0)for(const l of lights)for(let a=0;a<8;a++)for(const radius of [0,12,24,36]){const p={x:l.x+radius*Math.cos(a*Math.PI/4),y:l.y+radius*Math.sin(a*Math.PI/4)},q=mirror(p);if(free(p.x,p.y,18)!==free(q.x,q.y,18))lightCollisionMismatch++;}
+ results.push({index,lights:lights.length,unpaired,lightCollisionMismatch,name:M.name,size:S,valid:validate(),lanes:paths.map(p=>Math.round(pathlen(p))),crosses:cross.length,base:[bases[0].x,bases[0].y],camps:camps.length,towers:towers.length,rocks:rocks.length,cover:bush.length,spawn,objectives,routes})}
  return results;
  });assert.deepEqual(errors,[]);
  for(const m of results){
-  assert.equal(m.size,3000);assert.equal(m.valid,true);assert.equal(m.towers,18);assert.equal(m.spawn.filter(x=>x.free).length,10);
+  assert.equal(m.size,3000);assert.equal(m.valid,true);if(m.index!==0){assert.ok(m.lights>0);assert.equal(m.unpaired,0,'paired lantern geometry');assert.equal(m.lightCollisionMismatch,0,'mirrored collision samples');}assert.equal(m.towers,18);assert.equal(m.spawn.filter(x=>x.free).length,10);
   assert.ok(m.objectives.every(x=>x.free));assert.ok(m.routes.every(x=>!x.miss&&!x.illegal));assert.equal(m.lanes[0],m.lanes[2]);assert.equal(m.lanes[1],3776);
  }
  assert.deepEqual(results.map(m=>m.camps),[12,8,10,10,12]);

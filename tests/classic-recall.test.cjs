@@ -31,5 +31,6 @@ test('first-match tutorial never replaces the player recall with walking, includ
  const html=require('node:fs').readFileSync(require('node:path').resolve(__dirname,'../arena/index.html'),'utf8');
  const definition=html.match(/function recallEnabled\(\)\{[^}]+\}/)?.[0];assert.ok(definition);const vm=require('node:vm');
  for(const status of ['active','completed','dismissed']){const ctx={mode:'classic',idx:0,guide:{state:{status}}};assert.equal(vm.runInNewContext(definition+';recallEnabled()',ctx),true,status)}
- for(const state of [{mode:'classic',idx:1,guide:null},{mode:'challenge',idx:0,guide:null}])assert.equal(vm.runInNewContext(definition+';recallEnabled()',state),false);
+ for(let idx=1;idx<5;idx++)assert.equal(vm.runInNewContext(definition+';recallEnabled()',{mode:'classic',idx,guide:null}),true);
+ for(let idx=0;idx<5;idx++)assert.equal(vm.runInNewContext(definition+';recallEnabled()',{mode:'challenge',idx,guide:null}),false);
 });

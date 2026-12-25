@@ -1357,7 +1357,20 @@ function validate(){let a=towers.filter(t=>t.team===0),b=towers.filter(t=>t.team
 function obstacleRadius(z){return z.kind==='tower'?(alive(z)?34:18):z.kind==='base'?(alive(z)?96:38):z.r}
 let navIndex=null,navSearches=0,navExpanded=0;
 const NAV_CELL=128;
-function lampObstacles(){let out=[];let landmarks=[...bases,...towers,...camps,...bosses];for(let p of paths){let len=pathlen(p);for(let d=130;d<len-130;d+=(idx===0?410:190)){let v=along(p,d/len),q=along(p,Math.min(1,(d+8)/len)),dx=q.x-v.x,dy=q.y-v.y,n=Math.hypot(dx,dy)||1;for(let sign of [-1,1]){let x=v.x-dy/n*sign*79,y=v.y+dx/n*sign*79;if(x<35||y<35||x>S-35||y>S-35||rocks.some(o=>Math.hypot(x-o.x,y-o.y)<o.r+13)||bush.some(o=>Math.hypot(x-o.x,y-o.y)<o.r+10)||landmarks.some(o=>Math.hypot(x-o.x,y-o.y)<65)||paths.some(o=>pathDist({x,y},o)<74)||cross.some(o=>pathDist({x,y},o)<40))continue;out.push({x,y,r:7,kind:'lamp'})}}}return out}
+function lampObstacles(){
+ if(idx===0)return legacyLampObstacles();
+ const out=[],landmarks=[...bases,...towers,...camps,...bosses];
+ const clear=({x,y})=>!(x<35||y<35||x>S-35||y>S-35||rocks.some(o=>Math.hypot(x-o.x,y-o.y)<o.r+13)||bush.some(o=>Math.hypot(x-o.x,y-o.y)<o.r+10)||landmarks.some(o=>Math.hypot(x-o.x,y-o.y)<65)||paths.some(o=>pathDist({x,y},o)<74)||cross.some(o=>pathDist({x,y},o)<40));
+ for(const p of paths){const len=pathlen(p);for(let d=130;d<len-130;d+=190){
+  const v=along(p,d/len),q=along(p,Math.min(1,(d+8)/len)),dx=q.x-v.x,dy=q.y-v.y,n=Math.hypot(dx,dy)||1;
+  for(const sign of [-1,1]){const pos={x:v.x-dy/n*sign*79,y:v.y+dx/n*sign*79},peer=mirror(pos);
+   if(pos.x+pos.y>S||Math.abs(pos.x+pos.y-S)<1e-8&&pos.x>S*.5||D(pos,peer)<14||!clear(pos)||!clear(peer)||out.some(z=>D(z,pos)<14||D(z,peer)<14))continue;
+   out.push({...pos,r:7,kind:'lamp'},{...peer,r:7,kind:'lamp'});
+  }
+ }}
+ return out;
+}
+function legacyLampObstacles(){let out=[];let landmarks=[...bases,...towers,...camps,...bosses];for(let p of paths){let len=pathlen(p);for(let d=130;d<len-130;d+=(idx===0?410:190)){let v=along(p,d/len),q=along(p,Math.min(1,(d+8)/len)),dx=q.x-v.x,dy=q.y-v.y,n=Math.hypot(dx,dy)||1;for(let sign of [-1,1]){let x=v.x-dy/n*sign*79,y=v.y+dx/n*sign*79;if(x<35||y<35||x>S-35||y>S-35||rocks.some(o=>Math.hypot(x-o.x,y-o.y)<o.r+13)||bush.some(o=>Math.hypot(x-o.x,y-o.y)<o.r+10)||landmarks.some(o=>Math.hypot(x-o.x,y-o.y)<65)||paths.some(o=>pathDist({x,y},o)<74)||cross.some(o=>pathDist({x,y},o)<40))continue;out.push({x,y,r:7,kind:'lamp'})}}}return out}
 function navigationIndex(){if(navIndex?.serial===modernSerial)return navIndex;let cells=new Map(),all=[...rocks,...towers,...bases,...lampObstacles(),...hardProps],N=Math.ceil(S/NAV_CELL)+2;
  for(let z of all){let r=obstacleRadius(z)+29;for(let y=Math.floor((z.y-r)/NAV_CELL);y<=Math.floor((z.y+r)/NAV_CELL);y++)for(let x=Math.floor((z.x-r)/NAV_CELL);x<=Math.floor((z.x+r)/NAV_CELL);x++){let k=(y+1)*N+x+1;if(!cells.has(k))cells.set(k,[]);cells.get(k).push(z)}}
  return navIndex={serial:modernSerial,cells,all,N}}

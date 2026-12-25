@@ -1,7 +1,8 @@
 const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const html=fs.readFileSync(require('node:path').resolve(__dirname,'../arena/index.html'),'utf8');
 function setup(){
- const c=vm.createContext({window:{axeNinja:true,classicLead:'Ниндзя'},mode:'classic',idx:0,inMatch:true,over:false,time:10,alive:h=>h.hp>0,tacticsEnabled:()=>c.mode==='classic'&&c.idx===0,campCooldown:(h,s)=>s*(h.boon||1),duelSameSpace:()=>true,D:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),lineClear:()=>true,towerProtected:()=>false,sakuraReadability:()=>true,duelIn:()=>false,fx:[],pendingHits:[],motion:()=>{},heroStyle:h=>h.team*5+h.i,ultimateAudio:null,quietAudio:null,playTone:()=>{},heroes:[]});
+ const c=vm.createContext({window:{axeNinja:true,classicLead:'Ниндзя'},mode:'classic',idx:0,inMatch:true,over:false,time:10,alive:h=>h.hp>0,campCooldown:(h,s)=>s*(h.boon||1),duelSameSpace:()=>true,D:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),lineClear:()=>true,towerProtected:()=>false,sakuraReadability:()=>true,duelIn:()=>false,fx:[],pendingHits:[],motion:()=>{},heroStyle:h=>h.team*5+h.i,ultimateAudio:null,quietAudio:null,playTone:()=>{},heroes:[]});
+ vm.runInContext(html.match(/const tacticsEnabled=.*?;/)?.[0],c);
  vm.runInContext(html.slice(html.indexOf('const ULTIMATES=['),html.indexOf('const waveCells=')),c);return c
 }
 const hero=(id=0,x=0)=>({team:Math.floor(id/5),i:id%5,lv:8,hp:100,max:100,ult:0,cd:0,spec:{name:'test',color:'#fff'},angle:0,x,y:0,shield:0});
@@ -27,3 +28,4 @@ test('All ten signature branches have bounded explicit tradeoffs, no free overal
 test('Bots remain at original reach, damage and cooldown if given a stale choice',()=>{
  const c=setup(),h=hero(0),bot=hero(2),enemy=hero(6,100);c.player=h;bot.heroEvolution='signature';const p=c.heroEvolutionPreview(bot,'normal');c.heroes=[h,bot,enemy];a.ok(c.heroUltimate(bot,[enemy]));close(c.pendingHits[0].amount,p.damage);close(c.pendingHits[0].range,p.reach);close(bot.ult-c.time,p.cooldown);
 });
+

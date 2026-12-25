@@ -346,3 +346,5 @@ PR #115, #112, #106, #105, #102, #93: head уже входит в историю
 - #204 exact head 7b33cad00c4907be0607b138dc03665f53d45267, CI 51766381299 6/6, merge 1a728f6e92ecc4e4c4805a3993fbb08e209a6939; live index and localization verified.
 
 - 25.12: dot/four-arenas-strategy-1797, base 5e2c2476ad3b9d6c90077a3f18c7fee4e94400f4. Existing four maps share 3000×3000, authored strategic geometry, shared non-pet tactics and Recall. Local four natural matches and real WebGL tests verified. CI and visual acceptance before release.
+
+- #205 first head 0121ac2af9845f2cace301fc5d6aa18549f4980a CI 51769914523 found obsolete Sakura-only recall and item-stock test assertions. Corrected developer tests for intended map parity, added paired lamp collision and route verification, preserved Sakura generator. Full Ice seed947 plus 22 unit and browser checks passed locally. New exact CI required.
