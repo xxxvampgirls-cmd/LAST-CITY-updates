@@ -96,6 +96,7 @@ jobs:
       - run: node --test tests/classic-lobby-maprail.cjs
       - run: node --test tests/classic-experiment-defaults.cjs
       - run: node tests/classic-lobby-maprail-browser.cjs
+      - run: node --test tests/classic-ice-highlands.test.cjs tests/classic-ice-wind.test.cjs tests/classic-snow-tracks.test.mjs tests/ice-citadel-art.test.mjs tests/ice-summit-art.test.mjs
       - run: node tests/classic-map-strategy-browser.cjs
       - run: node --test tests/classic-recorded-contacts.cjs
       - run: node tests/classic-recorded-contact-browser.cjs
@@ -288,3 +289,4 @@ jobs:
           node --test tests/classic-pose-batch.mjs
           node tests/classic-pose-batch-browser.cjs
           PERF_LIGHT=1 PERF_TOUCH_ONLY=1 node tests/classic-frame-bench-browser.cjs
+

@@ -209,6 +209,7 @@ WASD / ↑↓←→ · ЛКМ: идти · SPACE: атака · C: камера 
 Городские кварталы: прямые улицы, угловые обходы и быстрые засады.	City districts: straight streets, angular bypasses and quick ambushes.
 Промышленный комплекс: ломаные дороги, боковые коридоры и лагеря в отдельных секторах.	Industrial complex: angular roads, side corridors and dedicated camp sectors.
 Горная крепость: снежные тропы, подвесные мосты и скользкий лёд.	Mountain fortress: snowy trails, suspension bridges and slippery ice.
+Приближается ночная метель	A night blizzard is approaching
 Древний город: извилистые дороги, развилки и развитая сеть лесных лагерей.	Ancient city: winding roads, junctions and a dense jungle camp network.
 Городская сеть проходов: больше стен и обходных путей, короткие засады.	City passage network: more walls, detours and short ambush routes.
 Промышленный комплекс: извилистые линии, дополнительные лагеря и фланги.	Industrial complex: winding lanes, extra camps and flanks.
@@ -579,6 +580,8 @@ E — спутник	E — companion
 Награда:	Reward:
 Награды за матчи и испытания сохраняются в этом браузере.	Match and challenge rewards are saved in this browser.
 Назад в лобби	Back to lobby
+Ночная метель · Ледяная цитадель	Night blizzard · Ice Citadel
+Приближается ночная метель	A night blizzard approaches
 Ночная охота	Night Hunt
 Ночь	Night
 Обычный 65%	Common 65%

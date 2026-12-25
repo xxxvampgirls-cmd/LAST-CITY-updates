@@ -1,3 +1,4 @@
+import {createSnowTracks} from './classic-snow-tracks.mjs?v=ice1799';
 import {energyQuarryOn} from './classic-energy-quarry.mjs?v=1';
 import {addTanukiScoutFinish} from "./classic-tanuki-scout.mjs?v=1";
 import {addLavaIncandescence} from './classic-lava-material.mjs?v=1';
@@ -10,6 +11,8 @@ import {foundryOn} from './classic-cyberwolf-foundry.mjs?v=1';
 import {scarabRuinsOn} from './classic-scarab-ruins.mjs?v=1';
 import {sanctuaryOn} from './classic-lord-sanctuary.mjs?v=sakura-world1';
 import {fortressPlan,fortressOn} from './classic-fortress.mjs?v=1';
+import {cloudPixel,CLOUD_HEIGHT,summitCliffs} from './ice-summit-art.mjs?v=2';
+import {iceCitadelPlan} from './ice-citadel-art.mjs?v=shrine3';
 import {isOreBeetle,makeOreBeetleDeath} from './classic-ore-beetle-view.mjs?v=1';
 import {guardianCastVisual,guardianLabelHeight} from './classic-guardian-view.mjs?v=1';
 import {isEnergyGolem,energyGolemClip,energyGolemPhase,ENERGY_GOLEM_HEIGHT,ENERGY_GOLEM_STRIDE} from './classic-energy-golem-view.mjs?v=1';
@@ -19,7 +22,7 @@ import {loadClassicSakura} from './classic-native-hero.mjs?v=marrow1725';
 import {loadClassicHeroAsset} from './classic-compact-heroes.mjs?v=tanuki-scout1';
 import {final04Enabled,final04LOD,prepareFinal04,beginRevive,reviveAction,playMonsterFX,stopMonsterFX} from './classic-final04-assets.mjs?v=1';
 import {CLASSIC_JUNGLE_TYPES,JUNGLE_PACK_RANGE,fetchJungleRange,unpackJungleMember,jungleArchiveFallback,withJungleArchiveBudget} from './classic-jungle-loading.mjs?v=deadline1';
-import {createLivingCampArchitecture,livingCampStyle,livingCampPerimeter} from './classic-living-camps.mjs?v=sakura-world1';
+import {createLivingCampArchitecture,livingCampStyle,livingCampPerimeter} from './classic-living-camps.mjs?v=ice1799';
 import {createCyberwolfAudio} from './classic-cyberwolf-audio.mjs?v=classic-mix1';
 window.createCyberwolfAudio=createCyberwolfAudio;
 import {createCastContext,updateCastContext} from './classic-cast-context.mjs?v=living1';
@@ -38,14 +41,14 @@ window.ClassicDayNight=Object.freeze({sample:dayNightAt});
 import {loadSamurai} from './samurai-pack.mjs?v=1';
 import {createPaintKit} from './paint-engine.mjs?v=100';
 import {loadReferenceHero} from './ftm-reference.mjs?v=100';
-import {createAtmosphere} from './atmosphere.mjs?v=ice1798';
+import {createAtmosphere} from './atmosphere.mjs?v=ice1799';
 import {makeStudioMaterials} from './studio-materials.mjs?v=91';
 import {makeRoninPrototype} from './ronin-prototype.mjs?v=101';
 import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=fox-shelter1';
 import {makeHeroRig} from './hero-rig.mjs?v=living1';
-import {terrainCanvas} from './terrain-canvas.mjs?v=ice1798';
-import {preparedTerrain} from './asset-cache.mjs?v=ice1798';
-import {createWorldArt} from './world-art.mjs?v=ice1798';
+import {terrainCanvas} from './terrain-canvas.mjs?v=ice1799';
+import {preparedTerrain} from './asset-cache.mjs?v=summit3';
+import {createWorldArt} from './world-art.mjs?v=summit1';
 // The simulation retains its existing world coordinates. Babylon is the actual renderer;
 // the old environment kit supplies CPU-side mesh and instance data during migration.
 function create(canvas,providedEngine=null){
@@ -61,11 +64,11 @@ function create(canvas,providedEngine=null){
  const camera=new B.FreeCamera('MOBA camera',new B.Vector3(0,0,100),scene);camera.upVector=new B.Vector3(0,1,0);camera.mode=B.Camera.ORTHOGRAPHIC_CAMERA;camera.minZ=1;camera.maxZ=13000;scene.activeCamera=camera;
  const hemi=new B.HemisphericLight('sky',new B.Vector3(0,1,0),scene);hemi.intensity=.49;hemi.diffuse=new B.Color3(.92,.96,1);hemi.groundColor=new B.Color3(.35,.43,.36);
  const sun=new B.DirectionalLight('sun',new B.Vector3(.45,-.9,.35),scene);sun.diffuse=new B.Color3(1,.92,.80);sun.intensity=1.18;
- let ice=null;const classic=createClassicWorld({B,scene,hemi,sun,mobile,fast,high});
+ let ice=null,snowTracks=null,snowTrackCount=0;const classic=createClassicWorld({B,scene,hemi,sun,mobile,fast,high});
  const originalHeight=classic.height,originalMinion=classic.minionSurfaceAt;
  classic.height=(x,y)=>ice?ice.surface(x,y):originalHeight(x,y);classic.minionSurfaceAt=(x,y,e)=>ice?ice.surface:originalMinion(x,y,e);
  const originalTerrainActive=Object.getOwnPropertyDescriptor(classic,"terrainActive").get;Object.defineProperty(classic,"terrainActive",{get:()=>!!ice||originalTerrainActive.call(classic)});
- let lastSkyKey='',skySample=null,mapLampMaterial=null,mapLampBatch=null,mapWindowMaterial=null;
+ let lastSkyKey='',skySample=null,mapLampMaterial=null,mapLampBatch=null,mapWindowMaterial=null,cloudSeaMat=null,cloudSeaTex=null,cloudMistTex=null;
  function skyFor(w,v){
   if((w.index!==0&&!ice)||settings.get('legacyWorld')==='1'){lastSkyKey='';skySample=null;return null;}
   const mode=window.classicHUD?.dayNight||'dynamic',cycle=((v.time%480)+480)%480;
@@ -77,7 +80,7 @@ function create(canvas,providedEngine=null){
    hemi.diffuse.set(...q.hemiColor);hemi.groundColor.set(...q.ground);hemi.intensity=q.hemiIntensity;
    sun.diffuse.set(...q.sunColor);sun.direction.set(...q.sunDirection);sun.intensity=q.sunIntensity;
    scene.clearColor.set(...q.sky,1);
-   if(mapLampMaterial){mapLampMaterial.emissiveColor.set(.95*q.lamp,.73*q.lamp,.30*q.lamp);mapLampBatch.setEnabled(q.lamp>.10);}if(mapWindowMaterial)mapWindowMaterial.emissiveColor.set(.85*q.lamp,.49*q.lamp,.16*q.lamp);
+   if(cloudSeaTex)cloudSeaTex.level=1-.42*q.lamp;if(cloudMistTex)cloudMistTex.level=1-.42*q.lamp;if(mapLampMaterial){mapLampMaterial.emissiveColor.set(.95*q.lamp,.73*q.lamp,.30*q.lamp);mapLampBatch.setEnabled(q.lamp>.10);}if(mapWindowMaterial)mapWindowMaterial.emissiveColor.set(.85*q.lamp,.49*q.lamp,.16*q.lamp);
   }
   return skySample;
  }
@@ -284,7 +287,7 @@ function create(canvas,providedEngine=null){
   }catch(e){root?.dispose();for(const n of entries?.rootNodes||[])n.dispose();console.warn('Scenery placement fallback',path,e);return false}
  }
  function sceneryWorld(w){
- if(w.ice){const rocks=w.rocks.filter(z=>{const k=Math.abs(Math.round(z.x+z.y));return z.iceCrag||k%11!==0||!placeScenery(k%2?"Ruins/House1_Ruin.glb":"Walls/StoneRuin.glb",z,z.r*2.1,k*.618,true)});return {...w,rocks};}
+ if(w.ice){const rocks=w.rocks.filter(z=>{const k=Math.abs(Math.round(z.x+z.y));return z.iceCave||z.iceGarden||z.iceCrag||k%11!==0||!placeScenery(k%2?"Ruins/House1_Ruin.glb":"Walls/StoneRuin.glb",z,z.r*2.1,k*.618,true)});return {...w,rocks};}
  if(w.index!==0&&w.index!==4)return w;
  const rocks=w.rocks.filter((z,i)=>{const k=Math.abs(Math.round(z.x+z.y));if(k%5<3)return true;
  const choices=w.index===4?['Ruins/Temple1_Ruin.glb','Stone/Crag1.glb']:['Buildings/Temple1.glb','Buildings/Temple2.glb','Buildings/House1.glb','Buildings/House2.glb','Buildings/Forge1.glb'];
@@ -299,7 +302,7 @@ function create(canvas,providedEngine=null){
  return {...w,rocks};
  }
 
- function clearWorld(){if(shadowGen)for(const u of customHeroes.values())for(const m of [...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])])if(heroCastOwners.has(m)){shadowGen.removeShadowCaster(m,false);heroCastOwners.delete(m)}heroShadow?.setEnabled(false);if(skySample){hemi.groundColor.set(.39,.43,.46);hemi.intensity=.74;sun.direction.set(.45,-.9,.35);sun.intensity=.82;}lastSkyKey='';skySample=null;mapWindowMaterial=mapLampMaterial=mapLampBatch=null;if(shadowGen)for(const m of classic.shadowCasters())shadowGen.removeShadowCaster(m,false);classic.clear();
+ function clearWorld(){snowTracks?.dispose();snowTracks=null;snowTrackCount=0;if(shadowGen)for(const u of customHeroes.values())for(const m of [...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])])if(heroCastOwners.has(m)){shadowGen.removeShadowCaster(m,false);heroCastOwners.delete(m)}heroShadow?.setEnabled(false);if(skySample){hemi.groundColor.set(.39,.43,.46);hemi.intensity=.74;sun.direction.set(.45,-.9,.35);sun.intensity=.82;}lastSkyKey='';skySample=null;mapWindowMaterial=mapLampMaterial=mapLampBatch=cloudSeaMat=cloudSeaTex=cloudMistTex=null;if(shadowGen)for(const m of classic.shadowCasters())shadowGen.removeShadowCaster(m,false);classic.clear();
  for(const m of [...towerModels.values()].reverse()){
    m.fragments?.dispose(false,false);
    if(shadowGen)shadowGen.removeShadowCaster(m.root,true);
@@ -484,6 +487,57 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
    });
    return {root,label,gem,crystal,energy,banners,base:true,upgrades:[],flashes:[],lastLevel:1,fortress:plan.name};
  }
+ function shrineSurface(kind){
+   // Small original repeatable material detail; no image or externally fetched art.
+   const n=128,t=new B.DynamicTexture('snow-shrine-'+kind,{width:n,height:n},scene,true,B.Texture.TRILINEAR_SAMPLINGMODE);
+   const g=t.getContext(),im=g.createImageData(n,n),D=im.data,TAU=Math.PI*2;
+   const smooth=(x,y)=>Math.sin(x*TAU/n*3+1.3*Math.cos(y*TAU/n*2));
+   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+     const r=Math.sin(x*32.773+y*17.981)*43758.5453,grain=r-Math.floor(r),u=x*TAU/n,v=y*TAU/n;
+     let q=231;
+     if(kind==='trim'){
+       const fiber=Math.sin(u*17+1.8*Math.sin(v*2)+.7*Math.sin(v*5+u*2)),fine=Math.cos(u*37+.9*Math.sin(v*3));
+       q=222+fiber*14+fine*7+grain*17-9*Math.pow(Math.max(0,Math.sin(u*5+Math.cos(v*2))),8);
+     }else if(kind==='stone'){
+       const mineral=Math.sin(u*4+Math.sin(v*3)*2.7),mottle=smooth(x,y),seam=Math.abs(Math.sin(u*2+v*3+.38*Math.sin(v*5)));
+       q=220+mineral*13+mottle*11+grain*19-(seam<.04?18:0);
+     }else if(kind==='roof'){q=222+Math.sin(u*8+Math.sin(v*2)*.35)*11+Math.cos(v*13)*4+grain*17;}
+     else q=240+smooth(x,y)*5+grain*10;
+     const k=(y*n+x)*4;D[k]=D[k+1]=D[k+2]=Math.max(0,Math.min(q,255));D[k+3]=255;
+   }
+   g.putImageData(im,0,0);t.wrapU=t.wrapV=B.Texture.WRAP_ADDRESSMODE;t.anisotropicFilteringLevel=4;t.update(false);return t;
+ }
+ function alpineFort(key,team){
+   const plan=iceCitadelPlan(team),root=new B.TransformNode(key,scene);
+   // Gate faces the three lanes from either team's home.
+   root.rotation.y=team?-Math.PI*.25:Math.PI*.75;
+   let windowMat=null,snowMat=null,energy=null;
+   for(const part of plan.parts){
+     const mesh=new B.Mesh(key+' alpine '+part.kind,scene),d=new B.VertexData();
+     d.positions=part.positions;d.colors=part.colors;d.indices=part.indices;d.normals=[];d.uvs=part.uvs;
+     B.VertexData.ComputeNormals(d.positions,d.indices,d.normals,{useRightHandedSystem:true});d.applyToMesh(mesh);
+     const skin=new B.StandardMaterial(key+' alpine '+part.kind,scene);skin.diffuseColor=B.Color3.White();
+     skin.specularColor=part.kind==='roof'?new B.Color3(.12,.14,.16):new B.Color3(.027,.03,.034);
+     skin.specularPower=part.kind==='roof'?36:18;skin.emissiveColor=new B.Color3(.045,.05,.055);
+     skin.backFaceCulling=false;skin.twoSidedLighting=true; 
+     if(['stone','trim','roof','snow'].includes(part.kind))skin.diffuseTexture=shrineSurface(part.kind);
+     // Broad illustrated bounce light keeps dark grain legible under roof shadow.
+     if(part.kind==='stone')skin.emissiveColor.set(.17,.17,.19);
+     if(part.kind==='trim')skin.emissiveColor.set(.16,.085,.040);
+     if(part.kind==='roof')skin.emissiveColor.set(.105,.14,.21);
+
+
+     if(part.kind==='team')energy=skin;
+     if(part.kind==='snow'){snowMat=skin;skin.emissiveColor.set(.27,.30,.32);}
+     if(part.kind==='windows'){windowMat=skin;skin.emissiveColor=new B.Color3(.25,.14,.055)}
+     mesh.parent=root;mesh.useVertexColors=true;mesh.material=skin;
+   }
+   const label=new B.TransformNode(key+' label',scene);label.parent=root;
+   const gem=B.MeshBuilder.CreatePolyhedron(key+' core',{type:1,size:6.4},scene);gem.parent=root;gem.position.set(0,plan.crest+5,-9);gem.scaling.y=1.28;
+   const crystal=new B.StandardMaterial(key+' crystal',scene);gem.material=crystal;
+   // Livery is baked into the six batched parts, not duplicated animated banners.
+   return {root,label,gem,crystal,energy,windowMat,snowMat,alpine:true,banners:[],base:true,upgrades:[],flashes:[],lastLevel:1,fortress:plan.name};
+ }
  function updateTowerKit(poses,t,withFortresses){let seen=new Set(),out=[];for(let p of poses){let m=/^(tower|base):(\d):1(?:[:]|$)/.exec(p.key);if(!m){
    const broken=/^(tower|base):(\d):0/.exec(p.key);
    if(broken&&p.destroyedAt){
@@ -494,11 +548,11 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
        if(age<.6)continue
      }
    }
-   out.push(p);continue}let key=m[1]+':'+m[2]+':'+p.x+':'+p.y,model=towerModels.get(key);if(!model){model=withFortresses&&m[1]==='base'?sakuraFort(key,Number(m[2])):makeFort(key,Number(m[2]),m[1]==='base');towerModels.set(key,model);for(let u of model.upgrades)u.group.setEnabled(false);model.label.setEnabled(false);for(let mesh of model.root.getChildMeshes()){mesh.isPickable=false;if(shadowGen){mesh.receiveShadows=true;shadowBoundsSafe.add(mesh);shadowGen.addShadowCaster(mesh,false)}}}seen.add(key);
+   out.push(p);continue}let key=m[1]+':'+m[2]+':'+p.x+':'+p.y,model=towerModels.get(key);if(!model){model=ice&&m[1]==='base'?alpineFort(key,Number(m[2])):withFortresses&&m[1]==='base'?sakuraFort(key,Number(m[2])):makeFort(key,Number(m[2]),m[1]==='base');towerModels.set(key,model);for(let u of model.upgrades)u.group.setEnabled(false);model.label.setEnabled(false);for(let mesh of model.root.getChildMeshes()){mesh.isPickable=false;if(shadowGen){mesh.receiveShadows=true;shadowBoundsSafe.add(mesh);shadowGen.addShadowCaster(mesh,false)}}}seen.add(key);
  if(!model.root.isEnabled())model.root.setEnabled(true);
  if(!model.placed){model.root.position.set(p.x,classic.height(p.x,p.y),p.y);model.root.freezeWorldMatrix();model.placed=true}
  if(model.lastLevel!==(p.tier||1))for(const u of model.upgrades)u.group.setEnabled(u.l<=(p.tier||1));model.gem.rotation.y=t;let hp=Math.max(0,Math.min(1,p.hp??1));
- for(let i=0;i<model.banners.length;i++)model.banners[i].setEnabled(hp>(i%2?.22:.4));let c=hp>.5?B.Color3.Lerp(new B.Color3(1,.65,.08),new B.Color3(.12,.85,1),(hp-.5)*2):B.Color3.Lerp(new B.Color3(1,.05,.03),new B.Color3(1,.65,.08),hp*2);model.crystal.diffuseColor=c;model.crystal.emissiveColor=c.scale((hp<.28?.75+.25*Math.sin(t*10):.65)*(1+(skySample?.lamp||0)*.34));for(let banner of model.banners)banner.rotation.y=Math.sin(t*3)*.13;model.energy.emissiveColor=model.energy.diffuseColor.scale(.65+.25*Math.sin(t*3));if(!model.base){const yaw=Math.PI/2-(p.angle||0);
+ for(let i=0;i<model.banners.length;i++)model.banners[i].setEnabled(hp>(i%2?.22:.4));let c=hp>.5?B.Color3.Lerp(new B.Color3(1,.65,.08),new B.Color3(.12,.85,1),(hp-.5)*2):B.Color3.Lerp(new B.Color3(1,.05,.03),new B.Color3(1,.65,.08),hp*2);model.crystal.diffuseColor=c;model.crystal.emissiveColor=c.scale((hp<.28?.75+.25*Math.sin(t*10):.65)*(1+(skySample?.lamp||0)*.34));for(let banner of model.banners)banner.rotation.y=Math.sin(t*3)*.13;if(!model.alpine)model.energy.emissiveColor=model.energy.diffuseColor.scale(.65+.25*Math.sin(t*3));if(model.windowMat){const lamp=skySample?.lamp||0;model.windowMat.emissiveColor.set(.14+.69*lamp,.07+.42*lamp,.025+.12*lamp);const c=.52-.30*lamp;model.snowMat?.emissiveColor.set(c,c*1.08,c*1.16)}if(!model.base){const yaw=Math.PI/2-(p.angle||0);
  model.pivot.rotation.y=yaw;model.lastFrame=t;
  const tier=p.tier||1;
  if(model.lastLevel!==tier){
@@ -508,7 +562,7 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
    if(m.root.isEnabled())m.root.setEnabled(false);
    if(m.fragments){m.fragments.dispose(false,false);m.fragments=null;m.debris=null}
  }window.LCTowerStatus='original '+seen.size;return out}
- function setup(w,readyGround=null){clearWorld();ice=w.ice||null;
+ function setup(w,readyGround=null){clearWorld();ice=w.ice||null;if(ice)snowTracks=createSnowTracks(B,scene,ice,w,mobile);
   sakuraPresetActive=w.index===0&&!readyGround||!!ice;
   sakuraPresetTier=window.classicHUD?.quality||'High';
   sakuraPresetUltra=sakuraPresetActive&&sakuraPresetTier==='Ultra';
@@ -525,7 +579,7 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
 
   if(!readyGround){worldId=w.id;classic.setup(w);
    if(shadowGen){for(const m of classic.shadowCasters()){if(m.name==='vermilion stone crossing')shadowBoundsSafe.add(m);shadowGen.addShadowCaster(m,false)}for(const rig of heroRigs.values()){if(sakuraPresetActive){heroCastOwners.set(rig.mesh,rig.mesh);shadowGen.addShadowCaster(rig.mesh,false)}else shadowGen.addShadowCaster(rig.mesh,false)}for(const u of customHeroes.values())syncNativeHeroCasters(u);}
-   return}const ambient=['#eef2e0','#aacbdf','#ead6b8','#c4e5ff','#dae5ce'][w.index],direct=['#ffe6cb','#cceaff','#ffe0b4','#e1f4ff','#e5ddc0'][w.index];hemi.diffuse=B.Color3.FromHexString(ambient);sun.diffuse=B.Color3.FromHexString(direct);worldId=w.id;let S=w.size,ext=material('exterior',w.index===3?'#8faab0':w.index===2?'#3e4d54':'#506e59',false);mats.push(ext);plane('exterior',ice?-650:-260,ice?650:260,S+(ice?650:260),-S-(ice?650:260),ice?-14:-5,ext);scene.clearColor=B.Color4.FromColor3(ext.diffuseColor,1);
+   return}const ambient=['#eef2e0','#aacbdf','#ead6b8','#c4e5ff','#dae5ce'][w.index],direct=['#ffe6cb','#cceaff','#ffe0b4','#e1f4ff','#e5ddc0'][w.index];hemi.diffuse=B.Color3.FromHexString(ambient);sun.diffuse=B.Color3.FromHexString(direct);worldId=w.id;let S=w.size,ext=material('exterior',w.index===3?'#8faab0':w.index===2?'#3e4d54':'#506e59',false);mats.push(ext);if(ice)iceCloudSea(S);else plane('exterior',-260,260,S+260,-S-260,-5,ext);scene.clearColor=B.Color4.FromColor3(ext.diffuseColor,1);
   const rockTex=ice?iceRockTexture():null;let ground=readyGround||terrainCanvas(w,neoMode(w,settings)),tx=new B.DynamicTexture('painted-terrain',{width:ground.width,height:ground.height},scene,true,B.Texture.TRILINEAR_SAMPLINGMODE);tx.getContext().drawImage(ground,0,0);tx.update(false);tx.anisotropicFilteringLevel=4;textures.push(tx);let gm=material('terrain','#ffffff',sakuraPresetActive||!!shadowGen);gm.emissiveColor=B.Color3.Black();if(sakuraPresetActive||shadowGen){gm.diffuseTexture=tx;gm.specularColor=B.Color3.Black()}else{gm.emissiveTexture=tx;gm.diffuseColor=B.Color3.Black()}mats.push(gm);let land=ice?iceTerrain(S,gm):plane('terrain',0,0,S,-S,0,gm);land.receiveShadows=!!shadowGen;if(ice){iceCliffRim(S,rockTex);iceBridges();iceSnowBanks(w,gm);iceFrozenPatches(w);}else makeWater(ground.lcWater||[]);
   const district=neoMode(w,settings);
   if(district!=='off')w.neoPad=z=>neoPad(w,z,district);
@@ -551,7 +605,31 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  function iceSnowBanks(w,mat){const P=[],N=[],U=[],I=[],n=28,rows=6;for(const z of w.bush){const start=P.length/3,r=z.r,rot=(z.x+z.y)*.006,c=Math.cos(rot),s=Math.sin(rot);const height=(x,y)=>{let dx=x-z.x,dy=y-z.y,a=(dx*c+dy*s)/r,b=(-dx*s+dy*c)/(r*.84),d=Math.hypot(a,b),ang=Math.atan2(b,a),edge=.98+.10*Math.sin(3*ang+.7)+.06*Math.cos(5*ang-1.2),u=d/edge,crest=Math.pow(Math.max(0,1-u*u),1.45);return ice.land(x,y)+r*.50*crest*(.88+.12*Math.sin(a*4+b*3)+.09*Math.cos(b*5))-.3};for(let j=0;j<=rows;j++)for(let k=0;k<n;k++){let a=k*2*Math.PI/n,edge=.98+.10*Math.sin(3*a+.7)+.06*Math.cos(5*a-1.2),d=j/rows,dx=Math.cos(a)*d*r*edge,dy=Math.sin(a)*d*r*.84*edge,x=z.x+c*dx-s*dy,y=z.y+s*dx+c*dy,h=height(x,y),nx=(height(x-1,y)-height(x+1,y))*.5,nz=(height(x,y-1)-height(x,y+1))*.5,L=Math.hypot(nx,1,nz);P.push(x,h,y);N.push(nx/L,1/L,nz/L);U.push(x/w.size,y/w.size)}for(let j=0;j<rows;j++)for(let k=0;k<n;k++){let a=start+j*n+k,b=start+j*n+(k+1)%n,c=a+n,d=b+n;I.push(a,c,b,b,c,d)}}let m=new B.Mesh('world-snowdrifts',scene),v=new B.VertexData();v.positions=P;v.normals=N;v.uvs=U;v.indices=I;v.applyToMesh(m);m.material=mat;m.isPickable=false;m.receiveShadows=!!shadowGen;m.freezeWorldMatrix();objects.push(m)}
  // A single translucent, terrain-conforming ice skin catches the actual sky light. No extra lights or reflections pass.
  function iceFrozenPatches(w){if(!ice.icePatches.length)return;const tex=new B.DynamicTexture('frosted-ice-skin',128,scene,true),g=tex.getContext();g.clearRect(0,0,128,128);const gr=g.createRadialGradient(64,64,10,64,64,64);gr.addColorStop(0,'rgba(188,222,226,.56)');gr.addColorStop(.7,'rgba(155,204,214,.42)');gr.addColorStop(1,'rgba(220,240,243,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);for(let j=0;j<90;j++){const a=j*2.39996,r=61*Math.sqrt((j+.5)/90),x=64+Math.cos(a)*r,y=64+Math.sin(a)*r;g.fillStyle=j%3?'rgba(221,242,243,.11)':'rgba(87,137,155,.09)';g.fillRect(x,y,2+j%4,1+j%2)}tex.hasAlpha=true;tex.update(false);textures.push(tex);const mat=material('ice-skin','#b6d9df',true);mat.diffuseTexture=tex;mat.useAlphaFromDiffuseTexture=true;mat.specularColor.set(.32,.38,.40);mat.specularPower=66;mat.disableDepthWrite=true;mats.push(mat);const P=[],N=[],U=[],I=[],n=32,R=7;for(const p of ice.icePatches){const start=P.length/3;for(let j=0;j<=R;j++)for(let k=0;k<n;k++){const a=k*2*Math.PI/n,rr=j/R,ex=Math.cos(a)*rr,ey=Math.sin(a)*rr,e=ice.iceEdge(p,a),dx=ex*p.rx*e,dy=ey*p.ry*e,c=Math.cos(p.angle),s=Math.sin(p.angle),x=p.x+dx*c-dy*s,z=p.y+dx*s+dy*c,h=ice.land(x,z),nx=(ice.land(x-1,z)-ice.land(x+1,z))*.5,nz=(ice.land(x,z-1)-ice.land(x,z+1))*.5,L=Math.hypot(nx,1,nz);P.push(x,h+.48,z);N.push(nx/L,1/L,nz/L);U.push(.5+ex*.5,.5+ey*.5)}for(let j=0;j<R;j++)for(let k=0;k<n;k++){let a=start+j*n+k,b=start+j*n+(k+1)%n,c=a+n,d=b+n;I.push(a,c,b,b,c,d)}}const m=new B.Mesh('ice-skin-overlay',scene),v=new B.VertexData();v.positions=P;v.normals=N;v.uvs=U;v.indices=I;v.applyToMesh(m);m.material=mat;m.isPickable=false;m.receiveShadows=!!shadowGen;objects.push(m);m.freezeWorldMatrix()}
- function iceCliffRim(S,rockTex){const P=[],N=[],I=[],C=[],U=[],n=Math.ceil(S/48);const edge=(side,t,d)=>side===0?[-d,t]:side===1?[S+d,t]:side===2?[t,-d]:[t,S+d];for(let side=0;side<4;side++)for(let i=0;i<n;i++){const t0=i*S/n,t1=(i+1)*S/n,ts=[t0,t1],rows=[0,28,82,160,450],top=ts.map(t=>{const [x,z]=edge(side,t,0);return ice.land(x,z)}),k=P.length/3;for(let row=0;row<rows.length;row++)for(let j=0;j<2;j++){const t=ts[j],d=rows[row]*(1+.12*Math.sin(t*.047+side)),[x,z]=edge(side,t,d),y=row===0?top[j]:row===1?top[j]-18:row===2?top[j]*.37-20:row===3?-4:-13;P.push(x,y,z);U.push(t/90,row*.44);let col=row===0?[.79,.87,.90]:row===1?[.59,.69,.74]:row===2?[.38,.46,.53]:[.30,.39,.46];C.push(...col,1)}for(let row=0;row<rows.length-1;row++){let a=k+row*2,b=a+1,c=a+2,d=a+3;I.push(a,c,b,b,c,d)}}B.VertexData.ComputeNormals(P,I,N);let m=new B.Mesh('world-cliff-rim',scene),v=new B.VertexData();v.positions=P;v.normals=N;v.indices=I;v.colors=C;v.uvs=U;v.applyToMesh(m);const mat=material('rim-rock','#ffffff',true);mat.backFaceCulling=false;mat.diffuseTexture=rockTex;mat.specularColor.set(.04,.04,.04);m.material=mat;m.useVertexColors=true;m.isPickable=false;objects.push(m);mats.push(mat)}
+ function iceCloudSea(S){
+  const n=640,tex=new B.DynamicTexture('summit-cloud-sea',{width:n,height:n},scene,true,B.Texture.TRILINEAR_SAMPLINGMODE),g=tex.getContext(),im=g.createImageData(n,n);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const [r,b,c]=cloudPixel(x/n,y/n),i=(y*n+x)*4;im.data[i]=r;im.data[i+1]=b;im.data[i+2]=c;im.data[i+3]=255;}
+  g.putImageData(im,0,0);tex.update(false);tex.wrapU=tex.wrapV=B.Texture.WRAP_ADDRESSMODE;textures.push(tex);cloudSeaTex=tex;
+  const mat=material('sea-of-clouds','#ffffff',false);mat.diffuseColor=B.Color3.Black();mat.emissiveColor=B.Color3.Black();mat.emissiveTexture=tex;mat.specularColor=B.Color3.Black();mats.push(mat);cloudSeaMat=mat;
+  const m=plane('summit-cloud-sea',-4200,4200,S+4200,-S-4200,CLOUD_HEIGHT,mat);m.freezeWorldMatrix();
+  // A single soft mist layer hugs the mountain below its rim, hiding the hard lower edge.
+  // Outside-only alpha mask: cannot cover the board or combat.
+  const N=384,pad=1500,span=S+2*pad,t=new B.DynamicTexture('summit-cloud-mist',{width:N,height:N},scene,true,B.Texture.TRILINEAR_SAMPLINGMODE),ctx=t.getContext(),pix=ctx.createImageData(N,N);
+  const smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    const wx=x/(N-1)*span-pad,wz=y/(N-1)*span-pad,out=Math.max(0,-wx,wx-S,-wz,wz-S);
+    const [R,G,C]=cloudPixel(x/N+.17,y/N+.23),opacity=smooth((out-14)/155)*(1-smooth((out-520)/760))*(.50+.43*smooth((R-135)/105));
+    const i=4*(y*N+x);pix.data[i]=R;pix.data[i+1]=G;pix.data[i+2]=C;pix.data[i+3]=Math.round(255*opacity);
+  }
+  ctx.putImageData(pix,0,0);t.hasAlpha=true;t.update(false);textures.push(t);cloudMistTex=t;
+  const mist=material('summit-low-cloud-mist','#ffffff',false);mist.diffuseColor=B.Color3.Black();mist.emissiveColor=B.Color3.Black();mist.diffuseTexture=t;mist.emissiveTexture=t;mist.useAlphaFromDiffuseTexture=true;mist.transparencyMode=B.Material.MATERIAL_ALPHABLEND;mist.disableDepthWrite=true;mats.push(mist);
+  const layer=plane('summit-cloud-mist',-pad,pad,S+pad,-S-pad,-172,mist);layer.freezeWorldMatrix();
+
+ }
+ function iceCliffRim(S,rockTex){
+  const {positions,indices,colors,uvs}=summitCliffs(S,ice.land),normals=[];B.VertexData.ComputeNormals(positions,indices,normals,{useRightHandedSystem:true});
+  const m=new B.Mesh('world-cliff-rim',scene),v=new B.VertexData();Object.assign(v,{positions,indices,colors,uvs,normals});v.applyToMesh(m);
+  const mat=material('rim-rock','#ffffff',true);mat.backFaceCulling=false;mat.twoSidedLighting=true;mat.diffuseTexture=rockTex;mat.specularColor.set(.04,.04,.04);mat.emissiveColor.set(.10,.13,.16);m.material=mat;m.useVertexColors=true;m.isPickable=false;objects.push(m);mats.push(mat);m.freezeWorldMatrix();
+ }
  function iceBridges(){
   const groups=new Map(),q=new B.Quaternion(),axis=new B.Vector3(0,1,0),p=new B.Vector3(),sc=new B.Vector3();
   function box(color,x,y,z,sx,sy,sz,yaw=0,extra=null){if(!groups.has(color))groups.set(color,[]);q.copyFrom(extra||B.Quaternion.RotationAxis(axis,yaw));sc.set(sx,sy,sz);p.set(x,y,z);groups.get(color).push(...B.Matrix.Compose(sc,q,p).m)}
@@ -828,10 +906,10 @@ if(g){
   const res=settings.get('native')==='1'?1:Math.min(scale,({Low:.58,Medium:.78,High:.92,Ultra:1})[window.classicHUD?.quality]||1);const full=settings.get('native')==='1';
   let rw=Math.max(1,Math.round((full?canvas.clientWidth*devicePixelRatio:v.width*res)/2)*2),rh=Math.max(1,Math.round((full?canvas.clientHeight*devicePixelRatio:v.height*res)/2)*2);if(canvas.width!==rw||canvas.height!==rh)engine.setSize(rw,rh,true);
   let W=v.cw/v.scale,H=v.ch/v.scale,offset=H*.045,cx=v.cam.x,cy=-v.cam.y,d=5500;camera.orthoLeft=-W/2;camera.orthoRight=W/2;camera.orthoTop=H/2+offset;camera.orthoBottom=-H/2+offset;const camY=ice?ice.surface(cx,-cy):0;camera.position.set(cx-v.sa*v.cos*d,v.sin*d+camY,-cy+v.ca*v.cos*d);camera.setTarget(new B.Vector3(cx,camY,-cy));camera.getProjectionMatrix(true);
-  if(waterTex){waterTex.uOffset=v.time*.023;waterTex.vOffset=v.time*.011}const sky=skyFor(w,v);if(shadowGen&&frame%2===0){
+  if(cloudSeaTex){cloudSeaTex.uOffset=v.time*.000095;cloudSeaTex.vOffset=v.time*.000043;}if(waterTex){waterTex.uOffset=v.time*.023;waterTex.vOffset=v.time*.011}const sky=skyFor(w,v);if(shadowGen&&frame%2===0){
    if(sky&&window.classicHUD?.dayNight!=='day'){const d=sky.sunDirection;sun.position.set(v.cam.x-d[0]*1000,-d[1]*1000,v.cam.y-d[2]*1000);}
    else sun.position.set(v.cam.x-450,900,v.cam.y+350)
-  }if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y)}if(w.index===0&&settings.get("legacyWorld")!=="1")classic.update(v,sky);campArt.sync(w);campArt.update({x:v.cam.x,z:v.cam.y},Math.hypot(W,H)*.72+105,v,Math.min(.1,avg*.001));atmosphere.update(v,w,classic.height,sky);updateContacts(v.contacts||[],sameTerrain);updateHeroShadows(v.contacts||[],sky);updateEffects(v.effects||[]);let newPet=fox&&rigEnabled?v.fox:null;if(newPet){fox.setVariant?.(newPet.variant);fox.update(newPet,v.heroTime??v.time,(x,y)=>classic.height(x,y));fox.root.position.y+=classic.height(newPet.x,newPet.y)}else fox?.hide();nightHuntView.sync(w,v);wolfView.sync(w,v);scarabView.sync(w,v);lordView.sync(w,v.siegeLord?{...v,bosses:[...(v.bosses||[]),v.siegeLord]}:v);if(jungleNativeOnly&&!jungleLordRecovery&&!jungleModels.has('lord')&&!candidateJungle(w,'lord')&&(v.bosses||[]).some(z=>z.kind==='lord'&&z.hp>0&&!lordView.has(z))){
+  }if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y)}if(w.index===0&&settings.get("legacyWorld")!=="1")classic.update(v,sky);campArt.sync(w,ice?w.bosses:undefined);campArt.update({x:v.cam.x,z:v.cam.y},Math.hypot(W,H)*.72+105,v,Math.min(.1,avg*.001));atmosphere.update(v,w,classic.height,sky);snowTrackCount=snowTracks?.update(v)||0;updateContacts(v.contacts||[],sameTerrain);updateHeroShadows(v.contacts||[],sky);updateEffects(v.effects||[]);let newPet=fox&&rigEnabled?v.fox:null;if(newPet){fox.setVariant?.(newPet.variant);fox.update(newPet,v.heroTime??v.time,(x,y)=>classic.height(x,y));fox.root.position.y+=classic.height(newPet.x,newPet.y)}else fox?.hide();nightHuntView.sync(w,v);wolfView.sync(w,v);scarabView.sync(w,v);lordView.sync(w,v.siegeLord?{...v,bosses:[...(v.bosses||[]),v.siegeLord]}:v);if(jungleNativeOnly&&!jungleLordRecovery&&!jungleModels.has('lord')&&!candidateJungle(w,'lord')&&(v.bosses||[]).some(z=>z.kind==='lord'&&z.hp>0&&!lordView.has(z))){
    jungleLordRecovery=withJungleArchiveBudget(archiveRequest,signal=>loadJungleArchive(['lord'],null,signal)).catch(e=>{if(!scene.isDisposed)console.warn('Jungle Lord recovery',e)});
   }plasmaView.sync(w,v);droneView.sync(w,v);const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!wolfView.has(p.neutral)&&!scarabView.has(p.neutral)&&!lordView.has(p.neutral)&&!plasmaView.has(p.neutral)&&!droneView.has(p.neutral)&&!jungleHidden.has(p.key));updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time,fortressOn(w.index,settings)));updateRigs(v.heroes||[],v.heroTime??v.time,w.index===0);updatePartyFoxRender(v,w.index===0);if(w.index===0&&v.bushLife){bushInsect??=makeBushLifeVisual(B,scene);bushInsect.update(v.bushLife,v.heroTime??v.time,classic.height);}else bushInsect?.hide();characterDebug(v.characterDebug);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
  }
@@ -889,7 +967,7 @@ if(g){
  const u=jungleUnits.get(z);
  return {model:u?.type==='energygolem'?'Энергоголем · оригинальная GLB':u?'Классическая GLB':'Резервная модель',bones:u?.skeletons[0]?.bones.length||0,clip:u?.active?.name||null,clips:u?u.groups.filter(g=>!u.oreDeath||!/^jungle-Death$/i.test(g.name)).map(g=>g.name):[],
  behavior:u?.guardianCast?.action||z.monsterAction||'Idle',threat:z.attacker?Math.round(Math.hypot(z.attacker.x-z.x,z.attacker.y-z.y))+' ед.':'нет цели'};
- },info(){return {deathAudit:settings.get('deathAudit')==='1'?[...customHeroes].filter(([,u])=>u.visible&&u.deathContact).map(([id,u])=>({id,age:u.deathAge,opacity:u.stealthAlpha,...u.deathContact})):undefined,heroShadows:{...heroShadowStats},graphicsPreset:sakuraPresetActive?{tier:sakuraPresetTier,shadows:!!shadowGen&&scene.shadowsEnabled,shadowMapSize:shadowGen?.getShadowMap()?.getSize()?.width||0,customHeroShadowCasters:sakuraPresetActive&&shadowGen?[...customHeroes.values()].reduce((n,u)=>n+u.a.meshes.filter(m=>shadowGen.getShadowMap().renderList?.includes(m)).length,0):0,bloom:!!post?.bloomEnabled,fxaa:!!post?.fxaaEnabled,abilityLight:!!localLight}:null,engine:'Babylon.js '+B.Engine.Version,api:engine.isWebGPU?'WebGPU':'WebGL',riggedHeroes:rigEnabled?heroRigs.size:0,customHeroAssets:customHeroes.size,classicJungleAssets:new Set([...jungleModels.keys(),...(final04Current?.keys()||[])]).size-Number(jungleModels.has('energygolem')),final04:{lod:final04Tier,loaded:[...(final04Current?.keys()||[])],fxEnabled:final04FXEnabled,fxAssets:[...final04FX.keys()],mayk:customHeroes.get(1)?.finalMayk?{candidate:true,bones:customHeroes.get(1)?.rigs[0]?.sk.bones.length,scarf:customHeroes.get(1)?.rigs[0]?.scarf?.count,clip:customHeroes.get(1)?.active?.name}:null,units:[...jungleUnits.values()].filter(u=>u.final04).map(u=>({type:u.type,clip:u.active?.name,reviveUntil:u.reviveUntil,fx:u.monsterFX?.animationGroups.find(g=>g.isPlaying)?.name||null,visualHeight:u.visualHeight}))},energyGolemLoaded:jungleModels.has('energygolem'),fortresses:[...towerModels.values()].filter(o=>o.fortress).map(o=>({name:o.fortress,visible:o.root.isEnabled(),destroying:!!o.debris,sections:o.debris?.length||5})),rigTriangles,roninAction:customHeroes.get(1)?.active?.name||roninGLB?.action,renderedFrames:frame,sakuraNative:customHeroes.get(0)?.a.skeletons[0]?.bones.length||0,sakuraAction:customHeroes.get(0)?.active?.name||null,campArt:campArt.stats(),towerDustParticles:atmosphere.dustCount(),morningMist:atmosphere.mistCount(),dayNight:skySample?{phase:skySample.phase,sun:skySample.sunIntensity,hemi:skySample.hemiIntensity,lamp:skySample.lamp,mist:skySample.mist}:null,drawCalls:calls,meanFPS,resolution:canvas.width+'×'+canvas.height,animations:scene.animatables.length,nightHunt:nightHuntView.info(),partyFoxStats:partyFoxRenderer?.info?.(),foxAction:fox?.action,foxClips:fox?.clips?.size,foxVisible:fox?.root.isEnabled(),roninMetrics:roninGLB?.metrics,fps:Math.round(1000/avg),scale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),mobile,shadows:!!shadowGen&&scene.shadowsEnabled,art:paint?'hand-painted':studio?'studio':'classic',referenceStatus,surfaceTextures:paint?.textureCount||studio?.textureCount||0,terrainSource,waterCount,worldBatches,worldInstances,sceneryGLB:sceneryLibrary.size,sceneryPlaced,sceneryErrors:sceneryFailures.size,...(classic.info().worldInstances?classic.info():{}),particles:atmosphere.count(),bloom:!!post?.bloomEnabled,p95:Math.round(p95*10)/10,p99:Math.round(p99*10)/10,fps1low:Math.round(fps1low),samples:samples.length,cpu:Math.round(cpu*10)/10,gpuMs:instrumentation?Math.round(instrumentation.gpuFrameTimeCounter.average/1e5)/10:null,frameMs:Math.round(avg*10)/10,activeMeshes:scene.getActiveMeshes().length,quality:high?'high':fast?'performance':'balanced',activeIndices:scene.getActiveIndices(),cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){for(const u of jungleUnits.values())stopMonsterFX(u);nightHuntView.dispose();wolfView.dispose();scarabView.dispose();lordView.dispose();plasmaView.dispose();droneView.dispose();clearWorld();for(const a of sceneryLibrary.values())a.dispose();sceneryLibrary.clear();poses.clear();activePoses.clear();for(let r of heroRigs.values())r.dispose();heroRigs.clear();instrumentation?.dispose();atmosphere.dispose();fox?.dispose();referenceHero?.dispose();roninGLB?.dispose();armorTex.dispose();paint?.dispose();studio?.dispose();post?.dispose();shadowGen?.dispose();scene.dispose();engine.dispose()}};
+ },info(){return {snowTrackCount,deathAudit:settings.get('deathAudit')==='1'?[...customHeroes].filter(([,u])=>u.visible&&u.deathContact).map(([id,u])=>({id,age:u.deathAge,opacity:u.stealthAlpha,...u.deathContact})):undefined,heroShadows:{...heroShadowStats},graphicsPreset:sakuraPresetActive?{tier:sakuraPresetTier,shadows:!!shadowGen&&scene.shadowsEnabled,shadowMapSize:shadowGen?.getShadowMap()?.getSize()?.width||0,customHeroShadowCasters:sakuraPresetActive&&shadowGen?[...customHeroes.values()].reduce((n,u)=>n+u.a.meshes.filter(m=>shadowGen.getShadowMap().renderList?.includes(m)).length,0):0,bloom:!!post?.bloomEnabled,fxaa:!!post?.fxaaEnabled,abilityLight:!!localLight}:null,engine:'Babylon.js '+B.Engine.Version,api:engine.isWebGPU?'WebGPU':'WebGL',riggedHeroes:rigEnabled?heroRigs.size:0,customHeroAssets:customHeroes.size,classicJungleAssets:new Set([...jungleModels.keys(),...(final04Current?.keys()||[])]).size-Number(jungleModels.has('energygolem')),final04:{lod:final04Tier,loaded:[...(final04Current?.keys()||[])],fxEnabled:final04FXEnabled,fxAssets:[...final04FX.keys()],mayk:customHeroes.get(1)?.finalMayk?{candidate:true,bones:customHeroes.get(1)?.rigs[0]?.sk.bones.length,scarf:customHeroes.get(1)?.rigs[0]?.scarf?.count,clip:customHeroes.get(1)?.active?.name}:null,units:[...jungleUnits.values()].filter(u=>u.final04).map(u=>({type:u.type,clip:u.active?.name,reviveUntil:u.reviveUntil,fx:u.monsterFX?.animationGroups.find(g=>g.isPlaying)?.name||null,visualHeight:u.visualHeight}))},energyGolemLoaded:jungleModels.has('energygolem'),fortresses:[...towerModels.values()].filter(o=>o.fortress).map(o=>({name:o.fortress,visible:o.root.isEnabled(),destroying:!!o.debris,sections:o.debris?.length||5})),rigTriangles,roninAction:customHeroes.get(1)?.active?.name||roninGLB?.action,renderedFrames:frame,sakuraNative:customHeroes.get(0)?.a.skeletons[0]?.bones.length||0,sakuraAction:customHeroes.get(0)?.active?.name||null,campArt:campArt.stats(),towerDustParticles:atmosphere.dustCount(),morningMist:atmosphere.mistCount(),dayNight:skySample?{phase:skySample.phase,sun:skySample.sunIntensity,hemi:skySample.hemiIntensity,lamp:skySample.lamp,mist:skySample.mist}:null,drawCalls:calls,meanFPS,resolution:canvas.width+'×'+canvas.height,animations:scene.animatables.length,nightHunt:nightHuntView.info(),partyFoxStats:partyFoxRenderer?.info?.(),foxAction:fox?.action,foxClips:fox?.clips?.size,foxVisible:fox?.root.isEnabled(),roninMetrics:roninGLB?.metrics,fps:Math.round(1000/avg),scale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),mobile,shadows:!!shadowGen&&scene.shadowsEnabled,art:paint?'hand-painted':studio?'studio':'classic',referenceStatus,surfaceTextures:paint?.textureCount||studio?.textureCount||0,terrainSource,waterCount,worldBatches,worldInstances,sceneryGLB:sceneryLibrary.size,sceneryPlaced,sceneryErrors:sceneryFailures.size,...(classic.info().worldInstances?classic.info():{}),particles:atmosphere.count(),bloom:!!post?.bloomEnabled,p95:Math.round(p95*10)/10,p99:Math.round(p99*10)/10,fps1low:Math.round(fps1low),samples:samples.length,cpu:Math.round(cpu*10)/10,gpuMs:instrumentation?Math.round(instrumentation.gpuFrameTimeCounter.average/1e5)/10:null,frameMs:Math.round(avg*10)/10,activeMeshes:scene.getActiveMeshes().length,quality:high?'high':fast?'performance':'balanced',activeIndices:scene.getActiveIndices(),cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){for(const u of jungleUnits.values())stopMonsterFX(u);nightHuntView.dispose();wolfView.dispose();scarabView.dispose();lordView.dispose();plasmaView.dispose();droneView.dispose();clearWorld();for(const a of sceneryLibrary.values())a.dispose();sceneryLibrary.clear();poses.clear();activePoses.clear();for(let r of heroRigs.values())r.dispose();heroRigs.clear();instrumentation?.dispose();atmosphere.dispose();fox?.dispose();referenceHero?.dispose();roninGLB?.dispose();armorTex.dispose();paint?.dispose();studio?.dispose();post?.dispose();shadowGen?.dispose();scene.dispose();engine.dispose()}};
 }
 async function createAsync(canvas,allowGpu=true){
  const B=window.BABYLON,p=new URLSearchParams(location.search);if(allowGpu&&p.get('gpu')!=='0'&&B.WebGPUEngine&&await B.WebGPUEngine.IsSupportedAsync){let e;try{e=new B.WebGPUEngine(canvas,{antialias:false,adaptToDeviceRatio:false});await e.initAsync();return create(canvas,e)}catch(err){console.warn('WebGPU initialization failed',err);e?.dispose();const replacement=canvas.cloneNode();canvas.replaceWith(replacement);return create(replacement)}}
