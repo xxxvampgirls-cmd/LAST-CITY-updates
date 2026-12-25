@@ -411,6 +411,17 @@
       "license": "Original LAST CITY art, own anatomical corrections and CC0 motion references; see companion LICENSE.txt",
       "status": "published_verified_classic_1793",
       "release_commit": "94ca6b611b03829c90acbf464db59bc9f46545dd"
+    },
+    {
+      "id": "oreshek-squirrel-bounds-1794",
+      "kind": "character-pet",
+      "path": "arena/classic/companions/oreshek.glb",
+      "bytes": 4388112,
+      "sha256": "03906828b835c1adec4f35129b057ec2c5d71505f3bd0b155b4d102a01f05c54",
+      "joints": 38,
+      "animations": 35,
+      "license": "Original LAST CITY artwork, own corrected squirrel locomotion; source attribution unchanged",
+      "status": "local_verified_pending_visual_and_ci"
     }
   ]
 }

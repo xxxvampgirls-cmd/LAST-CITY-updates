@@ -1,4 +1,4 @@
-import './classic-companion-species.js?v=petbatch1793';
+import './classic-companion-species.js?v=night1794';
 import {floorContact} from './classic-feet.mjs?v=monster1';
 
 // Vuena's CC0 sample supplies species-specific skins, skeletons and clips.
@@ -54,7 +54,7 @@ export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
     const next=clips.get(wanted)||clips.get('idle');
     const moving=!p.testClip&&(wanted==='walk'||wanted==='run'||wanted==='trot'||wanted==='fly'&&p.speed>3&&!p.summon);
     const authored={volchok:[.28/.65,.35/.31],pushinka:[.22/.65,.29/.31],persik:[.25/.65,.32/.31]}[species];
-    const stride=(authored?authored[wanted==='run'?1:0]*scale:species==='hohotala'?(wanted==='run'?7.665:3.853):species==='buran'?(wanted==='run'?13.1:wanted==='trot'?9.4:8.4):species==='oreshek'?(wanted==='run'?11.6:wanted==='trot'?4.8:4.4):species==='polosatik'?(wanted==='run'?22:14):species==='tigritsa'?(wanted==='run'?24:16):species==='shustrik'?(wanted==='run'?20:14):species==='smile'?(wanted==='run'?18:12):species==='polar'?(wanted==='run'?22:15):species==='panda'?(wanted==='run'?19:13):wanted==='fly'?41:wanted==='run'?23:12)*k;
+    const stride=(authored?authored[wanted==='run'?1:0]*scale:species==='hohotala'?(wanted==='run'?7.665:3.853):species==='buran'?(wanted==='run'?13.1:wanted==='trot'?9.4:8.4):species==='oreshek'?(wanted==='run'?15.894:wanted==='trot'?8.292:3.732):species==='polosatik'?(wanted==='run'?22:14):species==='tigritsa'?(wanted==='run'?24:16):species==='shustrik'?(wanted==='run'?20:14):species==='smile'?(wanted==='run'?18:12):species==='polar'?(wanted==='run'?22:15):species==='panda'?(wanted==='run'?19:13):wanted==='fly'?41:wanted==='run'?23:12)*k;
     const dist=Math.hypot(p.x-(lastX??p.x),p.y-(lastY??p.y));
     lastX=p.x;lastY=p.y;
     if(moving&&dist<40)phase=(phase+dist/stride)%1;

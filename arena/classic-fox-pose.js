@@ -146,6 +146,7 @@
    if(f.pose==='whimper'&&f.poseAge<.6)return;
    transition(f,f.moving?(f.gait==='run'?'run':'walk'):'lie');return;
   }
+  if(f.state==='panic'){f.poseDanger=true;transition(f,f.moving?'run':'alert');return;}
   const wasDanger=f.poseDanger;f.poseDanger=Boolean(h?.danger);
   if(wasReturn&&!f.poseDanger&&!h?.attacking){transition(f,'reunion');return;}
   if(f.poseDanger&&!wasDanger){transition(f,'startled');return;}

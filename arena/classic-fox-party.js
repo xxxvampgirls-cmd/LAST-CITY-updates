@@ -23,7 +23,7 @@
   const REST=new Set(['sit','lie','sleep','groom','scratch','yawn','stretch','play-bow','ear-twitch']);
   function mix(n){n=Math.imul((n^(n>>>16))>>>0,0x45d9f3b);n=Math.imul((n^(n>>>16))>>>0,0x45d9f3b);return ((n^(n>>>16))>>>0)/4294967296}
   function idNumber(id){if(Number.isFinite(id))return id|0;let a=0;for(const c of String(id))a=Math.imul(a,31)+c.charCodeAt(0)|0;return a}
-  function create({walkable=()=>true,route,home,canStep,detour,shelter,seed=741}={}){
+  function create({walkable=()=>true,route,home,canStep,detour,shelter,scout,seed=741}={}){
     const foxes=[],byId=new Map(),social=getSocial()?.create({clear,seed});
     let now=0,budget=0;
     function legal(p,h){return point(p)&&walkable(p.x,p.y,h)}
@@ -82,7 +82,7 @@
       const f={id:'fox-'+id,ownerId:id,profile:style.name,style,team:h.team,species:h.species||'fox',x:h.x,y:h.y,angle:Number.isFinite(h.angle)?h.angle:0,
         state:'idle',gait:'idle',visible:false,moving:false,speed:0,phase:style.offset/TAU,actionAge:0,
         ownerX:h.x,ownerY:h.y,ownerSpeed:0,ownerAlive:h.alive!==false,nextDecision:now+(style.offset/TAU)*.18,
-        nextRoute:now,nextProbe:now,nextMove:now,waypoint:null,goal:null,path:[],pathTo:null,pathCursor:0,trail:[],stuck:0,terminal:false};
+        nextRoute:now,nextProbe:now,nextMove:now,waypoint:null,goal:null,path:[],pathTo:null,pathCursor:0,trail:[],stuck:0,terminal:false,scout:null,scoutPose:null};
       const p=h.alive===false?(home?.(h)||h):anchor(h,f,'idle',now);
       const spot=(h.alive===false?place(p,h):place(p,h,h))||place(h,h);
       if(spot){f.x=spot.x;f.y=spot.y;f.visible=true;}
@@ -107,7 +107,16 @@
         const a=Math.PI+h.team*Math.PI+f.style.offset*.46;
         return place(polar(base,a,18),h)||place(base,h)||f.goal;
       }
+      if(point(h.nightPanicGoal)&&dist(h,h.nightPanicGoal)<=110&&legal(h.nightPanicGoal,h)&&clear(f,h.nightPanicGoal,h))return h.nightPanicGoal;
+      if(point(h.nightDefense)&&dist(h,h.nightDefense)<=100){
+        const w=h.nightDefense,aim=angle(w,h);
+        for(const a of [0,.55,-.55,1.1,-1.1]){
+          const q=polar(w,aim+a,Math.max(24,(w.bodyRadius||14)+8));
+          if(dist(h,q)<100&&clear(f,q,h)&&clear(h,q,h)&&legal(q,h)&&!crowd(heroes,h,q.x,q.y,20))return q;
+        }
+      }
       if(f.coinGoal&&legal(f.coinGoal,h)&&clear(f,f.coinGoal,h))return f.coinGoal;
+      if(f.scout&&legal(f.scout.goal,h)&&clear(f,f.scout.goal,h))return f.scout.goal;
       if(f.state==='follow'&&!h.danger&&f.ownerSpeed<21&&dist(f,h)<125){
         if(REST.has(f.pose)&&legal(f,h))return {x:f.x,y:f.y};
         if(f.pose==='wander'||f.pose==='sniff'){
@@ -176,6 +185,31 @@
       }
       return q;
     }
+    // Oreshek's short independent lookout. Logical position always remains on
+    // the same walkable surface; callback offers a verified nearby terrain ledge.
+    function endScout(f){f.scout=null;f.scoutPose=null;f.nextScout=now+12+f.style.offset;f.goal=f.waypoint=null;f.path=[];f.pathCursor=0;f.nextDecision=f.nextProbe=now;}
+    function scoutStep(f,h,heroes,dt,state){
+      const safe=f.species==='oreshek'&&h.scoutAllowed&&state==='follow'&&!h.danger&&!h.attacking&&!h.coinGoal&&!h.socialBusy&&f.ownerSpeed<32&&dist(f,h)<110;
+      if(!safe){if(f.scout)endScout(f);return;}
+      if(f.scout){
+        const q=f.scout;
+        if(dist(h,q.goal)>100||now>=q.deadline||!legal(q.goal,h)||!clear(f,q.goal,h)||crowd(heroes,h,q.goal.x,q.goal.y,20)){endScout(f);return;}
+        if(dist(f,q.goal)<11){
+          if(q.goal.raised&&!q.downUntil&&q.lookUntil==null){q.upUntil??=now+.85;if(now<q.upUntil){f.scoutPose='jump';return;}}
+          if(q.lookUntil==null){q.lookUntil=now+1.25;q.lookStart=now;q.heading=angle(h,f);f.goal={x:f.x,y:f.y};}
+          if(now<q.lookUntil){f.scoutPose='look';f.angle=q.heading+Math.sin((now-q.lookStart)*6)*.55;}
+          else if(q.goal.raised&&!q.downUntil){q.downUntil=now+.65;const homeGoal=anchor(h,f,'follow',now);if(legal(homeGoal,h)&&clear(f,homeGoal,h)){q.goal=homeGoal;f.scoutPose='jump';f.goal=homeGoal;f.waypoint=null;f.nextProbe=now;}else endScout(f);}
+          else if(!q.downUntil||now>=q.downUntil)endScout(f);
+        }else if(q.downUntil){if(now>=q.downUntil)endScout(f);}
+        else if(q.goal.raised&&dist(f,q.goal)<28){q.upUntil??=now+.85;f.scoutPose='jump';}else f.scoutPose=null;
+        return;
+      }
+      if(now<(f.nextScout??(f.nextScout=now+7+f.style.offset)))return;
+      f.nextScout=now+12+f.style.offset;
+      const q=scout?.(f,h,heroes);
+      if(!point(q)||dist(f,q)>78||dist(q,h)>100||!legal(q,h)||!clear(f,q,h)||crowd(heroes,h,q.x,q.y,20))return;
+      f.scout={goal:q,deadline:now+3.8};f.goal=q;f.waypoint=null;f.nextDecision=f.nextProbe=now;
+    }
     function act(f,h,heroes,dt,outcome){
       if(f.species!==(h.species||'fox')){
         f.species=h.species||'fox';f.style=profile(h,f.ownerId);f.profile=f.style.name;
@@ -187,12 +221,12 @@
         if(!p)return;
         f.x=p.x;f.y=p.y;f.visible=true;
       }
-      if(!outcome&&shelter?.(f,h,dt))return;
+      if(!outcome&&shelter?.(f,h,dt)){if(f.scout)endScout(f);return;}
       const winner=outcome?.winnerTeam??(typeof outcome==='number'?outcome:null);
       const terminal=winner!==null||outcome?.finished===true;
       const state=terminal?(winner===h.team&&h.alive!==false?'victory':'idle'):
-        h.alive===false?'return':h.attacking?'combat':point(h.danger)?'caution':'follow';
-      if((state==='return')!==(f.state==='return')||terminal!==f.terminal||(shielding(state)||shielding(f.state))&&state!==f.state){
+        h.alive===false?'return':point(h.nightPanicGoal)?'panic':point(h.nightDefense)?'combat':h.attacking?'combat':point(h.danger)?'caution':'follow';
+      if((state==='return')!==(f.state==='return')||terminal!==f.terminal||(state==='panic'||f.state==='panic'||shielding(state)||shielding(f.state))&&state!==f.state){
         f.nextProbe=f.nextMove=f.nextDecision=now;f.nextRoute=Math.min(f.nextRoute,now);f.path=[];f.pathCursor=0;
       }
       const coinGoal=state==='follow'&&f.ownerSpeed<26&&point(h.coinGoal)&&!h.coinGoal.claimed?h.coinGoal:null;
@@ -201,6 +235,7 @@
       }
       f.terminal=terminal;
       alterState(f,state,dt);
+      scoutStep(f,h,heroes,dt,state);
       if(terminal){f.goal=null;f.moving=false;f.speed=0;f.gait='idle';getPose()?.advance(f,h,dt,now);return;}
       if(!f.goal||now>=f.nextDecision){
         f.goal=pickGoal(f,h,heroes);f.nextDecision=now+.125+f.style.offset*.009;
@@ -211,7 +246,7 @@
       if(q){
         const distGoal=dist(f,f.goal||q), d=dist(f,q), threshold=f.path.length?8:10;
         if(d>threshold&&now>=f.nextMove){
-          const cruise=state==='return'?220:shielding(state)?145:Math.max(84,f.ownerSpeed*.96);
+          const cruise=state==='panic'?205:state==='return'?220:shielding(state)?145:Math.max(84,f.ownerSpeed*.96);
           const lootPace=state==='follow'&&f.coinGoal&&f.goal===f.coinGoal&&!f.coinGoal.claimed?clamp(h.lootPace||1,1,1.32):1;
           const max=clamp((cruise+distGoal*.60)*lootPace,68,318),softStop=clamp((d-threshold)/22,.10,1);
           const wish=Math.min(d-threshold,max*softStop*dt), aim=angle(f,q);
