@@ -205,3 +205,9 @@
 - [Disney Animation: Animation](https://disneyanimation.com/process/animation/) — anticipation, weight, timing, follow-through, secondary action; учтено движение лопатки и последовательность опоры.
 - [Animation Mentor: Quadruped Walk](https://www.animationmentor.com/blog/tutorial-how-to-animate-a-quadruped-walk-cycle/) — отдельные фазы локтя, запястья/пальцев, перенос веса и контакт. Не переносить кошачьи пропорции на псовых.
 Добавлено в учебные материалы существующей Anatomy Lab. Встроены схемы фаз опоры и собственная библиотека GLB с редактированием ключа; источники не копируются в игру.
+### 25.12 · Орешек — настоящая анатомия и опора белки
+- [Hunt et al., Science 2021](https://pubmed.ncbi.nlm.nih.gov/34353955/) — прыжок и выбор опоры.
+- [J Exp Biol 2025](https://pubmed.ncbi.nlm.nih.gov/40013580/) — нагрузка передними конечностями при посадке.
+- [Sciurus vulgaris — мышцы плечевого пояса](https://jurnalalse.iuls.ro/the-morpho-functional-peculiarities-of-the-synsarcosis-muscles-in-red-squirrels/) — подвижность лопатки и плеч.
+- [Конечности белок](https://pubmed.ncbi.nlm.nih.gov/9360319/), [микроКТ разгибателей задней лапы](https://www.sciencedirect.com/science/article/pii/S1616504719301211), [галоп и полускоки](https://pubmed.ncbi.nlm.nih.gov/30369092/).
+Использованы анатомические принципы для собственной модели и клипа, без копирования чужих моделей или видеозаписей; 35 клипов, обе LOD проверены.

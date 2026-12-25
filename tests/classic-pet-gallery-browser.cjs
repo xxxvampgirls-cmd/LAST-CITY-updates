@@ -22,7 +22,7 @@ const server=http.createServer((req,res)=>{
    const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch}),errors=[],requests=[],foxDownloads=[];
    page.on('response',r=>{if(r.url().endsWith('/Cute-Pets-Wildlife-FREE-Sample-CC0.zip'))foxDownloads.push([r.status(),r.headers()['content-length']])});
    page.on('pageerror',e=>errors.push(e.message));
-   page.on('request',r=>{if(/\/companions\/\w+\.glb$/.test(r.url()))requests.push(r.url().split('/').at(-1))});
+   page.on('request',r=>{const pathname=new URL(r.url()).pathname;if(/\/companions\/\w+\.glb$/.test(pathname))requests.push(pathname.split('/').at(-1))});
    if(vendor)await page.route('https://**/*',r=>{
     const f=path.join(vendor,new URL(r.request().url()).pathname.split('/').pop());
     return fs.existsSync(f)?r.fulfill({path:f,contentType:'text/javascript'}):r.abort();
@@ -60,16 +60,26 @@ const server=http.createServer((req,res)=>{
     const engines=window.BABYLON?.EngineStore.Instances||[];
     const observed=engines.flatMap(e=>e.scenes).filter(x=>x.metadata?.classicPetGallery);
     return preview?.dataset.state==='ready'&&!c?.hidden&&observed.length===1&&observed[0].metadata.classicPetGallery===s&&
-      observed[0].skeletons.length===1&&observed[0].getActiveMeshes().data.some(m=>{
+      observed[0].skeletons.length===1&&(s==='oreshek'?(()=>{
+        // Oreshek now has two skinned LOD1 primitives: coat and articulated tail.
+        const active=observed[0].getActiveMeshes();
+        const parts=[...new Set(active.data.slice(0,active.length))].filter(m=>{
+          if(!m?.isEnabled()||!m.skeleton||!m.getTotalVertices())return false;
+          for(let n=m;n;n=n.parent)if(n.name==='companion-oreshek')return true;
+          return false;
+        });
+        return parts.length===2&&parts.some(m=>m.material?.name==='Oreshek coat LOD1'&&m.getTotalIndices()/3===3610)&&
+          parts.some(m=>m.material?.name==='Oreshek — tail fur'&&m.getTotalIndices()/3===532&&m.material.albedoTexture?.isReady());
+      })():observed[0].getActiveMeshes().data.some(m=>{
         if(!m?.isEnabled())return false;
         // The approved Oreshek file stores its node names as LOD0 / LOD1, not species-prefixed names.
-        if(s==='oreshek'||s==='pushinka'||s==='volchok'||s==='hohotala'||s==='persik'){
+        if(s==='pushinka'||s==='volchok'||s==='hohotala'||s==='persik'){
           if(!/^LOD1$/i.test(m.name)||!m.skeleton||!m.getTotalVertices())return false;
           for(let n=m;n;n=n.parent)if(n.name==='companion-'+s)return true;
           return false;
         }
         return new RegExp(s+((s==='panda'||s==='polar'||s==='smile'||s==='shustrik'||s==='tigritsa'||s==='polosatik')?'(?:_mesh)?_LOD0':'_LOD1'),'i').test(m.name);
-      })&&observed[0].getFrameId()>1;
+      }))&&observed[0].getFrameId()>1;
    },species,{timeout:45000});
    await actual('fox');
    assert.ok(foxDownloads.length>0);

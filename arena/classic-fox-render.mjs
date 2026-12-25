@@ -1,4 +1,4 @@
-import { loadCompanionRig } from './classic-companion-rig.mjs?v=night1794';
+import { loadCompanionRig } from './classic-companion-rig.mjs?v=ore1795';
 import { foxVariantIndex } from './classic-fox-variants.mjs?v=1';
 import { loadAnimatedFox, makeFoxPrototype } from './fox-prototype.mjs?v=fox-shelter1';
 
