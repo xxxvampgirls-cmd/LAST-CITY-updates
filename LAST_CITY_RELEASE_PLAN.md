@@ -21,3 +21,5 @@ One coherent tested package at a time, reuse materials/assets/tools, batch indep
 
 ## Owner priority update · 26.12 16:22 IL
 All map development is paused until explicitly resumed. Preserve Neo97 and Chimera FAST02B as private checkpoints; no additional map changes or pending map releases. Existing pet work is likewise deferred to the very end. Continue P0 core alpha acceptance on Sakura Garden without expanding scope or rebuilding existing systems. Physical-device FPS remains an independent blocked gate if no device is available.
+
+Owner 26.12 16:57 IL: all pet work is paused too, until a new explicit instruction. Preserve shipped companions and pending artifacts; do not resume or release pet changes merely because other gates are finished.
