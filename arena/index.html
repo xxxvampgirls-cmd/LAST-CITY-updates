@@ -674,7 +674,7 @@ body.inmatch .skills #petBattleUltimate:before,body.inmatch .skills #petBattleUl
 <script src="classic-mastery.js?v=weekly1773"></script><script src="classic-pet-bond.js?v=night1794"></script><script src="classic-pet-collection.js?v=1"></script><script src="classic-pet-emotions.js?v=night1794"></script><script type="module" src="classic-hero-death.mjs?v=1"></script><script src="classic-night-hunt.js?v=night-hunt-threat"></script><script src="classic-night-hunt-audio.js?v=1"></script><script src="classic-premium-mixer.js?v=1"></script><script src="classic-recorded-contacts.js?v=1"></script><script src="classic-frontline-audio.js?v=1"></script><script src="classic-minion-readability.js?v=2"></script><script src="classic-ranged-audio.js?v=1"></script><script src="classic-ultimate-audio.js?v=1"></script><script src="classic-economy-audio.js?v=1"></script><script src="classic-neutral-foley.js?v=1"></script><script src="classic-footsteps.js?v=1"></script><script src="classic-nature-recordings.js?v=nature1789"></script><script src="classic-quiet-audio.js?v=nature1789"></script><script src="classic-fox-audio.js?v=smile1"></script><script src="classic-companion-species.js?v=night1794"></script><link rel="stylesheet" href="classic-companion-cards.css?v=picker1"><script src="classic-fox-pose.js?v=night-hunt-threat"></script><script src="classic-pet-loot.js?v=fetch2"></script><script src="classic-camp-boons.js?v=1"></script><script src="classic-bot-siege-defense.js?v=tactical2"></script><script src="classic-companion-social.js?v=night1794"></script><script src="classic-fox-party.js?v=night-hunt-threat"></script><link rel="stylesheet" href="classic-character-dev.css?v=living1"><script src="classic-character-dev.js?v=living1"></script><script src="classic-hero-drive.js?v=cast1"></script><script src="concept-art.js"></script><script src="apk-minion.js"></script><script src="mesh-loader.js?v=172"></script><script defer src="https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js"></script><script defer src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js"></script><script src="classic-cyberwolf.js?v=1"></script><script src="classic-scarab.js?v=1"></script><script src="classic-mechanical-lord.js?v=clock1"></script><script src="classic-plasma-beast.js?v=1"></script><script src="classic-hunter-drone.js?v=1"></script><link rel="stylesheet" href="classic-monster-dev.css?v=1"><script src="classic-monster-dev.js?v=1"></script><script src="classic-living-respawn.js?v=locale1"></script><script src="classic-tutorial.js?v=3"></script><script src="classic-monster-spawn-audio.js?v=mix1-1"></script><script type="module" src="babylon-engine.mjs?v=ice-frost8"></script><script type="module" src="visual-engine.mjs?v=23"></script><script src="classic-ice-highlands.js?v=ice1799"></script><script src="classic-ice-wind.js?v=ice1799"></script><script>
 'use strict';
 const $=id=>document.getElementById(id),C=$('game'),g=C.getContext('2d'),colors=['#55cbfa','#ff6667'];let CW=1280,CH=720,uiSafe={left:0,right:0,top:0,bottom:0},menuOpen=false,exitOpen=false,rotateBlocked=false,portraitAllowed=false;
-const CLASSIC_RELEASE='180.0';
+const CLASSIC_RELEASE='180.1';
 document.title='LAST CITY Classic '+CLASSIC_RELEASE+' — Sakura Citadel';for(const label of document.querySelectorAll('[data-classic-version]'))label.textContent=CLASSIC_RELEASE;
 const MAPS=[
  {name:'Сад сакуры',size:3000,ground:'#9db482',road:'#f5eee0',edge:'#bbc1a1',rock:'#6e8075',leaf:'#477447',accent:'#e3a2bf',bend:0,camps:6,desc:'Расширенная арена: просторные фланги и отдельные площадки штабов.'},
@@ -2120,6 +2120,18 @@ function tryBotShop(h){
   h.max+=x.hp;h.hp+=x.hp;
  }
 }
+function botRetreatDefense(h,dt,plan,ox,oy){
+ if(h===player||idx!==0||!tacticsEnabled()||plan.type!=='retreat'||!nightHuntEnabled()||
+    !alive(h)||nightProtected(h)||recallEngine.progress(h,time)!==null||h.petStunUntil>time)return;
+ const last=h.retreatDefenseAt,continuous=Number.isFinite(last)&&time-last<=dt*1.5+1e-6&&time>last;
+ h.retreatDefenseAt=time;
+ const blocked=Math.hypot(h.x-ox,h.y-oy)<.03&&D(h,plan.target)>15;
+ h.retreatDefenseStall=blocked?(continuous?(h.retreatDefenseStall||0):0)+dt:0;
+ if(h.retreatDefenseStall<.8||h.cd>time)return;
+ const threat=near(h,nightTargets(),h.spec.range,w=>nightWolfThreat(w,h)&&nightCanContact(h,w)&&
+   D(h,w)<=basicAttackRange(h,w)&&lineClear(h,w));
+ if(threat)attack(h,threat,botDamage(h));
+}
 function bot(h,dt){
  if(river?.bridgeState&&h.bridgeEvacAt===time)return;
  if(duelIn(h)){duelBot(h,dt);return;}
@@ -2255,7 +2267,14 @@ function bot(h,dt){
   if(plan.type==='escort'){if(D(h,plan.target)>13)navigate(h,plan.target,115*dt);return}
   if(!alive(q)||D(q,escort)>=140||D(h,q)>h.spec.range*.82||!lineClear(h,q)){h.aiPlan=null;return}
  }
- if(!q){navigate(h,plan.target,115*dt);return}
+ if(!q){
+  // First attempt the ordinary escape step. If physically pinned for a sustained
+  // interval, let NPCs defend themselves without cancelling the retreat plan.
+  const ox=h.x,oy=h.y;
+  navigate(h,plan.target,115*dt);
+  botRetreatDefense(h,dt,plan,ox,oy);
+  return;
+ }
  if(!alive(q)||nightWolf(q)&&(!q.exposed||!nightCanContact(h,q))){h.aiPlan=null;return}
  if(q&&alive(q)){
  const tactical=tacticsEnabled()&&h!==player;
