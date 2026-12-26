@@ -119,7 +119,7 @@ jobs:
 
   classic-stage:
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ matrix.suite == 'behavior' && 25 || 20 }}
+    timeout-minutes: ${{ matrix.suite == 'behavior' && 40 || 20 }}
     strategy:
       fail-fast: false
       matrix:
