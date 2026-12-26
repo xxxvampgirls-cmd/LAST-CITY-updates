@@ -437,3 +437,5 @@ PR #207 head `3271f6de44664ebb35cb7dd83f3ab565d562d682`, merge `048c969a44adf38f
 
 
 - 26.12 18:09 IL · P0: изолированный кандидат [#209](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/pull/209) исправляет отсутствие базовой защитной атаки у зажатого отступающего бота; RED→GREEN, 7/7 guards, два полных A/B 5×5 без новых нарушений. CI на ddadcb5 ещё выполняется; не опубликовано. Следующий независимый этап: мобильный/desktop боевой ввод, мультитач, RU/EN и проверка перезапуска. Карты и питомцы не возобновлять.
+
+- 26.12 18:24 IL · Alpha P0: actual RU tutorial complete + EN touch hold with second finger, actual pinch, portrait and desktop inputs verified, no runtime changes. Next: result/retry/replay/locale and profile persistence, device-performance limitation. PR #209 CI 5/6 at last check; hold publication pending exact CI and owner review. Maps/pets frozen.
