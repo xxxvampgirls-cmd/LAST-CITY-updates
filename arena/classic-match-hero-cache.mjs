@@ -33,7 +33,9 @@ export function createVerifiedHeroLoader({manifest,revision,base,storage=safe(()
   let bytes=null,cold=false;
   try{
    const stored=await bounded(cache.match(key.href));
-   if(stored){const candidate=await bounded(stored.arrayBuffer());if(await valid(candidate,expected))bytes=candidate;else await bounded(cache.delete(key.href))}
+   // A verified cached response can wait behind Babylon GLB decode work (measured ~3s).
+   // Keep quick cache-opening/lookup deadlines, but allow a bounded body read before network fallback.
+   if(stored){const candidate=await bounded(stored.arrayBuffer(),4000);if(await valid(candidate,expected))bytes=candidate;else await bounded(cache.delete(key.href))}
   }catch{return load(path)}
   if(!bytes){
    const r=await request(asset.href);
