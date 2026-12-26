@@ -2120,6 +2120,18 @@ function tryBotShop(h){
   h.max+=x.hp;h.hp+=x.hp;
  }
 }
+function botRetreatDefense(h,dt,plan,ox,oy){
+ if(h===player||idx!==0||!tacticsEnabled()||plan.type!=='retreat'||!nightHuntEnabled()||
+    !alive(h)||nightProtected(h)||recallEngine.progress(h,time)!==null||h.petStunUntil>time)return;
+ const last=h.retreatDefenseAt,continuous=Number.isFinite(last)&&time-last<=dt*1.5+1e-6&&time>last;
+ h.retreatDefenseAt=time;
+ const blocked=Math.hypot(h.x-ox,h.y-oy)<.03&&D(h,plan.target)>15;
+ h.retreatDefenseStall=blocked?(continuous?(h.retreatDefenseStall||0):0)+dt:0;
+ if(h.retreatDefenseStall<.8||h.cd>time)return;
+ const threat=near(h,nightTargets(),h.spec.range,w=>nightWolfThreat(w,h)&&nightCanContact(h,w)&&
+   D(h,w)<=basicAttackRange(h,w)&&lineClear(h,w));
+ if(threat)attack(h,threat,botDamage(h));
+}
 function bot(h,dt){
  if(river?.bridgeState&&h.bridgeEvacAt===time)return;
  if(duelIn(h)){duelBot(h,dt);return;}
@@ -2255,7 +2267,14 @@ function bot(h,dt){
   if(plan.type==='escort'){if(D(h,plan.target)>13)navigate(h,plan.target,115*dt);return}
   if(!alive(q)||D(q,escort)>=140||D(h,q)>h.spec.range*.82||!lineClear(h,q)){h.aiPlan=null;return}
  }
- if(!q){navigate(h,plan.target,115*dt);return}
+ if(!q){
+  // First attempt the ordinary escape step. If physically pinned for a sustained
+  // interval, let NPCs defend themselves without cancelling the retreat plan.
+  const ox=h.x,oy=h.y;
+  navigate(h,plan.target,115*dt);
+  botRetreatDefense(h,dt,plan,ox,oy);
+  return;
+ }
  if(!alive(q)||nightWolf(q)&&(!q.exposed||!nightCanContact(h,q))){h.aiPlan=null;return}
  if(q&&alive(q)){
  const tactical=tacticsEnabled()&&h!==player;
