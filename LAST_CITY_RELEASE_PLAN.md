@@ -17,3 +17,7 @@ Documented shipped: full bot matches, pet seven-level abilities/fixed size, tact
 - [ ] Release gate: exact candidate CI green, full relevant regression, actual published runtime hash/smoke, no critical defects, owner visual acceptance and hardware evidence (or explicit documented limitation accepted by owner). No release solely on CI. Render/Evolution untouched.
 ## FAST PRODUCTION
 One coherent tested package at a time, reuse materials/assets/tools, batch independent work, targeted FAST AUTO QA then full release regression. Track active work/test/wait/rework time and top three delays; switch approach after two ineffective attempts. No duplicate agent work or extra automation. Update TASK_QUEUE and PROJECT_MEMORY with exact evidence and next task; continue available tasks without waiting except required approvals, respect active ownership and preserve work. Blockers get exact cause and minimal user action. Do not publish unfinished work. RESULT FIRST.
+
+
+## Owner priority update · 26.12 16:22 IL
+All map development is paused until explicitly resumed. Preserve Neo97 and Chimera FAST02B as private checkpoints; no additional map changes or pending map releases. Existing pet work is likewise deferred to the very end. Continue P0 core alpha acceptance on Sakura Garden without expanding scope or rebuilding existing systems. Physical-device FPS remains an independent blocked gate if no device is available.
