@@ -1,5 +1,6 @@
+import {loadWinterAtlas,loadWinterMaps} from './ice-surface.mjs?v=frost8';
 // Versioned browser cache of deterministic painted maps; browser storage is optional.
-import {terrainCanvas} from './terrain-canvas.mjs?v=summit3';
+import {terrainCanvas} from './terrain-canvas.mjs?v=frost8';
 const DB='last-city-assets-100',STORE='terrain',memory=new Map();
 let dbPromise;
 function db(){if(!('indexedDB' in globalThis))return Promise.resolve(null);if(!dbPromise)dbPromise=new Promise(resolve=>{let req;try{req=indexedDB.open(DB,1)}catch{return resolve(null)}req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE)};req.onsuccess=()=>resolve(req.result);req.onerror=req.onblocked=()=>resolve(null);setTimeout(()=>resolve(null),1200)});return dbPromise}
@@ -13,7 +14,7 @@ function terrainLayoutKey(w){
  let hash=2166136261;for(let i=0;i<input.length;i++)hash=Math.imul(hash^input.charCodeAt(i),16777619);
  return (hash>>>0).toString(16);
 }
-export async function preparedTerrain(w,neo='off'){let key='100.1:'+w.index+':'+w.size+(w.index===0?'':':layout1797:'+terrainLayoutKey(w))+(neo==='off'?'':':neo5:'+neo)+(w.ice?':ice-highlands-summit3':''),entry=memory.get(key);if(entry)return {canvas:entry,source:'RAM'};
- let record=await read(key),c;if(record?.blob&&typeof createImageBitmap==='function'){try{let img=await createImageBitmap(record.blob);c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);img.close();c.lcWater=record.water||[];memory.clear();memory.set(key,c);return {canvas:c,source:'IndexedDB'}}catch{}}
- c=terrainCanvas(w,neo);memory.clear();memory.set(key,c);void save(key,c);return {canvas:c,source:'generated'}
+export async function preparedTerrain(w,neo='off'){const [atlas,maps]=w.ice?await Promise.all([loadWinterAtlas(),['High','Ultra'].includes(window.classicHUD?.quality)?loadWinterMaps():null]):[null,null];let key='100.1:'+w.index+':'+w.size+(w.index===0?'':':layout1797:'+terrainLayoutKey(w))+(neo==='off'?'':':neo5:'+neo)+(w.ice?':ice-highlands-frost8b'+(atlas?':painted':':fallback'):''),entry=memory.get(key);if(entry){entry.iceMaterialAtlas=atlas;entry.iceMaterialMaps=maps;return {canvas:entry,source:'RAM'}};
+ let record=await read(key),c;if(record?.blob&&typeof createImageBitmap==='function'){try{let img=await createImageBitmap(record.blob);c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);img.close();c.lcWater=record.water||[];c.iceMaterialAtlas=atlas;c.iceMaterialMaps=maps;memory.clear();memory.set(key,c);return {canvas:c,source:'IndexedDB'}}catch{}}
+ c=terrainCanvas(w,neo,atlas);c.iceMaterialAtlas=atlas;c.iceMaterialMaps=maps;memory.clear();memory.set(key,c);void save(key,c);return {canvas:c,source:'generated'}
 }

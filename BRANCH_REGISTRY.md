@@ -356,3 +356,5 @@ PR #115, #112, #106, #105, #102, #93: head уже входит в историю
 - #206 merged `82558595b5ae30790ea180c361369e8157ff116d`; exact head 040c989aa71ccb01e299a70bf92e29784bdd5c2a; CI 51784131386 attempt 2 6/6, ten Cloudflare blobs confirmed. Next Ice follow-up (grottos, gardens, prints, gusts, alpine fortress) is a separate local test build awaiting visual acceptance; no release claim.
 
 - #207 merged `048c969a44adf38fce3633bf5bc0992dbf1143ab`; exact head 3271f6de44664ebb35cb7dd83f3ab565d562d682; CI 51805161946 6/6, 14 Cloudflare blobs confirmed. Neo-Tokyo separate test candidate.
+
+- `classic/ice-world-frost8-dec26`: изолированный зимний кандидат Classic 180.0 от main 3bf64cd903e37cdcc83f87e73c91883ffd7b92dc; одобрение владельца 26.12 08:41 IL, только после CI.

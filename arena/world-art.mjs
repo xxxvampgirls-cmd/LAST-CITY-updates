@@ -1,3 +1,5 @@
+import {iceGrottoLinks,iceRidgeMesh,iceGardenMound,iceGardenPlan} from './ice-landscape-art.mjs?v=5';
+import {iceCragArt,iceCragVariant} from './ice-crag-art.mjs?v=4';
 import {neoCoverage,neoSite,neoTransit,neoStationSites,neoOuterSites} from './classic-neo-tokyo.mjs?v=5';
 // Original LAST CITY environment kit. All large props stay within the simulation's rock sites.
 import * as T from './vendor/three.module.js';
@@ -23,7 +25,14 @@ export function createWorldArt(w,surface,mobile=false,neo='off'){
  function cragMesh(cap=false){const N=17,levels=[-.48,-.31,-.10,.08,.27,.39,.51,.61],radii=[.92,.94,.89,.75,.63,.52,.31,.025],P=[],U=[],I=[];for(let k=0;k<levels.length;k++)for(let j=0;j<N;j++){let a=j*TAU/N,d=radii[k]*(.79+.18*Math.sin(j*2.73+.9)+.11*Math.cos(j*.81+k*1.6)),z=levels[k]+(k===levels.length-1?0:.07*Math.sin(j*2+k));P.push(Math.cos(a)*d+(k*.023-.07),Math.sin(a)*d,z+(cap?.028:0));U.push(j/N,(k+Math.sin(j*.81)*.11)/(levels.length-1));}for(let k=cap?3:0;k<levels.length-1;k++)for(let j=0;j<N;j++){if(cap&&k===3&&(j%3===0||j===7))continue;let a=k*N+j,b=k*N+(j+1)%N,c=a+N,d=b+N;I.push(a,b,c,b,d,c)}let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('uv',new T.Float32BufferAttribute(U,2));geo.setIndex(I);geo.computeVertexNormals();return geo}
  function pineBranch(snow=false){const outline=[[0,-.11],[.20,-.23],[.32,-.35],[.37,-.24],[.49,-.34],[.55,-.20],[.70,-.25],[.75,-.13],[1,-.035],[.81,.09],[.72,.14],[.65,.23],[.53,.16],[.44,.29],[.33,.19],[.20,.21],[0,.10]],P=[.35,0,.13+(snow?.025:0)],U=[.35,.5],I=[];for(const [x,y] of outline){const yy=y*(snow?.76:1),zz=-.24*x*x+(snow?.055:0)+.032*Math.sin(x*27);P.push(x,yy,zz);U.push(x,.5+yy)}for(let i=0;i<outline.length;i++)I.push(0,1+i,1+(i+1)%outline.length);let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();return g}
  const root=new T.Group(),geos={box:new T.BoxGeometry(1,1,1),panel:bevelPanel(),reactor:reactorBody(),pipe:new T.CylinderGeometry(.5,.5,1,mobile?8:12),ball:new T.IcosahedronGeometry(1,mobile?1:2),canopy:leafCluster(),rock:new T.IcosahedronGeometry(1,1),leaf:new T.IcosahedronGeometry(1,0),crystal:new T.OctahedronGeometry(1,0),tile:new T.BoxGeometry(1,1,1),pillar:new T.CylinderGeometry(.42,.5,1,8),cone:new T.CylinderGeometry(.05,.5,1,8),roof:illustratedRoof(),ring:new T.TorusGeometry(1,.045,4,20)};
- if(w.ice)Object.assign(geos,{crag:cragMesh(),cragsnow:cragMesh(true),pinebranch:pineBranch(),pinesnow:pineBranch(true)});
+ if(w.ice){
+   Object.assign(geos,{crag:cragMesh(),cragsnow:cragMesh(true),pinebranch:pineBranch(),pinesnow:pineBranch(true)});
+   const build=p=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p.positions,3));g.setAttribute('uv',new T.Float32BufferAttribute(p.uvs,2));g.setIndex(p.indices);g.computeVertexNormals();return g;};
+   for(let i=0;i<4;i++){const p=iceCragArt(i);geos['grotto'+i]=build(p.rock);geos['grottoSnow'+i]=build(p.snow);}
+   const ridge=iceRidgeMesh(),garden=iceGardenMound();
+   geos.grottoRidge=build(ridge.rock);geos.grottoRidgeSnow=build(ridge.snow);
+   geos.snowGarden=build(garden.rock);geos.snowGardenSnow=build(garden.snow);
+ }
  const mats=new Map(),batches=new Map(),q=new T.Quaternion(),o=new T.Object3D(),random=rng(14271+w.index);
  const neoSectors=new Map(), stations=neo==='off'?new Set():neoStationSites(w), worldPos=new T.Vector3(), worldN=new T.Vector3(), normMatrix=new T.Matrix3();
  function neoPlace(z,type,col,dx,dy,alt,sx,sy,sz,rot){
@@ -52,8 +61,8 @@ export function createWorldArt(w,surface,mobile=false,neo='off'){
  function local(z,dx,dy,rot){return{x:z.x+dx*Math.cos(rot)-dy*Math.sin(rot),y:z.y+dx*Math.sin(rot)+dy*Math.cos(rot)}}
  function at(z,type,col,dx,dy,zz,sx,sy,sz,rot){let p=local(z,dx,dy,rot);put(type,col,p.x,p.y,zz,sx,sy,sz,rot)}
  function limb(x,y,z,x2,y2,z2,width,col){let d=new T.Vector3(x2-x,-(y2-y),z2-z),l=d.length();q.setFromUnitVectors(new T.Vector3(0,0,1),d.normalize());put('pillar',col,(x+x2)/2,(y+y2)/2,(z+z2)/2,width,width,l,0,q)}
- function tree(z,k){
-  if(w.ice){const r=z.r,h=r*(3.65+(k%4)*.28),rot=k*.618;put('pillar','#67594b',z.x,z.y,h*.40,r*.12,r*.12,h*.80);for(let j=0;j<6;j++){const reach=r*(.92-j*.135),z0=h*(.22+j*.123),tall=h*.42,N=mobile?(j>3?4:5):(j>3?5:7);for(let m=0;m<N;m++){const a=rot+j*.72+m*TAU/N+.09*Math.sin(k+j*m),R=reach*(.86+.13*Math.sin(m*4.31+k));put('pinebranch',j%2?'#34594e':'#294a43',z.x,z.y,z0,R,R*.84,tall,a);if((m+j)%4!==0)put('pinesnow','#e8f1f2',z.x,z.y,z0+.7,R*.94,R*.81,tall,a)}}put('cone','#e8f1f2',z.x,z.y,h*.95,r*.13,r*.13,h*.20,rot);return}
+ function tree(z,k,base=0,heightScale=1){
+  if(w.ice){const r=z.r,h=r*(3.65+(k%4)*.28)*heightScale,rot=k*.618;put('pillar','#67594b',z.x,z.y,base+h*.40,r*.12,r*.12,h*.80);for(let j=0;j<6;j++){const reach=r*(.92-j*.135),z0=base+h*(.22+j*.123),tall=h*.42,N=mobile?(j>3?4:5):(j>3?5:7);for(let m=0;m<N;m++){const a=rot+j*.72+m*TAU/N+.09*Math.sin(k+j*m),R=reach*(.86+.13*Math.sin(m*4.31+k));put('pinebranch',j%2?'#34594e':'#294a43',z.x,z.y,z0,R,R*.84,tall,a);if((m+j)%4!==0)put('pinesnow','#e8f1f2',z.x,z.y,z0+.7,R*.94,R*.81,tall,a)}}put('cone','#e8f1f2',z.x,z.y,base+h*.95,r*.13,r*.13,h*.20,rot);return}
   let r=z.r,rot=k*.618,h=r*2.65,blossom=(w.index===0||w.index===4)&&k%3===0,cs=blossom?[palette.pink,palette.pink2,palette.pink3]:w.index===3?[palette.leaf3,'#91b3ac','#c9dcd1']:[palette.leaf,palette.leaf2,palette.leaf3];
   if(!blossom&&k%3===1){put('pillar',palette.trunk,z.x,z.y,h*.38,r*.24,r*.24,h*.76);for(let j=0;j<4;j++)put('cone',cs[j%3],z.x,z.y,h*(.42+j*.19),r*(1.65-j*.29),r*(1.65-j*.29),h*.43,rot);return;}let bx=z.x+r*.1,by=z.y-r*.12;limb(z.x,z.y,0,z.x-r*.16,z.y+r*.13,h*.32,r*.32,palette.trunk);limb(z.x-r*.16,z.y+r*.13,h*.25,bx,by,h*.64,r*.23,palette.trunk);for(let j=0;j<4;j++){let a=j*TAU/4+rot;limb(z.x,z.y,r*.17,z.x+Math.cos(a)*r*.60,z.y+Math.sin(a)*r*.60,r*.025,r*.12,palette.trunk)}
   for(let i=0;i<5;i++){let a=rot+i*2.4,dx=Math.cos(a)*r*.52,dy=Math.sin(a)*r*.52,cz=h*(.59+(i%3)*.14);
@@ -140,7 +149,39 @@ export function createWorldArt(w,surface,mobile=false,neo='off'){
    const near=Math.min(...w.paths.map(path=>pathDist(z,path))),limit=Math.min(near<87?31:42,z.r);
    for(const [type,c,x,y,alt,sx,sy,sz] of pieces)neoPlace(z,type,c,x*z.r*scale,y*z.r*scale,alt*limit,sx*z.r*scale,sy*z.r*scale,sz*limit,rot);
  }
- for(let z of w.rocks){if(neoCoverage(w,z,neo)>.34){neoPieces(z);continue}let k=Math.abs(Math.round(z.x+z.y));if(w.index===0){if(k%5<3)tree(z,k);else if(k%11===0)keep(z,k);else shrine(z,k)}else if(w.index===3){if(w.ice){if(z.iceCave){const R=z.r,h=R*(3.05+.55*Math.sin(k*.37)),ang=z.caveAngle??k*.618;put('crag','#536b79',z.x,z.y,h*.43,R*.92,R*.99,h,ang);put('cragsnow','#e9f4f5',z.x,z.y,h*.43,R*.92,R*.99,h,ang);if(k%3===0){const dx=Math.cos(ang)*R*.4,dy=Math.sin(ang)*R*.4;put('crystal','#a9dce5',z.x-dx,z.y-dy,h*.25,R*.25,R*.22,h*.68,ang)}}else if(z.iceGarden){const R=z.r,rot=k*.618;at(z,'box','#778b8f',0,0,2,R*1.35,R*1.20,4,rot);at(z,'box','#d5e6e8',0,0,4.5,R*1.20,R*1.05,2,rot);tree({x:z.x-R*.21,y:z.y+R*.12,r:R*.67},k);tree({x:z.x+R*.31,y:z.y+R*.28,r:R*.30},k+2);at(z,'rock','#849ca7',-R*.42,-R*.31,6,R*.32,R*.23,9,rot);at(z,'rock','#e2edf0',-R*.42,-R*.31,9,R*.27,R*.19,4,rot);at(z,'pillar','#6b7775',R*.43,-R*.32,8,4.5,4.5,16,rot);at(z,'box','#b98949',R*.43,-R*.32,19,7,7,7,rot);at(z,'roof','#e8f1f1',R*.43,-R*.32,24,8,8,5,rot)}else if(z.iceCrag){const R=z.r,h=R*1.65;for(let j=0;j<3;j++){const r=j?R*.35:R*.70,xx=z.x+(j?Math.cos(k+j*2.4)*R*.40:0),yy=z.y+(j?Math.sin(k+j*2.4)*R*.40:0),H=j?h*.55:h;put('crag','#596d77',xx,yy,H*.42,r,r,H,k*.618+j);put('cragsnow','#e8f1f4',xx,yy,H*.42,r,r,H,k*.618+j);}}else if(k%7<4){tree(z,k);if(k%4===0){const a=k*.618,rr=z.r*.28;tree({x:z.x+Math.cos(a)*z.r*.47,y:z.y+Math.sin(a)*z.r*.47,r:rr},k+1)}}else if(k%7===4)cabin(z,k);else if(k%7===5)ruins(z,k);else{put('rock','#667e8c',z.x,z.y,z.r*.8,z.r*.87,z.r*.79,z.r*1.65,k*.618);put('rock','#dcebee',z.x,z.y,z.r*1.45,z.r*.68,z.r*.61,z.r*.58,k*.618)}}else {k%3===0?tree(z,k):tech(z,k)}}else if(w.index===4){k%4===0?tree(z,k):tech(z,k)}else tech(z,k)}
+ for(let z of w.rocks){if(neoCoverage(w,z,neo)>.34){neoPieces(z);continue}let k=Math.abs(Math.round(z.x+z.y));if(w.index===0){if(k%5<3)tree(z,k);else if(k%11===0)keep(z,k);else shrine(z,k)}else if(w.index===3){if(w.ice){if(z.iceCave){const R=z.r,variant=iceCragVariant(w,z),h=R*[2.45,3.15,2.68,3.32][variant],ang=z.caveAngle??k*.618;put('grotto'+variant,'#647784',z.x,z.y,h*.47,R*.99,R*.99,h,ang);put('grottoSnow'+variant,'#e9f4f5',z.x,z.y,h*.47,R*.99,R*.99,h,ang);if(k%3===0){const dx=Math.cos(ang)*R*.4,dy=Math.sin(ang)*R*.4;put('crystal','#a9dce5',z.x-dx,z.y-dy,h*.25,R*.25,R*.22,h*.68,ang)}}else if(z.iceGarden){
+   const R=z.r,plan=iceGardenPlan(w,z),rot=plan.rot;
+   // Curved naturally weathered snow berm replaces the artificial square pot.
+   put('snowGarden','#748790',z.x,z.y,0,R,R,R,rot);
+   put('snowGardenSnow','#e8f2f2',z.x,z.y,0,R,R,R,rot);
+   for(const [i,p] of plan.parts.entries()){
+     const q=local(z,p.x*R,p.y*R,rot),r=p.radius*R,base=R*.075,seed=plan.variant*17+i*5+2;
+     if(p.kind==='pine')tree({x:q.x,y:q.y,r:r*.95},seed,base,p.height);
+     else if(p.kind==='boulder'){
+       const h=R*p.height,kind=(plan.variant+i)%4;put('grotto'+kind,'#70818d',q.x,q.y,base+h*.39,r*.96,r*.90,h,rot);
+       put('grottoSnow'+kind,'#e6eef1',q.x,q.y,base+h*.39,r*.96,r*.90,h,rot);
+     }else{
+       const h=R*p.height,t=rot;
+       // Snow-capped ishidoro: octagonal base, chiseled pedestal, recessed warm
+       // window between columns, sweeping roof and stone finial. Shared mat.
+       put('pillar','#7e8d96',q.x,q.y,base+h*.08,r*1.52,r*1.52,h*.16,t);
+       put('pillar','#607983',q.x,q.y,base+h*.28,r*.72,r*.72,h*.29,t);
+       put('box','#82959e',q.x,q.y,base+h*.43,r*1.31,r*1.31,h*.09,t);
+       put('box','#b98949',q.x,q.y,base+h*.57,r*.91,r*.91,h*.22,t);
+       for(let sx of [-1,1])for(let sy of [-1,1])at(q,'box','#586d75',sx*r*.49,sy*r*.49,base+h*.58,r*.13,r*.13,h*.27,t);
+       put('roof','#566e7d',q.x,q.y,base+h*.80,r*1.30,r*1.30,h*.28,t);
+       put('roof','#e8f1f2',q.x,q.y,base+h*.84,r*1.27,r*1.27,h*.25,t);
+       put('ball','#e8f2f4',q.x,q.y,base+h*.98,r*.36,r*.36,r*.36,t);
+     }
+   }
+ }else if(z.iceCrag){const R=z.r,h=R*1.65;for(let j=0;j<3;j++){const r=j?R*.35:R*.70,xx=z.x+(j?Math.cos(k+j*2.4)*R*.40:0),yy=z.y+(j?Math.sin(k+j*2.4)*R*.40:0),H=j?h*.55:h;put('crag','#596d77',xx,yy,H*.42,r,r,H,k*.618+j);put('cragsnow','#e8f1f4',xx,yy,H*.42,r,r,H,k*.618+j);}}else if(k%7<4){tree(z,k);if(k%4===0){const a=k*.618,rr=z.r*.28;tree({x:z.x+Math.cos(a)*z.r*.47,y:z.y+Math.sin(a)*z.r*.47,r:rr},k+1)}}else if(k%7===4)cabin(z,k);else if(k%7===5)ruins(z,k);else{put('rock','#667e8c',z.x,z.y,z.r*.8,z.r*.87,z.r*.79,z.r*1.65,k*.618);put('rock','#dcebee',z.x,z.y,z.r*1.45,z.r*.68,z.r*.61,z.r*.58,k*.618)}}else {k%3===0?tree(z,k):tech(z,k)}}else if(w.index===4){k%4===0?tree(z,k):tech(z,k)}else tech(z,k)}
+
+ // Join only adjacent posts whose original collision circles actually overlap.
+ // The narrow saddle remains inside the union; never bridge either entrance.
+ if(w.ice)for(const cave of w.ice.grottoes)for(const l of iceGrottoLinks(cave)){
+   put('grottoRidge','#687b89',l.x,l.y,0,l.length,l.halfWidth*2,l.height,l.angle);
+   put('grottoRidgeSnow','#e9f4f5',l.x,l.y,0,l.length,l.halfWidth*2,l.height,l.angle);
+ }
  function cover(z,k){let r=z.r,rot=k*.618;
  if(w.ice)return true;if(w.index===3){for(let i=0;i<11;i++){let a=i*2.39996,d=r*.66*Math.sqrt((i+.5)/11),x=z.x+Math.cos(a)*d,y=z.y+Math.sin(a)*d,h=8+random()*17;put('rock','#b6ced6',x,y,h*.3,r*.25,r*.22,h*.65,a);put('cone',i%3?'#a9dce5':'#628da7',x,y,h*.72,r*.18,r*.15,h*1.45,a);if(i%3===0)put('rock','#edf4f6',x-2,y-1,h*.55,r*.19,r*.16,h*.35,a)}return true}
  if(w.index===2||w.index===1){let c=w.index===2?'#d4a15a':'#65c6d6',metal=w.index===2?'#77868e':'#648799';for(let i=0;i<3;i++){let a=rot+i*TAU/3,d=r*.39,x=z.x+Math.cos(a)*d,y=z.y+Math.sin(a)*d,h=r*(.23+i*.04);put('panel',palette.dark,x,y,h*.4,r*.65,r*.38,h*.8,a);put('panel',metal,x,y,h*.85,r*.60,r*.35,h*.26,a);for(let j=-2;j<=2;j++){let off=j*r*.095;put('panel',palette.dark,x+Math.cos(a)*off,y+Math.sin(a)*off,h,r*.045,r*.27,1.1,a)}put('panel',c,x+Math.cos(a+Math.PI/2)*r*.12,y+Math.sin(a+Math.PI/2)*r*.12,h+.65,r*.42,r*.025,1,a);for(let side of [-1,1])put('panel',palette.edge,x+Math.cos(a)*r*.27*side,y+Math.sin(a)*r*.27*side,h*.65,r*.08,r*.39,h*.6,a)}return true}
@@ -164,7 +205,8 @@ export function createWorldArt(w,surface,mobile=false,neo='off'){
  // Small flush ground ornaments only: they do not create invisible obstacles.
  const all=w.paths.concat(w.cross),objectives=w.bases.concat(w.camps,w.bosses);
  for(let p of w.paths){for(let i=1;i<p.length;i++){let a=p[i-1],b=p[i],dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(!L)continue;for(let d=76;d<L-76;d+=125){for(let sign of [-1,1]){let x=a.x+dx*d/L-dy/L*91*sign,y=a.y+dy*d/L+dx/L*91*sign;let pt={x,y};if(x<30||y<30||x>S-30||y>S-30||all.some(l=>pathDist(pt,l)<(w.paths.includes(l)?82:43))||w.rocks.some(z=>Math.hypot(x-z.x,y-z.y)<z.r+15)||w.bush.some(z=>Math.hypot(x-z.x,y-z.y)<z.r+10)||objectives.some(z=>Math.hypot(x-z.x,y-z.y)<110))continue;put('box',palette.limestone,x,y,.65,18,8,1.3,Math.atan2(dy,dx));put('box',palette.gold,x,y,1.4,11,3,1.2,Math.atan2(dy,dx))}}}}
- for(let b of batches.values()){let m=mats.get(b.col);if(!m){m=surface?surface.material([palette.wood,palette.trunk].includes(b.col)?'wood': [palette.gold,palette.blue,palette.roof,palette.roofLight].includes(b.col)?'metal':'stone',{color:b.col}):new T.MeshLambertMaterial({color:b.col});mats.set(b.col,m)}let mesh=new T.InstancedMesh(b.geo,m,b.transforms.length);mesh.userData.surfaceKind=w.ice&&(b.geo===geos.cragsnow||b.geo===geos.pinesnow)?'snow':w.ice&&b.geo===geos.crag?'alpine-rock':w.ice&&b.col==='#b98949'?'cabin-window':[palette.wood,palette.trunk].includes(b.col)?'wood':[palette.leaf,palette.leaf2,palette.leaf3,palette.pink,palette.pink2,palette.pink3].includes(b.col)?'foliage':b.col===palette.blue?'energy':w.index===3&&['#b6ced6','#a9dce5','#628da7','#edf4f6','#b5e9ed','#6caccb'].includes(b.col)?'ice':[palette.gold,palette.roof,palette.roofLight,palette.dark,'#77868e','#648799'].includes(b.col)?'metal':'stone';for(let i=0;i<b.transforms.length;i++)mesh.setMatrixAt(i,b.transforms[i]);mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.castShadow=!mobile;mesh.receiveShadow=!mobile;root.add(mesh)}
+ for(let b of batches.values()){let m=mats.get(b.col);if(!m){m=surface?surface.material([palette.wood,palette.trunk].includes(b.col)?'wood': [palette.gold,palette.blue,palette.roof,palette.roofLight].includes(b.col)?'metal':'stone',{color:b.col}):new T.MeshLambertMaterial({color:b.col});mats.set(b.col,m)}let mesh=new T.InstancedMesh(b.geo,m,b.transforms.length);mesh.userData.surfaceKind=w.ice&&(b.geo===geos.cragsnow||b.geo===geos.pinesnow||b.geo===geos.grottoRidgeSnow||b.geo===geos.snowGardenSnow||[0,1,2,3].some(i=>b.geo===geos['grottoSnow'+i]))?'snow':w.ice&&(b.geo===geos.crag||b.geo===geos.grottoRidge||b.geo===geos.snowGarden||[0,1,2,3].some(i=>b.geo===geos['grotto'+i]))?'alpine-rock':w.ice&&b.col==='#b98949'?'cabin-window':w.ice&&['#7e8d96','#607983','#82959e','#586d75','#566e7d'].includes(b.col)?'alpine-rock':[palette.wood,palette.trunk].includes(b.col)?'wood':[palette.leaf,palette.leaf2,palette.leaf3,palette.pink,palette.pink2,palette.pink3].includes(b.col)?'foliage':b.col===palette.blue?'energy':w.index===3&&['#b6ced6','#a9dce5','#628da7','#edf4f6','#b5e9ed','#6caccb'].includes(b.col)?'ice':[palette.gold,palette.roof,palette.roofLight,palette.dark,'#77868e','#648799'].includes(b.col)?'metal':'stone';for(let i=0;i<b.transforms.length;i++)mesh.setMatrixAt(i,b.transforms[i]);mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.castShadow=!mobile;mesh.receiveShadow=!mobile;root.add(mesh)}
  root.userData.neoSectors=[...neoSectors.values()];
+ if(w.ice)root.userData.iceLandscape={grottoLinks:[...batches.values()].filter(b=>b.geo===geos.grottoRidge).reduce((n,b)=>n+b.transforms.length,0),gardenMounds:[...batches.values()].filter(b=>b.geo===geos.snowGarden).reduce((n,b)=>n+b.transforms.length,0)};
  root.userData.dispose=()=>{for(let g of Object.values(geos))g.dispose();for(let m of mats.values())m.dispose();for(let o of root.children)o.dispose?.()};return root
 }

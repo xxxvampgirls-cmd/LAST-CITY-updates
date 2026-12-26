@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "completeness": "initial_partial_inventory",
   "rules": [
     "Before new downloads, inventory local project, donor archives and relevant remote branches.",
@@ -438,6 +438,33 @@
       "license": "Original LAST CITY artwork; own anatomical squirrel animation, topology, nose, tail and rune; prior source attribution unchanged",
       "status": "published_verified_classic_1795",
       "release_commit": "46cb8af4fd5c5f8ccdc86c29c30ae4d22c46142f"
+    },
+    {
+      "id": "winter-frost8-albedo",
+      "kind": "texture",
+      "path": "arena/winter-albedo.webp",
+      "bytes": 141562,
+      "sha256": "511b9f020105b99beaca3fb0deb6b43c3a8cc09390fc1a4c8f5dbe79b60b905d",
+      "license": "Original LAST CITY artwork; original atlas and own derived normal/ORM",
+      "status": "approved_candidate_pending_ci"
+    },
+    {
+      "id": "winter-frost8-normal",
+      "kind": "texture",
+      "path": "arena/winter-normal.webp",
+      "bytes": 187688,
+      "sha256": "9b67bfbb439e86e91c7aabfbbfefb5c1948f68631766a9985c9fe1721a21e00a",
+      "license": "Original LAST CITY artwork; original atlas and own derived normal/ORM",
+      "status": "approved_candidate_pending_ci"
+    },
+    {
+      "id": "winter-frost8-orm",
+      "kind": "texture",
+      "path": "arena/winter-orm.webp",
+      "bytes": 106206,
+      "sha256": "06ba3586589de1e38f89283ff2bb6457f8f5c833fb14146833044032292a7656",
+      "license": "Original LAST CITY artwork; original atlas and own derived normal/ORM",
+      "status": "approved_candidate_pending_ci"
     }
   ]
 }
