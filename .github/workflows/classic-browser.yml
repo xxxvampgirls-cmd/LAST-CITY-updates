@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - 'arena/index.html'
+      - 'arena/classic-hero-mobile/**'
+      - 'scripts/classic-hero-cache-manifest.cjs'
+      - 'tests/classic-match-hero-cache.test.mjs'
+      - 'tests/classic-hero-cache-browser.cjs'
+      - '.github/workflows/classic-browser.yml'
       - 'arena/babylon-engine.mjs'
       - 'arena/classic-*'
       - 'arena/classic/**'
@@ -90,6 +95,8 @@ jobs:
           node-version: 22
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
+      - run: node scripts/classic-hero-cache-manifest.cjs --check
+      - run: node --test tests/classic-match-hero-cache.test.mjs
       - run: node --test tests/classic-kickoff.test.cjs tests/classic-recall.test.cjs
       - run: node --test tests/classic-premium-mixer.cjs tests/classic-menu-music.test.cjs
       - run: node tests/classic-premium-browser.cjs
