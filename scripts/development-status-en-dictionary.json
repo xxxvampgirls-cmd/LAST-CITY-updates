@@ -433,5 +433,11 @@
   "Лорд: две новые 260-секундные проверки без нарушений; в равных условиях обе команды выбирают пару, не одиночку.": "Lord: new paired 260-second probes with no violations; equal safe conditions admit two heroes for each team, no lone bot.",
   "Карты и питомцы на паузе до отдельной команды владельца.": "Maps and pets are paused until the owner explicitly resumes them.",
   "Широкая проверка баланса 5×5 и независимая приёмка альфы остаются.": "Broader 5v5 balance and independent alpha feedback remain open.",
-  "Демо — отдельный проект, без изменений.": "Demo remains a separate project; no changes."
+  "Демо — отдельный проект, без изменений.": "Demo remains a separate project; no changes.",
+  "Стабильность Classic · кэш моделей": "Classic stability · verified model cache",
+  "180.3 опубликована · приёмка альфы": "180.3 published · alpha acceptance",
+  "180.3 опубликована, CI 6/6 и запуск 10/10 героев подтверждены. Дальше — баланс, независимая приёмка и измерения на устройстве. Карты и питомцы на паузе.": "180.3 is live, CI 6/6 and boot with 10/10 heroes verified. Next: balance, independent acceptance and device measurements. Maps and pets paused.",
+  "180.3 опубликована: экономия 19,8 МБ при повторном входе, 26→18 с в контрольном тесте 16 Мбит/с; CI 6/6.": "180.3 is live: 19.8 MB avoided on repeat boot, 26→18 s in a controlled 16 Mbps test; CI 6/6.",
+  "Classic 180.3: проверенный кэш моделей, CI 6/6, десять героев в основной игре.": "Classic 180.3: verified model cache, CI 6/6, ten custom heroes in live game.",
+  "180.3: 11 проверок кэша, 10/10 моделей, повторный вход 26→18 с в контрольной сети; CI 6/6 и основная игра подтверждены.": "180.3: 11 cache guards, 10/10 models, repeat load 26→18 s in controlled link; CI 6/6 and live game verified."
 }
