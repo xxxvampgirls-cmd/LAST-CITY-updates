@@ -6,13 +6,14 @@ const out=process.env.OUT||path.resolve('engine2-lab',mode+'-'+exp);
 fs.mkdirSync(out,{recursive:true});
 (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM||path.resolve('.local-browsers/chrome-linux/headless_shell'),headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader','--enable-unsafe-webgpu','--disable-dev-shm-usage'],proxy:process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY}:undefined});
 try{
- const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1,ignoreHTTPSErrors:true});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('PAGEERROR',e.message)});page.on('console',m=>{if(['error','warning'].includes(m.type()))console.log('BROWSER',m.type(),m.text().slice(0,350));});
- await page.addInitScript(()=>{let seed=0x1c2026;Math.random=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};Element.prototype.requestFullscreen=async()=>{};localStorage.setItem('last-city-profile-v03',JSON.stringify({hero:1,map:0,tutorial:'complete'}));localStorage.setItem('last-city.classic.quality','Ultra');localStorage.setItem('classic.fps','60');localStorage.setItem('classic.dayNight','dynamic')});
+ const page=await browser.newPage({viewport:{width:Number(process.env.WIDTH||1280),height:Number(process.env.HEIGHT||720)},deviceScaleFactor:1,ignoreHTTPSErrors:true});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('PAGEERROR',e.message)});page.on('console',m=>{if(['error','warning'].includes(m.type()))console.log('BROWSER',m.type(),m.text().slice(0,350));});
+ await page.addInitScript(quality=>{let seed=0x1c2026;Math.random=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};Element.prototype.requestFullscreen=async()=>{};localStorage.setItem('last-city-profile-v03',JSON.stringify({hero:1,map:0,tutorial:'complete'}));localStorage.setItem('last-city.classic.quality',quality);localStorage.setItem('classic.fps','60');localStorage.setItem('classic.dayNight','dynamic')},process.env.QUALITY||'Ultra');
+ if(exp==='perspective')await page.route('**/classic-world.mjs*',r=>r.fulfill({path:process.env.PERSPECTIVE_WORLD||path.resolve('engine2-lab/classic-world-perspective.mjs'),contentType:'text/javascript'}));
  const start=Date.now();
  await page.goto(origin+'/?native=1&gpu='+(mode==='webgl'?'0':'1'),{waitUntil:'domcontentloaded',timeout:90000});
  await page.waitForFunction(()=>window.BABYLON&&!!document.querySelector('#lobby [data-action=play]'),null,{timeout:90000});
  await page.locator('#lobby [data-action="play"]:visible').first().click();
- try{await page.waitForFunction(()=>inMatch&&!assetLoading&&active3D&&modernRenderer?.info().customHeroAssets===10&&time>3,null,{timeout:240000});}catch(error){const state=await page.evaluate(()=>({inMatch,assetLoading,active3D,backend:modernBackend,babylonFailed,webgpuFailed,time,rigs:modernRenderer?.info()?.customHeroAssets,body:document.body.innerText.slice(-1200)})).catch(e=>({error:String(e)}));console.log('BOOT FAILURE',JSON.stringify(state));await page.screenshot({path:path.join(out,'boot-failure.png')}).catch(()=>{});throw error;}
+ try{await page.waitForFunction(()=>inMatch&&!assetLoading&&active3D&&modernRenderer?.info().customHeroAssets===10&&time>3,null,{timeout:Number(process.env.BOOT_TIMEOUT||120000)});}catch(error){const state=await page.evaluate(()=>({inMatch,assetLoading,active3D,backend:modernBackend,babylonFailed,webgpuFailed,time,rigs:modernRenderer?.info()?.customHeroAssets,body:document.body.innerText.slice(-1200)})).catch(e=>({error:String(e)}));console.log('BOOT FAILURE',JSON.stringify(state));await page.screenshot({path:path.join(out,'boot-failure.png')}).catch(()=>{});throw error;}
  const bootMs=Date.now()-start;
  const initial=await page.evaluate(()=>{const B=BABYLON,s=B.EngineStore.LastCreatedScene,e=s.getEngine();return {backend:e.isWebGPU?'webgpu':'webgl',version:B.Engine.Version,caps:{timerQuery:!!e.getCaps().timerQuery},camera:s.activeCamera?.name,meshes:s.meshes.length,materials:s.materials.length,textures:s.textures.length,aoSupported:B.SSAO2RenderingPipeline?.IsSupported??null,webgpu:!!navigator.gpu,renderer:(()=>{try{return e.getGlInfo?.()}catch{return null}})(),rigs:modernRenderer.info().customHeroAssets,quality:classicHUD.quality}});
  console.log('boot',JSON.stringify({bootMs,initial}));
@@ -32,7 +33,7 @@ try{
   });
   await page.screenshot({path:path.join(out,label+'.png')});results.push({label,...result});console.log(label,JSON.stringify(result));
  }
- await measure('day-baseline');
+ if(exp!=='perspective')await measure('day-baseline');
  if(exp==='ao'){
   const hadGeometry=await page.evaluate(()=>Boolean(BABYLON.EngineStore.LastCreatedScene.geometryBufferRenderer));
   const a=await page.evaluate(()=>{const B=BABYLON,s=B.EngineStore.LastCreatedScene;if(!B.SSAO2RenderingPipeline?.IsSupported)return {enabled:false,error:'not supported'};try{const ao=new B.SSAO2RenderingPipeline('engine2-experiment-ao',s,{ssaoRatio:.5,blurRatio:.5},[s.activeCamera],true);ao.radius=12;ao.totalStrength=.7;ao.base=.12;ao.samples=8;ao.maxZ=9000;window.engine2AO=ao;return {enabled:true,radius:ao.radius,samples:ao.samples}}catch(e){return{enabled:false,error:String(e)}}});console.log('ao',JSON.stringify(a));assert.ok(a.enabled,'AO actually enabled');await measure('day-ao');await page.evaluate(had=>{window.engine2AO.dispose();if(!had)BABYLON.EngineStore.LastCreatedScene.disableGeometryBufferRenderer();},hadGeometry);
@@ -47,9 +48,11 @@ try{
    window.engine2Water={restore(){w.reflectionTexture=old.reflection;w.bumpTexture=old.bump;w.reflectionFresnelParameters=old.fresnel;w.markDirty();m.dispose();tex.dispose()}};
    return{enabled:true,material:w.name,selected:selected.length,mirror:[512,288],normal:[128,128],refresh:m.refreshRate}});console.log('water',JSON.stringify(w));assert.ok(w.enabled,'water reflection actually enabled');await measure('day-water');await page.evaluate(()=>window.engine2Water.restore());
  }
- await page.evaluate(()=>{time=390;});await measure('night-baseline');
- await page.evaluate(()=>{setThirdPerson(true);});await page.waitForFunction(()=>thirdPerson&&thirdPose&&modernRenderer.info().cameraMode===0,null,{timeout:30000});await page.evaluate(()=>{time=150;});await measure('third-baseline');
+ if(exp!=='perspective'){await page.evaluate(()=>{time=390;});await measure('night-baseline');}
+ await page.evaluate(()=>{cameraFree=false;if(window.engine2PerspectiveCull===undefined)window.engine2PerspectiveCull=false;setThirdPerson(true);});await page.waitForFunction(()=>thirdPerson&&thirdPose&&modernRenderer.info().cameraMode===0,null,{timeout:30000});await page.evaluate(()=>{time=150;});await measure('third-baseline');
+ if(exp==='perspective'){await page.evaluate(()=>{window.engine2PerspectiveCull=true});await measure('third-perspective');await page.evaluate(()=>{window.engine2PerspectiveCull=false});await measure('third-restored');}
  const report={origin,mode,experiment:exp,bootMs,initial,results,errors,warning:'Local headless software rendering; not physical device FPS or GPU hardware performance. Frozen scene, no match simulation comparison.'};
  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));
  assert.deepEqual(errors,[]);console.log('PASS real renderer baseline and controlled captures');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+
