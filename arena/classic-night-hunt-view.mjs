@@ -68,6 +68,26 @@ export function createNightHuntView(B,scene,ground,shadow=()=>null){
   u.lift=0;
   slots.set(w.id,u);return u
  }
+ // Compile the real rig/material variants once without retaining a dummy wolf.
+ // The source container stays cached for the ordinary night spawn.
+ async function preflight(){
+  await prepare();if(!source||disposed)return false;
+  for(const leader of [false,true]){
+   const id='shader-preflight-'+Number(leader);let u=null;
+   try{
+    u=spawn({id,leader,travel:0});if(!u)continue;
+    const s=shadow();if(s&&scene.shadowsEnabled)for(const m of u.meshes)s.addShadowCaster(m,false);
+    for(const m of u.meshes){
+     if(!m.material)continue;
+     const old=m.visibility;try{
+      m.visibility=1;await m.material.forceCompilationAsync(m,{useInstances:false});
+      m.visibility=.5;await m.material.forceCompilationAsync(m,{useInstances:false});
+     }finally{m.visibility=old;}
+    }
+   }finally{if(u){disposeSlot(u);slots.delete(id);}}
+  }
+  return true;
+ }
  function hide(u){u.root.setEnabled(false);u.visible=false;u.active?.stop();u.active=null;u.clip=null;u.serial=-1;u.shadowed=false;const s=shadow();if(s)for(const m of u.meshes)s.removeShadowCaster(m,false);}
  function disposeSlot(u){hide(u);u.groups.forEach(g=>g.dispose());u.skeletons.forEach(s=>s.dispose());u.root.dispose()}
  function sync(world,v){
@@ -116,5 +136,5 @@ export function createNightHuntView(B,scene,ground,shadow=()=>null){
   }
   for(const [id,u] of slots)if(!visible.has(id)&&u.visible)hide(u);
  }
- return {sync,prepare,info(){const vis=[...slots.values()].filter(u=>u.visible);return {loaded:!!source,sourceBones:source?.skeletons[0]?.bones.length||0,visible:vis.length,pool:slots.size,triangles:vis.reduce((n,u)=>n+u.tri,0),skeletons:vis.map(u=>u.skeletons[0]?.bones.length||0),actions:vis.map(u=>u.clip),rigFits:vis.map(u=>u.fit),fallback:!!error,error}},dispose(){disposed=true;for(const u of slots.values())disposeSlot(u);slots.clear();for(const m of palettes.values())m.dispose();palettes.clear();source?.dispose();source=null}};
+ return {sync,prepare,preflight,info(){const vis=[...slots.values()].filter(u=>u.visible);return {loaded:!!source,sourceBones:source?.skeletons[0]?.bones.length||0,visible:vis.length,pool:slots.size,triangles:vis.reduce((n,u)=>n+u.tri,0),skeletons:vis.map(u=>u.skeletons[0]?.bones.length||0),actions:vis.map(u=>u.clip),rigFits:vis.map(u=>u.fit),fallback:!!error,error}},dispose(){disposed=true;for(const u of slots.values())disposeSlot(u);slots.clear();for(const m of palettes.values())m.dispose();palettes.clear();source?.dispose();source=null}};
 }

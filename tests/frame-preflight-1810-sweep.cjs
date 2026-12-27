@@ -12,7 +12,7 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),path=require('
   return orig.apply(this,args);
  }})}
  });
- await page.route('https://619367e7.last-city-classic.pages.dev/**',r=>{const u=new URL(r.request().url());const f=u.pathname==='/'?'index.html':u.pathname.split('/').pop();if(['classic-shader-retention.mjs','classic-combat.mjs','atmosphere.mjs'].includes(f))return r.fulfill({path:path.resolve('engine2-lab/preflight/'+f),contentType:f.endsWith('.html')?'text/html':'text/javascript'});return r.continue()});
+ await page.route('https://619367e7.last-city-classic.pages.dev/**',r=>{const u=new URL(r.request().url());const f=u.pathname==='/'?'index.html':u.pathname.split('/').pop();if(['classic-shader-retention.mjs','classic-combat.mjs','atmosphere.mjs','classic-night-hunt-view.mjs','babylon-engine.mjs'].includes(f))return r.fulfill({path:path.resolve('engine2-lab/preflight/'+f),contentType:f.endsWith('.html')?'text/html':'text/javascript'});return r.continue()});
  await page.goto('https://619367e7.last-city-classic.pages.dev/?framebench=1&gpu=0',{waitUntil:'domcontentloaded',timeout:90000});
  await page.waitForFunction(()=>window.BABYLON&&!!document.querySelector('#lobby [data-action=play]'));
  await page.evaluate(()=>{
@@ -29,17 +29,33 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),path=require('
  });
  await page.locator('#lobby [data-action="play"]:visible').first().tap();
  await page.waitForFunction(()=>inMatch&&!assetLoading&&active3D&&modernRenderer?.info().customHeroAssets===10&&time>3,null,{timeout:180000});
- console.log('boot',await page.evaluate(()=>({t:time,quality:classicHUD.quality,cap:classicHUD.limit,programs:shaderTrace.programs.length,rigs:modernRenderer.info().customHeroAssets})));
+ console.log('boot',await page.evaluate(()=>({t:time,quality:classicHUD.quality,cap:classicHUD.limit,programs:shaderTrace.programs.length,rigs:modernRenderer.info().customHeroAssets,night:modernRenderer.info().nightHunt})));
  await page.evaluate(()=>{shaderTrace.mode='match';$('speed').value='4';const eng=BABYLON.EngineStore.LastCreatedScene.getEngine();let compileStart=null;eng.onBeforeShaderCompilationObservable.add(()=>{compileStart=performance.now()});eng.onAfterShaderCompilationObservable.add(()=>{if(compileStart!==null)shaderTrace.timing.push({t:time,dt:performance.now()-compileStart});compileStart=null});});
  // A camera traversal is a visual-only diagnostic. It exposes all actual scene sites,
  // then samples multiple natural simulation stages in the real game.
+ if(process.env.NIGHT_FIXTURE==='1'){
+  const fixture=await page.evaluate(()=>{
+   freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;nightHunt.reset();
+   const dt=1/30;time=nightHunt.config.startAt;
+   for(let i=0;i<360;i++){time+=dt;nightHuntStep(dt);}
+   const wolves=nightHunt.wolves.filter(w=>w.exposed&&w.hp>0&&w.packId===0);
+   const f=wolves.find(w=>w.leader)||wolves[0];
+   if(!f)throw Error('authoritative night fixture did not expose a wolf');
+   cameraFree=true;cameraFocus={x:f.x,y:f.y};cam.x=f.x;cam.y=f.y;cameraZoom=cameraGoal=.78;
+   return wolves.map(w=>({id:w.id,leader:w.leader,x:w.x,y:w.y,action:w.action}));
+  });console.log('authoritative night fixture',JSON.stringify(fixture));
+  await page.waitForFunction(()=>modernRenderer.info().nightHunt.visible>=2,null,{timeout:30000});
+  await page.waitForTimeout(1500);
+ }else{
  const positions=await page.evaluate(()=>[...bases,...towers,...camps,...bosses].map(o=>({x:o.x,y:o.y})));
  for(let i=0;i<positions.length;i++){
   await page.evaluate(({p,i})=>{cameraFree=true;cameraFocus={...p};cam.x=p.x;cam.y=p.y;cameraZoom=cameraGoal=i%3===0?1:.78;for(let k=0;k<8/tickDuration&&!over;k++)update(tickDuration);}, {p:positions[i],i});
   await page.waitForTimeout(800);
  }
  await page.waitForTimeout(1500);
+ }
 
  const p=await page.evaluate(()=>({trace:shaderTrace,stats:modernRenderer.info(),time,quality:classicHUD.quality,cap:classicHUD.limit}));fs.writeFileSync('engine2-lab/preflight/sweep.json',JSON.stringify(p,null,2));
  const m=p.trace.programs.filter(e=>e.phase==='match');console.log(JSON.stringify({time:p.time,total:p.trace.programs.length,match:m.length,releases:p.trace.releases.length,retained:p.stats.shaderRetention,keys:m.map(x=>({t:x.t,e:x.effect?.name,hash:x.src?.map(s=>s?.hash)})),errors}));assert.deepEqual(errors,[]);
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+
