@@ -15,17 +15,31 @@ export function summarizeFrameTimes(times) {
   };
 }
 
-export function createFrameSample(durationMs) {
-  const times = [];
+export function createFrameSample(durationMs, diagnostics = false) {
+  const times = [], worstFrames = [];
   let first = null, prev = null, result = null;
   return {
-    frame(now) {
+    frame(now, detail) {
       if (result) return result;
       if (!Number.isFinite(now) || (prev !== null && now <= prev)) return null;
-      if (prev !== null) times.push(now - prev);
-      else first = now;
+      if (prev !== null) {
+        const intervalMs = now - prev;
+        times.push(intervalMs);
+        if (diagnostics && detail && intervalMs >= 40 &&
+            (worstFrames.length < 24 || intervalMs > worstFrames[worstFrames.length - 1].intervalMs)) {
+          const {loopStart, preMs, simMs, renderMs, uiMs, ticks, navSearches, navExpanded, matchSeconds, minions, effects, renderStages} = detail;
+          worstFrames.push({intervalMs, outsideLoopMs: Math.max(0, loopStart - prev),
+            preMs, simMs, renderMs, uiMs, ticks, navSearches, navExpanded, matchSeconds, minions, effects,
+            ...(renderStages ? {renderStages:Object.fromEntries(Object.entries(renderStages).filter(([,v])=>typeof v==='boolean'||Number.isFinite(v)))} : {})});
+          worstFrames.sort((a,b)=>b.intervalMs-a.intervalMs);
+          if(worstFrames.length>24) worstFrames.pop();
+        }
+      } else first = now;
       prev = now;
-      if (now - first >= durationMs) result = summarizeFrameTimes(times);
+      if (now - first >= durationMs) {
+        result = summarizeFrameTimes(times);
+        if (diagnostics) result.worstFrames = worstFrames;
+      }
       return result;
     },
   };
@@ -61,7 +75,7 @@ export function installFrameBench({ inMatch, ready, matchId, snapshot }) {
     const durationMs = Number(select.value) * 1000;
     report = null;
     copy.hidden = true;
-    attempt = { sample: createFrameSample(durationMs), match: matchId(), durationMs, start: snapshot() };
+    attempt = { sample: createFrameSample(durationMs, true), match: matchId(), durationMs, start: snapshot() };
     select.disabled = true;
     start.textContent = 'Отменить';
     status('Замер: ' + select.selectedOptions[0].textContent + '. Продолжай играть.');
@@ -88,7 +102,8 @@ export function installFrameBench({ inMatch, ready, matchId, snapshot }) {
   });
   document.body.append(panel);
   return {
-    frame(rendered) {
+    capturing() { return attempt !== null; },
+    frame(rendered, detail) {
       const playing = inMatch();
       if (panel.hidden === playing) panel.hidden = !playing;
       if (!attempt) return;
@@ -97,10 +112,11 @@ export function installFrameBench({ inMatch, ready, matchId, snapshot }) {
         return;
       }
       if (!rendered) return;
-      const result = attempt.sample.frame(performance.now());
+      const result = attempt.sample.frame(performance.now(), detail);
       if (!result) return;
       report = { scenario: 'Classic rendered loop, foreground', date: new Date().toISOString(),
         targetMs: attempt.durationMs, browser: navigator.userAgent,
+        diagnosticNote: 'Main-thread wall times; outsideLoopMs includes scheduling, frame cap, browser/GPU waits and other work, not GPU completion. Render stages are nested wall times; shaderCompileMs includes only observed same-frame callbacks.',
         first: attempt.start, last: snapshot(), ...result,
       };
       const f = x => x.toFixed(1);
@@ -112,3 +128,4 @@ export function installFrameBench({ inMatch, ready, matchId, snapshot }) {
     },
   };
 }
+
