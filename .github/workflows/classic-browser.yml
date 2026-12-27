@@ -80,6 +80,7 @@ on:
       - 'tests/classic-pushinka*'
       - 'tests/classic-volchok*'
       - 'tests/classic-persik*'
+      - 'tests/classic-shader-retention*'
       - 'tests/classic-frame-bench*'
       - 'tests/classic-pose-batch*'
       - 'arena/audio/classic/contact/**'
@@ -138,6 +139,11 @@ jobs:
         run: |
           node --test tests/classic-minion-readability.cjs
           node tests/classic-minion-readability-browser.cjs
+      - name: Actual shader lifetime and preflight
+        if: matrix.suite == 'minion-readability'
+        run: |
+          node --test tests/classic-shader-retention.test.mjs
+          node tests/classic-shader-retention-browser.cjs
       - name: Recorded 3D match footage
         if: matrix.suite == 'minion-readability'
         run: |
