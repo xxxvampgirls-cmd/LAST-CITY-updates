@@ -83,7 +83,7 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
  }
  const smoke=batch('ash',B.MeshBuilder.CreateIcoSphere('dust',{radius:1,subdivisions:1},scene),'#896f60',40,.24);
  const tau=Math.PI*2;
- return (v,height)=>{
+ const update=(v,height)=>{
   const quality=({Low:.35,Medium:.57,High:.82,Ultra:1})[v.fxBudget]||.7;
   const density=quality*(mobile?.7:1)*(scene.getEngine().getFps()<43?.55:1);
   const light=v.quietLight?.38:1;
@@ -172,4 +172,7 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
    }
   }
  };
+ // Use the real ribbon batch to warm the shared vertex-alpha variant.
+ update.prepare=()=>pool(7,true);
+ return update;
 }
