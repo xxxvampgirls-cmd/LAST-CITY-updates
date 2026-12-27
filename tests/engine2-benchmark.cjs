@@ -6,13 +6,13 @@ const out=process.env.OUT||path.resolve('engine2-lab',mode+'-'+exp);
 fs.mkdirSync(out,{recursive:true});
 (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM||path.resolve('.local-browsers/chrome-linux/headless_shell'),headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader','--enable-unsafe-webgpu','--disable-dev-shm-usage'],proxy:process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY}:undefined});
 try{
- const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1,ignoreHTTPSErrors:true});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('PAGEERROR',e.message)});
+ const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1,ignoreHTTPSErrors:true});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('PAGEERROR',e.message)});page.on('console',m=>{if(['error','warning'].includes(m.type()))console.log('BROWSER',m.type(),m.text().slice(0,350));});
  await page.addInitScript(()=>{let seed=0x1c2026;Math.random=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};Element.prototype.requestFullscreen=async()=>{};localStorage.setItem('last-city-profile-v03',JSON.stringify({hero:1,map:0,tutorial:'complete'}));localStorage.setItem('last-city.classic.quality','Ultra');localStorage.setItem('classic.fps','60');localStorage.setItem('classic.dayNight','dynamic')});
  const start=Date.now();
  await page.goto(origin+'/?native=1&gpu='+(mode==='webgl'?'0':'1'),{waitUntil:'domcontentloaded',timeout:90000});
  await page.waitForFunction(()=>window.BABYLON&&!!document.querySelector('#lobby [data-action=play]'),null,{timeout:90000});
  await page.locator('#lobby [data-action="play"]:visible').first().click();
- await page.waitForFunction(()=>inMatch&&!assetLoading&&active3D&&modernRenderer?.info().customHeroAssets===10&&time>3,null,{timeout:240000});
+ try{await page.waitForFunction(()=>inMatch&&!assetLoading&&active3D&&modernRenderer?.info().customHeroAssets===10&&time>3,null,{timeout:240000});}catch(error){const state=await page.evaluate(()=>({inMatch,assetLoading,active3D,backend:modernBackend,babylonFailed,webgpuFailed,time,rigs:modernRenderer?.info()?.customHeroAssets,body:document.body.innerText.slice(-1200)})).catch(e=>({error:String(e)}));console.log('BOOT FAILURE',JSON.stringify(state));await page.screenshot({path:path.join(out,'boot-failure.png')}).catch(()=>{});throw error;}
  const bootMs=Date.now()-start;
  const initial=await page.evaluate(()=>{const B=BABYLON,s=B.EngineStore.LastCreatedScene,e=s.getEngine();return {backend:e.isWebGPU?'webgpu':'webgl',version:B.Engine.Version,caps:{timerQuery:!!e.getCaps().timerQuery},camera:s.activeCamera?.name,meshes:s.meshes.length,materials:s.materials.length,textures:s.textures.length,aoSupported:B.SSAO2RenderingPipeline?.IsSupported??null,webgpu:!!navigator.gpu,renderer:(()=>{try{return e.getGlInfo?.()}catch{return null}})(),rigs:modernRenderer.info().customHeroAssets,quality:classicHUD.quality}});
  console.log('boot',JSON.stringify({bootMs,initial}));
