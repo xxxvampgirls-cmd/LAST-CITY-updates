@@ -4328,16 +4328,16 @@ function drawFrame(){
  }
 }
 let classicFrameBench=null;
-if(new URLSearchParams(location.search).get('framebench')==='1')import('./classic-frame-bench.mjs?v=1').then(({installFrameBench})=>{
+if(new URLSearchParams(location.search).get('framebench')==='1')import('./classic-frame-bench.mjs?v=2').then(({installFrameBench})=>{
  classicFrameBench=installFrameBench({
   inMatch:()=>inMatch,
   ready:()=>inMatch&&!assetLoading&&!paused&&!over&&!menuOpen&&!exitOpen&&!rotateBlocked&&!overview&&$('shop').hidden&&modernBackend==='babylon'&&!$('artScene').hidden,
   matchId:()=>modernSerial,
-  snapshot:()=>{const stat=modernRenderer?.info()||{};return{map:M.name,api:stat.api,riggedHeroes:stat.riggedHeroes,
+  snapshot:()=>{const stat=modernRenderer?.info()||{};return{release:CLASSIC_RELEASE,map:M.name,api:stat.api,riggedHeroes:stat.riggedHeroes,
    resolution:stat.resolution,viewport:innerWidth+'×'+innerHeight,dpr:devicePixelRatio,
    quality:window.classicHUD?.quality,frameCap:window.classicHUD?.limit,shadows:stat.shadows,
    drawCalls:stat.drawCalls,triangles:Math.round((stat.activeIndices||0)/3),matchSeconds:Math.round(time),
-   heroes:heroes.length,minions:minions.length,cameraZoom,stress:stressTest};
+   heroes:heroes.length,minions:minions.length,cameraZoom,simulationSpeed:+$('speed').value,motionSpeed:devMotionSpeed,stress:stressTest};
   }
  });
 }).catch(e=>console.warn('Frame bench unavailable',e));
@@ -4358,6 +4358,7 @@ function loop(now){
    return
  }
  frameDue=cap?Math.max(now-1000/cap+.5,frameDue||now)+1000/cap:0;
+ const diag=classicFrameBench?.capturing()===true,diagStart=diag?performance.now():0,diagNav=diag?navSearches:0,diagExpanded=diag?navExpanded:0;let diagTicks=0;
  let dt=Math.min(.10,(now-last)/1000||0);last=now;turnView(dt);if(inMatch&&want3D&&!forceThree&&!babylonFailed&&preparedSerial!==modernSerial&&!assetLoading){prepareMatch()}if(assetLoading){requestAnimationFrame(loop);return}let simStart=performance.now(),speed=+$('speed').value,remaining=now<freezeUntil?0:dt*speed*devMotionSpeed;
  accumulator+=remaining;
  while(accumulator>=tickDuration){
@@ -4368,13 +4369,13 @@ function loop(now){
      if(pet.summoned)rememberPose(pet);
      rememberPose(cam)
    }
-   update(tickDuration);accumulator-=tickDuration
- }simMs=simMs*.9+(performance.now()-simStart)*.1;if(inMatch){syncGuide();if(!rotateBlocked)drawFrame();
+   update(tickDuration);accumulator-=tickDuration;if(diag)diagTicks++
+ }const simEnd=performance.now();simMs=simMs*.9+(simEnd-simStart)*.1;let renderEnd=simEnd;if(inMatch){syncGuide();if(!rotateBlocked)drawFrame();if(diag)renderEnd=performance.now();
  const kick=Math.max(0,shakeUntil-time);
  if(kick||window.lastClassicKick){
   const shift=kick&&!paused?'translate('+Math.sin(kick*123)*kick*18+'px,'+Math.sin(kick*89)*kick*13+'px)':'';
   $('artScene').style.transform=shift;window.lastClassicKick=kick;
- }syncDuelUI();const tacticUI=inMatch&&tacticsEnabled()&&!duelIn(player)&&!over&&!kickoffActive()&&!menuOpen&&!exitOpen; if(tacticButton.hidden===tacticUI)tacticButton.hidden=!tacticUI;if(!tacticUI&&!tacticPanel.hidden)showTactics(false);const stealthTag=$('stealthTag');if(sakuraReadability()){const v=stealthVisual(player);stealthTag.hidden=!v.label;if(v.label&&stealthTag.textContent!==v.label)stealthTag.textContent=v.label;stealthTag.dataset.state=v.alpha<1?'concealed':'revealed';}else{delete stealthTag.dataset.state;stealthTag.hidden=!alive(player)||!hidden(player);if(stealthTag.textContent!=='УКРЫТИЕ · ВНЕ ОБЗОРА ВРАГА')stealthTag.textContent='УКРЫТИЕ · ВНЕ ОБЗОРА ВРАГА';}$('battleNotice').classList.toggle('visible',time<noticeUntil&&!menuOpen&&!exitOpen);if(attackButton)attackButton.classList.toggle('attacking',!!lockedTarget&&alive(lockedTarget));{const button=$('module'),seconds=spellCd>time?String(Math.ceil(spellCd-time)):'';if(button.dataset.cooldown!==seconds){button.dataset.cooldown=seconds;const title=seconds?'Модуль '+seconds+'с':'Модуль';button.textContent=title;button.title=title;button.setAttribute('aria-label',title)}}if(over&&!settled)finish(false)}classicFrameBench?.frame(inMatch&&!rotateBlocked);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+ }syncDuelUI();const tacticUI=inMatch&&tacticsEnabled()&&!duelIn(player)&&!over&&!kickoffActive()&&!menuOpen&&!exitOpen; if(tacticButton.hidden===tacticUI)tacticButton.hidden=!tacticUI;if(!tacticUI&&!tacticPanel.hidden)showTactics(false);const stealthTag=$('stealthTag');if(sakuraReadability()){const v=stealthVisual(player);stealthTag.hidden=!v.label;if(v.label&&stealthTag.textContent!==v.label)stealthTag.textContent=v.label;stealthTag.dataset.state=v.alpha<1?'concealed':'revealed';}else{delete stealthTag.dataset.state;stealthTag.hidden=!alive(player)||!hidden(player);if(stealthTag.textContent!=='УКРЫТИЕ · ВНЕ ОБЗОРА ВРАГА')stealthTag.textContent='УКРЫТИЕ · ВНЕ ОБЗОРА ВРАГА';}$('battleNotice').classList.toggle('visible',time<noticeUntil&&!menuOpen&&!exitOpen);if(attackButton)attackButton.classList.toggle('attacking',!!lockedTarget&&alive(lockedTarget));{const button=$('module'),seconds=spellCd>time?String(Math.ceil(spellCd-time)):'';if(button.dataset.cooldown!==seconds){button.dataset.cooldown=seconds;const title=seconds?'Модуль '+seconds+'с':'Модуль';button.textContent=title;button.title=title;button.setAttribute('aria-label',title)}}if(over&&!settled)finish(false)}classicFrameBench?.frame(inMatch&&!rotateBlocked,diag?{loopStart:diagStart,preMs:simStart-diagStart,simMs:simEnd-simStart,renderMs:renderEnd-simEnd,uiMs:performance.now()-renderEnd,ticks:diagTicks,navSearches:navSearches-diagNav,navExpanded:navExpanded-diagExpanded,matchSeconds:Math.round(time),minions:minions.length}:null);requestAnimationFrame(loop)}requestAnimationFrame(loop);
 if(new URLSearchParams(location.search).get('roninperf')==='1'){let panel=document.createElement('pre');panel.style.cssText='position:fixed;top:12%;left:8px;z-index:9999;background:#101923dd;color:#fff;padding:8px;font:11px monospace;pointer-events:none;max-width:55vw;white-space:pre-wrap';document.body.append(panel);setInterval(()=>{panel.hidden=!inMatch;if(!inMatch)return;let q=modernRenderer?.info()||{};panel.textContent=['RONIN v111 | '+(q.roninAction||'GLB loading / fallback'),'FPS '+(q.fps??'—')+' | GPU '+(q.gpuMs??'—')+' ms','CPU '+(q.cpu??'—')+' ms | frame '+(q.frameMs??'—')+' ms','Action | avg FPS | worst ms',...Object.entries(q.roninMetrics||{}).map(([k,m])=>k+' | '+Math.round(1000*m.n/m.ms)+' | '+m.max.toFixed(1))].join('\n')},400)}
 // Local diagnostic API for playtest and automated tests.
 window.LAST_CITY_TEST={version:CLASSIC_RELEASE,reset,validate,update,state:()=>({map:M.name,world:S,towers:towers.map(t=>({...t})),camps:camps.map(t=>({...t})),heroes:heroes.map(h=>({...h})),bosses:bosses.map(b=>({...b})),time,recall:player&&recallEngine.progress(player,time),kickoff:kickoffActive()?{elapsed:kickoff.elapsed,remaining:ClassicKickoff.seconds-kickoff.elapsed}:null,valid,rocks:rocks.length,bush:bush.length,minions:minions.length,score}),route:(a,b)=>findRoute(a,b),free, direct, view:setView,performance:()=>({backend:modernBackend,babylonFailed,assetLoading,preparedSerial,navSearches,navExpanded,simMs,webgpuFailed,stats:modernRenderer?.info()||null})};

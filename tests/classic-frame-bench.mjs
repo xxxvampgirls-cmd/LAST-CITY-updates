@@ -29,3 +29,26 @@ test('initial frame and duplicate clock values do not produce an interval', () =
   assert.equal(sample.frame(19), null);
   assert.equal(sample.frame(30).intervals, 1);
 });
+
+
+test('opt-in collection retains and ranks only the 24 slowest attributable intervals', () => {
+  const sample=createFrameSample(10000,true);
+  let now=100;const detail={loopStart:100,simMs:3,renderMs:7,uiMs:1,navSearches:2,navExpanded:9,ticks:1,matchSeconds:12};
+  sample.frame(now,detail);
+  for(let i=1;i<=35;i++){
+    const dt=50+i;now+=dt;
+    Object.assign(detail,{loopStart:now-12,simMs:i,renderMs:6,uiMs:2,navSearches:i,navExpanded:i*10,matchSeconds:12+i});
+    sample.frame(now,detail);
+  }
+  // Duplicate time must not mutate the captured intervals or details.
+  sample.frame(now,{...detail,simMs:999});
+  while(now<10100){now+=10;sample.frame(now,{...detail,loopStart:now-8,simMs:2});}
+  const result=sample.frame(now);
+  assert.equal(result.worstFrames.length,24);
+  assert.deepEqual(result.worstFrames.map(f=>f.intervalMs),Array.from({length:24},(_,i)=>85-i));
+  assert.equal(result.worstFrames[0].simMs,35);
+  assert.equal(result.worstFrames[0].navExpanded,350);
+  assert.equal(result.worstFrames[0].outsideLoopMs,73);
+  assert.equal(result.worstFrames[0].matchSeconds,47);
+  assert.equal(result.stalls50,35);
+});
