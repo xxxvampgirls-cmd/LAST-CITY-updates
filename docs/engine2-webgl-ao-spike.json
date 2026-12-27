@@ -1,0 +1,470 @@
+{
+  "origin": "https://619367e7.last-city-classic.pages.dev",
+  "mode": "webgl",
+  "experiment": "ao",
+  "bootMs": 64768,
+  "initial": {
+    "backend": "webgl",
+    "version": "9.39.0",
+    "caps": {
+      "timerQuery": false
+    },
+    "camera": "MOBA camera",
+    "meshes": 1179,
+    "materials": 169,
+    "textures": 126,
+    "aoSupported": true,
+    "webgpu": true,
+    "renderer": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "rigs": 10,
+    "quality": "Ultra"
+  },
+  "results": [
+    {
+      "label": "day-baseline",
+      "time": 150,
+      "camera": {
+        "position": [
+          -70.86353267057325,
+          3386.13811429112,
+          5539.363369724331
+        ],
+        "target": [
+          1499.9999377645693,
+          0.00018175213381255162,
+          1499.9999258728603
+        ],
+        "mode": 1
+      },
+      "viewport": [
+        1280,
+        720
+      ],
+      "render": [
+        1280,
+        720
+      ],
+      "backend": "webgl",
+      "frameIntervalMs": {
+        "n": 29,
+        "mean": 176.71379310344668,
+        "p95": 197.19999999995343,
+        "max": 201.59999999997672
+      },
+      "sceneSubmitMs": {
+        "n": 30,
+        "mean": 6.690000000002328,
+        "p95": 9.699999999953434,
+        "max": 11.300000000046566
+      },
+      "gpuQueryMs": null,
+      "draws": {
+        "n": 30,
+        "mean": 171,
+        "p95": 171,
+        "max": 171
+      },
+      "triangles": {
+        "n": 30,
+        "mean": 293986,
+        "p95": 293986,
+        "max": 293986
+      },
+      "resources": {
+        "meshes": 1179,
+        "materials": 169,
+        "textures": 126,
+        "heap": 553000000
+      },
+      "rigs": 10,
+      "heroes": [
+        [
+          null,
+          295.8,
+          2386.9
+        ],
+        [
+          null,
+          219.4,
+          2704.2
+        ],
+        [
+          null,
+          642,
+          2707.6
+        ],
+        [
+          null,
+          583.2,
+          2685.4
+        ],
+        [
+          null,
+          552.1,
+          2465.2
+        ],
+        [
+          null,
+          2682.7,
+          550
+        ],
+        [
+          null,
+          2512.2,
+          520.6
+        ],
+        [
+          null,
+          2357.8,
+          292.4
+        ],
+        [
+          null,
+          2449.3,
+          335
+        ],
+        [
+          null,
+          2454.3,
+          540.3
+        ]
+      ]
+    },
+    {
+      "label": "day-ao",
+      "time": 150,
+      "camera": {
+        "position": [
+          -70.86353267057325,
+          3386.13811429112,
+          5539.363369724331
+        ],
+        "target": [
+          1499.9999377645693,
+          0.00018175213381255162,
+          1499.9999258728603
+        ],
+        "mode": 1
+      },
+      "viewport": [
+        1280,
+        720
+      ],
+      "render": [
+        1280,
+        720
+      ],
+      "backend": "webgl",
+      "frameIntervalMs": {
+        "n": 29,
+        "mean": 276.53793103448197,
+        "p95": 302.89999999990687,
+        "max": 366.5
+      },
+      "sceneSubmitMs": {
+        "n": 30,
+        "mean": 7.46333333333799,
+        "p95": 9.70000000006985,
+        "max": 17.400000000023283
+      },
+      "gpuQueryMs": null,
+      "draws": {
+        "n": 30,
+        "mean": 266,
+        "p95": 266,
+        "max": 266
+      },
+      "triangles": {
+        "n": 30,
+        "mean": 483124,
+        "p95": 483124,
+        "max": 483124
+      },
+      "resources": {
+        "meshes": 1179,
+        "materials": 169,
+        "textures": 131,
+        "heap": 553000000
+      },
+      "rigs": 10,
+      "heroes": [
+        [
+          null,
+          295.8,
+          2386.9
+        ],
+        [
+          null,
+          219.4,
+          2704.2
+        ],
+        [
+          null,
+          642,
+          2707.6
+        ],
+        [
+          null,
+          583.2,
+          2685.4
+        ],
+        [
+          null,
+          552.1,
+          2465.2
+        ],
+        [
+          null,
+          2682.7,
+          550
+        ],
+        [
+          null,
+          2512.2,
+          520.6
+        ],
+        [
+          null,
+          2357.8,
+          292.4
+        ],
+        [
+          null,
+          2449.3,
+          335
+        ],
+        [
+          null,
+          2454.3,
+          540.3
+        ]
+      ]
+    },
+    {
+      "label": "night-baseline",
+      "time": 390,
+      "camera": {
+        "position": [
+          -70.86353267057325,
+          3386.13811429112,
+          5539.363369724331
+        ],
+        "target": [
+          1499.9999377645693,
+          0.00018175213381255162,
+          1499.9999258728603
+        ],
+        "mode": 1
+      },
+      "viewport": [
+        1280,
+        720
+      ],
+      "render": [
+        1280,
+        720
+      ],
+      "backend": "webgl",
+      "frameIntervalMs": {
+        "n": 29,
+        "mean": 204.12758620689897,
+        "p95": 228.90000000002328,
+        "max": 230.19999999995343
+      },
+      "sceneSubmitMs": {
+        "n": 30,
+        "mean": 7.629999999989135,
+        "p95": 11,
+        "max": 11.5
+      },
+      "gpuQueryMs": null,
+      "draws": {
+        "n": 30,
+        "mean": 342,
+        "p95": 342,
+        "max": 342
+      },
+      "triangles": {
+        "n": 30,
+        "mean": 507704,
+        "p95": 507704,
+        "max": 507704
+      },
+      "resources": {
+        "meshes": 1179,
+        "materials": 169,
+        "textures": 131,
+        "heap": 553000000
+      },
+      "rigs": 10,
+      "heroes": [
+        [
+          null,
+          295.8,
+          2386.9
+        ],
+        [
+          null,
+          219.4,
+          2704.2
+        ],
+        [
+          null,
+          642,
+          2707.6
+        ],
+        [
+          null,
+          583.2,
+          2685.4
+        ],
+        [
+          null,
+          552.1,
+          2465.2
+        ],
+        [
+          null,
+          2682.7,
+          550
+        ],
+        [
+          null,
+          2512.2,
+          520.6
+        ],
+        [
+          null,
+          2357.8,
+          292.4
+        ],
+        [
+          null,
+          2449.3,
+          335
+        ],
+        [
+          null,
+          2454.3,
+          540.3
+        ]
+      ]
+    },
+    {
+      "label": "third-baseline",
+      "time": 150,
+      "camera": {
+        "position": [
+          47.45582207969784,
+          95.62802313296895,
+          2705.905216813965
+        ],
+        "target": [
+          267.0048461573854,
+          60.58802351313947,
+          2703.709654968785
+        ],
+        "mode": 0
+      },
+      "viewport": [
+        1280,
+        720
+      ],
+      "render": [
+        1280,
+        720
+      ],
+      "backend": "webgl",
+      "frameIntervalMs": {
+        "n": 29,
+        "mean": 453.12413793103366,
+        "p95": 504.5999999999767,
+        "max": 535.5
+      },
+      "sceneSubmitMs": {
+        "n": 30,
+        "mean": 8.2,
+        "p95": 9.5,
+        "max": 15.199999999953434
+      },
+      "gpuQueryMs": null,
+      "draws": {
+        "n": 30,
+        "mean": 261.6,
+        "p95": 263,
+        "max": 263
+      },
+      "triangles": {
+        "n": 30,
+        "mean": 1571289,
+        "p95": 1572325,
+        "max": 1572325
+      },
+      "resources": {
+        "meshes": 1179,
+        "materials": 169,
+        "textures": 131,
+        "heap": 553000000
+      },
+      "rigs": 10,
+      "heroes": [
+        [
+          null,
+          295.8,
+          2386.9
+        ],
+        [
+          null,
+          219.4,
+          2704.2
+        ],
+        [
+          null,
+          642,
+          2707.6
+        ],
+        [
+          null,
+          583.2,
+          2685.4
+        ],
+        [
+          null,
+          552.1,
+          2465.2
+        ],
+        [
+          null,
+          2682.7,
+          550
+        ],
+        [
+          null,
+          2512.2,
+          520.6
+        ],
+        [
+          null,
+          2357.8,
+          292.4
+        ],
+        [
+          null,
+          2449.3,
+          335
+        ],
+        [
+          null,
+          2454.3,
+          540.3
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "warning": "Local headless software rendering; not physical device FPS or GPU hardware performance. Frozen scene, no match simulation comparison."
+}

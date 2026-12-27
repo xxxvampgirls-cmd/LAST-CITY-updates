@@ -26,3 +26,7 @@ Owner-approved 27 December 2026. Target: demonstrably better world rendering and
 - [ ] Validate expensive optional effects separately and choose profile budgets.
 - [ ] Benchmark same gameplay 5x5 and device evidence, independent Lite pilot.
 - [ ] Visual owner acceptance, full CI, explicit release decision.
+
+## First measured spike (27 Dec)
+- Real exact pinned Classic 180.9 WebGL Ultra, 1280x720, SwiftShader device. Day center bridge, frozen time 150, same camera transform and exact hero positions, 30 sampled frames each. Baseline 171 calls/293,986 triangles; half-res SSAO2 geometry buffer 266 calls/483,124 triangles; mean scene submit wall-time 6.69→7.46 ms and interval 176.7→276.5 ms (software, not physical-device FPS). GPU timer unavailable. Visual comparison showed very subtle contact change. Reject full-frame SSAO2 as a default mobile solution; use baked contact/AO and local material detail instead. Candidate not integrated. The later night/third captures in this particular report happened after AO disposal, which left the geometry buffer allocated: do NOT use their geometry/timing for clean baseline. Benchmark script now explicitly cleans geometry buffer and uses deterministic random seed for future captures; run clean backend A/B with EXPERIMENT=none.
+- Browser capability probe: WebGPU adapter available in our headless software environment; actual game backend test in progress (must assert actual backend, no false success on fallback).

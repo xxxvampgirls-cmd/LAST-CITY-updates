@@ -1,0 +1,45 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {chromium}=require('playwright-core');
+const mode=process.env.BACKEND||'webgl', exp=process.env.EXPERIMENT||'none';
+const origin=process.env.ORIGIN||'https://619367e7.last-city-classic.pages.dev';
+const out=process.env.OUT||path.resolve('engine2-lab',mode+'-'+exp);
+fs.mkdirSync(out,{recursive:true});
+(async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM||path.resolve('.local-browsers/chrome-linux/headless_shell'),headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader','--enable-unsafe-webgpu','--disable-dev-shm-usage'],proxy:process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY}:undefined});
+try{
+ const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1,ignoreHTTPSErrors:true});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('PAGEERROR',e.message)});
+ await page.addInitScript(()=>{let seed=0x1c2026;Math.random=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};Element.prototype.requestFullscreen=async()=>{};localStorage.setItem('last-city-profile-v03',JSON.stringify({hero:1,map:0,tutorial:'complete'}));localStorage.setItem('last-city.classic.quality','Ultra');localStorage.setItem('classic.fps','60');localStorage.setItem('classic.dayNight','dynamic')});
+ const start=Date.now();
+ await page.goto(origin+'/?native=1&gpu='+(mode==='webgl'?'0':'1'),{waitUntil:'domcontentloaded',timeout:90000});
+ await page.waitForFunction(()=>window.BABYLON&&!!document.querySelector('#lobby [data-action=play]'),null,{timeout:90000});
+ await page.locator('#lobby [data-action="play"]:visible').first().click();
+ await page.waitForFunction(()=>inMatch&&!assetLoading&&active3D&&modernRenderer?.info().customHeroAssets===10&&time>3,null,{timeout:240000});
+ const bootMs=Date.now()-start;
+ const initial=await page.evaluate(()=>{const B=BABYLON,s=B.EngineStore.LastCreatedScene,e=s.getEngine();return {backend:e.isWebGPU?'webgpu':'webgl',version:B.Engine.Version,caps:{timerQuery:!!e.getCaps().timerQuery},camera:s.activeCamera?.name,meshes:s.meshes.length,materials:s.materials.length,textures:s.textures.length,aoSupported:B.SSAO2RenderingPipeline?.IsSupported??null,webgpu:!!navigator.gpu,renderer:(()=>{try{return e.getGlInfo?.()}catch{return null}})(),rigs:modernRenderer.info().customHeroAssets,quality:classicHUD.quality}});
+ console.log('boot',JSON.stringify({bootMs,initial}));
+ assert.equal(initial.backend,mode,'actual backend, not assumed');assert.equal(initial.rigs,10);
+ await page.evaluate(()=>{freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;cameraFree=true;cameraFocus={x:1500,y:1500};cam.x=1500;cam.y=1500;cameraZoom=cameraGoal=.78;rememberPose(cam);time=150;});
+ const results=[];
+ async function measure(label){
+  await page.waitForTimeout(1700);
+  const result=await page.evaluate(async()=>{const B=BABYLON,s=B.EngineStore.LastCreatedScene,e=s.getEngine();let inst,engineI;try{if(B.SceneInstrumentation){inst=new B.SceneInstrumentation(s);inst.captureFrameTime=true;inst.captureRenderTime=true;}if(B.EngineInstrumentation){engineI=new B.EngineInstrumentation(e);engineI.captureGPUFrameTime=true}}catch{}
+   let previous=null,interval=[],scene=[],gpu=[],lastGPUCount=null,draws=[],triangles=[],begin=0;let p=performance.now();
+   const a=s.onBeforeRenderObservable.add(()=>{begin=performance.now()});
+   const b=s.onAfterRenderObservable.add(()=>{let now=performance.now();if(previous!==null)interval.push(now-previous);previous=now;scene.push(now-begin);let g=engineI?.gpuFrameTimeCounter||e.getGPUFrameTimeCounter?.();if(g?.count>0&&g.count!==lastGPUCount&&g.current>0){gpu.push(g.current/1e6);lastGPUCount=g.count}draws.push(engineI?.drawCallsCounter?.current??e._drawCalls?.current??null);triangles.push(s.getActiveIndices()/3)});
+   while(scene.length<30&&performance.now()-p<22000)await new Promise(r=>setTimeout(r,100));
+   s.onBeforeRenderObservable.remove(a);s.onAfterRenderObservable.remove(b);inst?.dispose();engineI?.dispose();
+   const math=a=>{if(!a.length)return null;let b=[...a].sort((x,y)=>x-y);return {n:b.length,mean:b.reduce((x,y)=>x+y,0)/b.length,p95:b[Math.min(b.length-1,Math.floor(b.length*.95))],max:b.at(-1)}};
+   return {time,camera:{position:s.activeCamera.position.asArray(),target:s.activeCamera.target?.asArray(),mode:s.activeCamera.mode},viewport:[innerWidth,innerHeight],render:[e.getRenderWidth(),e.getRenderHeight()],backend:e.isWebGPU?'webgpu':'webgl',frameIntervalMs:math(interval),sceneSubmitMs:math(scene),gpuQueryMs:math(gpu),draws:math(draws.filter(Number.isFinite)),triangles:math(triangles),resources:{meshes:s.meshes.length,materials:s.materials.length,textures:s.textures.length,heap:performance.memory?.usedJSHeapSize??null},rigs:modernRenderer.info().customHeroAssets,heroes:heroes.map(h=>[h.id,Math.round(h.x*10)/10,Math.round(h.y*10)/10])};
+  });
+  await page.screenshot({path:path.join(out,label+'.png')});results.push({label,...result});console.log(label,JSON.stringify(result));
+ }
+ await measure('day-baseline');
+ if(exp==='ao'){
+  const hadGeometry=await page.evaluate(()=>Boolean(BABYLON.EngineStore.LastCreatedScene.geometryBufferRenderer));
+  const a=await page.evaluate(()=>{const B=BABYLON,s=B.EngineStore.LastCreatedScene;if(!B.SSAO2RenderingPipeline?.IsSupported)return {enabled:false,error:'not supported'};try{const ao=new B.SSAO2RenderingPipeline('engine2-experiment-ao',s,{ssaoRatio:.5,blurRatio:.5},[s.activeCamera],true);ao.radius=12;ao.totalStrength=.7;ao.base=.12;ao.samples=8;ao.maxZ=9000;window.engine2AO=ao;return {enabled:true,radius:ao.radius,samples:ao.samples}}catch(e){return{enabled:false,error:String(e)}}});console.log('ao',JSON.stringify(a));assert.ok(a.enabled,'AO actually enabled');await measure('day-ao');await page.evaluate(had=>{window.engine2AO.dispose();if(!had)BABYLON.EngineStore.LastCreatedScene.disableGeometryBufferRenderer();},hadGeometry);
+ }
+ await page.evaluate(()=>{time=390;});await measure('night-baseline');
+ await page.evaluate(()=>{setThirdPerson(true);});await page.waitForFunction(()=>thirdPerson&&thirdPose&&modernRenderer.info().cameraMode===0,null,{timeout:30000});await page.evaluate(()=>{time=150;});await measure('third-baseline');
+ const report={origin,mode,experiment:exp,bootMs,initial,results,errors,warning:'Local headless software rendering; not physical device FPS or GPU hardware performance. Frozen scene, no match simulation comparison.'};
+ fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));
+ assert.deepEqual(errors,[]);console.log('PASS real renderer baseline and controlled captures');
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
