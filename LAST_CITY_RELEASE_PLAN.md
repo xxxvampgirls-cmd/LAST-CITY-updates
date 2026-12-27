@@ -65,3 +65,7 @@ Both exact old plain Cloudflare URLs under /arena/ for the two owner-approved re
 | Physical device performance | Await Galaxy S25 FE 60-second framebench output; cannot substitute cloud WebGL for hardware data. |
 | Independent alpha | Await independent play and owner feedback; no broad public release declaration. |
 | Deferred scope | All maps and pets paused; winter-only exception completed. No new feature expansion, no online, Render, Evolution or demo work. |
+
+
+## 27.12 11:11 IL — physical Galaxy S25 FE measured, Classic 180.6
+Owner supplied the screenshot of the finished opt-in 60-second benchmark and confirmed maximum graphics settings: 3,587 rendered-loop intervals, mean 59.8 FPS, 1% low 11.3 FPS, P95 26.7 ms/P99 36.6 ms. Real phone evidence on Sakura Garden, level12, Lord phase II, zoom87%; exact frame cap, DPR, resolution and quality flags not independently captured. Prior 180.3 owner screenshot 32 instantaneous/46 average/1% low 6, different scenario and overlay; not a controlled A/B. No stable 60/120 FPS claim. Current priority is long frame spikes without reducing quality; no map and pet changes.
