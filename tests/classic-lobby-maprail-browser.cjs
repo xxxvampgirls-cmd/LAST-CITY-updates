@@ -29,6 +29,9 @@ const server=http.createServer((req,res)=>{
   assert.deepEqual(await page.evaluate(()=>[bridgeExperimental,duelExperimental]),[true,true],'fresh Classic must enable approved experiments');
   const [a,b,c,d]=await Promise.all([rail.boundingBox(),stage.boundingBox(),roster.boundingBox(),play.boundingBox()]);
   assert.equal(await rail.getByRole('button').count(),5);
+  assert.deepEqual(await rail.getByRole('button').evaluateAll(bs=>bs.map(b=>+b.dataset.map)),[0,3,1,2,4]);
+  assert.deepEqual(await page.evaluate(()=>{const box=document.createElement('div');box.innerHTML=mapCards();return [...box.querySelectorAll('button[data-map]')].map(b=>+b.dataset.map)}),[0,3,1,2,4]);
+  assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('#maps button[data-map]')].map(b=>+b.dataset.map)),[0,3,1,2,4]);
   const expand=await page.locator('#lobbyFull').boundingBox();assert.ok(expand&&expand.x+expand.width<=width,'fullscreen control clipped');
   assert.equal(await roster.getByRole('button').count(),10);
   assert.ok(a&&b&&c&&d&&a.y+a.height<b.y+1&&c.y>b.y&&b.height>100&&d.y+d.height<height&&c.y+c.height<height,[width,height,JSON.stringify({a,b,c,d})].join(' '));
@@ -39,6 +42,9 @@ const server=http.createServer((req,res)=>{
     assert.equal(await rail.getByRole('button',{name:'Последний город',exact:true}).getAttribute('aria-pressed'),'true');
     await page.keyboard.press('Home');
     assert.equal(await rail.getByRole('button',{name:'Сад сакуры',exact:true}).getAttribute('aria-pressed'),'true');
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await rail.getByRole('button',{name:'Ледяная цитадель',exact:true}).getAttribute('aria-pressed'),'true');
+    assert.equal(await page.evaluate(()=>profile.map),3,'stable winter map ID remains 3');
   }
   for(const [i,name] of [[1,'Нео-Токио'],[3,'Ледяная цитадель'],[4,'Последний город'],[1,'Нео-Токио']]){
     await rail.getByRole('button',{name,exact:true}).click();
