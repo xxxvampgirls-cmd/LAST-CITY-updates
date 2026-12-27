@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "completeness": "initial_partial_inventory",
   "rules": [
     "Before new downloads, inventory local project, donor archives and relevant remote branches.",
@@ -101,9 +101,9 @@
       "kind": "pack",
       "name": "LowPolySamuraiTrialPack_v1.1.1",
       "notes": "humanoid samurai donor",
-      "status": "candidate_or_previously_reported; locate existing local/GitHub copies before download",
+      "status": "removed from current main and 180.4 deployment; private original retained; previous cached copies/history not cleared",
       "path": null,
-      "license": "verify exact package/license file"
+      "license": "Package terms allow use in games/modification, prohibit public standalone downloadable model data/redistribution; verified supplied archive terms. SHA256 2fddb4e83ddfb0a72068f852be4d59cde4ec7ab021b312e87a1eaf1e198f2909."
     },
     {
       "kind": "pack",
@@ -179,11 +179,19 @@
     },
     {
       "kind": "pack",
-      "name": "LowPoly_Tower_Defense_Pack_v1.1 / kenney_tower-defense-kit",
-      "notes": "world and tower assets",
-      "status": "candidate_or_previously_reported; locate existing local/GitHub copies before download",
+      "name": "LowPoly_Tower_Defense_Pack_v1.1",
+      "notes": "world and tower assets; standalone archive excluded from 180.4, private original retained",
+      "status": "removed from current main/new deployment; previous cached copies/history not cleared",
       "path": null,
-      "license": "verify exact package/license file"
+      "license": "Package terms allow use in finished products, prohibit standalone distribution; SHA256 cedb40b2001e16566f03e7c713d39badb91a3d901072058b5080d206b24d9978."
+    },
+    {
+      "kind": "pack",
+      "name": "kenney_tower-defense-kit",
+      "notes": "world and tower assets; existing CC0 archive unchanged",
+      "status": "existing public archive verified; no change",
+      "path": "arena/kenney_tower-defense-kit.zip",
+      "license": "CC0; supplied archive license verified."
     },
     {
       "id": "sakura-footcontact-test-rejected",
