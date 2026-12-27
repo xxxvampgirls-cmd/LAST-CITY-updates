@@ -9,6 +9,17 @@ const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-5,a+' != '+b);
  await page.goto('https://last-city-classic.pages.dev/?gpu=0',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!window.LAST_CITY_TEST);
  await page.evaluate(id=>{want3D=false;selected=id;mapPick=0;begin('classic',1,false,true);while(kickoffActive())update(1/60);time=100;paused=false;rotateBlocked=false;draw();loop(performance.now()+100);},id);
  const bounds=()=>page.evaluate(()=>[...document.querySelectorAll('.skills button[data-command],#combatUtility button')].map(b=>{const r=b.getBoundingClientRect(),cx=r.x+r.width/2,cy=r.y+r.height/2,at=document.elementFromPoint(cx,cy);return {key:b.dataset.command||b.id,x:r.x,y:r.y,w:r.width,h:r.height,hit:at===b||b.contains(at)}}));
+ const cameraLayout=async()=>{
+  assert.equal(await page.locator('#thirdPersonCamera').count(),0,'2D must not contain a nonfunctional camera control');
+  const prior=await page.evaluate(()=>{const state={want3D,active3D,modernBackend,hidden:$('artScene').hidden};want3D=true;active3D=true;modernBackend='babylon';$('artScene').hidden=false;updateThirdButton();return state});
+  const controls=await bounds();assert.ok(controls.some(b=>b.key==='thirdPersonCamera'),'camera unavailable in supported view');
+  assert.ok(controls.every(b=>b.w>=44&&b.h>=44&&b.hit&&b.x>=-1&&b.y>=-1&&b.x+b.w<=w+1&&b.y+b.h<=h+1),'camera utility overlaps or shrinks '+JSON.stringify(controls));
+  const center=await page.evaluate(()=>{const b=$('thirdPersonCamera'),raw=getComputedStyle(b,'::before').backgroundImage.match(/url\("([^"]+)"\)/)?.[1];const doc=new DOMParser().parseFromString(decodeURIComponent(raw.split(',').slice(1).join(',')),'image/svg+xml'),svg=document.importNode(doc.documentElement,true);svg.style.position='absolute';svg.style.visibility='hidden';document.body.append(svg);const q=svg.getBBox(),v=svg.viewBox.baseVal,off=[Math.abs(q.x+q.width/2-v.x-v.width/2),Math.abs(q.y+q.height/2-v.y-v.height/2)];svg.remove();return off});
+  assert.ok(center.every(x=>x<.06),'camera icon center '+JSON.stringify(center));
+  await page.evaluate(p=>{want3D=p.want3D;active3D=p.active3D;modernBackend=p.modernBackend;$('artScene').hidden=p.hidden;updateThirdButton()},prior);
+  assert.equal(await page.locator('#thirdPersonCamera').count(),0,'2D must remove the camera control');
+ };
+ await cameraLayout();
  const base=await bounds();const iconCentres=await page.evaluate(()=>Array.from(document.querySelectorAll('#combatUtility button:not([hidden]),.skills button[data-command]')).map(b=>{
    const cs=getComputedStyle(b,'::before'),raw=cs.backgroundImage.match(/url\("([^"]+)"\)/)?.[1];
    const doc=new DOMParser().parseFromString(decodeURIComponent(raw.split(',').slice(1).join(',')),'image/svg+xml'),svg=document.importNode(doc.documentElement,true);
@@ -17,6 +28,7 @@ const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-5,a+' != '+b);
  }));assert.ok(iconCentres.every(i=>i.off.every(v=>v<.06)&&i.position==='absolute'&&i.visualWidth<i.touchWidth),JSON.stringify(iconCentres));assert.equal(await page.locator('#module').evaluate(e=>getComputedStyle(e).fontSize),'0px');assert.ok(await page.locator('#module').getAttribute('aria-label'));console.log('LAYOUT',lang,w,h,JSON.stringify(base));assert.ok(base.every(b=>b.w>=44&&b.h>=44&&b.hit&&b.x>=-1&&b.y>=-1&&b.x+b.w<=w+1&&b.y+b.h<=h+1),'unusable control center');const get=k=>base.find(b=>b.key===k);assert.ok(get('hit').w/get('heavy').w>=1.60,'attack should be prominent');assert.ok(get('home').w>=44&&get('home').h>=44,'Recall touch target too small');
  assert.ok(await page.locator('#classicHudSize').count(),'size option missing');assert.ok(await page.locator('#classicHudOpacity').count(),'opacity option missing');
  await page.evaluate(()=>{document.getElementById('classicHudSize').value='large';document.getElementById('classicHudSize').dispatchEvent(new Event('change'));document.getElementById('classicHudOpacity').value='70';document.getElementById('classicHudOpacity').dispatchEvent(new Event('change'));draw()});
+ await cameraLayout();
  const large=await bounds();assert.ok(large.find(b=>b.key==='hit').w>get('hit').w);assert.ok(large.every(b=>b.hit&&b.x>=-1&&b.y>=-1&&b.x+b.w<=w+1&&b.y+b.h<=h+1),'large controls not usable');
  if(h>w){await page.locator('#tacticButton').tap();assert.equal(await page.locator('#tacticPanel').isVisible(),true);assert.equal(await page.locator('[data-tactic=retreat]').evaluate(e=>getComputedStyle(e).fontSize),'0px');assert.ok(await page.locator('[data-tactic=retreat]').getAttribute('aria-label'));await page.locator('[data-tactic=retreat]').tap();assert.equal(await page.locator('#tacticPanel').isVisible(),false);console.log('PORTRAIT',JSON.stringify(large));assert.deepEqual(errors,[]);await page.close();continue;}
  assert.equal(await page.evaluate(()=>localStorage.getItem('classic.hud.size')),'large');
