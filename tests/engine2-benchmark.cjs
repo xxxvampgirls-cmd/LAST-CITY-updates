@@ -33,7 +33,7 @@ try{
   });
   await page.screenshot({path:path.join(out,label+'.png')});results.push({label,...result});console.log(label,JSON.stringify(result));
  }
- if(exp!=='perspective')await measure('day-baseline');
+ if(!['perspective','material'].includes(exp))await measure('day-baseline');
  if(exp==='ao'){
   const hadGeometry=await page.evaluate(()=>Boolean(BABYLON.EngineStore.LastCreatedScene.geometryBufferRenderer));
   const a=await page.evaluate(()=>{const B=BABYLON,s=B.EngineStore.LastCreatedScene;if(!B.SSAO2RenderingPipeline?.IsSupported)return {enabled:false,error:'not supported'};try{const ao=new B.SSAO2RenderingPipeline('engine2-experiment-ao',s,{ssaoRatio:.5,blurRatio:.5},[s.activeCamera],true);ao.radius=12;ao.totalStrength=.7;ao.base=.12;ao.samples=8;ao.maxZ=9000;window.engine2AO=ao;return {enabled:true,radius:ao.radius,samples:ao.samples}}catch(e){return{enabled:false,error:String(e)}}});console.log('ao',JSON.stringify(a));assert.ok(a.enabled,'AO actually enabled');await measure('day-ao');await page.evaluate(had=>{window.engine2AO.dispose();if(!had)BABYLON.EngineStore.LastCreatedScene.disableGeometryBufferRenderer();},hadGeometry);
@@ -48,9 +48,14 @@ try{
    window.engine2Water={restore(){w.reflectionTexture=old.reflection;w.bumpTexture=old.bump;w.reflectionFresnelParameters=old.fresnel;w.markDirty();m.dispose();tex.dispose()}};
    return{enabled:true,material:w.name,selected:selected.length,mirror:[512,288],normal:[128,128],refresh:m.refreshRate}});console.log('water',JSON.stringify(w));assert.ok(w.enabled,'water reflection actually enabled');await measure('day-water');await page.evaluate(()=>window.engine2Water.restore());
  }
- if(exp!=='perspective'){await page.evaluate(()=>{time=390;});await measure('night-baseline');}
+ if(!['perspective','material'].includes(exp)){await page.evaluate(()=>{time=390;});await measure('night-baseline');}
  await page.evaluate(()=>{cameraFree=false;if(window.engine2PerspectiveCull===undefined)window.engine2PerspectiveCull=false;setThirdPerson(true);});await page.waitForFunction(()=>thirdPerson&&thirdPose&&modernRenderer.info().cameraMode===0,null,{timeout:30000});await page.evaluate(()=>{time=150;});await measure('third-baseline');
  if(exp==='perspective'){await page.evaluate(()=>{window.engine2PerspectiveCull=true});await measure('third-perspective');await page.evaluate(()=>{window.engine2PerspectiveCull=false});await measure('third-restored');}
+ if(exp==='material'){
+  const encoded=name=>'data:image/png;base64,'+fs.readFileSync(path.resolve(process.env.MATERIAL_DIR||'engine2-lab/materials',name+'-detail.png')).toString('base64');
+  const material=await page.evaluate(require(process.env.MATERIAL_SCRIPT||path.resolve('engine2-lab/material-detail.cjs')),{forest:encoded('forest_leaves_02'),stone:encoded('stone_pathway')});console.log('applied',JSON.stringify(material));assert.equal(material.verticesChanged,0);
+  await measure('third-material');await page.evaluate(()=>window.engine2Material.restore());await measure('third-restored');
+ }
  const report={origin,mode,experiment:exp,bootMs,initial,results,errors,warning:'Local headless software rendering; not physical device FPS or GPU hardware performance. Frozen scene, no match simulation comparison.'};
  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));
  assert.deepEqual(errors,[]);console.log('PASS real renderer baseline and controlled captures');
