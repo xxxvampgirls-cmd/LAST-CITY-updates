@@ -12,3 +12,16 @@ test('continuous summit perimeter exactly joins the real terrain and descends be
  assert.equal(p.indices.length/3,p.ringSize*(p.rows-1)*2);
  assert.ok(p.indices.every(i=>i>=0&&i<p.positions.length/3));
 });
+
+test('winter shadow frustum follows both solar direction and raised camera target', async()=>{
+ const {readFileSync}=await import('node:fs');const source=readFileSync(new URL('../arena/babylon-engine.mjs',import.meta.url),'utf8');
+ const winter=source.match(/if\(ice&&sky\)\{const d=sky\.sunDirection;sun\.position\.set\(([^;]+)\);\}/)?.[1];assert.ok(winter);
+ const place=new Function('v','camY','d','return ['+winter+']');
+ for(const direction of [[.45,-.9,.35],[.92,-.32,.22],[-.93,-.34,.21],[-.48,-.74,-.4]]){
+  const v={cam:{x:418,y:2096}},h=73,p=place(v,h,direction);
+  assert.deepEqual(p,[v.cam.x-direction[0]*1000,h-direction[1]*1000,v.cam.y-direction[2]*1000]);
+ }
+ assert.match(source,/new B\.StandardMaterial\('winter-aligned-terrain',scene\)/);
+ assert.match(source,/m\.diffuseTexture=tx;m\.diffuseColor=/);
+ assert.match(source,/m\.bumpTexture=data\('normal'\)/);assert.match(source,/m\.ambientTexture=ambient/);
+});
