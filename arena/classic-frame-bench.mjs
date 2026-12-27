@@ -27,9 +27,10 @@ export function createFrameSample(durationMs, diagnostics = false) {
         times.push(intervalMs);
         if (diagnostics && detail && intervalMs >= 40 &&
             (worstFrames.length < 24 || intervalMs > worstFrames[worstFrames.length - 1].intervalMs)) {
-          const {loopStart, preMs, simMs, renderMs, uiMs, ticks, navSearches, navExpanded, matchSeconds, minions, effects} = detail;
+          const {loopStart, preMs, simMs, renderMs, uiMs, ticks, navSearches, navExpanded, matchSeconds, minions, effects, renderStages} = detail;
           worstFrames.push({intervalMs, outsideLoopMs: Math.max(0, loopStart - prev),
-            preMs, simMs, renderMs, uiMs, ticks, navSearches, navExpanded, matchSeconds, minions, effects});
+            preMs, simMs, renderMs, uiMs, ticks, navSearches, navExpanded, matchSeconds, minions, effects,
+            ...(renderStages ? {renderStages:Object.fromEntries(Object.entries(renderStages).filter(([,v])=>typeof v==='boolean'||Number.isFinite(v)))} : {})});
           worstFrames.sort((a,b)=>b.intervalMs-a.intervalMs);
           if(worstFrames.length>24) worstFrames.pop();
         }
@@ -115,7 +116,7 @@ export function installFrameBench({ inMatch, ready, matchId, snapshot }) {
       if (!result) return;
       report = { scenario: 'Classic rendered loop, foreground', date: new Date().toISOString(),
         targetMs: attempt.durationMs, browser: navigator.userAgent,
-        diagnosticNote: 'Main-thread wall times; outsideLoopMs includes scheduling, frame cap, browser/GPU waits and other work, not GPU completion.',
+        diagnosticNote: 'Main-thread wall times; outsideLoopMs includes scheduling, frame cap, browser/GPU waits and other work, not GPU completion. Render stages are nested wall times; shaderCompileMs includes only observed same-frame callbacks.',
         first: attempt.start, last: snapshot(), ...result,
       };
       const f = x => x.toFixed(1);

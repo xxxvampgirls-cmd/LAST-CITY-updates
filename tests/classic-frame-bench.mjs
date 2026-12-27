@@ -52,3 +52,13 @@ test('opt-in collection retains and ranks only the 24 slowest attributable inter
   assert.equal(result.worstFrames[0].matchSeconds,47);
   assert.equal(result.stalls50,35);
 });
+
+test('renderer phase breakdown retained as finite independent frame-specific data', () => {
+  const sample=createFrameSample(100,true);
+  const renderStages={guideMs:1,worldMs:78,engineMs:70,sceneMs:63,resizeMs:0,overlayMs:2,replayMs:0,shaderCompiles:1,shaderCompileMs:15,resized:false,recording:false};
+  sample.frame(100,{loopStart:80});
+  sample.frame(185,{loopStart:101,renderMs:81,renderStages});
+  renderStages.sceneMs=999;renderStages.shaderCompileMs=NaN;
+  const result=sample.frame(200,{loopStart:190});
+  assert.deepEqual(result.worstFrames[0].renderStages,{guideMs:1,worldMs:78,engineMs:70,sceneMs:63,resizeMs:0,overlayMs:2,replayMs:0,shaderCompiles:1,shaderCompileMs:15,resized:false,recording:false});
+});

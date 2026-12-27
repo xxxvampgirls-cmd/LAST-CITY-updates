@@ -53,6 +53,8 @@ const server=http.createServer((req,res)=>{
     assert.equal(data.first.motionSpeed,1);
     assert.ok(Array.isArray(data.worstFrames)&&data.worstFrames.length<=24);
     assert.ok(data.worstFrames.every((f,i)=>f.intervalMs>=40&&(i===0||data.worstFrames[i-1].intervalMs>=f.intervalMs)&&['outsideLoopMs','preMs','simMs','renderMs','uiMs','navSearches','navExpanded','ticks'].every(k=>Number.isFinite(f[k])&&f[k]>=0)));
+    assert.ok(data.worstFrames.every(f=>f.renderStages&&['guideMs','worldMs','engineMs','sceneMs','resizeMs','overlayMs','replayMs','shaderCompiles','shaderCompileMs'].every(k=>Number.isFinite(f.renderStages[k])&&f.renderStages[k]>=0)));
+    assert.ok(data.worstFrames.every(f=>f.renderStages.sceneMs<=f.renderStages.engineMs+.2&&f.renderStages.engineMs<=f.renderStages.worldMs+.2));
     assert.equal(data.first.riggedHeroes,10);
     assert.equal(data.last.riggedHeroes,10);
     assert.equal(data.first.heroes,10);
