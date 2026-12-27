@@ -1,0 +1,28 @@
+# LAST CITY — ENGINE 2.0 / isolated rendering laboratory
+
+Owner-approved 27 December 2026. Target: demonstrably better world rendering and frame pacing, without changing Classic gameplay, engine simulation, navigation, balance, models' identity or other maps. MAIN release work and 180.9 remain independent. No paid services, no Codex duplicate. Do not merge or public-release a candidate before visual acceptance and full regression CI.
+
+## Baseline and design
+- Pin Classic 180.9, Git commit a50c812266437207c2c47e7ab70b6a14d17251a8 (production runtime); branch base 10855fad3c231e68988c602bc141d34683b478ed (docs only after release).
+- Runtime Babylon.js 9.39.0: createAsync in arena/babylon-engine.mjs already attempts WebGPU and falls back to WebGL; existing Standard/PBR material families, dynamic render scaling, thin instances, PCF shadows, cinematic FXAA/bloom, two camera modes. Keep functioning systems and settings. Existing art and strategy remain unchanged.
+- Approach A (chosen): progressively improve Babylon.js render pipeline; test one opt-in module on actual Sakura scene, compare exact frame and match. Approach B: Babylon Lite compatibility/portable asset pilot independently; no automatic full port, WebGPU only, API differs. Approach C: replacing full engine rejected due compatibility/rewrite and release risk.
+- Current real-device evidence: Galaxy S25 FE exact 180.7 Medium cap60 x4 had 56.24 FPS and pronounced shader compilation stalls; 180.8 added bounded PBR retention and 180.9 camera. No claim of physical FPS improvement until a matched device result.
+- Primary references: https://www.babylonjs.com/lite/ ; https://doc.babylonjs.com/setup/support/webGPU/ ; https://doc.babylonjs.com/features/featuresDeepDive/lights/rsmgi/ ; https://doc.babylonjs.com/guidedLearning/lightmaps/ ; https://doc.babylonjs.com/features/featuresDeepDive/postProcesses/SSRRenderingPipeline/ ; https://doc.babylonjs.com/features/featuresDeepDive/mesh/LOD ; https://doc.babylonjs.com/features/featuresDeepDive/particles/ .
+- Unreal analogues are functional, not claims of equivalent implementation: Nanite → authored LOD, instancing, visibility and compressed meshes; Lumen → baked indirect/ambient occlusion, environment lighting, optional tested RSM GI; Niagara → reusable GPU particle systems. Do not blindly enable expensive passes or promise parity.
+
+## Acceptance sequence
+1. Reproducible baseline harness: exact scene, deterministic state where possible, fixed viewport/render size, quality, camera and time. Capture actual day/night + low camera frames, scene metrics, measured CPU frame time and GPU timers when supported. Mark unsupported or software-rendered results honestly, never call SwiftShader phone FPS. Use same test for changes; distinguish cold shader/asset warmup from steady-state rendering.
+2. Isolated experimental renderer module, opt-in by URL and Sakura only. Preserve default path and input. Four experimental profiles LOW, HIGH, ULTRA, CINEMATIC; map them to existing UI/presets without deleting Medium or user settings. Explicit caps for passes, shadows, textures, resolution and transparency; capabilities/fallback behavior tested.
+3. Art first: improve materials, surface normals, lightmaps/baked contact AO, ambient light, warm/cool contrast, water depth and modest reflection, fog/horizon. Use actual models and existing scene; no new game/map replacements or concept image as engine result. Compare BEFORE/AFTER at identical camera/time including day/dusk/night. Keep combat readable; no geometry collision change. Test expensive screen-space/reflection/GI/fog separately at reduced resolution; only enable on measured suitable profiles.
+4. Speed: profile actual shader/material variants, mesh submissions, LOD by visible size, static grouping/culling, compressed formats, GPU particles where supported, frame pacing. Existing fallback and dynamic scaling preserved. Integrate only demonstrated wins, no blanket shader/mesh rewrites.
+5. WebGPU vs WebGL: verify actual backend selected; WebGPU unavailable must be reported/fallback, never mislabeled. Test identical normal and third-person gameplay and visual evidence, collect CPU/GPU timings, effective render resolution, draws, triangles, resource counts, heap if supported, startup and 1% low/p95/p99/stalls. Full 5x5 replay with same seed if exposed, compare match outcome/invariants and inputs. Device checks on Galaxy S25 FE for stable 60 target (16.7 ms), 120 optional (8.3 ms); desktop cinematic separately. Test pause/resume, resize, day/night, water, culling, death, bridge, no error.
+6. Babylon Lite proof of feasibility: run independently with exact same authored assets and verified material/light configuration; compare portable glTF, supported features, timing and memory. No decision to migrate until full feature compatibility and actual device evidence.
+7. Visual QA and final regression CI; review actual screenshot/video, use current release queue, production only after accepted scope. No public demos of private source assets, no changes Render/Evolution/other maps/pets.
+
+## Implementation checkpoints
+- [ ] Record baseline on actual 180.9 game, with screenshot and measurements.
+- [ ] Build opt-in experiment with capability-aware render profiles, tests for no-op default/other maps, settings persistence.
+- [ ] Validate first material/light package and compare exact controlled frames.
+- [ ] Validate expensive optional effects separately and choose profile budgets.
+- [ ] Benchmark same gameplay 5x5 and device evidence, independent Lite pilot.
+- [ ] Visual owner acceptance, full CI, explicit release decision.
