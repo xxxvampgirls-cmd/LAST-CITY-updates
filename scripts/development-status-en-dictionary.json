@@ -460,5 +460,15 @@
   "180.6 опубликована: Ледяная цитадель вторая, реальные тени проверены, CI 6/6. Далее — приёмка альфы и измерения на устройстве. Карты и питомцы на паузе.": "180.6 is live: Ice Citadel second, real shadows verified, CI 6/6. Next: alpha acceptance and device measurements. Maps and pets paused.",
   "180.6: зимняя карта вторая, тени днём и ночью проверены, ID и геометрия сохранены.": "180.6: winter map second, day/night shadows verified, stable ID and geometry retained.",
   "Classic 180.6: Ледяная цитадель вторая, реальные тени, CI 6/6, Cloudflare проверена.": "Classic 180.6: Ice Citadel second, real shadows, CI 6/6, Cloudflare verified.",
-  "180.6: три списка карт, 10/10 героев, High день/ночь и Medium день; CI 6/6 и опубликованный 3D-бой подтверждены.": "180.6: three map selectors, 10/10 heroes, High day/night and Medium day; CI 6/6 and published 3D match verified."
+  "180.6: три списка карт, 10/10 героев, High день/ночь и Medium день; CI 6/6 и опубликованный 3D-бой подтверждены.": "180.6: three map selectors, 10/10 heroes, High day/night and Medium day; CI 6/6 and published 3D match verified.",
+  "Оптимизация поиска пути": "Navigation optimization",
+  "180.7 опубликована · сравнение на телефоне": "180.7 published · phone comparison",
+  "CI 6/6, реальный бой с десятью героями проверен. Маршруты и качество графики сохранены. Ожидается повторный замер Galaxy S25 FE и приёмка альфы. Карты и питомцы на паузе.": "CI 6/6 and a real match with ten heroes verified. Routes and graphics quality preserved. Repeat Galaxy S25 FE benchmark and alpha acceptance pending. Maps and companions paused.",
+  "180.7: 6474 одинаковых маршрута, на 49,4% меньше проверок столкновений, CI 6/6. Реальный FPS после обновления ещё не измерен.": "180.7: 6,474 identical routes, 49.4% fewer collision checks, CI 6/6. Post-update device FPS not yet measured.",
+  "180.6: средний FPS 59,8, 1% low 11,3. Нужен повторный сопоставимый тест 180.7.": "180.6: mean 59.8 FPS, 1% low 11.3. A comparable repeat test on 180.7 is pending.",
+  "Два архива исключены из текущего GitHub и сборки, оригиналы сохранены приватно. Старые канонические адреса возвращают HTML; история не изменялась.": "Two archives removed from the current GitHub tree and build, originals retained privately. Old canonical URLs return HTML; history unchanged.",
+  "Classic 180.7: оптимизация поиска пути, CI 6/6, опубликованный 3D-бой проверен.": "Classic 180.7: navigation optimization, CI 6/6, live 3D match verified.",
+  "180.7: 600 маршрутов, 4/4 сравнительных 5×5 без изменений результатов, 10/10 детальных моделей, CI 6/6.": "180.7: 600 routes, 4/4 paired 5v5 matches with identical results, 10/10 detailed models, CI 6/6.",
+  "Galaxy S25 FE: средний FPS 59,8 на 180.6; стабильные 60/120 FPS и APK не подтверждены. Повтор 180.7 ожидается.": "Galaxy S25 FE: mean 59.8 FPS on 180.6; stable 60/120 FPS and APK unverified. Repeat 180.7 test pending.",
+  "Старые канонические адреса архивов проверены; история GitHub и старые развёртывания не изменялись.": "Old canonical archive URLs verified; GitHub history and old deployments unchanged."
 }
