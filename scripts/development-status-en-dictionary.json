@@ -448,5 +448,11 @@
   "Classic 180.4: два исходных архива исключены из новой сборки, резервная модель и основной бой проверены, CI 6/6.": "Classic 180.4: two standalone source archives excluded from the new build, fallback model and live match verified, CI 6/6.",
   "180.4: 2/2 unit, обычный запуск 10/10 и резервный Ronin при принудительном сбое; CI 6/6, основной WebGL-матч без ошибок.": "180.4: 2/2 unit tests, normal boot 10/10 and emergency Ronin during forced failures; CI 6/6, live WebGL match without errors.",
   "180.3: восемь дополнительных полных 5×5, победы 3:5, захваты Лорда 18:3, нарушений нет.": "180.3: eight additional full 5v5 matches, wins 3:5, Lord captures 18:3, no violations.",
-  "Старые адреса двух архивов ещё могут возвращать закешированные копии; история GitHub и старые развёртывания не изменялись.": "Old URLs for two archives may still return cached copies; GitHub history and old deployments were not changed."
+  "Старые адреса двух архивов ещё могут возвращать закешированные копии; история GitHub и старые развёртывания не изменялись.": "Old URLs for two archives may still return cached copies; GitHub history and old deployments were not changed.",
+  "Стабильность Classic · безопасное сворачивание": "Classic stability · safe background suspension",
+  "180.5 опубликована · зимнее исправление проходит CI": "180.5 published · winter correction in CI",
+  "180.5 опубликована, CI 6/6 и десять героев проверены. 180.6: зимняя карта вторая и тени исправлены, публикация после CI. Остальные карты и питомцы на паузе.": "180.5 is live, CI 6/6 and ten heroes verified. 180.6: winter map second and shadows corrected, publication after CI. Other maps and pets paused.",
+  "180.5: безопасное сворачивание и возврат в бой проверены, CI 6/6.": "180.5: safe background suspension and return to match verified, CI 6/6.",
+  "Classic 180.5: безопасное сворачивание матча и сброс удержания управления; CI 6/6.": "Classic 180.5: safe background suspension and held-input reset; CI 6/6.",
+  "180.5: воспроизведение и исправление потери видимости, два браузерных теста и запуск 10/10 героев; CI 6/6.": "180.5: visibility-loss reproduction and fix, two browser tests and 10/10 hero boot; CI 6/6."
 }
