@@ -58,11 +58,38 @@ const server=http.createServer((req,res)=>{
     assert.deepEqual(issues,[]);
     console.log(JSON.stringify({gpu,touch,...data}));
     await panel.getByText('Замер FPS',{exact:true}).click();
-    await page.evaluate(()=>{
+    // A phone app switch may emit visibilitychange without blur or pointercancel.
+    // Hold real inputs first, then simulate only the lifecycle signal.
+    let cdp;
+    if(touch){
+      cdp=await context.newCDPSession(page);
+      const hit=await page.locator('[data-skill=hit]').boundingBox(),stick=await page.locator('#stick').boundingBox();
+      const h={x:Math.round(hit.x+hit.width/2),y:Math.round(hit.y+hit.height/2),id:1};
+      const j={x:Math.round(stick.x+stick.width/2),y:Math.round(stick.y+stick.height/2),id:2};
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[h]});
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[h,j]});
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[h,{...j,x:j.x+Math.round(stick.width*.3)}]});
+      await page.waitForFunction(()=>attackHeld&&Math.hypot(joy.x,joy.y)>.25,null,{timeout:10000});
+    }else{
+      await page.keyboard.down('w');await page.keyboard.down('Space');
+      await page.waitForFunction(()=>attackHeld&&keys.w,null,{timeout:10000});
+    }
+    const hidden=await page.evaluate(()=>{
       Object.defineProperty(document,'hidden',{configurable:true,value:true});
       document.dispatchEvent(new Event('visibilitychange'));
-      delete document.hidden;
+      return {time,attackHeld,attackPointer,stickPointer,joy:{...joy},keys:{...keys}};
     });
+    assert.equal(hidden.attackHeld,false);assert.equal(hidden.attackPointer,null);
+    assert.equal(hidden.stickPointer,null);assert.equal(Math.hypot(hidden.joy.x,hidden.joy.y),0);
+    assert.ok(!hidden.keys.w);
+    await page.waitForTimeout(500);
+    assert.equal(await page.evaluate(()=>time),hidden.time,'hidden offline match is frozen');
+    await page.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))});
+    if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
+    else{await page.keyboard.up('w');await page.keyboard.up('Space');}
+    await page.waitForFunction(t=>time>t+.05,hidden.time,{timeout:15000});
+    assert.equal(await page.evaluate(()=>attackHeld),false);
+    assert.deepEqual(issues,[]);
     await panel.getByText('Замер сброшен: вкладка была скрыта.').waitFor();
     assert.equal(await panel.locator('[data-framebench-copy]').isVisible(),false);
     requests.length=0;
