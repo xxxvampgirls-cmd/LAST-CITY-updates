@@ -23,3 +23,11 @@ test('night atmosphere tint is darker than day; normal camera and other maps dis
  assert.ok(night.every((x,i)=>x<day[i]));
  assert.equal(api.horizonEnabled(0,null),false);assert.equal(api.horizonEnabled(3,{forward:{}}),false);assert.equal(api.horizonEnabled(0,{forward:{}}),true);
 });
+test('atmospheric transition around mountain ridges is soft, not a hard color band',()=>{
+ let max=0;
+ for(let i=0;i<32;i++)for(let j=220;j<350;j++){
+  const a=api.panoramaPixel(i/32,j/511),b=api.panoramaPixel(i/32,(j+1)/511);
+  max=Math.max(max,...a.slice(0,3).map((c,k)=>Math.abs(c-b[k])));
+ }
+ assert.ok(max<=8,'maximum adjacent vertical channel contrast: '+max);
+});

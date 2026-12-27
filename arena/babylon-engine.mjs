@@ -1,4 +1,4 @@
-import {createThirdHorizon} from './classic-third-horizon.mjs?v=1';
+import {createThirdHorizon} from './classic-third-horizon.mjs?v=2';
 import {iceSnowDriftMesh,iceRenderHeight,iceTreeSnowSites} from './ice-snowdrift-art.mjs?v=8';
 import {composeWinterField} from './ice-surface.mjs?v=frost8';
 import {createSnowTracks} from './classic-snow-tracks.mjs?v=direction6';

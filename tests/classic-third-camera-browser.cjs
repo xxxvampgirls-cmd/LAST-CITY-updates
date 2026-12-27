@@ -9,7 +9,7 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   const context=await browser.newContext({viewport:touch?{width:832,height:384}:{width:1280,height:720},isMobile:touch,hasTouch:touch,ignoreHTTPSErrors:!!process.env.CAMERA_TEST_ORIGIN});try{
    const page=await context.newPage(),issues=[];
    page.on('pageerror',e=>{issues.push(e.message);console.error('PAGEERROR',e.message)});
-   if(process.env.CAMERA_TEST_ORIGIN)await page.route(origin+'/**',r=>{const u=new URL(r.request().url());const name=u.pathname==='/'?'index.html':u.pathname.split('/').pop();if(['index.html','babylon-engine.mjs','classic-third-camera.js','classic-hud.js','classic-third-horizon.mjs'].includes(name))return r.fulfill({path:path.join(root,name),contentType:mime[path.extname(name)]});return r.continue()});
+   if(process.env.CAMERA_TEST_ORIGIN)await page.route(origin+'/**',r=>{const u=new URL(r.request().url());const name=u.pathname==='/'?'index.html':u.pathname.split('/').pop();if(['index.html','babylon-engine.mjs','classic-third-camera.js','classic-hud.js','classic-third-horizon.mjs','classic-living-respawn.js'].includes(name))return r.fulfill({path:path.join(root,name),contentType:mime[path.extname(name)]});return r.continue()});
    else if(process.env.CLASSIC_VENDOR)await page.route('https://**/*',r=>{const f=path.join(process.env.CLASSIC_VENDOR,new URL(r.request().url()).pathname.split('/').pop());return fs.existsSync(f)?r.fulfill({path:f,contentType:'text/javascript'}):r.abort()});
    await page.addInitScript(()=>{Element.prototype.requestFullscreen=async()=>{};localStorage.setItem('last-city-profile-v03',JSON.stringify({hero:1,map:0,tutorial:'complete'}));localStorage.setItem('last-city.classic.quality','Medium');localStorage.setItem('classic.dayNight','day')});
    await page.goto(origin+'/?thirdperson=1&gpu=0',{waitUntil:'domcontentloaded'});
@@ -26,6 +26,19 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
    await page.waitForFunction(t=>time>t+1.1,a.time,{timeout:30000});
    if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});else await page.keyboard.up('w');
    const moved=await page.evaluate(()=>({x:player.x,y:player.y,time,thirdPerson}));assert.equal(moved.thirdPerson,true);assert.ok(Math.hypot(moved.x-a.x,moved.y-a.y)>15);
+   // Sample a real map obstacle with the actual camera collision query, without altering the match.
+   const obstacle=await page.evaluate(()=>{
+    const pick=rocks.filter(r=>r.x>400&&r.x<S-400&&r.y>400&&r.y<S-400&&r.r>24&&r.r<95).flatMap(r=>[0,Math.PI/2,Math.PI,Math.PI*1.5].map(a=>({a,x:r.x+Math.cos(a)*(r.r+45),y:r.y+Math.sin(a)*(r.r+45)}))).find(q=>thirdCameraClear(q.x,q.y)&&thirdCameraClear(q.x+Math.cos(q.a)*150,q.y+Math.sin(q.a)*150));
+    if(!pick)throw Error('No real map rock for camera sweep');
+    let p=null,clear=true,raised=0,detour=0;
+    for(let i=0;i<=75;i++){
+     const h={x:pick.x+Math.cos(pick.a)*(150-i*2),y:pick.y+Math.sin(pick.a)*(150-i*2)};
+     p=ClassicThirdCamera.pose(h,pick.a,0,(x,y)=>modernRenderer.height(x,y),thirdCameraClear,S,172,p,1/30);
+     clear=clear&&thirdCameraClear(p.eye.x,p.eye.y);raised=Math.max(raised,p.eye.z-modernRenderer.height(h.x,h.y));detour=Math.max(detour,Math.abs(p.avoidance));
+    }
+    return{clear,raised,detour};
+   });
+   assert.ok(obstacle.clear&&obstacle.raised<110&&obstacle.detour>.12,JSON.stringify(obstacle));
    const yaw=await page.evaluate(()=>thirdYawGoal);
    if(touch){const r=await page.locator('#stage').boundingBox(),p={x:Math.round(r.x+r.width*.47),y:Math.round(r.y+r.height*.44),id:2};await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{...p,x:p.x+60}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
    else{await page.mouse.move(420,200);await page.mouse.down({button:'right'});await page.mouse.move(500,200,{steps:4});await page.mouse.up({button:'right'});}

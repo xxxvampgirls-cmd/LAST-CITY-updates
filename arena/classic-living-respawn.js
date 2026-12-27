@@ -67,7 +67,7 @@
    if(to<=from)return;
    const n=Math.max(2,Math.ceil((to-from)/TAU*steps));
    g.beginPath();
-   for(let i=0;i<=n;i++){const q=map(from+(to-from)*i/n,radius,h);if(i===0)g.moveTo(q.x,q.y);else g.lineTo(q.x,q.y);}
+   let pen=false;for(let i=0;i<=n;i++){const q=map(from+(to-from)*i/n,radius,h);if(q.depth!==undefined&&(q.depth<12||q.scale===0)){pen=false;continue;}if(pen)g.lineTo(q.x,q.y);else g.moveTo(q.x,q.y);pen=true;}
    g.stroke();
   }
   g.save();g.lineCap='round';g.lineJoin='round';
