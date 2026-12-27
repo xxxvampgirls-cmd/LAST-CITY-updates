@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-27T10:04:30Z",
+  "updatedAt": "2026-12-27T11:51:47Z",
   "release": {
     "version": "180.7",
     "label": "Navigation optimization",
@@ -8,8 +8,8 @@
   },
   "current": {
     "title": "Classic alpha stability",
-    "stage": "180.7 published · phone comparison",
-    "progress": "CI 6/6 and a real match with ten heroes verified. Routes and graphics quality preserved. Repeat Galaxy S25 FE benchmark and alpha acceptance pending. Maps and companions paused."
+    "stage": "180.7 published · frame stall diagnosis",
+    "progress": "Galaxy S25 FE: second Ultra sample 70.7 FPS, 1% low 16.9, 17 intervals ≥50 ms. Scenarios differ. Stall diagnosis continues without lowering graphics quality; maps and companions paused."
   },
   "estimate": null,
   "tasks": [
@@ -507,7 +507,7 @@
       "title": "GALAXY FRAMEBENCH",
       "group": "Final production · alpha acceptance",
       "state": "active",
-      "progress": "180.6: mean 59.8 FPS, 1% low 11.3. A comparable repeat test on 180.7 is pending.",
+      "progress": "180.7: two measurements 57.4/11.2 and 70.7/16.9 FPS (mean / 1% low); Ultra, 17 intervals ≥50 ms in the second. Different conditions; gain not proven.",
       "line": 483
     }
   ],
@@ -544,14 +544,14 @@
   ],
   "blockers": [
     "Maps and pets are paused until the owner explicitly resumes them.",
-    "Galaxy S25 FE: mean 59.8 FPS on 180.6; stable 60/120 FPS and APK unverified. Repeat 180.7 test pending.",
+    "Galaxy S25 FE: severe frames remain, maximum 147 ms in second sample; stable 60/120 FPS and APK unverified.",
     "Broader 5v5 balance and independent alpha feedback remain open.",
     "Demo remains a separate project; no changes.",
     "Online multiplayer remains a concept only.",
     "Old canonical archive URLs verified; GitHub history and old deployments unchanged."
   ],
   "sources": {
-    "queueBlob": "b2cc4db2dca7e8c8998f4f7c40b493068c5ec279",
+    "queueBlob": "3ac3637d9d290b49007646f2ef8a112653218384",
     "progressBlob": "8b469d6fffe8f032ba03ca12740dc6cf5a94157a"
   }
 }
