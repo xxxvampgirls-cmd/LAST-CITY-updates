@@ -454,5 +454,11 @@
   "180.5 опубликована, CI 6/6 и десять героев проверены. 180.6: зимняя карта вторая и тени исправлены, публикация после CI. Остальные карты и питомцы на паузе.": "180.5 is live, CI 6/6 and ten heroes verified. 180.6: winter map second and shadows corrected, publication after CI. Other maps and pets paused.",
   "180.5: безопасное сворачивание и возврат в бой проверены, CI 6/6.": "180.5: safe background suspension and return to match verified, CI 6/6.",
   "Classic 180.5: безопасное сворачивание матча и сброс удержания управления; CI 6/6.": "Classic 180.5: safe background suspension and held-input reset; CI 6/6.",
-  "180.5: воспроизведение и исправление потери видимости, два браузерных теста и запуск 10/10 героев; CI 6/6.": "180.5: visibility-loss reproduction and fix, two browser tests and 10/10 hero boot; CI 6/6."
+  "180.5: воспроизведение и исправление потери видимости, два браузерных теста и запуск 10/10 героев; CI 6/6.": "180.5: visibility-loss reproduction and fix, two browser tests and 10/10 hero boot; CI 6/6.",
+  "Ледяная цитадель · порядок и тени": "Ice Citadel · selection order and shadows",
+  "180.6 опубликована · приёмка альфы": "180.6 published · alpha acceptance",
+  "180.6 опубликована: Ледяная цитадель вторая, реальные тени проверены, CI 6/6. Далее — приёмка альфы и измерения на устройстве. Карты и питомцы на паузе.": "180.6 is live: Ice Citadel second, real shadows verified, CI 6/6. Next: alpha acceptance and device measurements. Maps and pets paused.",
+  "180.6: зимняя карта вторая, тени днём и ночью проверены, ID и геометрия сохранены.": "180.6: winter map second, day/night shadows verified, stable ID and geometry retained.",
+  "Classic 180.6: Ледяная цитадель вторая, реальные тени, CI 6/6, Cloudflare проверена.": "Classic 180.6: Ice Citadel second, real shadows, CI 6/6, Cloudflare verified.",
+  "180.6: три списка карт, 10/10 героев, High день/ночь и Medium день; CI 6/6 и опубликованный 3D-бой подтверждены.": "180.6: three map selectors, 10/10 heroes, High day/night and Medium day; CI 6/6 and published 3D match verified."
 }
