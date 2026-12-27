@@ -45,4 +45,11 @@ export async function warmPbrVariants(B,scene){
   material.alpha=.5;material.transparencyMode=B.Material.MATERIAL_ALPHABLEND;
   await material.forceCompilationAsync(mesh,{useInstances:true});
  }finally{mesh.dispose();material.dispose();}
+ // Mayk's actual weapon fades with the hero. Preflight its precise alpha variant.
+ // Keep the shared material untouched; restore the original mesh visibility even on failure.
+ const weapon=scene.getMeshByName('classic-weapon-mayak');
+ if(weapon?.material&&weapon.getTotalVertices()>0){const visibility=weapon.visibility;
+  try{weapon.visibility=.5;await weapon.material.forceCompilationAsync(weapon,{useInstances:false});}
+  finally{weapon.visibility=visibility;}
+ }
 }

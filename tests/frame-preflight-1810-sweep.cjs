@@ -1,0 +1,45 @@
+const {chromium}=require('playwright-core'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({executablePath:path.resolve('.local-browsers/chrome-linux/headless_shell'),headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage'],proxy:process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY}:undefined});try{
+ const page=await browser.newPage({viewport:{width:832,height:384},deviceScaleFactor:1,isMobile:true,hasTouch:true,ignoreHTTPSErrors:true});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.log('PAGEERROR',e.message)});
+ await page.addInitScript(()=>{Element.prototype.requestFullscreen=async()=>{};localStorage.setItem('last-city-profile-v03',JSON.stringify({hero:1,map:0,tutorial:'complete'}));localStorage.setItem('last-city.classic.quality','Medium');localStorage.setItem('classic.fps','60');
+ const st=window.shaderTrace={programs:[],effects:[],releases:[],timing:[],mode:'loading',currentEffect:null};const shaders=new WeakMap(),attached=new WeakMap();
+ const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16)};
+ const game=()=>{try{return {t:time,loaded:!assetLoading,mode:inMatch?'match':'lobby'}}catch{return{t:null,loaded:false,mode:'loading'}}};
+ for(const proto of [WebGLRenderingContext.prototype,WebGL2RenderingContext.prototype])for(const nm of ['shaderSource','compileShader','attachShader','linkProgram','deleteProgram']){const desc=Object.getOwnPropertyDescriptor(proto,nm);if(typeof desc?.value!=='function')continue;const orig=desc.value;Object.defineProperty(proto,nm,{...desc,value:function(...args){
+  if(nm==='shaderSource'){const src=args[1];let defs=src.split('\n').filter(l=>/^\s*#define\s+/.test(l)).map(l=>l.trim()).slice(0,150);shaders.set(args[0],{hash:hash(src),size:src.length,defs});}
+  if(nm==='attachShader'){const list=attached.get(args[0])||[];list.push(shaders.get(args[1]));attached.set(args[0],list);}
+  if(nm==='linkProgram'){st.programs.push({...game(),phase:st.mode,at:performance.now(),src:attached.get(args[0]),effect:st.currentEffect,stack:new Error().stack?.split('\n').slice(2,9).map(x=>x.trim())});}
+  return orig.apply(this,args);
+ }})}
+ });
+ await page.route('https://619367e7.last-city-classic.pages.dev/**',r=>{const u=new URL(r.request().url());const f=u.pathname==='/'?'index.html':u.pathname.split('/').pop();if(['classic-shader-retention.mjs','classic-combat.mjs','atmosphere.mjs'].includes(f))return r.fulfill({path:path.resolve('engine2-lab/preflight/'+f),contentType:f.endsWith('.html')?'text/html':'text/javascript'});return r.continue()});
+ await page.goto('https://619367e7.last-city-classic.pages.dev/?framebench=1&gpu=0',{waitUntil:'domcontentloaded',timeout:90000});
+ await page.waitForFunction(()=>window.BABYLON&&!!document.querySelector('#lobby [data-action=play]'));
+ await page.evaluate(()=>{
+ const st=shaderTrace,game=()=>({t:typeof time==='number'?time:0,inMatch,loading:assetLoading});
+ for(let p of [BABYLON.ThinEngine?.prototype,BABYLON.Engine?.prototype])if(p){
+  const own=Object.getOwnPropertyDescriptor(p,'createEffect');if(typeof own?.value==='function'){
+   const f=own.value;
+   Object.defineProperty(p,'createEffect',{...own,value:function(...a){
+    const prev=st.currentEffect,base=a[0],opt=a[1],name=typeof base==='string'?base:base?.vertex||base?.vertexElement||base?.fragment||'unknown';st.currentEffect={name,defines:typeof opt==='object'&&!Array.isArray(opt)?opt.defines:typeof a[4]==='string'?a[4]:null};let n=st.programs.length;try{const x=f.apply(this,a);if(st.programs.length>n)st.effects.push({...game(),name,key:x.key||x._key,defines:st.currentEffect.defines,stack:new Error().stack?.split('\n').slice(2,8).map(x=>x.trim())});return x}finally{st.currentEffect=prev}
+   }});
+  }
+  for(const method of ['_releaseEffect','releaseEffects']){let d=Object.getOwnPropertyDescriptor(p,method);if(typeof d?.value!=='function')continue;let orig=d.value;Object.defineProperty(p,method,{...d,value:function(...a){st.releases.push({...game(),method,key:a[0]?.key||a[0]?._key||null,stack:new Error().stack?.split('\n').slice(2,7)});return orig.apply(this,a)}})}
+ }
+ });
+ await page.locator('#lobby [data-action="play"]:visible').first().tap();
+ await page.waitForFunction(()=>inMatch&&!assetLoading&&active3D&&modernRenderer?.info().customHeroAssets===10&&time>3,null,{timeout:180000});
+ console.log('boot',await page.evaluate(()=>({t:time,quality:classicHUD.quality,cap:classicHUD.limit,programs:shaderTrace.programs.length,rigs:modernRenderer.info().customHeroAssets})));
+ await page.evaluate(()=>{shaderTrace.mode='match';$('speed').value='4';const eng=BABYLON.EngineStore.LastCreatedScene.getEngine();let compileStart=null;eng.onBeforeShaderCompilationObservable.add(()=>{compileStart=performance.now()});eng.onAfterShaderCompilationObservable.add(()=>{if(compileStart!==null)shaderTrace.timing.push({t:time,dt:performance.now()-compileStart});compileStart=null});});
+ // A camera traversal is a visual-only diagnostic. It exposes all actual scene sites,
+ // then samples multiple natural simulation stages in the real game.
+ const positions=await page.evaluate(()=>[...bases,...towers,...camps,...bosses].map(o=>({x:o.x,y:o.y})));
+ for(let i=0;i<positions.length;i++){
+  await page.evaluate(({p,i})=>{cameraFree=true;cameraFocus={...p};cam.x=p.x;cam.y=p.y;cameraZoom=cameraGoal=i%3===0?1:.78;for(let k=0;k<8/tickDuration&&!over;k++)update(tickDuration);}, {p:positions[i],i});
+  await page.waitForTimeout(800);
+ }
+ await page.waitForTimeout(1500);
+
+ const p=await page.evaluate(()=>({trace:shaderTrace,stats:modernRenderer.info(),time,quality:classicHUD.quality,cap:classicHUD.limit}));fs.writeFileSync('engine2-lab/preflight/sweep.json',JSON.stringify(p,null,2));
+ const m=p.trace.programs.filter(e=>e.phase==='match');console.log(JSON.stringify({time:p.time,total:p.trace.programs.length,match:m.length,releases:p.trace.releases.length,retained:p.stats.shaderRetention,keys:m.map(x=>({t:x.t,e:x.effect?.name,hash:x.src?.map(s=>s?.hash)})),errors}));assert.deepEqual(errors,[]);
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
