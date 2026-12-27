@@ -1,0 +1,20 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const file=process.env.CLASSIC_NAV_INDEX||path.join(__dirname,'../arena/index.html');
+const html=fs.readFileSync(file,'utf8');
+const start=html.indexOf('function findRouteCore('),end=html.indexOf('\nfunction inCover(',start);
+assert.ok(start>=0&&end>start,'locate production A* implementation');
+const source=html.slice(start,end);
+test('A* skips collision tests when an already discovered path is no worse',()=>{
+ const S=840,wall=p=>p.x>=336&&p.x<=448&&p.y>=0&&p.y<700;
+ let checks=0;
+ const free=(x,y)=>{checks++;return x>20&&y>20&&x<S-20&&y<S-20&&!wall({x,y})};
+ const direct=(a,b)=>{checks++;const n=Math.ceil(Math.hypot(a.x-b.x,a.y-b.y)/5);
+  for(let i=0;i<=n;i++){const t=n?i/n:0,x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t;if(x<=20||y<=20||x>=S-20||y>=S-20||wall({x,y}))return false}return true};
+ const c={duelSession:null,navSearches:0,navExpanded:0,navScratch:null,S,free,direct,nearestFree:p=>p,clamp:(x,a,b)=>Math.max(a,Math.min(b,x)),D:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),NAV_ORTHOGONAL_COST:28,NAV_DIAGONAL_COST:Math.SQRT2*28};
+ vm.createContext(c);vm.runInContext(source,c);
+ const a={x:100,y:100},b={x:730,y:100},route=c.findRouteCore(a,b,14);
+ assert.ok(route.length>=2,'must go around wall');assert.deepEqual(JSON.parse(JSON.stringify(route.at(-1))),b);
+ assert.ok(route.every((p,i)=>direct(i?route[i-1]:a,p)),'all route segments must remain clear');
+ console.log(JSON.stringify({checks,expanded:c.navExpanded,route}));
+ assert.ok(checks<3200,'dominated neighbors should not call expensive collision predicates: '+checks);
+});
