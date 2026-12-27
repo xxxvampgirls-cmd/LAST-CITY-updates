@@ -153,8 +153,8 @@
   const compass=document.createElement('button'),flip=document.createElement('button');
   compass.id='lcCompass';flip.id='lcFlip';flip.textContent='180°';
   compass.title='Исходный ракурс';flip.title='Развернуть камеру';
-  compass.onclick=()=>{orbit+=Math.atan2(Math.sin(homeYaw-orbit),Math.cos(homeYaw-orbit));tiltGoal=0;returnCamera()};
-  flip.onclick=()=>orbit+=Math.PI;
+  compass.onclick=()=>{if(thirdPerson){thirdYawGoal=player.angle||0;thirdPitch=0;return}orbit+=Math.atan2(Math.sin(homeYaw-orbit),Math.cos(homeYaw-orbit));tiltGoal=0;returnCamera()};
+  flip.onclick=()=>{if(thirdPerson)thirdYawGoal+=Math.PI;else orbit+=Math.PI;};
   hud.append(compass,flip);
   const commands = {
     hit:['Атака','Space','cd',.72], dash:['Рывок','Q','dash',5],
@@ -263,13 +263,13 @@
         brush.strokeStyle='#cf95ff';brush.lineWidth=.013*S;brush.stroke();
       }
     }
-    const corners = [[0,0],[CW,0],[CW,CH],[0,CH],[0,0]].map(([x,y])=>screenGround(x,y));
+    const corners = [[0,0],[CW,0],[CW,CH],[0,CH],[0,0]].map(([x,y])=>screenGround(x,y,true));
     routeLine(brush,corners,'#fff2c190',.008);
     for (const p of heroes) if (p!==player && alive(p) && (p.team===side || visibleTarget(p))) {
       mark(brush,p,.021,team[p.team],'#102734');
     }
     const c=pv.cam||cam;
-    brush.save();brush.translate(c.x,c.y);brush.rotate(yaw);
+    brush.save();brush.translate(c.x,c.y);brush.rotate(thirdPerson?thirdYaw+Math.PI/2:yaw);
     brush.strokeStyle='#fff0b2';brush.lineWidth=S*.009;brush.beginPath();
     brush.moveTo(-S*.06,-S*.085);brush.lineTo(0,-S*.16);brush.lineTo(S*.06,-S*.085);brush.stroke();brush.restore();
     if (alive(player)) {
