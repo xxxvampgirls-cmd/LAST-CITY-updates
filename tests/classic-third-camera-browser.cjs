@@ -9,17 +9,17 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   const context=await browser.newContext({viewport:touch?{width:832,height:384}:{width:1280,height:720},isMobile:touch,hasTouch:touch,ignoreHTTPSErrors:!!process.env.CAMERA_TEST_ORIGIN});try{
    const page=await context.newPage(),issues=[];
    page.on('pageerror',e=>{issues.push(e.message);console.error('PAGEERROR',e.message)});
-   if(process.env.CAMERA_TEST_ORIGIN)await page.route(origin+'/**',r=>{const u=new URL(r.request().url());const name=u.pathname==='/'?'index.html':u.pathname.split('/').pop();if(['index.html','babylon-engine.mjs','classic-third-camera.js','classic-hud.js'].includes(name))return r.fulfill({path:path.join(root,name),contentType:mime[path.extname(name)]});return r.continue()});
+   if(process.env.CAMERA_TEST_ORIGIN)await page.route(origin+'/**',r=>{const u=new URL(r.request().url());const name=u.pathname==='/'?'index.html':u.pathname.split('/').pop();if(['index.html','babylon-engine.mjs','classic-third-camera.js','classic-hud.js','classic-third-horizon.mjs'].includes(name))return r.fulfill({path:path.join(root,name),contentType:mime[path.extname(name)]});return r.continue()});
    else if(process.env.CLASSIC_VENDOR)await page.route('https://**/*',r=>{const f=path.join(process.env.CLASSIC_VENDOR,new URL(r.request().url()).pathname.split('/').pop());return fs.existsSync(f)?r.fulfill({path:f,contentType:'text/javascript'}):r.abort()});
    await page.addInitScript(()=>{Element.prototype.requestFullscreen=async()=>{};localStorage.setItem('last-city-profile-v03',JSON.stringify({hero:1,map:0,tutorial:'complete'}));localStorage.setItem('last-city.classic.quality','Medium');localStorage.setItem('classic.dayNight','day')});
    await page.goto(origin+'/?thirdperson=1&gpu=0',{waitUntil:'domcontentloaded'});
    const play=page.locator('#lobby [data-action="play"]:visible').first();await (touch?play.tap():play.click());
    await page.waitForFunction(()=>inMatch&&!assetLoading&&active3D&&modernRenderer?.info().customHeroAssets===10&&time>3,null,{timeout:180000});
    const b=page.locator('#thirdPersonCamera');await b.waitFor({state:'visible'});assert.equal(await page.evaluate(()=>$('home').nextElementSibling.id),'thirdPersonCamera');
-   assert.equal(await page.evaluate(()=>modernRenderer.info().cameraMode),1);
+   assert.equal(await page.evaluate(()=>modernRenderer.info().cameraMode),1);assert.equal(await page.evaluate(()=>modernRenderer.info().thirdHorizon.enabled),false);
    await(touch?b.tap():b.click());await page.waitForFunction(()=>thirdPerson&&thirdPose&&modernRenderer?.info().cameraMode===0);
    const projection=await page.evaluate(()=>{const B=BABYLON,scene=B.EngineStore.LastCreatedScene,c=scene.activeCamera,p=project3(player.x,player.y,42),z=modernRenderer.height(player.x,player.y)+42,xyz=B.Vector3.Project(new B.Vector3(player.x,z,player.y),B.Matrix.IdentityReadOnly,scene.getTransformMatrix(),c.viewport.toGlobal(CW,CH));return {error:Math.hypot(xyz.x-p.x,xyz.y-p.y),y:p.y,H:CH,skyCorners:[[0,0],[CW,0],[CW,CH],[0,CH]].map(([x,y])=>screenGround(x,y,true)),rigs:modernRenderer.info().customHeroAssets}});
-   assert.ok(projection.error<1);assert.ok(projection.y>projection.H*.12&&projection.y<projection.H*.80);assert.equal(projection.rigs,10);
+   const background=await page.evaluate(()=>modernRenderer.info().thirdHorizon);assert.equal(background.enabled,true);assert.equal(background.drawLayer,1);assert.equal(background.width,1024);assert.equal(background.height,512);assert.ok(projection.error<1);assert.ok(projection.y>projection.H*.12&&projection.y<projection.H*.80);assert.equal(projection.rigs,10);
    assert.ok(projection.skyCorners.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)));
    const a=await page.evaluate(()=>({x:player.x,y:player.y,time,yaw:thirdYaw}));
    let cdp;if(touch){cdp=await context.newCDPSession(page);const j=await page.locator('#stick').boundingBox(),p={x:Math.round(j.x+j.width/2),y:Math.round(j.y+j.height/2),id:1};await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{...p,y:p.y-Math.round(j.height*.32)}]});}else await page.keyboard.down('w');
@@ -31,8 +31,9 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
    else{await page.mouse.move(420,200);await page.mouse.down({button:'right'});await page.mouse.move(500,200,{steps:4});await page.mouse.up({button:'right'});}
    await page.waitForFunction(y=>Math.abs(thirdYawGoal-y)>.1,yaw,{timeout:10000});
    const at=await page.evaluate(()=>time);await page.waitForFunction(t=>time>t+.2,at,{timeout:15000});
+   const turned=await page.evaluate(()=>modernRenderer.info().thirdHorizon);assert.ok(Math.abs(turned.angle-background.angle)>.005);await page.evaluate(()=>{const d=$('classicDayNight');d.value='night';d.dispatchEvent(new Event('change'));});await page.waitForFunction(t=>modernRenderer.info().thirdHorizon.tint[0]<t,turned.tint[0]);
    if(process.env.CAMERA_SHOTS)await page.screenshot({path:path.join(process.env.CAMERA_SHOTS,touch?'mobile-third.png':'desktop-third.png'),timeout:90000});
-   await(touch?b.tap():b.click());await page.waitForFunction(()=>!thirdPerson&&modernRenderer?.info().cameraMode===1);assert.equal(await b.getAttribute('aria-pressed'),'false');
+   await(touch?b.tap():b.click());await page.waitForFunction(()=>!thirdPerson&&modernRenderer?.info().cameraMode===1);assert.equal(await b.getAttribute('aria-pressed'),'false');assert.equal(await page.evaluate(()=>modernRenderer.info().thirdHorizon.drawLayer),0);
    const t=await page.evaluate(()=>time);await page.waitForFunction(x=>time>x+.15,t);
    // The test flag changes only the camera affordance; normal entry retains its original HUD.
    await page.goto(origin+'/?gpu=0',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!window.LAST_CITY_TEST);assert.equal(await page.locator('#thirdPersonCamera').count(),0);

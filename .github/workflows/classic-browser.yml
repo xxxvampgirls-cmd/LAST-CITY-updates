@@ -81,6 +81,7 @@ on:
       - 'tests/classic-volchok*'
       - 'tests/classic-persik*'
       - 'tests/classic-third-camera*'
+      - 'tests/classic-third-horizon*'
       - 'tests/classic-frame-bench*'
       - 'tests/classic-pose-batch*'
       - 'arena/audio/classic/contact/**'
@@ -142,7 +143,7 @@ jobs:
       - name: Optional third-person camera
         if: matrix.suite == 'minion-readability'
         run: |
-          node --test tests/classic-third-camera.test.cjs
+          node --test tests/classic-third-camera.test.cjs tests/classic-third-horizon.test.mjs
           node tests/classic-third-camera-browser.cjs
       - name: Recorded 3D match footage
         if: matrix.suite == 'minion-readability'
