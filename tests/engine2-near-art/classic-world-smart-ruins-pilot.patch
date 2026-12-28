@@ -1,0 +1,35 @@
+--- classic-world-natural-riverbank-v1.1.mjs	2026-12-28 22:12:48.425066478 +0200
++++ classic-world-smart-ruins-pilot.mjs	2026-12-28 22:24:59.030331778 +0200
+@@ -530,6 +530,8 @@
+     }
+   }
+   async function prepare(w){
++    const ruinProfile=new URLSearchParams(location.search).get('smartRuins');
++    if(w.index===0&&['light','medium','strong'].includes(ruinProfile))KIT['ruin-smart']='Ruins/SmartRuin-'+ruinProfile;
+     levelsReady??=prepareIndices().catch(e=>console.warn('Original foliage only',e));
+     if(!B.SceneLoader.IsPluginForExtensionAvailable('.glb'))throw Error('Classic requires Babylon glTF loader');
+     const queue=Object.keys(KIT).filter(k=>!library.has(k));
+@@ -1008,12 +1010,13 @@
+         natureMats[name]=m;
+       }
+     }
+-    const variantBases={limestone:'crag',basalt:'crag',cedar:'bush',vermilion:'bush','sakura-rich':'sakura','maple-rich':'maple','sakura-landmark':'sakura'};
++    const variantBases={'ruin-smart':'ruin',limestone:'crag',basalt:'crag',cedar:'bush',vermilion:'bush','sakura-rich':'sakura','maple-rich':'maple','sakura-landmark':'sakura'};
+     const variantTints={limestone:[1.16,1.14,.97],basalt:[.84,.76,.91],cedar:[.75,1.06,.86],vermilion:[1.23,.81,.66]};
+     for(const a of layout){
+       if(natureActive?.ridgeArt?.isExteriorRidgePeak(a,valley.S))continue;
+       let key=library.has(a.asset)?a.asset:(a.asset==='bridge'?null:'crag');
+       if(!key||!library.has(key))continue;
++      if(key==='ruin'&&natureActive&&library.has('ruin-smart')&&Math.hypot(a.x-1230,a.y-816)<.001)key='ruin-smart';
+       if(valley.battleground?.coverage(a.x,a.y)>.42){
+         const t=valley.battleground.theme(a.x,a.y);
+         if(key==='crag'&&Math.abs(t)>.14)key=t>0?'basalt':'limestone';
+@@ -1030,7 +1033,7 @@
+     for(const [key,items] of grouped) {
+       const base=variantBases[key]||key,info=library.get(base),wind=WIND.has(base),tint=variantTints[key];
+       const art=natureActive?.art[key]||(['cedar','vermilion'].includes(key)?natureActive?.art.bush:null);
+-      let data=art?.data||info.data;
++      let data=key==='ruin-smart'?library.get(key).data:art?.data||info.data;
+       if(tint&&data.colors&&!(art&&['limestone','basalt'].includes(key))){
+         const colors=Float32Array.from(data.colors,(v,i)=>i%4===3?v:Math.min(1,v*tint[i%4]));
+         data=Object.assign(new B.VertexData(),data,{colors});
