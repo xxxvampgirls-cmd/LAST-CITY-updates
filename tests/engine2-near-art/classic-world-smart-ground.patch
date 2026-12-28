@@ -1,0 +1,38 @@
+--- classic-world-quarry-landmark.mjs	2026-12-28 23:14:07.904768427 +0200
++++ classic-world-smart-ground.mjs	2026-12-28 23:24:05.974150106 +0200
+@@ -1,3 +1,4 @@
++import {installSmartGround} from './smart-ground-detail.mjs?v=1';
+ import {paintQuarryTerrace} from './quarry-landmark-kit.mjs?v=1';
+ import {registerQuarryKit,paintQuarryApron} from './quarry-world-kit.mjs?v=1';
+ import {buildFocalField,woodDeckArt,reedSilhouette,paintFocalBridgeGround} from './focal-bridge-art.mjs?v=1';
+@@ -611,8 +612,11 @@
+         const horizon=await nativeHorizon.prepareNatureHorizon(scene,new URL('./sakura-horizon-painted.jpg?v=nature2-1',import.meta.url).href);
+         let detail=null;
+         if(params.get('natureDetail')==='1'){
+-          detail=new B.Texture(new URL('./ground-microdetail.png?v=1',import.meta.url).href,scene,false,false,B.Texture.TRILINEAR_SAMPLINGMODE);made.push(detail);detail.name='Nature micro ground detail';detail.gammaSpace=false;
+-          detail.wrapU=detail.wrapV=B.Texture.WRAP_ADDRESSMODE;detail.uScale=detail.vScale=w.size/50;detail.anisotropicFilteringLevel=4;
++          const groundMode=params.get('groundDetail'),smart=['B','C'].includes(groundMode),file=smart?'terrain-material-detail-atlas.png':'ground-microdetail.png';
++          detail=new B.Texture(new URL('./'+file+'?v=1',import.meta.url).href,scene,false,smart,B.Texture.TRILINEAR_SAMPLINGMODE);made.push(detail);detail.name=smart?'Nature material detail atlas':'Nature micro ground detail';detail.gammaSpace=false;
++          detail.wrapU=detail.wrapV=smart?B.Texture.CLAMP_ADDRESSMODE:B.Texture.WRAP_ADDRESSMODE;
++          if(!smart)detail.uScale=detail.vScale=w.size/50;
++          detail.anisotropicFilteringLevel=4;
+           await new Promise((ok,no)=>{if(detail.isReady())ok();else{detail.onLoadObservable.addOnce(ok);setTimeout(()=>detail.isReady()?ok():no(Error('microdetail texture timeout')),12000)}});
+           atlases.detail=detail;
+         }
+@@ -648,7 +652,15 @@
+     tex.anisotropicFilteringLevel=4;tex.wrapU=tex.wrapV=B.Texture.CLAMP_ADDRESSMODE;
+     const m=surface('moss / limestone');
+     m.diffuseTexture=tex;m.diffuseColor=rgb(.94,.94,.95);m.specularColor=rgb(.012,.014,.012);
+-    if(natureActive?.textures.detail&&m.detailMap){const d=m.detailMap;d.texture=natureActive.textures.detail;d.isEnabled=true;d.diffuseBlendLevel=.30;d.bumpLevel=.19;d.roughnessBlendLevel=0;window.engine2DetailSwitch=on=>{d.diffuseBlendLevel=on ? .30:0;d.bumpLevel=on ? .19:0;};}
++    const groundMode=new URLSearchParams(location.search).get('groundDetail');let smartGround=null;
++    if(natureActive?.textures.detail&&m.detailMap){
++      if(['B','C'].includes(groundMode))smartGround=installSmartGround(B,m,natureActive.textures.detail,groundMode);
++      if(!smartGround?.active){const d=m.detailMap;d.texture=natureActive.textures.detail;d.isEnabled=true;d.diffuseBlendLevel=.30;d.bumpLevel=.19;d.roughnessBlendLevel=0;window.engine2DetailSwitch=on=>{d.diffuseBlendLevel=on ? .30:0;d.bumpLevel=on ? .19:0;};}
++    }
++    if(typeof window!=='undefined'&&new URLSearchParams(location.search).get('groundDetail'))window.smartGroundInspect=()=>{
++      const mesh=scene.meshes.find(x=>x.material===m&&x.subMeshes?.[0]?.effect),fx=mesh?.subMeshes[0]?.effect,source=fx?.getFragmentShaderSource?.()||fx?._fragmentSourceCode||'';
++      return {mode:smartGround?.plugin?.mode||'A',active:!!smartGround?.active,texture:natureActive?.textures.detail?.name,dimensions:natureActive?.textures.detail?.getSize(),legacyDetail:m.detailMap?.isEnabled||false,ready:mesh?m.isReady(mesh,false):false,sourceContains:source.includes('lcTerrainDetailSampler'),samplers:fx?.getSamplers?.()||[],baseTexture:tex.getSize(),material:m.name,sectorCount:scene.meshes.filter(x=>x.material===m).length}
++    };
+     const data=new B.VertexData(),p=[],uv=[],idx=[],normals=[];
+     for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){
+       const k=j*(n+1)+i;
