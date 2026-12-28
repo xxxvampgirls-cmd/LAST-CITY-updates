@@ -1,0 +1,110 @@
+{
+  "info": {
+    "maps": [
+      {
+        "name": "E2 stone / albedo",
+        "size": {
+          "width": 1024,
+          "height": 512
+        },
+        "gamma": true
+      },
+      {
+        "name": "E2 stone / normal",
+        "size": {
+          "width": 1024,
+          "height": 512
+        },
+        "gamma": false
+      },
+      {
+        "name": "E2 stone / orm",
+        "size": {
+          "width": 1024,
+          "height": 512
+        },
+        "gamma": false
+      }
+    ],
+    "names": [
+      "basalt",
+      "slate",
+      "granite",
+      "limestone",
+      "schist",
+      "lichen-granite"
+    ]
+  },
+  "render": {
+    "engine": "9.39.0",
+    "api": 2,
+    "records": [
+      {
+        "id": 0,
+        "v": 659,
+        "tris": 416
+      },
+      {
+        "id": 1,
+        "v": 643,
+        "tris": 416
+      },
+      {
+        "id": 2,
+        "v": 659,
+        "tris": 416
+      },
+      {
+        "id": 3,
+        "v": 659,
+        "tris": 416
+      },
+      {
+        "id": 4,
+        "v": 643,
+        "tris": 416
+      },
+      {
+        "id": 5,
+        "v": 659,
+        "tris": 416
+      }
+    ]
+  },
+  "state": {
+    "draws": 155,
+    "ready": [
+      {
+        "name": "material-0",
+        "ready": true,
+        "effect": true
+      },
+      {
+        "name": "material-1",
+        "ready": true,
+        "effect": true
+      },
+      {
+        "name": "material-2",
+        "ready": true,
+        "effect": true
+      },
+      {
+        "name": "material-3",
+        "ready": true,
+        "effect": true
+      },
+      {
+        "name": "material-4",
+        "ready": true,
+        "effect": true
+      },
+      {
+        "name": "material-5",
+        "ready": true,
+        "effect": true
+      }
+    ]
+  },
+  "errors": []
+}

@@ -1,0 +1,95 @@
+{
+  "size": [
+    1024,
+    512
+  ],
+  "tile": 256,
+  "gutter": 8,
+  "source": "Original generated albedo; artist-estimated height/normal/AO, no scanned data",
+  "materials": [
+    {
+      "id": 0,
+      "name": "basalt",
+      "tile": [
+        0,
+        0
+      ],
+      "roughnessMean": 0.87,
+      "aoMin": 0.853304871510542,
+      "normalXYRange": [
+        -0.1837302676914112,
+        0.1696901437391011
+      ]
+    },
+    {
+      "id": 1,
+      "name": "slate",
+      "tile": [
+        1,
+        0
+      ],
+      "roughnessMean": 0.82,
+      "aoMin": 0.76,
+      "normalXYRange": [
+        -0.47394850945290945,
+        0.3485949078340025
+      ]
+    },
+    {
+      "id": 2,
+      "name": "granite",
+      "tile": [
+        2,
+        0
+      ],
+      "roughnessMean": 0.9,
+      "aoMin": 0.76,
+      "normalXYRange": [
+        -0.29416334336572747,
+        0.26254105364987157
+      ]
+    },
+    {
+      "id": 3,
+      "name": "limestone",
+      "tile": [
+        3,
+        0
+      ],
+      "roughnessMean": 0.86,
+      "aoMin": 0.76,
+      "normalXYRange": [
+        -0.3492817178178226,
+        0.31481359358177124
+      ]
+    },
+    {
+      "id": 4,
+      "name": "schist",
+      "tile": [
+        0,
+        1
+      ],
+      "roughnessMean": 0.83,
+      "aoMin": 0.76,
+      "normalXYRange": [
+        -0.5605460612496243,
+        0.4662754089272971
+      ]
+    },
+    {
+      "id": 5,
+      "name": "lichen-granite",
+      "tile": [
+        1,
+        1
+      ],
+      "roughnessMean": 0.91,
+      "aoMin": 0.76,
+      "normalXYRange": [
+        -0.225501840313327,
+        0.22334686278421523
+      ]
+    }
+  ]
+}

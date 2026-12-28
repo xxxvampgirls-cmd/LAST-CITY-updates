@@ -1,0 +1,21 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright-core');
+const out=path.join(__dirname,'rendered-stone-library');fs.mkdirSync(out,{recursive:true});
+const url=(f)=>'data:image/'+(f.endsWith('.jpg')?'jpeg':'png')+';base64,'+fs.readFileSync(path.join(__dirname,f)).toString('base64');
+const urls={albedo:url('stone-library-albedo.jpg'),normal:url('stone-library-normal.png'),orm:url('stone-library-orm.png')};
+(async()=>{const browser=await chromium.launch({executablePath:path.resolve('.local-browsers/chrome-linux/headless_shell'),headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+try{const page=await browser.newPage({viewport:{width:1440,height:960},deviceScaleFactor:1});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'){console.log(m.text().slice(0,1500));errors.push(m.text().slice(0,200))}});
+await page.setContent('<html><body style="margin:0;overflow:hidden"><canvas id="cv" width="1440" height="960" style="width:100vw;height:100vh"></canvas></body></html>');
+await page.addScriptTag({path:path.resolve('alpha-third-camera/babylon-v939.js')});
+await page.evaluate(()=>{const B=BABYLON,e=new B.Engine(document.querySelector('#cv'),true,{preserveDrawingBuffer:true,stencil:true});const s=new B.Scene(e);s.clearColor=new B.Color4(1,1,1,1);const c=new B.ArcRotateCamera('review',-Math.PI/2,Math.PI*.27,18,new B.Vector3(0,1.0,0),s);c.mode=B.Camera.ORTHOGRAPHIC_CAMERA;c.orthoLeft=-9;c.orthoRight=9;c.orthoTop=6;c.orthoBottom=-6;c.minZ=.05;c.maxZ=100;
+const h=new B.HemisphericLight('fill',new B.Vector3(.15,1,.25),s);h.intensity=.90;h.groundColor=new B.Color3(.38,.36,.34);
+const sun=new B.DirectionalLight('key',new B.Vector3(.45,-.9,.35),s);sun.position=new B.Vector3(-6,10,-6);sun.intensity=1.6;
+const floor=B.MeshBuilder.CreateGround('white backdrop',{width:80,height:80},s),m=new B.StandardMaterial('mat',s);m.diffuseColor=B.Color3.White();m.specularColor=B.Color3.Black();floor.material=m;floor.receiveShadows=true;
+const sg=new B.ShadowGenerator(1024,sun);sg.useBlurExponentialShadowMap=true;sg.blurKernel=12;sg.bias=.002;window.neutral={B,e,s,c,sg};});
+const info=await page.evaluate(require('./stone-library-material.cjs'),{urls,neutral:true});
+const assets=Object.fromEntries(['crag','peak'].map(k=>[k,JSON.parse(fs.readFileSync(path.join(__dirname,k+'-sculpt.json')))]));
+const render=await page.evaluate(async({assets})=>{const {B,e,s,c,sg}=neutral;const records=[];for(let i=0;i<6;i++){
+const raw=assets[i===1||i===4?'peak':'crag'],m=new B.Mesh('material-'+i,s),d=new B.VertexData();d.positions=Float32Array.from(raw.positions);d.normals=Float32Array.from(raw.normals);d.uvs=Float32Array.from(raw.uvs);d.indices=Uint16Array.from(raw.levels[0]);d.applyToMesh(m);m.material=engine2StoneNeutral.make('neutral '+i,i,i);m.useVertexColors=false;m.position.x=(i%3-1)*5.4;m.position.z=i<3?3.9:-3.9;if(i===1||i===4)m.scaling.setAll(.53);m.position.y=-raw.bounds[0][1];m.rotation.y=.21*(i%3-1);m.receiveShadows=true;sg.addShadowCaster(m);
+records.push({id:i,v:m.getTotalVertices(),tris:m.getTotalIndices()/3});}
+await s.whenReadyAsync();e.runRenderLoop(()=>s.render());return {engine:B.Engine.Version,api:e.webGLVersion,records};},{assets});
+await page.waitForTimeout(1300);await page.screenshot({path:path.join(out,'neutral-six.png')});const state=await page.evaluate(()=>({draws:neutral.e._drawCalls.current,ready:neutral.s.meshes.filter(m=>m.name.startsWith('material')).map(m=>({name:m.name,ready:m.material.isReady(m),effect:m.subMeshes[0]?.effect?.isReady(),mainUV:m.subMeshes[0]?.effect?.getVertexShaderSource?.().includes('stoneCell')}))}));console.log(JSON.stringify({info,render,state,errors}));assert.equal(errors.length,0);assert.ok(state.ready.every(x=>x.ready&&x.effect));fs.writeFileSync(path.join(out,'neutral-report.json'),JSON.stringify({info,render,state,errors},null,2));
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1})
