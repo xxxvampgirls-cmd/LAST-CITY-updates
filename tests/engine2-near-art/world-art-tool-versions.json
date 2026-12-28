@@ -104,15 +104,48 @@
         "test-native-river-art-abc.cjs"
       ],
       "evidence": [
-        "river-root-report.json"
+        "river-root-report.json",
+        "river-art-abc-report.json"
       ],
       "profiles": {
         "A": "brightened center; original bed",
         "B": "multiscale pigment + earthy bed",
         "C": "stronger ripple + brighter bed"
       },
-      "status": "isolated lab A/B/C pending",
-      "invariant": "no geometry, normals, UV, collision, surface width, dynamic texture resource or pass changes"
+      "status": "native identical camera/geometry/counters A/B/C verified; C selected for integration",
+      "invariant": "no geometry, normals, UV, collision, surface width, dynamic texture resource or pass changes",
+      "sourceCommit": "09a5ee3c0cc51da43d35bc381ade52e6e8442cf2",
+      "selected": "C"
+    },
+    {
+      "id": "lc-world-art-audit",
+      "version": "1.2.0",
+      "contract": 1,
+      "previous": "1.1.0",
+      "source": "world-art-audit-v1.2.mjs",
+      "sha256": "0f4a7a832dc92325ba0ebb20305971de8f9a446ffd43ad5aca0c7533c0fc7f66",
+      "tests": [
+        "world-art-audit-v1.2.test.mjs"
+      ],
+      "evidence": [
+        "world-art-audit-v1.2-report.json",
+        "world-art-audit-B-replay.json.gz"
+      ],
+      "status": "offline real snapshot verified",
+      "changes": "Add repeated multi-object shoreline motifs: rock + nearby same-bank grass distance signature. Coarse bank raster diagnostic, not collision. 17 detected motifs with identical 11.3-unit steps. Does not mutate anything."
+    },
+    {
+      "id": "lc-shore-motif-variation",
+      "version": "1.0.0-lab",
+      "contract": 1,
+      "source": "shore-motif-variation.mjs",
+      "sha256": "19512f8daa81f6d990766faf49a26e829ea160bfadeb9e39a73db8c8ee7ae37c",
+      "tests": [
+        "shore-motif-variation.test.mjs"
+      ],
+      "base": "existing shoreline decorations, no positions or assets changed",
+      "status": "unit passed; native preview pending",
+      "invariant": "all visual radius/height at or below original group envelope; same existing blocked shore placements, mirrored deterministic seed"
     }
   ]
 }

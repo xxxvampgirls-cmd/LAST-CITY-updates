@@ -1,0 +1,510 @@
+{
+  "A": {
+    "geometry": {
+      "verts": 3971,
+      "indices": 21600,
+      "uv": 7942,
+      "sum": 11918604.860980684,
+      "weighted": 5193153255.026228,
+      "alpha": 0.96
+    },
+    "frames": [
+      {
+        "label": "river-day",
+        "time": 150,
+        "mode": 0,
+        "draws": 195,
+        "triangles": 790284,
+        "textures": 138,
+        "eye": [
+          1408.0422742355354,
+          82.0474406305949,
+          1752.881494576054
+        ],
+        "target": [
+          1589.2529593896556,
+          57.407440802637154,
+          1876.8544022988954
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.74,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.82,
+            "direction": [
+              0.45,
+              -0.9,
+              0.35
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 9.599999999976717,
+          "frameIntervalMedianMs": 266.5,
+          "samples": 12,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 542143670,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      },
+      {
+        "label": "river-night",
+        "time": 390,
+        "mode": 0,
+        "draws": 238,
+        "triangles": 809505,
+        "textures": 138,
+        "eye": [
+          1408.0422742355354,
+          82.0474406305949,
+          1752.881494576054
+        ],
+        "target": [
+          1589.2529593896556,
+          57.407440802637154,
+          1876.8544022988954
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.54,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.66,
+            "direction": [
+              0.9114693286561006,
+              -0.24192189559966776,
+              -0.332712277123434
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 9.70000000006985,
+          "frameIntervalMedianMs": 285.29999999993015,
+          "samples": 12,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 549765440,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      },
+      {
+        "label": "river-overhead",
+        "time": 150,
+        "mode": 1,
+        "draws": 167,
+        "triangles": 462122,
+        "textures": 138,
+        "eye": [
+          -40.86353267057325,
+          3386.13811429112,
+          5749.363369724331
+        ],
+        "target": [
+          1529.999937764569,
+          0.00018175213426729897,
+          1709.9999258728608
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.74,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.82,
+            "direction": [
+              0.45,
+              -0.9,
+              0.35
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 6.900000000023283,
+          "frameIntervalMedianMs": 201.30000000004657,
+          "samples": 12,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 547042132,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      }
+    ],
+    "dayMeanLuma": {
+      "shore": 115.38,
+      "center": 102.95
+    }
+  },
+  "B": {
+    "geometry": {
+      "verts": 3971,
+      "indices": 21600,
+      "uv": 7942,
+      "sum": 11918604.860980684,
+      "weighted": 5193153255.026228,
+      "alpha": 0.96
+    },
+    "frames": [
+      {
+        "label": "river-day",
+        "time": 150,
+        "mode": 0,
+        "draws": 195,
+        "triangles": 790284,
+        "textures": 138,
+        "eye": [
+          1408.0422742355354,
+          82.0474406305949,
+          1752.881494576054
+        ],
+        "target": [
+          1589.2529593896556,
+          57.407440802637154,
+          1876.8544022988954
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.74,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.82,
+            "direction": [
+              0.45,
+              -0.9,
+              0.35
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 9.5,
+          "frameIntervalMedianMs": 262.30000000004657,
+          "samples": 12,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 534001622,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      },
+      {
+        "label": "river-night",
+        "time": 390,
+        "mode": 0,
+        "draws": 238,
+        "triangles": 809505,
+        "textures": 138,
+        "eye": [
+          1408.0422742355354,
+          82.0474406305949,
+          1752.881494576054
+        ],
+        "target": [
+          1589.2529593896556,
+          57.407440802637154,
+          1876.8544022988954
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.54,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.66,
+            "direction": [
+              0.9114693286561006,
+              -0.24192189559966776,
+              -0.332712277123434
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 9.70000000006985,
+          "frameIntervalMedianMs": 279.69999999995343,
+          "samples": 12,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 538891724,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      },
+      {
+        "label": "river-overhead",
+        "time": 150,
+        "mode": 1,
+        "draws": 167,
+        "triangles": 462122,
+        "textures": 138,
+        "eye": [
+          -40.86353267057325,
+          3386.13811429112,
+          5749.363369724331
+        ],
+        "target": [
+          1529.999937764569,
+          0.00018175213426729897,
+          1709.9999258728608
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.74,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.82,
+            "direction": [
+              0.45,
+              -0.9,
+              0.35
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 8.29999999993015,
+          "frameIntervalMedianMs": 252.20000000006985,
+          "samples": 13,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 534973388,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      }
+    ],
+    "dayMeanLuma": {
+      "shore": 119.1,
+      "center": 104.38
+    }
+  },
+  "C": {
+    "geometry": {
+      "verts": 3971,
+      "indices": 21600,
+      "uv": 7942,
+      "sum": 11918604.860980684,
+      "weighted": 5193153255.026228,
+      "alpha": 0.96
+    },
+    "frames": [
+      {
+        "label": "river-day",
+        "time": 150,
+        "mode": 0,
+        "draws": 195,
+        "triangles": 790284,
+        "textures": 138,
+        "eye": [
+          1408.0422742355354,
+          82.0474406305949,
+          1752.881494576054
+        ],
+        "target": [
+          1589.2529593896556,
+          57.407440802637154,
+          1876.8544022988954
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.74,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.82,
+            "direction": [
+              0.45,
+              -0.9,
+              0.35
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 8.900000000023283,
+          "frameIntervalMedianMs": 259.0999999999767,
+          "samples": 12,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 538111881,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      },
+      {
+        "label": "river-night",
+        "time": 390,
+        "mode": 0,
+        "draws": 238,
+        "triangles": 809505,
+        "textures": 138,
+        "eye": [
+          1408.0422742355354,
+          82.0474406305949,
+          1752.881494576054
+        ],
+        "target": [
+          1589.2529593896556,
+          57.407440802637154,
+          1876.8544022988954
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.54,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.66,
+            "direction": [
+              0.9114693286561006,
+              -0.24192189559966776,
+              -0.332712277123434
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 9.699999999953434,
+          "frameIntervalMedianMs": 278,
+          "samples": 12,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 533735871,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      },
+      {
+        "label": "river-overhead",
+        "time": 150,
+        "mode": 1,
+        "draws": 167,
+        "triangles": 462122,
+        "textures": 138,
+        "eye": [
+          -40.86353267057325,
+          3386.13811429112,
+          5749.363369724331
+        ],
+        "target": [
+          1529.999937764569,
+          0.00018175213426729897,
+          1709.9999258728608
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.74,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.82,
+            "direction": [
+              0.45,
+              -0.9,
+              0.35
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 7.300000000046566,
+          "frameIntervalMedianMs": 201.80000000004657,
+          "samples": 12,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 523968747,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      }
+    ],
+    "dayMeanLuma": {
+      "shore": 121.73,
+      "center": 109.41
+    }
+  },
+  "selection": "C: less dark center, daylight shoreline more continuous and still readable at night, same actual frame counts and geometry. Software timings not physical FPS. Next selected native motif variation and functional QA."
+}
