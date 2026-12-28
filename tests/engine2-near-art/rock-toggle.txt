@@ -1,0 +1,31 @@
+  // Private Sakura rock A/B. Preserve original placement, wind, ghost and shadow identities.
+  if(typeof window!=='undefined')window.engine2RockToggle=(enable,assets)=>{
+    if(modernWorld?.index!==0)throw Error('Sakura only');
+    const names=['crag','peak','limestone','basalt'],records=[];
+    for(const b of batches.filter(x=>names.includes(x.key))){
+      const m=b.mesh,g=b.ghost,base=b.key==='peak'?'peak':'crag',raw=assets[base],source=library.get(base);
+      if(g&&g.geometry!==m.geometry)throw Error('rock ghost linkage absent');
+      if(!b.engine2RockOld){
+        b.engine2RockOld={data:B.VertexData.ExtractFromMesh(m,true,true),lods:b.lods,diameter:b.diameter,level:b.level};
+        const d=new B.VertexData();d.positions=Float32Array.from(raw.positions);d.normals=Float32Array.from(raw.normals);d.colors=Float32Array.from(raw.colors);d.uvs=Float32Array.from(raw.uvs);d.indices=Uint16Array.from(raw.levels[0]);
+        const fresh=pigment(d,base);
+        if(['h','span','cx','cz','minY'].some(k=>Math.abs(fresh[k]-source[k])>1e-4))throw Error('rock placement envelope changed '+b.key);
+        const tint=b.key==='limestone'?[1.16,1.14,.97]:b.key==='basalt'?[.84,.76,.91]:null;
+        if(tint)fresh.data.colors=Float32Array.from(fresh.data.colors,(v,i)=>i%4===3?v:Math.min(1,v*tint[i%4]));
+        b.engine2RockData=fresh.data;b.engine2RockLevels=raw.levels.map(x=>Uint16Array.from(x));
+      }
+      const before={v:m.getTotalVertices(),t:m.getTotalIndices()/3,instances:m.thinInstanceCount,ghost:g?.thinInstanceCount||0,level:b.level};
+      const save=b.matrices.slice(),orig=b.engine2RockOld,d=enable?b.engine2RockData:orig.data;
+      b.lods=enable?b.engine2RockLevels:orig.lods;b.engine2RockActive=enable;
+      b.diameter=enable?Math.max(...b.items.map(a=>Math.max(a.r*2,a.height))):orig.diameter;b.level=0;
+      m.setVerticesData(B.VertexBuffer.PositionKind,d.positions,false,3);m.setVerticesData(B.VertexBuffer.NormalKind,d.normals,false,3);m.setVerticesData(B.VertexBuffer.ColorKind,d.colors,false,4);
+      if(d.uvs)m.setVerticesData(B.VertexBuffer.UVKind,d.uvs,false,2);else if(m.isVerticesDataPresent(B.VertexBuffer.UVKind))m.removeVerticesData(B.VertexBuffer.UVKind);
+      m.setIndices(enable?b.lods[0]:orig.data.indices,null,false);
+      m.thinInstanceRefreshBoundingInfo(true);if(g)g.thinInstanceRefreshBoundingInfo(true);
+      if((g&&g.geometry!==m.geometry)||!save.every((v,i)=>v===b.matrices[i]))throw Error('rock batch state drift');
+      records.push({key:b.key,before,after:{v:m.getTotalVertices(),t:m.getTotalIndices()/3,instances:m.thinInstanceCount,ghost:g?.thinInstanceCount||0},levels:b.lods?.map(x=>x.length/3),placements:b.items.length,diameter:b.diameter});
+    }
+    lastX=NaN;lastY=NaN; // force the actual native LOD and viewport cull calculation
+    if(!records.some(x=>x.key==='crag')||!records.some(x=>x.key==='peak'))throw Error('missing native rocks');
+    return records;
+  };

@@ -1,0 +1,903 @@
+{
+  "bootMs": 123722,
+  "shots": [
+    {
+      "label": "forest-day-rock-original",
+      "time": 150,
+      "mode": 0,
+      "camera": [
+        970.9717075721657,
+        84.38506264294647,
+        2366.074989567065
+      ],
+      "cameraTarget": [
+        1185.1395324641555,
+        62.34506257617605,
+        2317.714509796479
+      ],
+      "arm": 171.99999999999991,
+      "draws": 181.5,
+      "triangles": 713718,
+      "interval": 520.5599999999628,
+      "textures": 132,
+      "rigs": 10,
+      "level": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 2980,
+          "i": 5316,
+          "thin": 11
+        },
+        {
+          "name": "classic / sakura",
+          "v": 4179,
+          "i": 5364,
+          "thin": 44
+        },
+        {
+          "name": "classic / limestone",
+          "v": 196,
+          "i": 312,
+          "thin": 83
+        },
+        {
+          "name": "classic / basalt",
+          "v": 196,
+          "i": 312,
+          "thin": 0
+        },
+        {
+          "name": "classic / crag",
+          "v": 196,
+          "i": 312,
+          "thin": 1
+        },
+        {
+          "name": "classic / peak",
+          "v": 196,
+          "i": 312,
+          "thin": 3
+        }
+      ]
+    },
+    {
+      "label": "forest-day-rock-sculpt",
+      "time": 150,
+      "mode": 0,
+      "camera": [
+        970.9717075721657,
+        84.38506264294647,
+        2366.074989567065
+      ],
+      "cameraTarget": [
+        1185.1395324641555,
+        62.34506257617605,
+        2317.714509796479
+      ],
+      "arm": 171.99999999999991,
+      "draws": 181.5,
+      "triangles": 753030,
+      "interval": 494.37999999998135,
+      "textures": 132,
+      "rigs": 10,
+      "level": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        2,
+        2,
+        2,
+        3,
+        1
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 2980,
+          "i": 5316,
+          "thin": 11
+        },
+        {
+          "name": "classic / sakura",
+          "v": 4179,
+          "i": 5364,
+          "thin": 44
+        },
+        {
+          "name": "classic / limestone",
+          "v": 659,
+          "i": 1248,
+          "thin": 83
+        },
+        {
+          "name": "classic / basalt",
+          "v": 659,
+          "i": 1248,
+          "thin": 0
+        },
+        {
+          "name": "classic / crag",
+          "v": 659,
+          "i": 312,
+          "thin": 1
+        },
+        {
+          "name": "classic / peak",
+          "v": 643,
+          "i": 624,
+          "thin": 3
+        }
+      ]
+    },
+    {
+      "label": "forest-day-rock-painted",
+      "time": 150,
+      "mode": 0,
+      "camera": [
+        970.9717075721657,
+        84.38506264294647,
+        2366.074989567065
+      ],
+      "cameraTarget": [
+        1185.1395324641555,
+        62.34506257617605,
+        2317.714509796479
+      ],
+      "arm": 171.99999999999991,
+      "draws": 181.5,
+      "triangles": 753030,
+      "interval": 456.8,
+      "textures": 133,
+      "rigs": 10,
+      "level": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        2,
+        2,
+        2,
+        3,
+        1
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 2980,
+          "i": 5316,
+          "thin": 11
+        },
+        {
+          "name": "classic / sakura",
+          "v": 4179,
+          "i": 5364,
+          "thin": 44
+        },
+        {
+          "name": "classic / limestone",
+          "v": 659,
+          "i": 1248,
+          "thin": 83
+        },
+        {
+          "name": "classic / basalt",
+          "v": 659,
+          "i": 1248,
+          "thin": 0
+        },
+        {
+          "name": "classic / crag",
+          "v": 659,
+          "i": 312,
+          "thin": 1
+        },
+        {
+          "name": "classic / peak",
+          "v": 643,
+          "i": 624,
+          "thin": 3
+        }
+      ]
+    },
+    {
+      "label": "forest-sunset-rock-painted",
+      "time": 300,
+      "mode": 0,
+      "camera": [
+        1278.6221162754437,
+        86.46875560570471,
+        2553.169503005291
+      ],
+      "cameraTarget": [
+        1454.4569054917088,
+        64.42875553893428,
+        2421.6829177633886
+      ],
+      "arm": 172.0000000000001,
+      "draws": 220.5,
+      "triangles": 745759,
+      "interval": 551.0599999999628,
+      "textures": 135,
+      "rigs": 10,
+      "level": [
+        1,
+        1,
+        1,
+        0,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        1
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 2980,
+          "i": 5316,
+          "thin": 13
+        },
+        {
+          "name": "classic / sakura",
+          "v": 4179,
+          "i": 5364,
+          "thin": 51
+        },
+        {
+          "name": "classic / limestone",
+          "v": 659,
+          "i": 1248,
+          "thin": 88
+        },
+        {
+          "name": "classic / basalt",
+          "v": 659,
+          "i": 312,
+          "thin": 1
+        },
+        {
+          "name": "classic / crag",
+          "v": 659,
+          "i": 312,
+          "thin": 3
+        },
+        {
+          "name": "classic / peak",
+          "v": 643,
+          "i": 624,
+          "thin": 3
+        }
+      ]
+    },
+    {
+      "label": "forest-sunset-rock-original",
+      "time": 300,
+      "mode": 0,
+      "camera": [
+        1278.6221162754437,
+        86.46875560570471,
+        2553.169503005291
+      ],
+      "cameraTarget": [
+        1454.4569054917088,
+        64.42875553893428,
+        2421.6829177633886
+      ],
+      "arm": 172.0000000000001,
+      "draws": 220.5,
+      "triangles": 704419,
+      "interval": 534.6600000000559,
+      "textures": 134,
+      "rigs": 10,
+      "level": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 2980,
+          "i": 5316,
+          "thin": 13
+        },
+        {
+          "name": "classic / sakura",
+          "v": 4179,
+          "i": 5364,
+          "thin": 51
+        },
+        {
+          "name": "classic / limestone",
+          "v": 196,
+          "i": 312,
+          "thin": 88
+        },
+        {
+          "name": "classic / basalt",
+          "v": 196,
+          "i": 312,
+          "thin": 1
+        },
+        {
+          "name": "classic / crag",
+          "v": 196,
+          "i": 312,
+          "thin": 3
+        },
+        {
+          "name": "classic / peak",
+          "v": 196,
+          "i": 312,
+          "thin": 3
+        }
+      ]
+    },
+    {
+      "label": "moba-rock-after",
+      "time": 300,
+      "mode": 1,
+      "camera": [
+        -154.49509267057329,
+        3386.13811429112,
+        6489.528259724331
+      ],
+      "cameraTarget": [
+        1416.3683777645692,
+        0.00018175213381255162,
+        2450.1648158728603
+      ],
+      "arm": null,
+      "draws": 119.28571428571429,
+      "triangles": 411535.5714285714,
+      "interval": 356.43333333334886,
+      "textures": 135,
+      "rigs": 10,
+      "level": [
+        0,
+        0,
+        0,
+        3,
+        3,
+        0,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 2980,
+          "i": 6414,
+          "thin": 7
+        },
+        {
+          "name": "classic / sakura",
+          "v": 4179,
+          "i": 6414,
+          "thin": 23
+        },
+        {
+          "name": "classic / limestone",
+          "v": 659,
+          "i": 312,
+          "thin": 57
+        },
+        {
+          "name": "classic / basalt",
+          "v": 659,
+          "i": 312,
+          "thin": 0
+        },
+        {
+          "name": "classic / crag",
+          "v": 659,
+          "i": 312,
+          "thin": 0
+        },
+        {
+          "name": "classic / peak",
+          "v": 643,
+          "i": 312,
+          "thin": 2
+        }
+      ]
+    },
+    {
+      "label": "moba-rock-restored",
+      "time": 300,
+      "mode": 1,
+      "camera": [
+        -154.49509267057329,
+        3386.13811429112,
+        6489.528259724331
+      ],
+      "cameraTarget": [
+        1416.3683777645692,
+        0.00018175213381255162,
+        2450.1648158728603
+      ],
+      "arm": null,
+      "draws": 119.28571428571429,
+      "triangles": 411535.5714285714,
+      "interval": 362.44999999995343,
+      "textures": 134,
+      "rigs": 10,
+      "level": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 2980,
+          "i": 6414,
+          "thin": 7
+        },
+        {
+          "name": "classic / sakura",
+          "v": 4179,
+          "i": 6414,
+          "thin": 23
+        },
+        {
+          "name": "classic / limestone",
+          "v": 196,
+          "i": 312,
+          "thin": 57
+        },
+        {
+          "name": "classic / basalt",
+          "v": 196,
+          "i": 312,
+          "thin": 0
+        },
+        {
+          "name": "classic / crag",
+          "v": 196,
+          "i": 312,
+          "thin": 0
+        },
+        {
+          "name": "classic / peak",
+          "v": 196,
+          "i": 312,
+          "thin": 2
+        }
+      ]
+    }
+  ],
+  "toggles": [
+    {
+      "enable": true,
+      "records": [
+        {
+          "key": "maple",
+          "before": {
+            "vertices": 6558,
+            "triangles": 1970,
+            "level": 1,
+            "instances": 11,
+            "ghost": 0
+          },
+          "after": {
+            "vertices": 2980,
+            "triangles": 1772,
+            "level": 1,
+            "instances": 11,
+            "ghost": 0
+          },
+          "levels": [
+            2138,
+            1772,
+            1090,
+            608
+          ],
+          "placements": 125,
+          "sharedGeometry": true
+        },
+        {
+          "key": "sakura",
+          "before": {
+            "vertices": 6558,
+            "triangles": 1988,
+            "level": 1,
+            "instances": 44,
+            "ghost": 0
+          },
+          "after": {
+            "vertices": 4179,
+            "triangles": 1788,
+            "level": 1,
+            "instances": 44,
+            "ghost": 0
+          },
+          "levels": [
+            2138,
+            1788,
+            1102,
+            570
+          ],
+          "placements": 113,
+          "sharedGeometry": true
+        }
+      ]
+    },
+    {
+      "enable": true,
+      "rock": [
+        {
+          "key": "limestone",
+          "before": {
+            "v": 196,
+            "t": 104,
+            "instances": 83,
+            "ghost": 0,
+            "level": 0
+          },
+          "after": {
+            "v": 659,
+            "t": 416,
+            "instances": 83,
+            "ghost": 0
+          },
+          "levels": [
+            416,
+            208,
+            104,
+            104
+          ],
+          "placements": 118,
+          "diameter": 288.7883445303887
+        },
+        {
+          "key": "basalt",
+          "before": {
+            "v": 196,
+            "t": 104,
+            "instances": 0,
+            "ghost": 0,
+            "level": 0
+          },
+          "after": {
+            "v": 659,
+            "t": 416,
+            "instances": 0,
+            "ghost": 0
+          },
+          "levels": [
+            416,
+            208,
+            104,
+            104
+          ],
+          "placements": 142,
+          "diameter": 291.5816004630178
+        },
+        {
+          "key": "crag",
+          "before": {
+            "v": 196,
+            "t": 104,
+            "instances": 1,
+            "ghost": 0,
+            "level": 0
+          },
+          "after": {
+            "v": 659,
+            "t": 416,
+            "instances": 1,
+            "ghost": 0
+          },
+          "levels": [
+            416,
+            208,
+            104,
+            104
+          ],
+          "placements": 20,
+          "diameter": 177.43022477813065
+        },
+        {
+          "key": "peak",
+          "before": {
+            "v": 196,
+            "t": 104,
+            "instances": 3,
+            "ghost": 0,
+            "level": 0
+          },
+          "after": {
+            "v": 643,
+            "t": 416,
+            "instances": 3,
+            "ghost": 0
+          },
+          "levels": [
+            416,
+            208,
+            104,
+            104
+          ],
+          "placements": 26,
+          "diameter": 407.91407337784767
+        }
+      ]
+    },
+    {
+      "enable": false,
+      "rock": [
+        {
+          "key": "limestone",
+          "before": {
+            "v": 659,
+            "t": 416,
+            "instances": 88,
+            "ghost": 0,
+            "level": 0
+          },
+          "after": {
+            "v": 196,
+            "t": 104,
+            "instances": 88,
+            "ghost": 0
+          },
+          "placements": 118
+        },
+        {
+          "key": "basalt",
+          "before": {
+            "v": 659,
+            "t": 104,
+            "instances": 1,
+            "ghost": 0,
+            "level": 3
+          },
+          "after": {
+            "v": 196,
+            "t": 104,
+            "instances": 1,
+            "ghost": 0
+          },
+          "placements": 142
+        },
+        {
+          "key": "crag",
+          "before": {
+            "v": 659,
+            "t": 104,
+            "instances": 3,
+            "ghost": 0,
+            "level": 3
+          },
+          "after": {
+            "v": 196,
+            "t": 104,
+            "instances": 3,
+            "ghost": 0
+          },
+          "placements": 20
+        },
+        {
+          "key": "peak",
+          "before": {
+            "v": 643,
+            "t": 208,
+            "instances": 3,
+            "ghost": 0,
+            "level": 1
+          },
+          "after": {
+            "v": 196,
+            "t": 104,
+            "instances": 3,
+            "ghost": 0
+          },
+          "placements": 26
+        }
+      ]
+    },
+    {
+      "enable": true,
+      "rock": [
+        {
+          "key": "limestone",
+          "before": {
+            "v": 196,
+            "t": 104,
+            "instances": 88,
+            "ghost": 0,
+            "level": 0
+          },
+          "after": {
+            "v": 659,
+            "t": 416,
+            "instances": 88,
+            "ghost": 0
+          },
+          "levels": [
+            416,
+            208,
+            104,
+            104
+          ],
+          "placements": 118,
+          "diameter": 288.7883445303887
+        },
+        {
+          "key": "basalt",
+          "before": {
+            "v": 196,
+            "t": 104,
+            "instances": 1,
+            "ghost": 0,
+            "level": 0
+          },
+          "after": {
+            "v": 659,
+            "t": 416,
+            "instances": 1,
+            "ghost": 0
+          },
+          "levels": [
+            416,
+            208,
+            104,
+            104
+          ],
+          "placements": 142,
+          "diameter": 291.5816004630178
+        },
+        {
+          "key": "crag",
+          "before": {
+            "v": 196,
+            "t": 104,
+            "instances": 3,
+            "ghost": 0,
+            "level": 0
+          },
+          "after": {
+            "v": 659,
+            "t": 416,
+            "instances": 3,
+            "ghost": 0
+          },
+          "levels": [
+            416,
+            208,
+            104,
+            104
+          ],
+          "placements": 20,
+          "diameter": 177.43022477813065
+        },
+        {
+          "key": "peak",
+          "before": {
+            "v": 196,
+            "t": 104,
+            "instances": 3,
+            "ghost": 0,
+            "level": 0
+          },
+          "after": {
+            "v": 643,
+            "t": 416,
+            "instances": 3,
+            "ghost": 0
+          },
+          "levels": [
+            416,
+            208,
+            104,
+            104
+          ],
+          "placements": 26,
+          "diameter": 407.91407337784767
+        }
+      ]
+    },
+    {
+      "enable": false,
+      "rock": [
+        {
+          "key": "limestone",
+          "before": {
+            "v": 659,
+            "t": 104,
+            "instances": 57,
+            "ghost": 0,
+            "level": 3
+          },
+          "after": {
+            "v": 196,
+            "t": 104,
+            "instances": 57,
+            "ghost": 0
+          },
+          "placements": 118
+        },
+        {
+          "key": "basalt",
+          "before": {
+            "v": 659,
+            "t": 104,
+            "instances": 0,
+            "ghost": 0,
+            "level": 3
+          },
+          "after": {
+            "v": 196,
+            "t": 104,
+            "instances": 0,
+            "ghost": 0
+          },
+          "placements": 142
+        },
+        {
+          "key": "crag",
+          "before": {
+            "v": 659,
+            "t": 104,
+            "instances": 0,
+            "ghost": 0,
+            "level": 3
+          },
+          "after": {
+            "v": 196,
+            "t": 104,
+            "instances": 0,
+            "ghost": 0
+          },
+          "placements": 20
+        },
+        {
+          "key": "peak",
+          "before": {
+            "v": 643,
+            "t": 104,
+            "instances": 2,
+            "ghost": 0,
+            "level": 3
+          },
+          "after": {
+            "v": 196,
+            "t": 104,
+            "instances": 2,
+            "ghost": 0
+          },
+          "placements": 26
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
