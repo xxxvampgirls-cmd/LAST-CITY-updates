@@ -35,3 +35,20 @@ Private ENGINE lab candidate `2506b6446d3b2e20d1cf6a08ebdda174a31fff57`, actual 
 Six original distinct albedos (basalt, slate, granite, limestone, schist, lichen granite), shared real 1024x512 albedo, artist-estimated tangent normal and ORM maps; actual Babylon PBR, Standard+normal, hybrid, atlas-only Lite comparison. Stable per-native-instance atlas cell selection. Neutral real engine render and four same-camera actual game comparisons. No geometry, placement, navigation or balance changes. Day t150 78% third 181.5 draws/732282 active tris, sunset t300 220.5/724294, 68% MOBA t300 123/429935, night t390 223.5/753629; identical before/after for each. Two additional test textures (all profiles loaded three; Lite samples only albedo); restored baseline counts and negligible pixel difference. Ten original rigs, zero page errors, no observed shader errors. PBR V1 software-frame intervals +14–26% in four matched views, PBR night stone too light: reject universal PBR; Lite and hybrid preserve night better. Software A/B/restore variation; no physical GPU or FPS claim. Full natural 5x5 of combined art and real handset measurements pending.
 
 ART-1810-01 still OPEN: stone material variety implemented, material profiles tested; local moss coverage, silhouette variation, limestone cohesion/brightness and foliage crown architecture still need work. Please review actual images, especially day/night color/material quality and priorities for coherent Sakura scene. No concept art as implementation; development continues while awaiting independent review.
+
+
+## ART-TREE-GROUND-1810-003 — ordinary branch/card trees and terrain materials, 2026-12-28 13:22 IL
+Private ENGINE lab candidate `5206be482791f3fe8b8c1d0eafcf2af2b6b7d17a`, actual native Classic 181.0 Sakura only, no production acceptance. All nine Library files verified:
+- ART-TREE-GROUND-1810-003-day-third-person.jpg
+- ART-TREE-GROUND-1810-003-sunset-third-person.jpg
+- ART-TREE-GROUND-1810-003-night-third-person.jpg
+- ART-TREE-GROUND-1810-003-moba-overhead.jpg
+- ART-TREE-GROUND-1810-003-moba-tree-only.jpg
+- ART-TREE-GROUND-1810-003-neutral-trees.jpg
+- ART-TREE-GROUND-1810-003-neutral-landmark.png
+- ART-TREE-GROUND-1810-003-material-details.jpg
+- ART-TREE-GROUND-1810-003-report.md
+
+Actual native same camera/match time day t150, sunset t300 and night t390 comparing previous fringe V2+original terrain vs lean branches+baked terrain (separate actual runs, fixed seed, no generated gameplay frames); overhead t390 ground-only A/B same run and t300 foliage-only A/B, studio white-background native Babylon9.39 WebGL2 ordinary Sakura/Maple and separate unique landmark. Material source explicitly labelled. 238 native tree placements retained, no opaque spherical cores in any LOD, 1768/1312/820/454 triangles per species vs original higher budgets. Day visible tris 732282→688128 at 181.5 draws, sunset724294→672919 at220.5 draws, night754925→710771 at223.5 draws. Overhead old restored LOD1 413948→389885 at123 draws; hysteresis not original LOD0 baseline. Dense alpha variant rejected due software night cost. New six ground materials baked into existing native 2048² atlas, no extra draws/triangles/textures across matched ground pairs. Per-pixel shader rejected for mobile default (software cost); bake-once took1085ms cloud browser, worker/precompute/cache required for production. Baked software before→after intervals day356→452.5ms, sunset250.9→310.4, night311→310.4, overhead189.4→171.8; not device FPS, variable software. Ten original rigs, zero observed page errors; full integrated 5×5, movement, ghost/shadow/teardown and physical S25 QA pending.
+
+ART-1810-01 still OPEN: sphere cores removed; branch and foliage variety now tested natively; terrain no longer flat procedural color alone. Still need grass/bamboo/pine/bush silhouette, moss/rock shape variety, root contact, ground palette/sharpness, fine leaf wind/transmission and coherent camera-screen art. Please give independent specific feedback based on actual images. Development continues pending review.
