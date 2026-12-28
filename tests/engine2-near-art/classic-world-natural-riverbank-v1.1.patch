@@ -1,0 +1,48 @@
+--- classic-world-natural-riverbank.mjs	2026-12-28 22:07:19.734184856 +0200
++++ classic-world-natural-riverbank-v1.1.mjs	2026-12-28 22:12:48.425066478 +0200
+@@ -1,4 +1,4 @@
+-import {paintNaturalRiverbed,selectNaturalShorePoint,riverbedProfile} from './riverbank-natural.mjs?v=1';
++import {paintNaturalRiverbed,selectNaturalShorePoint,riverbedProfile} from './riverbank-natural-v1.1.mjs?v=1';
+ import {correctBridgeSideNormals} from './bridge-normal-audit.mjs?v=1';
+ import {installSmartRiverShader,smartShorePoint} from './smart-river-shader-v1.1.mjs?v=1';
+ import {shoreMotifVariation} from './shore-motif-variation.mjs?v=1';
+@@ -293,7 +293,8 @@
+   }
+   // Art on the existing blocked shallows only, so no new obstacle can surprise the player.
+   if(art){
+-    const bands=[.09,.16,.23,.31,.36,.42,.45,.47,.53,.55,.58,.64,.69,.77,.84,.91],shoreUsed=[];
++    const bands=[.09,.16,.23,.31,.36,.42,.45,.47,.53,.55,.58,.64,.69,.77,.84,.91],shoreUsed=[],shoreEntries=[];
++    const safeShore=(b,r)=>!w.paths.some(l=>pathDist(b,l)<100+r*.35)&&!w.cross.some(l=>pathDist(b,l)<45+r*.35)&&!valley.bridges.some(p=>Math.hypot(b.x-p.x,b.y-p.y)<116+r)&&!w.rocks.some(p=>Math.hypot(b.x-p.x,b.y-p.y)<(p.r||0)+r);
+     for(const f of bands){
+       const p=valley.stream(S*f);
+       for(const sign of [-1,1]){
+@@ -304,17 +305,22 @@
+           if(!w.river.blocked(u,v))continue;
+           if(settings.get('nature2')==='1'&&settings.get('worldArt')==='B'&&settings.get('shoreArt')==='1'){
+             const a=shoreMotifVariation(f,sign,j);
+-            const enabled=settings.get('smartShore')==='1',grouped=riverbedProfile(settings.get('naturalRiverbank')).group,pickShore=grouped?(...args)=>selectNaturalShorePoint(...args,shoreUsed):smartShorePoint,q=enabled?pickShore(w,valley,f,sign,j,{x:u,y:v},a.r,(b,r)=>
+-              !w.paths.some(l=>pathDist(b,l)<100+r*.35)&&!w.cross.some(l=>pathDist(b,l)<45+r*.35)&&
+-              !valley.bridges.some(p=>Math.hypot(b.x-p.x,b.y-p.y)<116+r)&&
+-              !w.rocks.some(p=>Math.hypot(b.x-p.x,b.y-p.y)<(p.r||0)+r)&&
+-              !shoreUsed.some(p=>Math.hypot(b.x-p.x,b.y-p.y)<Math.max(5,(p.r+r)*.45))):{x:u,y:v,moved:false};
+-            shoreUsed.push({...q,r:a.r});
+-            put(a.asset,q.x,q.y,a.r,a.h,a.angle,{base:-1,smartShore:enabled,shoreMoved:q.moved,shoreToken:f+':'+sign+':'+j});
++            const enabled=settings.get('smartShore')==='1',q=enabled?smartShorePoint(w,valley,f,sign,j,{x:u,y:v},a.r,(b,r)=>safeShore(b,r)&&!shoreUsed.some(p=>Math.hypot(b.x-p.x,b.y-p.y)<Math.max(5,(p.r+r)*.45))):{x:u,y:v,moved:false};
++            shoreUsed.push({...q,r:a.r});shoreEntries.push({a,q,f,sign,j,enabled});
+           }else put(j===0?'crag':'grass',u,v,j===0?13:7,j===0?9:12+j*2,.9*j,{base:-1});
+         }
+       }
+     }
++    const grouped=riverbedProfile(settings.get('naturalRiverbank')).group;
++    for(const [i,e] of shoreEntries.entries()){
++      const {a,q,f,sign,j,enabled}=e;
++      // Baseline is computed for every original token before any relocation.
++      // Failed candidates keep the exact previous safe coordinates; no revert.
++      const peers=shoreUsed.filter((_,k)=>k!==i);
++      const pos=grouped&&enabled?selectNaturalShorePoint(w,valley,f,sign,j,q,a.r,safeShore,peers):q;
++      shoreUsed[i]={...pos,r:a.r};
++      put(a.asset,pos.x,pos.y,a.r,a.h,a.angle,{base:-1,smartShore:enabled,shoreMoved:q.moved||pos.moved,shoreToken:f+':'+sign+':'+j});
++    }
+   }
+   // Composed gardens at the inner towers. Low clumps never add navigational
+   // obstacles and leave the road, attack range and short cross trails legible.
