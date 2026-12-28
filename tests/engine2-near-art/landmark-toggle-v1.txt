@@ -1,0 +1,50 @@
+  // Private one-tree landmark; use the existing native item and its transform.
+  if(typeof window!=='undefined'){
+    let landmarkState=null;
+    window.engine2LandmarkCandidates=()=>{
+      if(modernWorld?.index!==0)throw Error('Sakura only');
+      const w=modernWorld,dist=(q,line)=>{let best=Infinity;for(let i=1;i<line.length;i++){const a=line[i-1],b=line[i],dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((q.x-a.x)*dx+(q.y-a.y)*dy)/(dx*dx+dy*dy||1)));best=Math.min(best,Math.hypot(q.x-a.x-t*dx,q.y-a.y-t*dy))}return best};
+      const b=batches.find(x=>x.key==='sakura');if(!b)throw Error('no Sakura batch');
+      return b.items.map((a,i)=>{const dp=Math.min(...w.paths.map(l=>dist(a,l))),dc=Math.min(...w.cross.map(l=>dist(a,l)));const margin=Math.min(a.x,a.y,w.size-a.x,w.size-a.y);return {i,x:a.x,y:a.y,r:a.renderRadius,h:a.renderHeight,dp,dc,margin,ground:a.renderGround,angle:a.angle,score:Math.abs(dc-65)+Math.abs(dp-105)*.40-a.renderHeight*.38};})
+      .filter(q=>q.margin>250&&q.h>46&&q.dc>=q.r+8&&q.dp>=q.r+12&&q.dc<180&&q.dp<260).sort((a,b)=>a.score-b.score).slice(0,25);
+    };
+    window.engine2LandmarkToggle=async(enable,raw,site,url)=>{
+      if(modernWorld?.index!==0)throw Error('Sakura only');
+      if(!enable){
+        if(!landmarkState)throw Error('not enabled');
+        const {b,a,i,nb,mesh,ghost,mat,gmat,t,sg,originalTotal}=landmarkState;
+        sg?.removeShadowCaster(mesh,false);
+        batches.splice(batches.indexOf(nb),1);b.items.splice(i,0,a);b.shown.length=0;
+        for(const o of [mesh,ghost]){const j=objects.indexOf(o);if(j>=0)objects.splice(j,1);o.dispose()}
+        for(const m of [mat,gmat]){const j=materials.indexOf(m);if(j>=0)materials.splice(j,1);m.dispose(false,false)}
+        const j=textures.indexOf(t);if(j>=0)textures.splice(j,1);t.dispose();lastX=NaN;lastY=NaN;landmarkState=null;
+        return {restored:true,sourceItems:b.items.length,total:batches.reduce((n,q)=>n+q.items.length,0),originalTotal};
+      }
+      if(landmarkState)throw Error('already enabled');
+      const b=batches.find(q=>q.key==='sakura'),i=site.i,a=b.items[i];
+      if(!a||Math.abs(a.x-site.x)>1e-6||Math.abs(a.y-site.y)>1e-6)throw Error('native placement mismatch');
+      const source=library.get('sakura'),d=new B.VertexData();
+      d.positions=Float32Array.from(raw.positions);d.normals=Float32Array.from(raw.normals);d.colors=Float32Array.from(raw.colors);d.uvs=Float32Array.from(raw.uvs);d.indices=Uint16Array.from(raw.levels[0]);
+      const fresh=pigment(d,'sakura');
+      if(['h','span','cx','cz','minY'].some(k=>Math.abs(fresh[k]-source[k])>1e-4))throw Error('landmark footprint/height drift');
+      const originalTotal=batches.reduce((n,q)=>n+q.items.length,0),sourceCount=b.items.length,originalMatrix=a.matrix.slice();
+      const t=new B.Texture(url,scene,false,true,B.Texture.TRILINEAR_SAMPLINGMODE);t.name='E2 ancient sakura atlas';t.hasAlpha=true;t.wrapU=t.wrapV=B.Texture.CLAMP_ADDRESSMODE;t.anisotropicFilteringLevel=4;textures.push(t);
+      await new Promise((res,rej)=>{if(t.isReady())res();else{t.onLoadObservable.addOnce(res);setTimeout(()=>t.isReady()?res():rej(Error('landmark atlas not ready')),12000)}});
+      const mat=b.mesh.material.clone('E2 ancient sakura bark and leaves'),gmat=b.ghost.material.clone('E2 ancient sakura fade');
+      for(const m of [mat,gmat]){m.diffuseTexture=t;m.useAlphaFromDiffuseTexture=true;m.alphaCutOff=.44;m.backFaceCulling=false;m.specularColor=B.Color3.Black();materials.push(m)}
+      mat.transparencyMode=B.Material.MATERIAL_ALPHATEST;gmat.transparencyMode=B.Material.MATERIAL_ALPHATESTANDBLEND;
+      const mesh=geometry('classic / sakura-landmark',fresh.data,mat);mesh.useVertexColors=true;
+      const ghost=new B.Mesh('canopy fade sakura-landmark',scene);mesh.geometry.applyToMesh(ghost);ghost.isPickable=false;ghost.alwaysSelectAsActiveMesh=true;ghost.material=gmat;objects.push(ghost);
+      const matrices=Float32Array.from(a.matrix),faded=new Float32Array(16);mesh.thinInstanceSetBuffer('matrix',matrices,16,false);mesh.thinInstanceRefreshBoundingInfo(true);mesh.freezeWorldMatrix();
+      ghost.thinInstanceSetBuffer('matrix',faded,16,false);ghost.setEnabled(false);
+      const nb={mesh,ghost,faded,wind:true,matrices,items:[a],shown:[],key:'sakura-landmark',level:0,lods:raw.levels.map(x=>Uint16Array.from(x)),diameter:Math.max(a.r*2,a.height),engine2Landmark:true};
+      // Native item is removed only from the rendering batch; nav state and layout object unchanged.
+      b.items.splice(i,1);b.shown.length=0;batches.push(nb);lastX=NaN;lastY=NaN;
+      const sg=sun.getShadowGenerator?.();if(sg)sg.addShadowCaster(mesh,false);
+      await mat.forceCompilationAsync(mesh,{useInstances:true});
+      landmarkState={b,a,i,nb,mesh,ghost,mat,gmat,t,sg,originalTotal};
+      const total=batches.reduce((n,q)=>n+q.items.length,0);
+      if(total!==originalTotal||!originalMatrix.every((x,k)=>x===a.matrix[k])||mesh.geometry!==ghost.geometry)throw Error('placement count or transform changed');
+      return {site,originalTotal,total,sourceCount,remaining:b.items.length,landmarks:1,originalMatrix,levels:nb.lods.map(a=>a.length/3),atlas:t.getSize(),nativeShadow:!!sg,ghostShared:mesh.geometry===ghost.geometry,alphaTest:mat.needAlphaTesting(),alphaBlend:mat.needAlphaBlending()};
+    };
+  }
