@@ -1,0 +1,26 @@
+--- classic-world-nature-edge-reconstructed.mjs
++++ classic-world-nature-edge-final.mjs
+@@ -731,7 +731,7 @@
+     let g=water.getContext();
+     const gradient=g.createLinearGradient(0,0,256,0);
+     const recessed=smoothShore&&!!valley.battleground;
+-    const tones=recessed?[[0,'#b3bda0'],[.075,'#91b59c'],[.15,'#6baba1'],[.25,'#377f89'],[.36,'#205868'],[.48,'#154054'],[.52,'#133d52'],[.64,'#225e71'],[.76,'#397f87'],[.86,'#79aaa1'],[.94,'#97ba9e'],[1,'#bac9a8']]:[[0,'#91c5a1'],[.2,'#469397'],[.51,'#227087'],[.76,'#3b979a'],[1,'#b6c995']];
++    const tones=natureActive&&recessed?[[0,'#b2ad90'],[.075,'#9ca78a'],[.15,'#82a99a'],[.24,'#528980'],[.36,'#3b6969'],[.48,'#27505a'],[.52,'#294f58'],[.64,'#3b6767'],[.76,'#568b80'],[.86,'#83a89a'],[.94,'#9fad92'],[1,'#b5b69a']]:recessed?[[0,'#b3bda0'],[.075,'#91b59c'],[.15,'#6baba1'],[.25,'#377f89'],[.36,'#205868'],[.48,'#154054'],[.52,'#133d52'],[.64,'#225e71'],[.76,'#397f87'],[.86,'#79aaa1'],[.94,'#97ba9e'],[1,'#bac9a8']]:[[0,'#91c5a1'],[.2,'#469397'],[.51,'#227087'],[.76,'#3b979a'],[1,'#b6c995']];
+     for(const [k,c] of tones)gradient.addColorStop(k,c);
+     g.fillStyle=gradient;g.fillRect(0,0,256,512);
+     // Broken reflections of the bright sky and shaded banks, elongated with the current.
+@@ -757,6 +757,14 @@
+       for(const side of [-1,1]){
+         g.strokeStyle='#173e4b62';g.lineWidth=2;g.beginPath();
+         for(let y=0;y<=512;y+=4){const x=128+side*(89+2.8*Math.sin(y*Math.PI/64)+1.1*Math.sin(y*Math.PI/16));y?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
++      }
++    }
++    if(natureActive&&recessed){
++      // Small irregular sandy/shallow glints remain within the existing strip.
++      for(const side of [-1,1])for(let i=0;i<64;i++){
++        const x=128+side*(92+rand()*26),y=rand()*512,r=5+rand()*9,glint=g.createRadialGradient(x,y,0,x,y,r);
++        glint.addColorStop(0,i%3===0?'#c8c7a967':'#a1b5a94d');glint.addColorStop(1,'#b5bda000');
++        g.save();g.translate(x,y);g.scale(.65,1.5);g.translate(-x,-y);g.fillStyle=glint;g.fillRect(x-r,y-r,r*2,r*2);g.restore()
+       }
+     }
+     if(smoothShore){

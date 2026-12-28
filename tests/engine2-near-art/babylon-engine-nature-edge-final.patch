@@ -1,0 +1,79 @@
+--- babylon-engine-nature-composition.mjs
++++ babylon-engine-nature-edge-final.mjs
+@@ -1,3 +1,4 @@
++import {createNatureLocalContrast} from './nature-local-contrast.mjs?v=1';
+ import {natureNightSample,createNatureMoon} from './nature-night.mjs?v=nature2-4';
+ import {retainPbrEffects,warmPbrVariants,warmTowerShardVariants} from './classic-shader-retention.mjs?v=1810';
+ import {createThirdHorizon} from './classic-third-horizon.mjs?v=2-nature4';
+@@ -78,6 +79,7 @@
+  window.engine2FortArtInfo=()=>fortArt?{ready:true,texture:fortArt.trim.getSize(),emission:fortArt.emission.level}:null;
+  window.engine2NightSwitch=on=>{natureNightEnabled=Boolean(on);lastSkyKey='';};
+  window.engine2NightInfo=()=>natureMoon?.info()||null;
++ let natureHeroFill=settings.get('natureHeroFill')!=='0';window.engine2HeroFillSwitch=on=>{natureHeroFill=Boolean(on)};window.engine2HeroFillInfo=()=>natureContrast.info();
+  let lastSkyKey='',skySample=null,mapLampMaterial=null,mapLampBatch=null,mapWindowMaterial=null,cloudSeaMat=null,cloudSeaTex=null,cloudMistTex=null;
+  function skyFor(w,v){
+   if((w.index!==0&&!ice)||settings.get('legacyWorld')==='1'){lastSkyKey='';skySample=null;return null;}
+@@ -196,7 +198,7 @@
+  }catch(e){console.warn('Rig cache fallback',e);for(let r of heroRigs.values())r.dispose();heroRigs.clear();rigEnabled=false}}
+  function disableRigs(){fox?.hide();referenceHero?.hide();roninGLB?.hide();rigEnabled=false;rigTriangles=0;for(let r of heroRigs.values()){if(shadowGen)shadowGen.removeShadowCaster(r.mesh,false);r.hide()}}
+  // First-pass geometry-derived humanoid skin; authored clips remain preferred.
+- const customHeroes=new Map();let customAttempt=false;
++ const customHeroes=new Map(),natureContrast=createNatureLocalContrast();let customAttempt=false;
+  function syncNativeHeroCasters(u){if(!shadowGen||!u)return;for(const m of [...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])])if(m.getTotalVertices?.()>0){if(sakuraPresetActive){heroCastOwners.set(m,u.root);shadowGen.addShadowCaster(m,false)}else if(heroCastOwners.has(m)){shadowGen.removeShadowCaster(m,false);heroCastOwners.delete(m)}}}
+  function mountCastWeapon(model,id){
+   const scaleByID={2:.53,3:.66,4:.58,5:.66,6:.58,7:.61,8:LAVA_FOCUS_MOUNT.scale,9:.62};
+@@ -244,15 +246,15 @@
+   for(const [m,v] of u.stealthParts)m.visibility=v*alpha;u.stealthAlpha=alpha;if(alpha===1)u.stealthParts=null;
+  }
+  function customHeroUpdate(u,h,t,deathOn){u.deathAge=deathOn&&h.dead?Math.max(0,h.deathAge||0):null;if(u.deathAge===null)u.deathContact=null;u.root.position.set(h.x,classic.height(h.x,h.y),h.y);playCast(u,h,t,(x,z)=>classic.height(x,z));u.weapon?.update(h);u.nativeTrail?.(h);const alpha=(h.stealthAlpha??1)*(u.deathAge===null?1:deathVisual(u.deathAge).alpha);if(u.stealthAlpha!==alpha)stealthMeshVisibility(u,[...u.root.getChildMeshes(),...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])],alpha)}
+- function updateRigs(list,time,deathOn=false){referenceHero?.hide();// Suspend off-screen animation groups once per visibility transition.
++ function updateRigs(list,time,deathOn=false){referenceHero?.hide();if(settings.get('nature2')==='1')natureContrast.prepare(customHeroes);// Suspend off-screen animation groups once per visibility transition.
+  for(const [id,u] of customHeroes){
+   const visible=rigEnabled&&list?.some(h=>h.id===id);
+   if(visible===u.visible)continue;
+   u.visible=visible;u.root.setEnabled(!!visible);
+-  if(!visible){u.active?.pause();u.previous?.pause()}
++  if(!visible){natureContrast.update(id,null,0,false);u.active?.pause();u.previous?.pause()}
+   else{u.active?.restart();u.previous?.restart();u.x=u.y=u.time=undefined}
+  }
+- if(!rigEnabled){roninGLB?.hide();return;}let roninSeen=false;let seen=new Set();rigTriangles=0;for(let h of list||[]){if(roninGLB&&h.id===1&&!customHeroes.has(1)){roninSeen=true;roninGLB.update(h,classic.height(h.x,h.y));rigTriangles+=roninGLB.triangles;continue}const custom=customHeroes.get(h.id);if(custom){customHeroUpdate(custom,h,time,deathOn);rigTriangles+=custom.tri;continue}if(referenceHero&&h.player){referenceHero.update(h,time);rigTriangles+=4898;continue}let r=heroRigs.get(h.id);if(!r)continue;r.update(h,time,(x,z)=>classic.height(x,z));if(r.stealthAlpha!==(h.stealthAlpha??1))stealthMeshVisibility(r,[r.mesh,...r.mesh.getChildMeshes()],h.stealthAlpha??1);seen.add(h.id);rigTriangles+=r.triangles}if(!roninSeen)roninGLB?.hide();for(let [id,r] of heroRigs)if(!seen.has(id))r.hide()}
++ if(!rigEnabled){roninGLB?.hide();return;}let roninSeen=false;let seen=new Set();rigTriangles=0;for(let h of list||[]){if(roninGLB&&h.id===1&&!customHeroes.has(1)){roninSeen=true;roninGLB.update(h,classic.height(h.x,h.y));rigTriangles+=roninGLB.triangles;continue}const custom=customHeroes.get(h.id);if(custom){customHeroUpdate(custom,h,time,deathOn);natureContrast.update(h.id,h,skySample?.moonStrength,natureHeroFill&&natureNightEnabled&&settings.get('nature2')==='1');rigTriangles+=custom.tri;continue}if(referenceHero&&h.player){referenceHero.update(h,time);rigTriangles+=4898;continue}let r=heroRigs.get(h.id);if(!r)continue;r.update(h,time,(x,z)=>classic.height(x,z));if(r.stealthAlpha!==(h.stealthAlpha??1))stealthMeshVisibility(r,[r.mesh,...r.mesh.getChildMeshes()],h.stealthAlpha??1);seen.add(h.id);rigTriangles+=r.triangles}if(!roninSeen)roninGLB?.hide();for(let [id,r] of heroRigs)if(!seen.has(id))r.hide()}
+  const updatePoseBatches=createPoseBatches(poses,(x,y)=>classic.height(x,y),extra=>poseBytes+=extra);
+  function updatePoses(entries){
+   const totals=updatePoseBatches(entries);
+@@ -313,7 +315,7 @@
+  return {...w,rocks};
+  }
+ 
+- function clearWorld(){iceLandscapeInfo=null;iceDriftInfo=null;winterAppliedAtlas=null;winterSharedTextures.clear();snowTracks?.dispose();snowTracks=null;snowTrackCount=0;if(shadowGen)for(const u of customHeroes.values())for(const m of [...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])])if(heroCastOwners.has(m)){shadowGen.removeShadowCaster(m,false);heroCastOwners.delete(m)}heroShadow?.setEnabled(false);if(skySample){hemi.groundColor.set(.39,.43,.46);hemi.intensity=.74;sun.direction.set(.45,-.9,.35);sun.intensity=.82;}lastSkyKey='';skySample=null;mapWindowMaterial=mapLampMaterial=mapLampBatch=cloudSeaMat=cloudSeaTex=cloudMistTex=null;if(shadowGen)for(const m of classic.shadowCasters())shadowGen.removeShadowCaster(m,false);classic.clear();
++ function clearWorld(){natureContrast.reset();iceLandscapeInfo=null;iceDriftInfo=null;winterAppliedAtlas=null;winterSharedTextures.clear();snowTracks?.dispose();snowTracks=null;snowTrackCount=0;if(shadowGen)for(const u of customHeroes.values())for(const m of [...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])])if(heroCastOwners.has(m)){shadowGen.removeShadowCaster(m,false);heroCastOwners.delete(m)}heroShadow?.setEnabled(false);if(skySample){hemi.groundColor.set(.39,.43,.46);hemi.intensity=.74;sun.direction.set(.45,-.9,.35);sun.intensity=.82;}lastSkyKey='';skySample=null;mapWindowMaterial=mapLampMaterial=mapLampBatch=cloudSeaMat=cloudSeaTex=cloudMistTex=null;if(shadowGen)for(const m of classic.shadowCasters())shadowGen.removeShadowCaster(m,false);classic.clear();
+  for(const m of [...towerModels.values()].reverse()){
+    m.fragments?.dispose(false,false);
+    if(shadowGen)shadowGen.removeShadowCaster(m.root,true);
+@@ -321,7 +323,7 @@
+      m.crystal.dispose();m.label.material.dispose(false,true);m.root.dispose(false,false)
+    }else m.root.dispose(false,true);
+  }
+- towerModels.clear();fortTemplates.clear();for(const item of sceneryRoots){for(const a of item.entries.animationGroups||[])a.dispose();for(const sk of item.entries.skeletons||[])sk.dispose();item.root.dispose()}sceneryRoots=[];sceneryPlaced=0;waterTex=null;waterCount=0;worldBatches=worldInstances=0;if(shadowGen)shadowGen.getShadowMap().renderList=[];materialsByColor.clear();for(let o of objects)o.dispose();for(let m of mats)m.dispose();for(let t of textures)t.dispose();objects=[];mats=[];textures=[];fortArt?.dispose();fortArt=null}
++ towerModels.clear();fortTemplates.clear();natureTowerTiles.clear();for(const item of sceneryRoots){for(const a of item.entries.animationGroups||[])a.dispose();for(const sk of item.entries.skeletons||[])sk.dispose();item.root.dispose()}sceneryRoots=[];sceneryPlaced=0;waterTex=null;waterCount=0;worldBatches=worldInstances=0;if(shadowGen)shadowGen.getShadowMap().renderList=[];materialsByColor.clear();for(let o of objects)o.dispose();for(let m of mats)m.dispose();for(let t of textures)t.dispose();objects=[];mats=[];textures=[];fortArt?.dispose();fortArt=null}
+  function axes(a){let out=new Float32Array(a.length);for(let i=0;i<a.length;i+=3){out[i]=a[i];out[i+1]=a[i+2];out[i+2]=-a[i+1]}return out}
+  function matrices(a,count){let out=new Float32Array(count*16),p=[0,2,1,3],s=[1,1,-1,1];for(let k=0;k<count;k++)for(let j=0;j<4;j++)for(let i=0;i<4;i++)out[k*16+j*4+i]=s[i]*s[j]*a[k*16+p[j]*4+p[i]];return out}
+ async function loadTowerKit(){
+@@ -332,9 +334,16 @@
+  return {tower:await load(pick('tower-round-build-d')),base:await load(pick('tower-square-build-f')),weapon:await load(pick('weapon-cannon'))};
+  }
+  let towerKit=null,towerAttempt=false,towerModels=new Map();window.LCTowerStatus='pending';
++ const natureTowerTiles=new Map();
++ function applyNatureTowerPalette(m,n,team){
++  if(!fortArt||settings.get('nature2')!=='1'||settings.get('natureTowerArt')==='0')return false;
++  const palette={stone:[.67,.66,.62,2],edge:[.77,.72,.61,2],dark:team?[.42,.28,.26,1]:[.31,.42,.42,1],team:team?[.77,.31,.26,0]:[.31,.53,.75,0],trim:[.72,.58,.38,3]},v=palette[n];if(!v)return false;
++  let t=natureTowerTiles.get(v[3]);if(!t){t=fortArt.trim.clone();t.name='Nature tower trim '+v[3];t.uScale=.476;t.vScale=.476;t.uOffset=(v[3]%2)*.5+.012;t.vOffset=Math.floor(v[3]/2)*.5+.012;natureTowerTiles.set(v[3],t);textures.push(t)}
++  m.diffuseTexture=t;m.diffuseColor.set(v[0],v[1],v[2]);m.specularColor.set(.045,.045,.045);m.specularPower=22;return true;
++ }
+  function originalFort(key,team,base){
+  const root=new B.TransformNode(key,scene),pivot=new B.TransformNode(key+'turret',scene);pivot.parent=root;
+- const mat=(n,c,e=0)=>{let m=new B.StandardMaterial(key+n,scene);m.diffuseColor=B.Color3.FromHexString(c);m.emissiveColor=m.diffuseColor.scale(e*.55);m.specularColor=new B.Color3(.22,.22,.22);m.specularPower=48;if(!e){let tex=new B.DynamicTexture(key+n+'painted',256,scene,true),ctx=tex.getContext();ctx.scale(.5,.5);ctx.fillStyle=c;ctx.fillRect(0,0,512,512);let seed=17;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}let grad=ctx.createLinearGradient(0,0,0,512);grad.addColorStop(0,'rgba(255,245,218,.24)');grad.addColorStop(.35,'rgba(255,255,255,.03)');grad.addColorStop(1,'rgba(10,20,32,.12)');ctx.fillStyle=grad;ctx.fillRect(0,0,512,512);for(let y=0;y<512;y+=128){ctx.fillStyle='rgba(15,24,35,.27)';ctx.fillRect(0,y,256,5);ctx.fillStyle='rgba(255,240,211,.35)';ctx.fillRect(0,y+5,256,3);for(let x=16;x<512;x+=96){ctx.fillStyle='rgba(10,20,30,.55)';ctx.beginPath();ctx.arc(x,y+17,5,0,7);ctx.fill();ctx.fillStyle='rgba(255,245,220,.5)';ctx.fillRect(x-2,y+14,4,2)}}for(let i=0;i<110;i++){let x=rand()*256,y=rand()*256;ctx.strokeStyle='rgba(230,220,195,.17)';ctx.lineWidth=1+rand()*2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+4+rand()*18,y-2-rand()*4);ctx.stroke()}for(let i=0;i<35;i++){let x=rand()*256,y=rand()*256,r=8+rand()*35,g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(24,31,40,.13)');g.addColorStop(1,'rgba(24,31,40,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}tex.update();tex.anisotropicFilteringLevel=8;m.diffuseTexture=tex;m.diffuseColor=B.Color3.White()}return m};
++ const mat=(n,c,e=0)=>{let m=new B.StandardMaterial(key+n,scene);m.diffuseColor=B.Color3.FromHexString(c);m.emissiveColor=m.diffuseColor.scale(e*.55);m.specularColor=new B.Color3(.22,.22,.22);m.specularPower=48;if(!e&&!base&&applyNatureTowerPalette(m,n,team))return m;if(!e){let tex=new B.DynamicTexture(key+n+'painted',256,scene,true),ctx=tex.getContext();ctx.scale(.5,.5);ctx.fillStyle=c;ctx.fillRect(0,0,512,512);let seed=17;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}let grad=ctx.createLinearGradient(0,0,0,512);grad.addColorStop(0,'rgba(255,245,218,.24)');grad.addColorStop(.35,'rgba(255,255,255,.03)');grad.addColorStop(1,'rgba(10,20,32,.12)');ctx.fillStyle=grad;ctx.fillRect(0,0,512,512);for(let y=0;y<512;y+=128){ctx.fillStyle='rgba(15,24,35,.27)';ctx.fillRect(0,y,256,5);ctx.fillStyle='rgba(255,240,211,.35)';ctx.fillRect(0,y+5,256,3);for(let x=16;x<512;x+=96){ctx.fillStyle='rgba(10,20,30,.55)';ctx.beginPath();ctx.arc(x,y+17,5,0,7);ctx.fill();ctx.fillStyle='rgba(255,245,220,.5)';ctx.fillRect(x-2,y+14,4,2)}}for(let i=0;i<110;i++){let x=rand()*256,y=rand()*256;ctx.strokeStyle='rgba(230,220,195,.17)';ctx.lineWidth=1+rand()*2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+4+rand()*18,y-2-rand()*4);ctx.stroke()}for(let i=0;i<35;i++){let x=rand()*256,y=rand()*256,r=8+rand()*35,g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(24,31,40,.13)');g.addColorStop(1,'rgba(24,31,40,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}tex.update();tex.anisotropicFilteringLevel=8;m.diffuseTexture=tex;m.diffuseColor=B.Color3.White()}return m};
+  const stone=mat('stone',team===0?(base?'#9bc8d9':'#327eae'):(base?'#e5a59a':'#bd5146')),edge=mat('edge',base?'#fff0cf':'#e0cba1'),dark=mat('dark',team===0?(base?'#779eb8':'#24465f'):(base?'#bd8581':'#713b3c')),trim=mat('trim','#e8b95b'),flag=mat('team',team===0?'#25b9df':'#f16c50'),energy=mat('energy',team===0?'#78f2ff':'#ffad72',.8);
+  if(base){for(const m of [stone,edge,dark,trim,flag]){m.emissiveColor=new B.Color3(.13,.13,.13);m.specularColor=new B.Color3(.12,.12,.12)}}
+  const k=base?2.25:1;
