@@ -1,0 +1,170 @@
+{
+  "status": "two repeated late default perspective link invocations removed in isolated native lab; first links remain",
+  "source": "c452390dfaa79737721f4a890aa5c6d86b5cda3f",
+  "before": {
+    "startup": 87,
+    "first-third-day": 4,
+    "third-night": 2,
+    "second-third-night": 2
+  },
+  "after": {
+    "startup": 87,
+    "first-third-day": 4,
+    "third-night": 2
+  },
+  "removed": [
+    [
+      "second-third-night",
+      "9f27adcf/af648369"
+    ],
+    [
+      "second-third-night",
+      "b13f5446/7cb0b010"
+    ]
+  ],
+  "startup": 87,
+  "totalBefore": 95,
+  "totalAfter": 93,
+  "lateBefore": 8,
+  "lateAfter": 6,
+  "phases": [
+    {
+      "name": "MOBA-warm",
+      "counts": [
+        102,
+        236525,
+        134
+      ],
+      "retentionBefore": {
+        "retained": 27,
+        "limit": 64,
+        "acquired": 27,
+        "evicted": 0
+      },
+      "retentionAfter": {
+        "retained": 27,
+        "limit": 64,
+        "acquired": 27,
+        "evicted": 0,
+        "perspectiveAcquired": 0,
+        "perspectiveEvicted": 0,
+        "currentPerspective": 0
+      },
+      "medianSoftwareIntervals": [
+        229.79999999981374,
+        215.70000000018626
+      ]
+    },
+    {
+      "name": "first-third-day",
+      "counts": [
+        160,
+        1033356,
+        134
+      ],
+      "retentionBefore": {
+        "retained": 28,
+        "limit": 64,
+        "acquired": 28,
+        "evicted": 0
+      },
+      "retentionAfter": {
+        "retained": 30,
+        "limit": 64,
+        "acquired": 30,
+        "evicted": 0,
+        "perspectiveAcquired": 2,
+        "perspectiveEvicted": 0,
+        "currentPerspective": 2
+      },
+      "medianSoftwareIntervals": [
+        325.60000000009313,
+        335.79999999981374
+      ]
+    },
+    {
+      "name": "third-night",
+      "counts": [
+        195,
+        1078578,
+        134
+      ],
+      "retentionBefore": {
+        "retained": 28,
+        "limit": 64,
+        "acquired": 28,
+        "evicted": 0
+      },
+      "retentionAfter": {
+        "retained": 30,
+        "limit": 64,
+        "acquired": 30,
+        "evicted": 0,
+        "perspectiveAcquired": 2,
+        "perspectiveEvicted": 0,
+        "currentPerspective": 2
+      },
+      "medianSoftwareIntervals": [
+        338.10000000009313,
+        326
+      ]
+    },
+    {
+      "name": "return-MOBA",
+      "counts": [
+        123,
+        310553,
+        134
+      ],
+      "retentionBefore": {
+        "retained": 28,
+        "limit": 64,
+        "acquired": 28,
+        "evicted": 0
+      },
+      "retentionAfter": {
+        "retained": 30,
+        "limit": 64,
+        "acquired": 30,
+        "evicted": 0,
+        "perspectiveAcquired": 2,
+        "perspectiveEvicted": 0,
+        "currentPerspective": 2
+      },
+      "medianSoftwareIntervals": [
+        247.79999999981374,
+        226.5
+      ]
+    },
+    {
+      "name": "second-third-night",
+      "counts": [
+        195,
+        1078578,
+        134
+      ],
+      "retentionBefore": {
+        "retained": 28,
+        "limit": 64,
+        "acquired": 28,
+        "evicted": 0
+      },
+      "retentionAfter": {
+        "retained": 30,
+        "limit": 64,
+        "acquired": 30,
+        "evicted": 0,
+        "perspectiveAcquired": 2,
+        "perspectiveEvicted": 0,
+        "currentPerspective": 2
+      },
+      "medianSoftwareIntervals": [
+        343.6999999997206,
+        345.89999999990687
+      ]
+    }
+  ],
+  "gpuTiming": false,
+  "actualDeviceFPS": false,
+  "errors": []
+}
