@@ -1,0 +1,33 @@
+--- classic-world-nature-preview-v9.mjs
++++ classic-world-nature-edge-reconstructed.mjs
+@@ -542,9 +542,9 @@
+           atlases[name]=tex;
+         }));
+         const v=makeValley(w,mobile||fast||(params.get('battleground')!=='off'&&window.classicHUD?.quality==='Low'),params.get('battleground')||'full');
+-        const [contact,meadow,meadowDecor]=await Promise.all([import('./nature-contact.mjs?v=nature2-3'),import('./nature-meadow.mjs?v=nature2-3'),import('./nature-meadow-decor-v2.mjs?v=2')]);
+-        const natureArt={contactProfile:contact.contactProfile,paintMeadow:meadow.paintMeadow,meadowPatches:0};
+-        const originalLayout=layoutWorld(w,v,library,params),decor=meadowDecor.planMeadowDecor(w,v),layout=originalLayout.concat(decor),res=natureGroundRes(v),canvas=paintGroundCanvas(w,v,layout,res,natureArt),img=new Image();
++        const [contact,edge]=await Promise.all([import('./nature-contact.mjs?v=nature2-3'),import('./nature-edge-band.mjs?v=1')]);
++        const patches=edge.edgeBandLayout(w,v),natureArt={contactProfile:contact.contactProfile,paintMeadow:(g,w,v,halo)=>edge.paintEdgeBands(g,w,v,halo,patches),paintShoreVerge:edge.paintShoreVerge,meadowPatches:0,shorePoints:0};
++        const originalLayout=layoutWorld(w,v,library,params),decor=edge.planEdgeDecor(w,v,patches),layout=originalLayout.concat(decor),res=natureGroundRes(v),canvas=paintGroundCanvas(w,v,layout,res,natureArt),img=new Image();
+         img.src=new URL('./terrain-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await img.decode();
+         const meanLuma=[0.40882, 0.33733, 0.52188, 0.54992, 0.36856, 0.65224];
+         const bake=await ground.prepareNatureGround(canvas,img,{S:w.size,meanLuma,strength:.82});
+@@ -560,7 +560,7 @@
+         }
+         const [night,ridgeArt]=await Promise.all([import('./nature-night.mjs?v=nature2-4'),import('./nature-ridge.mjs?v=1')]);
+         naturePrepared={id:w.id,art,textures:atlases,valley:v,layout,canvas,bake,night,ridgeArt};
+-        natureStatus={enabled:true,prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,meadowPatches:natureArt.meadowPatches,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length};
++        natureStatus={enabled:true,prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length};
+       }catch(e){for(const t of made)t.dispose();naturePrepared=null;natureStatus={enabled:false,error:String(e.message||e)};console.warn('Nature preview fallback',e);}
+     }
+   }
+@@ -722,7 +722,7 @@
+     if(normals[4]<0)for(let i=0;i<normals.length;i++)normals[i]*=-1;
+     Object.assign(data,{positions:p,indices:idx,colors:c,normals});
+     const mesh=geometry('cedar ridges',data,surface('mountain strata'));
+-    if(natureActive){natureRidgeMaterial=mesh.material;natureRidgeMaterial.specularColor=rgb(.005,.007,.009);natureRidgeMaterial.emissiveColor=rgb(.019,.026,.029);}
++    if(natureActive){mesh.receiveShadows=false;natureRidgeMaterial=mesh.material;natureRidgeMaterial.specularColor=rgb(.005,.007,.009);natureRidgeMaterial.emissiveColor=rgb(.019,.026,.029);}
+     mesh.useVertexColors=true;mesh.freezeWorldMatrix()
+   }
+   function makeRiver(smoothShore=false) {

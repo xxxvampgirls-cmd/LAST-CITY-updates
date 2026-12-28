@@ -1,0 +1,35 @@
+--- babylon-engine-nature-composition.mjs
++++ babylon-engine-nature-edge-trials.mjs
+@@ -78,6 +78,32 @@
+  window.engine2FortArtInfo=()=>fortArt?{ready:true,texture:fortArt.trim.getSize(),emission:fortArt.emission.level}:null;
+  window.engine2NightSwitch=on=>{natureNightEnabled=Boolean(on);lastSkyKey='';};
+  window.engine2NightInfo=()=>natureMoon?.info()||null;
++ let heroArtTrial=null,towerArtTrial=null;
++ window.engine2HeroArtTrial=(on,amount=.032)=>{
++   if(heroArtTrial){for(const [m,c] of heroArtTrial)m.emissiveColor.copyFrom(c);heroArtTrial=null;}
++   if(!on)return 0;
++   heroArtTrial=new Map();
++   for(const u of customHeroes.values())for(const mesh of u.a.meshes){
++     const m=mesh.material,c=m?.emissiveColor;
++     if(!mesh.getTotalVertices?.()||!c||m.emissiveTexture||Math.max(c.r,c.g,c.b)>.08||heroArtTrial.has(m)||mesh.visibility<.99||m.alpha<.99)continue;
++     heroArtTrial.set(m,c.clone());c.set(c.r+amount*.86,c.g+amount*.92,c.b+amount);
++   }
++   return heroArtTrial.size;
++ };
++ window.engine2TowerArtTrial=on=>{
++   if(towerArtTrial){for(const [m,o] of towerArtTrial){m.diffuseTexture?.dispose();m.diffuseTexture=o.texture;m.diffuseColor.copyFrom(o.color);m.specularColor.copyFrom(o.spec);m.specularPower=o.power;}towerArtTrial=null;}
++   if(!on||!fortArt)return 0;
++   towerArtTrial=new Map();
++   for(const m of scene.materials){
++     const match=/^tower:([01]):.*(stone|edge|dark|team|trim)$/.exec(m.name);
++     if(!match||!m.diffuseColor||!m.specularColor)continue;
++     const team=+match[1],part=match[2],palette={stone:[.67,.66,.62,2],edge:[.77,.72,.61,2],dark:team?[.42,.28,.26,1]:[.31,.42,.42,1],team:team?[.77,.31,.26,0]:[.31,.53,.75,0],trim:[.72,.58,.38,3]},v=palette[part];
++     const t=fortArt.trim.clone();t.uScale=.476;t.vScale=.476;t.uOffset=(v[3]%2)*.5+.012;t.vOffset=Math.floor(v[3]/2)*.5+.012;
++     towerArtTrial.set(m,{texture:m.diffuseTexture,color:m.diffuseColor.clone(),spec:m.specularColor.clone(),power:m.specularPower});
++     m.diffuseTexture=t;m.diffuseColor.set(v[0],v[1],v[2]);m.specularColor.set(.045,.045,.045);m.specularPower=22;
++   }
++   return towerArtTrial.size;
++ };
+  let lastSkyKey='',skySample=null,mapLampMaterial=null,mapLampBatch=null,mapWindowMaterial=null,cloudSeaMat=null,cloudSeaTex=null,cloudMistTex=null;
+  function skyFor(w,v){
+   if((w.index!==0&&!ice)||settings.get('legacyWorld')==='1'){lastSkyKey='';skySample=null;return null;}

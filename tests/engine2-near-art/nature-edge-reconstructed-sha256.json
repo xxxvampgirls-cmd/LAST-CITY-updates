@@ -1,0 +1,14 @@
+{
+  "classic-world-nature-preview-v9.mjs": "5f7167caabbb282f78870061a4a0139cd5cf87c8e8656cbacc723ac925bf9788",
+  "classic-world-nature-edge-reconstructed.mjs": "64ae8730a36d8d8c34979c8d955c2d5d3c25391e21b3df66ecda4eea72d19b8c",
+  "classic-world-nature-edge-reconstructed.patch": "b5168331447b90440ac725daaf5f0912ade121ef5b3e776a2ec1325126b5b30a",
+  "classic-terrain-nature-v3.mjs": "7742c702e644fcea70675a7834e2a7487c6aeb992614f25d50473eb67eb1ffcc",
+  "classic-terrain-nature-edge-reconstructed.mjs": "18807942328adacb608ee921ea64ceffadc3f5e6e14af709d9af19d2c720fe9f",
+  "classic-terrain-nature-edge-reconstructed.patch": "7e4f3019fd6f3c279e410e2839533c49c635116dd0806159d75c9bd00557ba72",
+  "babylon-engine-nature-composition.mjs": "ccf5aeb2b4714095369769ab2e15622ad03049f75b503d91fba50209a3be955e",
+  "babylon-engine-nature-edge-trials.mjs": "3fbe4b6859ed453fe94b1bee311567ff2e4dded62fb8f244df97cd30f86939dd",
+  "babylon-engine-nature-edge-trials.patch": "50ef87239acfa5e2e5ff98714da14e201ad8eb8449a7853da1131fca1ee91c1a",
+  "nature-edge-band.mjs": "85e8d798ec8fe7c8f639a168aa4d6ec619c9d03f25085232d12f4be08ffea5a2",
+  "nature-edge-band.test.mjs": "dfaa5c87c4e744b33231c0be71aff03d40b9fff8a658e5ba30030209ed5039cb",
+  "test-native-nature-edge-reconstructed.cjs": "5d537a0b85dcf43a6967630f9cb2a8083cadf871437c7dde1f64dec305e38ce5"
+}

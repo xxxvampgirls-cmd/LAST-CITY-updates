@@ -1,0 +1,10 @@
+--- classic-terrain-nature-v3.mjs
++++ classic-terrain-nature-edge-reconstructed.mjs
+@@ -288,6 +288,7 @@
+     // Paint continuous river last over the lane/trail layer. The native stone
+     // bridge supplies all paving across the water, including its own arches.
+     drawChannel();
++    if(naturalFloor&&natureArt.paintShoreVerge)natureArt.shorePoints=natureArt.paintShoreVerge(g,w,valley,halo);
+   }
+   // Distinct recessed ambush areas and lantern light spill are baked into the diffuse atlas.
+   for(const b of w.bush) {
