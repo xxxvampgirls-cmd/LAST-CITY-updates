@@ -1,0 +1,31 @@
+  if(typeof window!=='undefined') window.engine2GreenToggle=(enable,assets)=>{
+    if(modernWorld?.index!==0)throw Error('Sakura only');
+    const bases={cedar:'bush',vermilion:'bush'},tints={cedar:[.75,1.06,.86],vermilion:[1.23,.81,.66]},records=[];
+    for(const b of batches.filter(x=>['pine','bamboo','bush','cedar','vermilion','grass','flower'].includes(x.key))){
+      const key=bases[b.key]||b.key,old=library.get(key),m=b.mesh,raw=assets[key];
+      if(!old||!raw||!raw.greenPlant)throw Error('incoming plant absent '+key);
+      if(!b.engine2GreenOriginal){
+        const tol=1e-4,source=old.data;
+        const amin=[Infinity,Infinity,Infinity],amax=[-Infinity,-Infinity,-Infinity];
+        for(let i=0;i<source.positions.length;i+=3)for(let k=0;k<3;k++){amin[k]=Math.min(amin[k],source.positions[i+k]);amax[k]=Math.max(amax[k],source.positions[i+k]);}
+        if(amin.some((v,k)=>Math.abs(v-raw.bounds[0][k])>tol)||amax.some((v,k)=>Math.abs(v-raw.bounds[1][k])>tol))throw Error('plant bounds '+key);
+        if(raw.levels.some((a,i)=>a.length>(b.lods?.[i]?.length||source.indices.length)))throw Error('plant LOD regression '+key);
+        const d=new B.VertexData();d.positions=Float32Array.from(raw.positions);d.normals=Float32Array.from(raw.normals);d.colors=Float32Array.from(raw.colors);d.uvs=Float32Array.from(raw.uvs);d.indices=Uint16Array.from(raw.levels[0]);
+        const fresh=pigment(d,key);
+        if(Math.abs(fresh.h-old.h)>tol||Math.abs(fresh.span-old.span)>tol||Math.abs(fresh.cx-old.cx)>tol||Math.abs(fresh.cz-old.cz)>tol||Math.abs(fresh.minY-old.minY)>tol)throw Error('native plant extent changed '+key);
+        if(tints[b.key])for(let i=0;i<fresh.data.colors.length;i++)if(i%4!==3)fresh.data.colors[i]=Math.min(1,fresh.data.colors[i]*tints[b.key][i%4]);
+        b.engine2GreenOriginal={data:B.VertexData.ExtractFromMesh(m,true,true),lods:b.lods,diameter:b.diameter,level:b.level};
+        b.engine2GreenData=fresh.data;b.engine2GreenLOD=raw.levels.map(q=>Uint16Array.from(q));
+      }
+      const before={v:m.getTotalVertices(),tris:m.getTotalIndices()/3,level:b.level,thin:m.thinInstanceCount,ghost:b.ghost?.thinInstanceCount||0},save=b.matrices.slice(),orig=b.engine2GreenOriginal,d=enable?b.engine2GreenData:orig.data;
+      if(enable){b.lods=b.engine2GreenLOD;b.diameter=orig.diameter||Math.max(...b.items.map(a=>Math.max(a.r*2,a.height)));b.engine2GreenActive=true;}
+      else{b.lods=orig.lods;b.diameter=orig.diameter;b.engine2GreenActive=false;if(!b.lods)b.level=orig.level;}
+      m.setVerticesData(B.VertexBuffer.PositionKind,d.positions,false,3);m.setVerticesData(B.VertexBuffer.NormalKind,d.normals,false,3);m.setVerticesData(B.VertexBuffer.ColorKind,d.colors,false,4);
+      if(d.uvs)m.setVerticesData(B.VertexBuffer.UVKind,d.uvs,false,2);else if(m.isVerticesDataPresent(B.VertexBuffer.UVKind))m.removeVerticesData(B.VertexBuffer.UVKind);
+      m.setIndices(b.lods?b.lods[b.level]:d.indices,null,false);m.thinInstanceRefreshBoundingInfo(true);b.ghost?.thinInstanceRefreshBoundingInfo(true);
+      if((b.ghost&&m.geometry!==b.ghost.geometry)||!save.every((v,i)=>v===b.matrices[i]))throw Error('native plant batch drift '+key);
+      records.push({key:b.key,before,after:{v:m.getTotalVertices(),tris:m.getTotalIndices()/3,level:b.level,thin:m.thinInstanceCount,ghost:b.ghost?.thinInstanceCount||0},placements:b.items.length,levels:b.lods?.map(q=>q.length/3)||null});
+    }
+    if(records.filter(x=>['pine','bamboo','grass','flower'].includes(x.key)).length!==4)throw Error('native greenery absent');
+    return records;
+  };

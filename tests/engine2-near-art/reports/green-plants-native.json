@@ -1,0 +1,1921 @@
+{
+  "bootMs": 60947,
+  "shots": [
+    {
+      "label": "day-before-green",
+      "time": 150,
+      "mode": 0,
+      "camera": [
+        970.9717075721657,
+        84.38506264294647,
+        2366.074989567065
+      ],
+      "cameraTarget": [
+        1185.1395324641555,
+        62.34506257617605,
+        2317.714509796479
+      ],
+      "arm": 171.99999999999991,
+      "draws": 181.5,
+      "triangles": 688128,
+      "interval": 315.7200000000186,
+      "textures": 133,
+      "rigs": 10,
+      "level": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        2,
+        2,
+        3,
+        1
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 6910,
+          "i": 3936,
+          "thin": 11
+        },
+        {
+          "name": "classic / pine",
+          "v": 6558,
+          "i": 5274,
+          "thin": 20
+        },
+        {
+          "name": "classic / sakura",
+          "v": 6910,
+          "i": 3936,
+          "thin": 44
+        },
+        {
+          "name": "classic / limestone",
+          "v": 659,
+          "i": 624,
+          "thin": 83
+        },
+        {
+          "name": "classic / flower",
+          "v": 3396,
+          "i": 3672,
+          "thin": 51
+        },
+        {
+          "name": "classic / basalt",
+          "v": 659,
+          "i": 1248,
+          "thin": 0
+        },
+        {
+          "name": "classic / bamboo",
+          "v": 4608,
+          "i": 5430,
+          "thin": 47
+        },
+        {
+          "name": "classic / grass",
+          "v": 432,
+          "i": 648,
+          "thin": 98
+        },
+        {
+          "name": "classic / cedar",
+          "v": 3444,
+          "i": 1572,
+          "thin": 49
+        },
+        {
+          "name": "classic / vermilion",
+          "v": 3444,
+          "i": 1572,
+          "thin": 0
+        },
+        {
+          "name": "classic / bush",
+          "v": 3444,
+          "i": 1572,
+          "thin": 1
+        },
+        {
+          "name": "classic / crag",
+          "v": 659,
+          "i": 312,
+          "thin": 1
+        },
+        {
+          "name": "classic / peak",
+          "v": 643,
+          "i": 624,
+          "thin": 3
+        }
+      ]
+    },
+    {
+      "label": "day-green",
+      "time": 150,
+      "mode": 0,
+      "camera": [
+        970.9717075721657,
+        84.38506264294647,
+        2366.074989567065
+      ],
+      "cameraTarget": [
+        1185.1395324641555,
+        62.34506257617605,
+        2317.714509796479
+      ],
+      "arm": 171.99999999999991,
+      "draws": 181.5,
+      "triangles": 485440,
+      "interval": 346.62000000001865,
+      "textures": 134,
+      "rigs": 10,
+      "level": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        2,
+        3,
+        1
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 6910,
+          "i": 3936,
+          "thin": 11
+        },
+        {
+          "name": "classic / pine",
+          "v": 3763,
+          "i": 2172,
+          "thin": 20
+        },
+        {
+          "name": "classic / sakura",
+          "v": 6910,
+          "i": 3936,
+          "thin": 44
+        },
+        {
+          "name": "classic / limestone",
+          "v": 659,
+          "i": 624,
+          "thin": 83
+        },
+        {
+          "name": "classic / flower",
+          "v": 136,
+          "i": 78,
+          "thin": 51
+        },
+        {
+          "name": "classic / basalt",
+          "v": 659,
+          "i": 1248,
+          "thin": 0
+        },
+        {
+          "name": "classic / bamboo",
+          "v": 3301,
+          "i": 2610,
+          "thin": 47
+        },
+        {
+          "name": "classic / grass",
+          "v": 84,
+          "i": 48,
+          "thin": 98
+        },
+        {
+          "name": "classic / cedar",
+          "v": 308,
+          "i": 90,
+          "thin": 49
+        },
+        {
+          "name": "classic / vermilion",
+          "v": 308,
+          "i": 90,
+          "thin": 0
+        },
+        {
+          "name": "classic / bush",
+          "v": 308,
+          "i": 90,
+          "thin": 1
+        },
+        {
+          "name": "classic / crag",
+          "v": 659,
+          "i": 312,
+          "thin": 1
+        },
+        {
+          "name": "classic / peak",
+          "v": 643,
+          "i": 624,
+          "thin": 3
+        }
+      ]
+    },
+    {
+      "label": "sunset-green",
+      "time": 300,
+      "mode": 0,
+      "camera": [
+        1278.6221162754437,
+        86.46875560570471,
+        2553.169503005291
+      ],
+      "cameraTarget": [
+        1454.4569054917088,
+        64.42875553893428,
+        2421.6829177633886
+      ],
+      "arm": 172.0000000000001,
+      "draws": 220.5,
+      "triangles": 489556,
+      "interval": 297.63999999999066,
+      "textures": 136,
+      "rigs": 10,
+      "level": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 6910,
+          "i": 3936,
+          "thin": 13
+        },
+        {
+          "name": "classic / pine",
+          "v": 3763,
+          "i": 2172,
+          "thin": 17
+        },
+        {
+          "name": "classic / sakura",
+          "v": 6910,
+          "i": 3936,
+          "thin": 51
+        },
+        {
+          "name": "classic / limestone",
+          "v": 659,
+          "i": 624,
+          "thin": 88
+        },
+        {
+          "name": "classic / flower",
+          "v": 136,
+          "i": 24,
+          "thin": 51
+        },
+        {
+          "name": "classic / basalt",
+          "v": 659,
+          "i": 312,
+          "thin": 1
+        },
+        {
+          "name": "classic / bamboo",
+          "v": 3301,
+          "i": 2610,
+          "thin": 35
+        },
+        {
+          "name": "classic / grass",
+          "v": 84,
+          "i": 24,
+          "thin": 103
+        },
+        {
+          "name": "classic / cedar",
+          "v": 308,
+          "i": 90,
+          "thin": 43
+        },
+        {
+          "name": "classic / vermilion",
+          "v": 308,
+          "i": 90,
+          "thin": 3
+        },
+        {
+          "name": "classic / bush",
+          "v": 308,
+          "i": 90,
+          "thin": 3
+        },
+        {
+          "name": "classic / crag",
+          "v": 659,
+          "i": 312,
+          "thin": 3
+        },
+        {
+          "name": "classic / peak",
+          "v": 643,
+          "i": 624,
+          "thin": 3
+        }
+      ]
+    },
+    {
+      "label": "sunset-before-green",
+      "time": 300,
+      "mode": 0,
+      "camera": [
+        1278.6221162754437,
+        86.46875560570471,
+        2553.169503005291
+      ],
+      "cameraTarget": [
+        1454.4569054917088,
+        64.42875553893428,
+        2421.6829177633886
+      ],
+      "arm": 172.0000000000001,
+      "draws": 220.5,
+      "triangles": 672919,
+      "interval": 282.41999999997205,
+      "textures": 135,
+      "rigs": 10,
+      "level": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        1
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 6910,
+          "i": 3936,
+          "thin": 13
+        },
+        {
+          "name": "classic / pine",
+          "v": 6558,
+          "i": 5274,
+          "thin": 17
+        },
+        {
+          "name": "classic / sakura",
+          "v": 6910,
+          "i": 3936,
+          "thin": 51
+        },
+        {
+          "name": "classic / limestone",
+          "v": 659,
+          "i": 624,
+          "thin": 88
+        },
+        {
+          "name": "classic / flower",
+          "v": 3396,
+          "i": 3672,
+          "thin": 51
+        },
+        {
+          "name": "classic / basalt",
+          "v": 659,
+          "i": 312,
+          "thin": 1
+        },
+        {
+          "name": "classic / bamboo",
+          "v": 4608,
+          "i": 5430,
+          "thin": 35
+        },
+        {
+          "name": "classic / grass",
+          "v": 432,
+          "i": 648,
+          "thin": 103
+        },
+        {
+          "name": "classic / cedar",
+          "v": 3444,
+          "i": 1572,
+          "thin": 43
+        },
+        {
+          "name": "classic / vermilion",
+          "v": 3444,
+          "i": 1572,
+          "thin": 3
+        },
+        {
+          "name": "classic / bush",
+          "v": 3444,
+          "i": 1572,
+          "thin": 3
+        },
+        {
+          "name": "classic / crag",
+          "v": 659,
+          "i": 312,
+          "thin": 3
+        },
+        {
+          "name": "classic / peak",
+          "v": 643,
+          "i": 624,
+          "thin": 3
+        }
+      ]
+    },
+    {
+      "label": "night-before-green",
+      "time": 390,
+      "mode": 0,
+      "camera": [
+        970.9717075721657,
+        84.38506264294647,
+        2366.074989567065
+      ],
+      "cameraTarget": [
+        1185.1395324641555,
+        62.34506257617605,
+        2317.714509796479
+      ],
+      "arm": 171.99999999999991,
+      "draws": 223.5,
+      "triangles": 710771,
+      "interval": 338.2,
+      "textures": 135,
+      "rigs": 10,
+      "level": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        1
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 6910,
+          "i": 3936,
+          "thin": 11
+        },
+        {
+          "name": "classic / pine",
+          "v": 6558,
+          "i": 5274,
+          "thin": 20
+        },
+        {
+          "name": "classic / sakura",
+          "v": 6910,
+          "i": 3936,
+          "thin": 44
+        },
+        {
+          "name": "classic / limestone",
+          "v": 659,
+          "i": 624,
+          "thin": 83
+        },
+        {
+          "name": "classic / flower",
+          "v": 3396,
+          "i": 3672,
+          "thin": 51
+        },
+        {
+          "name": "classic / basalt",
+          "v": 659,
+          "i": 312,
+          "thin": 0
+        },
+        {
+          "name": "classic / bamboo",
+          "v": 4608,
+          "i": 5430,
+          "thin": 47
+        },
+        {
+          "name": "classic / grass",
+          "v": 432,
+          "i": 648,
+          "thin": 98
+        },
+        {
+          "name": "classic / cedar",
+          "v": 3444,
+          "i": 1572,
+          "thin": 49
+        },
+        {
+          "name": "classic / vermilion",
+          "v": 3444,
+          "i": 1572,
+          "thin": 0
+        },
+        {
+          "name": "classic / bush",
+          "v": 3444,
+          "i": 1572,
+          "thin": 1
+        },
+        {
+          "name": "classic / crag",
+          "v": 659,
+          "i": 312,
+          "thin": 1
+        },
+        {
+          "name": "classic / peak",
+          "v": 643,
+          "i": 624,
+          "thin": 3
+        }
+      ]
+    },
+    {
+      "label": "night-green",
+      "time": 390,
+      "mode": 0,
+      "camera": [
+        970.9717075721657,
+        84.38506264294647,
+        2366.074989567065
+      ],
+      "cameraTarget": [
+        1185.1395324641555,
+        62.34506257617605,
+        2317.714509796479
+      ],
+      "arm": 171.99999999999991,
+      "draws": 223.5,
+      "triangles": 508083,
+      "interval": 320.87999999998135,
+      "textures": 136,
+      "rigs": 10,
+      "level": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        3,
+        1,
+        0,
+        2,
+        2,
+        2,
+        3,
+        1
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 6910,
+          "i": 3936,
+          "thin": 11
+        },
+        {
+          "name": "classic / pine",
+          "v": 3763,
+          "i": 2172,
+          "thin": 20
+        },
+        {
+          "name": "classic / sakura",
+          "v": 6910,
+          "i": 3936,
+          "thin": 44
+        },
+        {
+          "name": "classic / limestone",
+          "v": 659,
+          "i": 624,
+          "thin": 83
+        },
+        {
+          "name": "classic / flower",
+          "v": 136,
+          "i": 78,
+          "thin": 51
+        },
+        {
+          "name": "classic / basalt",
+          "v": 659,
+          "i": 312,
+          "thin": 0
+        },
+        {
+          "name": "classic / bamboo",
+          "v": 3301,
+          "i": 2610,
+          "thin": 47
+        },
+        {
+          "name": "classic / grass",
+          "v": 84,
+          "i": 48,
+          "thin": 98
+        },
+        {
+          "name": "classic / cedar",
+          "v": 308,
+          "i": 90,
+          "thin": 49
+        },
+        {
+          "name": "classic / vermilion",
+          "v": 308,
+          "i": 90,
+          "thin": 0
+        },
+        {
+          "name": "classic / bush",
+          "v": 308,
+          "i": 90,
+          "thin": 1
+        },
+        {
+          "name": "classic / crag",
+          "v": 659,
+          "i": 312,
+          "thin": 1
+        },
+        {
+          "name": "classic / peak",
+          "v": 643,
+          "i": 624,
+          "thin": 3
+        }
+      ]
+    },
+    {
+      "label": "moba-green",
+      "time": 390,
+      "mode": 1,
+      "camera": [
+        -154.49509267057329,
+        3386.13811429112,
+        6489.528259724331
+      ],
+      "cameraTarget": [
+        1416.3683777645692,
+        0.00018175213381255162,
+        2450.1648158728603
+      ],
+      "arm": null,
+      "draws": 134,
+      "triangles": 281531,
+      "interval": 222.45999999996275,
+      "textures": 136,
+      "rigs": 10,
+      "level": [
+        1,
+        0,
+        1,
+        3,
+        2,
+        3,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 6910,
+          "i": 3936,
+          "thin": 7
+        },
+        {
+          "name": "classic / pine",
+          "v": 3763,
+          "i": 2970,
+          "thin": 14
+        },
+        {
+          "name": "classic / sakura",
+          "v": 6910,
+          "i": 3936,
+          "thin": 23
+        },
+        {
+          "name": "classic / limestone",
+          "v": 659,
+          "i": 312,
+          "thin": 57
+        },
+        {
+          "name": "classic / flower",
+          "v": 136,
+          "i": 42,
+          "thin": 28
+        },
+        {
+          "name": "classic / basalt",
+          "v": 659,
+          "i": 312,
+          "thin": 0
+        },
+        {
+          "name": "classic / bamboo",
+          "v": 3301,
+          "i": 3480,
+          "thin": 15
+        },
+        {
+          "name": "classic / grass",
+          "v": 84,
+          "i": 36,
+          "thin": 41
+        },
+        {
+          "name": "classic / cedar",
+          "v": 308,
+          "i": 138,
+          "thin": 17
+        },
+        {
+          "name": "classic / vermilion",
+          "v": 308,
+          "i": 90,
+          "thin": 0
+        },
+        {
+          "name": "classic / bush",
+          "v": 308,
+          "i": 90,
+          "thin": 0
+        },
+        {
+          "name": "classic / crag",
+          "v": 659,
+          "i": 312,
+          "thin": 0
+        },
+        {
+          "name": "classic / peak",
+          "v": 643,
+          "i": 312,
+          "thin": 2
+        }
+      ]
+    },
+    {
+      "label": "moba-before-green",
+      "time": 390,
+      "mode": 1,
+      "camera": [
+        -154.49509267057329,
+        3386.13811429112,
+        6489.528259724331
+      ],
+      "cameraTarget": [
+        1416.3683777645692,
+        0.00018175213381255162,
+        2450.1648158728603
+      ],
+      "arm": null,
+      "draws": 138.28571428571428,
+      "triangles": 409901.85714285716,
+      "interval": 158.43333333334886,
+      "textures": 135,
+      "rigs": 10,
+      "level": [
+        1,
+        0,
+        1,
+        3,
+        3,
+        0,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 6910,
+          "i": 3936,
+          "thin": 7
+        },
+        {
+          "name": "classic / pine",
+          "v": 6558,
+          "i": 7128,
+          "thin": 14
+        },
+        {
+          "name": "classic / sakura",
+          "v": 6910,
+          "i": 3936,
+          "thin": 23
+        },
+        {
+          "name": "classic / limestone",
+          "v": 659,
+          "i": 312,
+          "thin": 57
+        },
+        {
+          "name": "classic / flower",
+          "v": 3396,
+          "i": 3672,
+          "thin": 28
+        },
+        {
+          "name": "classic / basalt",
+          "v": 659,
+          "i": 312,
+          "thin": 0
+        },
+        {
+          "name": "classic / bamboo",
+          "v": 4608,
+          "i": 7344,
+          "thin": 15
+        },
+        {
+          "name": "classic / grass",
+          "v": 432,
+          "i": 648,
+          "thin": 41
+        },
+        {
+          "name": "classic / cedar",
+          "v": 3444,
+          "i": 2592,
+          "thin": 17
+        },
+        {
+          "name": "classic / vermilion",
+          "v": 3444,
+          "i": 1572,
+          "thin": 0
+        },
+        {
+          "name": "classic / bush",
+          "v": 3444,
+          "i": 1572,
+          "thin": 0
+        },
+        {
+          "name": "classic / crag",
+          "v": 659,
+          "i": 312,
+          "thin": 0
+        },
+        {
+          "name": "classic / peak",
+          "v": 643,
+          "i": 312,
+          "thin": 2
+        }
+      ]
+    }
+  ],
+  "toggles": [
+    {
+      "rock": [
+        {
+          "key": "limestone",
+          "before": {
+            "v": 196,
+            "t": 104,
+            "instances": 83,
+            "ghost": 0,
+            "level": 0
+          },
+          "after": {
+            "v": 659,
+            "t": 416,
+            "instances": 83,
+            "ghost": 0
+          },
+          "levels": [
+            416,
+            208,
+            104,
+            104
+          ],
+          "placements": 118,
+          "diameter": 288.7883445303887
+        },
+        {
+          "key": "basalt",
+          "before": {
+            "v": 196,
+            "t": 104,
+            "instances": 0,
+            "ghost": 0,
+            "level": 0
+          },
+          "after": {
+            "v": 659,
+            "t": 416,
+            "instances": 0,
+            "ghost": 0
+          },
+          "levels": [
+            416,
+            208,
+            104,
+            104
+          ],
+          "placements": 142,
+          "diameter": 291.5816004630178
+        },
+        {
+          "key": "crag",
+          "before": {
+            "v": 196,
+            "t": 104,
+            "instances": 1,
+            "ghost": 0,
+            "level": 0
+          },
+          "after": {
+            "v": 659,
+            "t": 416,
+            "instances": 1,
+            "ghost": 0
+          },
+          "levels": [
+            416,
+            208,
+            104,
+            104
+          ],
+          "placements": 20,
+          "diameter": 177.43022477813065
+        },
+        {
+          "key": "peak",
+          "before": {
+            "v": 196,
+            "t": 104,
+            "instances": 3,
+            "ghost": 0,
+            "level": 0
+          },
+          "after": {
+            "v": 643,
+            "t": 416,
+            "instances": 3,
+            "ghost": 0
+          },
+          "levels": [
+            416,
+            208,
+            104,
+            104
+          ],
+          "placements": 26,
+          "diameter": 407.91407337784767
+        }
+      ]
+    },
+    {
+      "enable": true,
+      "records": [
+        {
+          "key": "maple",
+          "before": {
+            "vertices": 6558,
+            "triangles": 1970,
+            "level": 1,
+            "instances": 11,
+            "ghost": 0
+          },
+          "after": {
+            "vertices": 6910,
+            "triangles": 1312,
+            "level": 1,
+            "instances": 11,
+            "ghost": 0
+          },
+          "levels": [
+            1768,
+            1312,
+            820,
+            454
+          ],
+          "placements": 125,
+          "sharedGeometry": true
+        },
+        {
+          "key": "sakura",
+          "before": {
+            "vertices": 6558,
+            "triangles": 1988,
+            "level": 1,
+            "instances": 44,
+            "ghost": 0
+          },
+          "after": {
+            "vertices": 6910,
+            "triangles": 1312,
+            "level": 1,
+            "instances": 44,
+            "ghost": 0
+          },
+          "levels": [
+            1768,
+            1312,
+            820,
+            454
+          ],
+          "placements": 113,
+          "sharedGeometry": true
+        }
+      ]
+    },
+    {
+      "green": true,
+      "r": [
+        {
+          "key": "pine",
+          "before": {
+            "v": 6558,
+            "tris": 1758,
+            "level": 1,
+            "thin": 20,
+            "ghost": 0
+          },
+          "after": {
+            "v": 3763,
+            "tris": 724,
+            "level": 1,
+            "thin": 20,
+            "ghost": 0
+          },
+          "placements": 161,
+          "levels": [
+            990,
+            724,
+            448,
+            302
+          ]
+        },
+        {
+          "key": "flower",
+          "before": {
+            "v": 3396,
+            "tris": 1224,
+            "level": 0,
+            "thin": 51,
+            "ghost": 0
+          },
+          "after": {
+            "v": 136,
+            "tris": 26,
+            "level": 0,
+            "thin": 51,
+            "ghost": 0
+          },
+          "placements": 166,
+          "levels": [
+            26,
+            20,
+            14,
+            8
+          ]
+        },
+        {
+          "key": "bamboo",
+          "before": {
+            "v": 4608,
+            "tris": 1810,
+            "level": 1,
+            "thin": 47,
+            "ghost": 0
+          },
+          "after": {
+            "v": 3301,
+            "tris": 870,
+            "level": 1,
+            "thin": 47,
+            "ghost": 0
+          },
+          "placements": 120,
+          "levels": [
+            1160,
+            870,
+            440,
+            216
+          ]
+        },
+        {
+          "key": "grass",
+          "before": {
+            "v": 432,
+            "tris": 216,
+            "level": 0,
+            "thin": 98,
+            "ghost": 0
+          },
+          "after": {
+            "v": 84,
+            "tris": 16,
+            "level": 0,
+            "thin": 98,
+            "ghost": 0
+          },
+          "placements": 348,
+          "levels": [
+            16,
+            12,
+            8,
+            6
+          ]
+        },
+        {
+          "key": "cedar",
+          "before": {
+            "v": 3444,
+            "tris": 524,
+            "level": 2,
+            "thin": 49,
+            "ghost": 0
+          },
+          "after": {
+            "v": 308,
+            "tris": 30,
+            "level": 2,
+            "thin": 49,
+            "ghost": 0
+          },
+          "placements": 60,
+          "levels": [
+            60,
+            46,
+            30,
+            18
+          ]
+        },
+        {
+          "key": "vermilion",
+          "before": {
+            "v": 3444,
+            "tris": 524,
+            "level": 2,
+            "thin": 0,
+            "ghost": 0
+          },
+          "after": {
+            "v": 308,
+            "tris": 30,
+            "level": 2,
+            "thin": 0,
+            "ghost": 0
+          },
+          "placements": 68,
+          "levels": [
+            60,
+            46,
+            30,
+            18
+          ]
+        },
+        {
+          "key": "bush",
+          "before": {
+            "v": 3444,
+            "tris": 524,
+            "level": 2,
+            "thin": 1,
+            "ghost": 0
+          },
+          "after": {
+            "v": 308,
+            "tris": 30,
+            "level": 2,
+            "thin": 1,
+            "ghost": 0
+          },
+          "placements": 12,
+          "levels": [
+            60,
+            46,
+            30,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "greenMaterial": {
+        "size": {
+          "width": 1024,
+          "height": 512
+        },
+        "meshes": [
+          {
+            "name": "classic / pine",
+            "alphaTest": true,
+            "alphaBlend": false,
+            "thin": 20,
+            "triangles": 724
+          },
+          {
+            "name": "canopy fade pine",
+            "alphaTest": true,
+            "alphaBlend": true,
+            "thin": 0,
+            "triangles": 724
+          },
+          {
+            "name": "classic / flower",
+            "alphaTest": true,
+            "alphaBlend": false,
+            "thin": 51,
+            "triangles": 26
+          },
+          {
+            "name": "classic / bamboo",
+            "alphaTest": true,
+            "alphaBlend": false,
+            "thin": 47,
+            "triangles": 870
+          },
+          {
+            "name": "canopy fade bamboo",
+            "alphaTest": true,
+            "alphaBlend": true,
+            "thin": 0,
+            "triangles": 870
+          },
+          {
+            "name": "classic / grass",
+            "alphaTest": true,
+            "alphaBlend": false,
+            "thin": 98,
+            "triangles": 16
+          },
+          {
+            "name": "classic / cedar",
+            "alphaTest": true,
+            "alphaBlend": false,
+            "thin": 49,
+            "triangles": 30
+          },
+          {
+            "name": "classic / vermilion",
+            "alphaTest": true,
+            "alphaBlend": false,
+            "thin": 0,
+            "triangles": 30
+          },
+          {
+            "name": "classic / bush",
+            "alphaTest": true,
+            "alphaBlend": false,
+            "thin": 1,
+            "triangles": 30
+          }
+        ]
+      }
+    },
+    {
+      "green": false,
+      "r": [
+        {
+          "key": "pine",
+          "before": {
+            "v": 3763,
+            "tris": 724,
+            "level": 1,
+            "thin": 17,
+            "ghost": 0
+          },
+          "after": {
+            "v": 6558,
+            "tris": 1758,
+            "level": 1,
+            "thin": 17,
+            "ghost": 0
+          },
+          "placements": 161,
+          "levels": [
+            2376,
+            1758,
+            1068,
+            546
+          ]
+        },
+        {
+          "key": "flower",
+          "before": {
+            "v": 136,
+            "tris": 8,
+            "level": 3,
+            "thin": 51,
+            "ghost": 0
+          },
+          "after": {
+            "v": 3396,
+            "tris": 1224,
+            "level": 0,
+            "thin": 51,
+            "ghost": 0
+          },
+          "placements": 166,
+          "levels": null
+        },
+        {
+          "key": "bamboo",
+          "before": {
+            "v": 3301,
+            "tris": 870,
+            "level": 1,
+            "thin": 35,
+            "ghost": 0
+          },
+          "after": {
+            "v": 4608,
+            "tris": 1810,
+            "level": 1,
+            "thin": 35,
+            "ghost": 0
+          },
+          "placements": 120,
+          "levels": [
+            2448,
+            1810,
+            1100,
+            562
+          ]
+        },
+        {
+          "key": "grass",
+          "before": {
+            "v": 84,
+            "tris": 8,
+            "level": 2,
+            "thin": 103,
+            "ghost": 0
+          },
+          "after": {
+            "v": 432,
+            "tris": 216,
+            "level": 0,
+            "thin": 103,
+            "ghost": 0
+          },
+          "placements": 348,
+          "levels": null
+        },
+        {
+          "key": "cedar",
+          "before": {
+            "v": 308,
+            "tris": 30,
+            "level": 2,
+            "thin": 43,
+            "ghost": 0
+          },
+          "after": {
+            "v": 3444,
+            "tris": 524,
+            "level": 2,
+            "thin": 43,
+            "ghost": 0
+          },
+          "placements": 60,
+          "levels": [
+            1168,
+            864,
+            524,
+            268
+          ]
+        },
+        {
+          "key": "vermilion",
+          "before": {
+            "v": 308,
+            "tris": 30,
+            "level": 2,
+            "thin": 3,
+            "ghost": 0
+          },
+          "after": {
+            "v": 3444,
+            "tris": 524,
+            "level": 2,
+            "thin": 3,
+            "ghost": 0
+          },
+          "placements": 68,
+          "levels": [
+            1168,
+            864,
+            524,
+            268
+          ]
+        },
+        {
+          "key": "bush",
+          "before": {
+            "v": 308,
+            "tris": 30,
+            "level": 2,
+            "thin": 3,
+            "ghost": 0
+          },
+          "after": {
+            "v": 3444,
+            "tris": 524,
+            "level": 2,
+            "thin": 3,
+            "ghost": 0
+          },
+          "placements": 12,
+          "levels": [
+            1168,
+            864,
+            524,
+            268
+          ]
+        }
+      ]
+    },
+    {
+      "green": true,
+      "r": [
+        {
+          "key": "pine",
+          "before": {
+            "v": 6558,
+            "tris": 1758,
+            "level": 1,
+            "thin": 20,
+            "ghost": 0
+          },
+          "after": {
+            "v": 3763,
+            "tris": 724,
+            "level": 1,
+            "thin": 20,
+            "ghost": 0
+          },
+          "placements": 161,
+          "levels": [
+            990,
+            724,
+            448,
+            302
+          ]
+        },
+        {
+          "key": "flower",
+          "before": {
+            "v": 3396,
+            "tris": 1224,
+            "level": 0,
+            "thin": 51,
+            "ghost": 0
+          },
+          "after": {
+            "v": 136,
+            "tris": 26,
+            "level": 0,
+            "thin": 51,
+            "ghost": 0
+          },
+          "placements": 166,
+          "levels": [
+            26,
+            20,
+            14,
+            8
+          ]
+        },
+        {
+          "key": "bamboo",
+          "before": {
+            "v": 4608,
+            "tris": 1810,
+            "level": 1,
+            "thin": 47,
+            "ghost": 0
+          },
+          "after": {
+            "v": 3301,
+            "tris": 870,
+            "level": 1,
+            "thin": 47,
+            "ghost": 0
+          },
+          "placements": 120,
+          "levels": [
+            1160,
+            870,
+            440,
+            216
+          ]
+        },
+        {
+          "key": "grass",
+          "before": {
+            "v": 432,
+            "tris": 216,
+            "level": 0,
+            "thin": 98,
+            "ghost": 0
+          },
+          "after": {
+            "v": 84,
+            "tris": 16,
+            "level": 0,
+            "thin": 98,
+            "ghost": 0
+          },
+          "placements": 348,
+          "levels": [
+            16,
+            12,
+            8,
+            6
+          ]
+        },
+        {
+          "key": "cedar",
+          "before": {
+            "v": 3444,
+            "tris": 524,
+            "level": 2,
+            "thin": 49,
+            "ghost": 0
+          },
+          "after": {
+            "v": 308,
+            "tris": 30,
+            "level": 2,
+            "thin": 49,
+            "ghost": 0
+          },
+          "placements": 60,
+          "levels": [
+            60,
+            46,
+            30,
+            18
+          ]
+        },
+        {
+          "key": "vermilion",
+          "before": {
+            "v": 3444,
+            "tris": 524,
+            "level": 2,
+            "thin": 0,
+            "ghost": 0
+          },
+          "after": {
+            "v": 308,
+            "tris": 30,
+            "level": 2,
+            "thin": 0,
+            "ghost": 0
+          },
+          "placements": 68,
+          "levels": [
+            60,
+            46,
+            30,
+            18
+          ]
+        },
+        {
+          "key": "bush",
+          "before": {
+            "v": 3444,
+            "tris": 524,
+            "level": 2,
+            "thin": 1,
+            "ghost": 0
+          },
+          "after": {
+            "v": 308,
+            "tris": 30,
+            "level": 2,
+            "thin": 1,
+            "ghost": 0
+          },
+          "placements": 12,
+          "levels": [
+            60,
+            46,
+            30,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "greenMaterial": {
+        "size": {
+          "width": 1024,
+          "height": 512
+        },
+        "meshes": [
+          {
+            "name": "classic / pine",
+            "alphaTest": true,
+            "alphaBlend": false,
+            "thin": 20,
+            "triangles": 724
+          },
+          {
+            "name": "canopy fade pine",
+            "alphaTest": true,
+            "alphaBlend": true,
+            "thin": 0,
+            "triangles": 724
+          },
+          {
+            "name": "classic / flower",
+            "alphaTest": true,
+            "alphaBlend": false,
+            "thin": 51,
+            "triangles": 26
+          },
+          {
+            "name": "classic / bamboo",
+            "alphaTest": true,
+            "alphaBlend": false,
+            "thin": 47,
+            "triangles": 870
+          },
+          {
+            "name": "canopy fade bamboo",
+            "alphaTest": true,
+            "alphaBlend": true,
+            "thin": 0,
+            "triangles": 870
+          },
+          {
+            "name": "classic / grass",
+            "alphaTest": true,
+            "alphaBlend": false,
+            "thin": 98,
+            "triangles": 16
+          },
+          {
+            "name": "classic / cedar",
+            "alphaTest": true,
+            "alphaBlend": false,
+            "thin": 49,
+            "triangles": 30
+          },
+          {
+            "name": "classic / vermilion",
+            "alphaTest": true,
+            "alphaBlend": false,
+            "thin": 0,
+            "triangles": 30
+          },
+          {
+            "name": "classic / bush",
+            "alphaTest": true,
+            "alphaBlend": false,
+            "thin": 1,
+            "triangles": 30
+          }
+        ]
+      }
+    },
+    {
+      "green": false,
+      "r": [
+        {
+          "key": "pine",
+          "before": {
+            "v": 3763,
+            "tris": 990,
+            "level": 0,
+            "thin": 14,
+            "ghost": 0
+          },
+          "after": {
+            "v": 6558,
+            "tris": 2376,
+            "level": 0,
+            "thin": 14,
+            "ghost": 0
+          },
+          "placements": 161,
+          "levels": [
+            2376,
+            1758,
+            1068,
+            546
+          ]
+        },
+        {
+          "key": "flower",
+          "before": {
+            "v": 136,
+            "tris": 14,
+            "level": 2,
+            "thin": 28,
+            "ghost": 0
+          },
+          "after": {
+            "v": 3396,
+            "tris": 1224,
+            "level": 0,
+            "thin": 28,
+            "ghost": 0
+          },
+          "placements": 166,
+          "levels": null
+        },
+        {
+          "key": "bamboo",
+          "before": {
+            "v": 3301,
+            "tris": 1160,
+            "level": 0,
+            "thin": 15,
+            "ghost": 0
+          },
+          "after": {
+            "v": 4608,
+            "tris": 2448,
+            "level": 0,
+            "thin": 15,
+            "ghost": 0
+          },
+          "placements": 120,
+          "levels": [
+            2448,
+            1810,
+            1100,
+            562
+          ]
+        },
+        {
+          "key": "grass",
+          "before": {
+            "v": 84,
+            "tris": 12,
+            "level": 1,
+            "thin": 41,
+            "ghost": 0
+          },
+          "after": {
+            "v": 432,
+            "tris": 216,
+            "level": 0,
+            "thin": 41,
+            "ghost": 0
+          },
+          "placements": 348,
+          "levels": null
+        },
+        {
+          "key": "cedar",
+          "before": {
+            "v": 308,
+            "tris": 46,
+            "level": 1,
+            "thin": 17,
+            "ghost": 0
+          },
+          "after": {
+            "v": 3444,
+            "tris": 864,
+            "level": 1,
+            "thin": 17,
+            "ghost": 0
+          },
+          "placements": 60,
+          "levels": [
+            1168,
+            864,
+            524,
+            268
+          ]
+        },
+        {
+          "key": "vermilion",
+          "before": {
+            "v": 308,
+            "tris": 30,
+            "level": 2,
+            "thin": 0,
+            "ghost": 0
+          },
+          "after": {
+            "v": 3444,
+            "tris": 524,
+            "level": 2,
+            "thin": 0,
+            "ghost": 0
+          },
+          "placements": 68,
+          "levels": [
+            1168,
+            864,
+            524,
+            268
+          ]
+        },
+        {
+          "key": "bush",
+          "before": {
+            "v": 308,
+            "tris": 30,
+            "level": 2,
+            "thin": 0,
+            "ghost": 0
+          },
+          "after": {
+            "v": 3444,
+            "tris": 524,
+            "level": 2,
+            "thin": 0,
+            "ghost": 0
+          },
+          "placements": 12,
+          "levels": [
+            1168,
+            864,
+            524,
+            268
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "ground": {
+    "ready": true,
+    "meshCount": 36,
+    "texture": {
+      "width": 2048,
+      "height": 2048
+    },
+    "elapsedMs": 928.8999999999069,
+    "periods": [
+      29,
+      39,
+      35,
+      35,
+      35,
+      35
+    ],
+    "strength": 0.82,
+    "extraTextures": 0,
+    "extraDraws": 0
+  }
+}
