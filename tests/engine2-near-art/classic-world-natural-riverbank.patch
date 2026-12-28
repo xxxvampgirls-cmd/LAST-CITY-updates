@@ -1,0 +1,64 @@
+--- classic-world-bridge-normal.mjs	2026-12-28 21:15:41.907941713 +0200
++++ classic-world-natural-riverbank.mjs	2026-12-28 22:07:19.734184856 +0200
+@@ -1,3 +1,4 @@
++import {paintNaturalRiverbed,selectNaturalShorePoint,riverbedProfile} from './riverbank-natural.mjs?v=1';
+ import {correctBridgeSideNormals} from './bridge-normal-audit.mjs?v=1';
+ import {installSmartRiverShader,smartShorePoint} from './smart-river-shader-v1.1.mjs?v=1';
+ import {shoreMotifVariation} from './shore-motif-variation.mjs?v=1';
+@@ -303,7 +304,7 @@
+           if(!w.river.blocked(u,v))continue;
+           if(settings.get('nature2')==='1'&&settings.get('worldArt')==='B'&&settings.get('shoreArt')==='1'){
+             const a=shoreMotifVariation(f,sign,j);
+-            const enabled=settings.get('smartShore')==='1',q=enabled?smartShorePoint(w,valley,f,sign,j,{x:u,y:v},a.r,(b,r)=>
++            const enabled=settings.get('smartShore')==='1',grouped=riverbedProfile(settings.get('naturalRiverbank')).group,pickShore=grouped?(...args)=>selectNaturalShorePoint(...args,shoreUsed):smartShorePoint,q=enabled?pickShore(w,valley,f,sign,j,{x:u,y:v},a.r,(b,r)=>
+               !w.paths.some(l=>pathDist(b,l)<100+r*.35)&&!w.cross.some(l=>pathDist(b,l)<45+r*.35)&&
+               !valley.bridges.some(p=>Math.hypot(b.x-p.x,b.y-p.y)<116+r)&&
+               !w.rocks.some(p=>Math.hypot(b.x-p.x,b.y-p.y)<(p.r||0)+r)&&
+@@ -571,6 +572,8 @@
+         img.src=new URL('./terrain-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await img.decode();
+         const meanLuma=[0.40882, 0.33733, 0.52188, 0.54992, 0.36856, 0.65224];
+         const bake=await ground.prepareNatureGround(canvas,img,{S:w.size,meanLuma,strength:.82,chroma:worldArt?worldArt.VARIANTS[worldProfile].chroma:0});
++        const shoreProfile=riverbedProfile(params.get('naturalRiverbank'));
++        if(shoreProfile.paint){const atlasImg=new Image();atlasImg.src=new URL('./stone-moss-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await atlasImg.decode();natureArt.naturalRiverbank=paintNaturalRiverbed(canvas,v,atlasImg,w);}
+         if(disposed)throw Error('disposed while preparing nature');
+         const nativeHorizon=await import('./nature-horizon.mjs?v=nature2-1');
+         const horizon=await nativeHorizon.prepareNatureHorizon(scene,new URL('./sakura-horizon-painted.jpg?v=nature2-1',import.meta.url).href);
+@@ -583,7 +586,7 @@
+         }
+         const [night,ridgeArt]=await Promise.all([import('./nature-night.mjs?v=nature2-4'),import('./nature-ridge.mjs?v=1')]);
+         naturePrepared={id:w.id,art,textures:atlases,valley:v,layout,canvas,bake,night,ridgeArt};
+-        natureStatus={enabled:true,prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length};
++        natureStatus={enabled:true,prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,naturalRiverbank:natureArt.naturalRiverbank||null,meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length};
+       }catch(e){for(const t of made)t.dispose();naturePrepared=null;natureStatus={enabled:false,error:String(e.message||e)};console.warn('Nature preview fallback',e);}
+     }
+   }
+@@ -754,6 +757,7 @@
+     let g=water.getContext();
+     const gradient=g.createLinearGradient(0,0,256,0);
+     const recessed=smoothShore&&!!valley.battleground;
++    const stationaryBed=natureActive&&recessed&&riverbedProfile(new URLSearchParams(location.search).get('naturalRiverbank')).paint;
+     const tones=natureActive&&recessed?[[0,'#b2ad90'],[.075,'#9ca78a'],[.15,'#82a99a'],[.24,'#528980'],[.36,'#3b6969'],[.48,'#27505a'],[.52,'#294f58'],[.64,'#3b6767'],[.76,'#568b80'],[.86,'#83a89a'],[.94,'#9fad92'],[1,'#b5b69a']]:recessed?[[0,'#b3bda0'],[.075,'#91b59c'],[.15,'#6baba1'],[.25,'#377f89'],[.36,'#205868'],[.48,'#154054'],[.52,'#133d52'],[.64,'#225e71'],[.76,'#397f87'],[.86,'#79aaa1'],[.94,'#97ba9e'],[1,'#bac9a8']]:[[0,'#91c5a1'],[.2,'#469397'],[.51,'#227087'],[.76,'#3b979a'],[1,'#b6c995']];
+     for(const [k,c] of tones)gradient.addColorStop(k,c);
+     g.fillStyle=gradient;g.fillRect(0,0,256,512);
+@@ -775,10 +779,10 @@
+       // All detail stays in the one existing animated texture.
+       for(let i=0;i<140;i++){
+         const side=i%2?-1:1,x=128+side*(73+rand()*43),y=rand()*512,rx=1.3+rand()*3.7,ry=3+rand()*5;
+-        g.fillStyle=['#526e6780','#b4b99d5e','#46685f62'][i%3];g.beginPath();g.ellipse(x,y,rx,ry,rand()*.5,0,TAU);g.fill();
++        const angle=rand()*.5;if(stationaryBed)continue;g.fillStyle=['#526e6780','#b4b99d5e','#46685f62'][i%3];g.beginPath();g.ellipse(x,y,rx,ry,angle,0,TAU);g.fill();
+         if(i%3===0){g.strokeStyle='#d2ece45c';g.lineWidth=.8;g.beginPath();g.ellipse(x+1,y-1,rx+2,ry+3,.12,Math.PI*.1,Math.PI*.8);g.stroke();}
+       }
+-      for(const side of [-1,1]){
++      if(!stationaryBed)for(const side of [-1,1]){
+         g.strokeStyle=natureActive&&new URLSearchParams(location.search).get('natureComposition')==='1'?'#57786b21':'#173e4b62';g.lineWidth=2;g.beginPath();
+         for(let y=0;y<=512;y+=4){const x=128+side*(89+2.8*Math.sin(y*Math.PI/64)+1.1*Math.sin(y*Math.PI/16));y?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+       }
+@@ -795,7 +799,7 @@
+       // Feather both sides of the same animated atlas, including highlights.
+       g.save();g.globalCompositeOperation='destination-in';
+       const edge=g.createLinearGradient(0,0,256,0);
+-      const opacity=recessed?[[0,0],[.045,.10],[.10,.40],[.18,.66],[.29,.85],[.45,.97],[.55,.97],[.71,.85],[.82,.66],[.90,.40],[.955,.10],[1,0]]:[[0,0],[.035,.12],[.09,.55],[.17,1],[.83,1],[.91,.55],[.965,.12],[1,0]];
++      const opacity=stationaryBed?[[0,0],[.045,.06],[.10,.25],[.18,.43],[.29,.72],[.45,.97],[.55,.97],[.71,.72],[.82,.43],[.90,.25],[.955,.06],[1,0]]:recessed?[[0,0],[.045,.10],[.10,.40],[.18,.66],[.29,.85],[.45,.97],[.55,.97],[.71,.85],[.82,.66],[.90,.40],[.955,.10],[1,0]]:[[0,0],[.035,.12],[.09,.55],[.17,1],[.83,1],[.91,.55],[.965,.12],[1,0]];
+       for(const [u,a] of opacity)edge.addColorStop(u,'rgba(255,255,255,'+a+')');
+       g.fillStyle=edge;g.fillRect(0,0,256,512);g.restore();water.hasAlpha=true;
+     }
