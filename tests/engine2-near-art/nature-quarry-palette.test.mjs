@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {buildEnergyQuarry as old} from './classic-energy-quarry.mjs';
+import {buildEnergyQuarry as current} from './classic-energy-quarry-nature-palette.mjs';
+const actor={x:123,y:456},opts={anchor:{x:400,y:500,r:32},entryAngle:1.34,height:(x,y)=>x*.03-y*.004};
+const a=old(actor,opts),b=current(actor,opts),c=current(actor,{...opts,naturalPalette:true});
+assert.deepEqual(a,b);
+for(const k of ['indices','positions','normals'])assert.deepEqual(b.floor[k],c.floor[k]);
+assert.deepEqual(b.details,c.details);
+assert.equal(b.floor.colors.length,c.floor.colors.length);
+assert.ok(c.floor.colors.filter((x,i)=>i%4!==3).every((x,i)=>x>=0&&x<=1));
+assert.notDeepEqual(b.floor.colors,c.floor.colors);
+console.log('PASS quarry visual palette only',c.floor.positions.length/3,c.floor.indices.length/3);

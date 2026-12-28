@@ -1,0 +1,22 @@
+--- classic-energy-quarry.mjs	2026-12-28 18:06:03.961524060 +0200
++++ classic-energy-quarry-nature-palette.mjs	2026-12-28 18:07:39.325585581 +0200
+@@ -41,15 +41,16 @@
+  [[16,13],[26,9],[32,3],[40,3],[37,13],[27,23]]
+ ];
+ const tones=['393742','353643','514752','484350','3f3a47','453b46','292c39','504650','4b414e'];
+-export function buildEnergyQuarry(actor,{height=()=>0,entryAngle=0,anchor=null,clip=(x,z)=>[x,z]}={}){
++const natureTones=['5f6263','565b5b','777267','686a67','62635b','706861','4b5255','77716a','6f6a64'];
++export function buildEnergyQuarry(actor,{height=()=>0,entryAngle=0,anchor=null,naturalPalette=false,clip=(x,z)=>[x,z]}={}){
+  const p=home(actor),c=Math.cos(entryAngle),s=Math.sin(entryAngle),floor=batch(),details=batch();
+  const place=(u,v,y)=>{
+   const [x,z]=clip(p.x+c*u-s*v,p.y+s*u+c*v);
+   return [x,height(x,z)+y,z];
+  };
+  const surf=(g,shape,tone,y=.38)=>face(g,shape.map(([u,v])=>place(u,v,y)),tone);
+- surf(floor,[[-36,-9],[-28,-25],[-8,-34],[14,-33],[31,-22],[38,0],[31,22],[14,33],[-8,34],[-28,25],[-36,9]],'272730',.24);
+- for(const [i,polygon] of cutSlates.entries())surf(floor,polygon,tones[i]);
++ surf(floor,[[-36,-9],[-28,-25],[-8,-34],[14,-33],[31,-22],[38,0],[31,22],[14,33],[-8,34],[-28,25],[-36,9]],naturalPalette?'4b514e':'272730',.24);
++ for(const [i,polygon] of cutSlates.entries())surf(floor,polygon,(naturalPalette?natureTones:tones)[i]);
+  // Split slate joints and hammered bronze line the entrance rather than covering it.
+  for(const side of [-1,1]){
+   for(let i=0;i<3;i++){

@@ -1,0 +1,11 @@
+--- babylon-engine-nature-reactor-normal.mjs	2026-12-28 17:28:15.238744986 +0200
++++ babylon-engine-nature-landscape.mjs	2026-12-28 18:07:39.327794986 +0200
+@@ -97,7 +97,7 @@
+   }
+   return skySample;
+  }
+- const campArt=createLivingCampArchitecture(B,scene,{height:classic.height,sanctuary:w=>sanctuaryOn(w,settings),scarab:w=>scarabRuinsOn(w,settings),foundry:w=>foundryOn(w,settings),reactor:w=>reactorOn(w,settings),reactorNormals:w=>w.index===0&&settings.get('nature2')==='1',quarry:w=>energyQuarryOn(w,settings)});
++ const campArt=createLivingCampArchitecture(B,scene,{height:classic.height,sanctuary:w=>sanctuaryOn(w,settings),scarab:w=>scarabRuinsOn(w,settings),foundry:w=>foundryOn(w,settings),reactor:w=>reactorOn(w,settings),reactorNormals:w=>w.index===0&&settings.get('nature2')==='1',quarryPalette:w=>w.index===0&&settings.get('nature2')==='1'&&settings.get('natureComposition')==='1',quarry:w=>energyQuarryOn(w,settings)});
+  const campOutlines=new WeakMap();
+  scene.onDisposeObservable.addOnce(()=>campArt.dispose());
+  const nightHuntView=createNightHuntView(B,scene,(x,y)=>classic.height(x,y),()=>shadowGen);
