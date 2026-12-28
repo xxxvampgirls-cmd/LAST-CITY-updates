@@ -1,0 +1,32 @@
+{
+  "before": [
+    {
+      "signature": "stone+2grass",
+      "count": 9,
+      "visualSignatureCount": 1,
+      "ratio": 0.1111111111111111
+    },
+    {
+      "signature": "stone+3grass",
+      "count": 8,
+      "visualSignatureCount": 1,
+      "ratio": 0.125
+    }
+  ],
+  "after": [
+    {
+      "signature": "stone+2grass",
+      "count": 9,
+      "visualSignatureCount": 9,
+      "ratio": 1
+    },
+    {
+      "signature": "stone+3grass",
+      "count": 8,
+      "visualSignatureCount": 4,
+      "ratio": 0.5
+    }
+  ],
+  "positionMotifCountsUnchanged": true,
+  "limitations": "visual transform signature proxy, not artistic acceptance; actual positions and asset keys unchanged"
+}

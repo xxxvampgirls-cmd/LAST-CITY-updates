@@ -144,8 +144,31 @@
         "shore-motif-variation.test.mjs"
       ],
       "base": "existing shoreline decorations, no positions or assets changed",
-      "status": "unit passed; native preview pending",
-      "invariant": "all visual radius/height at or below original group envelope; same existing blocked shore placements, mirrored deterministic seed"
+      "status": "actual native verified exact original coordinates/keys, 92 transforms changed; visual director pending",
+      "invariant": "all visual radius/height at or below original group envelope; same existing blocked shore placements, mirrored deterministic seed",
+      "sourceCommit": "1353e19b4d2ce1678a24db03243bed47480df0d3",
+      "evidence": [
+        "shore-motif-v1.3-comparison.json",
+        "river-motif-transform-validation.json"
+      ]
+    },
+    {
+      "id": "lc-world-art-audit",
+      "version": "1.3.0",
+      "contract": 1,
+      "previous": "1.2.0",
+      "source": "world-art-audit-v1.3.mjs",
+      "sha256": "4c98bfa3c32ebc98ea18192d4fe4d1cb75222b62028925b50bdd13b8e9657537",
+      "tests": [
+        "world-art-audit-v1.3.test.mjs"
+      ],
+      "evidence": [
+        "shore-motif-v1.3-comparison.json",
+        "world-art-audit-B-replay.json.gz",
+        "river-art-C-snapshot.json.gz"
+      ],
+      "status": "real before/after verified",
+      "changes": "Quantized relative height/radius/angle visual signatures per positional motif, distinguish intended fixed geometry from visible uniformity. Measured 1\u21929 and 1\u21924 signatures, same 9 and 8 positional motifs."
     }
   ]
 }
