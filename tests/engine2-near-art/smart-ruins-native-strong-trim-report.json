@@ -1,0 +1,559 @@
+{
+  "profile": "strong",
+  "enabled": {
+    "wallMs": 76702,
+    "info": {
+      "status": {
+        "enabled": true,
+        "prepareMs": 3330.5,
+        "assets": 14,
+        "worker": {
+          "applied": true,
+          "preparedMs": 11.800000000046566,
+          "workerMs": 495.9000000001397,
+          "applyMs": 1.5999999998603016,
+          "totalMs": 566.8000000000466
+        },
+        "horizon": {
+          "applied": true,
+          "size": [
+            1024,
+            512
+          ],
+          "seamMax": 0,
+          "extraTexture": 0,
+          "extraDraws": 0
+        },
+        "worldArt": {
+          "profile": "B",
+          "counts": {
+            "rock": 48,
+            "forest": 511,
+            "meadow": 358,
+            "river": 138,
+            "mountain": 78,
+            "camp": 14,
+            "architecture": 88,
+            "road": 1144
+          },
+          "width": 384,
+          "temporaryBytes": 5308416,
+          "ms": 140.0999999998603
+        },
+        "precinct": {
+          "profile": "B",
+          "anchors": [
+            {
+              "x": 750,
+              "y": 1730,
+              "r": 104,
+              "inner": 36,
+              "k": "scarab"
+            },
+            {
+              "x": 557.8224650977588,
+              "y": 1827.4645879417076,
+              "r": 96,
+              "inner": 12,
+              "k": "monument"
+            },
+            {
+              "x": 2250,
+              "y": 1270,
+              "r": 104,
+              "inner": 36,
+              "k": "scarab"
+            },
+            {
+              "x": 2442.177534902241,
+              "y": 1172.5354120582924,
+              "r": 96,
+              "inner": 12,
+              "k": "monument"
+            },
+            {
+              "x": 1490,
+              "y": 770,
+              "r": 91,
+              "inner": 32,
+              "k": "energygolem"
+            },
+            {
+              "x": 1510,
+              "y": 2230,
+              "r": 91,
+              "inner": 32,
+              "k": "energygolem"
+            },
+            {
+              "x": 1200,
+              "y": 540,
+              "r": 91,
+              "inner": 32,
+              "k": "cyberwolf"
+            },
+            {
+              "x": 1800,
+              "y": 2460,
+              "r": 91,
+              "inner": 32,
+              "k": "cyberwolf"
+            },
+            {
+              "x": 600,
+              "y": 1260,
+              "r": 91,
+              "inner": 32,
+              "k": "cyberwolf"
+            },
+            {
+              "x": 2400,
+              "y": 1740,
+              "r": 91,
+              "inner": 32,
+              "k": "cyberwolf"
+            },
+            {
+              "x": 1115,
+              "y": 1515,
+              "r": 104,
+              "inner": 36,
+              "k": "scarab"
+            },
+            {
+              "x": 1885,
+              "y": 1485,
+              "r": 104,
+              "inner": 36,
+              "k": "scarab"
+            }
+          ],
+          "painted": 22126,
+          "temporaryBytes": 2949120,
+          "ms": 92.39999999990687
+        },
+        "naturalRiverbank": {
+          "patches": 76,
+          "stones": 1473,
+          "ms": 24.0999999998603,
+          "source": "existing stone atlas, baked stationary substrate",
+          "extraRuntimeTextures": 0
+        },
+        "meadowPatches": 240,
+        "shorePoints": 377,
+        "meadowDecorations": 578,
+        "meadowFlowers": 30
+      },
+      "pools": {
+        "count": 72,
+        "triangles": 6912,
+        "enabled": false,
+        "alpha": 0
+      },
+      "embeddedExteriorPeaks": 24,
+      "active": true,
+      "batches": [
+        {
+          "key": "maple",
+          "items": 71,
+          "visible": 1,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1354,
+          "alphaTest": true
+        },
+        {
+          "key": "maple-rich",
+          "items": 54,
+          "visible": 2,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1410,
+          "alphaTest": true
+        },
+        {
+          "key": "pine",
+          "items": 161,
+          "visible": 5,
+          "ghost": false,
+          "level": 0,
+          "triangles": 990,
+          "alphaTest": true
+        },
+        {
+          "key": "sakura-rich",
+          "items": 48,
+          "visible": 11,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1496,
+          "alphaTest": true
+        },
+        {
+          "key": "sakura",
+          "items": 64,
+          "visible": 14,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1272,
+          "alphaTest": true
+        },
+        {
+          "key": "limestone",
+          "items": 118,
+          "visible": 22,
+          "ghost": false,
+          "level": 3,
+          "triangles": 104,
+          "alphaTest": false
+        },
+        {
+          "key": "flower",
+          "items": 196,
+          "visible": 11,
+          "ghost": false,
+          "level": 2,
+          "triangles": 14,
+          "alphaTest": true
+        },
+        {
+          "key": "basalt",
+          "items": 142,
+          "visible": 0,
+          "ghost": false,
+          "level": 3,
+          "triangles": 104,
+          "alphaTest": false
+        },
+        {
+          "key": "bamboo",
+          "items": 120,
+          "visible": 8,
+          "ghost": false,
+          "level": 0,
+          "triangles": 1920,
+          "alphaTest": true
+        },
+        {
+          "key": "grass",
+          "items": 896,
+          "visible": 49,
+          "ghost": false,
+          "level": 1,
+          "triangles": 12,
+          "alphaTest": true
+        },
+        {
+          "key": "sakura-landmark",
+          "items": 1,
+          "visible": 1,
+          "ghost": false,
+          "level": 2,
+          "triangles": 1986,
+          "alphaTest": true
+        },
+        {
+          "key": "cedar",
+          "items": 60,
+          "visible": 9,
+          "ghost": false,
+          "level": 1,
+          "triangles": 46,
+          "alphaTest": true
+        },
+        {
+          "key": "vermilion",
+          "items": 68,
+          "visible": 0,
+          "ghost": false,
+          "level": 2,
+          "triangles": 30,
+          "alphaTest": true
+        },
+        {
+          "key": "bush",
+          "items": 12,
+          "visible": 0,
+          "ghost": false,
+          "level": 2,
+          "triangles": 30,
+          "alphaTest": true
+        },
+        {
+          "key": "crag",
+          "items": 20,
+          "visible": 0,
+          "ghost": false,
+          "level": 3,
+          "triangles": 104,
+          "alphaTest": false
+        },
+        {
+          "key": "peak",
+          "items": 2,
+          "visible": 0,
+          "ghost": false,
+          "level": 0,
+          "triangles": 416,
+          "alphaTest": false
+        }
+      ],
+      "total": 2235
+    }
+  },
+  "geometry": [
+    {
+      "name": "classic / ruin",
+      "verts": 4572,
+      "tri": 1572,
+      "count": 0
+    },
+    {
+      "name": "classic / ruin-smart",
+      "verts": 3930,
+      "tri": 1310,
+      "count": 0
+    }
+  ],
+  "frames": [
+    {
+      "label": "ruin-overhead",
+      "time": 150,
+      "mode": 1,
+      "counts": [
+        70,
+        170064,
+        134
+      ],
+      "countsTail": [
+        [
+          70,
+          170064,
+          134
+        ],
+        [
+          70,
+          170064,
+          134
+        ],
+        [
+          70,
+          170064,
+          134
+        ],
+        [
+          70,
+          170064,
+          134
+        ],
+        [
+          70,
+          170064,
+          134
+        ]
+      ],
+      "cpuRenderMs": 5.399999999906868,
+      "intervalMs": 203.39999999990687,
+      "gpuTimerSupported": false,
+      "heap": 532596462,
+      "rigs": 10,
+      "eye": [
+        -340.86353267057325,
+        3386.13811429112,
+        4855.363369724331
+      ],
+      "target": [
+        1229.999937764569,
+        0.00018175213426729897,
+        815.9999258728608
+      ],
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.74,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.82,
+          "direction": [
+            0.45,
+            -0.9,
+            0.35
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ruin-night",
+      "time": 390,
+      "mode": 1,
+      "counts": [
+        90,
+        257492,
+        134
+      ],
+      "countsTail": [
+        [
+          90,
+          257492,
+          134
+        ],
+        [
+          90,
+          257492,
+          134
+        ],
+        [
+          90,
+          257492,
+          134
+        ],
+        [
+          90,
+          257492,
+          134
+        ],
+        [
+          90,
+          257492,
+          134
+        ]
+      ],
+      "cpuRenderMs": 6.099999999860302,
+      "intervalMs": 238.69999999995343,
+      "gpuTimerSupported": false,
+      "heap": 530413848,
+      "rigs": 10,
+      "eye": [
+        -340.86353267057325,
+        3386.13811429112,
+        4855.363369724331
+      ],
+      "target": [
+        1229.999937764569,
+        0.00018175213426729897,
+        815.9999258728608
+      ],
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.54,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.66,
+          "direction": [
+            0.9114693286561006,
+            -0.24192189559966776,
+            -0.332712277123434
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ruin-third",
+      "time": 150,
+      "mode": 0,
+      "counts": [
+        170,
+        966993,
+        142
+      ],
+      "countsTail": [
+        [
+          170,
+          966993,
+          142
+        ],
+        [
+          170,
+          966993,
+          142
+        ],
+        [
+          170,
+          966993,
+          142
+        ],
+        [
+          170,
+          966993,
+          142
+        ],
+        [
+          170,
+          966993,
+          142
+        ]
+      ],
+      "cpuRenderMs": 8.900000000139698,
+      "intervalMs": 343.89999999990687,
+      "gpuTimerSupported": false,
+      "heap": 539213414,
+      "rigs": 10,
+      "eye": [
+        1062.1725550465846,
+        83.11528819901797,
+        1042.8786298320097
+      ],
+      "target": [
+        1193.432986514186,
+        56.143584294628255,
+        866.874954392682
+      ],
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.74,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.82,
+          "direction": [
+            0.45,
+            -0.9,
+            0.35
+          ]
+        }
+      ]
+    }
+  ],
+  "full": {
+    "time": 476.8166666665617,
+    "over": true,
+    "settled": true,
+    "score": [
+      19,
+      24
+    ],
+    "bases": [
+      0,
+      1900
+    ],
+    "rigs": 10,
+    "passable": 3
+  },
+  "errors": [],
+  "trim": {
+    "name": "classic / ruin-smart",
+    "atlas": "Nature fortress trim",
+    "uv": 7860,
+    "textureCount": 134,
+    "triangles": 1310
+  }
+}

@@ -303,6 +303,24 @@
       "sha256": "f05854f073bd4f07e18584c1a8039bc719e60444db173ca2ba9513f9a63df9ca",
       "status": "Native verified; B provisional stationary substrate and 7 safe group moves, full 5x5, no release.",
       "upgrade": "Preserve old source, original shore positions, matching geometry and shader B; source-specific tests."
+    },
+    {
+      "id": "lc-smart-ruins",
+      "version": "1.0.0-lab",
+      "contract": 1,
+      "source": "smart_ruins.py",
+      "sha256": "459179eea5b3ae39f32cd81ebc0409dfca7b5d393a1b9a74de488f93b5b5a9b2",
+      "status": "Three generated damage levels actual native renders; strong under original triangle budget.",
+      "upgrade": "Preserve 1.0 geometry and all original strategic footprints; no generalization before art acceptance."
+    },
+    {
+      "id": "lc-smart-ruins",
+      "version": "1.1.0-lab",
+      "contract": 1,
+      "source": "smart_ruins_trim.py",
+      "sha256": "fae2cf2190733302f6d58028c25759fc02356678a964c1924e315d51790fa61c",
+      "status": "Strong shared neutral atlas native A/B, full match pass, provisional art review; runtime test attachment only.",
+      "upgrade": "Preserve 1.0 geometry and all original strategic footprints; no generalization before art acceptance."
     }
   ]
 }

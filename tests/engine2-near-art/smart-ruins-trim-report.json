@@ -1,0 +1,116 @@
+[
+  {
+    "role": "light",
+    "vertices": 6534,
+    "triangles": 3171,
+    "retainedSourceTriangles": 3031,
+    "roofRetained": 419,
+    "roofRemoved": 59,
+    "debrisComponents": 5,
+    "fractureCaps": 31,
+    "wallPanels": 32,
+    "fitScale": [
+      0.7834876179695129,
+      0.525158166885376,
+      0.7834876179695129
+    ],
+    "bounds": [
+      [
+        -2.0112900733947754,
+        0.0,
+        -1.9355000257492065
+      ],
+      [
+        2.0112900733947754,
+        2.396467447280884,
+        1.9355000257492065
+      ]
+    ],
+    "originalRuinTriangles": 1572,
+    "uvVertices": 9513,
+    "atlasSlots": {
+      "stone": 174,
+      "wood": 1366,
+      "trim": 672,
+      "roof": 944,
+      "plaster": 15
+    },
+    "samePositionsPerTriangle": true
+  },
+  {
+    "role": "medium",
+    "vertices": 4085,
+    "triangles": 2105,
+    "retainedSourceTriangles": 1927,
+    "roofRetained": 343,
+    "roofRemoved": 135,
+    "debrisComponents": 10,
+    "fractureCaps": 44,
+    "wallPanels": 32,
+    "fitScale": [
+      0.7834876179695129,
+      0.547870397567749,
+      0.7834876179695129
+    ],
+    "bounds": [
+      [
+        -2.081775665283203,
+        0.0,
+        -1.9355000257492065
+      ],
+      [
+        2.081775665283203,
+        2.396467685699463,
+        1.9355000257492065
+      ]
+    ],
+    "originalRuinTriangles": 1572,
+    "uvVertices": 6315,
+    "atlasSlots": {
+      "stone": 187,
+      "wood": 880,
+      "trim": 272,
+      "roof": 739,
+      "plaster": 27
+    },
+    "samePositionsPerTriangle": true
+  },
+  {
+    "role": "strong",
+    "vertices": 2593,
+    "triangles": 1310,
+    "retainedSourceTriangles": 1174,
+    "roofRetained": 174,
+    "roofRemoved": 304,
+    "debrisComponents": 14,
+    "fractureCaps": 40,
+    "wallPanels": 20,
+    "fitScale": [
+      0.7873955965042114,
+      0.5642975568771362,
+      0.7873955965042114
+    ],
+    "bounds": [
+      [
+        -2.080467939376831,
+        0.0,
+        -1.9355000257492065
+      ],
+      [
+        2.080467939376831,
+        2.396467447280884,
+        1.9355000257492065
+      ]
+    ],
+    "originalRuinTriangles": 1572,
+    "uvVertices": 3930,
+    "atlasSlots": {
+      "stone": 173,
+      "wood": 491,
+      "trim": 152,
+      "roof": 478,
+      "plaster": 16
+    },
+    "samePositionsPerTriangle": true
+  }
+]

@@ -1,0 +1,698 @@
+{
+  "selection": "strong + neutral trim provisional lab; real coherent reconstruction, roof still too clean and protruding rafters; moss/base story and art signoff pending",
+  "layoutExactExceptOneAssetKey": true,
+  "worldAndBankExact": true,
+  "geometryByProfile": {
+    "off": [
+      {
+        "name": "classic / ruin",
+        "verts": 4572,
+        "tri": 1572,
+        "count": 0
+      }
+    ],
+    "light": [
+      {
+        "name": "classic / ruin",
+        "verts": 4572,
+        "tri": 1572,
+        "count": 0
+      },
+      {
+        "name": "classic / ruin-smart",
+        "verts": 6534,
+        "tri": 3171,
+        "count": 0
+      }
+    ],
+    "medium": [
+      {
+        "name": "classic / ruin",
+        "verts": 4572,
+        "tri": 1572,
+        "count": 0
+      },
+      {
+        "name": "classic / ruin-smart",
+        "verts": 4085,
+        "tri": 2105,
+        "count": 0
+      }
+    ],
+    "strong": [
+      {
+        "name": "classic / ruin",
+        "verts": 4572,
+        "tri": 1572,
+        "count": 0
+      },
+      {
+        "name": "classic / ruin-smart",
+        "verts": 2593,
+        "tri": 1310,
+        "count": 0
+      }
+    ],
+    "strong-trim": [
+      {
+        "name": "classic / ruin",
+        "verts": 4572,
+        "tri": 1572,
+        "count": 0
+      },
+      {
+        "name": "classic / ruin-smart",
+        "verts": 3930,
+        "tri": 1310,
+        "count": 0
+      }
+    ]
+  },
+  "frames": {
+    "off": [
+      {
+        "label": "ruin-overhead",
+        "counts": [
+          69,
+          171898,
+          134
+        ],
+        "countsTail": [
+          [
+            69,
+            171898,
+            134
+          ],
+          [
+            69,
+            171898,
+            134
+          ],
+          [
+            69,
+            171898,
+            134
+          ],
+          [
+            69,
+            171898,
+            134
+          ],
+          [
+            69,
+            171898,
+            134
+          ]
+        ],
+        "cpuRenderMs": 4.899999999906868,
+        "intervalMs": 169.19999999995343,
+        "gpuTimerSupported": false,
+        "heap": 536008495
+      },
+      {
+        "label": "ruin-night",
+        "counts": [
+          89,
+          259326,
+          134
+        ],
+        "countsTail": [
+          [
+            89,
+            259326,
+            134
+          ],
+          [
+            89,
+            259326,
+            134
+          ],
+          [
+            89,
+            259326,
+            134
+          ],
+          [
+            89,
+            259326,
+            134
+          ],
+          [
+            89,
+            259326,
+            134
+          ]
+        ],
+        "cpuRenderMs": 5.400000000139698,
+        "intervalMs": 173.5999999998603,
+        "gpuTimerSupported": false,
+        "heap": 549180253
+      },
+      {
+        "label": "ruin-third",
+        "counts": [
+          169,
+          968827,
+          142
+        ],
+        "countsTail": [
+          [
+            169,
+            968827,
+            142
+          ],
+          [
+            169,
+            968827,
+            142
+          ],
+          [
+            169,
+            968827,
+            142
+          ],
+          [
+            169,
+            968827,
+            142
+          ],
+          [
+            169,
+            968827,
+            142
+          ]
+        ],
+        "cpuRenderMs": 8.599999999860302,
+        "intervalMs": 320.39999999990687,
+        "gpuTimerSupported": false,
+        "heap": 556549463
+      }
+    ],
+    "light": [
+      {
+        "label": "ruin-overhead",
+        "counts": [
+          70,
+          171925,
+          134
+        ],
+        "countsTail": [
+          [
+            70,
+            171925,
+            134
+          ],
+          [
+            70,
+            171925,
+            134
+          ],
+          [
+            70,
+            171925,
+            134
+          ],
+          [
+            70,
+            171925,
+            134
+          ],
+          [
+            70,
+            171925,
+            134
+          ]
+        ],
+        "cpuRenderMs": 5.300000000046566,
+        "intervalMs": 173,
+        "gpuTimerSupported": false,
+        "heap": 535362859
+      },
+      {
+        "label": "ruin-night",
+        "counts": [
+          90,
+          259353,
+          134
+        ],
+        "countsTail": [
+          [
+            90,
+            259353,
+            134
+          ],
+          [
+            90,
+            259353,
+            134
+          ],
+          [
+            90,
+            259353,
+            134
+          ],
+          [
+            90,
+            259353,
+            134
+          ],
+          [
+            90,
+            259353,
+            134
+          ]
+        ],
+        "cpuRenderMs": 5.699999999953434,
+        "intervalMs": 176.5999999998603,
+        "gpuTimerSupported": false,
+        "heap": 532392779
+      },
+      {
+        "label": "ruin-third",
+        "counts": [
+          170,
+          968854,
+          142
+        ],
+        "countsTail": [
+          [
+            171,
+            969330,
+            142
+          ],
+          [
+            170,
+            968854,
+            142
+          ],
+          [
+            171,
+            969330,
+            142
+          ],
+          [
+            171,
+            969330,
+            142
+          ],
+          [
+            170,
+            968854,
+            142
+          ]
+        ],
+        "cpuRenderMs": 9.699999999953434,
+        "intervalMs": 388.79999999981374,
+        "gpuTimerSupported": false,
+        "heap": 543790234
+      }
+    ],
+    "medium": [
+      {
+        "label": "ruin-overhead",
+        "counts": [
+          70,
+          170859,
+          134
+        ],
+        "countsTail": [
+          [
+            70,
+            170859,
+            134
+          ],
+          [
+            70,
+            170859,
+            134
+          ],
+          [
+            70,
+            170859,
+            134
+          ],
+          [
+            70,
+            170859,
+            134
+          ],
+          [
+            70,
+            170859,
+            134
+          ]
+        ],
+        "cpuRenderMs": 5.199999999953434,
+        "intervalMs": 173.60000000009313,
+        "gpuTimerSupported": false,
+        "heap": 531856333
+      },
+      {
+        "label": "ruin-night",
+        "counts": [
+          90,
+          258287,
+          134
+        ],
+        "countsTail": [
+          [
+            90,
+            258287,
+            134
+          ],
+          [
+            90,
+            258287,
+            134
+          ],
+          [
+            90,
+            258287,
+            134
+          ],
+          [
+            90,
+            258287,
+            134
+          ],
+          [
+            90,
+            258287,
+            134
+          ]
+        ],
+        "cpuRenderMs": 5.600000000093132,
+        "intervalMs": 176.89999999990687,
+        "gpuTimerSupported": false,
+        "heap": 536833425
+      },
+      {
+        "label": "ruin-third",
+        "counts": [
+          171,
+          968264,
+          142
+        ],
+        "countsTail": [
+          [
+            171,
+            968264,
+            142
+          ],
+          [
+            171,
+            968264,
+            142
+          ],
+          [
+            171,
+            968264,
+            142
+          ],
+          [
+            170,
+            967788,
+            142
+          ],
+          [
+            171,
+            968264,
+            142
+          ]
+        ],
+        "cpuRenderMs": 8.5,
+        "intervalMs": 334.80000000004657,
+        "gpuTimerSupported": false,
+        "heap": 526599819
+      }
+    ],
+    "strong": [
+      {
+        "label": "ruin-overhead",
+        "counts": [
+          70,
+          170064,
+          134
+        ],
+        "countsTail": [
+          [
+            70,
+            170064,
+            134
+          ],
+          [
+            70,
+            170064,
+            134
+          ],
+          [
+            70,
+            170064,
+            134
+          ],
+          [
+            70,
+            170064,
+            134
+          ],
+          [
+            70,
+            170064,
+            134
+          ]
+        ],
+        "cpuRenderMs": 4.600000000093132,
+        "intervalMs": 159.9000000001397,
+        "gpuTimerSupported": false,
+        "heap": 548492262
+      },
+      {
+        "label": "ruin-night",
+        "counts": [
+          90,
+          257492,
+          134
+        ],
+        "countsTail": [
+          [
+            90,
+            257492,
+            134
+          ],
+          [
+            90,
+            257492,
+            134
+          ],
+          [
+            90,
+            257492,
+            134
+          ],
+          [
+            90,
+            257492,
+            134
+          ],
+          [
+            90,
+            257492,
+            134
+          ]
+        ],
+        "cpuRenderMs": 5.7000000001862645,
+        "intervalMs": 178.19999999995343,
+        "gpuTimerSupported": false,
+        "heap": 560657914
+      },
+      {
+        "label": "ruin-third",
+        "counts": [
+          170,
+          966993,
+          142
+        ],
+        "countsTail": [
+          [
+            170,
+            966993,
+            142
+          ],
+          [
+            171,
+            967469,
+            142
+          ],
+          [
+            171,
+            967469,
+            142
+          ],
+          [
+            170,
+            966993,
+            142
+          ],
+          [
+            170,
+            966993,
+            142
+          ]
+        ],
+        "cpuRenderMs": 9.5,
+        "intervalMs": 336.60000000009313,
+        "gpuTimerSupported": false,
+        "heap": 542797749
+      }
+    ],
+    "strong-trim": [
+      {
+        "label": "ruin-overhead",
+        "counts": [
+          70,
+          170064,
+          134
+        ],
+        "countsTail": [
+          [
+            70,
+            170064,
+            134
+          ],
+          [
+            70,
+            170064,
+            134
+          ],
+          [
+            70,
+            170064,
+            134
+          ],
+          [
+            70,
+            170064,
+            134
+          ],
+          [
+            70,
+            170064,
+            134
+          ]
+        ],
+        "cpuRenderMs": 5.399999999906868,
+        "intervalMs": 203.39999999990687,
+        "gpuTimerSupported": false,
+        "heap": 532596462
+      },
+      {
+        "label": "ruin-night",
+        "counts": [
+          90,
+          257492,
+          134
+        ],
+        "countsTail": [
+          [
+            90,
+            257492,
+            134
+          ],
+          [
+            90,
+            257492,
+            134
+          ],
+          [
+            90,
+            257492,
+            134
+          ],
+          [
+            90,
+            257492,
+            134
+          ],
+          [
+            90,
+            257492,
+            134
+          ]
+        ],
+        "cpuRenderMs": 6.099999999860302,
+        "intervalMs": 238.69999999995343,
+        "gpuTimerSupported": false,
+        "heap": 530413848
+      },
+      {
+        "label": "ruin-third",
+        "counts": [
+          170,
+          966993,
+          142
+        ],
+        "countsTail": [
+          [
+            170,
+            966993,
+            142
+          ],
+          [
+            170,
+            966993,
+            142
+          ],
+          [
+            170,
+            966993,
+            142
+          ],
+          [
+            170,
+            966993,
+            142
+          ],
+          [
+            170,
+            966993,
+            142
+          ]
+        ],
+        "cpuRenderMs": 8.900000000139698,
+        "intervalMs": 343.89999999990687,
+        "gpuTimerSupported": false,
+        "heap": 539213414
+      }
+    ]
+  },
+  "full": {
+    "time": 476.8166666665617,
+    "over": true,
+    "settled": true,
+    "score": [
+      19,
+      24
+    ],
+    "bases": [
+      0,
+      1900
+    ],
+    "rigs": 10,
+    "passable": 3
+  },
+  "trim": {
+    "name": "classic / ruin-smart",
+    "atlas": "Nature fortress trim",
+    "uv": 7860,
+    "textureCount": 134,
+    "triangles": 1310
+  },
+  "errors": [],
+  "startWallMs": {
+    "off": 69594,
+    "light": 58314,
+    "medium": 57251,
+    "strong": 57503,
+    "strong-trim": 76702
+  }
+}
