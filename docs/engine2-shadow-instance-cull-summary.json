@@ -1,0 +1,505 @@
+{
+  "boot": {
+    "release": "181.0",
+    "quality": "Ultra",
+    "api": "babylon",
+    "rigs": 10
+  },
+  "setup": {
+    "name": "sun_shadowMap",
+    "renderList": 634,
+    "generator": "MZ",
+    "size": {
+      "width": 1024,
+      "height": 1024
+    },
+    "cameraMask": 268435455,
+    "shadowMode": true
+  },
+  "errors": [],
+  "results": [
+    {
+      "time": 150,
+      "view": "third yaw 0",
+      "mode": 0,
+      "active": [
+        1247560,
+        1174468,
+        1247560
+      ],
+      "shadow": [
+        476671,
+        403579,
+        476671
+      ],
+      "main": [
+        770901,
+        770901,
+        770901
+      ],
+      "draws": [
+        251,
+        251,
+        251
+      ],
+      "meanAbs": [
+        0.2032,
+        0.2535,
+        0.0704
+      ],
+      "diff8pct": [
+        0.5633258565360592,
+        0.6966100825064077,
+        0.23577572023293797
+      ],
+      "cull": {
+        "calls": 12,
+        "proxies": 4,
+        "skips": 0,
+        "source": 155,
+        "kept": 117,
+        "removedTriangles": 73092,
+        "batches": [
+          {
+            "name": "classic / maple",
+            "n": 11,
+            "kept": 5,
+            "tris": 1970
+          },
+          {
+            "name": "classic / pine",
+            "n": 29,
+            "kept": 25,
+            "tris": 1758
+          },
+          {
+            "name": "classic / sakura",
+            "n": 52,
+            "kept": 32,
+            "tris": 1988
+          },
+          {
+            "name": "classic / bamboo",
+            "n": 63,
+            "kept": 55,
+            "tris": 1810
+          }
+        ]
+      }
+    },
+    {
+      "time": 390,
+      "view": "third yaw 0",
+      "mode": 0,
+      "active": [
+        1142886,
+        1074718,
+        1142886
+      ],
+      "shadow": [
+        463613,
+        395445,
+        463613
+      ],
+      "main": [
+        679285,
+        679285,
+        679285
+      ],
+      "draws": [
+        189,
+        188,
+        189
+      ],
+      "meanAbs": [
+        4.3961,
+        4.3961,
+        0.0
+      ],
+      "diff8pct": [
+        15.969805009554802,
+        15.969805009554802,
+        0.0
+      ],
+      "cull": {
+        "calls": 35,
+        "proxies": 4,
+        "skips": 0,
+        "source": 167,
+        "kept": 130,
+        "removedTriangles": 68168,
+        "batches": [
+          {
+            "name": "classic / maple",
+            "n": 81,
+            "kept": 71,
+            "tris": 1970
+          },
+          {
+            "name": "classic / pine",
+            "n": 63,
+            "kept": 45,
+            "tris": 1758
+          },
+          {
+            "name": "classic / sakura",
+            "n": 3,
+            "kept": 0,
+            "tris": 1988
+          },
+          {
+            "name": "classic / bamboo",
+            "n": 20,
+            "kept": 14,
+            "tris": 1810
+          }
+        ]
+      }
+    },
+    {
+      "time": 390,
+      "view": "third yaw 1",
+      "mode": 0,
+      "active": [
+        1252623,
+        1184455,
+        1252623
+      ],
+      "shadow": [
+        501285,
+        433117,
+        501285
+      ],
+      "main": [
+        751350,
+        751350,
+        751350
+      ],
+      "draws": [
+        279,
+        278,
+        279
+      ],
+      "meanAbs": [
+        0.0063,
+        0.0076,
+        0.0116
+      ],
+      "diff8pct": [
+        0.01750959253970602,
+        0.020679432568445903,
+        0.03350973744667876
+      ],
+      "cull": {
+        "calls": 57,
+        "proxies": 4,
+        "skips": 0,
+        "source": 167,
+        "kept": 130,
+        "removedTriangles": 68168,
+        "batches": [
+          {
+            "name": "classic / maple",
+            "n": 81,
+            "kept": 71,
+            "tris": 1970
+          },
+          {
+            "name": "classic / pine",
+            "n": 63,
+            "kept": 45,
+            "tris": 1758
+          },
+          {
+            "name": "classic / sakura",
+            "n": 3,
+            "kept": 0,
+            "tris": 1988
+          },
+          {
+            "name": "classic / bamboo",
+            "n": 20,
+            "kept": 14,
+            "tris": 1810
+          }
+        ]
+      }
+    },
+    {
+      "time": 390,
+      "view": "third yaw 2",
+      "mode": 0,
+      "active": [
+        1195282,
+        1127114,
+        1195282
+      ],
+      "shadow": [
+        433486,
+        365318,
+        433486
+      ],
+      "main": [
+        761808,
+        761808,
+        761808
+      ],
+      "draws": [
+        286,
+        285,
+        286
+      ],
+      "meanAbs": [
+        0.0007,
+        0.0006,
+        0.0009
+      ],
+      "diff8pct": [
+        0.001207558106186622,
+        0.0010566133429132942,
+        0.0007547238163666388
+      ],
+      "cull": {
+        "calls": 80,
+        "proxies": 4,
+        "skips": 0,
+        "source": 167,
+        "kept": 130,
+        "removedTriangles": 68168,
+        "batches": [
+          {
+            "name": "classic / maple",
+            "n": 81,
+            "kept": 71,
+            "tris": 1970
+          },
+          {
+            "name": "classic / pine",
+            "n": 63,
+            "kept": 45,
+            "tris": 1758
+          },
+          {
+            "name": "classic / sakura",
+            "n": 3,
+            "kept": 0,
+            "tris": 1988
+          },
+          {
+            "name": "classic / bamboo",
+            "n": 20,
+            "kept": 14,
+            "tris": 1810
+          }
+        ]
+      }
+    },
+    {
+      "time": 390,
+      "view": "third yaw 3",
+      "mode": 0,
+      "active": [
+        1238109,
+        1169941,
+        1238109
+      ],
+      "shadow": [
+        506450,
+        438282,
+        506450
+      ],
+      "main": [
+        731671,
+        731671,
+        731671
+      ],
+      "draws": [
+        224,
+        223,
+        224
+      ],
+      "meanAbs": [
+        0.0008,
+        0.0006,
+        0.0007
+      ],
+      "diff8pct": [
+        0.004679287661473161,
+        0.003169840028739883,
+        0.0034717295552865383
+      ],
+      "cull": {
+        "calls": 103,
+        "proxies": 4,
+        "skips": 0,
+        "source": 167,
+        "kept": 130,
+        "removedTriangles": 68168,
+        "batches": [
+          {
+            "name": "classic / maple",
+            "n": 81,
+            "kept": 71,
+            "tris": 1970
+          },
+          {
+            "name": "classic / pine",
+            "n": 63,
+            "kept": 45,
+            "tris": 1758
+          },
+          {
+            "name": "classic / sakura",
+            "n": 3,
+            "kept": 0,
+            "tris": 1988
+          },
+          {
+            "name": "classic / bamboo",
+            "n": 20,
+            "kept": 14,
+            "tris": 1810
+          }
+        ]
+      }
+    },
+    {
+      "time": 459,
+      "view": "third yaw 0",
+      "mode": 1,
+      "active": [
+        383618,
+        383618,
+        383618
+      ],
+      "shadow": [
+        123076,
+        123076,
+        123076
+      ],
+      "main": [
+        260552,
+        260552,
+        260552
+      ],
+      "draws": [
+        116,
+        116,
+        116
+      ],
+      "meanAbs": [
+        0.0289,
+        0.099,
+        0.0896
+      ],
+      "diff8pct": [
+        0.11275573816517584,
+        0.33690871162606756,
+        0.3317765896747744
+      ],
+      "cull": {
+        "calls": 112,
+        "proxies": 4,
+        "skips": 0,
+        "source": 167,
+        "kept": 130,
+        "removedTriangles": 68168,
+        "batches": [
+          {
+            "name": "classic / maple",
+            "n": 81,
+            "kept": 71,
+            "tris": 1970
+          },
+          {
+            "name": "classic / pine",
+            "n": 63,
+            "kept": 45,
+            "tris": 1758
+          },
+          {
+            "name": "classic / sakura",
+            "n": 3,
+            "kept": 0,
+            "tris": 1988
+          },
+          {
+            "name": "classic / bamboo",
+            "n": 20,
+            "kept": 14,
+            "tris": 1810
+          }
+        ]
+      }
+    },
+    {
+      "time": 459,
+      "view": "player",
+      "mode": 1,
+      "active": [
+        383618,
+        383618,
+        383618
+      ],
+      "shadow": [
+        123076,
+        123076,
+        123076
+      ],
+      "main": [
+        260552,
+        260552,
+        260552
+      ],
+      "draws": [
+        116,
+        116,
+        116
+      ],
+      "meanAbs": [
+        0.0522,
+        0.028,
+        0.0572
+      ],
+      "diff8pct": [
+        0.20256787231280587,
+        0.11154818005898921,
+        0.21328495050521212
+      ],
+      "cull": {
+        "calls": 112,
+        "proxies": 4,
+        "skips": 0,
+        "source": 167,
+        "kept": 130,
+        "removedTriangles": 68168,
+        "batches": [
+          {
+            "name": "classic / maple",
+            "n": 81,
+            "kept": 71,
+            "tris": 1970
+          },
+          {
+            "name": "classic / pine",
+            "n": 63,
+            "kept": 45,
+            "tris": 1758
+          },
+          {
+            "name": "classic / sakura",
+            "n": 3,
+            "kept": 0,
+            "tris": 1988
+          },
+          {
+            "name": "classic / bamboo",
+            "n": 20,
+            "kept": 14,
+            "tris": 1810
+          }
+        ]
+      }
+    }
+  ]
+}
