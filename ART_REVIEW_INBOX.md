@@ -194,3 +194,14 @@ Owner accepted C monument normals, wants worked stone/moss/weathering, and selec
 - ART-RIVERBANK-1810-013-shore-third-night.jpg
 - ART-RIVERBANK-1810-013-report.md
 Additional earlier A preview already sent owner: ART-RIVERBANK-1810-013-preview-A.jpg. All final lower panels are B, upper prior 1.1 B shader. 76 stationary sand/silt pockets and 1473 atlas pebbles, gentle shallow alpha reveals substrate; 7 additional existing decorative moves safe, no new asset/pass or geometry. Actual bridge normals integrated all 3, width/geometry/nav unchanged. 5 exact matched camera/light draw/tri/texture counter sets; full native B836.4s26:28 settled10 rigs3 bridges, no errors. Software wall times only, no phone FPS claim. Provisional B visually improves edge material but core remains uniform, no self-score. v1.0 displaced bed due inherited canvas transform, rejected; v1.1 fix validated. User asks more actual screenshots; focus next one-house SMART RUINS (source audit complete; user concept boards not actual engine art), camps and ground; preserve trees and mountains. No release approval.
+
+
+## ART-SMART-RUINS-1810-014 — one actual existing ruin, three static levels (22:34 IL)
+[Exact isolated native source/evidence](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/1cd3e2c4cb6e27ffcdc8b992f552209957ace2d5). Six exact final Library files:
+- ART-SMART-RUINS-1810-014-neutral-models.jpg (Blender Workbench asset-only render of exact generated GLBs, not engine gameplay)
+- ART-SMART-RUINS-1810-014-shape-levels.jpg (magnified equal native screenshot crops)
+- ART-SMART-RUINS-1810-014-ruin-overhead.jpg
+- ART-SMART-RUINS-1810-014-ruin-night.jpg
+- ART-SMART-RUINS-1810-014-ruin-third.jpg
+- ART-SMART-RUINS-1810-014-report.md
+Additional early native preview ART-SMART-RUINS-1810-014-preview-shapes.jpg already sent owner. Actual existing House1 source, 141 welded components, 3 localized collapse masks, jagged roof and broken walls, reused static fragments, no match physics. Light3171/medium2105/strong1310 tri vs old ruin1572. Strong + shared existing neutral fortress trim 3930 verts vs old4572, same existing texture, one pilot batch +1 draw at fixed overhead/night. One actual ruin at1230,816 replaced, same radius/height/coordinates/rotation, all2234 others/strategic arrays/bank exact. Native strong+trim full match476.817s19:24, 10 rigs,3 bridges, settled, no observed errors, not device FPS or balance proof. Provisional shape improvement, still too clean and beams project outward; ask for focused review of actual three degrees, strongest material/overgrowth/ground contact direction. Do not generalize or publish before art acceptance and CI. Owner new priority central bridge water/stone/reeds/wood/lantern focal experiment while review runs, no tree/mountain redesign. Prior river B accepted as engineering prototype but owner explicitly rejected artistic completion; no production.
