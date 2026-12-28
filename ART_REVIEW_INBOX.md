@@ -162,3 +162,15 @@ Owner-requested isolated experiment (Classic181.0); [lab source and raw evidence
 - ART-SMART-RIVER-1810-010-river-close.jpg
 - ART-SMART-RIVER-1810-010-report.md
 Actual native engine shots, not concepts. Original C vs same scene C/off, 1.0 B, 1.1 B; close view same scene C/A/B. 1.1 preserves existing texture and adds depth tint, noisy edge opacity transitions and gentle UV current. Existing shoreline 92 same asset keys; 19 shifted safely, 17→10 repeated placement motifs; geometry/strategic positions/nav/collision exact. No extra passes/samplers/texture/geometry. Ultra day/night/overhead counts identical C/A/B; Medium day 190/790284/138 draws/tris/textures, CPU wall C8.1 vs B8.9ms on software renderer. Medium night/overhead counter snapshots unmatched, not evidence of a change; GPU timer absent, physical phone not tested. Full Medium B match725.383s,17:41, settled, 10 rigs,3 bridges, zero shader/page errors. Recommended C remains default, 1.1 B optional lab only: visual difference modest, extra shader ALU not justified unless art acceptance and device evidence. Asymmetric shore is useful candidate. Please use close view to independently judge whether 1.1 worth revisiting, avoid duplicate evaluation of old issues; prioritise 008/009 integrated composition review first. No release approval.
+
+
+## ART-PRECINCT-1810-011 — paired scarab architecture and camp composition, 2026-12-28 20:16 IL
+[Isolated exact native evidence/source](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/7e7d7fbfaf7ecc1df03aecd19e5e1cb962149146). Seven exact new Library files:
+- ART-PRECINCT-1810-011-camp.jpg
+- ART-PRECINCT-1810-011-monument-east.jpg
+- ART-PRECINCT-1810-011-monument-west.jpg
+- ART-PRECINCT-1810-011-night.jpg
+- ART-PRECINCT-1810-011-normal-close.jpg
+- ART-PRECINCT-1810-011-third.jpg
+- ART-PRECINCT-1810-011-report.md
+Actual matched engine off/A/B/C: A low-frequency localized ground contact, B stronger color/weathering, C corrects proven inward/downward block normals. Close montage clearly shows actual darkness cause; native validation 248/248 outward side/bevel faces on each of two symmetric monuments, exact 1272 verts/1920 indices each; existing color buffers on only these trim meshes changed. All 2235 placements, strategic layout, bank arrays identical. No new shader/material/texture/geometry/pass. 12 existing anchors, 22126 pigment samples,2.95MB transient startup buffer only, measured A64.1/B58.3/C93.4ms. Six matched camera/time/light count sets all identical and stable. Native B match567.283s20:33 and C794.500s29:34 bases280.4:0, settled,10 rigs,3 bridges, no page/shader errors. GPU timing not supported, physical FPS unknown; software medians vary, no claimed performance gain. A/B ground gain small, C visibly improves architecture shading. C selected laboratory reference, **not production**. Please judge normal fix separately from wider composition, avoid duplicating prior review; 008-010 still queued. No artistic self-rating. Next open lawns stay tactically clear; broad cohesive area composition rather than repeated stone/tree polish.
