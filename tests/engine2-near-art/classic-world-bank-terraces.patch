@@ -1,0 +1,25 @@
+--- a/arena/classic-world.mjs
++++ b/arena/classic-world.mjs
+@@ -1,3 +1,4 @@
++import {buildBankTerraces} from './river-bank-terraces.mjs?v=1';
+ import {lampPanelMatrix,appendVisibleLampMatrices,quarryPoolEntries} from './quarry-light-kit.mjs?v=1';
+ import {installSmartGround,smartGroundBackend} from './smart-ground-detail.mjs?v=1';
+ import {paintQuarryTerrace,quarryLandmarkPlan} from './quarry-landmark-kit.mjs?v=1';
+@@ -1243,6 +1244,17 @@
+       auditPalette={width:96,rgba:Array.from(ctx.getImageData(0,0,96,96).data)};
+     }
+     makeLand(w,layout);makeRidges(layout);makeRiver(w.index===0);makeBattlegroundBridges();
++    if(natureActive?.textures.rock&&w.index===0&&['B','C'].includes(p.get('bankTerraces'))){
++      const plan=buildBankTerraces(w,valley,valley.bridges[1],p.get('bankTerraces'));
++      if(plan.indices.length){
++        const normals=[];B.VertexData.ComputeNormals(plan.positions,plan.indices,normals,{useRightHandedSystem:true});
++        if(normals.reduce((s,x,i)=>s+(i%3===1?x:0),0)<0)for(let i=0;i<normals.length;i++)normals[i]*=-1;
++        const data=new B.VertexData();Object.assign(data,{positions:plan.positions,indices:plan.indices,uvs:plan.uvs,colors:plan.colors,normals});
++        const mat=surface('river geological terrace');mat.diffuseTexture=natureActive.textures.rock;mat.diffuseColor=rgb(.86,.88,.82);mat.specularColor=rgb(.018,.026,.025);
++        const mesh=geometry('focal river shelf',data,mat);mesh.useVertexColors=true;mesh.freezeWorldMatrix();mesh.metadata={patches:plan.patches};
++      }
++    }
++
+     if(w.index===0&&w.duelPocket)makeDuelShrine(w.duelPocket,layout);
+     populate(layout);
+     if(p.get('worldArtAudit')==='1'&&natureActive){

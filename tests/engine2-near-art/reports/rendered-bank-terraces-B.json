@@ -1,0 +1,281 @@
+{
+  "profile": "B",
+  "meshInfo": {
+    "old": [
+      {
+        "name": "garden sector 0:0",
+        "p": 3413262259,
+        "i": 2864481733,
+        "n": 3091244023
+      },
+      {
+        "name": "garden sector 32:0",
+        "p": 2040308537,
+        "i": 2864481733,
+        "n": 1141447247
+      },
+      {
+        "name": "garden sector 64:0",
+        "p": 3022748418,
+        "i": 2864481733,
+        "n": 1711509920
+      },
+      {
+        "name": "garden sector 96:0",
+        "p": 2465969827,
+        "i": 2864481733,
+        "n": 4093796038
+      },
+      {
+        "name": "garden sector 0:32",
+        "p": 2746300798,
+        "i": 2864481733,
+        "n": 471142140
+      },
+      {
+        "name": "garden sector 32:32",
+        "p": 4192932484,
+        "i": 2864481733,
+        "n": 1014548559
+      },
+      {
+        "name": "garden sector 64:32",
+        "p": 2820229285,
+        "i": 2864481733,
+        "n": 4137878777
+      },
+      {
+        "name": "garden sector 96:32",
+        "p": 4231630986,
+        "i": 2864481733,
+        "n": 4036484077
+      },
+      {
+        "name": "garden sector 0:64",
+        "p": 4281174930,
+        "i": 2864481733,
+        "n": 2842088943
+      },
+      {
+        "name": "garden sector 32:64",
+        "p": 1957373589,
+        "i": 2864481733,
+        "n": 867217831
+      },
+      {
+        "name": "garden sector 64:64",
+        "p": 1973758504,
+        "i": 2864481733,
+        "n": 1224328461
+      },
+      {
+        "name": "garden sector 96:64",
+        "p": 3244265858,
+        "i": 2864481733,
+        "n": 3188697506
+      },
+      {
+        "name": "garden sector 0:96",
+        "p": 1615184483,
+        "i": 2864481733,
+        "n": 4208089836
+      },
+      {
+        "name": "garden sector 32:96",
+        "p": 2431343026,
+        "i": 2864481733,
+        "n": 4223281058
+      },
+      {
+        "name": "garden sector 64:96",
+        "p": 984181497,
+        "i": 2864481733,
+        "n": 3289960891
+      },
+      {
+        "name": "garden sector 96:96",
+        "p": 724928038,
+        "i": 2864481733,
+        "n": 3844944826
+      },
+      {
+        "name": "river of lanterns",
+        "p": 2794792503,
+        "i": 2527167301,
+        "n": 1684968223
+      },
+      {
+        "name": "vermilion stone crossing",
+        "p": 2831042257,
+        "i": 2347637685,
+        "n": 1999411741
+      },
+      {
+        "name": "vermilion stone crossing",
+        "p": 3896323015,
+        "i": 2347637685,
+        "n": 3524814179
+      },
+      {
+        "name": "vermilion stone crossing",
+        "p": 4238681070,
+        "i": 2347637685,
+        "n": 1765609571
+      }
+    ],
+    "terrace": {
+      "tri": 1728,
+      "verts": 1064,
+      "min": -10.743471540612997,
+      "max": 0.5959986313788442,
+      "bad": 0,
+      "patches": [
+        {
+          "side": -1,
+          "off": -255,
+          "half": 103,
+          "tile": 1,
+          "triangles": 216
+        },
+        {
+          "side": -1,
+          "off": -148,
+          "half": 55,
+          "tile": 5,
+          "triangles": 216
+        },
+        {
+          "side": -1,
+          "off": 190,
+          "half": 95,
+          "tile": 2,
+          "triangles": 216
+        },
+        {
+          "side": -1,
+          "off": 309,
+          "half": 60,
+          "tile": 5,
+          "triangles": 216
+        },
+        {
+          "side": 1,
+          "off": -315,
+          "half": 70,
+          "tile": 5,
+          "triangles": 216
+        },
+        {
+          "side": 1,
+          "off": -189,
+          "half": 101,
+          "tile": 2,
+          "triangles": 216
+        },
+        {
+          "side": 1,
+          "off": 151,
+          "half": 56,
+          "tile": 1,
+          "triangles": 216
+        },
+        {
+          "side": 1,
+          "off": 262,
+          "half": 103,
+          "tile": 5,
+          "triangles": 216
+        }
+      ],
+      "ready": true,
+      "atlas": "Nature preview / rock"
+    }
+  },
+  "frames": [
+    {
+      "label": "bridge-day",
+      "time": 150,
+      "camera": 1,
+      "eye": [
+        -70.86353267057325,
+        3386.13811429112,
+        5539.363369724331
+      ],
+      "counts": [
+        147,
+        132778,
+        134
+      ],
+      "cpuRenderMs": 6,
+      "intervalMs": 148.80000000004657,
+      "heap": 549107583,
+      "gpuTimerSupported": false,
+      "rigs": 10,
+      "lights": 3
+    },
+    {
+      "label": "bridge-night",
+      "time": 390,
+      "camera": 1,
+      "eye": [
+        -70.86353267057325,
+        3386.13811429112,
+        5539.363369724331
+      ],
+      "counts": [
+        188,
+        145691,
+        134
+      ],
+      "cpuRenderMs": 8.099999999976717,
+      "intervalMs": 164.40000000002328,
+      "heap": 541250307,
+      "gpuTimerSupported": false,
+      "rigs": 10,
+      "lights": 3
+    },
+    {
+      "label": "shore-third-day",
+      "time": 150,
+      "camera": 0,
+      "eye": [
+        1608.143067865978,
+        81.9820641708374,
+        1218.010024120446
+      ],
+      "counts": [
+        242,
+        1047311,
+        136
+      ],
+      "cpuRenderMs": 12.699999999953434,
+      "intervalMs": 468.70000000006985,
+      "heap": 569766295,
+      "gpuTimerSupported": false,
+      "rigs": 10,
+      "lights": 3
+    },
+    {
+      "label": "shore-third-night",
+      "time": 390,
+      "camera": 0,
+      "eye": [
+        1608.143067865978,
+        81.9820641708374,
+        1218.010024120446
+      ],
+      "counts": [
+        301,
+        1094590,
+        136
+      ],
+      "cpuRenderMs": 10.5,
+      "intervalMs": 321.30000000004657,
+      "heap": 561407167,
+      "gpuTimerSupported": false,
+      "rigs": 10,
+      "lights": 3
+    }
+  ],
+  "errors": []
+}
