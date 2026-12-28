@@ -1,0 +1,1661 @@
+[
+ {
+  "run": "rendered-tower-pavilion",
+  "profile": "off",
+  "anchors": [
+   {
+    "x": 300,
+    "y": 2055.5405524913276,
+    "team": 0
+   },
+   {
+    "x": 303.0765243914749,
+    "y": 1416.9260670639385,
+    "team": 0
+   },
+   {
+    "x": 387.50517806708416,
+    "y": 783.7111644968692,
+    "team": 0
+   },
+   {
+    "x": 2055.5405524913276,
+    "y": 300,
+    "team": 1
+   },
+   {
+    "x": 1416.721868986768,
+    "y": 300,
+    "team": 1
+   },
+   {
+    "x": 777.9031854822081,
+    "y": 300,
+    "team": 1
+   },
+   {
+    "x": 618.9000000000001,
+    "y": 2381.1,
+    "team": 0
+   },
+   {
+    "x": 966.0000000000001,
+    "y": 2034,
+    "team": 0
+   },
+   {
+    "x": 1313.1,
+    "y": 1686.9,
+    "team": 0
+   },
+   {
+    "x": 2381.1,
+    "y": 618.9000000000001,
+    "team": 1
+   },
+   {
+    "x": 2034,
+    "y": 966.0000000000002,
+    "team": 1
+   },
+   {
+    "x": 1686.9000000000003,
+    "y": 1313.0999999999997,
+    "team": 1
+   },
+   {
+    "x": 944.4594475086722,
+    "y": 2700,
+    "team": 0
+   },
+   {
+    "x": 1583.2781310132323,
+    "y": 2700,
+    "team": 0
+   },
+   {
+    "x": 2222.096814517792,
+    "y": 2700,
+    "team": 0
+   },
+   {
+    "x": 2700,
+    "y": 944.4594475086719,
+    "team": 1
+   },
+   {
+    "x": 2696.923475608525,
+    "y": 1583.0739329360613,
+    "team": 1
+   },
+   {
+    "x": 2612.494821932916,
+    "y": 2216.2888355031305,
+    "team": 1
+   }
+  ],
+  "meshInfo": {
+   "roots": [
+    {
+     "name": "tower:0:300:2055.5405524913276",
+     "position": [
+      300,
+      2,
+      2055.5405524913276
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "b0bb109eec38947c87b891240817e9fa8a26aa4027579f78c39024b35a18b602",
+     "unchangedVisualPartSHA256": "bc3f81652951a6187ca4b32c219b408f047730533ef96fc8d12ad952342d2bb8"
+    },
+    {
+     "name": "tower:0:303.0765243914749:1416.9260670639385",
+     "position": [
+      303.0765243914749,
+      2,
+      1416.9260670639385
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "fd5d854beb31a8fb1a005518cac1a4a29c34706da318027363d52724d91486b7",
+     "unchangedVisualPartSHA256": "deb4c596a7aa446f7c62ef5b8f1b010ec70f03941e5ee0fff14528d0f74988a8"
+    },
+    {
+     "name": "tower:1:777.9031854822081:300",
+     "position": [
+      777.9031854822081,
+      2,
+      300
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "1ef7e5da2280fed6d3f43608220491f1bc47670978c9fcbece1ea2c0bebb6159",
+     "unchangedVisualPartSHA256": "b74f42a89bfadb8b8c7bdeb7059d5d6deed99fc421010067ff2a7adf47c2abb1"
+    },
+    {
+     "name": "tower:0:618.9000000000001:2381.1",
+     "position": [
+      618.9000000000001,
+      2,
+      2381.1
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "2f447ac882c29f098f154a0dfc2484ebdcac633e9e7e3225b103b9ddc84ea67d",
+     "unchangedVisualPartSHA256": "b4f5c41da14f6784dbf1954980b81c976d57a80984207c5b8ea67708c3d03fce"
+    },
+    {
+     "name": "tower:0:966.0000000000001:2034",
+     "position": [
+      966.0000000000001,
+      2,
+      2034
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "55c76bee06dc07b3fdb390790a0d04d21f57361b095111b6ebf6dd27247a4011",
+     "unchangedVisualPartSHA256": "6eb4cb15d6ea114926bb35a13fc9325503214e1bef0140b9bd89351355c8e8bc"
+    },
+    {
+     "name": "tower:0:1313.1:1686.9",
+     "position": [
+      1313.1,
+      2,
+      1686.9
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "af01c7dfff47ad5bd49312e590d3c0dc656eea4258b608f12f0eb5bc666752ee",
+     "unchangedVisualPartSHA256": "b9826b0ebe18e99f29295be6f9e294951a7d068aa620cafdae6abaf588cbe982"
+    },
+    {
+     "name": "tower:1:2034:966.0000000000002",
+     "position": [
+      2034,
+      2,
+      966.0000000000002
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "9e0164b1686c49860912686821cde317e7fef746b71857d59eba45b9de049978",
+     "unchangedVisualPartSHA256": "6623b5dd07ab107d5650c1d007c95f0b0a30ebad04b66041a2971a1200a7a149"
+    },
+    {
+     "name": "tower:1:1686.9000000000003:1313.0999999999997",
+     "position": [
+      1686.9000000000003,
+      2,
+      1313.0999999999997
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "b5780fbe124a20e309e21c14a0a7faff2c23a3ad36e0632c4f9674b11aa15d57",
+     "unchangedVisualPartSHA256": "d450ad54b38acfc8d07329dab7e0003d35cf9a7cd3a68d8733f434b5757c643c"
+    },
+    {
+     "name": "tower:0:944.4594475086722:2700",
+     "position": [
+      944.4594475086722,
+      2,
+      2700
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "c03768bd966a2104012b75337a439ac348d652dbb2557149865c8566e8b09a2a",
+     "unchangedVisualPartSHA256": "9fecffd3d6aae88bef6a65137816933db4512ccdc87f5a8342c57f19512bac18"
+    },
+    {
+     "name": "tower:0:1583.2781310132323:2700",
+     "position": [
+      1583.2781310132323,
+      2,
+      2700
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "39eb82716b4f7db66ce32f9f05d21042484e95bd3a6952aa3acbb2633e423aac",
+     "unchangedVisualPartSHA256": "25b8a7a6ce3a67595ae1b5a66c40afb281906a6b9f45d9878ccf191b98fd0950"
+    },
+    {
+     "name": "tower:1:2696.923475608525:1583.0739329360613",
+     "position": [
+      2696.923475608525,
+      2,
+      1583.0739329360613
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "4c414c559b8f328936a2455ace342e90c2ccb35e55366cb135c9676abd123cef",
+     "unchangedVisualPartSHA256": "4c34742071a4eb9387426e0d2688afd9b49a8256f35cc2d047da906f2db28da5"
+    }
+   ],
+   "lights": 3
+  },
+  "frames": [
+   {
+    "label": "blue-overhead",
+    "time": 150,
+    "camera": 1,
+    "eye": [
+     -257.76353267057334,
+     3386.13811429112,
+     5726.263369724331
+    ],
+    "counts": [
+     115,
+     143308,
+     134
+    ],
+    "cpuRenderMs": 5.900000000139698,
+    "intervalMs": 171.0999999998603,
+    "heap": 553833602,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   },
+   {
+    "label": "blue-third-day",
+    "time": 150,
+    "camera": 0,
+    "eye": [
+     1518.1619338390612,
+     84.96746521894728,
+     1914.7465931545128
+    ],
+    "counts": [
+     238,
+     863523,
+     136
+    ],
+    "cpuRenderMs": 15.199999999953434,
+    "intervalMs": 397.19999999995343,
+    "heap": 544895085,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   },
+   {
+    "label": "red-third-day",
+    "time": 150,
+    "camera": 0,
+    "eye": [
+     1891.9619338390617,
+     80.51663164876304,
+     1540.9465931545124
+    ],
+    "counts": [
+     207,
+     831507,
+     138
+    ],
+    "cpuRenderMs": 11,
+    "intervalMs": 451,
+    "heap": 539571909,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   },
+   {
+    "label": "red-third-night",
+    "time": 390,
+    "camera": 0,
+    "eye": [
+     1891.9619338390617,
+     80.51663164876304,
+     1540.9465931545124
+    ],
+    "counts": [
+     292,
+     863455,
+     138
+    ],
+    "cpuRenderMs": 14.600000000093132,
+    "intervalMs": 477.5999999998603,
+    "heap": 565989216,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   }
+  ],
+  "errors": [],
+  "rawReportSHA256": "d7b94094e2ab16e39237f3f7c5d5b597c4ecd476ba4c64eb1b4df3e21952bb83",
+  "snapshotSHA256": "2940dd1217a42befb008ee69557d393e263ce022da22037473e4d89af6e72a1d"
+ },
+ {
+  "run": "rendered-tower-pavilion",
+  "profile": "B",
+  "anchors": [
+   {
+    "x": 300,
+    "y": 2055.5405524913276,
+    "team": 0
+   },
+   {
+    "x": 303.0765243914749,
+    "y": 1416.9260670639385,
+    "team": 0
+   },
+   {
+    "x": 387.50517806708416,
+    "y": 783.7111644968692,
+    "team": 0
+   },
+   {
+    "x": 2055.5405524913276,
+    "y": 300,
+    "team": 1
+   },
+   {
+    "x": 1416.721868986768,
+    "y": 300,
+    "team": 1
+   },
+   {
+    "x": 777.9031854822081,
+    "y": 300,
+    "team": 1
+   },
+   {
+    "x": 618.9000000000001,
+    "y": 2381.1,
+    "team": 0
+   },
+   {
+    "x": 966.0000000000001,
+    "y": 2034,
+    "team": 0
+   },
+   {
+    "x": 1313.1,
+    "y": 1686.9,
+    "team": 0
+   },
+   {
+    "x": 2381.1,
+    "y": 618.9000000000001,
+    "team": 1
+   },
+   {
+    "x": 2034,
+    "y": 966.0000000000002,
+    "team": 1
+   },
+   {
+    "x": 1686.9000000000003,
+    "y": 1313.0999999999997,
+    "team": 1
+   },
+   {
+    "x": 944.4594475086722,
+    "y": 2700,
+    "team": 0
+   },
+   {
+    "x": 1583.2781310132323,
+    "y": 2700,
+    "team": 0
+   },
+   {
+    "x": 2222.096814517792,
+    "y": 2700,
+    "team": 0
+   },
+   {
+    "x": 2700,
+    "y": 944.4594475086719,
+    "team": 1
+   },
+   {
+    "x": 2696.923475608525,
+    "y": 1583.0739329360613,
+    "team": 1
+   },
+   {
+    "x": 2612.494821932916,
+    "y": 2216.2888355031305,
+    "team": 1
+   }
+  ],
+  "meshInfo": {
+   "roots": [
+    {
+     "name": "tower:0:300:2055.5405524913276",
+     "position": [
+      300,
+      2,
+      2055.5405524913276
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "80ae9c23b3c0250a9621f8636c16ed2e1af169454865b3af895bb8408161eca2",
+     "unchangedVisualPartSHA256": "bc3f81652951a6187ca4b32c219b408f047730533ef96fc8d12ad952342d2bb8"
+    },
+    {
+     "name": "tower:0:303.0765243914749:1416.9260670639385",
+     "position": [
+      303.0765243914749,
+      2,
+      1416.9260670639385
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "2817d3c787bf22866459f3d5911796a2b2a85e6ba7ab11c1af2a660d676502ba",
+     "unchangedVisualPartSHA256": "deb4c596a7aa446f7c62ef5b8f1b010ec70f03941e5ee0fff14528d0f74988a8"
+    },
+    {
+     "name": "tower:1:777.9031854822081:300",
+     "position": [
+      777.9031854822081,
+      2,
+      300
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "a0560a9e8d87657bd19bbf95d238fb524386a4f1e10dcfcb28b70e74cfa46bbf",
+     "unchangedVisualPartSHA256": "b74f42a89bfadb8b8c7bdeb7059d5d6deed99fc421010067ff2a7adf47c2abb1"
+    },
+    {
+     "name": "tower:0:618.9000000000001:2381.1",
+     "position": [
+      618.9000000000001,
+      2,
+      2381.1
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "def114f36d177ee25b8e3191b0ee73628d6a47a711cf4a204e23c3aa8e65d538",
+     "unchangedVisualPartSHA256": "b4f5c41da14f6784dbf1954980b81c976d57a80984207c5b8ea67708c3d03fce"
+    },
+    {
+     "name": "tower:0:966.0000000000001:2034",
+     "position": [
+      966.0000000000001,
+      2,
+      2034
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "86abfdf2f17103f6eb38efda421012fde831d4118c11ab83dd0a7826dc68799f",
+     "unchangedVisualPartSHA256": "6eb4cb15d6ea114926bb35a13fc9325503214e1bef0140b9bd89351355c8e8bc"
+    },
+    {
+     "name": "tower:0:1313.1:1686.9",
+     "position": [
+      1313.1,
+      2,
+      1686.9
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "cb9e5c3d12145b661858f29a36c2f87eb83752f30e33b3d0c610118574bb0e2d",
+     "unchangedVisualPartSHA256": "b9826b0ebe18e99f29295be6f9e294951a7d068aa620cafdae6abaf588cbe982"
+    },
+    {
+     "name": "tower:1:2034:966.0000000000002",
+     "position": [
+      2034,
+      2,
+      966.0000000000002
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "17d6e11d010e7c93bf9e689d2f157e4718199e833fa06881020afe6aee449e39",
+     "unchangedVisualPartSHA256": "6623b5dd07ab107d5650c1d007c95f0b0a30ebad04b66041a2971a1200a7a149"
+    },
+    {
+     "name": "tower:1:1686.9000000000003:1313.0999999999997",
+     "position": [
+      1686.9000000000003,
+      2,
+      1313.0999999999997
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "c81f96786b22d06530f89e16d0b30eb70048ff6b8c4e5860d22409c7cfa57b3c",
+     "unchangedVisualPartSHA256": "d450ad54b38acfc8d07329dab7e0003d35cf9a7cd3a68d8733f434b5757c643c"
+    },
+    {
+     "name": "tower:0:944.4594475086722:2700",
+     "position": [
+      944.4594475086722,
+      2,
+      2700
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "4f6b3cac3e7ff174624ea01f7a1f95a41b51b96830146d471d79aec55bb6ab25",
+     "unchangedVisualPartSHA256": "9fecffd3d6aae88bef6a65137816933db4512ccdc87f5a8342c57f19512bac18"
+    },
+    {
+     "name": "tower:0:1583.2781310132323:2700",
+     "position": [
+      1583.2781310132323,
+      2,
+      2700
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "315f4cea70e8d519f8afb9faa52c060aeb4a67b386fdc0e8e8e5dd541821d129",
+     "unchangedVisualPartSHA256": "25b8a7a6ce3a67595ae1b5a66c40afb281906a6b9f45d9878ccf191b98fd0950"
+    },
+    {
+     "name": "tower:1:2696.923475608525:1583.0739329360613",
+     "position": [
+      2696.923475608525,
+      2,
+      1583.0739329360613
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "d51d8f79eca133c7bc0945544165327a27d0b73c808b6aa71f33a0c637ee25b7",
+     "unchangedVisualPartSHA256": "4c34742071a4eb9387426e0d2688afd9b49a8256f35cc2d047da906f2db28da5"
+    }
+   ],
+   "lights": 3
+  },
+  "frames": [
+   {
+    "label": "blue-overhead",
+    "time": 150,
+    "camera": 1,
+    "eye": [
+     -257.76353267057334,
+     3386.13811429112,
+     5726.263369724331
+    ],
+    "counts": [
+     111,
+     143308,
+     134
+    ],
+    "cpuRenderMs": 6.199999999953434,
+    "intervalMs": 185.79999999981374,
+    "heap": 554105459,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   },
+   {
+    "label": "blue-third-day",
+    "time": 150,
+    "camera": 0,
+    "eye": [
+     1518.1619338390612,
+     84.96746521894728,
+     1914.7465931545128
+    ],
+    "counts": [
+     230,
+     863523,
+     136
+    ],
+    "cpuRenderMs": 10.300000000046566,
+    "intervalMs": 310.30000000004657,
+    "heap": 541454258,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   },
+   {
+    "label": "red-third-day",
+    "time": 150,
+    "camera": 0,
+    "eye": [
+     1891.9619338390617,
+     80.51663164876304,
+     1540.9465931545124
+    ],
+    "counts": [
+     201,
+     833619,
+     138
+    ],
+    "cpuRenderMs": 8,
+    "intervalMs": 355.5,
+    "heap": 565335626,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   },
+   {
+    "label": "red-third-night",
+    "time": 390,
+    "camera": 0,
+    "eye": [
+     1891.9619338390617,
+     80.51663164876304,
+     1540.9465931545124
+    ],
+    "counts": [
+     284,
+     865567,
+     138
+    ],
+    "cpuRenderMs": 11.400000000139698,
+    "intervalMs": 339.60000000009313,
+    "heap": 528598269,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   }
+  ],
+  "errors": [],
+  "rawReportSHA256": "ec4fa253b64f402dfe0424db837f9627c0903d59b1f652382eb662798626ee66",
+  "snapshotSHA256": "77f47c273bb8d9e94a7d74631cef5bcb269f22c26268970c22b68b041eeed9c8"
+ },
+ {
+  "run": "rendered-tower-pavilion",
+  "profile": "C",
+  "anchors": [
+   {
+    "x": 300,
+    "y": 2055.5405524913276,
+    "team": 0
+   },
+   {
+    "x": 303.0765243914749,
+    "y": 1416.9260670639385,
+    "team": 0
+   },
+   {
+    "x": 387.50517806708416,
+    "y": 783.7111644968692,
+    "team": 0
+   },
+   {
+    "x": 2055.5405524913276,
+    "y": 300,
+    "team": 1
+   },
+   {
+    "x": 1416.721868986768,
+    "y": 300,
+    "team": 1
+   },
+   {
+    "x": 777.9031854822081,
+    "y": 300,
+    "team": 1
+   },
+   {
+    "x": 618.9000000000001,
+    "y": 2381.1,
+    "team": 0
+   },
+   {
+    "x": 966.0000000000001,
+    "y": 2034,
+    "team": 0
+   },
+   {
+    "x": 1313.1,
+    "y": 1686.9,
+    "team": 0
+   },
+   {
+    "x": 2381.1,
+    "y": 618.9000000000001,
+    "team": 1
+   },
+   {
+    "x": 2034,
+    "y": 966.0000000000002,
+    "team": 1
+   },
+   {
+    "x": 1686.9000000000003,
+    "y": 1313.0999999999997,
+    "team": 1
+   },
+   {
+    "x": 944.4594475086722,
+    "y": 2700,
+    "team": 0
+   },
+   {
+    "x": 1583.2781310132323,
+    "y": 2700,
+    "team": 0
+   },
+   {
+    "x": 2222.096814517792,
+    "y": 2700,
+    "team": 0
+   },
+   {
+    "x": 2700,
+    "y": 944.4594475086719,
+    "team": 1
+   },
+   {
+    "x": 2696.923475608525,
+    "y": 1583.0739329360613,
+    "team": 1
+   },
+   {
+    "x": 2612.494821932916,
+    "y": 2216.2888355031305,
+    "team": 1
+   }
+  ],
+  "meshInfo": {
+   "roots": [
+    {
+     "name": "tower:0:300:2055.5405524913276",
+     "position": [
+      300,
+      2,
+      2055.5405524913276
+     ],
+     "triangles": 14094,
+     "partCount": 50,
+     "partAuditSHA256": "5dc9f7cce92ea352d5776a9ae4b97300915bd12ee6180dc3d500a0a03c20cf1e",
+     "unchangedVisualPartSHA256": "bc3f81652951a6187ca4b32c219b408f047730533ef96fc8d12ad952342d2bb8"
+    },
+    {
+     "name": "tower:0:303.0765243914749:1416.9260670639385",
+     "position": [
+      303.0765243914749,
+      2,
+      1416.9260670639385
+     ],
+     "triangles": 14094,
+     "partCount": 50,
+     "partAuditSHA256": "cc6323c722b1e3f931c5e6604f116d811208a112d0337e9e56aab9a63a1e2a18",
+     "unchangedVisualPartSHA256": "deb4c596a7aa446f7c62ef5b8f1b010ec70f03941e5ee0fff14528d0f74988a8"
+    },
+    {
+     "name": "tower:1:777.9031854822081:300",
+     "position": [
+      777.9031854822081,
+      2,
+      300
+     ],
+     "triangles": 14094,
+     "partCount": 50,
+     "partAuditSHA256": "a3a376e9b1e22ee0ed62503bd59d83c6798858a4304d7e8bf308b1a2bc34d164",
+     "unchangedVisualPartSHA256": "b74f42a89bfadb8b8c7bdeb7059d5d6deed99fc421010067ff2a7adf47c2abb1"
+    },
+    {
+     "name": "tower:0:618.9000000000001:2381.1",
+     "position": [
+      618.9000000000001,
+      2,
+      2381.1
+     ],
+     "triangles": 14094,
+     "partCount": 50,
+     "partAuditSHA256": "42468f257ca338477d97f960bbd708e01fa431b1406d22210ec8058a5a7f8643",
+     "unchangedVisualPartSHA256": "b4f5c41da14f6784dbf1954980b81c976d57a80984207c5b8ea67708c3d03fce"
+    },
+    {
+     "name": "tower:0:966.0000000000001:2034",
+     "position": [
+      966.0000000000001,
+      2,
+      2034
+     ],
+     "triangles": 14094,
+     "partCount": 50,
+     "partAuditSHA256": "61a6fffa8c168ad9ed8ecbe75dd6c70f805c623530c284f9a9ace3212b7bfb45",
+     "unchangedVisualPartSHA256": "6eb4cb15d6ea114926bb35a13fc9325503214e1bef0140b9bd89351355c8e8bc"
+    },
+    {
+     "name": "tower:0:1313.1:1686.9",
+     "position": [
+      1313.1,
+      2,
+      1686.9
+     ],
+     "triangles": 14094,
+     "partCount": 50,
+     "partAuditSHA256": "7bfc9136aae728a9187f2f3112ddc682ccc52c98625a2c8e8e69e006ea68aff1",
+     "unchangedVisualPartSHA256": "b9826b0ebe18e99f29295be6f9e294951a7d068aa620cafdae6abaf588cbe982"
+    },
+    {
+     "name": "tower:1:2034:966.0000000000002",
+     "position": [
+      2034,
+      2,
+      966.0000000000002
+     ],
+     "triangles": 14094,
+     "partCount": 50,
+     "partAuditSHA256": "df31379d2f25802f7127ff87ebeb5b02da8709e022fb0152a8c07d5f5a6b6421",
+     "unchangedVisualPartSHA256": "6623b5dd07ab107d5650c1d007c95f0b0a30ebad04b66041a2971a1200a7a149"
+    },
+    {
+     "name": "tower:1:1686.9000000000003:1313.0999999999997",
+     "position": [
+      1686.9000000000003,
+      2,
+      1313.0999999999997
+     ],
+     "triangles": 14094,
+     "partCount": 50,
+     "partAuditSHA256": "ac6fb0a3906087f6a1069145cfcfc311ce3096fbd497a96df51a6e94c27f5df5",
+     "unchangedVisualPartSHA256": "d450ad54b38acfc8d07329dab7e0003d35cf9a7cd3a68d8733f434b5757c643c"
+    },
+    {
+     "name": "tower:0:944.4594475086722:2700",
+     "position": [
+      944.4594475086722,
+      2,
+      2700
+     ],
+     "triangles": 14094,
+     "partCount": 50,
+     "partAuditSHA256": "502edc33f4be6e9171bc615209ab78b6cd5db38bbbadcd0badb51cbd853df4e6",
+     "unchangedVisualPartSHA256": "9fecffd3d6aae88bef6a65137816933db4512ccdc87f5a8342c57f19512bac18"
+    },
+    {
+     "name": "tower:0:1583.2781310132323:2700",
+     "position": [
+      1583.2781310132323,
+      2,
+      2700
+     ],
+     "triangles": 14094,
+     "partCount": 50,
+     "partAuditSHA256": "9f75898553f5109e8cd80c477992a4b0dab5683fa310e4f202f7ff8329f99cba",
+     "unchangedVisualPartSHA256": "25b8a7a6ce3a67595ae1b5a66c40afb281906a6b9f45d9878ccf191b98fd0950"
+    },
+    {
+     "name": "tower:1:2696.923475608525:1583.0739329360613",
+     "position": [
+      2696.923475608525,
+      2,
+      1583.0739329360613
+     ],
+     "triangles": 14094,
+     "partCount": 50,
+     "partAuditSHA256": "4ec8fd7c027581baeb3aeb264c0d54cca34eb1b3007fea52f010a603317f7eae",
+     "unchangedVisualPartSHA256": "4c34742071a4eb9387426e0d2688afd9b49a8256f35cc2d047da906f2db28da5"
+    }
+   ],
+   "lights": 3
+  },
+  "frames": [
+   {
+    "label": "blue-overhead",
+    "time": 150,
+    "camera": 1,
+    "eye": [
+     -257.76353267057334,
+     3386.13811429112,
+     5726.263369724331
+    ],
+    "counts": [
+     111,
+     145324,
+     134
+    ],
+    "cpuRenderMs": 6.100000000093132,
+    "intervalMs": 161.0999999998603,
+    "heap": 555019147,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   },
+   {
+    "label": "blue-third-day",
+    "time": 150,
+    "camera": 0,
+    "eye": [
+     1518.1619338390612,
+     84.96746521894728,
+     1914.7465931545128
+    ],
+    "counts": [
+     230,
+     869571,
+     136
+    ],
+    "cpuRenderMs": 9.699999999953434,
+    "intervalMs": 321.29999999981374,
+    "heap": 542732446,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   },
+   {
+    "label": "red-third-day",
+    "time": 150,
+    "camera": 0,
+    "eye": [
+     1891.9619338390617,
+     80.51663164876304,
+     1540.9465931545124
+    ],
+    "counts": [
+     201,
+     840099,
+     138
+    ],
+    "cpuRenderMs": 8.199999999953434,
+    "intervalMs": 283.0999999998603,
+    "heap": 535788466,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   },
+   {
+    "label": "red-third-night",
+    "time": 390,
+    "camera": 0,
+    "eye": [
+     1891.9619338390617,
+     80.51663164876304,
+     1540.9465931545124
+    ],
+    "counts": [
+     284,
+     873055,
+     138
+    ],
+    "cpuRenderMs": 9.399999999906868,
+    "intervalMs": 312.4000000001397,
+    "heap": 559357296,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   }
+  ],
+  "errors": [],
+  "rawReportSHA256": "af14424c78f06ad896aec4e98b8dde19a98591d687df806ac87d1b2484d4d048",
+  "snapshotSHA256": "d64c625cce41b0ee60c05c1f60aa519f5bd84e7a1148d74bba6eceb00201bd60"
+ },
+ {
+  "run": "rendered-tower-pavilion-final",
+  "profile": "off",
+  "anchors": [
+   {
+    "x": 300,
+    "y": 2055.5405524913276,
+    "team": 0
+   },
+   {
+    "x": 303.0765243914749,
+    "y": 1416.9260670639385,
+    "team": 0
+   },
+   {
+    "x": 387.50517806708416,
+    "y": 783.7111644968692,
+    "team": 0
+   },
+   {
+    "x": 2055.5405524913276,
+    "y": 300,
+    "team": 1
+   },
+   {
+    "x": 1416.721868986768,
+    "y": 300,
+    "team": 1
+   },
+   {
+    "x": 777.9031854822081,
+    "y": 300,
+    "team": 1
+   },
+   {
+    "x": 618.9000000000001,
+    "y": 2381.1,
+    "team": 0
+   },
+   {
+    "x": 966.0000000000001,
+    "y": 2034,
+    "team": 0
+   },
+   {
+    "x": 1313.1,
+    "y": 1686.9,
+    "team": 0
+   },
+   {
+    "x": 2381.1,
+    "y": 618.9000000000001,
+    "team": 1
+   },
+   {
+    "x": 2034,
+    "y": 966.0000000000002,
+    "team": 1
+   },
+   {
+    "x": 1686.9000000000003,
+    "y": 1313.0999999999997,
+    "team": 1
+   },
+   {
+    "x": 944.4594475086722,
+    "y": 2700,
+    "team": 0
+   },
+   {
+    "x": 1583.2781310132323,
+    "y": 2700,
+    "team": 0
+   },
+   {
+    "x": 2222.096814517792,
+    "y": 2700,
+    "team": 0
+   },
+   {
+    "x": 2700,
+    "y": 944.4594475086719,
+    "team": 1
+   },
+   {
+    "x": 2696.923475608525,
+    "y": 1583.0739329360613,
+    "team": 1
+   },
+   {
+    "x": 2612.494821932916,
+    "y": 2216.2888355031305,
+    "team": 1
+   }
+  ],
+  "meshInfo": {
+   "roots": [
+    {
+     "name": "tower:0:300:2055.5405524913276",
+     "position": [
+      300,
+      2,
+      2055.5405524913276
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "b0bb109eec38947c87b891240817e9fa8a26aa4027579f78c39024b35a18b602",
+     "unchangedVisualPartSHA256": "bc3f81652951a6187ca4b32c219b408f047730533ef96fc8d12ad952342d2bb8"
+    },
+    {
+     "name": "tower:0:303.0765243914749:1416.9260670639385",
+     "position": [
+      303.0765243914749,
+      2,
+      1416.9260670639385
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "fd5d854beb31a8fb1a005518cac1a4a29c34706da318027363d52724d91486b7",
+     "unchangedVisualPartSHA256": "deb4c596a7aa446f7c62ef5b8f1b010ec70f03941e5ee0fff14528d0f74988a8"
+    },
+    {
+     "name": "tower:1:777.9031854822081:300",
+     "position": [
+      777.9031854822081,
+      2,
+      300
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "1ef7e5da2280fed6d3f43608220491f1bc47670978c9fcbece1ea2c0bebb6159",
+     "unchangedVisualPartSHA256": "b74f42a89bfadb8b8c7bdeb7059d5d6deed99fc421010067ff2a7adf47c2abb1"
+    },
+    {
+     "name": "tower:0:618.9000000000001:2381.1",
+     "position": [
+      618.9000000000001,
+      2,
+      2381.1
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "2f447ac882c29f098f154a0dfc2484ebdcac633e9e7e3225b103b9ddc84ea67d",
+     "unchangedVisualPartSHA256": "b4f5c41da14f6784dbf1954980b81c976d57a80984207c5b8ea67708c3d03fce"
+    },
+    {
+     "name": "tower:0:966.0000000000001:2034",
+     "position": [
+      966.0000000000001,
+      2,
+      2034
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "55c76bee06dc07b3fdb390790a0d04d21f57361b095111b6ebf6dd27247a4011",
+     "unchangedVisualPartSHA256": "6eb4cb15d6ea114926bb35a13fc9325503214e1bef0140b9bd89351355c8e8bc"
+    },
+    {
+     "name": "tower:0:1313.1:1686.9",
+     "position": [
+      1313.1,
+      2,
+      1686.9
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "af01c7dfff47ad5bd49312e590d3c0dc656eea4258b608f12f0eb5bc666752ee",
+     "unchangedVisualPartSHA256": "b9826b0ebe18e99f29295be6f9e294951a7d068aa620cafdae6abaf588cbe982"
+    },
+    {
+     "name": "tower:1:2034:966.0000000000002",
+     "position": [
+      2034,
+      2,
+      966.0000000000002
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "9e0164b1686c49860912686821cde317e7fef746b71857d59eba45b9de049978",
+     "unchangedVisualPartSHA256": "6623b5dd07ab107d5650c1d007c95f0b0a30ebad04b66041a2971a1200a7a149"
+    },
+    {
+     "name": "tower:1:1686.9000000000003:1313.0999999999997",
+     "position": [
+      1686.9000000000003,
+      2,
+      1313.0999999999997
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "b5780fbe124a20e309e21c14a0a7faff2c23a3ad36e0632c4f9674b11aa15d57",
+     "unchangedVisualPartSHA256": "d450ad54b38acfc8d07329dab7e0003d35cf9a7cd3a68d8733f434b5757c643c"
+    },
+    {
+     "name": "tower:0:944.4594475086722:2700",
+     "position": [
+      944.4594475086722,
+      2,
+      2700
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "c03768bd966a2104012b75337a439ac348d652dbb2557149865c8566e8b09a2a",
+     "unchangedVisualPartSHA256": "9fecffd3d6aae88bef6a65137816933db4512ccdc87f5a8342c57f19512bac18"
+    },
+    {
+     "name": "tower:0:1583.2781310132323:2700",
+     "position": [
+      1583.2781310132323,
+      2,
+      2700
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "39eb82716b4f7db66ce32f9f05d21042484e95bd3a6952aa3acbb2633e423aac",
+     "unchangedVisualPartSHA256": "25b8a7a6ce3a67595ae1b5a66c40afb281906a6b9f45d9878ccf191b98fd0950"
+    },
+    {
+     "name": "tower:1:2696.923475608525:1583.0739329360613",
+     "position": [
+      2696.923475608525,
+      2,
+      1583.0739329360613
+     ],
+     "triangles": 13086,
+     "partCount": 52,
+     "partAuditSHA256": "4c414c559b8f328936a2455ace342e90c2ccb35e55366cb135c9676abd123cef",
+     "unchangedVisualPartSHA256": "4c34742071a4eb9387426e0d2688afd9b49a8256f35cc2d047da906f2db28da5"
+    }
+   ],
+   "lights": 3
+  },
+  "frames": [
+   {
+    "label": "blue-close-day",
+    "time": 150,
+    "camera": 0,
+    "eye": [
+     1377.2550854748954,
+     83.88279872385661,
+     1943.1396368055564
+    ],
+    "counts": [
+     245,
+     1083243,
+     140
+    ],
+    "cpuRenderMs": 9.300000000046566,
+    "intervalMs": 293.60000000009313,
+    "heap": 575961010,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   },
+   {
+    "label": "red-close-day",
+    "time": 150,
+    "camera": 0,
+    "eye": [
+     1751.0550854748958,
+     84.6687977294922,
+     1569.339636805556
+    ],
+    "counts": [
+     198,
+     1174142,
+     144
+    ],
+    "cpuRenderMs": 9.400000000139698,
+    "intervalMs": 356.39999999990687,
+    "heap": 547108483,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   },
+   {
+    "label": "red-close-night",
+    "time": 390,
+    "camera": 0,
+    "eye": [
+     1751.0550854748958,
+     84.6687977294922,
+     1569.339636805556
+    ],
+    "counts": [
+     229,
+     1211319,
+     144
+    ],
+    "cpuRenderMs": 9.099999999860302,
+    "intervalMs": 338.69999999995343,
+    "heap": 534346974,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   }
+  ],
+  "full": null,
+  "errors": [],
+  "rawReportSHA256": "b1cc0e16c1f51ee12ff14ed25fbe25427e16ce0bd4f1bc471d605dd9a54d040d",
+  "snapshotSHA256": "2940dd1217a42befb008ee69557d393e263ce022da22037473e4d89af6e72a1d"
+ },
+ {
+  "run": "rendered-tower-pavilion-final",
+  "profile": "B",
+  "anchors": [
+   {
+    "x": 300,
+    "y": 2055.5405524913276,
+    "team": 0
+   },
+   {
+    "x": 303.0765243914749,
+    "y": 1416.9260670639385,
+    "team": 0
+   },
+   {
+    "x": 387.50517806708416,
+    "y": 783.7111644968692,
+    "team": 0
+   },
+   {
+    "x": 2055.5405524913276,
+    "y": 300,
+    "team": 1
+   },
+   {
+    "x": 1416.721868986768,
+    "y": 300,
+    "team": 1
+   },
+   {
+    "x": 777.9031854822081,
+    "y": 300,
+    "team": 1
+   },
+   {
+    "x": 618.9000000000001,
+    "y": 2381.1,
+    "team": 0
+   },
+   {
+    "x": 966.0000000000001,
+    "y": 2034,
+    "team": 0
+   },
+   {
+    "x": 1313.1,
+    "y": 1686.9,
+    "team": 0
+   },
+   {
+    "x": 2381.1,
+    "y": 618.9000000000001,
+    "team": 1
+   },
+   {
+    "x": 2034,
+    "y": 966.0000000000002,
+    "team": 1
+   },
+   {
+    "x": 1686.9000000000003,
+    "y": 1313.0999999999997,
+    "team": 1
+   },
+   {
+    "x": 944.4594475086722,
+    "y": 2700,
+    "team": 0
+   },
+   {
+    "x": 1583.2781310132323,
+    "y": 2700,
+    "team": 0
+   },
+   {
+    "x": 2222.096814517792,
+    "y": 2700,
+    "team": 0
+   },
+   {
+    "x": 2700,
+    "y": 944.4594475086719,
+    "team": 1
+   },
+   {
+    "x": 2696.923475608525,
+    "y": 1583.0739329360613,
+    "team": 1
+   },
+   {
+    "x": 2612.494821932916,
+    "y": 2216.2888355031305,
+    "team": 1
+   }
+  ],
+  "meshInfo": {
+   "roots": [
+    {
+     "name": "tower:0:300:2055.5405524913276",
+     "position": [
+      300,
+      2,
+      2055.5405524913276
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "80ae9c23b3c0250a9621f8636c16ed2e1af169454865b3af895bb8408161eca2",
+     "unchangedVisualPartSHA256": "bc3f81652951a6187ca4b32c219b408f047730533ef96fc8d12ad952342d2bb8"
+    },
+    {
+     "name": "tower:0:303.0765243914749:1416.9260670639385",
+     "position": [
+      303.0765243914749,
+      2,
+      1416.9260670639385
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "2817d3c787bf22866459f3d5911796a2b2a85e6ba7ab11c1af2a660d676502ba",
+     "unchangedVisualPartSHA256": "deb4c596a7aa446f7c62ef5b8f1b010ec70f03941e5ee0fff14528d0f74988a8"
+    },
+    {
+     "name": "tower:1:777.9031854822081:300",
+     "position": [
+      777.9031854822081,
+      2,
+      300
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "a0560a9e8d87657bd19bbf95d238fb524386a4f1e10dcfcb28b70e74cfa46bbf",
+     "unchangedVisualPartSHA256": "b74f42a89bfadb8b8c7bdeb7059d5d6deed99fc421010067ff2a7adf47c2abb1"
+    },
+    {
+     "name": "tower:0:618.9000000000001:2381.1",
+     "position": [
+      618.9000000000001,
+      2,
+      2381.1
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "def114f36d177ee25b8e3191b0ee73628d6a47a711cf4a204e23c3aa8e65d538",
+     "unchangedVisualPartSHA256": "b4f5c41da14f6784dbf1954980b81c976d57a80984207c5b8ea67708c3d03fce"
+    },
+    {
+     "name": "tower:0:966.0000000000001:2034",
+     "position": [
+      966.0000000000001,
+      2,
+      2034
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "86abfdf2f17103f6eb38efda421012fde831d4118c11ab83dd0a7826dc68799f",
+     "unchangedVisualPartSHA256": "6eb4cb15d6ea114926bb35a13fc9325503214e1bef0140b9bd89351355c8e8bc"
+    },
+    {
+     "name": "tower:0:1313.1:1686.9",
+     "position": [
+      1313.1,
+      2,
+      1686.9
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "cb9e5c3d12145b661858f29a36c2f87eb83752f30e33b3d0c610118574bb0e2d",
+     "unchangedVisualPartSHA256": "b9826b0ebe18e99f29295be6f9e294951a7d068aa620cafdae6abaf588cbe982"
+    },
+    {
+     "name": "tower:1:2034:966.0000000000002",
+     "position": [
+      2034,
+      2,
+      966.0000000000002
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "17d6e11d010e7c93bf9e689d2f157e4718199e833fa06881020afe6aee449e39",
+     "unchangedVisualPartSHA256": "6623b5dd07ab107d5650c1d007c95f0b0a30ebad04b66041a2971a1200a7a149"
+    },
+    {
+     "name": "tower:1:1686.9000000000003:1313.0999999999997",
+     "position": [
+      1686.9000000000003,
+      2,
+      1313.0999999999997
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "c81f96786b22d06530f89e16d0b30eb70048ff6b8c4e5860d22409c7cfa57b3c",
+     "unchangedVisualPartSHA256": "d450ad54b38acfc8d07329dab7e0003d35cf9a7cd3a68d8733f434b5757c643c"
+    },
+    {
+     "name": "tower:0:944.4594475086722:2700",
+     "position": [
+      944.4594475086722,
+      2,
+      2700
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "4f6b3cac3e7ff174624ea01f7a1f95a41b51b96830146d471d79aec55bb6ab25",
+     "unchangedVisualPartSHA256": "9fecffd3d6aae88bef6a65137816933db4512ccdc87f5a8342c57f19512bac18"
+    },
+    {
+     "name": "tower:0:1583.2781310132323:2700",
+     "position": [
+      1583.2781310132323,
+      2,
+      2700
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "315f4cea70e8d519f8afb9faa52c060aeb4a67b386fdc0e8e8e5dd541821d129",
+     "unchangedVisualPartSHA256": "25b8a7a6ce3a67595ae1b5a66c40afb281906a6b9f45d9878ccf191b98fd0950"
+    },
+    {
+     "name": "tower:1:2696.923475608525:1583.0739329360613",
+     "position": [
+      2696.923475608525,
+      2,
+      1583.0739329360613
+     ],
+     "triangles": 13086,
+     "partCount": 50,
+     "partAuditSHA256": "d51d8f79eca133c7bc0945544165327a27d0b73c808b6aa71f33a0c637ee25b7",
+     "unchangedVisualPartSHA256": "4c34742071a4eb9387426e0d2688afd9b49a8256f35cc2d047da906f2db28da5"
+    }
+   ],
+   "lights": 3
+  },
+  "frames": [
+   {
+    "label": "blue-close-day",
+    "time": 150,
+    "camera": 0,
+    "eye": [
+     1377.2550854748954,
+     83.88279872385661,
+     1943.1396368055564
+    ],
+    "counts": [
+     237,
+     1083243,
+     140
+    ],
+    "cpuRenderMs": 9.899999999906868,
+    "intervalMs": 311.80000000004657,
+    "heap": 536256366,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   },
+   {
+    "label": "red-close-day",
+    "time": 150,
+    "camera": 0,
+    "eye": [
+     1751.0550854748958,
+     84.6687977294922,
+     1569.339636805556
+    ],
+    "counts": [
+     194,
+     1174142,
+     144
+    ],
+    "cpuRenderMs": 9.5,
+    "intervalMs": 330.20000000018626,
+    "heap": 540674265,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   },
+   {
+    "label": "red-close-night",
+    "time": 390,
+    "camera": 0,
+    "eye": [
+     1751.0550854748958,
+     84.6687977294922,
+     1569.339636805556
+    ],
+    "counts": [
+     225,
+     1211319,
+     144
+    ],
+    "cpuRenderMs": 10,
+    "intervalMs": 342,
+    "heap": 551921295,
+    "gpuTimerSupported": false,
+    "rigs": 10,
+    "lights": 3
+   }
+  ],
+  "full": {
+   "time": 689.5166666663682,
+   "over": true,
+   "settled": true,
+   "score": [
+    28,
+    28
+   ],
+   "bases": [
+    0,
+    460.4000000000008
+   ],
+   "rigs": 10,
+   "passable": 3,
+   "towers": [
+    {
+     "team": 0,
+     "hp": 0
+    },
+    {
+     "team": 0,
+     "hp": 0
+    },
+    {
+     "team": 0,
+     "hp": 0
+    },
+    {
+     "team": 1,
+     "hp": 600
+    },
+    {
+     "team": 1,
+     "hp": 600
+    },
+    {
+     "team": 1,
+     "hp": 420
+    },
+    {
+     "team": 0,
+     "hp": 0
+    },
+    {
+     "team": 0,
+     "hp": 0
+    },
+    {
+     "team": 0,
+     "hp": 0
+    },
+    {
+     "team": 1,
+     "hp": 600
+    },
+    {
+     "team": 1,
+     "hp": 133
+    },
+    {
+     "team": 1,
+     "hp": 0
+    },
+    {
+     "team": 0,
+     "hp": 600
+    },
+    {
+     "team": 0,
+     "hp": 600
+    },
+    {
+     "team": 0,
+     "hp": 588
+    },
+    {
+     "team": 1,
+     "hp": 0
+    },
+    {
+     "team": 1,
+     "hp": 0
+    },
+    {
+     "team": 1,
+     "hp": 0
+    }
+   ],
+   "rendererStatus": "original 0"
+  },
+  "errors": [],
+  "rawReportSHA256": "ae5aa62ba4e80f828ee7919b6f2f7a3e2a872d5a12cb8d2079799258abd72af2",
+  "snapshotSHA256": "77f47c273bb8d9e94a7d74631cef5bcb269f22c26268970c22b68b041eeed9c8"
+ }
+]
