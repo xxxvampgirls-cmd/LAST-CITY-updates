@@ -1,0 +1,11 @@
+--- classic-world-intelligent-art-audit.mjs	2026-12-28 18:50:55.079632052 +0200
++++ classic-world-intelligent-art-audit-v1.1.mjs	2026-12-28 18:53:24.248529104 +0200
+@@ -1150,7 +1150,7 @@
+         for(let y=0;y<N;y++)for(let x=0;x<N;x++)values.push(valley.bank(x*S/(N-1),y*S/(N-1)));
+         const points=a=>(a||[]).map(q=>({x:q.x,y:q.y,r:q.r||0}));
+         const groups={size:S,paths:(w.paths||[]).map(points),cross:(w.cross||[]).map(points),rocks:points(w.rocks),bush:points(w.bush),bases:points(w.bases),towers:points(w.towers),bosses:points(w.bosses),camps:points(w.camps)};
+-        const items=batches.flatMap(b=>b.items.map(a=>({key:b.key,x:a.x,y:a.y,r:a.renderRadius||a.r,h:a.renderHeight||a.height,angle:a.angle||0,decorative:Boolean(a.decorative),clear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:Math.max(a.r,a.renderRadius||0)}):null})));
++        const items=batches.flatMap(b=>b.items.map(a=>({key:b.key,x:a.x,y:a.y,r:a.renderRadius||a.r,h:a.renderHeight||a.height,angle:a.angle||0,decorative:Boolean(a.decorative),authoredRadius:a.r,clear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:Math.max(a.r,a.renderRadius||0)}):null,actualClear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:a.renderRadius||a.r}):null})));
+         const cam=scene.activeCamera,e=scene.getEngine(),perspective=cam.mode===B.Camera.PERSPECTIVE_CAMERA,focal=e.getRenderHeight()/(2*Math.tan(cam.fov*.5));
+         const ortho=e.getRenderWidth()/Math.max(1,(cam.orthoRight-cam.orthoLeft)||1);
+         const batchStats=batches.map(b=>({key:b.key,visible:b.shown.length,triangles:b.mesh.getTotalIndices()/3,level:b.level,small:b.shown.filter(a=>{

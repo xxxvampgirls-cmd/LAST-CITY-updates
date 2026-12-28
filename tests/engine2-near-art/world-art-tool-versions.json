@@ -14,12 +14,31 @@
       "contract": 1,
       "sourceCommit": "7b171fbafb15c5e007e68933ed1a90dd12cfba51",
       "source": "world-composition-system.mjs",
-      "tests": ["world-composition-system.test.mjs", "test-native-world-art-abc.cjs"],
+      "tests": [
+        "world-composition-system.test.mjs",
+        "test-native-world-art-abc.cjs"
+      ],
       "baseline": "e8ca5250b6e612472d43d939c510aab8e0bbf578",
       "selected": "B",
-      "profiles": {"A":{"field":192,"chroma":0},"B":{"field":384,"chroma":0.72},"C":{"field":512,"chroma":0.9}},
+      "profiles": {
+        "A": {
+          "field": 192,
+          "chroma": 0
+        },
+        "B": {
+          "field": 384,
+          "chroma": 0.72
+        },
+        "C": {
+          "field": 512,
+          "chroma": 0.9
+        }
+      },
       "evidenceCommit": "2db6f9c9eb06b18db7011e4a0eec0460dd613242",
-      "evidence": ["world-art-abc-report.json","world-art-selected-B-report.json"],
+      "evidence": [
+        "world-art-abc-report.json",
+        "world-art-selected-B-report.json"
+      ],
       "status": "lab-functional; art review pending",
       "next": "Extend actual visual grouping and architecture only after measured review; preserve recipes."
     },
@@ -29,7 +48,10 @@
       "contract": 1,
       "sourceCommit": "7b171fbafb15c5e007e68933ed1a90dd12cfba51",
       "source": "nature-ground-kernel-world.patch",
-      "tests": ["world-ground-pigment.test.mjs","test-native-world-art-abc.cjs"],
+      "tests": [
+        "world-ground-pigment.test.mjs",
+        "test-native-world-art-abc.cjs"
+      ],
       "baseline": "nature-ground-kernel.mjs default chroma=0 exact compatibility",
       "selected": "chroma=0.72",
       "evidenceCommit": "2db6f9c9eb06b18db7011e4a0eec0460dd613242",
@@ -40,10 +62,34 @@
       "version": "1.0.0",
       "contract": 1,
       "source": "world-art-audit.mjs",
-      "tests": ["world-art-audit.test.mjs", "test-native-world-art-audit.cjs"],
+      "tests": [
+        "world-art-audit.test.mjs",
+        "test-native-world-art-audit.cjs"
+      ],
       "ruleVersion": "1.0.0",
-      "status": "lab diagnostics only",
-      "limitations": "No perceptual rating. Spatial density, repetition, proportions, palette and submission proxies require artistic/manual verification. Clearance uses existing authoritative predicate."
+      "status": "superseded for new audits; preserved for regression",
+      "limitations": "No perceptual rating. Spatial density, repetition, proportions, palette and submission proxies require artistic/manual verification. Clearance uses existing authoritative predicate.",
+      "sourceCommit": "4cf99589494067bbc5a052389ed241297df4d12d",
+      "evidence": "world-art-audit-v1.0-report.json"
+    },
+    {
+      "id": "lc-world-art-audit",
+      "version": "1.1.0",
+      "contract": 1,
+      "previous": "1.0.0",
+      "source": "world-art-audit-v1.1.mjs",
+      "sha256": "53d1f6d0fa59680ae2c3e4ea9efd6814bafc270ced1161e511a442d357886935",
+      "tests": [
+        "world-art-audit-v1.1.test.mjs",
+        "test-native-world-art-audit-v1.1.cjs"
+      ],
+      "evidence": [
+        "world-art-audit-v1.1-report.json",
+        "world-art-audit-B-replay.json.gz"
+      ],
+      "status": "lab diagnostics verified on actual Sakura B",
+      "changes": "Exact rendered-radius clearance distinguished from authored reserve; local same-family monotony and even-spacing candidates, spatial de-duplication, interior low-cover priority. Old schema input accepted with unknown actual-clearance marked.",
+      "next": "Use 6 interior priority cells for matched real visual review; keep intentional forest/rock groups, no automatic asset update."
     }
   ]
 }

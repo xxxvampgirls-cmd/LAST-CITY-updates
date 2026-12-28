@@ -1,0 +1,2500 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "worldSize": 3000,
+  "counts": {
+    "items": 2235,
+    "inside": 1865,
+    "prominent": 534,
+    "decorative": 578
+  },
+  "repeatGroups": [],
+  "proportionOutliers": [],
+  "emptyCandidates": [
+    {
+      "ix": 0,
+      "iy": 2,
+      "x": 125,
+      "y": 625,
+      "eligible": 0.8,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.399,
+        "hueDispersion": 0.007,
+        "luminance": 0.545
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 3,
+      "x": 125,
+      "y": 875,
+      "eligible": 0.8,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.452,
+        "hueDispersion": 0.005,
+        "luminance": 0.523
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 8,
+      "x": 2875,
+      "y": 2125,
+      "eligible": 0.8,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.454,
+        "hueDispersion": 0.002,
+        "luminance": 0.462
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 9,
+      "x": 2875,
+      "y": 2375,
+      "eligible": 0.8,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.402,
+        "hueDispersion": 0.004,
+        "luminance": 0.471
+      }
+    },
+    {
+      "ix": 2,
+      "iy": 0,
+      "x": 625,
+      "y": 125,
+      "eligible": 0.72,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.433,
+        "hueDispersion": 0.007,
+        "luminance": 0.482
+      }
+    },
+    {
+      "ix": 9,
+      "iy": 11,
+      "x": 2375,
+      "y": 2875,
+      "eligible": 0.72,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.437,
+        "hueDispersion": 0.009,
+        "luminance": 0.499
+      }
+    },
+    {
+      "ix": 5,
+      "iy": 4,
+      "x": 1375,
+      "y": 1125,
+      "eligible": 0.64,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.426,
+        "hueDispersion": 0.034,
+        "luminance": 0.513
+      }
+    },
+    {
+      "ix": 6,
+      "iy": 7,
+      "x": 1625,
+      "y": 1875,
+      "eligible": 0.64,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.434,
+        "hueDispersion": 0.032,
+        "luminance": 0.506
+      }
+    },
+    {
+      "ix": 5,
+      "iy": 0,
+      "x": 1375,
+      "y": 125,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.414,
+        "hueDispersion": 0.008,
+        "luminance": 0.474
+      }
+    },
+    {
+      "ix": 6,
+      "iy": 0,
+      "x": 1625,
+      "y": 125,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.423,
+        "hueDispersion": 0.006,
+        "luminance": 0.496
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 2,
+      "x": 2875,
+      "y": 625,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.432,
+        "hueDispersion": 0.011,
+        "luminance": 0.501
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 4,
+      "x": 2875,
+      "y": 1125,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.44,
+        "hueDispersion": 0.018,
+        "luminance": 0.489
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 5,
+      "x": 2875,
+      "y": 1375,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.465,
+        "hueDispersion": 0.003,
+        "luminance": 0.464
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 6,
+      "x": 125,
+      "y": 1625,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.461,
+        "hueDispersion": 0.007,
+        "luminance": 0.506
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 7,
+      "x": 125,
+      "y": 1875,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.437,
+        "hueDispersion": 0.014,
+        "luminance": 0.524
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 9,
+      "x": 125,
+      "y": 2375,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.429,
+        "hueDispersion": 0.013,
+        "luminance": 0.525
+      }
+    },
+    {
+      "ix": 5,
+      "iy": 11,
+      "x": 1375,
+      "y": 2875,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.416,
+        "hueDispersion": 0.018,
+        "luminance": 0.493
+      }
+    },
+    {
+      "ix": 6,
+      "iy": 11,
+      "x": 1625,
+      "y": 2875,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.4,
+        "hueDispersion": 0.005,
+        "luminance": 0.559
+      }
+    },
+    {
+      "ix": 4,
+      "iy": 0,
+      "x": 1125,
+      "y": 125,
+      "eligible": 0.56,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.413,
+        "hueDispersion": 0.004,
+        "luminance": 0.455
+      }
+    },
+    {
+      "ix": 7,
+      "iy": 11,
+      "x": 1875,
+      "y": 2875,
+      "eligible": 0.56,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.414,
+        "hueDispersion": 0.01,
+        "luminance": 0.585
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 1,
+      "x": 125,
+      "y": 375,
+      "eligible": 0.8,
+      "coverage": 0.05,
+      "palette": {
+        "meanSaturation": 0.386,
+        "hueDispersion": 0.008,
+        "luminance": 0.476
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 10,
+      "x": 2875,
+      "y": 2625,
+      "eligible": 0.8,
+      "coverage": 0.05,
+      "palette": {
+        "meanSaturation": 0.396,
+        "hueDispersion": 0.007,
+        "luminance": 0.494
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 4,
+      "x": 125,
+      "y": 1125,
+      "eligible": 0.64,
+      "coverage": 0.063,
+      "palette": {
+        "meanSaturation": 0.43,
+        "hueDispersion": 0.003,
+        "luminance": 0.511
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 7,
+      "x": 2875,
+      "y": 1875,
+      "eligible": 0.64,
+      "coverage": 0.063,
+      "palette": {
+        "meanSaturation": 0.427,
+        "hueDispersion": 0.002,
+        "luminance": 0.446
+      }
+    },
+    {
+      "ix": 9,
+      "iy": 0,
+      "x": 2375,
+      "y": 125,
+      "eligible": 0.6,
+      "coverage": 0.067,
+      "palette": {
+        "meanSaturation": 0.434,
+        "hueDispersion": 0.006,
+        "luminance": 0.476
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 5,
+      "x": 125,
+      "y": 1375,
+      "eligible": 0.6,
+      "coverage": 0.067,
+      "palette": {
+        "meanSaturation": 0.454,
+        "hueDispersion": 0.002,
+        "luminance": 0.493
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 6,
+      "x": 2875,
+      "y": 1625,
+      "eligible": 0.6,
+      "coverage": 0.067,
+      "palette": {
+        "meanSaturation": 0.452,
+        "hueDispersion": 0.009,
+        "luminance": 0.477
+      }
+    },
+    {
+      "ix": 2,
+      "iy": 11,
+      "x": 625,
+      "y": 2875,
+      "eligible": 0.6,
+      "coverage": 0.067,
+      "palette": {
+        "meanSaturation": 0.436,
+        "hueDispersion": 0.015,
+        "luminance": 0.503
+      }
+    },
+    {
+      "ix": 8,
+      "iy": 0,
+      "x": 2125,
+      "y": 125,
+      "eligible": 0.56,
+      "coverage": 0.071,
+      "palette": {
+        "meanSaturation": 0.426,
+        "hueDispersion": 0.008,
+        "luminance": 0.489
+      }
+    },
+    {
+      "ix": 3,
+      "iy": 11,
+      "x": 875,
+      "y": 2875,
+      "eligible": 0.56,
+      "coverage": 0.071,
+      "palette": {
+        "meanSaturation": 0.412,
+        "hueDispersion": 0.009,
+        "luminance": 0.503
+      }
+    },
+    {
+      "ix": 6,
+      "iy": 9,
+      "x": 1625,
+      "y": 2375,
+      "eligible": 0.76,
+      "coverage": 0.105,
+      "palette": {
+        "meanSaturation": 0.412,
+        "hueDispersion": 0.015,
+        "luminance": 0.53
+      }
+    },
+    {
+      "ix": 5,
+      "iy": 2,
+      "x": 1375,
+      "y": 625,
+      "eligible": 0.72,
+      "coverage": 0.111,
+      "palette": {
+        "meanSaturation": 0.414,
+        "hueDispersion": 0.016,
+        "luminance": 0.527
+      }
+    },
+    {
+      "ix": 9,
+      "iy": 4,
+      "x": 2375,
+      "y": 1125,
+      "eligible": 0.72,
+      "coverage": 0.111,
+      "palette": {
+        "meanSaturation": 0.393,
+        "hueDispersion": 0.038,
+        "luminance": 0.498
+      }
+    },
+    {
+      "ix": 2,
+      "iy": 7,
+      "x": 625,
+      "y": 1875,
+      "eligible": 0.72,
+      "coverage": 0.111,
+      "palette": {
+        "meanSaturation": 0.39,
+        "hueDispersion": 0.033,
+        "luminance": 0.501
+      }
+    }
+  ],
+  "paletteCandidates": [],
+  "decorSafety": {
+    "checked": 578,
+    "unknown": 0,
+    "violations": [
+      {
+        "key": "grass",
+        "x": 644.4,
+        "y": 1355.5,
+        "r": 7.2,
+        "h": 14
+      },
+      {
+        "key": "grass",
+        "x": 2355.6,
+        "y": 1644.5,
+        "r": 7.2,
+        "h": 14
+      }
+    ]
+  },
+  "budgetCandidates": [],
+  "frameBudgets": [
+    {
+      "label": "golem-sparse",
+      "draws": 162,
+      "triangles": 531374,
+      "topBatches": [
+        {
+          "key": "bamboo",
+          "visible": 29,
+          "triangles": 1400,
+          "level": 1,
+          "small": 2,
+          "estimatedTriangles": 40600
+        },
+        {
+          "key": "pine",
+          "visible": 48,
+          "triangles": 724,
+          "level": 1,
+          "small": 18,
+          "estimatedTriangles": 34752
+        },
+        {
+          "key": "maple",
+          "visible": 18,
+          "triangles": 1354,
+          "level": 1,
+          "small": 9,
+          "estimatedTriangles": 24372
+        },
+        {
+          "key": "maple-rich",
+          "visible": 10,
+          "triangles": 1410,
+          "level": 1,
+          "small": 4,
+          "estimatedTriangles": 14100
+        },
+        {
+          "key": "sakura-rich",
+          "visible": 9,
+          "triangles": 1496,
+          "level": 1,
+          "small": 0,
+          "estimatedTriangles": 13464
+        }
+      ]
+    },
+    {
+      "label": "meadow-river-day",
+      "draws": 195,
+      "triangles": 790284,
+      "topBatches": [
+        {
+          "key": "bamboo",
+          "visible": 69,
+          "triangles": 1400,
+          "level": 1,
+          "small": 15,
+          "estimatedTriangles": 96600
+        },
+        {
+          "key": "pine",
+          "visible": 48,
+          "triangles": 724,
+          "level": 1,
+          "small": 24,
+          "estimatedTriangles": 34752
+        },
+        {
+          "key": "maple",
+          "visible": 25,
+          "triangles": 1354,
+          "level": 1,
+          "small": 14,
+          "estimatedTriangles": 33850
+        },
+        {
+          "key": "maple-rich",
+          "visible": 22,
+          "triangles": 1410,
+          "level": 1,
+          "small": 5,
+          "estimatedTriangles": 31020
+        },
+        {
+          "key": "sakura-rich",
+          "visible": 18,
+          "triangles": 1496,
+          "level": 1,
+          "small": 5,
+          "estimatedTriangles": 26928
+        }
+      ]
+    },
+    {
+      "label": "night-overhead",
+      "draws": 170,
+      "triangles": 371928,
+      "topBatches": [
+        {
+          "key": "bamboo",
+          "visible": 16,
+          "triangles": 1920,
+          "level": 0,
+          "small": 0,
+          "estimatedTriangles": 30720
+        },
+        {
+          "key": "sakura",
+          "visible": 13,
+          "triangles": 1272,
+          "level": 1,
+          "small": 0,
+          "estimatedTriangles": 16536
+        },
+        {
+          "key": "sakura-rich",
+          "visible": 10,
+          "triangles": 1496,
+          "level": 1,
+          "small": 0,
+          "estimatedTriangles": 14960
+        },
+        {
+          "key": "pine",
+          "visible": 14,
+          "triangles": 990,
+          "level": 0,
+          "small": 0,
+          "estimatedTriangles": 13860
+        },
+        {
+          "key": "shrine",
+          "visible": 2,
+          "triangles": 6676,
+          "level": 0,
+          "small": 0,
+          "estimatedTriangles": 13352
+        }
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "ix": 0,
+      "iy": 0,
+      "x": 125,
+      "y": 125,
+      "eligible": 0.16,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.363,
+        "hueDispersion": 0.322,
+        "luminance": 0.457
+      }
+    },
+    {
+      "ix": 1,
+      "iy": 0,
+      "x": 375,
+      "y": 125,
+      "eligible": 0.44,
+      "coverage": 0.091,
+      "palette": {
+        "meanSaturation": 0.374,
+        "hueDispersion": 0.177,
+        "luminance": 0.473
+      }
+    },
+    {
+      "ix": 2,
+      "iy": 0,
+      "x": 625,
+      "y": 125,
+      "eligible": 0.72,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.433,
+        "hueDispersion": 0.007,
+        "luminance": 0.482
+      }
+    },
+    {
+      "ix": 3,
+      "iy": 0,
+      "x": 875,
+      "y": 125,
+      "eligible": 0.44,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.416,
+        "hueDispersion": 0.009,
+        "luminance": 0.514
+      }
+    },
+    {
+      "ix": 4,
+      "iy": 0,
+      "x": 1125,
+      "y": 125,
+      "eligible": 0.56,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.413,
+        "hueDispersion": 0.004,
+        "luminance": 0.455
+      }
+    },
+    {
+      "ix": 5,
+      "iy": 0,
+      "x": 1375,
+      "y": 125,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.414,
+        "hueDispersion": 0.008,
+        "luminance": 0.474
+      }
+    },
+    {
+      "ix": 6,
+      "iy": 0,
+      "x": 1625,
+      "y": 125,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.423,
+        "hueDispersion": 0.006,
+        "luminance": 0.496
+      }
+    },
+    {
+      "ix": 7,
+      "iy": 0,
+      "x": 1875,
+      "y": 125,
+      "eligible": 0.44,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.426,
+        "hueDispersion": 0.019,
+        "luminance": 0.481
+      }
+    },
+    {
+      "ix": 8,
+      "iy": 0,
+      "x": 2125,
+      "y": 125,
+      "eligible": 0.56,
+      "coverage": 0.071,
+      "palette": {
+        "meanSaturation": 0.426,
+        "hueDispersion": 0.008,
+        "luminance": 0.489
+      }
+    },
+    {
+      "ix": 9,
+      "iy": 0,
+      "x": 2375,
+      "y": 125,
+      "eligible": 0.6,
+      "coverage": 0.067,
+      "palette": {
+        "meanSaturation": 0.434,
+        "hueDispersion": 0.006,
+        "luminance": 0.476
+      }
+    },
+    {
+      "ix": 10,
+      "iy": 0,
+      "x": 2625,
+      "y": 125,
+      "eligible": 0.4,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.292,
+        "hueDispersion": 0.103,
+        "luminance": 0.487
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 0,
+      "x": 2875,
+      "y": 125,
+      "eligible": 0,
+      "coverage": null,
+      "palette": {
+        "meanSaturation": 0.25,
+        "hueDispersion": 0.104,
+        "luminance": 0.532
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 1,
+      "x": 125,
+      "y": 375,
+      "eligible": 0.8,
+      "coverage": 0.05,
+      "palette": {
+        "meanSaturation": 0.386,
+        "hueDispersion": 0.008,
+        "luminance": 0.476
+      }
+    },
+    {
+      "ix": 1,
+      "iy": 1,
+      "x": 375,
+      "y": 375,
+      "eligible": 0.32,
+      "coverage": 0.125,
+      "palette": {
+        "meanSaturation": 0.37,
+        "hueDispersion": 0.327,
+        "luminance": 0.478
+      }
+    },
+    {
+      "ix": 2,
+      "iy": 1,
+      "x": 625,
+      "y": 375,
+      "eligible": 0.16,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.33,
+        "hueDispersion": 0.263,
+        "luminance": 0.526
+      }
+    },
+    {
+      "ix": 3,
+      "iy": 1,
+      "x": 875,
+      "y": 375,
+      "eligible": 0.4,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.353,
+        "hueDispersion": 0.05,
+        "luminance": 0.521
+      }
+    },
+    {
+      "ix": 4,
+      "iy": 1,
+      "x": 1125,
+      "y": 375,
+      "eligible": 0.28,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.357,
+        "hueDispersion": 0.068,
+        "luminance": 0.523
+      }
+    },
+    {
+      "ix": 5,
+      "iy": 1,
+      "x": 1375,
+      "y": 375,
+      "eligible": 0.04,
+      "coverage": 1,
+      "palette": {
+        "meanSaturation": 0.317,
+        "hueDispersion": 0.07,
+        "luminance": 0.494
+      }
+    },
+    {
+      "ix": 6,
+      "iy": 1,
+      "x": 1625,
+      "y": 375,
+      "eligible": 0.36,
+      "coverage": 0.111,
+      "palette": {
+        "meanSaturation": 0.354,
+        "hueDispersion": 0.058,
+        "luminance": 0.509
+      }
+    },
+    {
+      "ix": 7,
+      "iy": 1,
+      "x": 1875,
+      "y": 375,
+      "eligible": 0.12,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.343,
+        "hueDispersion": 0.076,
+        "luminance": 0.532
+      }
+    },
+    {
+      "ix": 8,
+      "iy": 1,
+      "x": 2125,
+      "y": 375,
+      "eligible": 0.36,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.352,
+        "hueDispersion": 0.062,
+        "luminance": 0.52
+      }
+    },
+    {
+      "ix": 9,
+      "iy": 1,
+      "x": 2375,
+      "y": 375,
+      "eligible": 0.12,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.334,
+        "hueDispersion": 0.084,
+        "luminance": 0.503
+      }
+    },
+    {
+      "ix": 10,
+      "iy": 1,
+      "x": 2625,
+      "y": 375,
+      "eligible": 0,
+      "coverage": null,
+      "palette": {
+        "meanSaturation": 0.239,
+        "hueDispersion": 0.022,
+        "luminance": 0.556
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 1,
+      "x": 2875,
+      "y": 375,
+      "eligible": 0.4,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.303,
+        "hueDispersion": 0.081,
+        "luminance": 0.531
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 2,
+      "x": 125,
+      "y": 625,
+      "eligible": 0.8,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.399,
+        "hueDispersion": 0.007,
+        "luminance": 0.545
+      }
+    },
+    {
+      "ix": 1,
+      "iy": 2,
+      "x": 375,
+      "y": 625,
+      "eligible": 0.2,
+      "coverage": 0.2,
+      "palette": {
+        "meanSaturation": 0.338,
+        "hueDispersion": 0.054,
+        "luminance": 0.562
+      }
+    },
+    {
+      "ix": 2,
+      "iy": 2,
+      "x": 625,
+      "y": 625,
+      "eligible": 0.28,
+      "coverage": 0.429,
+      "palette": {
+        "meanSaturation": 0.341,
+        "hueDispersion": 0.445,
+        "luminance": 0.455
+      }
+    },
+    {
+      "ix": 3,
+      "iy": 2,
+      "x": 875,
+      "y": 625,
+      "eligible": 0.4,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.358,
+        "hueDispersion": 0.055,
+        "luminance": 0.477
+      }
+    },
+    {
+      "ix": 4,
+      "iy": 2,
+      "x": 1125,
+      "y": 625,
+      "eligible": 0.48,
+      "coverage": 0.167,
+      "palette": {
+        "meanSaturation": 0.385,
+        "hueDispersion": 0.035,
+        "luminance": 0.49
+      }
+    },
+    {
+      "ix": 5,
+      "iy": 2,
+      "x": 1375,
+      "y": 625,
+      "eligible": 0.72,
+      "coverage": 0.111,
+      "palette": {
+        "meanSaturation": 0.414,
+        "hueDispersion": 0.016,
+        "luminance": 0.527
+      }
+    },
+    {
+      "ix": 6,
+      "iy": 2,
+      "x": 1625,
+      "y": 625,
+      "eligible": 0.52,
+      "coverage": 0.615,
+      "palette": {
+        "meanSaturation": 0.365,
+        "hueDispersion": 0.052,
+        "luminance": 0.441
+      }
+    },
+    {
+      "ix": 7,
+      "iy": 2,
+      "x": 1875,
+      "y": 625,
+      "eligible": 0.6,
+      "coverage": 0.4,
+      "palette": {
+        "meanSaturation": 0.399,
+        "hueDispersion": 0.076,
+        "luminance": 0.479
+      }
+    },
+    {
+      "ix": 8,
+      "iy": 2,
+      "x": 2125,
+      "y": 625,
+      "eligible": 0.64,
+      "coverage": 0.188,
+      "palette": {
+        "meanSaturation": 0.342,
+        "hueDispersion": 0.033,
+        "luminance": 0.443
+      }
+    },
+    {
+      "ix": 9,
+      "iy": 2,
+      "x": 2375,
+      "y": 625,
+      "eligible": 0.24,
+      "coverage": 0.167,
+      "palette": {
+        "meanSaturation": 0.266,
+        "hueDispersion": 0.05,
+        "luminance": 0.528
+      }
+    },
+    {
+      "ix": 10,
+      "iy": 2,
+      "x": 2625,
+      "y": 625,
+      "eligible": 0.16,
+      "coverage": 0.5,
+      "palette": {
+        "meanSaturation": 0.28,
+        "hueDispersion": 0.069,
+        "luminance": 0.485
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 2,
+      "x": 2875,
+      "y": 625,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.432,
+        "hueDispersion": 0.011,
+        "luminance": 0.501
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 3,
+      "x": 125,
+      "y": 875,
+      "eligible": 0.8,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.452,
+        "hueDispersion": 0.005,
+        "luminance": 0.523
+      }
+    },
+    {
+      "ix": 1,
+      "iy": 3,
+      "x": 375,
+      "y": 875,
+      "eligible": 0.08,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.299,
+        "hueDispersion": 0.067,
+        "luminance": 0.545
+      }
+    },
+    {
+      "ix": 2,
+      "iy": 3,
+      "x": 625,
+      "y": 875,
+      "eligible": 0.04,
+      "coverage": 1,
+      "palette": {
+        "meanSaturation": 0.347,
+        "hueDispersion": 0.201,
+        "luminance": 0.481
+      }
+    },
+    {
+      "ix": 3,
+      "iy": 3,
+      "x": 875,
+      "y": 875,
+      "eligible": 0.12,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.356,
+        "hueDispersion": 0.338,
+        "luminance": 0.482
+      }
+    },
+    {
+      "ix": 4,
+      "iy": 3,
+      "x": 1125,
+      "y": 875,
+      "eligible": 0.88,
+      "coverage": 0.136,
+      "palette": {
+        "meanSaturation": 0.405,
+        "hueDispersion": 0.032,
+        "luminance": 0.505
+      }
+    },
+    {
+      "ix": 5,
+      "iy": 3,
+      "x": 1375,
+      "y": 875,
+      "eligible": 0.44,
+      "coverage": 0.273,
+      "palette": {
+        "meanSaturation": 0.385,
+        "hueDispersion": 0.042,
+        "luminance": 0.492
+      }
+    },
+    {
+      "ix": 6,
+      "iy": 3,
+      "x": 1625,
+      "y": 875,
+      "eligible": 0.6,
+      "coverage": 0.133,
+      "palette": {
+        "meanSaturation": 0.414,
+        "hueDispersion": 0.073,
+        "luminance": 0.482
+      }
+    },
+    {
+      "ix": 7,
+      "iy": 3,
+      "x": 1875,
+      "y": 875,
+      "eligible": 0.88,
+      "coverage": 0.5,
+      "palette": {
+        "meanSaturation": 0.343,
+        "hueDispersion": 0.029,
+        "luminance": 0.422
+      }
+    },
+    {
+      "ix": 8,
+      "iy": 3,
+      "x": 2125,
+      "y": 875,
+      "eligible": 0.2,
+      "coverage": 0.4,
+      "palette": {
+        "meanSaturation": 0.267,
+        "hueDispersion": 0.03,
+        "luminance": 0.53
+      }
+    },
+    {
+      "ix": 9,
+      "iy": 3,
+      "x": 2375,
+      "y": 875,
+      "eligible": 0.88,
+      "coverage": 0.318,
+      "palette": {
+        "meanSaturation": 0.362,
+        "hueDispersion": 0.045,
+        "luminance": 0.503
+      }
+    },
+    {
+      "ix": 10,
+      "iy": 3,
+      "x": 2625,
+      "y": 875,
+      "eligible": 0.4,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.343,
+        "hueDispersion": 0.06,
+        "luminance": 0.504
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 3,
+      "x": 2875,
+      "y": 875,
+      "eligible": 0.36,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.383,
+        "hueDispersion": 0.013,
+        "luminance": 0.503
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 4,
+      "x": 125,
+      "y": 1125,
+      "eligible": 0.64,
+      "coverage": 0.063,
+      "palette": {
+        "meanSaturation": 0.43,
+        "hueDispersion": 0.003,
+        "luminance": 0.511
+      }
+    },
+    {
+      "ix": 1,
+      "iy": 4,
+      "x": 375,
+      "y": 1125,
+      "eligible": 0.2,
+      "coverage": 0.8,
+      "palette": {
+        "meanSaturation": 0.301,
+        "hueDispersion": 0.081,
+        "luminance": 0.54
+      }
+    },
+    {
+      "ix": 2,
+      "iy": 4,
+      "x": 625,
+      "y": 1125,
+      "eligible": 0.6,
+      "coverage": 0.467,
+      "palette": {
+        "meanSaturation": 0.349,
+        "hueDispersion": 0.029,
+        "luminance": 0.408
+      }
+    },
+    {
+      "ix": 3,
+      "iy": 4,
+      "x": 875,
+      "y": 1125,
+      "eligible": 0.12,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.335,
+        "hueDispersion": 0.434,
+        "luminance": 0.453
+      }
+    },
+    {
+      "ix": 4,
+      "iy": 4,
+      "x": 1125,
+      "y": 1125,
+      "eligible": 0.16,
+      "coverage": 1,
+      "palette": {
+        "meanSaturation": 0.328,
+        "hueDispersion": 0.142,
+        "luminance": 0.491
+      }
+    },
+    {
+      "ix": 5,
+      "iy": 4,
+      "x": 1375,
+      "y": 1125,
+      "eligible": 0.64,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.426,
+        "hueDispersion": 0.034,
+        "luminance": 0.513
+      }
+    },
+    {
+      "ix": 6,
+      "iy": 4,
+      "x": 1625,
+      "y": 1125,
+      "eligible": 0.8,
+      "coverage": 0.15,
+      "palette": {
+        "meanSaturation": 0.435,
+        "hueDispersion": 0.019,
+        "luminance": 0.504
+      }
+    },
+    {
+      "ix": 7,
+      "iy": 4,
+      "x": 1875,
+      "y": 1125,
+      "eligible": 0.16,
+      "coverage": 0.5,
+      "palette": {
+        "meanSaturation": 0.273,
+        "hueDispersion": 0.055,
+        "luminance": 0.518
+      }
+    },
+    {
+      "ix": 8,
+      "iy": 4,
+      "x": 2125,
+      "y": 1125,
+      "eligible": 0.64,
+      "coverage": 0.125,
+      "palette": {
+        "meanSaturation": 0.366,
+        "hueDispersion": 0.042,
+        "luminance": 0.467
+      }
+    },
+    {
+      "ix": 9,
+      "iy": 4,
+      "x": 2375,
+      "y": 1125,
+      "eligible": 0.72,
+      "coverage": 0.111,
+      "palette": {
+        "meanSaturation": 0.393,
+        "hueDispersion": 0.038,
+        "luminance": 0.498
+      }
+    },
+    {
+      "ix": 10,
+      "iy": 4,
+      "x": 2625,
+      "y": 1125,
+      "eligible": 0.28,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.314,
+        "hueDispersion": 0.085,
+        "luminance": 0.525
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 4,
+      "x": 2875,
+      "y": 1125,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.44,
+        "hueDispersion": 0.018,
+        "luminance": 0.489
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 5,
+      "x": 125,
+      "y": 1375,
+      "eligible": 0.6,
+      "coverage": 0.067,
+      "palette": {
+        "meanSaturation": 0.454,
+        "hueDispersion": 0.002,
+        "luminance": 0.493
+      }
+    },
+    {
+      "ix": 1,
+      "iy": 5,
+      "x": 375,
+      "y": 1375,
+      "eligible": 0.2,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.292,
+        "hueDispersion": 0.04,
+        "luminance": 0.549
+      }
+    },
+    {
+      "ix": 2,
+      "iy": 5,
+      "x": 625,
+      "y": 1375,
+      "eligible": 0.56,
+      "coverage": 0.429,
+      "palette": {
+        "meanSaturation": 0.378,
+        "hueDispersion": 0.076,
+        "luminance": 0.474
+      }
+    },
+    {
+      "ix": 3,
+      "iy": 5,
+      "x": 875,
+      "y": 1375,
+      "eligible": 0.08,
+      "coverage": 0.5,
+      "palette": {
+        "meanSaturation": 0.202,
+        "hueDispersion": 0.286,
+        "luminance": 0.43
+      }
+    },
+    {
+      "ix": 4,
+      "iy": 5,
+      "x": 1125,
+      "y": 1375,
+      "eligible": 0,
+      "coverage": null,
+      "palette": {
+        "meanSaturation": 0.339,
+        "hueDispersion": 0.474,
+        "luminance": 0.476
+      }
+    },
+    {
+      "ix": 5,
+      "iy": 5,
+      "x": 1375,
+      "y": 1375,
+      "eligible": 0.28,
+      "coverage": 0.143,
+      "palette": {
+        "meanSaturation": 0.364,
+        "hueDispersion": 0.339,
+        "luminance": 0.463
+      }
+    },
+    {
+      "ix": 6,
+      "iy": 5,
+      "x": 1625,
+      "y": 1375,
+      "eligible": 0,
+      "coverage": null,
+      "palette": {
+        "meanSaturation": 0.295,
+        "hueDispersion": 0.103,
+        "luminance": 0.529
+      }
+    },
+    {
+      "ix": 7,
+      "iy": 5,
+      "x": 1875,
+      "y": 1375,
+      "eligible": 0.28,
+      "coverage": 0.143,
+      "palette": {
+        "meanSaturation": 0.354,
+        "hueDispersion": 0.054,
+        "luminance": 0.474
+      }
+    },
+    {
+      "ix": 8,
+      "iy": 5,
+      "x": 2125,
+      "y": 1375,
+      "eligible": 0.24,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.393,
+        "hueDispersion": 0.069,
+        "luminance": 0.476
+      }
+    },
+    {
+      "ix": 9,
+      "iy": 5,
+      "x": 2375,
+      "y": 1375,
+      "eligible": 0.56,
+      "coverage": 0.357,
+      "palette": {
+        "meanSaturation": 0.371,
+        "hueDispersion": 0.185,
+        "luminance": 0.46
+      }
+    },
+    {
+      "ix": 10,
+      "iy": 5,
+      "x": 2625,
+      "y": 1375,
+      "eligible": 0.2,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.313,
+        "hueDispersion": 0.083,
+        "luminance": 0.506
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 5,
+      "x": 2875,
+      "y": 1375,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.465,
+        "hueDispersion": 0.003,
+        "luminance": 0.464
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 6,
+      "x": 125,
+      "y": 1625,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.461,
+        "hueDispersion": 0.007,
+        "luminance": 0.506
+      }
+    },
+    {
+      "ix": 1,
+      "iy": 6,
+      "x": 375,
+      "y": 1625,
+      "eligible": 0.2,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.296,
+        "hueDispersion": 0.044,
+        "luminance": 0.56
+      }
+    },
+    {
+      "ix": 2,
+      "iy": 6,
+      "x": 625,
+      "y": 1625,
+      "eligible": 0.56,
+      "coverage": 0.5,
+      "palette": {
+        "meanSaturation": 0.359,
+        "hueDispersion": 0.157,
+        "luminance": 0.479
+      }
+    },
+    {
+      "ix": 3,
+      "iy": 6,
+      "x": 875,
+      "y": 1625,
+      "eligible": 0.24,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.378,
+        "hueDispersion": 0.068,
+        "luminance": 0.489
+      }
+    },
+    {
+      "ix": 4,
+      "iy": 6,
+      "x": 1125,
+      "y": 1625,
+      "eligible": 0.28,
+      "coverage": 0.143,
+      "palette": {
+        "meanSaturation": 0.348,
+        "hueDispersion": 0.059,
+        "luminance": 0.483
+      }
+    },
+    {
+      "ix": 5,
+      "iy": 6,
+      "x": 1375,
+      "y": 1625,
+      "eligible": 0,
+      "coverage": null,
+      "palette": {
+        "meanSaturation": 0.296,
+        "hueDispersion": 0.108,
+        "luminance": 0.532
+      }
+    },
+    {
+      "ix": 6,
+      "iy": 6,
+      "x": 1625,
+      "y": 1625,
+      "eligible": 0.28,
+      "coverage": 0.143,
+      "palette": {
+        "meanSaturation": 0.364,
+        "hueDispersion": 0.319,
+        "luminance": 0.454
+      }
+    },
+    {
+      "ix": 7,
+      "iy": 6,
+      "x": 1875,
+      "y": 1625,
+      "eligible": 0,
+      "coverage": null,
+      "palette": {
+        "meanSaturation": 0.346,
+        "hueDispersion": 0.458,
+        "luminance": 0.476
+      }
+    },
+    {
+      "ix": 8,
+      "iy": 6,
+      "x": 2125,
+      "y": 1625,
+      "eligible": 0.08,
+      "coverage": 0.5,
+      "palette": {
+        "meanSaturation": 0.365,
+        "hueDispersion": 0.185,
+        "luminance": 0.489
+      }
+    },
+    {
+      "ix": 9,
+      "iy": 6,
+      "x": 2375,
+      "y": 1625,
+      "eligible": 0.56,
+      "coverage": 0.429,
+      "palette": {
+        "meanSaturation": 0.393,
+        "hueDispersion": 0.081,
+        "luminance": 0.481
+      }
+    },
+    {
+      "ix": 10,
+      "iy": 6,
+      "x": 2625,
+      "y": 1625,
+      "eligible": 0.2,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.309,
+        "hueDispersion": 0.053,
+        "luminance": 0.524
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 6,
+      "x": 2875,
+      "y": 1625,
+      "eligible": 0.6,
+      "coverage": 0.067,
+      "palette": {
+        "meanSaturation": 0.452,
+        "hueDispersion": 0.009,
+        "luminance": 0.477
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 7,
+      "x": 125,
+      "y": 1875,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.437,
+        "hueDispersion": 0.014,
+        "luminance": 0.524
+      }
+    },
+    {
+      "ix": 1,
+      "iy": 7,
+      "x": 375,
+      "y": 1875,
+      "eligible": 0.28,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.29,
+        "hueDispersion": 0.054,
+        "luminance": 0.554
+      }
+    },
+    {
+      "ix": 2,
+      "iy": 7,
+      "x": 625,
+      "y": 1875,
+      "eligible": 0.72,
+      "coverage": 0.111,
+      "palette": {
+        "meanSaturation": 0.39,
+        "hueDispersion": 0.033,
+        "luminance": 0.501
+      }
+    },
+    {
+      "ix": 3,
+      "iy": 7,
+      "x": 875,
+      "y": 1875,
+      "eligible": 0.64,
+      "coverage": 0.125,
+      "palette": {
+        "meanSaturation": 0.364,
+        "hueDispersion": 0.025,
+        "luminance": 0.533
+      }
+    },
+    {
+      "ix": 4,
+      "iy": 7,
+      "x": 1125,
+      "y": 1875,
+      "eligible": 0.16,
+      "coverage": 0.5,
+      "palette": {
+        "meanSaturation": 0.259,
+        "hueDispersion": 0.047,
+        "luminance": 0.559
+      }
+    },
+    {
+      "ix": 5,
+      "iy": 7,
+      "x": 1375,
+      "y": 1875,
+      "eligible": 0.8,
+      "coverage": 0.15,
+      "palette": {
+        "meanSaturation": 0.431,
+        "hueDispersion": 0.014,
+        "luminance": 0.491
+      }
+    },
+    {
+      "ix": 6,
+      "iy": 7,
+      "x": 1625,
+      "y": 1875,
+      "eligible": 0.64,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.434,
+        "hueDispersion": 0.032,
+        "luminance": 0.506
+      }
+    },
+    {
+      "ix": 7,
+      "iy": 7,
+      "x": 1875,
+      "y": 1875,
+      "eligible": 0.16,
+      "coverage": 1,
+      "palette": {
+        "meanSaturation": 0.335,
+        "hueDispersion": 0.138,
+        "luminance": 0.493
+      }
+    },
+    {
+      "ix": 8,
+      "iy": 7,
+      "x": 2125,
+      "y": 1875,
+      "eligible": 0.12,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.346,
+        "hueDispersion": 0.381,
+        "luminance": 0.458
+      }
+    },
+    {
+      "ix": 9,
+      "iy": 7,
+      "x": 2375,
+      "y": 1875,
+      "eligible": 0.6,
+      "coverage": 0.6,
+      "palette": {
+        "meanSaturation": 0.354,
+        "hueDispersion": 0.056,
+        "luminance": 0.432
+      }
+    },
+    {
+      "ix": 10,
+      "iy": 7,
+      "x": 2625,
+      "y": 1875,
+      "eligible": 0.2,
+      "coverage": 0.8,
+      "palette": {
+        "meanSaturation": 0.322,
+        "hueDispersion": 0.101,
+        "luminance": 0.515
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 7,
+      "x": 2875,
+      "y": 1875,
+      "eligible": 0.64,
+      "coverage": 0.063,
+      "palette": {
+        "meanSaturation": 0.427,
+        "hueDispersion": 0.002,
+        "luminance": 0.446
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 8,
+      "x": 125,
+      "y": 2125,
+      "eligible": 0.36,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.377,
+        "hueDispersion": 0.01,
+        "luminance": 0.509
+      }
+    },
+    {
+      "ix": 1,
+      "iy": 8,
+      "x": 375,
+      "y": 2125,
+      "eligible": 0.4,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.325,
+        "hueDispersion": 0.029,
+        "luminance": 0.534
+      }
+    },
+    {
+      "ix": 2,
+      "iy": 8,
+      "x": 625,
+      "y": 2125,
+      "eligible": 0.88,
+      "coverage": 0.364,
+      "palette": {
+        "meanSaturation": 0.31,
+        "hueDispersion": 0.049,
+        "luminance": 0.501
+      }
+    },
+    {
+      "ix": 3,
+      "iy": 8,
+      "x": 875,
+      "y": 2125,
+      "eligible": 0.2,
+      "coverage": 0.4,
+      "palette": {
+        "meanSaturation": 0.252,
+        "hueDispersion": 0.01,
+        "luminance": 0.578
+      }
+    },
+    {
+      "ix": 4,
+      "iy": 8,
+      "x": 1125,
+      "y": 2125,
+      "eligible": 0.88,
+      "coverage": 0.5,
+      "palette": {
+        "meanSaturation": 0.34,
+        "hueDispersion": 0.025,
+        "luminance": 0.436
+      }
+    },
+    {
+      "ix": 5,
+      "iy": 8,
+      "x": 1375,
+      "y": 2125,
+      "eligible": 0.6,
+      "coverage": 0.133,
+      "palette": {
+        "meanSaturation": 0.407,
+        "hueDispersion": 0.065,
+        "luminance": 0.482
+      }
+    },
+    {
+      "ix": 6,
+      "iy": 8,
+      "x": 1625,
+      "y": 2125,
+      "eligible": 0.48,
+      "coverage": 0.25,
+      "palette": {
+        "meanSaturation": 0.388,
+        "hueDispersion": 0.048,
+        "luminance": 0.484
+      }
+    },
+    {
+      "ix": 7,
+      "iy": 8,
+      "x": 1875,
+      "y": 2125,
+      "eligible": 0.88,
+      "coverage": 0.136,
+      "palette": {
+        "meanSaturation": 0.394,
+        "hueDispersion": 0.022,
+        "luminance": 0.509
+      }
+    },
+    {
+      "ix": 8,
+      "iy": 8,
+      "x": 2125,
+      "y": 2125,
+      "eligible": 0.12,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.352,
+        "hueDispersion": 0.324,
+        "luminance": 0.49
+      }
+    },
+    {
+      "ix": 9,
+      "iy": 8,
+      "x": 2375,
+      "y": 2125,
+      "eligible": 0.04,
+      "coverage": 1,
+      "palette": {
+        "meanSaturation": 0.352,
+        "hueDispersion": 0.196,
+        "luminance": 0.491
+      }
+    },
+    {
+      "ix": 10,
+      "iy": 8,
+      "x": 2625,
+      "y": 2125,
+      "eligible": 0.08,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.318,
+        "hueDispersion": 0.057,
+        "luminance": 0.544
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 8,
+      "x": 2875,
+      "y": 2125,
+      "eligible": 0.8,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.454,
+        "hueDispersion": 0.002,
+        "luminance": 0.462
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 9,
+      "x": 125,
+      "y": 2375,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.429,
+        "hueDispersion": 0.013,
+        "luminance": 0.525
+      }
+    },
+    {
+      "ix": 1,
+      "iy": 9,
+      "x": 375,
+      "y": 2375,
+      "eligible": 0.16,
+      "coverage": 0.5,
+      "palette": {
+        "meanSaturation": 0.265,
+        "hueDispersion": 0.032,
+        "luminance": 0.559
+      }
+    },
+    {
+      "ix": 2,
+      "iy": 9,
+      "x": 625,
+      "y": 2375,
+      "eligible": 0.24,
+      "coverage": 0.333,
+      "palette": {
+        "meanSaturation": 0.249,
+        "hueDispersion": 0.051,
+        "luminance": 0.558
+      }
+    },
+    {
+      "ix": 3,
+      "iy": 9,
+      "x": 875,
+      "y": 2375,
+      "eligible": 0.64,
+      "coverage": 0.188,
+      "palette": {
+        "meanSaturation": 0.342,
+        "hueDispersion": 0.022,
+        "luminance": 0.446
+      }
+    },
+    {
+      "ix": 4,
+      "iy": 9,
+      "x": 1125,
+      "y": 2375,
+      "eligible": 0.6,
+      "coverage": 0.4,
+      "palette": {
+        "meanSaturation": 0.366,
+        "hueDispersion": 0.06,
+        "luminance": 0.487
+      }
+    },
+    {
+      "ix": 5,
+      "iy": 9,
+      "x": 1375,
+      "y": 2375,
+      "eligible": 0.52,
+      "coverage": 0.692,
+      "palette": {
+        "meanSaturation": 0.348,
+        "hueDispersion": 0.048,
+        "luminance": 0.456
+      }
+    },
+    {
+      "ix": 6,
+      "iy": 9,
+      "x": 1625,
+      "y": 2375,
+      "eligible": 0.76,
+      "coverage": 0.105,
+      "palette": {
+        "meanSaturation": 0.412,
+        "hueDispersion": 0.015,
+        "luminance": 0.53
+      }
+    },
+    {
+      "ix": 7,
+      "iy": 9,
+      "x": 1875,
+      "y": 2375,
+      "eligible": 0.48,
+      "coverage": 0.167,
+      "palette": {
+        "meanSaturation": 0.384,
+        "hueDispersion": 0.032,
+        "luminance": 0.483
+      }
+    },
+    {
+      "ix": 8,
+      "iy": 9,
+      "x": 2125,
+      "y": 2375,
+      "eligible": 0.4,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.349,
+        "hueDispersion": 0.05,
+        "luminance": 0.472
+      }
+    },
+    {
+      "ix": 9,
+      "iy": 9,
+      "x": 2375,
+      "y": 2375,
+      "eligible": 0.28,
+      "coverage": 0.429,
+      "palette": {
+        "meanSaturation": 0.348,
+        "hueDispersion": 0.445,
+        "luminance": 0.454
+      }
+    },
+    {
+      "ix": 10,
+      "iy": 9,
+      "x": 2625,
+      "y": 2375,
+      "eligible": 0.2,
+      "coverage": 0.2,
+      "palette": {
+        "meanSaturation": 0.335,
+        "hueDispersion": 0.057,
+        "luminance": 0.553
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 9,
+      "x": 2875,
+      "y": 2375,
+      "eligible": 0.8,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.402,
+        "hueDispersion": 0.004,
+        "luminance": 0.471
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 10,
+      "x": 125,
+      "y": 2625,
+      "eligible": 0.4,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.282,
+        "hueDispersion": 0.066,
+        "luminance": 0.592
+      }
+    },
+    {
+      "ix": 1,
+      "iy": 10,
+      "x": 375,
+      "y": 2625,
+      "eligible": 0,
+      "coverage": null,
+      "palette": {
+        "meanSaturation": 0.197,
+        "hueDispersion": 0.211,
+        "luminance": 0.64
+      }
+    },
+    {
+      "ix": 2,
+      "iy": 10,
+      "x": 625,
+      "y": 2625,
+      "eligible": 0.12,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.301,
+        "hueDispersion": 0.059,
+        "luminance": 0.564
+      }
+    },
+    {
+      "ix": 3,
+      "iy": 10,
+      "x": 875,
+      "y": 2625,
+      "eligible": 0.36,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.342,
+        "hueDispersion": 0.041,
+        "luminance": 0.54
+      }
+    },
+    {
+      "ix": 4,
+      "iy": 10,
+      "x": 1125,
+      "y": 2625,
+      "eligible": 0.12,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.31,
+        "hueDispersion": 0.049,
+        "luminance": 0.581
+      }
+    },
+    {
+      "ix": 5,
+      "iy": 10,
+      "x": 1375,
+      "y": 2625,
+      "eligible": 0.36,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.336,
+        "hueDispersion": 0.042,
+        "luminance": 0.57
+      }
+    },
+    {
+      "ix": 6,
+      "iy": 10,
+      "x": 1625,
+      "y": 2625,
+      "eligible": 0.04,
+      "coverage": 1,
+      "palette": {
+        "meanSaturation": 0.299,
+        "hueDispersion": 0.042,
+        "luminance": 0.532
+      }
+    },
+    {
+      "ix": 7,
+      "iy": 10,
+      "x": 1875,
+      "y": 2625,
+      "eligible": 0.28,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.341,
+        "hueDispersion": 0.038,
+        "luminance": 0.582
+      }
+    },
+    {
+      "ix": 8,
+      "iy": 10,
+      "x": 2125,
+      "y": 2625,
+      "eligible": 0.4,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.332,
+        "hueDispersion": 0.036,
+        "luminance": 0.558
+      }
+    },
+    {
+      "ix": 9,
+      "iy": 10,
+      "x": 2375,
+      "y": 2625,
+      "eligible": 0.16,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.315,
+        "hueDispersion": 0.254,
+        "luminance": 0.55
+      }
+    },
+    {
+      "ix": 10,
+      "iy": 10,
+      "x": 2625,
+      "y": 2625,
+      "eligible": 0.32,
+      "coverage": 0.125,
+      "palette": {
+        "meanSaturation": 0.37,
+        "hueDispersion": 0.308,
+        "luminance": 0.469
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 10,
+      "x": 2875,
+      "y": 2625,
+      "eligible": 0.8,
+      "coverage": 0.05,
+      "palette": {
+        "meanSaturation": 0.396,
+        "hueDispersion": 0.007,
+        "luminance": 0.494
+      }
+    },
+    {
+      "ix": 0,
+      "iy": 11,
+      "x": 125,
+      "y": 2875,
+      "eligible": 0,
+      "coverage": null,
+      "palette": {
+        "meanSaturation": 0.238,
+        "hueDispersion": 0.349,
+        "luminance": 0.565
+      }
+    },
+    {
+      "ix": 1,
+      "iy": 11,
+      "x": 375,
+      "y": 2875,
+      "eligible": 0.4,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.264,
+        "hueDispersion": 0.073,
+        "luminance": 0.578
+      }
+    },
+    {
+      "ix": 2,
+      "iy": 11,
+      "x": 625,
+      "y": 2875,
+      "eligible": 0.6,
+      "coverage": 0.067,
+      "palette": {
+        "meanSaturation": 0.436,
+        "hueDispersion": 0.015,
+        "luminance": 0.503
+      }
+    },
+    {
+      "ix": 3,
+      "iy": 11,
+      "x": 875,
+      "y": 2875,
+      "eligible": 0.56,
+      "coverage": 0.071,
+      "palette": {
+        "meanSaturation": 0.412,
+        "hueDispersion": 0.009,
+        "luminance": 0.503
+      }
+    },
+    {
+      "ix": 4,
+      "iy": 11,
+      "x": 1125,
+      "y": 2875,
+      "eligible": 0.44,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.411,
+        "hueDispersion": 0.012,
+        "luminance": 0.526
+      }
+    },
+    {
+      "ix": 5,
+      "iy": 11,
+      "x": 1375,
+      "y": 2875,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.416,
+        "hueDispersion": 0.018,
+        "luminance": 0.493
+      }
+    },
+    {
+      "ix": 6,
+      "iy": 11,
+      "x": 1625,
+      "y": 2875,
+      "eligible": 0.6,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.4,
+        "hueDispersion": 0.005,
+        "luminance": 0.559
+      }
+    },
+    {
+      "ix": 7,
+      "iy": 11,
+      "x": 1875,
+      "y": 2875,
+      "eligible": 0.56,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.414,
+        "hueDispersion": 0.01,
+        "luminance": 0.585
+      }
+    },
+    {
+      "ix": 8,
+      "iy": 11,
+      "x": 2125,
+      "y": 2875,
+      "eligible": 0.44,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.426,
+        "hueDispersion": 0.005,
+        "luminance": 0.528
+      }
+    },
+    {
+      "ix": 9,
+      "iy": 11,
+      "x": 2375,
+      "y": 2875,
+      "eligible": 0.72,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.437,
+        "hueDispersion": 0.009,
+        "luminance": 0.499
+      }
+    },
+    {
+      "ix": 10,
+      "iy": 11,
+      "x": 2625,
+      "y": 2875,
+      "eligible": 0.44,
+      "coverage": 0.091,
+      "palette": {
+        "meanSaturation": 0.376,
+        "hueDispersion": 0.183,
+        "luminance": 0.484
+      }
+    },
+    {
+      "ix": 11,
+      "iy": 11,
+      "x": 2875,
+      "y": 2875,
+      "eligible": 0.16,
+      "coverage": 0,
+      "palette": {
+        "meanSaturation": 0.357,
+        "hueDispersion": 0.318,
+        "luminance": 0.452
+      }
+    }
+  ],
+  "limitations": "Spatial, shape, baked-pigment and submission proxies, not visual scores or proof of bad art. Open combat space may be intentional; symmetry/asset repetition may be deliberate. Camera occlusion/lighting and real mobile GPU cost need independent review. Never auto-move objects.",
+  "sourceProfile": "B",
+  "readMs": 18.064313999999996,
+  "analysisMs": 133.32674
+}
