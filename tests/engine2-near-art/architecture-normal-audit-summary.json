@@ -1,0 +1,2543 @@
+{
+  "schema": "last-city-architecture-normal-audit/1.0",
+  "scope": "actual Sakura lab scene, unique geometry ids incl cached meshes and hero assets (read only)",
+  "geometryCount": 746,
+  "triangles": 994944,
+  "invalidTriangles": 2,
+  "missingNormalStreams": [
+    "edge-zhnec",
+    "edge-oni",
+    "Ninja crescent trace",
+    "edge-sakura",
+    "edge-nexia"
+  ],
+  "convention": {
+    "referenceSign": -1,
+    "note": "Engine CreateBox uses -1, authored procedural bridges explicitly ComputeNormals useRightHandedSystem:true, and imported assets may use +1; global opposite-winding counts are not invalid normals."
+  },
+  "rawAuditMs": 365.29999999998836,
+  "bridges": [
+    {
+      "names": [
+        "vermilion stone crossing"
+      ],
+      "material": "river crossings: stone and vermilion",
+      "backFaceCulling": false,
+      "vertices": 2728,
+      "triangles": 1364,
+      "opposed": 1364,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            479.28476831056946,
+            1.9855425022534694,
+            530.9909307761415
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            475.38563005541727,
+            1.9387150045069343,
+            526.4264922953438
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            488.22727791631104,
+            3.533732581575626,
+            531.2730847059535
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            485.5244306772256,
+            2.7830512907878173,
+            533.1877750267079
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            484.358333255124,
+            3.5337325815756295,
+            526.4369038794698
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "crossing stone debris"
+      ],
+      "material": "river crossings: stone and vermilion",
+      "backFaceCulling": false,
+      "vertices": 120,
+      "triangles": 40,
+      "opposed": 40,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            477.2464724614574,
+            3.403502430371008,
+            466.4580843796414
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            477.9920786806765,
+            3.403502430371008,
+            461.1886988515132
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            473.36998709577483,
+            3.403502430371008,
+            461.68543524079877
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            472.62438087655573,
+            3.403502430371008,
+            466.954820768927
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            537.3119942448321,
+            2.6336873724823815,
+            419.44324727913914
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "vermilion stone crossing"
+      ],
+      "material": "river crossings: stone and vermilion",
+      "backFaceCulling": false,
+      "vertices": 2728,
+      "triangles": 1364,
+      "opposed": 1364,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1462.0896484379853,
+            1.9855425022534723,
+            1580.3367584332075
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1457.7103004398366,
+            1.9387150045069381,
+            1576.2308250571177
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1471.0086219713514,
+            3.533732581575647,
+            1579.6296516520208
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1468.5337482371986,
+            2.7830512907878266,
+            1581.831110764115
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1466.6292739732028,
+            3.533732581575647,
+            1575.2503036538722
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "crossing stone debris"
+      ],
+      "material": "river crossings: stone and vermilion",
+      "backFaceCulling": false,
+      "vertices": 120,
+      "triangles": 40,
+      "opposed": 40,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1497.3218020407137,
+            3.0162450725445527,
+            1549.0257278577094
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1496.6743762361448,
+            3.0162450725445527,
+            1544.770485166795
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1493.1700813809964,
+            3.0162450725445527,
+            1544.9164521025375
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1493.817507185565,
+            3.0162450725445527,
+            1549.171694793452
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1554.2110346649988,
+            3.177012557373382,
+            1497.04673006704
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "vermilion stone crossing"
+      ],
+      "material": "river crossings: stone and vermilion",
+      "backFaceCulling": false,
+      "vertices": 2728,
+      "triangles": 1364,
+      "opposed": 1364,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2427.6880886230692,
+            1.9855425022534463,
+            2620.2682745261413
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2423.788950367917,
+            1.9387150045068953,
+            2615.703836045344
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2436.630598228811,
+            3.5337325815756464,
+            2620.5504284559534
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2433.927750989725,
+            2.783051290787821,
+            2622.465118776707
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2432.761653567624,
+            3.5337325815756366,
+            2615.71424762947
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "crossing stone debris"
+      ],
+      "material": "river crossings: stone and vermilion",
+      "backFaceCulling": false,
+      "vertices": 120,
+      "triangles": 40,
+      "opposed": 40,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2469.375855258197,
+            4.290745684993453,
+            2582.595520651712
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2470.2231800353093,
+            4.290745684993453,
+            2576.849883810238
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2465.171337860944,
+            4.290745684993453,
+            2577.419930291179
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2464.3240130838317,
+            4.290745684993453,
+            2583.165567132653
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2522.7372287505586,
+            3.5402385787339887,
+            2546.2176934197532
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "bridge-current-fragments"
+      ],
+      "material": "river crossings: stone and vermilion",
+      "backFaceCulling": false,
+      "vertices": 80,
+      "triangles": 44,
+      "opposed": 44,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -0.19920000000000002,
+            0.46,
+            0.1962
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            0.006199999999999965,
+            0.46,
+            0.2118
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            0.13619999999999996,
+            0.46,
+            0.05839999999999999
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            0.13099999999999998,
+            0.46,
+            -0.15739999999999998
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -0.06140000000000003,
+            0.46,
+            -0.2536
+          ]
+        }
+      ]
+    }
+  ],
+  "buildingKit": [
+    {
+      "names": [
+        "classic / castle",
+        "canopy fade castle"
+      ],
+      "material": "cedar and lacquer",
+      "backFaceCulling": false,
+      "vertices": 20023,
+      "triangles": 9790,
+      "opposed": 9790,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            0.9583333333333334,
+            0,
+            -0.7416666348775228
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -0.9583333333333334,
+            0,
+            0.7416666348775228
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            0.9583333333333334,
+            0.14666666587193808,
+            2.2249999046325684
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -0.9583333333333334,
+            0.29333333174387616,
+            2.2249999046325684
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2.875,
+            0.14666666587193808,
+            -0.7416666348775228
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "classic / shrine",
+        "canopy fade shrine"
+      ],
+      "material": "cedar and lacquer",
+      "backFaceCulling": false,
+      "vertices": 13673,
+      "triangles": 6676,
+      "opposed": 6676,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            0.7416666348775228,
+            0,
+            -0.6583333412806193
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -0.7416666348775228,
+            0,
+            0.6583333412806193
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            0.7416666348775228,
+            0.14666666587193808,
+            1.975000023841858
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -0.7416666348775228,
+            0.29333333174387616,
+            1.975000023841858
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2.2249999046325684,
+            0.14666666587193808,
+            -0.6583333412806193
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "classic / house",
+        "canopy fade house"
+      ],
+      "material": "cedar and lacquer",
+      "backFaceCulling": false,
+      "vertices": 7389,
+      "triangles": 3586,
+      "opposed": 3586,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            0.7416666348775228,
+            0,
+            -0.6583333412806193
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -0.7416666348775228,
+            0,
+            0.6583333412806193
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            0.7416666348775228,
+            0.14666666587193808,
+            1.975000023841858
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -0.7416666348775228,
+            0.29333333174387616,
+            1.975000023841858
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2.2249999046325684,
+            0.14666666587193808,
+            -0.6583333412806193
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "classic / inn"
+      ],
+      "material": "cedar and lacquer",
+      "backFaceCulling": false,
+      "vertices": 7391,
+      "triangles": 3586,
+      "opposed": 3586,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            0.8583333492279053,
+            0,
+            -0.8249999682108561
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -0.8583333492279053,
+            0,
+            0.8249999682108561
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            0.8583333492279053,
+            0.14666666587193808,
+            2.4749999046325684
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -0.8583333492279053,
+            0.29333333174387616,
+            2.4749999046325684
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2.575000047683716,
+            0.14666666587193808,
+            -0.8249999682108561
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "classic / wall"
+      ],
+      "material": "painted basalt",
+      "backFaceCulling": false,
+      "vertices": 336,
+      "triangles": 168,
+      "opposed": 168,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -1.707870324452718,
+            0,
+            -0.05666666726271311
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -1.8476851383845012,
+            0,
+            0.05666666726271311
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -1.707870324452718,
+            0.6666666666666666,
+            0.17000000178813934
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -1.8476851383845012,
+            1.3333333333333333,
+            0.17000000178813934
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -1.568055510520935,
+            0.6666666666666666,
+            -0.05666666726271311
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "classic / merchant"
+      ],
+      "material": "cedar and lacquer",
+      "backFaceCulling": false,
+      "vertices": 13720,
+      "triangles": 6700,
+      "opposed": 6700,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            0.9583333333333334,
+            0,
+            -0.7416666348775228
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -0.9583333333333334,
+            0,
+            0.7416666348775228
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            0.9583333333333334,
+            0.14666666587193808,
+            2.2249999046325684
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -0.9583333333333334,
+            0.29333333174387616,
+            2.2249999046325684
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2.875,
+            0.14666666587193808,
+            -0.7416666348775228
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "classic / villa"
+      ],
+      "material": "cedar and lacquer",
+      "backFaceCulling": false,
+      "vertices": 13735,
+      "triangles": 6700,
+      "opposed": 6700,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1.0749999682108562,
+            0,
+            -0.6583333412806193
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -1.0749999682108562,
+            0,
+            0.6583333412806193
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1.0749999682108562,
+            0.14666666587193808,
+            1.975000023841858
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -1.0749999682108562,
+            0.29333333174387616,
+            1.975000023841858
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            3.2249999046325684,
+            0.14666666587193808,
+            -0.6583333412806193
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "classic / forge",
+        "canopy fade forge"
+      ],
+      "material": "cedar and lacquer",
+      "backFaceCulling": false,
+      "vertices": 7658,
+      "triangles": 3694,
+      "opposed": 3694,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            0.7416666348775228,
+            0,
+            -0.6583333412806193
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -0.7416666348775228,
+            0,
+            0.6583333412806193
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            0.7416666348775228,
+            0.14666666587193808,
+            1.975000023841858
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -0.7416666348775228,
+            0.29333333174387616,
+            1.975000023841858
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2.2249999046325684,
+            0.14666666587193808,
+            -0.6583333412806193
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "classic / gate",
+        "canopy fade gate"
+      ],
+      "material": "cedar and lacquer",
+      "backFaceCulling": false,
+      "vertices": 5211,
+      "triangles": 2574,
+      "opposed": 2574,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -1.9266666571299236,
+            0,
+            -0.08333333333333333
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -2.0733333428700766,
+            0,
+            0.08333333333333333
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -1.9266666571299236,
+            1.0800000031789143,
+            0.25
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -2.0733333428700766,
+            2.1600000063578286,
+            0.25
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -1.7799999713897705,
+            1.0800000031789143,
+            -0.08333333333333333
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "classic / ruin",
+        "canopy fade ruin"
+      ],
+      "material": "painted basalt",
+      "backFaceCulling": false,
+      "vertices": 4572,
+      "triangles": 1572,
+      "opposed": 1572,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            0.7416666348775228,
+            0,
+            -0.6583333412806193
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -0.7416666348775228,
+            0,
+            0.6583333412806193
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            0.7416666348775228,
+            0.1399999956289927,
+            1.975000023841858
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            -0.7416666348775228,
+            0.2799999912579854,
+            1.975000023841858
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2.2249999046325684,
+            0.1399999956289927,
+            -0.6583333412806193
+          ]
+        }
+      ]
+    }
+  ],
+  "campTrim": [
+    {
+      "names": [
+        "camp trim scarab 0"
+      ],
+      "material": "living-camps \u2022 single palette",
+      "backFaceCulling": false,
+      "vertices": 1272,
+      "triangles": 640,
+      "opposed": 535,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -0.999,
+            -0.999,
+            -0.999
+          ],
+          "center": [
+            744.5141798952005,
+            2.8597419539334132,
+            1766.9547501081468
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -0.999,
+            -0.999,
+            -0.999
+          ],
+          "center": [
+            746.2732200375003,
+            2.7973955667829844,
+            1768.5349048122464
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            739.612718888521,
+            2.677728623808726,
+            1758.2251407239874
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            741.3717590308207,
+            2.7288278731998346,
+            1759.8052954280872
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            734.7112578818414,
+            2.61,
+            1749.4955313398284
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "camp trim scarab 1"
+      ],
+      "material": "living-camps \u2022 single palette",
+      "backFaceCulling": false,
+      "vertices": 1272,
+      "triangles": 640,
+      "opposed": 535,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -0.999,
+            -0.999,
+            -0.999
+          ],
+          "center": [
+            2255.4858201047996,
+            2.8597419539334195,
+            1233.0452498918532
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -0.999,
+            -0.999,
+            -0.999
+          ],
+          "center": [
+            2253.7267799624997,
+            2.797395566782989,
+            1231.4650951877536
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2260.3872811114793,
+            2.677728623808726,
+            1241.7748592760126
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2258.6282409691794,
+            2.7288278731998368,
+            1240.1947045719128
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2265.2887421181586,
+            2.61,
+            1250.5044686601716
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "camp trim plasmabeast 2"
+      ],
+      "material": "living-camps \u2022 single palette",
+      "backFaceCulling": false,
+      "vertices": 668,
+      "triangles": 322,
+      "opposed": 308,
+      "oblique": 0,
+      "degenerate": 8,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            838.8543569503864,
+            2.62,
+            745.2400228859696
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            837.3044632424317,
+            2.62,
+            745.2747741815383
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            836.0389163335557,
+            2.5300000000000002,
+            734.832727012437
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            834.7230190052751,
+            2.5300000000000002,
+            733.7837361327001
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            832.9477699729223,
+            2.62,
+            746.2725751972531
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "camp trim plasmabeast 3"
+      ],
+      "material": "living-camps \u2022 single palette",
+      "backFaceCulling": false,
+      "vertices": 668,
+      "triangles": 322,
+      "opposed": 308,
+      "oblique": 0,
+      "degenerate": 8,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2161.145643049614,
+            2.62,
+            2254.7599771140303
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2162.6955367575683,
+            2.62,
+            2254.7252258184617
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2163.9610836664447,
+            2.5300000000000002,
+            2265.167272987563
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2165.2769809947254,
+            2.5300000000000002,
+            2266.2162638673
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2167.0522300270773,
+            2.62,
+            2253.7274248027466
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "camp trim energygolem 4"
+      ],
+      "material": "living-camps \u2022 single palette",
+      "backFaceCulling": false,
+      "vertices": 306,
+      "triangles": 156,
+      "opposed": 138,
+      "oblique": 0,
+      "degenerate": 2,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 13,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1518.1175797428994,
+            2.54,
+            784.8460821042507
+          ]
+        },
+        {
+          "triangle": 15,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1523.3383303600267,
+            2.5386395768295964,
+            788.7810233990813
+          ]
+        },
+        {
+          "triangle": 16,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1522.7075846522805,
+            2.5350023071400734,
+            788.9664474384668
+          ]
+        },
+        {
+          "triangle": 17,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1457.117630392561,
+            2.51,
+            777.7817301774943
+          ]
+        },
+        {
+          "triangle": 18,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1454.701038403847,
+            2.518140937505865,
+            775.973085858897
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "camp trim energygolem 5"
+      ],
+      "material": "living-camps \u2022 single palette",
+      "backFaceCulling": false,
+      "vertices": 306,
+      "triangles": 156,
+      "opposed": 138,
+      "oblique": 0,
+      "degenerate": 2,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 13,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1481.8824202571006,
+            2.54,
+            2215.1539178957496
+          ]
+        },
+        {
+          "triangle": 15,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1476.6616696399733,
+            2.5386395768295977,
+            2211.2189766009187
+          ]
+        },
+        {
+          "triangle": 16,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1477.2924153477195,
+            2.5350023071400734,
+            2211.0335525615333
+          ]
+        },
+        {
+          "triangle": 17,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1542.882369607439,
+            2.51,
+            2222.218269822506
+          ]
+        },
+        {
+          "triangle": 18,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1545.298961596153,
+            2.518140937505865,
+            2224.026914141103
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "camp trim cyberwolf 6"
+      ],
+      "material": "living-camps \u2022 single palette",
+      "backFaceCulling": false,
+      "vertices": 1838,
+      "triangles": 926,
+      "opposed": 87,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1202.1568253758544,
+            2.6604307259453672,
+            515.6172847809245
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1204.2273777366745,
+            2.66,
+            516.2232115039452
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1208.3940444033412,
+            2.66,
+            517.006333139075
+          ]
+        },
+        {
+          "triangle": 5,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1210.2372190274868,
+            2.66,
+            518.1275117945416
+          ]
+        },
+        {
+          "triangle": 6,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1214.0592231765547,
+            2.66,
+            519.9623618949663
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "camp trim cyberwolf 7"
+      ],
+      "material": "living-camps \u2022 single palette",
+      "backFaceCulling": false,
+      "vertices": 1838,
+      "triangles": 926,
+      "opposed": 87,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1797.8431746241458,
+            2.6604307259453672,
+            2484.3827152190756
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1795.7726222633255,
+            2.66,
+            2483.7767884960554
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1791.6059555966588,
+            2.66,
+            2482.9936668609257
+          ]
+        },
+        {
+          "triangle": 5,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1789.7627809725134,
+            2.66,
+            2481.8724882054585
+          ]
+        },
+        {
+          "triangle": 6,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1785.9407768234453,
+            2.66,
+            2480.0376381050337
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "camp trim drone 8"
+      ],
+      "material": "living-camps \u2022 single palette",
+      "backFaceCulling": false,
+      "vertices": 248,
+      "triangles": 124,
+      "opposed": 100,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            572.6726029614916,
+            2.54,
+            1252.6191887120315
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            574.1002170554725,
+            2.54,
+            1249.1650357269777
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            577.5772913966313,
+            2.54,
+            1242.7232774214176
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            580.2180819586193,
+            2.54,
+            1240.078380437941
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            585.8956339542742,
+            2.54,
+            1235.4575905295126
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "camp trim drone 9"
+      ],
+      "material": "living-camps \u2022 single palette",
+      "backFaceCulling": false,
+      "vertices": 248,
+      "triangles": 124,
+      "opposed": 100,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2427.3273970385085,
+            2.54,
+            1747.3808112879685
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2425.8997829445275,
+            2.54,
+            1750.834964273022
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2422.4227086033684,
+            2.54,
+            1757.2767225785822
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2419.7819180413803,
+            2.54,
+            1759.921619562059
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2414.104366045726,
+            2.54,
+            1764.5424094704874
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "camp trim orebeetle 10"
+      ],
+      "material": "living-camps \u2022 single palette",
+      "backFaceCulling": false,
+      "vertices": 196,
+      "triangles": 98,
+      "opposed": 50,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1122.342596815841,
+            2.54,
+            1537.4011428279898
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1107.4707269939256,
+            2.54,
+            1537.2144666377565
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1092.5988571720102,
+            2.54,
+            1522.342596815841
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1092.7855333622435,
+            2.54,
+            1507.4707269939256
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1107.657403184159,
+            2.5450535802967136,
+            1492.5988571720102
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "camp trim orebeetle 11"
+      ],
+      "material": "living-camps \u2022 single palette",
+      "backFaceCulling": false,
+      "vertices": 196,
+      "triangles": 98,
+      "opposed": 50,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1877.657403184159,
+            2.54,
+            1462.5988571720102
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1892.5292730060744,
+            2.54,
+            1462.7855333622435
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1907.4011428279898,
+            2.54,
+            1477.657403184159
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1907.2144666377565,
+            2.54,
+            1492.5292730060744
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            1892.342596815841,
+            2.5450535802967136,
+            1507.4011428279898
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "camp trim lord 12"
+      ],
+      "material": "living-camps \u2022 single palette",
+      "backFaceCulling": false,
+      "vertices": 4036,
+      "triangles": 2068,
+      "opposed": 660,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            911.2381999374315,
+            2.61,
+            1349.031833281193
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            906.3727984999815,
+            2.61,
+            1344.977332083318
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            931.3806942320865,
+            2.66,
+            1371.981476760033
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            929.933086630724,
+            2.66,
+            1370.6014650816487
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            898.8983822438859,
+            2.61,
+            1359.0046195352036
+          ]
+        }
+      ]
+    },
+    {
+      "names": [
+        "camp trim guardian 13"
+      ],
+      "material": "living-camps \u2022 single palette",
+      "backFaceCulling": false,
+      "vertices": 380,
+      "triangles": 190,
+      "opposed": 94,
+      "oblique": 0,
+      "degenerate": 0,
+      "invalid": 0,
+      "missing": false,
+      "samples": [
+        {
+          "triangle": 0,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2090.0378044913828,
+            2.54,
+            1634.8798989766303
+          ]
+        },
+        {
+          "triangle": 1,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2102.7076242383155,
+            2.54,
+            1628.711723732047
+          ]
+        },
+        {
+          "triangle": 2,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2128.5969374345073,
+            2.54,
+            1626.0301193187324
+          ]
+        },
+        {
+          "triangle": 3,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2141.9174114369666,
+            2.54,
+            1630.627476235208
+          ]
+        },
+        {
+          "triangle": 4,
+          "dots": [
+            -1,
+            -1,
+            -1
+          ],
+          "center": [
+            2162.1201010233704,
+            2.54,
+            1647.037804491383
+          ]
+        }
+      ]
+    }
+  ],
+  "confirmedSourceDefect": "bridge beam side vertices authored opposite outward direction, 392/392 side quads inward in three independent source orientations, 290/290 top faces upward; source correction flips only inward side normals, no position/index edits. Actual native A/B pending."
+}
