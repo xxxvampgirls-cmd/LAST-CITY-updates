@@ -183,3 +183,14 @@ Actual matched engine off/A/B/C: A low-frequency localized ground contact, B str
 - ART-ARCHITECTURE-1810-012-meadow-rejected.jpg
 - ART-ARCHITECTURE-1810-012-report.md
 Owner accepted C monument normals, wants worked stone/moss/weathering, and selected Smart River Shader 1.1 B as visual direction. Reference boards were supplied separately, not rendered proof. Native read-only architecture audit 746 unique geoms including caches/heroes; do not confuse RH winding with bad outward normals. Actual three bridges each corrected 392/392 inward side quads to outward; 290/290 tops remain upward, geometry 2728 verts/4092 indices each exact. Matched bridge counts 147/133850/140, CPU render wall6.1→6.4ms software; GPU timing unavailable. Material A/B/1.1 shared existing atlas but too dark; rejected. Meadow A/B too small and C softens texture; rejected. Existing precinct C retained. 7 unit tests, actual native A/B errors zero. No new production build/approval. Please review bridge evidence and suggest only concrete material/shore approaches, do not duplicate previous evaluations. Next work continues independently on natural shoreline after integrating bridge lab patch and fixing stone material brightness by a different technique.
+
+
+## ART-RIVERBANK-1810-013 — stationary riverbed (22:18 IL)
+[Exact isolated native source/evidence](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/1a9616d0b4ff56579d035484e3a3ebdfae115772). Six new final Library files (real actual engine captures):
+- ART-RIVERBANK-1810-013-bridge-day.jpg
+- ART-RIVERBANK-1810-013-bridge-night.jpg
+- ART-RIVERBANK-1810-013-shore-day.jpg
+- ART-RIVERBANK-1810-013-shore-third-day.jpg
+- ART-RIVERBANK-1810-013-shore-third-night.jpg
+- ART-RIVERBANK-1810-013-report.md
+Additional earlier A preview already sent owner: ART-RIVERBANK-1810-013-preview-A.jpg. All final lower panels are B, upper prior 1.1 B shader. 76 stationary sand/silt pockets and 1473 atlas pebbles, gentle shallow alpha reveals substrate; 7 additional existing decorative moves safe, no new asset/pass or geometry. Actual bridge normals integrated all 3, width/geometry/nav unchanged. 5 exact matched camera/light draw/tri/texture counter sets; full native B836.4s26:28 settled10 rigs3 bridges, no errors. Software wall times only, no phone FPS claim. Provisional B visually improves edge material but core remains uniform, no self-score. v1.0 displaced bed due inherited canvas transform, rejected; v1.1 fix validated. User asks more actual screenshots; focus next one-house SMART RUINS (source audit complete; user concept boards not actual engine art), camps and ground; preserve trees and mountains. No release approval.
