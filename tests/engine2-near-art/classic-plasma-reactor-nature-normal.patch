@@ -1,0 +1,17 @@
+--- classic-plasma-reactor.mjs
++++ classic-plasma-reactor-nature-normal.mjs
+@@ -62,7 +62,13 @@
+  if(anchor){
+   const a=Math.atan2(p.y-anchor.y,p.x-anchor.x),c=Math.cos(a),s=Math.sin(a),Y=height(anchor.x,anchor.y),k=anchor.r/35;
+   const at=(u,y,v)=>[anchor.x+(c*u-s*v)*k,Y+y*k,anchor.y+(s*u+c*v)*k];
+-  const high=(ps,color,light=1,flat=false)=>face(details,ps.map(v=>at(...v)),color,light,flat);
++  const high=(ps,color,light=1,flat=false)=>{
++   const start=details.normals.length;face(details,ps.map(v=>at(...v)),color,light,flat);
++   // This anchored shelf/crystal kit has inward-facing vertex order. The
++   // shared two-sided material renders it, but lighting requires outward normals.
++   // Leave positions, indices, colors, UVs and all gameplay untouched.
++   if(!flat)for(let i=start;i<details.normals.length;i++)details.normals[i]*=-1;
++  };
+   function shelf(r0,r1,y0,y1,color){
+    for(let i=0;i<8;i++){
+     const t=i*TAU/8,n=(i+1)*TAU/8;

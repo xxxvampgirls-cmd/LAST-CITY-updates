@@ -1,0 +1,92 @@
+{
+  "result": "PASS real A/B/A. Black disk is foreground plasma reactor crystal shelf, not energygolem floor/model. Normal orientation inward/downward, corrected 344 anchored normals only.",
+  "trial": {
+    "name": "camp trim plasmabeast 2",
+    "vertices": 668,
+    "indices": 966,
+    "changed": 344,
+    "firstNormal": [
+      0.7017345931145599,
+      -0.10211665425006883,
+      -0.7050820872431203
+    ],
+    "corrected": [
+      -0.7017345931145599,
+      0.10211665425006883,
+      0.7050820872431203
+    ],
+    "unchangedPositions": true,
+    "unchangedIndices": true
+  },
+  "frames": [
+    {
+      "label": "golem-sparse",
+      "time": 150,
+      "draws": 162,
+      "triangles": 531366,
+      "textures": 136,
+      "eye": [
+        584.0773941951742,
+        81.17153602981568,
+        425.15922603482926
+      ],
+      "target": [
+        803.5386025397718,
+        53.93153741892611,
+        418.573419956931
+      ]
+    },
+    {
+      "label": "reactor-normal-correction",
+      "time": 150,
+      "draws": 162,
+      "triangles": 531366,
+      "textures": 136,
+      "eye": [
+        584.0773941951742,
+        81.17153602981568,
+        425.15922603482926
+      ],
+      "target": [
+        803.5386025397718,
+        53.93153741892611,
+        418.573419956931
+      ]
+    },
+    {
+      "label": "reactor-normal-restored",
+      "time": 150,
+      "draws": 162,
+      "triangles": 531366,
+      "textures": 136,
+      "eye": [
+        584.0773941951742,
+        81.17153602981568,
+        425.15922603482926
+      ],
+      "target": [
+        803.5386025397718,
+        53.93153741892611,
+        418.573419956931
+      ]
+    }
+  ],
+  "diskROI_luma": [
+    30.1426573,
+    68.7013986,
+    30.1426573
+  ],
+  "diff_mean_AB": [
+    0.230479,
+    0.238478,
+    0.254603
+  ],
+  "diff_mean_AC": [
+    0.030772,
+    0.026326,
+    0.021363
+  ],
+  "errors": [],
+  "previousFloorProbe": "Actual energygolem floor hidden/palette did not affect disk. Ray through screenshot pixels (784,271) first camp trim plasmabeast 2, 309.6 distance; actual energygolem anchor x1490 y770 behind. Original GLB 8 primitives, no pedestal; 2 loaded actual rig actors in native audit.",
+  "unit": "Original floor unchanged, 668 vertices 966 indices existing exact pos/color; 344 anchored normals corrected outward shelf sides, upward top, no-anchor unchanged. Source patch lab-only, not production; integrate opt-in gate at native living-camps callback later."
+}
