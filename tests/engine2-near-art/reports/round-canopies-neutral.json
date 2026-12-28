@@ -1,0 +1,33 @@
+{
+  "stats": {
+    "engine": "9.39.0",
+    "api": 2,
+    "assets": [
+      {
+        "name": "sakura-airy",
+        "triangles": 1658,
+        "vertices": 5450,
+        "alphaTest": true
+      },
+      {
+        "name": "sakura-rich",
+        "triangles": 1922,
+        "vertices": 6444,
+        "alphaTest": true
+      },
+      {
+        "name": "maple-airy",
+        "triangles": 1760,
+        "vertices": 5827,
+        "alphaTest": true
+      },
+      {
+        "name": "maple-rich",
+        "triangles": 1816,
+        "vertices": 6051,
+        "alphaTest": true
+      }
+    ]
+  },
+  "errors": []
+}

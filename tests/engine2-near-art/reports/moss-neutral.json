@@ -1,0 +1,61 @@
+{
+  "info": {
+    "size": {
+      "width": 1024,
+      "height": 512
+    },
+    "blend": true
+  },
+  "render": {
+    "engine": "9.39.0",
+    "api": 2,
+    "records": [
+      {
+        "id": 0,
+        "v": 779,
+        "tris": 416
+      },
+      {
+        "id": 1,
+        "v": 779,
+        "tris": 416
+      },
+      {
+        "id": 2,
+        "v": 779,
+        "tris": 416
+      },
+      {
+        "id": 3,
+        "v": 761,
+        "tris": 416
+      }
+    ]
+  },
+  "state": {
+    "draws": 100,
+    "ready": [
+      {
+        "name": "material-crag",
+        "ready": true,
+        "effect": true
+      },
+      {
+        "name": "material-limestone",
+        "ready": true,
+        "effect": true
+      },
+      {
+        "name": "material-basalt",
+        "ready": true,
+        "effect": true
+      },
+      {
+        "name": "material-peak",
+        "ready": true,
+        "effect": true
+      }
+    ]
+  },
+  "errors": []
+}
