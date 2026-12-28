@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {bakeGroundPixels as old} from './nature-ground-kernel.mjs';
+import {bakeGroundPixels as next} from './nature-ground-kernel-world.mjs';
+const src=new Uint8ClampedArray([90,146,83,255,145,135,110,255,70,110,155,255,122,122,122,255]);
+const tiles=Array.from({length:6},()=>new Float32Array([1,1,1]));
+const make=chroma=>({rgba:src.slice(),W:2,H:2,S:3000,periods:Array(6).fill(1),tiles,strength:.82,chroma});
+assert.deepEqual(old(make(0)),next(make(0)));
+assert.deepEqual(src,next(make(1)));
+const colored=Array.from({length:6},()=>new Float32Array([1.25,.86,.69]));
+const p={...make(.8),tiles:colored};
+assert.notDeepEqual(next(p),old({...p,rgba:src.slice()}));
+console.log('PASS pigment-preserving texture blending / disabled exact parity');

@@ -1,0 +1,19 @@
+--- nature-ground-loader.mjs	2026-12-28 17:17:38.082228362 +0200
++++ nature-ground-loader-world.mjs	2026-12-28 18:36:22.855326641 +0200
+@@ -1,6 +1,6 @@
+ // Call during async map preparation before native setup. If unsupported/aborted,
+ // retain the original terrain, never fall back to blocking the active match.
+-export async function prepareNatureGround(canvas,atlas,{S,meanLuma,strength=.82,signal,workerURL=new URL('./nature-ground-worker.mjs',import.meta.url),timeoutMs=12000}){
++export async function prepareNatureGround(canvas,atlas,{S,meanLuma,strength=.82,chroma=0,signal,workerURL=new URL('./nature-ground-worker.mjs',import.meta.url),timeoutMs=12000}){
+  let worker,timer;const start=performance.now();if(typeof Worker!=='function'||signal?.aborted)return {applied:false,reason:'worker unavailable'};
+  try{
+  const {width:W,height:H}=canvas,ctx=canvas.getContext('2d'),periods=[43,57,51,51,51,51].map(q=>Math.max(12,Math.round(q*W/S)));
+@@ -12,7 +12,7 @@
+   let done=false;const finish=(f,v)=>{if(done)return;done=true;clearTimeout(timer);signal?.removeEventListener('abort',abort);f(v)};const abort=()=>finish(reject,Error('ground aborted'));
+   worker.onmessage=({data})=>data.ok?finish(resolve,data):finish(reject,Error(data.error||'ground worker failed'));worker.onerror=()=>finish(reject,Error('ground worker error'));
+   timer=setTimeout(()=>finish(reject,Error('ground worker timeout')),timeoutMs);signal?.addEventListener('abort',abort,{once:true});
+-  if(signal?.aborted)return abort();worker.postMessage({rgba:data.buffer,W,H,S,periods,tiles,strength},[data.buffer,...tiles.map(t=>t.buffer)])
++  if(signal?.aborted)return abort();worker.postMessage({rgba:data.buffer,W,H,S,periods,tiles,strength,chroma},[data.buffer,...tiles.map(t=>t.buffer)])
+  });
+  if(signal?.aborted)return {applied:false,reason:'ground aborted'};
+  const applyStart=performance.now();ctx.putImageData(new ImageData(new Uint8ClampedArray(result.rgba),W,H),0,0);

@@ -1,0 +1,10 @@
+--- classic-terrain-nature-landscape.mjs	2026-12-28 18:02:52.000709307 +0200
++++ classic-terrain-intelligent-art.mjs	2026-12-28 18:36:22.857149284 +0200
+@@ -215,6 +215,7 @@
+     halo(g,rand()*S,rand()*S,r,r*(.4+rand()*.67),pal[1+i%3]+'56',rand()*TAU);
+   }
+   underpaintBattleground(g,S,valley,w,halo,random(993));
++  if(naturalFloor&&natureArt.paintComposition)natureArt.compositionStats=natureArt.paintComposition(g);
+   // Clusters of short grass follow the soil color beneath the roads and river.
+   for(let i=0;i<Math.min(6000,S*S/590);i++){
+     const x=rand()*S,y=rand()*S;
