@@ -1,0 +1,25 @@
+boot {
+  t: 3.016666666666661,
+  quality: 'Medium',
+  cap: 60,
+  programs: 64,
+  rigs: 10,
+  night: {
+    loaded: true,
+    sourceBones: 52,
+    visible: 0,
+    pool: 0,
+    triangles: 0,
+    skeletons: [],
+    actions: [],
+    rigFits: [],
+    fallback: false,
+    error: null
+  }
+}
+tower before { x: 777.9031854822081, y: 300, hp: 600, team: 1 }
+tower after {"hp":0,"shards":[{"count":28,"fade":0},{"count":28,"fade":0},{"count":28,"fade":0},{"count":28,"fade":0},{"count":28,"fade":0},{"count":28,"fade":0},{"count":28,"fade":10},{"count":28,"fade":24},{"count":28,"fade":28},{"count":28,"fade":28},{"count":28,"fade":28},{"count":28,"fade":28}]}
+bridge before { id: 0, x: 525.8349609375, y: 455.33203125, hp: 440 }
+bridge after { hp: 0, phase: 'closing', passable: 3 }
+visible bridge fragments 3
+{"time":205.3833333333454,"total":64,"match":0,"releases":3,"retained":{"retained":26,"limit":64,"acquired":26,"evicted":0},"keys":[],"errors":[]}

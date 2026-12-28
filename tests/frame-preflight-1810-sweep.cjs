@@ -12,7 +12,7 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),path=require('
   return orig.apply(this,args);
  }})}
  });
- await page.route('https://619367e7.last-city-classic.pages.dev/**',r=>{const u=new URL(r.request().url());const f=u.pathname==='/'?'index.html':u.pathname.split('/').pop();if(['classic-shader-retention.mjs','classic-combat.mjs','atmosphere.mjs','classic-night-hunt-view.mjs','babylon-engine.mjs'].includes(f))return r.fulfill({path:path.resolve('engine2-lab/preflight/'+f),contentType:f.endsWith('.html')?'text/html':'text/javascript'});return r.continue()});
+ await page.route('https://619367e7.last-city-classic.pages.dev/**',r=>{const u=new URL(r.request().url());const f=u.pathname==='/'?'index.html':u.pathname.split('/').pop();if(['classic-shader-retention.mjs','classic-combat.mjs','atmosphere.mjs','classic-night-hunt-view.mjs','babylon-engine.mjs','classic-world.mjs'].includes(f))return r.fulfill({path:path.resolve('engine2-lab/preflight/'+f),contentType:f.endsWith('.html')?'text/html':'text/javascript'});return r.continue()});
  await page.goto('https://619367e7.last-city-classic.pages.dev/?framebench=1&gpu=0',{waitUntil:'domcontentloaded',timeout:90000});
  await page.waitForFunction(()=>window.BABYLON&&!!document.querySelector('#lobby [data-action=play]'));
  await page.evaluate(()=>{
@@ -33,7 +33,26 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),path=require('
  await page.evaluate(()=>{shaderTrace.mode='match';$('speed').value='4';const eng=BABYLON.EngineStore.LastCreatedScene.getEngine();let compileStart=null;eng.onBeforeShaderCompilationObservable.add(()=>{compileStart=performance.now()});eng.onAfterShaderCompilationObservable.add(()=>{if(compileStart!==null)shaderTrace.timing.push({t:time,dt:performance.now()-compileStart});compileStart=null});});
  // A camera traversal is a visual-only diagnostic. It exposes all actual scene sites,
  // then samples multiple natural simulation stages in the real game.
- if(process.env.NIGHT_FIXTURE==='1'){
+ if(process.env.DEBRIS_FIXTURE==='1'){
+  const t=await page.evaluate(()=>{freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;time=190;
+   const z=towers.find(q=>q.team!==player.team&&alive(q)&&!towerProtected(q));if(!z)throw Error('no legal tower');
+   window.fixtureTower=z;cameraFree=true;cameraFocus={x:z.x,y:z.y};cam.x=z.x;cam.y=z.y;cameraZoom=cameraGoal=.78;return {x:z.x,y:z.y,hp:z.hp,team:z.team};
+  });console.log('tower before',t);
+  await page.waitForFunction(()=>{const q=window.fixtureTower;return BABYLON.EngineStore.LastCreatedScene.getTransformNodeByName('tower:'+q.team+':'+q.x+':'+q.y)?.isEnabled()},null,{timeout:30000});
+  await page.evaluate(()=>{const q=window.fixtureTower;hit(player,q,q.max*5);if(alive(q))throw Error('tower survived legal hit');window.fixtureShards=[];const s=BABYLON.EngineStore.LastCreatedScene;window.fixtureObs=s.onAfterRenderObservable.add(()=>{let a=s.meshes.filter(m=>m.name.endsWith(' shard')&&m.isEnabled());if(a.length)fixtureShards.push({count:a.length,fade:a.filter(m=>m.visibility<1).length})});});
+  await page.waitForTimeout(1600);
+  const tower=await page.evaluate(()=>{BABYLON.EngineStore.LastCreatedScene.onAfterRenderObservable.remove(window.fixtureObs);return {hp:fixtureTower.hp,shards:fixtureShards}});
+  console.log('tower after',JSON.stringify(tower));assert.ok(tower.shards.some(q=>q.count>0&&q.fade>0),'visible fading tower debris');
+  const b=await page.evaluate(()=>{const z=river.bridgeState?.bridges.find(q=>targetLegal(q));if(!z)throw Error('no legal bridge');
+   window.fixtureBridge=z;cameraFocus={x:z.x,y:z.y};cam.x=z.x;cam.y=z.y;return {id:z.id,x:z.x,y:z.y,hp:z.hp};
+  });console.log('bridge before',b);
+  await page.waitForTimeout(1400);
+  const bridge=await page.evaluate(()=>{let z=fixtureBridge;hit(player,z,z.max*2);time+=.2;advanceBridges(.2);return {hp:z.hp,phase:z.phase,passable:river.bridgeState.bridges.filter(river.bridgeState.isPassable).length}});
+  console.log('bridge after',bridge);assert.equal(bridge.hp,0);assert.ok(bridge.passable>=1);
+  await page.waitForFunction(()=>{let m=BABYLON.EngineStore.LastCreatedScene.getMeshByName('bridge-current-fragments');return m?.isEnabled()&&m.thinInstanceCount>0},null,{timeout:15000});
+  const fragments=await page.evaluate(()=>BABYLON.EngineStore.LastCreatedScene.getMeshByName('bridge-current-fragments').thinInstanceCount);console.log('visible bridge fragments',fragments);
+  await page.waitForTimeout(800);
+ }else if(process.env.NIGHT_FIXTURE==='1'){
   const fixture=await page.evaluate(()=>{
    freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;nightHunt.reset();
    const dt=1/30;time=nightHunt.config.startAt;
@@ -55,7 +74,7 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),path=require('
  await page.waitForTimeout(1500);
  }
 
- const p=await page.evaluate(()=>({trace:shaderTrace,stats:modernRenderer.info(),time,quality:classicHUD.quality,cap:classicHUD.limit}));fs.writeFileSync('engine2-lab/preflight/sweep.json',JSON.stringify(p,null,2));
+ const p=await page.evaluate(()=>({trace:shaderTrace,stats:modernRenderer.info(),time,quality:classicHUD.quality,cap:classicHUD.limit}));fs.writeFileSync(process.env.REPORT||'engine2-lab/preflight/sweep.json',JSON.stringify(p,null,2));
  const m=p.trace.programs.filter(e=>e.phase==='match');console.log(JSON.stringify({time:p.time,total:p.trace.programs.length,match:m.length,releases:p.trace.releases.length,retained:p.stats.shaderRetention,keys:m.map(x=>({t:x.t,e:x.effect?.name,hash:x.src?.map(s=>s?.hash)})),errors}));assert.deepEqual(errors,[]);
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
 

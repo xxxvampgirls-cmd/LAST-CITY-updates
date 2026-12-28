@@ -26,10 +26,26 @@ test('ordinary shaders keep original lifetime and repeated invocation never acqu
  const b=f.engine.createEffect({vertex:'pbr',fragment:'pbr'},{defines:'B'});for(let i=0;i<7;i++){const e=f.engine.createEffect({vertex:'pbr',fragment:'pbr'},{defines:'B'});e.dispose()}assert.equal(b.refs,2);assert.equal(cache.info().retained,1);b.dispose();cache.dispose();cache.dispose();assert.equal(f.cache.size,0);
 });
 test('warmup compiles the three observed untextured PBR forms without rendering gameplay meshes',async()=>{
- const calls=[],scene={};
+ const calls=[],scene={getMeshByName:()=>null};
  class M{constructor(name,s){this.name=name;this.scene=s}async forceCompilationAsync(mesh,opt){assert.equal(mesh.enabled,false);calls.push({instanced:opt.useInstances,blend:this.transparencyMode===2,color:mesh.useVertexColors})}dispose(){calls.push('materialDisposed')}}
  const mesh={enabled:true,setEnabled(v){this.enabled=v},dispose(){calls.push('meshDisposed')}};
  const B={PBRMaterial:M,MeshBuilder:{CreateBox:()=>mesh},Material:{MATERIAL_OPAQUE:0,MATERIAL_ALPHABLEND:2}};
  await api.warmPbrVariants(B,scene);
  assert.deepEqual(calls,[{instanced:false,blend:false,color:false},{instanced:true,blend:false,color:false},{instanced:true,blend:true,color:false},'meshDisposed','materialDisposed']);
+});
+
+test('explicit Standard preflight retains only the warmed default programs and releases scope on failure',async()=>{
+ const f=engineFixture(),cache=api.retainPbrEffects(f.engine,4);
+ const before=f.engine.createEffect('default',{defines:'unrelated'});assert.equal(before.refs,1);before.dispose();
+ await assert.rejects(cache.withStandard(async()=>{const a=f.engine.createEffect('default',{defines:'debris'});assert.equal(a.refs,2);a.dispose();throw Error('probe failure') }),/probe failure/);
+ const after=f.engine.createEffect('default',{defines:'unrelated-after'});assert.equal(after.refs,1);after.dispose();
+ const a=f.engine.createEffect('default',{defines:'debris'});assert.equal(a.refs,2);a.dispose();assert.equal(cache.info().retained,1);
+ cache.dispose();assert.equal(f.cache.size,0);
+});
+test('tower warmup never changes or disposes the shared atlas and compiles both shadow variants',async()=>{
+ const calls=[],texture={hasAlpha:false},scene={getTextureByName:n=>n==='garden atlas'?texture:null};
+ const mesh={enabled:true,visibility:1,setEnabled(v){this.enabled=v},dispose(){calls.push('meshDisposed')}};
+ class M{constructor(){}async forceCompilationAsync(m,o){assert.equal(this.diffuseTexture,texture);assert.equal(m.enabled,false);assert.equal(m.visibility,.5);assert.equal(o.useInstances,false);calls.push(m.receiveShadows)}dispose(){assert.equal(this.diffuseTexture,null);calls.push('materialDisposed')}}
+ const B={StandardMaterial:M,MeshBuilder:{CreateBox:()=>mesh},Color3:class{constructor(){}}};
+ await api.warmTowerShardVariants(B,scene);assert.deepEqual(calls,[false,true,'meshDisposed','materialDisposed']);
 });

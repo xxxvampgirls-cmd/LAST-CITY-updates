@@ -1,0 +1,809 @@
+{
+  "time": 204.9833333333451,
+  "quality": "Medium",
+  "cap": 60,
+  "stats": {
+    "shaderRetention": {
+      "retained": 23,
+      "limit": 64,
+      "acquired": 23,
+      "evicted": 0
+    },
+    "thirdHorizon": {
+      "enabled": false,
+      "width": 1024,
+      "height": 512,
+      "drawLayer": 0,
+      "angle": 0,
+      "vertical": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    "cameraMode": 1,
+    "cameraPosition": {
+      "x": -1045.0285717330732,
+      "y": 3386.13811429112,
+      "z": 4494.695400974331
+    },
+    "snowTrackCount": 0,
+    "heroShadows": {
+      "count": 0,
+      "maxLength": 0,
+      "farWidthRatio": 1.1,
+      "source": "skinned-native"
+    },
+    "graphicsPreset": {
+      "tier": "Medium",
+      "shadows": true,
+      "shadowMapSize": 1024,
+      "customHeroShadowCasters": 13,
+      "bloom": false,
+      "fxaa": false,
+      "abilityLight": false
+    },
+    "engine": "Babylon.js 9.39.0",
+    "api": "WebGL",
+    "riggedHeroes": 10,
+    "customHeroAssets": 10,
+    "classicJungleAssets": 3,
+    "final04": {
+      "lod": "LOD1",
+      "loaded": [
+        "juk",
+        "lord2",
+        "cherepaha"
+      ],
+      "fxEnabled": true,
+      "fxAssets": [
+        "juk",
+        "lord2"
+      ],
+      "mayk": {
+        "candidate": true,
+        "bones": 21,
+        "scarf": 981,
+        "clip": "Sword_Idle"
+      },
+      "units": [
+        {
+          "type": "juk",
+          "reviveUntil": 0,
+          "fx": "final04-fx-Break",
+          "visualHeight": 28.867748911542552
+        },
+        {
+          "type": "juk",
+          "clip": "jungle-Death_Collapse",
+          "reviveUntil": 0,
+          "fx": "final04-fx-Break",
+          "visualHeight": 28.867748911542552
+        },
+        {
+          "type": "lord2",
+          "clip": "jungle-Idle",
+          "reviveUntil": 0,
+          "fx": null,
+          "visualHeight": 155
+        }
+      ]
+    },
+    "energyGolemLoaded": true,
+    "fortresses": [
+      {
+        "name": "Дворец Лазурного сада",
+        "visible": false,
+        "destroying": false,
+        "sections": 5
+      }
+    ],
+    "rigTriangles": 0,
+    "roninAction": "Sword_Idle",
+    "renderedFrames": 179,
+    "sakuraNative": 22,
+    "sakuraAction": "Idle_Loop",
+    "campArt": {
+      "sites": 14,
+      "visible": 2,
+      "sanctuaries": 1,
+      "batches": 28,
+      "materials": 1,
+      "scarabRuins": 2,
+      "plasmaReactors": 2,
+      "plasmaCrystals": 2,
+      "cyberwolfFoundries": 2,
+      "energyQuarries": 2,
+      "energyQuarryRocks": 2,
+      "triangles": 9890
+    },
+    "towerDustParticles": 10,
+    "morningMist": 0,
+    "dayNight": {
+      "phase": "day",
+      "sun": 0.82,
+      "hemi": 0.74,
+      "lamp": 0,
+      "mist": 0
+    },
+    "drawCalls": 38,
+    "meanFPS": 5,
+    "resolution": "936×432",
+    "animations": 1529,
+    "nightHunt": {
+      "loaded": true,
+      "sourceBones": 52,
+      "visible": 0,
+      "pool": 0,
+      "triangles": 0,
+      "skeletons": [],
+      "actions": [],
+      "rigFits": [],
+      "fallback": false,
+      "error": null
+    },
+    "partyFoxStats": {
+      "active": 0,
+      "animated": 0,
+      "pool": 5,
+      "fallback": false,
+      "companions": []
+    },
+    "foxClips": 13,
+    "foxVisible": false,
+    "fps": 10,
+    "scale": 113,
+    "mobile": true,
+    "shadows": true,
+    "art": "hand-painted",
+    "referenceStatus": "off",
+    "surfaceTextures": 1,
+    "terrainSource": "Sakura Battleground · 129²",
+    "waterCount": 3,
+    "worldBatches": 30,
+    "worldInstances": 1681,
+    "sceneryGLB": 24,
+    "sceneryPlaced": 1681,
+    "sceneryErrors": 0,
+    "bridgeVisuals": [
+      {
+        "id": 0,
+        "variant": "closed",
+        "wear": 10,
+        "triangles": 616,
+        "water": true,
+        "debris": true
+      },
+      {
+        "id": 1,
+        "variant": "intact",
+        "wear": 0,
+        "triangles": 1364,
+        "water": false,
+        "debris": false
+      },
+      {
+        "id": 2,
+        "variant": "intact",
+        "wear": 0,
+        "triangles": 1364,
+        "water": false,
+        "debris": false
+      }
+    ],
+    "droneCanopyFocus": null,
+    "droneCanopyFaded": 0,
+    "nightPanels": 0,
+    "foliageLevels": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "sceneryVisible": 140,
+    "particles": 21,
+    "bloom": false,
+    "p95": 313.9,
+    "p99": 401.1,
+    "fps1low": 2,
+    "samples": 176,
+    "cpu": 12.2,
+    "gpuMs": null,
+    "frameMs": 99.9,
+    "activeMeshes": 64,
+    "quality": "balanced",
+    "activeIndices": 984252,
+    "cachedModels": 425,
+    "instanceCount": 1,
+    "cachedGeometryMiB": 73.8,
+    "poseTriangles": 238,
+    "rawTriangles": 0
+  },
+  "programs": [
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": null,
+      "hashes": [
+        "d3810938",
+        "d9e43e79"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": null,
+      "hashes": [
+        "660f49c0",
+        "cf26c8f7"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "62df3152",
+        "b7a0fc80"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": null,
+      "hashes": [
+        "f62a3ea6",
+        "b025e4c2"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "dc6bd51c",
+        "a6ac944f"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "b0e8cd86",
+        "47cdbd47"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "7d8e073c",
+        "8712a046"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "ccedc6f3",
+        "d2826b9d"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "58799a9d",
+        "ea71f1eb"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "7c07bbd4",
+        "fb620c9a"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "14c11231",
+        "9ee4c526"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "6ef3868f",
+        "5b42013f"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "f4b7da1e",
+        "b585f34b"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "20c769d",
+        "bebf44ce"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "e2fafff2",
+        "9ee1677d"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "2fbee0f8",
+        "bb62177c"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "46b7ee11",
+        "3daef462"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "6b4ad6d",
+        "f08e0e21"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "5559522d",
+        "74bce1af"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "760e65a2",
+        "1cb114d4"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "51d7cc6b",
+        "555de6ae"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "770318f2",
+        "f8f2f329"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "b1bf3b7d",
+        "636dc332"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "classicShortHeroShadow",
+      "hashes": [
+        "4385914b",
+        "8fa64dbb"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "a0c57d0b",
+        "6e0e44c7"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "327e45ba",
+        "a5e44fad"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "80e92ae2",
+        "dcbc4ca4"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "71b36762",
+        "ee2b13d"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "7025b12d",
+        "8bc6794"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "classicShortHeroShadow",
+      "hashes": [
+        "cca86c99",
+        "85e04cd9"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "4009324e",
+        "3f341be0"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "6f0a8546",
+        "33dc6bd1"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "76eb9ca6",
+        "ce6731ce"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "2522dcbf",
+        "b1edf7a4"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "classicShortHeroShadow",
+      "hashes": [
+        "697fac36",
+        "16fdfd82"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "700fc26d",
+        "e28fbb8a"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "a5bd0807",
+        "79ed878e"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "classicShortHeroShadow",
+      "hashes": [
+        "a2ab236",
+        "7537f176"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "e2a31683",
+        "a3c41201"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "5eb8bb6e",
+        "3ca0415c"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "f92aedee",
+        "52101fc"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "12d05d87",
+        "fa9e58fe"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "91258553",
+        "fc29c731"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "d44d7265",
+        "8a007bab"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "cb01666c",
+        "41906c3f"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "20fbe054",
+        "3211b8fb"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "caf2e148",
+        "2434914a"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": null,
+      "hashes": [
+        "d8521cc2",
+        "c19c9fe2"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "classicShortHeroShadow",
+      "hashes": [
+        "310ab3a2",
+        "62c95007"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "classicShortHeroShadow",
+      "hashes": [
+        "99c514b8",
+        "a2f0a101"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "1afb1622",
+        "6a724a10"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "e0f81c7b",
+        "4306a45"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "efd41a35",
+        "387533d7"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "ee870d39",
+        "730e0213"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "a0d84d7d",
+        "66f60245"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "cd223a6b",
+        "ef04f7c"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "33a8ecf3",
+        "64a84f04"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "pbr",
+      "hashes": [
+        "eeb51ffd",
+        "9bafde76"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0,
+      "name": "default",
+      "hashes": [
+        "7728f3fc",
+        "f7a321c7"
+      ]
+    },
+    {
+      "phase": "loading",
+      "t": 0.11666666666666665,
+      "name": "default",
+      "hashes": [
+        "8c3115a7",
+        "85d3d5e"
+      ]
+    },
+    {
+      "phase": "match",
+      "t": 190,
+      "name": "default",
+      "hashes": [
+        "5a7af730",
+        "60824f57"
+      ]
+    },
+    {
+      "phase": "match",
+      "t": 190,
+      "name": "default",
+      "hashes": [
+        "7afe290b",
+        "21c65fbb"
+      ]
+    },
+    {
+      "phase": "match",
+      "t": 201.11666666667534,
+      "name": "default",
+      "hashes": [
+        "cc6b186e",
+        "5c9e5100"
+      ]
+    }
+  ],
+  "timing": [
+    {
+      "t": 190,
+      "dt": 10.100000000093132
+    },
+    {
+      "t": 190,
+      "dt": 9.700000000186265
+    },
+    {
+      "t": 201.11666666667534,
+      "dt": 8.699999999953434
+    }
+  ]
+}
