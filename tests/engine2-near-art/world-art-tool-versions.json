@@ -181,13 +181,32 @@
         "smart-river-shader.test.mjs",
         "test-native-smart-river-abc.cjs"
       ],
-      "status": "unit pass; native shader comparison pending",
+      "status": "native valid; visual gain minor, superseded by v1.1 experiment",
       "profiles": {
         "off": "C control same scene",
         "A": "low frequency depth pigment, alpha",
         "B": "additional stone tint and weak current glint"
       },
-      "invariant": "Existing material/atlas/geometry/positions of all strategic objects/nav/bridges/width. Only authorized cosmetic shoreline placement changes; fallback for any invalid candidate. No additional sampler/uniform/RTT/render pass. GLSL native only; backend fallback C."
+      "invariant": "Existing material/atlas/geometry/positions of all strategic objects/nav/bridges/width. Only authorized cosmetic shoreline placement changes; fallback for any invalid candidate. No additional sampler/uniform/RTT/render pass. GLSL native only; backend fallback C.",
+      "sourceCommit": "852891ae60c445424328b2ef7cc0a7efd65d8df0",
+      "evidence": [
+        "smart-river-v1.0-report.json"
+      ],
+      "selection": "not production"
+    },
+    {
+      "id": "lc-smart-river-shader",
+      "version": "1.1.0-lab",
+      "contract": 1,
+      "previous": "1.0.0-lab",
+      "source": "smart-river-shader-v1.1.mjs",
+      "sha256": "65aa64ca1e9c92f347384d2b1dcbdff9e18b783afb47204cbf1d60000be055d3",
+      "tests": [
+        "smart-river-shader-v1.1.test.mjs",
+        "test-native-smart-river-v1.1.cjs"
+      ],
+      "status": "unit pass; native compare pending",
+      "changes": "Multiplicative tint preserves C atlas detail; stronger stationary low-frequency edge feather and trig-free glint, same existing texture and pass. Position logic unchanged."
     }
   ]
 }

@@ -1,0 +1,2900 @@
+{
+  "profile": "C+A/B smart plugin",
+  "enabled": {
+    "wallMs": 79718,
+    "info": {
+      "status": {
+        "enabled": true,
+        "prepareMs": 2748.5,
+        "assets": 14,
+        "worker": {
+          "applied": true,
+          "preparedMs": 11.800000000046566,
+          "workerMs": 501,
+          "applyMs": 1.5,
+          "totalMs": 530.1999999999534
+        },
+        "horizon": {
+          "applied": true,
+          "size": [
+            1024,
+            512
+          ],
+          "seamMax": 0,
+          "extraTexture": 0,
+          "extraDraws": 0
+        },
+        "worldArt": {
+          "profile": "B",
+          "counts": {
+            "rock": 48,
+            "forest": 511,
+            "meadow": 358,
+            "river": 138,
+            "mountain": 78,
+            "camp": 14,
+            "architecture": 88,
+            "road": 1144
+          },
+          "width": 384,
+          "temporaryBytes": 5308416,
+          "ms": 183.39999999990687
+        },
+        "meadowPatches": 240,
+        "shorePoints": 377,
+        "meadowDecorations": 578,
+        "meadowFlowers": 30
+      },
+      "pools": {
+        "count": 72,
+        "triangles": 6912,
+        "enabled": false,
+        "alpha": 0
+      },
+      "embeddedExteriorPeaks": 24,
+      "active": true,
+      "batches": [
+        {
+          "key": "maple",
+          "items": 71,
+          "visible": 1,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1354,
+          "alphaTest": true
+        },
+        {
+          "key": "maple-rich",
+          "items": 54,
+          "visible": 2,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1410,
+          "alphaTest": true
+        },
+        {
+          "key": "pine",
+          "items": 161,
+          "visible": 5,
+          "ghost": false,
+          "level": 0,
+          "triangles": 990,
+          "alphaTest": true
+        },
+        {
+          "key": "sakura-rich",
+          "items": 48,
+          "visible": 11,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1496,
+          "alphaTest": true
+        },
+        {
+          "key": "sakura",
+          "items": 64,
+          "visible": 14,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1272,
+          "alphaTest": true
+        },
+        {
+          "key": "limestone",
+          "items": 118,
+          "visible": 22,
+          "ghost": false,
+          "level": 3,
+          "triangles": 104,
+          "alphaTest": false
+        },
+        {
+          "key": "flower",
+          "items": 196,
+          "visible": 11,
+          "ghost": false,
+          "level": 2,
+          "triangles": 14,
+          "alphaTest": true
+        },
+        {
+          "key": "basalt",
+          "items": 142,
+          "visible": 0,
+          "ghost": false,
+          "level": 3,
+          "triangles": 104,
+          "alphaTest": false
+        },
+        {
+          "key": "bamboo",
+          "items": 120,
+          "visible": 8,
+          "ghost": false,
+          "level": 0,
+          "triangles": 1920,
+          "alphaTest": true
+        },
+        {
+          "key": "grass",
+          "items": 896,
+          "visible": 49,
+          "ghost": false,
+          "level": 1,
+          "triangles": 12,
+          "alphaTest": true
+        },
+        {
+          "key": "sakura-landmark",
+          "items": 1,
+          "visible": 1,
+          "ghost": false,
+          "level": 2,
+          "triangles": 1986,
+          "alphaTest": true
+        },
+        {
+          "key": "cedar",
+          "items": 60,
+          "visible": 9,
+          "ghost": false,
+          "level": 1,
+          "triangles": 46,
+          "alphaTest": true
+        },
+        {
+          "key": "vermilion",
+          "items": 68,
+          "visible": 0,
+          "ghost": false,
+          "level": 2,
+          "triangles": 30,
+          "alphaTest": true
+        },
+        {
+          "key": "bush",
+          "items": 12,
+          "visible": 0,
+          "ghost": false,
+          "level": 2,
+          "triangles": 30,
+          "alphaTest": true
+        },
+        {
+          "key": "crag",
+          "items": 20,
+          "visible": 0,
+          "ghost": false,
+          "level": 3,
+          "triangles": 104,
+          "alphaTest": false
+        },
+        {
+          "key": "peak",
+          "items": 2,
+          "visible": 0,
+          "ghost": false,
+          "level": 0,
+          "triangles": 416,
+          "alphaTest": false
+        }
+      ],
+      "total": 2235
+    }
+  },
+  "initial": {
+    "x": 219.44722215136426,
+    "y": 2704.1852454804884,
+    "t": 3.016666666666661,
+    "score": [
+      0,
+      0
+    ],
+    "bases": [
+      1900,
+      1900
+    ]
+  },
+  "frames": [
+    {
+      "label": "day-off",
+      "time": 150,
+      "mode": 0,
+      "triangles": 790284,
+      "draws": 195,
+      "rigs": 10,
+      "textures": 138,
+      "eye": [
+        1408.0422742355354,
+        82.0474406305949,
+        1752.881494576054
+      ],
+      "target": [
+        1589.2529593896556,
+        57.407440802637154,
+        1876.8544022988954
+      ],
+      "night": {
+        "visible": false,
+        "strength": 0,
+        "front": 0,
+        "texture": [
+          128,
+          128
+        ],
+        "shadow": false
+      },
+      "fortress": {
+        "ready": true,
+        "texture": {
+          "width": 1024,
+          "height": 1024
+        },
+        "emission": 0.06
+      },
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.74,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.82,
+          "direction": [
+            0.45,
+            -0.9,
+            0.35
+          ]
+        }
+      ],
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 2748.5,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 11.800000000046566,
+            "workerMs": 501,
+            "applyMs": 1.5,
+            "totalMs": 530.1999999999534
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          },
+          "worldArt": {
+            "profile": "B",
+            "counts": {
+              "rock": 48,
+              "forest": 511,
+              "meadow": 358,
+              "river": 138,
+              "mountain": 78,
+              "camp": 14,
+              "architecture": 88,
+              "road": 1144
+            },
+            "width": 384,
+            "temporaryBytes": 5308416,
+            "ms": 183.39999999990687
+          },
+          "meadowPatches": 240,
+          "shorePoints": 377,
+          "meadowDecorations": 578,
+          "meadowFlowers": 30
+        },
+        "pools": {
+          "count": 72,
+          "triangles": 6912,
+          "enabled": false,
+          "alpha": 0
+        },
+        "embeddedExteriorPeaks": 24,
+        "active": true,
+        "batches": [
+          {
+            "key": "maple",
+            "items": 71,
+            "visible": 25,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1354,
+            "alphaTest": true
+          },
+          {
+            "key": "maple-rich",
+            "items": 54,
+            "visible": 22,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1410,
+            "alphaTest": true
+          },
+          {
+            "key": "pine",
+            "items": 161,
+            "visible": 48,
+            "ghost": false,
+            "level": 1,
+            "triangles": 724,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-rich",
+            "items": 48,
+            "visible": 18,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1496,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura",
+            "items": 64,
+            "visible": 21,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1272,
+            "alphaTest": true
+          },
+          {
+            "key": "limestone",
+            "items": 118,
+            "visible": 76,
+            "ghost": false,
+            "level": 1,
+            "triangles": 208,
+            "alphaTest": false
+          },
+          {
+            "key": "flower",
+            "items": 196,
+            "visible": 97,
+            "ghost": false,
+            "level": 3,
+            "triangles": 8,
+            "alphaTest": true
+          },
+          {
+            "key": "basalt",
+            "items": 142,
+            "visible": 8,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "bamboo",
+            "items": 120,
+            "visible": 69,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1400,
+            "alphaTest": true
+          },
+          {
+            "key": "grass",
+            "items": 896,
+            "visible": 398,
+            "ghost": false,
+            "level": 2,
+            "triangles": 8,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-landmark",
+            "items": 1,
+            "visible": 1,
+            "ghost": false,
+            "level": 2,
+            "triangles": 1986,
+            "alphaTest": true
+          },
+          {
+            "key": "cedar",
+            "items": 60,
+            "visible": 39,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "vermilion",
+            "items": 68,
+            "visible": 18,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "bush",
+            "items": 12,
+            "visible": 9,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "crag",
+            "items": 20,
+            "visible": 12,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "peak",
+            "items": 2,
+            "visible": 0,
+            "ghost": false,
+            "level": 0,
+            "triangles": 416,
+            "alphaTest": false
+          }
+        ],
+        "total": 2235
+      },
+      "timing": {
+        "cpuRenderWallMedianMs": 7.900000000139698,
+        "frameIntervalMedianMs": 236,
+        "samples": 12,
+        "gpuTimerSupported": false,
+        "gpuTimerCount": 0,
+        "gpuTimerAverageMs": null,
+        "usedJsHeapBytes": 532436366,
+        "gardenAtlas": {
+          "width": 2048,
+          "height": 2048
+        }
+      },
+      "shader": {
+        "active": true,
+        "mode": "off",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_PERSPECTIVE\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": false,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    },
+    {
+      "label": "day-A",
+      "time": 150,
+      "mode": 0,
+      "triangles": 790284,
+      "draws": 195,
+      "rigs": 10,
+      "textures": 138,
+      "eye": [
+        1408.0422742355354,
+        82.0474406305949,
+        1752.881494576054
+      ],
+      "target": [
+        1589.2529593896556,
+        57.407440802637154,
+        1876.8544022988954
+      ],
+      "night": {
+        "visible": false,
+        "strength": 0,
+        "front": 0,
+        "texture": [
+          128,
+          128
+        ],
+        "shadow": false
+      },
+      "fortress": {
+        "ready": true,
+        "texture": {
+          "width": 1024,
+          "height": 1024
+        },
+        "emission": 0.06
+      },
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.74,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.82,
+          "direction": [
+            0.45,
+            -0.9,
+            0.35
+          ]
+        }
+      ],
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 2748.5,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 11.800000000046566,
+            "workerMs": 501,
+            "applyMs": 1.5,
+            "totalMs": 530.1999999999534
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          },
+          "worldArt": {
+            "profile": "B",
+            "counts": {
+              "rock": 48,
+              "forest": 511,
+              "meadow": 358,
+              "river": 138,
+              "mountain": 78,
+              "camp": 14,
+              "architecture": 88,
+              "road": 1144
+            },
+            "width": 384,
+            "temporaryBytes": 5308416,
+            "ms": 183.39999999990687
+          },
+          "meadowPatches": 240,
+          "shorePoints": 377,
+          "meadowDecorations": 578,
+          "meadowFlowers": 30
+        },
+        "pools": {
+          "count": 72,
+          "triangles": 6912,
+          "enabled": false,
+          "alpha": 0
+        },
+        "embeddedExteriorPeaks": 24,
+        "active": true,
+        "batches": [
+          {
+            "key": "maple",
+            "items": 71,
+            "visible": 25,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1354,
+            "alphaTest": true
+          },
+          {
+            "key": "maple-rich",
+            "items": 54,
+            "visible": 22,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1410,
+            "alphaTest": true
+          },
+          {
+            "key": "pine",
+            "items": 161,
+            "visible": 48,
+            "ghost": false,
+            "level": 1,
+            "triangles": 724,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-rich",
+            "items": 48,
+            "visible": 18,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1496,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura",
+            "items": 64,
+            "visible": 21,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1272,
+            "alphaTest": true
+          },
+          {
+            "key": "limestone",
+            "items": 118,
+            "visible": 76,
+            "ghost": false,
+            "level": 1,
+            "triangles": 208,
+            "alphaTest": false
+          },
+          {
+            "key": "flower",
+            "items": 196,
+            "visible": 97,
+            "ghost": false,
+            "level": 3,
+            "triangles": 8,
+            "alphaTest": true
+          },
+          {
+            "key": "basalt",
+            "items": 142,
+            "visible": 8,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "bamboo",
+            "items": 120,
+            "visible": 69,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1400,
+            "alphaTest": true
+          },
+          {
+            "key": "grass",
+            "items": 896,
+            "visible": 398,
+            "ghost": false,
+            "level": 2,
+            "triangles": 8,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-landmark",
+            "items": 1,
+            "visible": 1,
+            "ghost": false,
+            "level": 2,
+            "triangles": 1986,
+            "alphaTest": true
+          },
+          {
+            "key": "cedar",
+            "items": 60,
+            "visible": 39,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "vermilion",
+            "items": 68,
+            "visible": 18,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "bush",
+            "items": 12,
+            "visible": 9,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "crag",
+            "items": 20,
+            "visible": 12,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "peak",
+            "items": 2,
+            "visible": 0,
+            "ghost": false,
+            "level": 0,
+            "triangles": 416,
+            "alphaTest": false
+          }
+        ],
+        "total": 2235
+      },
+      "timing": {
+        "cpuRenderWallMedianMs": 8.5,
+        "frameIntervalMedianMs": 282.5,
+        "samples": 12,
+        "gpuTimerSupported": false,
+        "gpuTimerCount": 0,
+        "gpuTimerAverageMs": null,
+        "usedJsHeapBytes": 534273886,
+        "gardenAtlas": {
+          "width": 2048,
+          "height": 2048
+        }
+      },
+      "shader": {
+        "active": true,
+        "mode": "A",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define LC_SMART_RIVER\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_PERSPECTIVE\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": true,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    },
+    {
+      "label": "day-B",
+      "time": 150,
+      "mode": 0,
+      "triangles": 790284,
+      "draws": 195,
+      "rigs": 10,
+      "textures": 138,
+      "eye": [
+        1408.0422742355354,
+        82.0474406305949,
+        1752.881494576054
+      ],
+      "target": [
+        1589.2529593896556,
+        57.407440802637154,
+        1876.8544022988954
+      ],
+      "night": {
+        "visible": false,
+        "strength": 0,
+        "front": 0,
+        "texture": [
+          128,
+          128
+        ],
+        "shadow": false
+      },
+      "fortress": {
+        "ready": true,
+        "texture": {
+          "width": 1024,
+          "height": 1024
+        },
+        "emission": 0.06
+      },
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.74,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.82,
+          "direction": [
+            0.45,
+            -0.9,
+            0.35
+          ]
+        }
+      ],
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 2748.5,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 11.800000000046566,
+            "workerMs": 501,
+            "applyMs": 1.5,
+            "totalMs": 530.1999999999534
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          },
+          "worldArt": {
+            "profile": "B",
+            "counts": {
+              "rock": 48,
+              "forest": 511,
+              "meadow": 358,
+              "river": 138,
+              "mountain": 78,
+              "camp": 14,
+              "architecture": 88,
+              "road": 1144
+            },
+            "width": 384,
+            "temporaryBytes": 5308416,
+            "ms": 183.39999999990687
+          },
+          "meadowPatches": 240,
+          "shorePoints": 377,
+          "meadowDecorations": 578,
+          "meadowFlowers": 30
+        },
+        "pools": {
+          "count": 72,
+          "triangles": 6912,
+          "enabled": false,
+          "alpha": 0
+        },
+        "embeddedExteriorPeaks": 24,
+        "active": true,
+        "batches": [
+          {
+            "key": "maple",
+            "items": 71,
+            "visible": 25,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1354,
+            "alphaTest": true
+          },
+          {
+            "key": "maple-rich",
+            "items": 54,
+            "visible": 22,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1410,
+            "alphaTest": true
+          },
+          {
+            "key": "pine",
+            "items": 161,
+            "visible": 48,
+            "ghost": false,
+            "level": 1,
+            "triangles": 724,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-rich",
+            "items": 48,
+            "visible": 18,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1496,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura",
+            "items": 64,
+            "visible": 21,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1272,
+            "alphaTest": true
+          },
+          {
+            "key": "limestone",
+            "items": 118,
+            "visible": 76,
+            "ghost": false,
+            "level": 1,
+            "triangles": 208,
+            "alphaTest": false
+          },
+          {
+            "key": "flower",
+            "items": 196,
+            "visible": 97,
+            "ghost": false,
+            "level": 3,
+            "triangles": 8,
+            "alphaTest": true
+          },
+          {
+            "key": "basalt",
+            "items": 142,
+            "visible": 8,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "bamboo",
+            "items": 120,
+            "visible": 69,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1400,
+            "alphaTest": true
+          },
+          {
+            "key": "grass",
+            "items": 896,
+            "visible": 398,
+            "ghost": false,
+            "level": 2,
+            "triangles": 8,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-landmark",
+            "items": 1,
+            "visible": 1,
+            "ghost": false,
+            "level": 2,
+            "triangles": 1986,
+            "alphaTest": true
+          },
+          {
+            "key": "cedar",
+            "items": 60,
+            "visible": 39,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "vermilion",
+            "items": 68,
+            "visible": 18,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "bush",
+            "items": 12,
+            "visible": 9,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "crag",
+            "items": 20,
+            "visible": 12,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "peak",
+            "items": 2,
+            "visible": 0,
+            "ghost": false,
+            "level": 0,
+            "triangles": 416,
+            "alphaTest": false
+          }
+        ],
+        "total": 2235
+      },
+      "timing": {
+        "cpuRenderWallMedianMs": 8.199999999953434,
+        "frameIntervalMedianMs": 303,
+        "samples": 12,
+        "gpuTimerSupported": false,
+        "gpuTimerCount": 0,
+        "gpuTimerAverageMs": null,
+        "usedJsHeapBytes": 564068818,
+        "gardenAtlas": {
+          "width": 2048,
+          "height": 2048
+        }
+      },
+      "shader": {
+        "active": true,
+        "mode": "B",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define LC_SMART_RIVER\n#define LC_SMART_RIVER_RICH\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_PERSPECTIVE\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": true,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    },
+    {
+      "label": "night-off",
+      "time": 390,
+      "mode": 0,
+      "triangles": 809505,
+      "draws": 238,
+      "rigs": 10,
+      "textures": 138,
+      "eye": [
+        1408.0422742355354,
+        82.0474406305949,
+        1752.881494576054
+      ],
+      "target": [
+        1589.2529593896556,
+        57.407440802637154,
+        1876.8544022988954
+      ],
+      "night": {
+        "visible": false,
+        "strength": 1,
+        "front": -0.5878638513835736,
+        "texture": [
+          128,
+          128
+        ],
+        "shadow": false
+      },
+      "fortress": {
+        "ready": true,
+        "texture": {
+          "width": 1024,
+          "height": 1024
+        },
+        "emission": 0.76
+      },
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.54,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.66,
+          "direction": [
+            0.9114693286561006,
+            -0.24192189559966776,
+            -0.332712277123434
+          ]
+        }
+      ],
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 2748.5,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 11.800000000046566,
+            "workerMs": 501,
+            "applyMs": 1.5,
+            "totalMs": 530.1999999999534
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          },
+          "worldArt": {
+            "profile": "B",
+            "counts": {
+              "rock": 48,
+              "forest": 511,
+              "meadow": 358,
+              "river": 138,
+              "mountain": 78,
+              "camp": 14,
+              "architecture": 88,
+              "road": 1144
+            },
+            "width": 384,
+            "temporaryBytes": 5308416,
+            "ms": 183.39999999990687
+          },
+          "meadowPatches": 240,
+          "shorePoints": 377,
+          "meadowDecorations": 578,
+          "meadowFlowers": 30
+        },
+        "pools": {
+          "count": 72,
+          "triangles": 6912,
+          "enabled": true,
+          "alpha": 0.72
+        },
+        "embeddedExteriorPeaks": 24,
+        "active": true,
+        "batches": [
+          {
+            "key": "maple",
+            "items": 71,
+            "visible": 25,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1354,
+            "alphaTest": true
+          },
+          {
+            "key": "maple-rich",
+            "items": 54,
+            "visible": 22,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1410,
+            "alphaTest": true
+          },
+          {
+            "key": "pine",
+            "items": 161,
+            "visible": 48,
+            "ghost": false,
+            "level": 1,
+            "triangles": 724,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-rich",
+            "items": 48,
+            "visible": 18,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1496,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura",
+            "items": 64,
+            "visible": 21,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1272,
+            "alphaTest": true
+          },
+          {
+            "key": "limestone",
+            "items": 118,
+            "visible": 76,
+            "ghost": false,
+            "level": 1,
+            "triangles": 208,
+            "alphaTest": false
+          },
+          {
+            "key": "flower",
+            "items": 196,
+            "visible": 97,
+            "ghost": false,
+            "level": 3,
+            "triangles": 8,
+            "alphaTest": true
+          },
+          {
+            "key": "basalt",
+            "items": 142,
+            "visible": 8,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "bamboo",
+            "items": 120,
+            "visible": 69,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1400,
+            "alphaTest": true
+          },
+          {
+            "key": "grass",
+            "items": 896,
+            "visible": 398,
+            "ghost": false,
+            "level": 2,
+            "triangles": 8,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-landmark",
+            "items": 1,
+            "visible": 1,
+            "ghost": false,
+            "level": 2,
+            "triangles": 1986,
+            "alphaTest": true
+          },
+          {
+            "key": "cedar",
+            "items": 60,
+            "visible": 39,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "vermilion",
+            "items": 68,
+            "visible": 18,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "bush",
+            "items": 12,
+            "visible": 9,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "crag",
+            "items": 20,
+            "visible": 12,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "peak",
+            "items": 2,
+            "visible": 0,
+            "ghost": false,
+            "level": 0,
+            "triangles": 416,
+            "alphaTest": false
+          }
+        ],
+        "total": 2235
+      },
+      "timing": {
+        "cpuRenderWallMedianMs": 9,
+        "frameIntervalMedianMs": 275.60000000009313,
+        "samples": 12,
+        "gpuTimerSupported": false,
+        "gpuTimerCount": 0,
+        "gpuTimerAverageMs": null,
+        "usedJsHeapBytes": 525450274,
+        "gardenAtlas": {
+          "width": 2048,
+          "height": 2048
+        }
+      },
+      "shader": {
+        "active": true,
+        "mode": "off",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_PERSPECTIVE\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": false,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    },
+    {
+      "label": "night-A",
+      "time": 390,
+      "mode": 0,
+      "triangles": 809505,
+      "draws": 238,
+      "rigs": 10,
+      "textures": 138,
+      "eye": [
+        1408.0422742355354,
+        82.0474406305949,
+        1752.881494576054
+      ],
+      "target": [
+        1589.2529593896556,
+        57.407440802637154,
+        1876.8544022988954
+      ],
+      "night": {
+        "visible": false,
+        "strength": 1,
+        "front": -0.5878638513835736,
+        "texture": [
+          128,
+          128
+        ],
+        "shadow": false
+      },
+      "fortress": {
+        "ready": true,
+        "texture": {
+          "width": 1024,
+          "height": 1024
+        },
+        "emission": 0.76
+      },
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.54,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.66,
+          "direction": [
+            0.9114693286561006,
+            -0.24192189559966776,
+            -0.332712277123434
+          ]
+        }
+      ],
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 2748.5,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 11.800000000046566,
+            "workerMs": 501,
+            "applyMs": 1.5,
+            "totalMs": 530.1999999999534
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          },
+          "worldArt": {
+            "profile": "B",
+            "counts": {
+              "rock": 48,
+              "forest": 511,
+              "meadow": 358,
+              "river": 138,
+              "mountain": 78,
+              "camp": 14,
+              "architecture": 88,
+              "road": 1144
+            },
+            "width": 384,
+            "temporaryBytes": 5308416,
+            "ms": 183.39999999990687
+          },
+          "meadowPatches": 240,
+          "shorePoints": 377,
+          "meadowDecorations": 578,
+          "meadowFlowers": 30
+        },
+        "pools": {
+          "count": 72,
+          "triangles": 6912,
+          "enabled": true,
+          "alpha": 0.72
+        },
+        "embeddedExteriorPeaks": 24,
+        "active": true,
+        "batches": [
+          {
+            "key": "maple",
+            "items": 71,
+            "visible": 25,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1354,
+            "alphaTest": true
+          },
+          {
+            "key": "maple-rich",
+            "items": 54,
+            "visible": 22,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1410,
+            "alphaTest": true
+          },
+          {
+            "key": "pine",
+            "items": 161,
+            "visible": 48,
+            "ghost": false,
+            "level": 1,
+            "triangles": 724,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-rich",
+            "items": 48,
+            "visible": 18,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1496,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura",
+            "items": 64,
+            "visible": 21,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1272,
+            "alphaTest": true
+          },
+          {
+            "key": "limestone",
+            "items": 118,
+            "visible": 76,
+            "ghost": false,
+            "level": 1,
+            "triangles": 208,
+            "alphaTest": false
+          },
+          {
+            "key": "flower",
+            "items": 196,
+            "visible": 97,
+            "ghost": false,
+            "level": 3,
+            "triangles": 8,
+            "alphaTest": true
+          },
+          {
+            "key": "basalt",
+            "items": 142,
+            "visible": 8,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "bamboo",
+            "items": 120,
+            "visible": 69,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1400,
+            "alphaTest": true
+          },
+          {
+            "key": "grass",
+            "items": 896,
+            "visible": 398,
+            "ghost": false,
+            "level": 2,
+            "triangles": 8,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-landmark",
+            "items": 1,
+            "visible": 1,
+            "ghost": false,
+            "level": 2,
+            "triangles": 1986,
+            "alphaTest": true
+          },
+          {
+            "key": "cedar",
+            "items": 60,
+            "visible": 39,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "vermilion",
+            "items": 68,
+            "visible": 18,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "bush",
+            "items": 12,
+            "visible": 9,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "crag",
+            "items": 20,
+            "visible": 12,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "peak",
+            "items": 2,
+            "visible": 0,
+            "ghost": false,
+            "level": 0,
+            "triangles": 416,
+            "alphaTest": false
+          }
+        ],
+        "total": 2235
+      },
+      "timing": {
+        "cpuRenderWallMedianMs": 9.699999999953434,
+        "frameIntervalMedianMs": 288.89999999990687,
+        "samples": 12,
+        "gpuTimerSupported": false,
+        "gpuTimerCount": 0,
+        "gpuTimerAverageMs": null,
+        "usedJsHeapBytes": 527279862,
+        "gardenAtlas": {
+          "width": 2048,
+          "height": 2048
+        }
+      },
+      "shader": {
+        "active": true,
+        "mode": "A",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define LC_SMART_RIVER\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_PERSPECTIVE\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": true,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    },
+    {
+      "label": "night-B",
+      "time": 390,
+      "mode": 0,
+      "triangles": 809505,
+      "draws": 238,
+      "rigs": 10,
+      "textures": 138,
+      "eye": [
+        1408.0422742355354,
+        82.0474406305949,
+        1752.881494576054
+      ],
+      "target": [
+        1589.2529593896556,
+        57.407440802637154,
+        1876.8544022988954
+      ],
+      "night": {
+        "visible": false,
+        "strength": 1,
+        "front": -0.5878638513835736,
+        "texture": [
+          128,
+          128
+        ],
+        "shadow": false
+      },
+      "fortress": {
+        "ready": true,
+        "texture": {
+          "width": 1024,
+          "height": 1024
+        },
+        "emission": 0.76
+      },
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.54,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.66,
+          "direction": [
+            0.9114693286561006,
+            -0.24192189559966776,
+            -0.332712277123434
+          ]
+        }
+      ],
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 2748.5,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 11.800000000046566,
+            "workerMs": 501,
+            "applyMs": 1.5,
+            "totalMs": 530.1999999999534
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          },
+          "worldArt": {
+            "profile": "B",
+            "counts": {
+              "rock": 48,
+              "forest": 511,
+              "meadow": 358,
+              "river": 138,
+              "mountain": 78,
+              "camp": 14,
+              "architecture": 88,
+              "road": 1144
+            },
+            "width": 384,
+            "temporaryBytes": 5308416,
+            "ms": 183.39999999990687
+          },
+          "meadowPatches": 240,
+          "shorePoints": 377,
+          "meadowDecorations": 578,
+          "meadowFlowers": 30
+        },
+        "pools": {
+          "count": 72,
+          "triangles": 6912,
+          "enabled": true,
+          "alpha": 0.72
+        },
+        "embeddedExteriorPeaks": 24,
+        "active": true,
+        "batches": [
+          {
+            "key": "maple",
+            "items": 71,
+            "visible": 25,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1354,
+            "alphaTest": true
+          },
+          {
+            "key": "maple-rich",
+            "items": 54,
+            "visible": 22,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1410,
+            "alphaTest": true
+          },
+          {
+            "key": "pine",
+            "items": 161,
+            "visible": 48,
+            "ghost": false,
+            "level": 1,
+            "triangles": 724,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-rich",
+            "items": 48,
+            "visible": 18,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1496,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura",
+            "items": 64,
+            "visible": 21,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1272,
+            "alphaTest": true
+          },
+          {
+            "key": "limestone",
+            "items": 118,
+            "visible": 76,
+            "ghost": false,
+            "level": 1,
+            "triangles": 208,
+            "alphaTest": false
+          },
+          {
+            "key": "flower",
+            "items": 196,
+            "visible": 97,
+            "ghost": false,
+            "level": 3,
+            "triangles": 8,
+            "alphaTest": true
+          },
+          {
+            "key": "basalt",
+            "items": 142,
+            "visible": 8,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "bamboo",
+            "items": 120,
+            "visible": 69,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1400,
+            "alphaTest": true
+          },
+          {
+            "key": "grass",
+            "items": 896,
+            "visible": 398,
+            "ghost": false,
+            "level": 2,
+            "triangles": 8,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-landmark",
+            "items": 1,
+            "visible": 1,
+            "ghost": false,
+            "level": 2,
+            "triangles": 1986,
+            "alphaTest": true
+          },
+          {
+            "key": "cedar",
+            "items": 60,
+            "visible": 39,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "vermilion",
+            "items": 68,
+            "visible": 18,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "bush",
+            "items": 12,
+            "visible": 9,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "crag",
+            "items": 20,
+            "visible": 12,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "peak",
+            "items": 2,
+            "visible": 0,
+            "ghost": false,
+            "level": 0,
+            "triangles": 416,
+            "alphaTest": false
+          }
+        ],
+        "total": 2235
+      },
+      "timing": {
+        "cpuRenderWallMedianMs": 9.300000000046566,
+        "frameIntervalMedianMs": 268.69999999995343,
+        "samples": 12,
+        "gpuTimerSupported": false,
+        "gpuTimerCount": 0,
+        "gpuTimerAverageMs": null,
+        "usedJsHeapBytes": 525779214,
+        "gardenAtlas": {
+          "width": 2048,
+          "height": 2048
+        }
+      },
+      "shader": {
+        "active": true,
+        "mode": "B",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define LC_SMART_RIVER\n#define LC_SMART_RIVER_RICH\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_PERSPECTIVE\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": true,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    },
+    {
+      "label": "overhead-off",
+      "time": 150,
+      "mode": 1,
+      "triangles": 462122,
+      "draws": 167,
+      "rigs": 10,
+      "textures": 138,
+      "eye": [
+        -40.86353267057325,
+        3386.13811429112,
+        5749.363369724331
+      ],
+      "target": [
+        1529.999937764569,
+        0.00018175213426729897,
+        1709.9999258728608
+      ],
+      "night": {
+        "visible": false,
+        "strength": 0,
+        "front": -0.5878638513835736,
+        "texture": [
+          128,
+          128
+        ],
+        "shadow": false
+      },
+      "fortress": {
+        "ready": true,
+        "texture": {
+          "width": 1024,
+          "height": 1024
+        },
+        "emission": 0.06
+      },
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.74,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.82,
+          "direction": [
+            0.45,
+            -0.9,
+            0.35
+          ]
+        }
+      ],
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 2748.5,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 11.800000000046566,
+            "workerMs": 501,
+            "applyMs": 1.5,
+            "totalMs": 530.1999999999534
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          },
+          "worldArt": {
+            "profile": "B",
+            "counts": {
+              "rock": 48,
+              "forest": 511,
+              "meadow": 358,
+              "river": 138,
+              "mountain": 78,
+              "camp": 14,
+              "architecture": 88,
+              "road": 1144
+            },
+            "width": 384,
+            "temporaryBytes": 5308416,
+            "ms": 183.39999999990687
+          },
+          "meadowPatches": 240,
+          "shorePoints": 377,
+          "meadowDecorations": 578,
+          "meadowFlowers": 30
+        },
+        "pools": {
+          "count": 72,
+          "triangles": 6912,
+          "enabled": false,
+          "alpha": 0
+        },
+        "embeddedExteriorPeaks": 24,
+        "active": true,
+        "batches": [
+          {
+            "key": "maple",
+            "items": 71,
+            "visible": 7,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1354,
+            "alphaTest": true
+          },
+          {
+            "key": "maple-rich",
+            "items": 54,
+            "visible": 6,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1410,
+            "alphaTest": true
+          },
+          {
+            "key": "pine",
+            "items": 161,
+            "visible": 21,
+            "ghost": false,
+            "level": 0,
+            "triangles": 990,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-rich",
+            "items": 48,
+            "visible": 12,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1496,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura",
+            "items": 64,
+            "visible": 10,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1272,
+            "alphaTest": true
+          },
+          {
+            "key": "limestone",
+            "items": 118,
+            "visible": 45,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "flower",
+            "items": 196,
+            "visible": 32,
+            "ghost": false,
+            "level": 2,
+            "triangles": 14,
+            "alphaTest": true
+          },
+          {
+            "key": "basalt",
+            "items": 142,
+            "visible": 8,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "bamboo",
+            "items": 120,
+            "visible": 18,
+            "ghost": false,
+            "level": 0,
+            "triangles": 1920,
+            "alphaTest": true
+          },
+          {
+            "key": "grass",
+            "items": 896,
+            "visible": 164,
+            "ghost": false,
+            "level": 1,
+            "triangles": 12,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-landmark",
+            "items": 1,
+            "visible": 1,
+            "ghost": false,
+            "level": 2,
+            "triangles": 1986,
+            "alphaTest": true
+          },
+          {
+            "key": "cedar",
+            "items": 60,
+            "visible": 16,
+            "ghost": false,
+            "level": 1,
+            "triangles": 46,
+            "alphaTest": true
+          },
+          {
+            "key": "vermilion",
+            "items": 68,
+            "visible": 10,
+            "ghost": false,
+            "level": 1,
+            "triangles": 46,
+            "alphaTest": true
+          },
+          {
+            "key": "bush",
+            "items": 12,
+            "visible": 6,
+            "ghost": false,
+            "level": 1,
+            "triangles": 46,
+            "alphaTest": true
+          },
+          {
+            "key": "crag",
+            "items": 20,
+            "visible": 7,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "peak",
+            "items": 2,
+            "visible": 0,
+            "ghost": false,
+            "level": 0,
+            "triangles": 416,
+            "alphaTest": false
+          }
+        ],
+        "total": 2235
+      },
+      "timing": {
+        "cpuRenderWallMedianMs": 6.300000000046566,
+        "frameIntervalMedianMs": 202.30000000004657,
+        "samples": 13,
+        "gpuTimerSupported": false,
+        "gpuTimerCount": 0,
+        "gpuTimerAverageMs": null,
+        "usedJsHeapBytes": 529656113,
+        "gardenAtlas": {
+          "width": 2048,
+          "height": 2048
+        }
+      },
+      "shader": {
+        "active": true,
+        "mode": "off",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_ORTHOGRAPHIC\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": false,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    },
+    {
+      "label": "overhead-A",
+      "time": 150,
+      "mode": 1,
+      "triangles": 462122,
+      "draws": 167,
+      "rigs": 10,
+      "textures": 138,
+      "eye": [
+        -40.86353267057325,
+        3386.13811429112,
+        5749.363369724331
+      ],
+      "target": [
+        1529.999937764569,
+        0.00018175213426729897,
+        1709.9999258728608
+      ],
+      "night": {
+        "visible": false,
+        "strength": 0,
+        "front": -0.5878638513835736,
+        "texture": [
+          128,
+          128
+        ],
+        "shadow": false
+      },
+      "fortress": {
+        "ready": true,
+        "texture": {
+          "width": 1024,
+          "height": 1024
+        },
+        "emission": 0.06
+      },
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.74,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.82,
+          "direction": [
+            0.45,
+            -0.9,
+            0.35
+          ]
+        }
+      ],
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 2748.5,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 11.800000000046566,
+            "workerMs": 501,
+            "applyMs": 1.5,
+            "totalMs": 530.1999999999534
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          },
+          "worldArt": {
+            "profile": "B",
+            "counts": {
+              "rock": 48,
+              "forest": 511,
+              "meadow": 358,
+              "river": 138,
+              "mountain": 78,
+              "camp": 14,
+              "architecture": 88,
+              "road": 1144
+            },
+            "width": 384,
+            "temporaryBytes": 5308416,
+            "ms": 183.39999999990687
+          },
+          "meadowPatches": 240,
+          "shorePoints": 377,
+          "meadowDecorations": 578,
+          "meadowFlowers": 30
+        },
+        "pools": {
+          "count": 72,
+          "triangles": 6912,
+          "enabled": false,
+          "alpha": 0
+        },
+        "embeddedExteriorPeaks": 24,
+        "active": true,
+        "batches": [
+          {
+            "key": "maple",
+            "items": 71,
+            "visible": 7,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1354,
+            "alphaTest": true
+          },
+          {
+            "key": "maple-rich",
+            "items": 54,
+            "visible": 6,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1410,
+            "alphaTest": true
+          },
+          {
+            "key": "pine",
+            "items": 161,
+            "visible": 21,
+            "ghost": false,
+            "level": 0,
+            "triangles": 990,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-rich",
+            "items": 48,
+            "visible": 12,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1496,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura",
+            "items": 64,
+            "visible": 10,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1272,
+            "alphaTest": true
+          },
+          {
+            "key": "limestone",
+            "items": 118,
+            "visible": 45,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "flower",
+            "items": 196,
+            "visible": 32,
+            "ghost": false,
+            "level": 2,
+            "triangles": 14,
+            "alphaTest": true
+          },
+          {
+            "key": "basalt",
+            "items": 142,
+            "visible": 8,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "bamboo",
+            "items": 120,
+            "visible": 18,
+            "ghost": false,
+            "level": 0,
+            "triangles": 1920,
+            "alphaTest": true
+          },
+          {
+            "key": "grass",
+            "items": 896,
+            "visible": 164,
+            "ghost": false,
+            "level": 1,
+            "triangles": 12,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-landmark",
+            "items": 1,
+            "visible": 1,
+            "ghost": false,
+            "level": 2,
+            "triangles": 1986,
+            "alphaTest": true
+          },
+          {
+            "key": "cedar",
+            "items": 60,
+            "visible": 16,
+            "ghost": false,
+            "level": 1,
+            "triangles": 46,
+            "alphaTest": true
+          },
+          {
+            "key": "vermilion",
+            "items": 68,
+            "visible": 10,
+            "ghost": false,
+            "level": 1,
+            "triangles": 46,
+            "alphaTest": true
+          },
+          {
+            "key": "bush",
+            "items": 12,
+            "visible": 6,
+            "ghost": false,
+            "level": 1,
+            "triangles": 46,
+            "alphaTest": true
+          },
+          {
+            "key": "crag",
+            "items": 20,
+            "visible": 7,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "peak",
+            "items": 2,
+            "visible": 0,
+            "ghost": false,
+            "level": 0,
+            "triangles": 416,
+            "alphaTest": false
+          }
+        ],
+        "total": 2235
+      },
+      "timing": {
+        "cpuRenderWallMedianMs": 6.5,
+        "frameIntervalMedianMs": 206.9000000001397,
+        "samples": 13,
+        "gpuTimerSupported": false,
+        "gpuTimerCount": 0,
+        "gpuTimerAverageMs": null,
+        "usedJsHeapBytes": 526328001,
+        "gardenAtlas": {
+          "width": 2048,
+          "height": 2048
+        }
+      },
+      "shader": {
+        "active": true,
+        "mode": "A",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define LC_SMART_RIVER\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_ORTHOGRAPHIC\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": true,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    },
+    {
+      "label": "overhead-B",
+      "time": 150,
+      "mode": 1,
+      "triangles": 462122,
+      "draws": 167,
+      "rigs": 10,
+      "textures": 138,
+      "eye": [
+        -40.86353267057325,
+        3386.13811429112,
+        5749.363369724331
+      ],
+      "target": [
+        1529.999937764569,
+        0.00018175213426729897,
+        1709.9999258728608
+      ],
+      "night": {
+        "visible": false,
+        "strength": 0,
+        "front": -0.5878638513835736,
+        "texture": [
+          128,
+          128
+        ],
+        "shadow": false
+      },
+      "fortress": {
+        "ready": true,
+        "texture": {
+          "width": 1024,
+          "height": 1024
+        },
+        "emission": 0.06
+      },
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.74,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.82,
+          "direction": [
+            0.45,
+            -0.9,
+            0.35
+          ]
+        }
+      ],
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 2748.5,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 11.800000000046566,
+            "workerMs": 501,
+            "applyMs": 1.5,
+            "totalMs": 530.1999999999534
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          },
+          "worldArt": {
+            "profile": "B",
+            "counts": {
+              "rock": 48,
+              "forest": 511,
+              "meadow": 358,
+              "river": 138,
+              "mountain": 78,
+              "camp": 14,
+              "architecture": 88,
+              "road": 1144
+            },
+            "width": 384,
+            "temporaryBytes": 5308416,
+            "ms": 183.39999999990687
+          },
+          "meadowPatches": 240,
+          "shorePoints": 377,
+          "meadowDecorations": 578,
+          "meadowFlowers": 30
+        },
+        "pools": {
+          "count": 72,
+          "triangles": 6912,
+          "enabled": false,
+          "alpha": 0
+        },
+        "embeddedExteriorPeaks": 24,
+        "active": true,
+        "batches": [
+          {
+            "key": "maple",
+            "items": 71,
+            "visible": 7,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1354,
+            "alphaTest": true
+          },
+          {
+            "key": "maple-rich",
+            "items": 54,
+            "visible": 6,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1410,
+            "alphaTest": true
+          },
+          {
+            "key": "pine",
+            "items": 161,
+            "visible": 21,
+            "ghost": false,
+            "level": 0,
+            "triangles": 990,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-rich",
+            "items": 48,
+            "visible": 12,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1496,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura",
+            "items": 64,
+            "visible": 10,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1272,
+            "alphaTest": true
+          },
+          {
+            "key": "limestone",
+            "items": 118,
+            "visible": 45,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "flower",
+            "items": 196,
+            "visible": 32,
+            "ghost": false,
+            "level": 2,
+            "triangles": 14,
+            "alphaTest": true
+          },
+          {
+            "key": "basalt",
+            "items": 142,
+            "visible": 8,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "bamboo",
+            "items": 120,
+            "visible": 18,
+            "ghost": false,
+            "level": 0,
+            "triangles": 1920,
+            "alphaTest": true
+          },
+          {
+            "key": "grass",
+            "items": 896,
+            "visible": 164,
+            "ghost": false,
+            "level": 1,
+            "triangles": 12,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-landmark",
+            "items": 1,
+            "visible": 1,
+            "ghost": false,
+            "level": 2,
+            "triangles": 1986,
+            "alphaTest": true
+          },
+          {
+            "key": "cedar",
+            "items": 60,
+            "visible": 16,
+            "ghost": false,
+            "level": 1,
+            "triangles": 46,
+            "alphaTest": true
+          },
+          {
+            "key": "vermilion",
+            "items": 68,
+            "visible": 10,
+            "ghost": false,
+            "level": 1,
+            "triangles": 46,
+            "alphaTest": true
+          },
+          {
+            "key": "bush",
+            "items": 12,
+            "visible": 6,
+            "ghost": false,
+            "level": 1,
+            "triangles": 46,
+            "alphaTest": true
+          },
+          {
+            "key": "crag",
+            "items": 20,
+            "visible": 7,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "peak",
+            "items": 2,
+            "visible": 0,
+            "ghost": false,
+            "level": 0,
+            "triangles": 416,
+            "alphaTest": false
+          }
+        ],
+        "total": 2235
+      },
+      "timing": {
+        "cpuRenderWallMedianMs": 6.800000000046566,
+        "frameIntervalMedianMs": 210.39999999990687,
+        "samples": 12,
+        "gpuTimerSupported": false,
+        "gpuTimerCount": 0,
+        "gpuTimerAverageMs": null,
+        "usedJsHeapBytes": 529649281,
+        "gardenAtlas": {
+          "width": 2048,
+          "height": 2048
+        }
+      },
+      "shader": {
+        "active": true,
+        "mode": "B",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define LC_SMART_RIVER\n#define LC_SMART_RIVER_RICH\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_ORTHOGRAPHIC\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": true,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    }
+  ],
+  "geometry": {
+    "verts": 3971,
+    "indices": 21600,
+    "uv": 7942,
+    "sum": 11918604.860980684,
+    "weighted": 5193153255.026228,
+    "alpha": 0.96
+  },
+  "switches": [
+    {
+      "mode": "off",
+      "wallMs": 1042,
+      "shader": {
+        "active": true,
+        "mode": "off",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_PERSPECTIVE\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": false,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    },
+    {
+      "mode": "A",
+      "wallMs": 1177,
+      "shader": {
+        "active": true,
+        "mode": "A",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define LC_SMART_RIVER\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_PERSPECTIVE\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": true,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    },
+    {
+      "mode": "B",
+      "wallMs": 1161,
+      "shader": {
+        "active": true,
+        "mode": "B",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define LC_SMART_RIVER\n#define LC_SMART_RIVER_RICH\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_PERSPECTIVE\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": true,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    },
+    {
+      "mode": "off",
+      "wallMs": 1152,
+      "shader": {
+        "active": true,
+        "mode": "off",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_PERSPECTIVE\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": false,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    },
+    {
+      "mode": "A",
+      "wallMs": 1198,
+      "shader": {
+        "active": true,
+        "mode": "A",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define LC_SMART_RIVER\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_PERSPECTIVE\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": true,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    },
+    {
+      "mode": "B",
+      "wallMs": 1290,
+      "shader": {
+        "active": true,
+        "mode": "B",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define LC_SMART_RIVER\n#define LC_SMART_RIVER_RICH\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_PERSPECTIVE\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": true,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    },
+    {
+      "mode": "off",
+      "wallMs": 963,
+      "shader": {
+        "active": true,
+        "mode": "off",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_ORTHOGRAPHIC\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": false,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    },
+    {
+      "mode": "A",
+      "wallMs": 787,
+      "shader": {
+        "active": true,
+        "mode": "A",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define LC_SMART_RIVER\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_ORTHOGRAPHIC\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": true,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    },
+    {
+      "mode": "B",
+      "wallMs": 1059,
+      "shader": {
+        "active": true,
+        "mode": "B",
+        "ready": true,
+        "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define LC_SMART_RIVER\n#define LC_SMART_RIVER_RICH\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_ORTHOGRAPHIC\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+        "sourceContains": true,
+        "noNewSampler": true,
+        "vertices": 3971,
+        "indices": 21600,
+        "material": "StandardMaterial"
+      }
+    }
+  ],
+  "errors": [],
+  "sourceSha256": {
+    "smart-river-shader.mjs": "d5d4733b2ccf944aaeef847cea267c8989b4aaf58e2201a2bf1f6d4dbb95857c",
+    "classic-world-smart-river.mjs": "08c7c78029e68ea68eb52ec072fc47a0ba175a0cf0d98204687ee98e585d695a",
+    "test-native-smart-river-abc.cjs": "95dbcfc8ef9691886836a08cb622e44ef3ec7cd43b421a055d781d12ae8e5133"
+  },
+  "placement": {
+    "nonShoreExact": 2143,
+    "total": 2235,
+    "shoreCount": 92,
+    "moved": 19,
+    "strategicAndBankExact": true,
+    "movesBlockedRingAndPathClear": true
+  },
+  "decision": "v1.0 valid native shader, no draw/tri/texture change, visual improvement minor and texture appears flatter; do not insert into production. v1.1 bounded multiplicative tint and trig-free glint trial."
+}
