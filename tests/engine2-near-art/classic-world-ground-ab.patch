@@ -1,0 +1,22 @@
+--- classic-world-nature-preview-v2.mjs
++++ classic-world-ground-ab.mjs
+@@ -577,6 +577,19 @@
+     const canvas=natureActive?.canvas||paintGroundCanvas(w,valley,layout,res),tex=dynamic('garden atlas',res,res);
+     if(natureActive)natureActive.canvas=null;
+     tex.getContext().drawImage(canvas,0,0);tex.update(false);
++    if(natureActive)window.engine2GroundAB=async()=>{
++      const original=tex.getContext().getImageData(0,0,res,res);
++      const u=new URL(location.href);u.searchParams.set('ground3','1');history.replaceState(history.state,'',u);
++      const candidate=paintGroundCanvas(w,valley,layout,res),img=new Image();
++      img.src=new URL('./terrain-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await img.decode();
++      const ground=await import('./nature-ground-loader.mjs?v=nature2-1');
++      const result=await ground.prepareNatureGround(candidate,img,{S:w.size,meanLuma:[.40882,.33733,.52188,.54992,.36856,.65224],strength:.82});
++      if(!result.applied)throw Error('worker did not apply');
++      const updated=candidate.getContext('2d').getImageData(0,0,res,res);
++      window.engine2GroundApply=enabled=>{tex.getContext().putImageData(enabled?updated:original,0,0);tex.update(false);return {size:tex.getSize(),textureCount:scene.textures.length,layout:layout.length};};
++      return result;
++    };
++
+     tex.anisotropicFilteringLevel=4;tex.wrapU=tex.wrapV=B.Texture.CLAMP_ADDRESSMODE;
+     const m=surface('moss / limestone');
+     m.diffuseTexture=tex;m.diffuseColor=rgb(.94,.94,.95);m.specularColor=rgb(.012,.014,.012);
