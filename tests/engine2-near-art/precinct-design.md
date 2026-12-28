@@ -1,0 +1,5 @@
+# EXP-005 — precinct composition, isolated lab
+Baseline C (river shader off) and chosen asymmetric shore. Use authoritative scarab ruin rock and camp homes, plus existing cyberwolf and energygolem camp homes. Do not touch gameplay or add instances. 
+- A: baked irregular earth/moss/color support around architectural feet and camp outskirts. No bright lines/false paths; preserve original water, roads, cover and rings. Use existing terrain atlas and clip to support.
+- B: A plus gentle larger low-frequency patch variation and sparse surface pebble/lichen marks. Existing scarab trim vertex tint, retaining accent colors. No new material, pass, geometry.
+- Tests: mirrored anchors, deterministic sample, compact support, water and stealth guard, pure color transforms exact positions/normals/indices. Native photos at chosen pair cameras and day/night; compare to C and measure counters; only accept visible improvement. Full 5×5 selected candidate if worth continuing. No release without acceptance.

@@ -1,0 +1,11 @@
+--- classic-terrain-intelligent-art.mjs	2026-12-28 18:36:22.857149284 +0200
++++ classic-terrain-precinct.mjs	2026-12-28 20:04:56.925286959 +0200
+@@ -250,7 +250,7 @@
+       g.restore();
+     }
+   }
+-  if(naturalFloor){natureArt.meadowPatches=natureArt.paintMeadow(g,w,valley,halo);}
++  if(naturalFloor){natureArt.meadowPatches=natureArt.paintMeadow(g,w,valley,halo);if(natureArt.paintPrecincts)natureArt.precinctStats=natureArt.paintPrecincts(g);}
+   const premium=w.index===0&&!!valley.battleground;
+   if(premium)paintPremiumTrails(g,w,valley.battleground);
+   else for(const ps of w.cross) {

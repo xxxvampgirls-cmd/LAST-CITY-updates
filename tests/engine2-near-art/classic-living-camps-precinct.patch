@@ -1,0 +1,16 @@
+--- classic-living-camps-nature-landscape.mjs	2026-12-28 18:07:39.325956007 +0200
++++ classic-living-camps-precinct.mjs	2026-12-28 20:04:56.925511095 +0200
+@@ -1,3 +1,4 @@
++import {tintScarabGeometry} from './precinct-composition.mjs?v=1';
+ import {energyQuarryAnchors,energyQuarryCamp,buildEnergyQuarry} from './classic-energy-quarry.mjs?v=1';
+ import {reactorAnchors,buildReactor} from './classic-plasma-reactor.mjs?v=1';
+ import {foundryAnchors,buildFoundry} from './classic-cyberwolf-foundry.mjs?v=1';
+@@ -257,6 +258,8 @@
+         const shrine=style.id==='lord'&&sanctuary(w)?buildLordSanctuary(pin(z),params):null;
+         const anchor=ruins.get(z);
+         const scarabArt=anchor?buildScarabRuins(z,{...params,anchor}):null;
++        const lab=typeof location!=='undefined'?new URLSearchParams(location.search):null;
++        if(scarabArt&&w.index===0&&lab?.get('nature2')==='1'&&lab.get('worldArt')==='B'&&lab.get('precinctArt')==='B')scarabArt.details=tintScarabGeometry(scarabArt.details,anchor,height,'B');
+         const machine=foundries.get(z);
+         const foundryArt=machine?buildFoundry(z,{...params,anchor:machine}):null;
+         const crystal=reactors.get(z);
