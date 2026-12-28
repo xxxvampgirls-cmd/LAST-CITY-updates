@@ -1,0 +1,23 @@
+--- classic-world-nature-edge-final.mjs	2026-12-28 17:17:54.691649149 +0200
++++ classic-world-nature-landscape.mjs	2026-12-28 18:02:52.000358781 +0200
+@@ -543,8 +543,9 @@
+         }));
+         const v=makeValley(w,mobile||fast||(params.get('battleground')!=='off'&&window.classicHUD?.quality==='Low'),params.get('battleground')||'full');
+         const [contact,edge]=await Promise.all([import('./nature-contact.mjs?v=nature2-3'),import('./nature-edge-band.mjs?v=1')]);
+-        const patches=edge.edgeBandLayout(w,v),natureArt={contactProfile:contact.contactProfile,paintMeadow:(g,w,v,halo)=>edge.paintEdgeBands(g,w,v,halo,patches),paintShoreVerge:edge.paintShoreVerge,meadowPatches:0,shorePoints:0};
+-        const originalLayout=layoutWorld(w,v,library,params),decor=edge.planEdgeDecor(w,v,patches),layout=originalLayout.concat(decor),res=natureGroundRes(v),canvas=paintGroundCanvas(w,v,layout,res,natureArt),img=new Image();
++        const patches=edge.edgeBandLayout(w,v),composition=params.get('natureComposition')==='1'?await import('./nature-landscape-composition.mjs?v=1'):null,
++          natureArt={contactProfile:contact.contactProfile,paintMeadow:(g,w,v,halo)=>composition?composition.paintLandscape(g,w,v,halo,patches):edge.paintEdgeBands(g,w,v,halo,patches),paintChannel:composition?.paintNaturalChannel,paintShoreVerge:edge.paintShoreVerge,meadowPatches:0,shorePoints:0};
++        const originalLayout=layoutWorld(w,v,library,params),decor=composition?composition.coherentDecor(w,v,patches):edge.planEdgeDecor(w,v,patches),layout=originalLayout.concat(decor),res=natureGroundRes(v),canvas=paintGroundCanvas(w,v,layout,res,natureArt),img=new Image();
+         img.src=new URL('./terrain-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await img.decode();
+         const meanLuma=[0.40882, 0.33733, 0.52188, 0.54992, 0.36856, 0.65224];
+         const bake=await ground.prepareNatureGround(canvas,img,{S:w.size,meanLuma,strength:.82});
+@@ -755,7 +756,7 @@
+         if(i%3===0){g.strokeStyle='#d2ece45c';g.lineWidth=.8;g.beginPath();g.ellipse(x+1,y-1,rx+2,ry+3,.12,Math.PI*.1,Math.PI*.8);g.stroke();}
+       }
+       for(const side of [-1,1]){
+-        g.strokeStyle='#173e4b62';g.lineWidth=2;g.beginPath();
++        g.strokeStyle=natureActive&&new URLSearchParams(location.search).get('natureComposition')==='1'?'#57786b21':'#173e4b62';g.lineWidth=2;g.beginPath();
+         for(let y=0;y<=512;y+=4){const x=128+side*(89+2.8*Math.sin(y*Math.PI/64)+1.1*Math.sin(y*Math.PI/16));y?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+       }
+     }
