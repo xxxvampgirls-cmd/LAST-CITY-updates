@@ -1,0 +1,696 @@
+{
+  "A": {
+    "profile": {
+      "profile": "A",
+      "counts": {
+        "rock": 48,
+        "forest": 511,
+        "meadow": 358,
+        "river": 138,
+        "mountain": 78,
+        "camp": 14,
+        "architecture": 88,
+        "road": 1144
+      },
+      "width": 192,
+      "temporaryBytes": 1327104,
+      "ms": 48.800000000046566
+    },
+    "worker": {
+      "applied": true,
+      "preparedMs": 14.700000000011642,
+      "workerMs": 572.7999999999884,
+      "applyMs": 1.2999999999883585,
+      "totalMs": 601.7999999999884
+    },
+    "bootWallMs": 74121,
+    "frames": {
+      "golem-sparse": {
+        "time": 150,
+        "mode": 0,
+        "triangles": 531374,
+        "draws": 162,
+        "textures": 136,
+        "eye": [
+          584.0773941951742,
+          81.17153602981568,
+          425.15922603482926
+        ],
+        "target": [
+          803.5386025397718,
+          53.93153741892611,
+          418.573419956931
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.74,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.82,
+            "direction": [
+              0.45,
+              -0.9,
+              0.35
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 8.400000000023283,
+          "frameIntervalMedianMs": 241.10000000003492,
+          "samples": 18,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 530900450,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      },
+      "meadow-river-day": {
+        "time": 150,
+        "mode": 0,
+        "triangles": 790284,
+        "draws": 195,
+        "textures": 140,
+        "eye": [
+          1408.0422742355354,
+          82.0474406305949,
+          1752.881494576054
+        ],
+        "target": [
+          1589.2529593896556,
+          57.407440802637154,
+          1876.8544022988954
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.74,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.82,
+            "direction": [
+              0.45,
+              -0.9,
+              0.35
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 9.299999999988358,
+          "frameIntervalMedianMs": 235.79999999998836,
+          "samples": 18,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 538198702,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      },
+      "night-overhead": {
+        "time": 390,
+        "mode": 1,
+        "triangles": 371928,
+        "draws": 170,
+        "textures": 140,
+        "eye": [
+          -154.49509267057329,
+          3386.13811429112,
+          6489.528259724331
+        ],
+        "target": [
+          1416.3683777645692,
+          0.00018175213381255162,
+          2450.1648158728603
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.54,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.66,
+            "direction": [
+              0.9114693286561006,
+              -0.24192189559966776,
+              -0.332712277123434
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 7.2999999999883585,
+          "frameIntervalMedianMs": 207.90000000002328,
+          "samples": 18,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 536216572,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      },
+      "day-overhead": {
+        "time": 150,
+        "mode": 1,
+        "triangles": 355117,
+        "draws": 140,
+        "textures": 140,
+        "eye": [
+          -154.49509267057329,
+          3386.13811429112,
+          6489.528259724331
+        ],
+        "target": [
+          1416.3683777645692,
+          0.00018175213381255162,
+          2450.1648158728603
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.74,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.82,
+            "direction": [
+              0.45,
+              -0.9,
+              0.35
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 7.2999999999883585,
+          "frameIntervalMedianMs": 219.90000000002328,
+          "samples": 18,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 536631068,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      }
+    }
+  },
+  "B": {
+    "profile": {
+      "profile": "B",
+      "counts": {
+        "rock": 48,
+        "forest": 511,
+        "meadow": 358,
+        "river": 138,
+        "mountain": 78,
+        "camp": 14,
+        "architecture": 88,
+        "road": 1144
+      },
+      "width": 384,
+      "temporaryBytes": 5308416,
+      "ms": 144.5
+    },
+    "worker": {
+      "applied": true,
+      "preparedMs": 50.199999999953434,
+      "workerMs": 570.9000000000233,
+      "applyMs": 3.2000000000116415,
+      "totalMs": 720.3999999999651
+    },
+    "bootWallMs": 65767,
+    "frames": {
+      "golem-sparse": {
+        "time": 150,
+        "mode": 0,
+        "triangles": 531374,
+        "draws": 162,
+        "textures": 136,
+        "eye": [
+          584.0773941951742,
+          81.17153602981568,
+          425.15922603482926
+        ],
+        "target": [
+          803.5386025397718,
+          53.93153741892611,
+          418.573419956931
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.74,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.82,
+            "direction": [
+              0.45,
+              -0.9,
+              0.35
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 7.599999999976717,
+          "frameIntervalMedianMs": 235,
+          "samples": 18,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 529018175,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      },
+      "meadow-river-day": {
+        "time": 150,
+        "mode": 0,
+        "triangles": 790284,
+        "draws": 195,
+        "textures": 140,
+        "eye": [
+          1408.0422742355354,
+          82.0474406305949,
+          1752.881494576054
+        ],
+        "target": [
+          1589.2529593896556,
+          57.407440802637154,
+          1876.8544022988954
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.74,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.82,
+            "direction": [
+              0.45,
+              -0.9,
+              0.35
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 8.79999999993015,
+          "frameIntervalMedianMs": 242.69999999995343,
+          "samples": 18,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 525443691,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      },
+      "night-overhead": {
+        "time": 390,
+        "mode": 1,
+        "triangles": 371928,
+        "draws": 170,
+        "textures": 140,
+        "eye": [
+          -154.49509267057329,
+          3386.13811429112,
+          6489.528259724331
+        ],
+        "target": [
+          1416.3683777645692,
+          0.00018175213381255162,
+          2450.1648158728603
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.54,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.66,
+            "direction": [
+              0.9114693286561006,
+              -0.24192189559966776,
+              -0.332712277123434
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 7.5,
+          "frameIntervalMedianMs": 214.5,
+          "samples": 19,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 526169344,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      },
+      "day-overhead": {
+        "time": 150,
+        "mode": 1,
+        "triangles": 355117,
+        "draws": 140,
+        "textures": 140,
+        "eye": [
+          -154.49509267057329,
+          3386.13811429112,
+          6489.528259724331
+        ],
+        "target": [
+          1416.3683777645692,
+          0.00018175213381255162,
+          2450.1648158728603
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.74,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.82,
+            "direction": [
+              0.45,
+              -0.9,
+              0.35
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 6.900000000023283,
+          "frameIntervalMedianMs": 215.29999999993015,
+          "samples": 19,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 527719416,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      }
+    }
+  },
+  "C": {
+    "profile": {
+      "profile": "C",
+      "counts": {
+        "rock": 48,
+        "forest": 511,
+        "meadow": 358,
+        "river": 138,
+        "mountain": 78,
+        "camp": 14,
+        "architecture": 88,
+        "road": 1144
+      },
+      "width": 512,
+      "temporaryBytes": 9437184,
+      "ms": 195.29999999993015
+    },
+    "worker": {
+      "applied": true,
+      "preparedMs": 14.099999999976717,
+      "workerMs": 596.4000000000233,
+      "applyMs": 1.6000000000931323,
+      "totalMs": 635.2000000000698
+    },
+    "bootWallMs": 66260,
+    "frames": {
+      "golem-sparse": {
+        "time": 150,
+        "mode": 0,
+        "triangles": 531374,
+        "draws": 162,
+        "textures": 136,
+        "eye": [
+          584.0773941951742,
+          81.17153602981568,
+          425.15922603482926
+        ],
+        "target": [
+          803.5386025397718,
+          53.93153741892611,
+          418.573419956931
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.74,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.82,
+            "direction": [
+              0.45,
+              -0.9,
+              0.35
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 7.699999999953434,
+          "frameIntervalMedianMs": 280.79999999993015,
+          "samples": 18,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 549208144,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      },
+      "meadow-river-day": {
+        "time": 150,
+        "mode": 0,
+        "triangles": 790284,
+        "draws": 195,
+        "textures": 140,
+        "eye": [
+          1408.0422742355354,
+          82.0474406305949,
+          1752.881494576054
+        ],
+        "target": [
+          1589.2529593896556,
+          57.407440802637154,
+          1876.8544022988954
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.74,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.82,
+            "direction": [
+              0.45,
+              -0.9,
+              0.35
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 8.699999999953434,
+          "frameIntervalMedianMs": 247,
+          "samples": 18,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 528224902,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      },
+      "night-overhead": {
+        "time": 390,
+        "mode": 1,
+        "triangles": 371928,
+        "draws": 170,
+        "textures": 140,
+        "eye": [
+          -154.49509267057329,
+          3386.13811429112,
+          6489.528259724331
+        ],
+        "target": [
+          1416.3683777645692,
+          0.00018175213381255162,
+          2450.1648158728603
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.54,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.66,
+            "direction": [
+              0.9114693286561006,
+              -0.24192189559966776,
+              -0.332712277123434
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 8.300000000046566,
+          "frameIntervalMedianMs": 226.80000000004657,
+          "samples": 18,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 523639311,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      },
+      "day-overhead": {
+        "time": 150,
+        "mode": 1,
+        "triangles": 355117,
+        "draws": 140,
+        "textures": 140,
+        "eye": [
+          -154.49509267057329,
+          3386.13811429112,
+          6489.528259724331
+        ],
+        "target": [
+          1416.3683777645692,
+          0.00018175213381255162,
+          2450.1648158728603
+        ],
+        "lighting": [
+          {
+            "name": "sky",
+            "intensity": 0.74,
+            "direction": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.82,
+            "direction": [
+              0.45,
+              -0.9,
+              0.35
+            ]
+          }
+        ],
+        "timing": {
+          "cpuRenderWallMedianMs": 7.700000000069849,
+          "frameIntervalMedianMs": 232,
+          "samples": 19,
+          "gpuTimerSupported": false,
+          "gpuTimerCount": 0,
+          "gpuTimerAverageMs": null,
+          "usedJsHeapBytes": 525283828,
+          "gardenAtlas": {
+            "width": 2048,
+            "height": 2048
+          }
+        }
+      }
+    }
+  },
+  "limitations": "Same frozen native WebGL2 software scenes, not hardware FPS. JS scene render wall time is not GPU completion. GPU timer values unavailable when extension absent. JS heap includes transient GC behavior and not VRAM; final atlas resolution same. No perceptual score generated.",
+  "selected": "B; similar art to C, lower temporary mask bytes and observed software medians; A weaker pigment. No physical device FPS score.",
+  "sourceSha256": {
+    "world-composition-system.mjs": "3495b3394a46ec1ab7a6825208e61e5560d399754bdd1c6a55746926bfb3ac7e",
+    "classic-world-intelligent-art.mjs": "bfc37f59b6b3f43ed62c45670863baeea4693e891dfe82bf3d9a1b93e687be0e",
+    "classic-terrain-intelligent-art.mjs": "8edb94c80b8dd08740338a5271d24920f6168e0a1c218525c5f4ce71ca97d1e6",
+    "nature-ground-kernel-world.mjs": "c46729b39a308483168ac74203c1f15972c59fb7d9a44a422e60310eef879cb7",
+    "nature-ground-loader-world.mjs": "c8c376b215cc3ed7208c7cb19647920e5263b0b5764f4e3a54ec0b2a474be436",
+    "test-native-world-art-abc.cjs": "28d6702250dea19d8710a7c23a537d3a5e6392e2600f173b9c6a536da852117a"
+  }
+}
