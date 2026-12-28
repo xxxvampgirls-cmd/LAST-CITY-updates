@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {auditWorldArt,compareAudits,RULESET} from './world-art-audit.mjs';
+const S=1000;
+const items=[...Array.from({length:5},(_,i)=>({key:'pine',x:100+i*25,y:180,r:12,h:50,angle:0})),{key:'pine',x:240,y:180,r:12,h:180,angle:0},{key:'grass',x:450,y:500,r:12,h:9,decorative:true,clear:false}];
+const w={size:S,paths:[[{x:0,y:500},{x:1000,y:500}]],cross:[],rocks:[],bush:[{x:100,y:100,r:20}],bases:[],towers:[],bosses:[],camps:[]};
+const palette={width:16,rgba:Array.from({length:16*16},(_,i)=>i%2?[40,190,50,255]:[220,45,230,255]).flat()};
+const s={w,items,palette,bank:[],frames:[{label:'fixed',draws:110,triangles:50000,batches:[{key:'pine',visible:10,triangles:1200,level:0,small:8}]}]};
+const frozen=JSON.stringify(s),r=auditWorldArt(s);
+assert.equal(r.version,RULESET.version);assert.equal(r.decorSafety.violations.length,1);
+assert.ok(r.repeatGroups.length>0);assert.ok(r.proportionOutliers.some(x=>x.h===180));
+assert.ok(r.emptyCandidates.length>0);assert.ok(r.paletteCandidates.length>0);assert.ok(r.budgetCandidates.length>0);
+assert.equal(JSON.stringify(s),frozen);assert.deepEqual(r,auditWorldArt(s));
+const d=compareAudits(r,r);assert.equal(d.decorSafetyChange,0);assert.equal(d.emptyCandidateChange,0);
+assert.throws(()=>auditWorldArt({...s,w:{...w,size:0}}));
+console.log('PASS six read-only diagnostics and regression comparison');

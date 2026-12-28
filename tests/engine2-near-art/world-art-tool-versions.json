@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "policy": {
+    "immutableReleasedRecipe": "A tested version is never overwritten; new version pins source and data schema, variant configuration, tests and measured report.",
+    "version": "PATCH: compatible correction with same schema and behavior bounds; MINOR: opt-in compatible new recipe or rule; MAJOR: incompatible schema/contract, requires adapter and old-version replay.",
+    "selection": "Explicit experimental query opt-in. Default Classic unchanged. Keep last verified candidate and original stable baseline; only one selected variant may progress to release gates.",
+    "comparison": "Pin input/layout, camera, light, resolution and simulation state. Reuse identical baseline/report. Rule versions must match for metrics comparisons. No visual-quality auto-score or device FPS inference.",
+    "release": "Evidence, independent artistic acceptance, owner approval, full regression, CI exact release. Preserve all gameplay anchors, routes and cover. Never auto-mutate assets from diagnostic output."
+  },
+  "tools": [
+    {
+      "id": "lc-world-composition",
+      "version": "1.0.0-lab",
+      "contract": 1,
+      "sourceCommit": "7b171fbafb15c5e007e68933ed1a90dd12cfba51",
+      "source": "world-composition-system.mjs",
+      "tests": ["world-composition-system.test.mjs", "test-native-world-art-abc.cjs"],
+      "baseline": "e8ca5250b6e612472d43d939c510aab8e0bbf578",
+      "selected": "B",
+      "profiles": {"A":{"field":192,"chroma":0},"B":{"field":384,"chroma":0.72},"C":{"field":512,"chroma":0.9}},
+      "evidenceCommit": "2db6f9c9eb06b18db7011e4a0eec0460dd613242",
+      "evidence": ["world-art-abc-report.json","world-art-selected-B-report.json"],
+      "status": "lab-functional; art review pending",
+      "next": "Extend actual visual grouping and architecture only after measured review; preserve recipes."
+    },
+    {
+      "id": "lc-pigment-blend",
+      "version": "1.0.0-lab",
+      "contract": 1,
+      "sourceCommit": "7b171fbafb15c5e007e68933ed1a90dd12cfba51",
+      "source": "nature-ground-kernel-world.patch",
+      "tests": ["world-ground-pigment.test.mjs","test-native-world-art-abc.cjs"],
+      "baseline": "nature-ground-kernel.mjs default chroma=0 exact compatibility",
+      "selected": "chroma=0.72",
+      "evidenceCommit": "2db6f9c9eb06b18db7011e4a0eec0460dd613242",
+      "status": "lab-functional; art review pending"
+    },
+    {
+      "id": "lc-world-art-audit",
+      "version": "1.0.0",
+      "contract": 1,
+      "source": "world-art-audit.mjs",
+      "tests": ["world-art-audit.test.mjs", "test-native-world-art-audit.cjs"],
+      "ruleVersion": "1.0.0",
+      "status": "lab diagnostics only",
+      "limitations": "No perceptual rating. Spatial density, repetition, proportions, palette and submission proxies require artistic/manual verification. Clearance uses existing authoritative predicate."
+    }
+  ]
+}
