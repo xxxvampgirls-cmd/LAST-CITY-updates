@@ -14,10 +14,14 @@ assert.ok(points.length>250);console.log('PASS',patches.length,decor.length,poin
 
 const richer=coherentDecor(w,v,patches);
 assert.equal(richer.length,decor.length);let taller=0;
-for(let i=0;i<richer.length;i++){
- const a=richer[i],b=decor[i];assert.equal(a.x,b.x);assert.equal(a.y,b.y);assert.equal(a.asset,b.asset);assert.equal(a.decorative,true);assert.ok(edgeBandClear(w,v,a));
- if(a.height>b.height)taller++;
+for(let i=0;i<richer.length;i+=2){
+ const a=richer[i],b=richer[i+1];assert.ok(a.decorative&&b.decorative);
+ assert.ok(edgeBandClear(w,v,a)&&edgeBandClear(w,v,b));
+ assert.ok(Math.abs(a.x+b.x-S)<1e-7&&Math.abs(a.y+b.y-S)<1e-7);
+ assert.equal(a.asset,b.asset);assert.ok(a.height<=18&&b.height<=18);
+ if(a.height>12)taller+=2;
 }
+assert.deepEqual(richer,coherentDecor(w,v,patches));
 assert.ok(taller>richer.length/2);
 const polygon=channelOutline({...shore,S},42,7);
 assert.equal(polygon.length,1002);assert.ok(polygon.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)));
