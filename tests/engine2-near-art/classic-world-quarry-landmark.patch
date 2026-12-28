@@ -1,0 +1,61 @@
+--- classic-world-quarry-kit.mjs	2026-12-28 23:08:38.599650937 +0200
++++ classic-world-quarry-landmark.mjs	2026-12-28 23:14:07.904768427 +0200
+@@ -1,3 +1,4 @@
++import {paintQuarryTerrace} from './quarry-landmark-kit.mjs?v=1';
+ import {registerQuarryKit,paintQuarryApron} from './quarry-world-kit.mjs?v=1';
+ import {buildFocalField,woodDeckArt,reedSilhouette,paintFocalBridgeGround} from './focal-bridge-art.mjs?v=1';
+ import {installFocalRiverShader} from './focal-river-shader.mjs?v=1';
+@@ -589,20 +590,20 @@
+         const meanLuma=[0.40882, 0.33733, 0.52188, 0.54992, 0.36856, 0.65224];
+         const bake=await ground.prepareNatureGround(canvas,img,{S:w.size,meanLuma,strength:.82,chroma:worldArt?worldArt.VARIANTS[worldProfile].chroma:0});
+         const shoreProfile=riverbedProfile(params.get('naturalRiverbank'));
+-        if(shoreProfile.paint||params.get('quarryKit')==='B'){
++        if(shoreProfile.paint||['B','C'].includes(params.get('quarryKit'))){
+           const atlasImg=new Image();atlasImg.src=new URL('./stone-moss-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await atlasImg.decode();
+           if(shoreProfile.paint){natureArt.naturalRiverbank=paintNaturalRiverbed(canvas,v,atlasImg,w);if(focalProfile==='B')natureArt.focalGround=paintFocalBridgeGround(canvas,v,v.bridges[1],atlasImg);}
+-          if(params.get('quarryKit')==='B'&&energyQuarryOn(w,params)){
++          if(['B','C'].includes(params.get('quarryKit'))&&energyQuarryOn(w,params)){
+             const scarabMarks=new Set(scarabRuinAnchors(w).values()),reserved=new Set(scarabRuinsOn(w,params)?scarabMarks:[]);
+             const foundryMarks=foundryAnchors(w,scarabMarks);
+             if(foundryOn(w,params))for(const q of foundryMarks.values())reserved.add(q);
+             if(reactorOn(w,params))for(const q of reactorAnchors(w,new Set([...scarabMarks,...foundryMarks.values()])).values())reserved.add(q);
+-            const marks=energyQuarryAnchors(w,reserved,livingCampEntrance),near=[];
++            const marks=energyQuarryAnchors(w,reserved,livingCampEntrance),near=[],pairs=[];
+             for(const z of w.camps||[])if(z.name==='Энергоголем'){
+               const h=z.home??z,a=livingCampEntrance(w,z);near.push({x:h.x,y:h.y,angle:a+Math.PI,kind:'camp'});
+-              const q=marks.get(z);if(q)near.push({x:q.x,y:q.y,r:q.r,angle:Math.atan2(h.y-q.y,h.x-q.x),kind:'anchor'});
++              const q=marks.get(z);if(q){near.push({x:q.x,y:q.y,r:q.r,angle:Math.atan2(h.y-q.y,h.x-q.x),kind:'anchor'});pairs.push({actor:z,anchor:q});}
+             }
+-            natureArt.quarryApron=paintQuarryApron(canvas,w,v,near,atlasImg);
++            natureArt.quarryApron=paintQuarryApron(canvas,w,v,near,atlasImg);if(params.get('quarryKit')==='C')natureArt.quarryTerrace=paintQuarryTerrace(canvas,w,v,pairs,atlasImg);
+           }
+         }
+         if(disposed)throw Error('disposed while preparing nature');
+@@ -617,7 +618,7 @@
+         }
+         const [night,ridgeArt]=await Promise.all([import('./nature-night.mjs?v=nature2-4'),import('./nature-ridge.mjs?v=1')]);
+         naturePrepared={id:w.id,art,textures:atlases,valley:v,layout,canvas,bake,night,ridgeArt};
+-        natureStatus={enabled:true,prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,naturalRiverbank:natureArt.naturalRiverbank||null,focalGround:natureArt.focalGround||null,quarryApron:natureArt.quarryApron||null,meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length};
++        natureStatus={enabled:true,prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,naturalRiverbank:natureArt.naturalRiverbank||null,focalGround:natureArt.focalGround||null,quarryApron:natureArt.quarryApron||null,quarryTerrace:natureArt.quarryTerrace||null,meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length};
+       }catch(e){for(const t of made)t.dispose();naturePrepared=null;natureStatus={enabled:false,error:String(e.message||e)};console.warn('Nature preview fallback',e);}
+     }
+   }
+@@ -1202,7 +1203,17 @@
+     const readyNature=naturePrepared?.id===w.id?naturePrepared:null;
+     if(naturePrepared&&!readyNature)for(const t of Object.values(naturePrepared.textures))t.dispose();
+     naturePrepared=null;natureActive=readyNature;
+-    if(natureActive){textures.push(...Object.values(natureActive.textures));if(['A','B'].includes(p.get('quarryKit')))registerQuarryKit(w,natureActive.art,natureActive.textures.rock);}
++    if(natureActive){
++      textures.push(...Object.values(natureActive.textures));
++      if(['A','B','C'].includes(p.get('quarryKit'))){
++        const art=natureActive.art;
++        if(p.get('quarryKit')==='C'){
++          const lamp=library.get('lantern-focal')?.data,ore=library.get('amethyst')?.data;
++          if(lamp&&ore)registerQuarryKit(w,{...art,lamp:{data:lamp,lods:[lamp.indices]},ore:{data:ore,lods:[ore.indices]}},natureActive.textures.rock);
++          else console.warn('Quarry C source kit unavailable');
++        }else registerQuarryKit(w,art,natureActive.textures.rock);
++      }
++    }
+     valley=natureActive?.valley||makeValley(w,mobile||fast||(p.get('battleground')!=='off'&&window.classicHUD?.quality==='Low'),p.get('battleground')||'full');
+     bridgeState=w.index===0?w.river?.bridgeState||null:null;
+     const layout=natureActive?.layout||layoutWorld(w,valley,library,p);
