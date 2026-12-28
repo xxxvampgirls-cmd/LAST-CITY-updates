@@ -1,0 +1,123 @@
+--- classic-world-natural-riverbank-v1.1.mjs	2026-12-28 22:12:48.425066478 +0200
++++ classic-world-focal-bridge.mjs	2026-12-28 22:39:20.205067145 +0200
+@@ -1,3 +1,5 @@
++import {buildFocalField,woodDeckArt,reedSilhouette,paintFocalBridgeGround} from './focal-bridge-art.mjs?v=1';
++import {installFocalRiverShader} from './focal-river-shader.mjs?v=1';
+ import {paintNaturalRiverbed,selectNaturalShorePoint,riverbedProfile} from './riverbank-natural-v1.1.mjs?v=1';
+ import {correctBridgeSideNormals} from './bridge-normal-audit.mjs?v=1';
+ import {installSmartRiverShader,smartShorePoint} from './smart-river-shader-v1.1.mjs?v=1';
+@@ -530,6 +532,8 @@
+     }
+   }
+   async function prepare(w){
++    const focalProfile=new URLSearchParams(location.search).get('focalBridge');
++    if(w.index===0&&focalProfile==='B')KIT['lantern-focal']='Props/SmartLantern-focal';
+     levelsReady??=prepareIndices().catch(e=>console.warn('Original foliage only',e));
+     if(!B.SceneLoader.IsPluginForExtensionAvailable('.glb'))throw Error('Classic requires Babylon glTF loader');
+     const queue=Object.keys(KIT).filter(k=>!library.has(k));
+@@ -554,6 +558,9 @@
+           if(['h','span','cx','cz','minY'].some(k=>Math.abs(info[k]-src[k])>1e-4))throw Error('nature art footprint drift '+key);
+           art[key]={data:info.data,lods:item.levels};
+         }
++        if(focalProfile==='B'&&art.grass){
++          const src=library.get('grass');art['reed-focal']={data:Object.assign(new B.VertexData(),reedSilhouette(art.grass.data,src.cx,src.cz)),lods:art.grass.lods};
++        }
+         const atlasNames={tree:'rounded-foliage-atlas.webp',green:'green-foliage-atlas.webp',rock:'stone-moss-albedo-atlas.jpg'};
+         const atlases={};
+         await Promise.all(Object.entries(atlasNames).map(async([name,file])=>{
+@@ -565,7 +572,9 @@
+         const [contact,edge]=await Promise.all([import('./nature-contact.mjs?v=nature2-3'),import('./nature-edge-band.mjs?v=1')]);
+         const patches=edge.edgeBandLayout(w,v),composition=params.get('natureComposition')==='1'?await import('./nature-landscape-composition.mjs?v=1'):null,
+           natureArt={contactProfile:contact.contactProfile,paintMeadow:(g,w,v,halo)=>composition?composition.paintLandscape(g,w,v,halo,patches):edge.paintEdgeBands(g,w,v,halo,patches),paintChannel:composition?.paintNaturalChannel,paintShoreVerge:edge.paintShoreVerge,meadowPatches:0,shorePoints:0};
+-        const originalLayout=layoutWorld(w,v,library,params),decor=composition?composition.coherentDecor(w,v,patches):edge.planEdgeDecor(w,v,patches),layout=originalLayout.concat(decor),res=natureGroundRes(v);
++        const originalLayout=layoutWorld(w,v,library,params);
++        if(focalProfile==='B'){const bridge=v.bridges[1];for(const a of originalLayout){if(!a.shoreToken||Math.hypot(a.x-bridge.x,a.y-bridge.y)>320)continue;const r=a.r*.8,safe=w.river.blocked(a.x,a.y)&&Array.from({length:8},(_,i)=>i*Math.PI/4).every(t=>w.river.blocked(a.x+Math.cos(t)*r,a.y+Math.sin(t)*r))&&!w.paths.some(l=>pathDist(a,l)<100+a.r*.35)&&!w.cross.some(l=>pathDist(a,l)<45+a.r*.35)&&!v.bridges.some(b=>Math.hypot(a.x-b.x,a.y-b.y)<116+a.r);if(safe&&a.asset==='crag'){a.height=Math.min(a.r*1.35,a.height+4.2);a.focalRole='rock';a.focalSafe=true;}}}
++        const decor=composition?composition.coherentDecor(w,v,patches):edge.planEdgeDecor(w,v,patches),layout=originalLayout.concat(decor),res=natureGroundRes(v);
+         const worldProfile=params.get('worldArt'),worldArt=composition&&['A','B','C'].includes(worldProfile)?await import('./world-composition-system.mjs?v=1'):null;
+         if(worldArt)natureArt.paintComposition=g=>worldArt.paintWorldComposition(g,w,v,originalLayout,patches,worldProfile);
+         const precinctProfile=params.get('precinctArt');
+@@ -579,7 +588,7 @@
+         const meanLuma=[0.40882, 0.33733, 0.52188, 0.54992, 0.36856, 0.65224];
+         const bake=await ground.prepareNatureGround(canvas,img,{S:w.size,meanLuma,strength:.82,chroma:worldArt?worldArt.VARIANTS[worldProfile].chroma:0});
+         const shoreProfile=riverbedProfile(params.get('naturalRiverbank'));
+-        if(shoreProfile.paint){const atlasImg=new Image();atlasImg.src=new URL('./stone-moss-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await atlasImg.decode();natureArt.naturalRiverbank=paintNaturalRiverbed(canvas,v,atlasImg,w);}
++        if(shoreProfile.paint){const atlasImg=new Image();atlasImg.src=new URL('./stone-moss-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await atlasImg.decode();natureArt.naturalRiverbank=paintNaturalRiverbed(canvas,v,atlasImg,w);if(focalProfile==='B')natureArt.focalGround=paintFocalBridgeGround(canvas,v,v.bridges[1],atlasImg);}
+         if(disposed)throw Error('disposed while preparing nature');
+         const nativeHorizon=await import('./nature-horizon.mjs?v=nature2-1');
+         const horizon=await nativeHorizon.prepareNatureHorizon(scene,new URL('./sakura-horizon-painted.jpg?v=nature2-1',import.meta.url).href);
+@@ -592,7 +601,7 @@
+         }
+         const [night,ridgeArt]=await Promise.all([import('./nature-night.mjs?v=nature2-4'),import('./nature-ridge.mjs?v=1')]);
+         naturePrepared={id:w.id,art,textures:atlases,valley:v,layout,canvas,bake,night,ridgeArt};
+-        natureStatus={enabled:true,prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,naturalRiverbank:natureArt.naturalRiverbank||null,meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length};
++        natureStatus={enabled:true,prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,naturalRiverbank:natureArt.naturalRiverbank||null,focalGround:natureArt.focalGround||null,meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length};
+       }catch(e){for(const t of made)t.dispose();naturePrepared=null;natureStatus={enabled:false,error:String(e.message||e)};console.warn('Nature preview fallback',e);}
+     }
+   }
+@@ -826,7 +835,8 @@
+     const riverMesh=geometry('river of lanterns',d,mat);riverMesh.freezeWorldMatrix();
+     const smartProfile=new URLSearchParams(location.search).get('smartRiver');
+     if(natureActive&&recessed&&['A','B'].includes(smartProfile)){
+-      const smart=installSmartRiverShader(B,mat,smartProfile);
++      const focal=new URLSearchParams(location.search).get('focalBridge');if(['A','B'].includes(focal)){const bridge=valley.bridges[1],rocks=(natureActive?.layout||[]).filter(a=>a.shoreToken&&a.asset==='crag'&&Math.hypot(a.x-bridge.x,a.y-bridge.y)<450);riverMesh.setVerticesData('lcRiverField',buildFocalField(d.positions,valley,bridge,rocks),false,4);}
++      const smart=['A','B'].includes(focal)?installFocalRiverShader(B,mat,smartProfile):installSmartRiverShader(B,mat,smartProfile);
+       if(smart.active&&new URLSearchParams(location.search).get('smartRiverLab')==='1'){
+         window.smartRiverSelect=mode=>smart.plugin.select(mode);
+         window.smartRiverInspect=()=>{const fx=riverMesh.subMeshes[0]?.effect,src=fx?.getFragmentShaderSource?.()||fx?._fragmentSourceCode||'';return {active:true,mode:smart.plugin.mode,ready:mat.isReady(riverMesh,false),defines:fx?.defines||'',sourceContains:src.includes('lcRiverNoise'),noNewSampler:!src.includes('lcRiverSampler'),vertices:riverMesh.getTotalVertices(),indices:riverMesh.getTotalIndices(),material:mat.getClassName()}}
+@@ -960,7 +970,9 @@
+       // Arrow of the bridge frame can reverse the top normal at mirrored crossings.
+       if(d.normals[1]<0){for(let i=0;i<d.normals.length;i++)d.normals[i]*=-1;}
+       if(new URLSearchParams(location.search).get('bridgeNormals')==='1'&&d.positions.length===2728*3)d.normals=correctBridgeSideNormals(d.positions,d.normals);
+-      const mesh=geometry('vermilion stone crossing',d,mat);mesh.useVertexColors=true;mesh.freezeWorldMatrix();bridgeCasters.push(mesh);
++      const focal=new URLSearchParams(location.search).get('focalBridge')==='B'&&valley.bridges.indexOf(b)===1;if(focal)Object.assign(d,woodDeckArt(d,b));
++      const bridgeMat=focal?surface('focal timber bridge'):mat;if(focal)bridgeMat.specularColor=rgb(.025,.018,.012);
++      const mesh=geometry('vermilion stone crossing',d,bridgeMat);mesh.useVertexColors=true;mesh.freezeWorldMatrix();bridgeCasters.push(mesh);
+       if(bridgeState){const id=valley.bridges.indexOf(b),extras=bridgeExtras(b,mat);bridgeVisuals.push({id,mesh,data:{positions:d.positions,indices:d.indices,colors:d.colors},variant:'intact',key:'intact:0:0',triangles:d.indices.length/3,...extras});}
+     }
+   }
+@@ -1008,12 +1020,17 @@
+         natureMats[name]=m;
+       }
+     }
+-    const variantBases={limestone:'crag',basalt:'crag',cedar:'bush',vermilion:'bush','sakura-rich':'sakura','maple-rich':'maple','sakura-landmark':'sakura'};
++    const variantBases={'reed-focal':'grass','lantern-focal':'lantern',limestone:'crag',basalt:'crag',cedar:'bush',vermilion:'bush','sakura-rich':'sakura','maple-rich':'maple','sakura-landmark':'sakura'};
+     const variantTints={limestone:[1.16,1.14,.97],basalt:[.84,.76,.91],cedar:[.75,1.06,.86],vermilion:[1.23,.81,.66]};
+     for(const a of layout){
+       if(natureActive?.ridgeArt?.isExteriorRidgePeak(a,valley.S))continue;
+       let key=library.has(a.asset)?a.asset:(a.asset==='bridge'?null:'crag');
+       if(!key||!library.has(key))continue;
++      if(natureActive&&new URLSearchParams(location.search).get('focalBridge')==='B'){
++        const b=valley.bridges[1],d=Math.hypot(a.x-b.x,a.y-b.y);
++        if(key==='grass'&&a.shoreToken&&d<320&&natureActive.art['reed-focal'])key='reed-focal';
++        if(key==='lantern'&&Math.abs(d-Math.hypot(88,48))<.05&&library.has('lantern-focal'))key='lantern-focal';
++      }
+       if(valley.battleground?.coverage(a.x,a.y)>.42){
+         const t=valley.battleground.theme(a.x,a.y);
+         if(key==='crag'&&Math.abs(t)>.14)key=t>0?'basalt':'limestone';
+@@ -1030,7 +1047,7 @@
+     for(const [key,items] of grouped) {
+       const base=variantBases[key]||key,info=library.get(base),wind=WIND.has(base),tint=variantTints[key];
+       const art=natureActive?.art[key]||(['cedar','vermilion'].includes(key)?natureActive?.art.bush:null);
+-      let data=art?.data||info.data;
++      let data=key==='lantern-focal'?library.get(key).data:art?.data||info.data;
+       if(tint&&data.colors&&!(art&&['limestone','basalt'].includes(key))){
+         const colors=Float32Array.from(data.colors,(v,i)=>i%4===3?v:Math.min(1,v*tint[i%4]));
+         data=Object.assign(new B.VertexData(),data,{colors});
+@@ -1071,7 +1088,7 @@
+       for(let i=0;i<items.length;i++)matrices.set(items[i].matrix,16*i);
+       if(direct){if(items.length!==1)throw Error('nature landmark should be unique');mesh.freezeWorldMatrix(B.Matrix.FromArray(matrices));mesh.refreshBoundingInfo(true);if(batch.ghost){batch.ghost.freezeWorldMatrix(B.Matrix.FromArray(matrices));batch.ghost.refreshBoundingInfo(true);} }
+       else{mesh.thinInstanceSetBuffer('matrix',matrices,16,false);mesh.thinInstanceRefreshBoundingInfo(true);mesh.freezeWorldMatrix();}
+-      const panels=lightPanels(info,base);
++      const panels=lightPanels(key==='lantern-focal'?{...info,data}:info,base);
+       if(panels){
+         if(!nightGlowMat){nightGlowMat=surface('sakura warm lamp and window panels',true);nightGlowMat.diffuseColor=rgb(0,0,0);nightGlowMat.emissiveColor=rgb(1,.62,.24);nightGlowMat.alpha=0;nightGlowMat.disableDepthWrite=true;nightGlowMat.zOffset=-1;}
+         const lit=geometry('night panels / '+key,panels,nightGlowMat);lit.receiveShadows=false;lit.alwaysSelectAsActiveMesh=true;
+@@ -1189,7 +1206,7 @@
+         for(let y=0;y<N;y++)for(let x=0;x<N;x++)values.push(valley.bank(x*S/(N-1),y*S/(N-1)));
+         const points=a=>(a||[]).map(q=>({x:q.x,y:q.y,r:q.r||0}));
+         const groups={size:S,paths:(w.paths||[]).map(points),cross:(w.cross||[]).map(points),rocks:points(w.rocks),bush:points(w.bush),bases:points(w.bases),towers:points(w.towers),bosses:points(w.bosses),camps:points(w.camps)};
+-        const items=batches.flatMap(b=>b.items.map(a=>({key:b.key,x:a.x,y:a.y,r:a.renderRadius||a.r,h:a.renderHeight||a.height,angle:a.angle||0,decorative:Boolean(a.decorative),smartShore:Boolean(a.smartShore),shoreMoved:Boolean(a.shoreMoved),shoreToken:a.shoreToken||null,shoreBlocked:a.smartShore?w.river.blocked(a.x,a.y):null,shoreRing:a.shoreMoved?Array.from({length:8},(_,i)=>i*Math.PI/4).every(t=>w.river.blocked(a.x+Math.cos(t)*a.r*.8,a.y+Math.sin(t)*a.r*.8)):null,shorePathClear:a.shoreMoved?!w.paths.some(l=>pathDist(a,l)<100+a.r*.35)&&!w.cross.some(l=>pathDist(a,l)<45+a.r*.35)&&!valley.bridges.some(b=>Math.hypot(a.x-b.x,a.y-b.y)<116+a.r):null,authoredRadius:a.r,clear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:Math.max(a.r,a.renderRadius||0)}):null,actualClear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:a.renderRadius||a.r}):null})));
++        const items=batches.flatMap(b=>b.items.map(a=>({key:b.key,x:a.x,y:a.y,r:a.renderRadius||a.r,h:a.renderHeight||a.height,angle:a.angle||0,decorative:Boolean(a.decorative),smartShore:Boolean(a.smartShore),shoreMoved:Boolean(a.shoreMoved),shoreToken:a.shoreToken||null,shoreBlocked:a.smartShore?w.river.blocked(a.x,a.y):null,shoreRing:a.shoreMoved?Array.from({length:8},(_,i)=>i*Math.PI/4).every(t=>w.river.blocked(a.x+Math.cos(t)*a.r*.8,a.y+Math.sin(t)*a.r*.8)):null,shorePathClear:a.shoreMoved?!w.paths.some(l=>pathDist(a,l)<100+a.r*.35)&&!w.cross.some(l=>pathDist(a,l)<45+a.r*.35)&&!valley.bridges.some(b=>Math.hypot(a.x-b.x,a.y-b.y)<116+a.r):null,authoredRadius:a.r,focalRole:a.focalRole||null,focalSafe:a.focalSafe||null,clear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:Math.max(a.r,a.renderRadius||0)}):null,actualClear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:a.renderRadius||a.r}):null})));
+         const cam=scene.activeCamera,e=scene.getEngine(),perspective=cam.mode===B.Camera.PERSPECTIVE_CAMERA,focal=e.getRenderHeight()/(2*Math.tan(cam.fov*.5));
+         const ortho=e.getRenderWidth()/Math.max(1,(cam.orthoRight-cam.orthoLeft)||1);
+         const batchStats=batches.map(b=>({key:b.key,visible:b.shown.length,triangles:b.mesh.getTotalIndices()/3,level:b.level,small:b.shown.filter(a=>{

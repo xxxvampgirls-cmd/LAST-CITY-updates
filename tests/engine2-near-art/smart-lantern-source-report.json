@@ -1,0 +1,27 @@
+{
+  "originalVertices": 486,
+  "originalTriangles": 220,
+  "vertices": 388,
+  "triangles": 220,
+  "warmPanelTriangles": 8,
+  "lampWidth": 0.73,
+  "bounds": [
+    [
+      -0.5215999484062195,
+      0.0,
+      -0.5215999484062195
+    ],
+    [
+      0.5215999484062195,
+      2.4700000286102295,
+      0.5215999484062195
+    ]
+  ],
+  "existingSourceComponents": [
+    0,
+    24,
+    128,
+    200
+  ],
+  "newRuntimeLights": 0
+}
