@@ -1,0 +1,536 @@
+{
+  "bootMs": 78080,
+  "shots": [
+    {
+      "label": "forest-day-before",
+      "time": 150,
+      "mode": 0,
+      "camera": [
+        970.9717075721657,
+        84.38506264294647,
+        2366.074989567065
+      ],
+      "cameraTarget": [
+        1185.1395324641555,
+        62.34506257617605,
+        2317.714509796479
+      ],
+      "arm": 171.99999999999991,
+      "draws": 181.5,
+      "triangles": 730185,
+      "interval": 409.76000000005587,
+      "textures": 131,
+      "rigs": 10,
+      "level": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 6558,
+          "i": 5910,
+          "thin": 11
+        },
+        {
+          "name": "classic / sakura",
+          "v": 6558,
+          "i": 5964,
+          "thin": 44
+        }
+      ]
+    },
+    {
+      "label": "forest-day-sculpt",
+      "time": 150,
+      "mode": 0,
+      "camera": [
+        970.9717075721657,
+        84.38506264294647,
+        2366.074989567065
+      ],
+      "cameraTarget": [
+        1185.1395324641555,
+        62.34506257617605,
+        2317.714509796479
+      ],
+      "arm": 171.99999999999991,
+      "draws": 176.14285714285714,
+      "triangles": 689794,
+      "interval": 780.7666666666822,
+      "textures": 131,
+      "rigs": 10,
+      "level": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 2980,
+          "i": 5316,
+          "thin": 11
+        },
+        {
+          "name": "classic / sakura",
+          "v": 4179,
+          "i": 5364,
+          "thin": 44
+        }
+      ]
+    },
+    {
+      "label": "forest-day-painted",
+      "time": 150,
+      "mode": 0,
+      "camera": [
+        970.9717075721657,
+        84.38506264294647,
+        2366.074989567065
+      ],
+      "cameraTarget": [
+        1185.1395324641555,
+        62.34506257617605,
+        2317.714509796479
+      ],
+      "arm": 171.99999999999991,
+      "draws": 176.14285714285714,
+      "triangles": 689794,
+      "interval": 325.93333333334886,
+      "textures": 132,
+      "rigs": 10,
+      "level": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 2980,
+          "i": 5316,
+          "thin": 11
+        },
+        {
+          "name": "classic / sakura",
+          "v": 4179,
+          "i": 5364,
+          "thin": 44
+        }
+      ]
+    },
+    {
+      "label": "forest-sunset-painted",
+      "time": 300,
+      "mode": 0,
+      "camera": [
+        1278.6221162754437,
+        86.46875560570471,
+        2553.169503005291
+      ],
+      "cameraTarget": [
+        1454.4569054917088,
+        64.42875553893428,
+        2421.6829177633886
+      ],
+      "arm": 172.0000000000001,
+      "draws": 227.85714285714286,
+      "triangles": 728452,
+      "interval": 634.7166666666357,
+      "textures": 134,
+      "rigs": 10,
+      "level": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 2980,
+          "i": 5316,
+          "thin": 13
+        },
+        {
+          "name": "classic / sakura",
+          "v": 4179,
+          "i": 5364,
+          "thin": 51
+        }
+      ]
+    },
+    {
+      "label": "forest-sunset-before",
+      "time": 300,
+      "mode": 0,
+      "camera": [
+        1278.6221162754437,
+        86.46875560570471,
+        2553.169503005291
+      ],
+      "cameraTarget": [
+        1454.4569054917088,
+        64.42875553893428,
+        2421.6829177633886
+      ],
+      "arm": 172.0000000000001,
+      "draws": 221.5,
+      "triangles": 723892,
+      "interval": 535.5599999999628,
+      "textures": 133,
+      "rigs": 10,
+      "level": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 6558,
+          "i": 5910,
+          "thin": 13
+        },
+        {
+          "name": "classic / sakura",
+          "v": 6558,
+          "i": 5964,
+          "thin": 51
+        }
+      ]
+    },
+    {
+      "label": "moba-after",
+      "time": 300,
+      "mode": 1,
+      "camera": [
+        -154.49509267057329,
+        3386.13811429112,
+        6489.528259724331
+      ],
+      "cameraTarget": [
+        1416.3683777645692,
+        0.00018175213381255162,
+        2450.1648158728603
+      ],
+      "arm": null,
+      "draws": 123,
+      "triangles": 427055,
+      "interval": 292.67999999998136,
+      "textures": 134,
+      "rigs": 10,
+      "level": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 2980,
+          "i": 6414,
+          "thin": 7
+        },
+        {
+          "name": "classic / sakura",
+          "v": 4179,
+          "i": 6414,
+          "thin": 23
+        }
+      ]
+    },
+    {
+      "label": "moba-restored",
+      "time": 300,
+      "mode": 1,
+      "camera": [
+        -154.49509267057329,
+        3386.13811429112,
+        6489.528259724331
+      ],
+      "cameraTarget": [
+        1416.3683777645692,
+        0.00018175213381255162,
+        2450.1648158728603
+      ],
+      "arm": null,
+      "draws": 123,
+      "triangles": 437765,
+      "interval": 712.5599999999628,
+      "textures": 133,
+      "rigs": 10,
+      "level": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2
+      ],
+      "trees": [
+        {
+          "name": "classic / maple",
+          "v": 6558,
+          "i": 7128,
+          "thin": 7
+        },
+        {
+          "name": "classic / sakura",
+          "v": 6558,
+          "i": 7128,
+          "thin": 23
+        }
+      ]
+    }
+  ],
+  "toggles": [
+    {
+      "enable": true,
+      "records": [
+        {
+          "key": "maple",
+          "before": {
+            "vertices": 6558,
+            "triangles": 1970,
+            "level": 1,
+            "instances": 11,
+            "ghost": 0
+          },
+          "after": {
+            "vertices": 2980,
+            "triangles": 1772,
+            "level": 1,
+            "instances": 11,
+            "ghost": 0
+          },
+          "levels": [
+            2138,
+            1772,
+            1090,
+            608
+          ],
+          "placements": 125,
+          "sharedGeometry": true
+        },
+        {
+          "key": "sakura",
+          "before": {
+            "vertices": 6558,
+            "triangles": 1988,
+            "level": 1,
+            "instances": 44,
+            "ghost": 0
+          },
+          "after": {
+            "vertices": 4179,
+            "triangles": 1788,
+            "level": 1,
+            "instances": 44,
+            "ghost": 0
+          },
+          "levels": [
+            2138,
+            1788,
+            1102,
+            570
+          ],
+          "placements": 113,
+          "sharedGeometry": true
+        }
+      ]
+    },
+    {
+      "enable": false,
+      "records": [
+        {
+          "key": "maple",
+          "before": {
+            "vertices": 2980,
+            "triangles": 1772,
+            "level": 1,
+            "instances": 13,
+            "ghost": 0
+          },
+          "after": {
+            "vertices": 6558,
+            "triangles": 1970,
+            "level": 1,
+            "instances": 13,
+            "ghost": 0
+          },
+          "levels": [
+            2376,
+            1970,
+            1212,
+            608
+          ],
+          "placements": 125,
+          "sharedGeometry": true
+        },
+        {
+          "key": "sakura",
+          "before": {
+            "vertices": 4179,
+            "triangles": 1788,
+            "level": 1,
+            "instances": 51,
+            "ghost": 0
+          },
+          "after": {
+            "vertices": 6558,
+            "triangles": 1988,
+            "level": 1,
+            "instances": 51,
+            "ghost": 0
+          },
+          "levels": [
+            2376,
+            1988,
+            1226,
+            570
+          ],
+          "placements": 113,
+          "sharedGeometry": true
+        }
+      ]
+    },
+    {
+      "enable": true,
+      "records": [
+        {
+          "key": "maple",
+          "before": {
+            "vertices": 6558,
+            "triangles": 1970,
+            "level": 1,
+            "instances": 13,
+            "ghost": 0
+          },
+          "after": {
+            "vertices": 2980,
+            "triangles": 1772,
+            "level": 1,
+            "instances": 13,
+            "ghost": 0
+          },
+          "levels": [
+            2138,
+            1772,
+            1090,
+            608
+          ],
+          "placements": 125,
+          "sharedGeometry": true
+        },
+        {
+          "key": "sakura",
+          "before": {
+            "vertices": 6558,
+            "triangles": 1988,
+            "level": 1,
+            "instances": 51,
+            "ghost": 0
+          },
+          "after": {
+            "vertices": 4179,
+            "triangles": 1788,
+            "level": 1,
+            "instances": 51,
+            "ghost": 0
+          },
+          "levels": [
+            2138,
+            1788,
+            1102,
+            570
+          ],
+          "placements": 113,
+          "sharedGeometry": true
+        }
+      ]
+    },
+    {
+      "enable": false,
+      "records": [
+        {
+          "key": "maple",
+          "before": {
+            "vertices": 2980,
+            "triangles": 2138,
+            "level": 0,
+            "instances": 7,
+            "ghost": 0
+          },
+          "after": {
+            "vertices": 6558,
+            "triangles": 2376,
+            "level": 0,
+            "instances": 7,
+            "ghost": 0
+          },
+          "levels": [
+            2376,
+            1970,
+            1212,
+            608
+          ],
+          "placements": 125,
+          "sharedGeometry": true
+        },
+        {
+          "key": "sakura",
+          "before": {
+            "vertices": 4179,
+            "triangles": 2138,
+            "level": 0,
+            "instances": 23,
+            "ghost": 0
+          },
+          "after": {
+            "vertices": 6558,
+            "triangles": 2376,
+            "level": 0,
+            "instances": 23,
+            "ghost": 0
+          },
+          "levels": [
+            2376,
+            1988,
+            1226,
+            570
+          ],
+          "placements": 113,
+          "sharedGeometry": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,33 @@
+  // Private controlled A/B only. No state, navigation, placement or wind changes.
+  if(typeof window!=='undefined') window.engine2CanopyToggle=(enable,assets)=>{
+    if(modernWorld?.index!==0)throw Error('Sakura experiment only');
+    const records=[];
+    for(const b of batches.filter(x=>['sakura','maple'].includes(x.key))){
+      const old=library.get(b.key),m=b.mesh,source=old.data;
+      if(!b.lods||!b.ghost||m.geometry!==b.ghost.geometry)throw Error('original LOD / fade mesh linkage absent '+b.key);
+      if(!b.engine2Old){b.engine2Old=b.lods;const raw=assets[b.key],p=raw.positions,n=raw.normals,c=raw.colors;
+        const tol=1e-4,axisMin=[Infinity,Infinity,Infinity],axisMax=[-Infinity,-Infinity,-Infinity];
+        for(let i=0;i<source.positions.length;i+=3)for(let k=0;k<3;k++){axisMin[k]=Math.min(axisMin[k],source.positions[i+k]);axisMax[k]=Math.max(axisMax[k],source.positions[i+k]);}
+        if(axisMin.some((v,k)=>Math.abs(v-raw.bounds[0][k])>tol)||axisMax.some((v,k)=>Math.abs(v-raw.bounds[1][k])>tol))throw Error('source coordinate mismatch '+b.key+' '+JSON.stringify([axisMin,axisMax,raw.bounds]));
+        if(raw.levels.some((a,i)=>a.length>b.lods[i].length))throw Error('LOD budget regression '+b.key);
+        const d=new B.VertexData();d.positions=Float32Array.from(p);d.normals=Float32Array.from(n);d.colors=Float32Array.from(c);d.indices=Uint16Array.from(raw.levels[0]);if(raw.uvs)d.uvs=Float32Array.from(raw.uvs);
+        const fresh=pigment(d,b.key);
+        if(Math.abs(fresh.h-old.h)>tol||Math.abs(fresh.span-old.span)>tol||Math.abs(fresh.cx-old.cx)>tol||Math.abs(fresh.cz-old.cz)>tol||Math.abs(fresh.minY-old.minY)>tol)throw Error('source size drift '+b.key);
+        b.engine2Data=fresh.data;b.engine2Levels=raw.levels.map(a=>Uint16Array.from(a));
+      }
+      const before={vertices:m.getTotalVertices(),triangles:m.getTotalIndices()/3,level:b.level,instances:m.thinInstanceCount,ghost:b.ghost.thinInstanceCount};
+      const save=b.matrices.slice(),d=enable?b.engine2Data:source;
+      // Preserve geometry identity shared by transparent mesh, materials, thin buffers and batch references.
+      b.lods=enable?b.engine2Levels:b.engine2Old;
+      m.setVerticesData(B.VertexBuffer.PositionKind,d.positions,false,3);
+      m.setVerticesData(B.VertexBuffer.NormalKind,d.normals,false,3);
+      m.setVerticesData(B.VertexBuffer.ColorKind,d.colors,false,4);
+      if(d.uvs)m.setVerticesData(B.VertexBuffer.UVKind,d.uvs,false,2);else if(m.isVerticesDataPresent(B.VertexBuffer.UVKind))m.removeVerticesData(B.VertexBuffer.UVKind);
+      m.setIndices(b.lods[b.level],null,false);
+      m.thinInstanceRefreshBoundingInfo(true);b.ghost.thinInstanceRefreshBoundingInfo(true);
+      if(m.geometry!==b.ghost.geometry||m.getTotalIndices()!==b.lods[b.level].length||!save.every((v,i)=>v===b.matrices[i]))throw Error('batch state changed');
+      records.push({key:b.key,before,after:{vertices:m.getTotalVertices(),triangles:m.getTotalIndices()/3,level:b.level,instances:m.thinInstanceCount,ghost:b.ghost.thinInstanceCount},levels:b.lods.map(a=>a.length/3),placements:b.items.length,sharedGeometry:true});
+    }
+    if(records.length!==2)throw Error('expected 2 native tree batches');
+    return records;
+  };
