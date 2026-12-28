@@ -1,0 +1,535 @@
+{
+  "boot": {
+    "release": "181.0",
+    "quality": "Ultra",
+    "api": "babylon",
+    "rigs": 10
+  },
+  "setup": {
+    "name": "sun_shadowMap",
+    "renderList": 634,
+    "generator": "MZ",
+    "size": {
+      "width": 1024,
+      "height": 1024
+    },
+    "cameraMask": 268435455,
+    "shadowMode": true
+  },
+  "mainSetup": {
+    "sources": 8,
+    "names": [
+      "classic / maple",
+      "classic / pine",
+      "classic / sakura",
+      "classic / flower",
+      "classic / bamboo",
+      "classic / grass",
+      "classic / cedar",
+      "classic / vermilion"
+    ]
+  },
+  "errors": [],
+  "results": [
+    {
+      "time": 390,
+      "view": "third yaw 0",
+      "mode": 0,
+      "active": [
+        738320,
+        613724,
+        738320
+      ],
+      "shadow": [
+        299260,
+        255508,
+        299260
+      ],
+      "main": [
+        439072,
+        358228,
+        439072
+      ],
+      "draws": [
+        219,
+        219,
+        219
+      ],
+      "meanAbs": [
+        0.2017,
+        0.1738,
+        0.0762
+      ],
+      "diff8pct": [
+        0.6869496176569146,
+        0.6324585581152433,
+        0.28075725968838966
+      ],
+      "cull": {
+        "shadow": {
+          "calls": 14,
+          "proxies": 4,
+          "skips": 0,
+          "source": 72,
+          "kept": 49,
+          "removedTriangles": 43752,
+          "batches": [
+            {
+              "name": "classic / maple",
+              "n": 4,
+              "kept": 2,
+              "tris": 1970
+            },
+            {
+              "name": "classic / pine",
+              "n": 10,
+              "kept": 7,
+              "tris": 1758
+            },
+            {
+              "name": "classic / sakura",
+              "n": 43,
+              "kept": 32,
+              "tris": 1988
+            },
+            {
+              "name": "classic / bamboo",
+              "n": 15,
+              "kept": 8,
+              "tris": 1810
+            }
+          ]
+        },
+        "main": {
+          "calls": 14,
+          "source": 127,
+          "kept": 67,
+          "removedTriangles": 80844,
+          "batches": [
+            {
+              "name": "classic / maple",
+              "n": 4,
+              "kept": 2,
+              "tris": 1970
+            },
+            {
+              "name": "classic / pine",
+              "n": 10,
+              "kept": 9,
+              "tris": 1758
+            },
+            {
+              "name": "classic / sakura",
+              "n": 43,
+              "kept": 20,
+              "tris": 1988
+            },
+            {
+              "name": "classic / flower",
+              "n": 15,
+              "kept": 6,
+              "tris": 1224
+            },
+            {
+              "name": "classic / bamboo",
+              "n": 15,
+              "kept": 8,
+              "tris": 1810
+            },
+            {
+              "name": "classic / grass",
+              "n": 23,
+              "kept": 11,
+              "tris": 216
+            },
+            {
+              "name": "classic / cedar",
+              "n": 17,
+              "kept": 11,
+              "tris": 524
+            }
+          ],
+          "cpuMs": 0
+        }
+      }
+    },
+    {
+      "time": 390,
+      "view": "third yaw 1",
+      "mode": 0,
+      "active": [
+        643379,
+        480311,
+        643379
+      ],
+      "shadow": [
+        276804,
+        233052,
+        276804
+      ],
+      "main": [
+        366587,
+        247271,
+        366587
+      ],
+      "draws": [
+        89,
+        87,
+        89
+      ],
+      "meanAbs": [
+        0.1187,
+        0.0439,
+        0.1354
+      ],
+      "diff8pct": [
+        0.4630985337225696,
+        0.19894519799424598,
+        0.5305708429057471
+      ],
+      "cull": {
+        "shadow": {
+          "calls": 37,
+          "proxies": 4,
+          "skips": 0,
+          "source": 72,
+          "kept": 49,
+          "removedTriangles": 43752,
+          "batches": [
+            {
+              "name": "classic / maple",
+              "n": 4,
+              "kept": 2,
+              "tris": 1970
+            },
+            {
+              "name": "classic / pine",
+              "n": 10,
+              "kept": 7,
+              "tris": 1758
+            },
+            {
+              "name": "classic / sakura",
+              "n": 43,
+              "kept": 32,
+              "tris": 1988
+            },
+            {
+              "name": "classic / bamboo",
+              "n": 15,
+              "kept": 8,
+              "tris": 1810
+            }
+          ]
+        },
+        "main": {
+          "calls": 37,
+          "source": 127,
+          "kept": 28,
+          "removedTriangles": 119316,
+          "batches": [
+            {
+              "name": "classic / maple",
+              "n": 4,
+              "kept": 2,
+              "tris": 1970
+            },
+            {
+              "name": "classic / pine",
+              "n": 10,
+              "kept": 6,
+              "tris": 1758
+            },
+            {
+              "name": "classic / sakura",
+              "n": 43,
+              "kept": 15,
+              "tris": 1988
+            },
+            {
+              "name": "classic / flower",
+              "n": 15,
+              "kept": 4,
+              "tris": 1224
+            },
+            {
+              "name": "classic / bamboo",
+              "n": 15,
+              "kept": 1,
+              "tris": 1810
+            },
+            {
+              "name": "classic / grass",
+              "n": 23,
+              "kept": 0,
+              "tris": 216
+            },
+            {
+              "name": "classic / cedar",
+              "n": 17,
+              "kept": 0,
+              "tris": 524
+            }
+          ],
+          "cpuMs": 0.10000000009313226
+        }
+      }
+    },
+    {
+      "time": 459,
+      "view": "third yaw 0",
+      "mode": 0,
+      "active": [
+        1278241,
+        868123,
+        1278241
+      ],
+      "shadow": [
+        505742,
+        369980,
+        505742
+      ],
+      "main": [
+        772511,
+        498155,
+        772511
+      ],
+      "draws": [
+        244,
+        244,
+        244
+      ],
+      "meanAbs": [
+        2.7378,
+        2.9366,
+        0.3937
+      ],
+      "diff8pct": [
+        7.683541284902202,
+        8.118111258366113,
+        1.2270299806488814
+      ],
+      "cull": {
+        "shadow": {
+          "calls": 61,
+          "proxies": 4,
+          "skips": 0,
+          "source": 169,
+          "kept": 96,
+          "removedTriangles": 135762,
+          "batches": [
+            {
+              "name": "classic / maple",
+              "n": 29,
+              "kept": 17,
+              "tris": 1970
+            },
+            {
+              "name": "classic / pine",
+              "n": 31,
+              "kept": 16,
+              "tris": 1758
+            },
+            {
+              "name": "classic / sakura",
+              "n": 50,
+              "kept": 36,
+              "tris": 1988
+            },
+            {
+              "name": "classic / bamboo",
+              "n": 59,
+              "kept": 27,
+              "tris": 1810
+            }
+          ]
+        },
+        "main": {
+          "calls": 61,
+          "source": 443,
+          "kept": 180,
+          "removedTriangles": 274356,
+          "batches": [
+            {
+              "name": "classic / maple",
+              "n": 29,
+              "kept": 23,
+              "tris": 1970
+            },
+            {
+              "name": "classic / pine",
+              "n": 31,
+              "kept": 22,
+              "tris": 1758
+            },
+            {
+              "name": "classic / sakura",
+              "n": 50,
+              "kept": 14,
+              "tris": 1988
+            },
+            {
+              "name": "classic / flower",
+              "n": 72,
+              "kept": 24,
+              "tris": 1224
+            },
+            {
+              "name": "classic / bamboo",
+              "n": 59,
+              "kept": 14,
+              "tris": 1810
+            },
+            {
+              "name": "classic / grass",
+              "n": 151,
+              "kept": 62,
+              "tris": 216
+            },
+            {
+              "name": "classic / cedar",
+              "n": 48,
+              "kept": 18,
+              "tris": 524
+            },
+            {
+              "name": "classic / vermilion",
+              "n": 3,
+              "kept": 3,
+              "tris": 524
+            }
+          ],
+          "cpuMs": 0.20000000018626451
+        }
+      }
+    },
+    {
+      "time": 459,
+      "view": "player",
+      "mode": 1,
+      "active": [
+        360440,
+        360440,
+        360440
+      ],
+      "shadow": [
+        141304,
+        141304,
+        141304
+      ],
+      "main": [
+        219146,
+        219146,
+        219146
+      ],
+      "draws": [
+        83,
+        83,
+        83
+      ],
+      "meanAbs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diff8pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cull": {
+        "shadow": {
+          "calls": 70,
+          "proxies": 4,
+          "skips": 0,
+          "source": 169,
+          "kept": 96,
+          "removedTriangles": 135762,
+          "batches": [
+            {
+              "name": "classic / maple",
+              "n": 29,
+              "kept": 17,
+              "tris": 1970
+            },
+            {
+              "name": "classic / pine",
+              "n": 31,
+              "kept": 16,
+              "tris": 1758
+            },
+            {
+              "name": "classic / sakura",
+              "n": 50,
+              "kept": 36,
+              "tris": 1988
+            },
+            {
+              "name": "classic / bamboo",
+              "n": 59,
+              "kept": 27,
+              "tris": 1810
+            }
+          ]
+        },
+        "main": {
+          "calls": 70,
+          "source": 443,
+          "kept": 180,
+          "removedTriangles": 274356,
+          "batches": [
+            {
+              "name": "classic / maple",
+              "n": 29,
+              "kept": 23,
+              "tris": 1970
+            },
+            {
+              "name": "classic / pine",
+              "n": 31,
+              "kept": 22,
+              "tris": 1758
+            },
+            {
+              "name": "classic / sakura",
+              "n": 50,
+              "kept": 14,
+              "tris": 1988
+            },
+            {
+              "name": "classic / flower",
+              "n": 72,
+              "kept": 24,
+              "tris": 1224
+            },
+            {
+              "name": "classic / bamboo",
+              "n": 59,
+              "kept": 14,
+              "tris": 1810
+            },
+            {
+              "name": "classic / grass",
+              "n": 151,
+              "kept": 62,
+              "tris": 216
+            },
+            {
+              "name": "classic / cedar",
+              "n": 48,
+              "kept": 18,
+              "tris": 524
+            },
+            {
+              "name": "classic / vermilion",
+              "n": 3,
+              "kept": 3,
+              "tris": 524
+            }
+          ],
+          "cpuMs": 0
+        }
+      }
+    }
+  ]
+}
