@@ -1,4 +1,4 @@
-import {retainPbrEffects,warmPbrVariants} from './classic-shader-retention.mjs?v=1';
+import {retainPbrEffects,warmPbrVariants,warmTowerShardVariants} from './classic-shader-retention.mjs?v=1810';
 import {createThirdHorizon} from './classic-third-horizon.mjs?v=2';
 import {iceSnowDriftMesh,iceRenderHeight,iceTreeSnowSites} from './ice-snowdrift-art.mjs?v=8';
 import {composeWinterField} from './ice-surface.mjs?v=frost8';
@@ -20,7 +20,7 @@ import {iceCitadelPlan} from './ice-citadel-art.mjs?v=shrine3';
 import {isOreBeetle,makeOreBeetleDeath} from './classic-ore-beetle-view.mjs?v=1';
 import {guardianCastVisual,guardianLabelHeight} from './classic-guardian-view.mjs?v=1';
 import {isEnergyGolem,energyGolemClip,energyGolemPhase,ENERGY_GOLEM_HEIGHT,ENERGY_GOLEM_STRIDE} from './classic-energy-golem-view.mjs?v=1';
-import {createNightHuntView} from './classic-night-hunt-view.mjs?v=ground-contact1780';
+import {createNightHuntView} from './classic-night-hunt-view.mjs?v=ground-contact1780-preflight1810';
 import {createCyberwolfView} from './classic-cyberwolf-view.mjs?v=boss-contact1781';
 import {loadClassicSakura} from './classic-native-hero.mjs?v=marrow1725';
 import {loadClassicHeroAsset} from './classic-compact-heroes.mjs?v=tanuki-scout1';
@@ -40,13 +40,13 @@ import {deathVisual,makeCorpseContact} from './classic-hero-death.mjs?v=1';
 import {loadLibrary,loadFinal04MaykLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=habits1770';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
-import {createClassicWorld} from './classic-world.mjs?v=night-lairs1';
+import {createClassicWorld} from './classic-world.mjs?v=night-lairs1-preflight1810';
 import {dayNightAt} from './classic-day-night.mjs?v=1';
 window.ClassicDayNight=Object.freeze({sample:dayNightAt});
 
 import {createPaintKit} from './paint-engine.mjs?v=100';
 import {loadReferenceHero} from './ftm-reference.mjs?v=100';
-import {createAtmosphere} from './atmosphere.mjs?v=ice1799';
+import {createAtmosphere} from './atmosphere.mjs?v=ice1799-preflight1810';
 import {makeStudioMaterials} from './studio-materials.mjs?v=91';
 import {makeRoninPrototype} from './ronin-prototype.mjs?v=101';
 import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=fox-shelter1';
@@ -984,7 +984,7 @@ if(g){
   await Promise.all([withJungleArchiveBudget(archive,signal=>final04On?prepareFinal04Jungle(nativeLord,signal):prepareJungle(range,nativeLord,signal)),prepareEnergyGolem(w),wolfView.prepare(),scarabView.prepare(),nativeLord,plasmaView.prepare(),droneView.prepare()]);if(jungleCanceled())return;progress(83,'Подготовка скелетов героев');await tick();await prepareRigs(specs);await prepareCustomHeroes(w);if(rigEnabled&&!customHeroes.has(1)&&!roninAttempt){roninAttempt=true;try{progress(84,'Ronin v109');await loadClassicRonin(B,scene).catch(e=>{console.warn('v109',e);return loadRoninGLB(B,scene)}).then(model=>{if(scene.isDisposed)model.dispose();else roninGLB=model}).catch(e=>console.warn('Ronin GLB fallback',e))}catch(e){console.warn('Ronin GLB fallback',e)}}if(settings.get('ftmhero')==='1'&&rigEnabled&&!referenceHero&&referenceStatus==='off'){referenceStatus='loading';progress(85,'FTM: загрузка оригинального героя');let expired=false,timer;try{let task=loadReferenceHero(B,scene).then(x=>{if(expired){x.dispose();throw Error('FTM timeout')}return x});referenceHero=await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('FTM timeout')),20000)})]);referenceStatus='loaded'}catch(e){expired=true;referenceStatus='fallback';console.warn('FTM hero unavailable',e)}finally{clearTimeout(timer)}}progress(87,'Компиляция материалов и шейдеров');await tick();
   const first=poses.values().next().value;if(first){first.mesh.setEnabled(true);first.mesh.thinInstanceCount=1;try{await dynamic.material.forceCompilationAsync(first.mesh,{useInstances:true})}finally{first.mesh.setEnabled(false);first.mesh.thinInstanceCount=0}}
   const variants=new Map();for(let o of objects){if(!o.material)continue;let key=o.material.uniqueId+':'+!!o.hasThinInstances+':'+o.isVerticesDataPresent(K.ColorKind);if(!variants.has(key))variants.set(key,o)}await Promise.all([...variants.values()].map(o=>o.material.forceCompilationAsync(o,{useInstances:!!o.hasThinInstances})));await shadowMat.forceCompilationAsync(shadow,{useInstances:true});await fxMat.forceCompilationAsync(fxRing,{useInstances:true});await atmosphere.prepare(w.index===0);
-  if(shaderRetention)try{await warmPbrVariants(B,scene)}catch(error){console.warn('PBR preflight unavailable',error)}
+  if(shaderRetention)try{await warmPbrVariants(B,scene);if(w.index===0&&w.nightLairs?.length)await nightHuntView.preflight();await shaderRetention.withStandard(async()=>{await warmTowerShardVariants(B,scene);await classic.preflightBridgeFragments()})}catch(error){console.warn('PBR preflight unavailable',error)}
   await scene.whenReadyAsync();
   progress(97,'Буферы подготовлены');await tick();last=0;frame=0;samples=[];p95=p99=fps1low=0;avg=mobile?22:16.7;
  }
@@ -1040,3 +1040,4 @@ if(dashing)play(dash,false,!wasDash);else if(casting)play(cast,false,!wasCast);e
 wasAttack=attacking;wasCast=casting;wasDash=dashing;
 if(false&&active&&attacking&&!casting&&!dashing){active.pause();active.goToFrame(active.from+(active.to-active.from)*Math.min(1,(now-lastAttack)/340));}
 if(dt>0&&dt<.15&&now-started>100){let m=metrics[action]||(metrics[action]={n:0,ms:0,max:0});m.n++;m.ms+=dt*1000;m.max=Math.max(m.max,dt*1000)}},hide(){root.setEnabled(false);active?.stop();active=null;resetLegs();walking=false;prev=null;wasAttack=wasCast=wasDash=false},dispose(){a.dispose();root.dispose()}}}
+
