@@ -1,0 +1,457 @@
+{
+  "status": "technical pass; partial artistic progress only; reject as final river",
+  "source": "5aa764d2f29e8bdfca931d4fa44d28140237c9db",
+  "positionsExact": true,
+  "strategicExact": true,
+  "bankExact": true,
+  "allPhysicalMeshPositionsNormalsIndicesExact": true,
+  "uvChanges": [
+    [
+      "vermilion stone crossing",
+      3896323015
+    ]
+  ],
+  "objects": 2235,
+  "keyChanges": [
+    {
+      "position": [
+        1471.715729,
+        1596.166522,
+        "None"
+      ],
+      "from": "lantern",
+      "to": "lantern-focal"
+    },
+    {
+      "position": [
+        1403.833478,
+        1528.284271,
+        "None"
+      ],
+      "from": "lantern",
+      "to": "lantern-focal"
+    },
+    {
+      "position": [
+        1596.166522,
+        1471.715729,
+        "None"
+      ],
+      "from": "lantern",
+      "to": "lantern-focal"
+    },
+    {
+      "position": [
+        1528.284271,
+        1403.833478,
+        "None"
+      ],
+      "from": "lantern",
+      "to": "lantern-focal"
+    },
+    {
+      "position": [
+        1280.566967,
+        1411.433033,
+        "0.45:-1:1"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1288.566967,
+        1419.433033,
+        "0.45:-1:2"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1324.566967,
+        1367.433033,
+        "0.45:1:1"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1332.566967,
+        1375.433033,
+        "0.45:1:2"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1340.566967,
+        1383.433033,
+        "0.45:1:3"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1359.715813,
+        1452.284187,
+        "0.47:-1:1"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1367.715813,
+        1460.284187,
+        "0.47:-1:2"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1403.715813,
+        1408.284187,
+        "0.47:1:1"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1392.306786,
+        1411.666665,
+        "0.47:1:2"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1419.715813,
+        1424.284187,
+        "0.47:1:3"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1589.316021,
+        1584.971504,
+        "0.53:-1:1"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1596.284187,
+        1591.715813,
+        "0.53:-1:2"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1632.284187,
+        1539.715813,
+        "0.53:1:1"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1640.284187,
+        1547.715813,
+        "0.53:1:2"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1648.284187,
+        1555.715813,
+        "0.53:1:3"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1667.433033,
+        1624.566967,
+        "0.55:-1:1"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1675.433033,
+        1632.566967,
+        "0.55:-1:2"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1711.433033,
+        1580.566967,
+        "0.55:1:1"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1719.433033,
+        1588.566967,
+        "0.55:1:2"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    },
+    {
+      "position": [
+        1727.433033,
+        1596.566967,
+        "0.55:1:3"
+      ],
+      "from": "grass",
+      "to": "reed-focal"
+    }
+  ],
+  "decorClear": 578,
+  "focalDepth": {
+    "n": 517,
+    "min": 0.05628659576177597,
+    "max": 0.9521739482879639,
+    "bytes": 63536
+  },
+  "textureCount": 134,
+  "nativeLantern": [
+    {
+      "v": 388,
+      "i": 220
+    }
+  ],
+  "nativeReed": [
+    {
+      "v": 84,
+      "i": 6
+    }
+  ],
+  "motionPixelDelta": {
+    "off": 2.4134313725490197,
+    "A": 2.627843137254902,
+    "B": 2.627843137254902
+  },
+  "frames": [
+    {
+      "label": "bridge-day",
+      "counts": {
+        "off": [
+          144,
+          132090,
+          134
+        ],
+        "A": [
+          144,
+          132090,
+          134
+        ],
+        "B": [
+          146,
+          131050,
+          134
+        ]
+      },
+      "cpuRenderMs": {
+        "off": 6.7000000001862645,
+        "A": 5.7000000001862645,
+        "B": 6.399999999906868
+      },
+      "intervalMs": {
+        "off": 138.5,
+        "A": 135.20000000018626,
+        "B": 137.10000000009313
+      },
+      "heap": {
+        "off": 548519052,
+        "A": 539330411,
+        "B": 550210455
+      }
+    },
+    {
+      "label": "bridge-night",
+      "counts": {
+        "off": [
+          184,
+          145175,
+          134
+        ],
+        "A": [
+          184,
+          145175,
+          134
+        ],
+        "B": [
+          187,
+          143963,
+          134
+        ]
+      },
+      "cpuRenderMs": {
+        "off": 6.7000000001862645,
+        "A": 6.100000000093132,
+        "B": 6.399999999906868
+      },
+      "intervalMs": {
+        "off": 128.39999999990687,
+        "A": 136.09999999962747,
+        "B": 148
+      },
+      "heap": {
+        "off": 543358494,
+        "A": 533778407,
+        "B": 543938663
+      }
+    },
+    {
+      "label": "bridge-motion",
+      "counts": {
+        "off": [
+          144,
+          132090,
+          134
+        ],
+        "A": [
+          144,
+          132090,
+          134
+        ],
+        "B": [
+          146,
+          131050,
+          134
+        ]
+      },
+      "cpuRenderMs": {
+        "off": 6.2000000001862645,
+        "A": 6.2000000001862645,
+        "B": 5.600000000093132
+      },
+      "intervalMs": {
+        "off": 136.09999999962747,
+        "A": 128.09999999962747,
+        "B": 137.79999999981374
+      },
+      "heap": {
+        "off": 530896458,
+        "A": 523229159,
+        "B": 531207115
+      }
+    },
+    {
+      "label": "shore-third-day",
+      "counts": {
+        "off": [
+          239,
+          1045460,
+          136
+        ],
+        "A": [
+          239,
+          1045460,
+          136
+        ],
+        "B": [
+          240,
+          1044006,
+          136
+        ]
+      },
+      "cpuRenderMs": {
+        "off": 9.100000000093132,
+        "A": 8.599999999627471,
+        "B": 8.400000000372529
+      },
+      "intervalMs": {
+        "off": 281.39999999990687,
+        "A": 276.6999999997206,
+        "B": 293.5
+      },
+      "heap": {
+        "off": 554881057,
+        "A": 527933686,
+        "B": 549093895
+      }
+    },
+    {
+      "label": "shore-third-night",
+      "counts": {
+        "off": [
+          297,
+          1092911,
+          136
+        ],
+        "A": [
+          297,
+          1092911,
+          136
+        ],
+        "B": [
+          299,
+          1091285,
+          136
+        ]
+      },
+      "cpuRenderMs": {
+        "off": 9.299999999813735,
+        "A": 9.199999999720603,
+        "B": 10.199999999720603
+      },
+      "intervalMs": {
+        "off": 311.90000000037253,
+        "A": 295.20000000018626,
+        "B": 342.6999999997206
+      },
+      "heap": {
+        "off": 550163339,
+        "A": 530041202,
+        "B": 543662479
+      }
+    }
+  ],
+  "bootstrapMs": {
+    "off": 68047,
+    "A": 57888,
+    "B": 56102
+  },
+  "gpuTimerSupported": false,
+  "full": {
+    "time": 755.5333333329748,
+    "over": true,
+    "settled": true,
+    "score": [
+      36,
+      26
+    ],
+    "bases": [
+      0,
+      886.8750000000005
+    ],
+    "rigs": 10,
+    "passable": 3
+  },
+  "errors": []
+}
