@@ -1,0 +1,69 @@
+{
+  "status": "REJECT both as artistic improvements; switch to independent architecture/camps while review pending",
+  "source": "6b1b87f6c4bfe66c0897cc472f4ed0a14c1d4807",
+  "sameExistingPlacementAndGeometry": true,
+  "sameShoalPlan": true,
+  "sameMatchedOverheadCounters": true,
+  "thirdPersonLODVaries": true,
+  "metrics": [
+    {
+      "label": "bridge-day",
+      "countsBefore": [
+        147,
+        134378,
+        134
+      ],
+      "countsAfter": [
+        147,
+        134378,
+        134
+      ],
+      "meanPixelDelta": 0.016810215136539602,
+      "pixelsChangedOver10": 134,
+      "cpuMs": [
+        7.800000000279397,
+        6.600000000093132
+      ]
+    },
+    {
+      "label": "bridge-night",
+      "countsBefore": [
+        188,
+        147291,
+        134
+      ],
+      "countsAfter": [
+        188,
+        147291,
+        134
+      ],
+      "meanPixelDelta": 0.01311156528713216,
+      "pixelsChangedOver10": 135,
+      "cpuMs": [
+        6.600000000093132,
+        7.7999999998137355
+      ]
+    },
+    {
+      "label": "shore-third-day",
+      "countsBefore": [
+        242,
+        1047868,
+        136
+      ],
+      "countsAfter": [
+        241,
+        1047334,
+        136
+      ],
+      "meanPixelDelta": 0.2007972902396097,
+      "pixelsChangedOver10": 3400,
+      "cpuMs": [
+        8.699999999720603,
+        12.699999999720603
+      ]
+    }
+  ],
+  "errors": [],
+  "fullMatch": "not rerun for attribute-only change; prior 1.2 full pass"
+}
