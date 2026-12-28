@@ -25,13 +25,13 @@ test('ordinary shaders keep original lifetime and repeated invocation never acqu
  const f=engineFixture(),cache=api.retainPbrEffects(f.engine,3);const a=f.engine.createEffect('default',{defines:'A'});assert.equal(a.refs,1);a.dispose();assert.equal(f.cache.size,0);
  const b=f.engine.createEffect({vertex:'pbr',fragment:'pbr'},{defines:'B'});for(let i=0;i<7;i++){const e=f.engine.createEffect({vertex:'pbr',fragment:'pbr'},{defines:'B'});e.dispose()}assert.equal(b.refs,2);assert.equal(cache.info().retained,1);b.dispose();cache.dispose();cache.dispose();assert.equal(f.cache.size,0);
 });
-test('warmup compiles the three observed untextured PBR forms without rendering gameplay meshes',async()=>{
+test('warmup compiles the four observed untextured PBR forms without rendering gameplay meshes',async()=>{
  const calls=[],scene={getMeshByName:()=>null};
- class M{constructor(name,s){this.name=name;this.scene=s}async forceCompilationAsync(mesh,opt){assert.equal(mesh.enabled,false);calls.push({instanced:opt.useInstances,blend:this.transparencyMode===2,color:mesh.useVertexColors})}dispose(){calls.push('materialDisposed')}}
- const mesh={enabled:true,setEnabled(v){this.enabled=v},dispose(){calls.push('meshDisposed')}};
- const B={PBRMaterial:M,MeshBuilder:{CreateBox:()=>mesh},Material:{MATERIAL_OPAQUE:0,MATERIAL_ALPHABLEND:2}};
+ class M{constructor(name,s){this.name=name;this.scene=s}async forceCompilationAsync(mesh,opt){assert.equal(mesh.enabled,false);if(mesh.useVertexColors){assert.equal(this.twoSidedLighting,false);assert.equal(this.enableSpecularAntiAliasing,false);}calls.push({instanced:opt.useInstances,blend:this.transparencyMode===2,color:mesh.useVertexColors})}dispose(){calls.push('materialDisposed')}}
+ const mesh={enabled:true,setEnabled(v){this.enabled=v},getTotalVertices(){return 4},setVerticesData(k,v){assert.equal(v.length,16)},dispose(){calls.push('meshDisposed')}};
+ const B={PBRMaterial:M,VertexBuffer:{ColorKind:'color'},MeshBuilder:{CreateBox:()=>mesh},Material:{MATERIAL_OPAQUE:0,MATERIAL_ALPHABLEND:2}};
  await api.warmPbrVariants(B,scene);
- assert.deepEqual(calls,[{instanced:false,blend:false,color:false},{instanced:true,blend:false,color:false},{instanced:true,blend:true,color:false},'meshDisposed','materialDisposed']);
+ assert.deepEqual(calls,[{instanced:false,blend:false,color:false},{instanced:true,blend:false,color:false},{instanced:true,blend:true,color:false},{instanced:false,blend:true,color:true},'meshDisposed','materialDisposed']);
 });
 
 test('explicit Standard preflight retains only the warmed default programs and releases scope on failure',async()=>{
@@ -49,3 +49,4 @@ test('tower warmup never changes or disposes the shared atlas and compiles both 
  const B={StandardMaterial:M,MeshBuilder:{CreateBox:()=>mesh},Color3:class{constructor(){}}};
  await api.warmTowerShardVariants(B,scene);assert.deepEqual(calls,[false,true,'meshDisposed','materialDisposed']);
 });
+

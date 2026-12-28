@@ -12,7 +12,7 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),path=require('
   return orig.apply(this,args);
  }})}
  });
- await page.route('https://619367e7.last-city-classic.pages.dev/**',r=>{const u=new URL(r.request().url());const f=u.pathname==='/'?'index.html':u.pathname.split('/').pop();if(['classic-shader-retention.mjs','classic-combat.mjs','atmosphere.mjs','classic-night-hunt-view.mjs','babylon-engine.mjs','classic-world.mjs'].includes(f))return r.fulfill({path:path.resolve('engine2-lab/preflight/'+f),contentType:f.endsWith('.html')?'text/html':'text/javascript'});return r.continue()});
+ await page.route('https://619367e7.last-city-classic.pages.dev/**',r=>{const u=new URL(r.request().url());const f=u.pathname==='/'?'index.html':u.pathname.split('/').pop();if((process.env.QA_RELEASE==='1'&&f==='index.html')||['classic-shader-retention.mjs','classic-combat.mjs','atmosphere.mjs','classic-night-hunt-view.mjs','babylon-engine.mjs','classic-world.mjs'].includes(f))return r.fulfill({path:path.resolve((process.env.QA_RELEASE==='1'?'engine2-lab/release/':'engine2-lab/preflight/')+f),contentType:f.endsWith('.html')?'text/html':'text/javascript'});return r.continue()});
  await page.goto('https://619367e7.last-city-classic.pages.dev/?framebench=1&gpu=0',{waitUntil:'domcontentloaded',timeout:90000});
  await page.waitForFunction(()=>window.BABYLON&&!!document.querySelector('#lobby [data-action=play]'));
  await page.evaluate(()=>{
@@ -33,7 +33,27 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),path=require('
  await page.evaluate(()=>{shaderTrace.mode='match';$('speed').value='4';const eng=BABYLON.EngineStore.LastCreatedScene.getEngine();let compileStart=null;eng.onBeforeShaderCompilationObservable.add(()=>{compileStart=performance.now()});eng.onAfterShaderCompilationObservable.add(()=>{if(compileStart!==null)shaderTrace.timing.push({t:time,dt:performance.now()-compileStart});compileStart=null});});
  // A camera traversal is a visual-only diagnostic. It exposes all actual scene sites,
  // then samples multiple natural simulation stages in the real game.
- if(process.env.DEBRIS_FIXTURE==='1'){
+ if(process.env.BOOT_ONLY==='1'){console.log('release',await page.evaluate(()=>window.LAST_CITY_TEST.version));await page.waitForTimeout(600);}
+ else if(process.env.FULL_FIXTURE==='1'){
+  await page.evaluate(()=>{let seed=813;Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);soundOn=false;freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;cameraFree=false;act('pet');window.fullAudit={steps:0,checks:[],violations:[]};});
+  const started=Date.now();let final;
+  for(let step=0;step<180;step++){
+   final=await page.evaluate(()=>{
+    const dt=tickDuration;freezeUntil=Number.MAX_SAFE_INTEGER;
+    for(let k=0;k<360&&!over;k++){if(alive(player)){bot(player,dt);if(fullAudit.steps%15===0&&player.petCd<=time&&heroes.some(z=>z.team!==side&&alive(z)&&D(player,z)<200&&lineClear(player,z)))act('pet');if(fullAudit.steps%15===0&&player.petBattleLevel===7&&!(pet.flameReadyAt>time))act('petUlt');}update(dt);fullAudit.steps++;}
+    freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;
+    const current={time,over,settled,heroes:heroes.length,score:[...score],base:bases.map(b=>b.hp),towersDown:towers.filter(t=>!alive(t)).length,rigs:modernRenderer.info().customHeroAssets,night:nightHunt.wolves.filter(w=>w.exposed&&alive(w)).length,passable:river?.bridgeState?.bridges.filter(river.bridgeState.isPassable).length??3};
+    if(current.heroes!==10||current.rigs!==10||current.night>10||current.passable<1||!current.base.every(Number.isFinite))fullAudit.violations.push(current);
+    fullAudit.checks.push(current);return current;
+   });
+   if(step%10===0)console.log('full',JSON.stringify(final));
+   if(final.over)break;
+   await page.waitForTimeout(170);
+  }
+  const audit=await page.evaluate(()=>fullAudit);console.log('full final',JSON.stringify({final,wallMs:Date.now()-started,steps:audit.steps,checks:audit.checks.length,violations:audit.violations}));
+  fs.writeFileSync(process.env.FULL_REPORT||'engine2-lab/preflight/full-report.json',JSON.stringify({final,audit,wallMs:Date.now()-started},null,2));
+  assert.ok(final.over&&final.settled,'real 5x5 match must end naturally');assert.deepEqual(audit.violations,[]);
+ }else if(process.env.DEBRIS_FIXTURE==='1'){
   const t=await page.evaluate(()=>{freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;time=190;
    const z=towers.find(q=>q.team!==player.team&&alive(q)&&!towerProtected(q));if(!z)throw Error('no legal tower');
    window.fixtureTower=z;cameraFree=true;cameraFocus={x:z.x,y:z.y};cam.x=z.x;cam.y=z.y;cameraZoom=cameraGoal=.78;return {x:z.x,y:z.y,hp:z.hp,team:z.team};

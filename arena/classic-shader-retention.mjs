@@ -32,7 +32,7 @@ export function retainPbrEffects(engine,maxEntries=64){
 
 /* The actual sweep found the same untextured, unskinned PBR family with
  * vertex colors absent and regular instances, with/without alpha blend.
- * Compile those three forms using a disabled proxy (no scene draw).
+ * Compile those four forms using a disabled proxy (no scene draw).
  * Babylon generates the correct device-specific defines itself. */
 export async function warmPbrVariants(B,scene){
  const mesh=B.MeshBuilder.CreateBox('shader preflight only',{size:1},scene);
@@ -45,6 +45,10 @@ export async function warmPbrVariants(B,scene){
   await material.forceCompilationAsync(mesh,{useInstances:true});
   material.alpha=.5;material.transparencyMode=B.Material.MATERIAL_ALPHABLEND;
   await material.forceCompilationAsync(mesh,{useInstances:true});
+  // Full 5x5 trace observed an uninstanced vertex-colored alpha PBR variant.
+  mesh.setVerticesData(B.VertexBuffer.ColorKind,new Float32Array(mesh.getTotalVertices()*4).fill(1));
+  mesh.useVertexColors=true;mesh.hasVertexAlpha=false;material.twoSidedLighting=false;material.enableSpecularAntiAliasing=false;
+  await material.forceCompilationAsync(mesh,{useInstances:false});
  }finally{mesh.dispose();material.dispose();}
  // Mayk's actual weapon fades with the hero. Preflight its precise alpha variant.
  // Keep the shared material untouched; restore the original mesh visibility even on failure.

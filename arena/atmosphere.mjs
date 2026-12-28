@@ -1,4 +1,4 @@
-import {treasury,combat} from './classic-combat.mjs?v=3';
+import {treasury,combat} from './classic-combat.mjs?v=1810';
 // Original reusable GPU batches for combat and atmosphere. No mesh creation during combat.
 export function createAtmosphere(B,scene,mobile,fast){
  const limit=mobile?120:240,groups=[],matrix=B.Matrix.Identity(),sc=new B.Vector3(),pos=new B.Vector3(),rot=new B.Quaternion();
@@ -133,3 +133,4 @@ export function createAtmosphere(B,scene,mobile,fast){
  for(let b of groups){b.mesh.setEnabled(b.n>0);b.mesh.thinInstanceCount=b.n;if(b.n)b.mesh.thinInstanceBufferUpdated('matrix')}}
  return {update,dustCount:()=>towerDustCount,mistCount:()=>mistCount,count:()=>groups.reduce((n,b)=>n+b.n,0),async prepare(sakura=false){if(sakura){makeDust();if(!fast)makeMist();battle.prepare()}else {releaseDust();releaseMist()}for(let b of groups){b.mesh.setEnabled(true);b.mesh.thinInstanceCount=1;await b.mat.forceCompilationAsync(b.mesh,{useInstances:true});if(b===sparks||b===blue||b===red||b===debris||b===petals||b===dust)b.mat.freeze();b.mesh.thinInstanceCount=0;b.mesh.setEnabled(false)}},dispose(){releaseDust();releaseMist();windTexture?.dispose();for(let b of groups){b.mesh.dispose();b.mat.dispose()}}}
 }
+

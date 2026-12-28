@@ -750,7 +750,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
 
   // One pooled, instanced irregular masonry shard, shared by all three
   // crossings. No particle emitter, physics body, per-piece material or shadow
-  // caster. Allocate lazily only after the experiment's first actual damage.
+  // caster. Allocate on first damage, or preflight once before the match.
   function makeBridgeFragmentBatch(mat){
     const data=new B.VertexData(),positions=[],indices=[],colors=[],normals=[];
     const rim=[[-.48,-.30],[-.22,-.48],[.36,-.44],[.52,-.11],[.38,.39],[.02,.48],[-.41,.33],[-.53,.06]];
