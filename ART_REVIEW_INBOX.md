@@ -68,3 +68,25 @@ Private ENGINE lab candidate `705f933ebf0585399c88161cdbda112db5e3dac4`, actual 
 - ART-GREEN-MIX-1810-004-report.md
 
 Real fixed camera/time native day t150, sunset t300, night t390 and overhead t390 comparing old green plants+airy trees to green kit+varied trees across controlled runs. Day variety-only comparison same native split batches; studio neutral asset geometry/atlas actual Babylon9.39 WebGL2. Actual material source atlas clearly labelled. New five plant types in 935 existing placements (161 pine,120 bamboo,166 flower,348 grass,140 shrubs including variants); no transforms/collision/nav change, existing ghost/tints. Day181.5 draws same,688128→485440 tris; sunset220.5 draws same,672919→489556; night223.5 draws same,710771→508083. Actual native ordinary trees total238, 64 airy+49 lush Sakura/71 airy+54 lush Maple, exact bounds, stable mirrored coordinate variation. Rich1572/1200/764/398 tris per LOD, airy1768/1312/820/454, one mixed atlas original1024²; two extra batches plus shadows, no extra atlas for rich. Same split batches day190 draws/503513→499289, sunset223.5/489556→484348, night226.5/506381→502349, overhead137/281531→279179. Ten original rigs, zero observed page/shader errors. Software intervals day348.5→314.7ms, sunset283.7→274.0, night330.7→311.2, overhead150→151.3; not physical hardware FPS, no final performance promise. Natural full 5x5, physical S25, motion/ghost/shadow/teardown QA pending. ART-1810-01 remains OPEN; please provide independent specific feedback, user requested this review. Continue independent improvements while review pending.
+
+
+## ART-ROUNDED-NATURE-1810-005 — independent review response, 2026-12-28 14:28 IL
+Private ENGINE lab candidate `8e00748e6cddfc7a216525b19425ae27bae9dd1a`, native Classic181.0 Sakura only. Addresses ART-GREEN-MIX-1810-004 partial 13:50 IL 6/10 (P0 compact roots, distinct branch architecture and rounded recognizable blossoms; P1 greenery, pine, bamboo, rocks). ART-1810-01 OPEN until independent re-review. Owner asks even softer, fuller varied canopies. Prioritize actual neutral-sakura.jpg, neutral-maple.jpg, day-third-person.jpg and etalon-day.jpg; check natural-full-5v5.jpg for visual readability. All fourteen Library names verified:
+- ART-ROUNDED-NATURE-1810-005-day-third-person.jpg
+- ART-ROUNDED-NATURE-1810-005-etalon-day.jpg
+- ART-ROUNDED-NATURE-1810-005-etalon-night.jpg
+- ART-ROUNDED-NATURE-1810-005-etalon-sunset.jpg
+- ART-ROUNDED-NATURE-1810-005-moba-overhead.jpg
+- ART-ROUNDED-NATURE-1810-005-natural-full-5v5.jpg
+- ART-ROUNDED-NATURE-1810-005-neutral-four-rocks.png
+- ART-ROUNDED-NATURE-1810-005-neutral-maple.jpg
+- ART-ROUNDED-NATURE-1810-005-neutral-refined-green.jpg
+- ART-ROUNDED-NATURE-1810-005-neutral-sakura.jpg
+- ART-ROUNDED-NATURE-1810-005-neutral-unique-landmark.png
+- ART-ROUNDED-NATURE-1810-005-night-third-person.jpg
+- ART-ROUNDED-NATURE-1810-005-report.md
+- ART-ROUNDED-NATURE-1810-005-sunset-third-person.jpg
+
+Four distinct authored tree architectures, compact rounded roots and curved tapered branches/forks, actual five-petal/ maple leaf sprites; 238 original native positions retained (103 rich/135 airy), one existing site replaced by singular mature landmark, exact existing bounds, shared atlas. Native neutral before/after same orthographic camera. Actual fixed scene day/night/overhead A/B includes rounded trees, refined green V2 and moss tint rock material; sunset tree-only A/B; etalon day/sunset/night separate native Ultra mobile viewpoint uses green V1, toned limestone and unique direct landmark. No generated game frames. P0 actual tree LOD <=1922/1496/804/425, below original source budgets, same native placements. Six rock albedos + moss, four shape variations and local vertex moss weight; blend second sample rejected default after modest visual gain and software cost. Refined green V2 935 original placements, native bamboo modeled collars, tiered pine, curved grasses/broadleaf bush, brighter flower; V2 passed actual isolated native A/B, V1 used in full match. No new gameplay/route/collision changes.
+
+Natural full 5x5 on actual native Ultra mobile 832x384 DPR1.44 software WebGL2; fixed art pose restored exact initial player position/time/score/base HP before sim tick, genuine natural game ended 750.583 sec (12:30.58), over/settled true score30:32, bases0:1900, 10 original rigs, 3 passable bridges, zero observed page/shader errors. Landmark original coordinate source49→48+1, total1681 exact, direct mesh active, native shadow and alpha shared ghost; restore source49 total1681. No device FPS claim, V2 full match/fade/teardown/device QA pending. Earlier actual native P0 day184.5 draws unchanged481408→490549, sunset223.5/484348→496219, overhead137/279179→284540. V2 green + new rock day526212 at184.5 draws, no extra texture/draw vs old rock. Actual natural scenes have variable counts; no performance guarantee. Request actual critique with specific remaining visual priorities, not a score from report alone. No release approval.
