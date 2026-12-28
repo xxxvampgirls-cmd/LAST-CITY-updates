@@ -33,7 +33,7 @@ try{
   });
   await page.screenshot({path:path.join(out,label+'.png')});results.push({label,...result});console.log(label,JSON.stringify(result));
  }
- if(!['perspective','material','soft','selective','architecture','fortress','atmosphere','painted'].includes(exp))await measure('day-baseline');
+ if(!['perspective','material','soft','selective','architecture','fortress','atmosphere','painted','dof'].includes(exp))await measure('day-baseline');
  if(exp==='ao'){
   const hadGeometry=await page.evaluate(()=>Boolean(BABYLON.EngineStore.LastCreatedScene.geometryBufferRenderer));
   const a=await page.evaluate(()=>{const B=BABYLON,s=B.EngineStore.LastCreatedScene;if(!B.SSAO2RenderingPipeline?.IsSupported)return {enabled:false,error:'not supported'};try{const ao=new B.SSAO2RenderingPipeline('engine2-experiment-ao',s,{ssaoRatio:.5,blurRatio:.5},[s.activeCamera],true);ao.radius=12;ao.totalStrength=.7;ao.base=.12;ao.samples=8;ao.maxZ=9000;window.engine2AO=ao;return {enabled:true,radius:ao.radius,samples:ao.samples}}catch(e){return{enabled:false,error:String(e)}}});console.log('ao',JSON.stringify(a));assert.ok(a.enabled,'AO actually enabled');await measure('day-ao');await page.evaluate(had=>{window.engine2AO.dispose();if(!had)BABYLON.EngineStore.LastCreatedScene.disableGeometryBufferRenderer();},hadGeometry);
@@ -48,9 +48,9 @@ try{
    window.engine2Water={restore(){w.reflectionTexture=old.reflection;w.bumpTexture=old.bump;w.reflectionFresnelParameters=old.fresnel;w.markDirty();m.dispose();tex.dispose()}};
    return{enabled:true,material:w.name,selected:selected.length,mirror:[512,288],normal:[128,128],refresh:m.refreshRate}});console.log('water',JSON.stringify(w));assert.ok(w.enabled,'water reflection actually enabled');await measure('day-water');await page.evaluate(()=>window.engine2Water.restore());
  }
- if(!['perspective','material','soft','selective','architecture','fortress','atmosphere','painted'].includes(exp)){await page.evaluate(()=>{time=390;});await measure('night-baseline');}
+ if(!['perspective','material','soft','selective','architecture','fortress','atmosphere','painted','dof'].includes(exp)){await page.evaluate(()=>{time=390;});await measure('night-baseline');}
  await page.evaluate(()=>{cameraFree=false;if(window.engine2PerspectiveCull===undefined)window.engine2PerspectiveCull=false;setThirdPerson(true);});await page.waitForFunction(()=>thirdPerson&&thirdPose&&modernRenderer.info().cameraMode===0,null,{timeout:30000});await page.evaluate(()=>{time=150;});
- if(exp==='fortress'||exp==='atmosphere'||exp==='painted'){
+ if(exp==='fortress'||exp==='atmosphere'||exp==='painted'||exp==='dof'){
   const view=await page.evaluate(()=>{const B=BABYLON,s=B.EngineStore.LastCreatedScene,root=s.transformNodes.find(m=>/^base:0:/.test(m.name)&&m.getChildMeshes().some(x=>x.name.includes('section 0')));if(!root)throw Error('original base root not found');let q=root.getAbsolutePosition(),dx=1500-q.x,dz=1500-q.z,L=Math.hypot(dx,dz);dx/=L;dz/=L;
    player.x=q.x+dx*220;player.y=q.z+dz*220;cam.x=player.x;cam.y=player.y;thirdYaw=thirdYawGoal=Math.atan2(-dz,-dx);thirdPose=null;thirdPitch=0;rememberPose(cam);return {root:root.name,base:[q.x,q.y,q.z],player:[player.x,player.y],yaw:thirdYaw};});console.log('fortress view',JSON.stringify(view));await page.waitForTimeout(1500);
  }
@@ -70,17 +70,29 @@ try{
   await measure('third-fortress-day');
   await page.evaluate(()=>{time=390;window.engine2Fortress.updateSky()});await measure('third-fortress-night');
   await page.evaluate(()=>window.engine2Fortress.restore());await measure('third-baseline-night');
- }else if(exp==='atmosphere'||exp==='painted'){
+ }else if(exp==='atmosphere'||exp==='painted'||exp==='dof'){
   const {fortressPlan}=await import(require('node:url').pathToFileURL(path.resolve(process.env.FORTRESS_UV_SCRIPT||path.join(__dirname,'engine2-fortress-uv.mjs'))).href),plans=[0,1].map(team=>fortressPlan(team).forms.map(({positions,indices,uvs,anchor})=>({positions,indices,uvs,anchor}))),url='data:image/jpeg;base64,'+fs.readFileSync(path.resolve(process.env.MATERIAL_DIR||path.join(__dirname,'engine2-materials'),'sakura-fortress-trim.jpg')).toString('base64');
   const emissiveURL='data:image/png;base64,'+fs.readFileSync(path.resolve(process.env.MATERIAL_DIR||path.join(__dirname,'engine2-materials'),'sakura-fortress-emission.png')).toString('base64');
   const a=await page.evaluate(require(process.env.FORTRESS_SCRIPT||path.join(__dirname,'engine2-fortress-material.cjs')),{plans,url,emissiveURL});console.log('fortress detail',JSON.stringify(a));fs.writeFileSync(path.join(out,'fortress.json'),JSON.stringify(a,null,2));
   await measure('third-material-day');
   const b=await page.evaluate(require(process.env.ATMOSPHERE_SCRIPT||path.join(__dirname,'engine2-atmospheric-depth.cjs')));console.log('atmosphere',JSON.stringify(b));fs.writeFileSync(path.join(out,'atmosphere.json'),JSON.stringify(b,null,2));
-  if(exp==='painted'){const matteURL='data:image/jpeg;base64,'+fs.readFileSync(path.resolve(process.env.MATERIAL_DIR||path.join(__dirname,'engine2-materials'),'sakura-horizon-painted.jpg')).toString('base64');const painted=await page.evaluate(require(process.env.PAINTED_HORIZON_SCRIPT||path.join(__dirname,'engine2-painted-horizon.cjs')),{url:matteURL,raise:Number(process.env.HORIZON_RAISE||'.018')});console.log('painted horizon',JSON.stringify(painted));assert.equal(painted.seamMax,0);}
+  if(exp==='painted'||exp==='dof'){const matteURL='data:image/jpeg;base64,'+fs.readFileSync(path.resolve(process.env.MATERIAL_DIR||path.join(__dirname,'engine2-materials'),'sakura-horizon-painted.jpg')).toString('base64');const painted=await page.evaluate(require(process.env.PAINTED_HORIZON_SCRIPT||path.join(__dirname,'engine2-painted-horizon.cjs')),{url:matteURL,raise:Number(process.env.HORIZON_RAISE||'.018')});console.log('painted horizon',JSON.stringify(painted));assert.equal(painted.seamMax,0);}
+  if(exp==='dof'){
+  await measure('painted-baseline-day');
+  const dof=await page.evaluate(require(process.env.DOF_SCRIPT||path.join(__dirname,'engine2-reuse-depth-dof.cjs')));console.log('reuse dof',JSON.stringify(dof));
+  await page.waitForTimeout(1600);const info=await page.evaluate(()=>window.engine2ReuseDepth.info());console.log('depth observed',JSON.stringify(info));assert.ok(info.observed>0);
+  await page.evaluate(()=>window.engine2ReuseDepth.debug(true));await page.waitForTimeout(600);await page.screenshot({path:path.join(out,'depth-debug.png')});await page.evaluate(()=>window.engine2ReuseDepth.debug(false));await measure('painted-dof-day');
+  await page.evaluate(()=>{time=390;window.engine2Fortress.updateSky()});await measure('painted-dof-night');
+  await page.evaluate(()=>{time=150;window.engine2Fortress.updateSky();let dx=165-player.x,dz=2835-player.y,L=Math.hypot(dx,dz);player.x+=dx/L*100;player.y+=dz/L*100;cam.x=player.x;cam.y=player.y;thirdPose=null;rememberPose(cam)});await measure('approach-dof');
+  await page.evaluate(()=>window.engine2ReuseDepth.restore());await measure('approach-restored');
+  await page.evaluate(()=>{let dx=1500-165,dz=1500-2835,L=Math.hypot(dx,dz);player.x=165+dx/L*220;player.y=2835+dz/L*220;cam.x=player.x;cam.y=player.y;thirdPose=null;rememberPose(cam)});await measure('painted-restored-day');
+  await page.evaluate(()=>{window.engine2Atmosphere.restore();window.engine2Fortress.restore()});
+ }else{
   await measure('third-atmosphere-day');await page.evaluate(()=>{time=390;window.engine2Fortress.updateSky()});await measure('third-atmosphere-night');
   if(exp==='painted'){await page.evaluate(()=>{time=150;window.engine2Fortress.updateSky();thirdYaw=thirdYawGoal=thirdYaw+Math.PI*.5;thirdPose=null;rememberPose(cam)});await measure('third-painted-panned');await page.evaluate(()=>{thirdYaw=thirdYawGoal=thirdYaw-Math.PI*.5;thirdPose=null;time=390;window.engine2Fortress.updateSky();rememberPose(cam)});}
   await page.evaluate(()=>window.engine2Atmosphere.restore());await measure('third-material-night');
   await page.evaluate(()=>{time=150;window.engine2Fortress.updateSky();window.engine2Fortress.restore()});
+ }
   const meshCensus=await page.evaluate(()=>{const s=BABYLON.EngineStore.LastCreatedScene,a=s.getActiveMeshes();return a.data.slice(0,a.length).map(m=>({name:m.name,indices:m.getTotalIndices(),thin:m.thinInstanceCount||0,instances:m.instances?.length||0})).sort((a,b)=>b.indices*Math.max(1,b.thin)-a.indices*Math.max(1,a.thin)).slice(0,24)});
   fs.writeFileSync(path.join(out,'active-meshes.json'),JSON.stringify(meshCensus,null,2));
  }else if(exp==='architecture'){
