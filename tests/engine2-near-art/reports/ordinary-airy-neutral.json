@@ -1,0 +1,39 @@
+{
+  "stats": {
+    "engine": "9.39.0",
+    "api": 2,
+    "assets": [
+      {
+        "name": "sakura-old",
+        "triangles": 2202,
+        "vertices": 5554,
+        "alphaTest": true
+      },
+      {
+        "name": "maple-old",
+        "triangles": 2202,
+        "vertices": 4262,
+        "alphaTest": true
+      },
+      {
+        "name": "sakura",
+        "triangles": 1768,
+        "vertices": 6910,
+        "alphaTest": true
+      },
+      {
+        "name": "maple",
+        "triangles": 1768,
+        "vertices": 6910,
+        "alphaTest": true
+      },
+      {
+        "name": "landmark",
+        "triangles": 7512,
+        "vertices": 15846,
+        "alphaTest": true
+      }
+    ]
+  },
+  "errors": []
+}

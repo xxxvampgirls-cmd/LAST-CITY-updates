@@ -1,0 +1,24 @@
+{
+  "meanLuma": [
+    0.40882,
+    0.33733,
+    0.52188,
+    0.54992,
+    0.36856,
+    0.65224
+  ],
+  "names": [
+    "grass",
+    "moss-earth",
+    "packed-trail",
+    "aged-stone",
+    "wet-bank",
+    "gravel"
+  ],
+  "tileSize": 240,
+  "size": [
+    1024,
+    512
+  ],
+  "gutter": 8
+}
