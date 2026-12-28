@@ -1,0 +1,50 @@
+{
+  "result": "PASS both teams native integrated outward/upward normals; opt-in-only, no 5v5 repeated until coherent next package",
+  "q": [
+    {
+      "name": "camp trim plasmabeast 2",
+      "verts": 668,
+      "indices": 966,
+      "sideOut": true,
+      "topUp": true
+    },
+    {
+      "name": "camp trim plasmabeast 3",
+      "verts": 668,
+      "indices": 966,
+      "sideOut": true,
+      "topUp": true
+    }
+  ],
+  "frames": [
+    {
+      "label": "golem-sparse",
+      "time": 150,
+      "draws": 162,
+      "triangles": 531366,
+      "textures": 136,
+      "eye": [
+        584.0773941951742,
+        81.17153602981568,
+        425.15922603482926
+      ],
+      "target": [
+        803.5386025397718,
+        53.93153741892611,
+        418.573419956931
+      ]
+    }
+  ],
+  "errors": [],
+  "sha256": {
+    "classic-plasma-reactor.mjs": "a230ea4411b9ce293f3d340216736c3d1bc5f572ab49f325a6eb6f9037642b87",
+    "classic-plasma-reactor-nature-normal.mjs": "aa11b265708363b6345a4ec0d1c78612e933268b1052c19814b0f5d5416b82f7",
+    "classic-plasma-reactor-nature-gated.patch": "53b1fb13d5c01291f830329ccea4482da68112f8061772dc45efec9b3a77336d",
+    "classic-living-camps.mjs": "b022067d5f7efa49301e68379aa7eda168ddd13aa2838bd16425ab1e0fc90d4a",
+    "classic-living-camps-nature-normal.mjs": "fcf2c2640f2f892036301ebdc952be477bd015cb25cfb5cc294a39ffad0fd614",
+    "classic-living-camps-nature-normal.patch": "00e7a304798af4bb38d2a773e0e69d21295da0568c9c167ad2935d234e3b42a9",
+    "babylon-engine-nature-edge-final.mjs": "d3a0ff9e17408e671060e63e42154b3358147fbb2901bce7ff47259f37414636",
+    "babylon-engine-nature-reactor-normal.mjs": "d4075cd8c3e551114ab82b0c64a1744650318967c9ddef879dc167e70f068ad8",
+    "babylon-engine-nature-reactor-normal.patch": "491dcbdfa19cb5b7625057ec61d82190fe0faa788c841228ed882e6940dfa10b"
+  }
+}

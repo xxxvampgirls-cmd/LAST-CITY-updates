@@ -1,0 +1,20 @@
+--- classic-living-camps.mjs
++++ classic-living-camps-nature-normal.mjs
+@@ -215,7 +215,7 @@
+   return {style,center:{x,y},entryAngle:a0,floor,details};
+ }
+ 
+-export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=>false,scarab=()=>false,foundry=()=>false,reactor=()=>false,quarry=()=>false}={}){
++export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=>false,scarab=()=>false,foundry=()=>false,reactor=()=>false,reactorNormals=()=>false,quarry=()=>false}={}){
+   const sites=[];
+   let material=null,worldId,worldRef,disposed=false,visible=0;
+   function ensureMaterial(){
+@@ -260,7 +260,7 @@
+         const machine=foundries.get(z);
+         const foundryArt=machine?buildFoundry(z,{...params,anchor:machine}):null;
+         const crystal=reactors.get(z);
+-        const reactorArt=style.id==='plasmabeast'&&reactor(w)?buildReactor(z,{...params,anchor:crystal}):null;
++        const reactorArt=style.id==='plasmabeast'&&reactor(w)?buildReactor(z,{...params,anchor:crystal,outwardNormals:reactorNormals(w)}):null;
+         const quarryRock=quarryRocks.get(z),v=pin(z);
+         const quarryArt=quarryActive&&energyQuarryCamp(z)?buildEnergyQuarry(z,{...params,anchor:quarryRock,clip:(x,y)=>clipToBank(v,x,y,params.river)}):null;
+         const special=shrine||scarabArt||foundryArt||reactorArt||quarryArt;
