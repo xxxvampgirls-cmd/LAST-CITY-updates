@@ -1,0 +1,47 @@
+--- classic-shader-retention-original.mjs	2026-12-28 23:50:04.688879564 +0200
++++ classic-shader-retention-perspective.mjs	2026-12-28 23:51:18.586140589 +0200
+@@ -4,13 +4,22 @@
+  * No shader defines, materials, render quality or engine-global PersistentMode
+  * change. The ordinary scene/material references remain Babylon's. */
+ const isPbr=name=>name==='pbr'||name?.vertex==='pbr'&&name?.fragment==='pbr';
+-export function retainPbrEffects(engine,maxEntries=64){
+- const original=engine.createEffect,holds=new Map();let active=true,acquired=0,evicted=0,standardWarm=0;
++const isStandard=name=>name==='default'||name?.vertex==='default'&&name?.fragment==='default';
++export function isPerspectiveFoliageEffect(name,opts,legacyDefines){
++ if(!isStandard(name))return false;
++ const d=String(typeof opts==='object'&&!Array.isArray(opts)?opts?.defines??'':legacyDefines??'');
++ const flags=new Set(d.split('\n').map(x=>x.trim().replace(/^#define\s+/,'')));
++ const required=['MAINUV1','UV1','DIFFUSE','DIFFUSEDIRECTUV 1','NORMAL','VERTEXCOLOR','NUM_BONE_INFLUENCERS 0','INSTANCES','THIN_INSTANCES','SHADOWS','CAMERA_PERSPECTIVE','MAXLIGHTCOUNT 3'];
++ return required.every(f=>flags.has(f))&&(flags.has('ALPHABLEND')||flags.has('ALPHATEST'))&&!flags.has('DETAIL')&&!flags.has('EMISSIVE')&&!flags.has('LC_SMART_GROUND');
++}
++export function retainPbrEffects(engine,maxEntries=64,{retainPerspectiveFoliage=false}={}){
++ const original=engine.createEffect,holds=new Map();let active=true,acquired=0,evicted=0,standardWarm=0,perspectiveAcquired=0,perspectiveEvicted=0;
+  const limit=Math.max(0,Math.floor(maxEntries));
+  function wrapped(...args){
+   const effect=original.apply(this,args);
+-  if(!active||this!==engine||!limit||!effect||!(isPbr(args[0])||standardWarm&&(args[0]==='default'||args[0]?.vertex==='default'&&args[0]?.fragment==='default')))return effect;
+-  if(holds.has(effect)){holds.delete(effect);holds.set(effect,true);return effect;}
++  const perspective=retainPerspectiveFoliage&&isPerspectiveFoliageEffect(args[0],args[1],args[4]);
++  if(!active||this!==engine||!limit||!effect||!(isPbr(args[0])||standardWarm&&isStandard(args[0])||perspective))return effect;
++  if(holds.has(effect)){const classification=holds.get(effect);holds.delete(effect);holds.set(effect,classification);return effect;}
+   // A cache hit acquires ownership through the engine's ordinary public API.
+   // Suppress duplicate callbacks; the caller's original invocation is untouched.
+   const pinArgs=args.slice();
+@@ -18,14 +27,14 @@
+   pinArgs[6]=undefined;pinArgs[7]=undefined;
+   const pin=original.apply(this,pinArgs);
+   if(pin!==effect){pin?.dispose();return effect;} // never substitute a shader
+-  holds.set(effect,true);acquired++;
+-  if(holds.size>limit){const oldest=holds.keys().next().value;holds.delete(oldest);oldest.dispose();evicted++}
++  holds.set(effect,perspective?'perspective':'other');acquired++;if(perspective)perspectiveAcquired++;
++  if(holds.size>limit){const oldest=holds.keys().next().value;if(holds.get(oldest)==='perspective')perspectiveEvicted++;holds.delete(oldest);oldest.dispose();evicted++}
+   return effect;
+  }
+  engine.createEffect=wrapped;
+  return {
+   async withStandard(fn){standardWarm++;try{return await fn()}finally{standardWarm--}},
+-  info(){return{retained:holds.size,limit,acquired,evicted}},
++  info(){return{retained:holds.size,limit,acquired,evicted,...(retainPerspectiveFoliage?{perspectiveAcquired,perspectiveEvicted,currentPerspective:[...holds.values()].filter(x=>x==='perspective').length}:{})}},
+   dispose(){if(!active)return;active=false;if(engine.createEffect===wrapped)engine.createEffect=original;for(const effect of holds.keys())effect.dispose();holds.clear()}
+  };
+ }
