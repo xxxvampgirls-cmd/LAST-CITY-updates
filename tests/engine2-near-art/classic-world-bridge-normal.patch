@@ -1,0 +1,15 @@
+--- classic-world-precinct-C-audit.mjs	2026-12-28 20:09:04.042942823 +0200
++++ classic-world-bridge-normal.mjs	2026-12-28 21:15:41.907941713 +0200
+@@ -1,3 +1,4 @@
++import {correctBridgeSideNormals} from './bridge-normal-audit.mjs?v=1';
+ import {installSmartRiverShader,smartShorePoint} from './smart-river-shader-v1.1.mjs?v=1';
+ import {shoreMotifVariation} from './shore-motif-variation.mjs?v=1';
+ import {riverPigmentPixels,paintRiverbed} from './river-surface-art.mjs?v=1';
+@@ -948,6 +949,7 @@
+       B.VertexData.ComputeNormals(d.positions,d.indices,d.normals,{useRightHandedSystem:true});
+       // Arrow of the bridge frame can reverse the top normal at mirrored crossings.
+       if(d.normals[1]<0){for(let i=0;i<d.normals.length;i++)d.normals[i]*=-1;}
++      if(new URLSearchParams(location.search).get('bridgeNormals')==='1'&&d.positions.length===2728*3)d.normals=correctBridgeSideNormals(d.positions,d.normals);
+       const mesh=geometry('vermilion stone crossing',d,mat);mesh.useVertexColors=true;mesh.freezeWorldMatrix();bridgeCasters.push(mesh);
+       if(bridgeState){const id=valley.bridges.indexOf(b),extras=bridgeExtras(b,mat);bridgeVisuals.push({id,mesh,data:{positions:d.positions,indices:d.indices,colors:d.colors},variant:'intact',key:'intact:0:0',triangles:d.indices.length/3,...extras});}
+     }

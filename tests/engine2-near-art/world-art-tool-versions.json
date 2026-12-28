@@ -240,6 +240,51 @@
         "precinct-comparison-C-report.json"
       ],
       "invariant": "same camps/rocks/bridges/nav/cover and exact geometry; only baked pigments and two scarab monument color/normal buffers; no added passes"
+    },
+    {
+      "id": "lc-meadow-beds",
+      "version": "1.0.0-lab",
+      "contract": 1,
+      "source": "meadow-bed.mjs",
+      "sha256": "5118e704ec8e98a14c1a74973bedd100ae01560f0877796fec1be86245aa3394",
+      "status": "Native off/A/B/C; rejected because small effects, off remains.",
+      "upgrade": "Prior source and reports preserved; no production edits."
+    },
+    {
+      "id": "lc-architecture-normal-audit",
+      "version": "1.0.0-lab",
+      "contract": 1,
+      "source": "architecture-normal-audit.mjs",
+      "sha256": "ef9fa7c01c2432ed9be65c5f91983eb1e448b4ceeecc72c7660e5140d43b824f",
+      "status": "Native scan all 746 unique geometries; winding candidate only, source-specific physical checks required.",
+      "upgrade": "Prior source and reports preserved; no production edits."
+    },
+    {
+      "id": "lc-bridge-physical-normal-audit",
+      "version": "1.0.0-lab",
+      "contract": 1,
+      "source": "bridge-normal-audit.mjs",
+      "sha256": "ea1360660509a29a608d44a0dd277c9f192be431bb8aae28ca869c3a35a11bbe",
+      "status": "Native three bridges physical side correction verified; isolated toggle and patch, not integrated release.",
+      "upgrade": "Prior source and reports preserved; no production edits."
+    },
+    {
+      "id": "lc-monument-stone",
+      "version": "1.0.0-lab",
+      "contract": 1,
+      "source": "monument-stone.mjs",
+      "sha256": "d844542d49c783676926be9c30d0fc16c9d79ea0d4f1f379e51c0498b2ef5fba",
+      "status": "Rejected dark texture despite same budget.",
+      "upgrade": "Prior source and reports preserved; no production edits."
+    },
+    {
+      "id": "lc-monument-stone",
+      "version": "1.1.0-lab",
+      "contract": 1,
+      "source": "monument-stone-v1.1.mjs",
+      "sha256": "aaacba6e4ffc933a79999dd33583af4d78d79d8a64b2e656407cad5ce7143f1b",
+      "status": "Rejected dark texture, attempted gamma compensation; change method next.",
+      "upgrade": "Prior source and reports preserved; no production edits."
     }
   ]
 }

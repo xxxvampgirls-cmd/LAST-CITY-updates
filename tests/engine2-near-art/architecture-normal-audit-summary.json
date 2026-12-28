@@ -2539,5 +2539,6 @@
       ]
     }
   ],
-  "confirmedSourceDefect": "bridge beam side vertices authored opposite outward direction, 392/392 side quads inward in three independent source orientations, 290/290 top faces upward; source correction flips only inward side normals, no position/index edits. Actual native A/B pending."
+  "confirmedSourceDefect": "bridge beam side vertices authored opposite outward direction, 392/392 side quads inward in three independent source orientations, 290/290 top faces upward; source correction flips only inward side normals, no position/index edits. Actual native A/B pending. Native actual three bridges: 392/392 inward each before, 392/392 outward after; top290/290 up both, exact2728 vertices /4092 indices each. Same native fixed camera counts147/133850/140, CPU wall6.1/6.4ms software. No GPU timer/device proof.",
+  "nextSourceCandidate": "Frost Foundry box side cross-product same authored order as scarab; wheel front/back uses identical winding. Separate physical verification required; no global flipping."
 }

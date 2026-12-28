@@ -1,0 +1,98 @@
+{
+  "before": [
+    {
+      "physical": {
+        "topUp": 290,
+        "topDown": 0,
+        "sideOut": 0,
+        "sideIn": 392,
+        "sideUnknown": 0
+      },
+      "vertices": 2728,
+      "indices": 4092,
+      "positionExact": true,
+      "indicesExact": true
+    },
+    {
+      "physical": {
+        "topUp": 290,
+        "topDown": 0,
+        "sideOut": 0,
+        "sideIn": 392,
+        "sideUnknown": 0
+      },
+      "vertices": 2728,
+      "indices": 4092,
+      "positionExact": true,
+      "indicesExact": true
+    },
+    {
+      "physical": {
+        "topUp": 290,
+        "topDown": 0,
+        "sideOut": 0,
+        "sideIn": 392,
+        "sideUnknown": 0
+      },
+      "vertices": 2728,
+      "indices": 4092,
+      "positionExact": true,
+      "indicesExact": true
+    }
+  ],
+  "after": [
+    {
+      "physical": {
+        "topUp": 290,
+        "topDown": 0,
+        "sideOut": 392,
+        "sideIn": 0,
+        "sideUnknown": 0
+      },
+      "vertices": 2728,
+      "indices": 4092,
+      "positionExact": true,
+      "indicesExact": true
+    },
+    {
+      "physical": {
+        "topUp": 290,
+        "topDown": 0,
+        "sideOut": 392,
+        "sideIn": 0,
+        "sideUnknown": 0
+      },
+      "vertices": 2728,
+      "indices": 4092,
+      "positionExact": true,
+      "indicesExact": true
+    },
+    {
+      "physical": {
+        "topUp": 290,
+        "topDown": 0,
+        "sideOut": 392,
+        "sideIn": 0,
+        "sideUnknown": 0
+      },
+      "vertices": 2728,
+      "indices": 4092,
+      "positionExact": true,
+      "indicesExact": true
+    }
+  ],
+  "bounds": [
+    [
+      525.8349609375,
+      455.33203125
+    ],
+    [
+      1500,
+      1500
+    ],
+    [
+      2474.23828125,
+      2544.609375
+    ]
+  ]
+}
