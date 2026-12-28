@@ -203,10 +203,20 @@
       "sha256": "65aa64ca1e9c92f347384d2b1dcbdff9e18b783afb47204cbf1d60000be055d3",
       "tests": [
         "smart-river-shader-v1.1.test.mjs",
-        "test-native-smart-river-v1.1.cjs"
+        "test-native-smart-river-v1.1.cjs",
+        "test-native-smart-river-mobile.cjs"
       ],
-      "status": "unit pass; native compare pending",
-      "changes": "Multiplicative tint preserves C atlas detail; stronger stationary low-frequency edge feather and trig-free glint, same existing texture and pass. Position logic unchanged."
+      "status": "Native WebGL2 verified; modest visual improvement, optional laboratory prototype, default river C retained",
+      "changes": "Multiplicative tint preserves C atlas detail; stronger stationary low-frequency edge feather and trig-free glint, same existing texture and pass. Position logic unchanged.",
+      "selection": "C default; 1.1 B optional lab only; asymmetric shore accepted for lab review; no production release",
+      "sourceCommit": "7e060bd27bf095dfd6c52aa623d9b840faac8873",
+      "evidence": [
+        "smart-river-v1.1-report.json",
+        "smart-river-mobile-report.json",
+        "smart-river-actual-snapshot.json.gz",
+        "smart-river-luma-comparison.json"
+      ],
+      "limitations": "GPU timing unavailable; software WebGL2 only; mobile Medium night/overhead counter samples unmatched due to transition, not valid head-to-head. No physical FPS claim."
     }
   ]
 }
