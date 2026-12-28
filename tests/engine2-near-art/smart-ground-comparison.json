@@ -1,0 +1,617 @@
+{
+  "source": "bd0dfb9cbad3af89c70ac1583d04e3c8275588d0",
+  "sameExistingGeometryAndPalette": true,
+  "sameTerrainSectorsBvsC": true,
+  "stats": [
+    {
+      "label": "quarry-day",
+      "counts": {
+        "A": [
+          58,
+          176197,
+          134
+        ],
+        "B": [
+          58,
+          176197,
+          134
+        ],
+        "C": [
+          58,
+          176197,
+          134
+        ]
+      },
+      "cpuMs": {
+        "A": 5,
+        "B": 4.5,
+        "C": 5.2999999998137355
+      },
+      "intervalMs": {
+        "A": 216.69999999995343,
+        "B": 205,
+        "C": 215.59999999962747
+      },
+      "heap": {
+        "A": 541263286,
+        "B": 542494775,
+        "C": 542142264
+      }
+    },
+    {
+      "label": "quarry-night",
+      "counts": {
+        "A": [
+          63,
+          184779,
+          134
+        ],
+        "B": [
+          63,
+          184779,
+          134
+        ],
+        "C": [
+          63,
+          184779,
+          134
+        ]
+      },
+      "cpuMs": {
+        "A": 4.800000000046566,
+        "B": 5.099999999860302,
+        "C": 5
+      },
+      "intervalMs": {
+        "A": 214,
+        "B": 187,
+        "C": 192.59999999962747
+      },
+      "heap": {
+        "A": 521267758,
+        "B": 552838089,
+        "C": 544650204
+      }
+    },
+    {
+      "label": "quarry-mirror",
+      "counts": {
+        "A": [
+          97,
+          216349,
+          136
+        ],
+        "B": [
+          97,
+          216349,
+          136
+        ],
+        "C": [
+          97,
+          216349,
+          136
+        ]
+      },
+      "cpuMs": {
+        "A": 6.5,
+        "B": 6,
+        "C": 6.400000000372529
+      },
+      "intervalMs": {
+        "A": 214.30000000004657,
+        "B": 200.9000000001397,
+        "C": 204.60000000009313
+      },
+      "heap": {
+        "A": 523788847,
+        "B": 542058769,
+        "C": 546700904
+      }
+    },
+    {
+      "label": "quarry-context",
+      "counts": {
+        "A": [
+          114,
+          300886,
+          140
+        ],
+        "B": [
+          114,
+          300886,
+          140
+        ],
+        "C": [
+          114,
+          300886,
+          140
+        ]
+      },
+      "cpuMs": {
+        "A": 7,
+        "B": 6.7000000001862645,
+        "C": 6.800000000279397
+      },
+      "intervalMs": {
+        "A": 205.19999999995343,
+        "B": 198.19999999995343,
+        "C": 213.5
+      },
+      "heap": {
+        "A": 524963643,
+        "B": 557978873,
+        "C": 546758096
+      }
+    },
+    {
+      "label": "quarry-focal-third-day",
+      "counts": {
+        "A": [
+          160,
+          1033356,
+          140
+        ],
+        "B": [
+          160,
+          1033356,
+          140
+        ],
+        "C": [
+          160,
+          1033356,
+          140
+        ]
+      },
+      "cpuMs": {
+        "A": 8.100000000093132,
+        "B": 8.300000000046566,
+        "C": 9
+      },
+      "intervalMs": {
+        "A": 340.10000000009313,
+        "B": 329.69999999995343,
+        "C": 364.10000000009313
+      },
+      "heap": {
+        "A": 530894733,
+        "B": 525497489,
+        "C": 554417183
+      }
+    },
+    {
+      "label": "quarry-focal-third-night",
+      "counts": {
+        "A": [
+          195,
+          1078578,
+          140
+        ],
+        "B": [
+          195,
+          1078578,
+          140
+        ],
+        "C": [
+          195,
+          1078578,
+          140
+        ]
+      },
+      "cpuMs": {
+        "A": 8.699999999953434,
+        "B": 8.600000000093132,
+        "C": 8.700000000186265
+      },
+      "intervalMs": {
+        "A": 329.80000000004657,
+        "B": 340.1999999997206,
+        "C": 357.8000000002794
+      },
+      "heap": {
+        "A": 532809104,
+        "B": 528579302,
+        "C": 547172666
+      }
+    }
+  ],
+  "regions": [
+    {
+      "label": "quarry-focal-third-day",
+      "roi": "path",
+      "box": [
+        680,
+        350,
+        742,
+        440
+      ],
+      "candidateProfile": "B",
+      "baseline": {
+        "meanLuma": 148.6800722580645,
+        "lumaStd": 9.317290897197969,
+        "meanAbsGradient": 2.6698654851781645,
+        "meanChroma": 54.52903366088867
+      },
+      "candidate": {
+        "meanLuma": 148.150920609319,
+        "lumaStd": 13.96638963065344,
+        "meanAbsGradient": 4.789876468487632,
+        "meanChroma": 54.29301071166992
+      },
+      "gradientRatio": 1.7940516086217715,
+      "lumaDelta": -0.5291516487455112,
+      "rgbMeanAbsDelta": 6.915472030639648
+    },
+    {
+      "label": "quarry-focal-third-day",
+      "roi": "path",
+      "box": [
+        680,
+        350,
+        742,
+        440
+      ],
+      "candidateProfile": "C",
+      "baseline": {
+        "meanLuma": 148.6800722580645,
+        "lumaStd": 9.317290897197969,
+        "meanAbsGradient": 2.6698654851781645,
+        "meanChroma": 54.52903366088867
+      },
+      "candidate": {
+        "meanLuma": 147.82270010752688,
+        "lumaStd": 17.74005270354736,
+        "meanAbsGradient": 6.320979392074026,
+        "meanChroma": 54.08512496948242
+      },
+      "gradientRatio": 2.3675272882342298,
+      "lumaDelta": -0.8573721505376284,
+      "rgbMeanAbsDelta": 9.99707317352295
+    },
+    {
+      "label": "quarry-focal-third-day",
+      "roi": "grass",
+      "box": [
+        815,
+        350,
+        905,
+        430
+      ],
+      "candidateProfile": "B",
+      "baseline": {
+        "meanLuma": 130.92469030555554,
+        "lumaStd": 9.136365399390105,
+        "meanAbsGradient": 2.386880196135369,
+        "meanChroma": 68.1298599243164
+      },
+      "candidate": {
+        "meanLuma": 130.2017395833333,
+        "lumaStd": 13.900308725252586,
+        "meanAbsGradient": 5.234799588528579,
+        "meanChroma": 67.73986053466797
+      },
+      "gradientRatio": 2.1931555664185898,
+      "lumaDelta": -0.7229507222222367,
+      "rgbMeanAbsDelta": 6.993888854980469
+    },
+    {
+      "label": "quarry-focal-third-day",
+      "roi": "grass",
+      "box": [
+        815,
+        350,
+        905,
+        430
+      ],
+      "candidateProfile": "C",
+      "baseline": {
+        "meanLuma": 130.92469030555554,
+        "lumaStd": 9.136365399390105,
+        "meanAbsGradient": 2.386880196135369,
+        "meanChroma": 68.1298599243164
+      },
+      "candidate": {
+        "meanLuma": 129.87063269444442,
+        "lumaStd": 17.718501460815,
+        "meanAbsGradient": 6.691033405079093,
+        "meanChroma": 67.52361297607422
+      },
+      "gradientRatio": 2.8032548160199404,
+      "lumaDelta": -1.0540576111111193,
+      "rgbMeanAbsDelta": 9.82546329498291
+    },
+    {
+      "label": "quarry-focal-third-day",
+      "roi": "front",
+      "box": [
+        780,
+        510,
+        850,
+        545
+      ],
+      "candidateProfile": "B",
+      "baseline": {
+        "meanLuma": 134.38148506122448,
+        "lumaStd": 10.263896903173212,
+        "meanAbsGradient": 3.1388933783948354,
+        "meanChroma": 49.0
+      },
+      "candidate": {
+        "meanLuma": 134.49374448979592,
+        "lumaStd": 19.030990043293567,
+        "meanAbsGradient": 4.989941542443064,
+        "meanChroma": 48.986122131347656
+      },
+      "gradientRatio": 1.589713615884212,
+      "lumaDelta": 0.11225942857143423,
+      "rgbMeanAbsDelta": 11.58326530456543
+    },
+    {
+      "label": "quarry-focal-third-day",
+      "roi": "front",
+      "box": [
+        780,
+        510,
+        850,
+        545
+      ],
+      "candidateProfile": "C",
+      "baseline": {
+        "meanLuma": 134.38148506122448,
+        "lumaStd": 10.263896903173212,
+        "meanAbsGradient": 3.1388933783948354,
+        "meanChroma": 49.0
+      },
+      "candidate": {
+        "meanLuma": 134.50534342857142,
+        "lumaStd": 25.5968228605154,
+        "meanAbsGradient": 7.041990487760321,
+        "meanChroma": 48.90694046020508
+      },
+      "gradientRatio": 2.2434627873092805,
+      "lumaDelta": 0.12385836734694067,
+      "rgbMeanAbsDelta": 17.069116592407227
+    },
+    {
+      "label": "quarry-focal-third-night",
+      "roi": "path",
+      "box": [
+        680,
+        350,
+        742,
+        440
+      ],
+      "candidateProfile": "B",
+      "baseline": {
+        "meanLuma": 52.79926921146953,
+        "lumaStd": 3.3943892279235546,
+        "meanAbsGradient": 0.9561568147364712,
+        "meanChroma": 5.564695358276367
+      },
+      "candidate": {
+        "meanLuma": 52.59760301075268,
+        "lumaStd": 5.186760726011387,
+        "meanAbsGradient": 1.8202375120932257,
+        "meanChroma": 5.551971435546875
+      },
+      "gradientRatio": 1.9037018656766107,
+      "lumaDelta": -0.2016662007168506,
+      "rgbMeanAbsDelta": 2.70310640335083
+    },
+    {
+      "label": "quarry-focal-third-night",
+      "roi": "path",
+      "box": [
+        680,
+        350,
+        742,
+        440
+      ],
+      "candidateProfile": "C",
+      "baseline": {
+        "meanLuma": 52.79926921146953,
+        "lumaStd": 3.3943892279235546,
+        "meanAbsGradient": 0.9561568147364712,
+        "meanChroma": 5.564695358276367
+      },
+      "candidate": {
+        "meanLuma": 52.48232064516129,
+        "lumaStd": 6.7661039154888725,
+        "meanAbsGradient": 2.588193083321945,
+        "meanChroma": 5.558781147003174
+      },
+      "gradientRatio": 2.7068709268523943,
+      "lumaDelta": -0.3169485663082412,
+      "rgbMeanAbsDelta": 4.043966770172119
+    },
+    {
+      "label": "quarry-focal-third-night",
+      "roi": "grass",
+      "box": [
+        815,
+        350,
+        905,
+        430
+      ],
+      "candidateProfile": "B",
+      "baseline": {
+        "meanLuma": 48.368073777777774,
+        "lumaStd": 4.3048987315126315,
+        "meanAbsGradient": 0.9054253392120609,
+        "meanChroma": 17.15166664123535
+      },
+      "candidate": {
+        "meanLuma": 48.119067916666665,
+        "lumaStd": 6.082984992563144,
+        "meanAbsGradient": 2.1776073962728555,
+        "meanChroma": 17.09055519104004
+      },
+      "gradientRatio": 2.4050656657874194,
+      "lumaDelta": -0.24900586111110812,
+      "rgbMeanAbsDelta": 2.8006482124328613
+    },
+    {
+      "label": "quarry-focal-third-night",
+      "roi": "grass",
+      "box": [
+        815,
+        350,
+        905,
+        430
+      ],
+      "candidateProfile": "C",
+      "baseline": {
+        "meanLuma": 48.368073777777774,
+        "lumaStd": 4.3048987315126315,
+        "meanAbsGradient": 0.9054253392120609,
+        "meanChroma": 17.15166664123535
+      },
+      "candidate": {
+        "meanLuma": 47.96680991666666,
+        "lumaStd": 7.679455940174009,
+        "meanAbsGradient": 3.032866753622845,
+        "meanChroma": 17.03472137451172
+      },
+      "gradientRatio": 3.3496596817824567,
+      "lumaDelta": -0.40126386111111145,
+      "rgbMeanAbsDelta": 4.068657398223877
+    },
+    {
+      "label": "quarry-focal-third-night",
+      "roi": "front",
+      "box": [
+        780,
+        510,
+        850,
+        545
+      ],
+      "candidateProfile": "B",
+      "baseline": {
+        "meanLuma": 50.52161902040816,
+        "lumaStd": 4.606138339097462,
+        "meanAbsGradient": 1.1438874150529776,
+        "meanChroma": 7.531428337097168
+      },
+      "candidate": {
+        "meanLuma": 50.49363779591837,
+        "lumaStd": 6.9032859742382335,
+        "meanAbsGradient": 1.8895222183656073,
+        "meanChroma": 7.503673553466797
+      },
+      "gradientRatio": 1.6518428243028591,
+      "lumaDelta": -0.027981224489792567,
+      "rgbMeanAbsDelta": 4.5678911209106445
+    },
+    {
+      "label": "quarry-focal-third-night",
+      "roi": "front",
+      "box": [
+        780,
+        510,
+        850,
+        545
+      ],
+      "candidateProfile": "C",
+      "baseline": {
+        "meanLuma": 50.52161902040816,
+        "lumaStd": 4.606138339097462,
+        "meanAbsGradient": 1.1438874150529776,
+        "meanChroma": 7.531428337097168
+      },
+      "candidate": {
+        "meanLuma": 50.515389306122444,
+        "lumaStd": 9.287467234780774,
+        "meanAbsGradient": 2.7946861557666542,
+        "meanChroma": 7.515918254852295
+      },
+      "gradientRatio": 2.443147917347462,
+      "lumaDelta": -0.00622971428571617,
+      "rgbMeanAbsDelta": 6.831972599029541
+    }
+  ],
+  "profiles": {
+    "A": null,
+    "B": {
+      "mode": "B",
+      "active": true,
+      "texture": "Nature material detail atlas",
+      "dimensions": {
+        "width": 512,
+        "height": 256
+      },
+      "legacyDetail": false,
+      "ready": true,
+      "sourceContains": true,
+      "samplers": [
+        "diffuseSampler",
+        "lcTerrainDetailSampler",
+        "shadowTexture1"
+      ],
+      "baseTexture": {
+        "width": 2048,
+        "height": 2048
+      },
+      "material": "moss / limestone",
+      "sectorCount": 18
+    },
+    "C": {
+      "mode": "C",
+      "active": true,
+      "texture": "Nature material detail atlas",
+      "dimensions": {
+        "width": 512,
+        "height": 256
+      },
+      "legacyDetail": false,
+      "ready": true,
+      "sourceContains": true,
+      "samplers": [
+        "diffuseSampler",
+        "lcTerrainDetailSampler",
+        "shadowTexture1"
+      ],
+      "baseTexture": {
+        "width": 2048,
+        "height": 2048
+      },
+      "material": "moss / limestone",
+      "sectorCount": 18
+    }
+  },
+  "fullC": {
+    "time": 680.7333333330429,
+    "over": true,
+    "settled": true,
+    "score": [
+      24,
+      27
+    ],
+    "bases": [
+      0,
+      1900
+    ],
+    "rigs": 10,
+    "passable": 3
+  },
+  "bootMs": {
+    "A": 66711,
+    "B": 66115,
+    "C": 55882
+  },
+  "gpuTimerSupported": false,
+  "fullB": {
+    "time": 668.1666666663876,
+    "over": true,
+    "settled": true,
+    "score": [
+      24,
+      38
+    ],
+    "bases": [
+      1900,
+      0
+    ],
+    "rigs": 10,
+    "passable": 3
+  },
+  "selection": "B one-sample material-aware detail; C too sharp; lab art pending"
+}
