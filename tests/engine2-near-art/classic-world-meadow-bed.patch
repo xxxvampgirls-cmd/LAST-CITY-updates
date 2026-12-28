@@ -1,0 +1,20 @@
+--- classic-world-precinct-C-audit.mjs	2026-12-28 20:09:04.042942823 +0200
++++ classic-world-meadow-bed.mjs	2026-12-28 21:04:39.727554099 +0200
+@@ -565,6 +565,8 @@
+           const precinct=await import('./precinct-composition.mjs?v=1');
+           natureArt.paintPrecincts=g=>precinct.paintPrecincts(g,w,v,scarabRuinAnchors(w),precinctProfile==='C'?'B':precinctProfile);
+         }
++        const meadowProfile=params.get('meadowBed');
++        if(['A','B'].includes(meadowProfile)){const bed=await import('./meadow-bed.mjs?v=1');natureArt.paintBeds=g=>bed.paintBotanicalBeds(g,w,v,decor,meadowProfile);}
+         const riverProfile=params.get('riverArt');if(worldArt&&['A','B','C'].includes(riverProfile))natureArt.paintChannel=(g,v)=>paintRiverbed(g,v,riverProfile);
+         const canvas=paintGroundCanvas(w,v,layout,res,natureArt),img=new Image();
+         img.src=new URL('./terrain-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await img.decode();
+@@ -582,7 +584,7 @@
+         }
+         const [night,ridgeArt]=await Promise.all([import('./nature-night.mjs?v=nature2-4'),import('./nature-ridge.mjs?v=1')]);
+         naturePrepared={id:w.id,art,textures:atlases,valley:v,layout,canvas,bake,night,ridgeArt};
+-        natureStatus={enabled:true,prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length};
++        natureStatus={enabled:true,prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,meadowBed:natureArt.bedStats||null,meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length};
+       }catch(e){for(const t of made)t.dispose();naturePrepared=null;natureStatus={enabled:false,error:String(e.message||e)};console.warn('Nature preview fallback',e);}
+     }
+   }

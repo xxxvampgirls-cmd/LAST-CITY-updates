@@ -1,0 +1,17 @@
+--- classic-world-meadow-bed.mjs	2026-12-28 21:04:39.727554099 +0200
++++ classic-world-meadow-bed-C.mjs	2026-12-28 21:05:54.092536269 +0200
+@@ -566,12 +566,12 @@
+           natureArt.paintPrecincts=g=>precinct.paintPrecincts(g,w,v,scarabRuinAnchors(w),precinctProfile==='C'?'B':precinctProfile);
+         }
+         const meadowProfile=params.get('meadowBed');
+-        if(['A','B'].includes(meadowProfile)){const bed=await import('./meadow-bed.mjs?v=1');natureArt.paintBeds=g=>bed.paintBotanicalBeds(g,w,v,decor,meadowProfile);}
++        if(['A','B','C'].includes(meadowProfile)){const bed=await import('./meadow-bed.mjs?v=1');natureArt.paintBeds=g=>bed.paintBotanicalBeds(g,w,v,decor,meadowProfile==='C'?'B':meadowProfile);}
+         const riverProfile=params.get('riverArt');if(worldArt&&['A','B','C'].includes(riverProfile))natureArt.paintChannel=(g,v)=>paintRiverbed(g,v,riverProfile);
+         const canvas=paintGroundCanvas(w,v,layout,res,natureArt),img=new Image();
+         img.src=new URL('./terrain-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await img.decode();
+         const meanLuma=[0.40882, 0.33733, 0.52188, 0.54992, 0.36856, 0.65224];
+-        const bake=await ground.prepareNatureGround(canvas,img,{S:w.size,meanLuma,strength:.82,chroma:worldArt?worldArt.VARIANTS[worldProfile].chroma:0});
++        const bake=await ground.prepareNatureGround(canvas,img,{S:w.size,meanLuma,strength:.82,botanical:meadowProfile==='C',chroma:worldArt?worldArt.VARIANTS[worldProfile].chroma:0});
+         if(disposed)throw Error('disposed while preparing nature');
+         const nativeHorizon=await import('./nature-horizon.mjs?v=nature2-1');
+         const horizon=await nativeHorizon.prepareNatureHorizon(scene,new URL('./sakura-horizon-painted.jpg?v=nature2-1',import.meta.url).href);
