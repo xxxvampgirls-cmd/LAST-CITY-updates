@@ -169,6 +169,25 @@
       ],
       "status": "real before/after verified",
       "changes": "Quantized relative height/radius/angle visual signatures per positional motif, distinguish intended fixed geometry from visible uniformity. Measured 1\u21929 and 1\u21924 signatures, same 9 and 8 positional motifs."
+    },
+    {
+      "id": "lc-smart-river-shader",
+      "version": "1.0.0-lab",
+      "contract": 1,
+      "baseline": "52d2b7790a0b3cb2cad0e96da4a981417134d947, selected river C",
+      "source": "smart-river-shader.mjs",
+      "sha256": "d5d4733b2ccf944aaeef847cea267c8989b4aaf58e2201a2bf1f6d4dbb95857c",
+      "tests": [
+        "smart-river-shader.test.mjs",
+        "test-native-smart-river-abc.cjs"
+      ],
+      "status": "unit pass; native shader comparison pending",
+      "profiles": {
+        "off": "C control same scene",
+        "A": "low frequency depth pigment, alpha",
+        "B": "additional stone tint and weak current glint"
+      },
+      "invariant": "Existing material/atlas/geometry/positions of all strategic objects/nav/bridges/width. Only authorized cosmetic shoreline placement changes; fallback for any invalid candidate. No additional sampler/uniform/RTT/render pass. GLSL native only; backend fallback C."
     }
   ]
 }
