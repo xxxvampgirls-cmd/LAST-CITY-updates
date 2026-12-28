@@ -1,0 +1,781 @@
+{
+  "enabled": {
+    "wallMs": 74602,
+    "info": {
+      "status": {
+        "enabled": true,
+        "prepareMs": 1893.5,
+        "assets": 14,
+        "worker": {
+          "applied": true,
+          "preparedMs": 52.5999999998603,
+          "workerMs": 549.4000000001397,
+          "applyMs": 1.3999999999068677,
+          "totalMs": 627.7999999998137
+        },
+        "horizon": {
+          "applied": true,
+          "size": [
+            1024,
+            512
+          ],
+          "seamMax": 0,
+          "extraTexture": 0,
+          "extraDraws": 0
+        },
+        "meadowPatches": 240
+      },
+      "pools": {
+        "count": 72,
+        "triangles": 6912,
+        "enabled": false,
+        "alpha": 0
+      },
+      "active": true,
+      "batches": [
+        {
+          "key": "maple",
+          "items": 71,
+          "visible": 1,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1354,
+          "alphaTest": true
+        },
+        {
+          "key": "maple-rich",
+          "items": 54,
+          "visible": 2,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1410,
+          "alphaTest": true
+        },
+        {
+          "key": "pine",
+          "items": 161,
+          "visible": 5,
+          "ghost": false,
+          "level": 0,
+          "triangles": 990,
+          "alphaTest": true
+        },
+        {
+          "key": "sakura-rich",
+          "items": 48,
+          "visible": 11,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1496,
+          "alphaTest": true
+        },
+        {
+          "key": "sakura",
+          "items": 64,
+          "visible": 14,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1272,
+          "alphaTest": true
+        },
+        {
+          "key": "limestone",
+          "items": 118,
+          "visible": 22,
+          "ghost": false,
+          "level": 3,
+          "triangles": 78,
+          "alphaTest": false
+        },
+        {
+          "key": "flower",
+          "items": 166,
+          "visible": 11,
+          "ghost": false,
+          "level": 2,
+          "triangles": 14,
+          "alphaTest": true
+        },
+        {
+          "key": "basalt",
+          "items": 142,
+          "visible": 0,
+          "ghost": false,
+          "level": 3,
+          "triangles": 78,
+          "alphaTest": false
+        },
+        {
+          "key": "bamboo",
+          "items": 120,
+          "visible": 8,
+          "ghost": false,
+          "level": 0,
+          "triangles": 1920,
+          "alphaTest": true
+        },
+        {
+          "key": "grass",
+          "items": 348,
+          "visible": 15,
+          "ghost": false,
+          "level": 1,
+          "triangles": 12,
+          "alphaTest": true
+        },
+        {
+          "key": "sakura-landmark",
+          "items": 1,
+          "visible": 1,
+          "ghost": false,
+          "level": 2,
+          "triangles": 1986,
+          "alphaTest": true
+        },
+        {
+          "key": "cedar",
+          "items": 60,
+          "visible": 9,
+          "ghost": false,
+          "level": 1,
+          "triangles": 46,
+          "alphaTest": true
+        },
+        {
+          "key": "vermilion",
+          "items": 68,
+          "visible": 0,
+          "ghost": false,
+          "level": 2,
+          "triangles": 30,
+          "alphaTest": true
+        },
+        {
+          "key": "bush",
+          "items": 12,
+          "visible": 0,
+          "ghost": false,
+          "level": 2,
+          "triangles": 30,
+          "alphaTest": true
+        },
+        {
+          "key": "crag",
+          "items": 20,
+          "visible": 0,
+          "ghost": false,
+          "level": 3,
+          "triangles": 78,
+          "alphaTest": false
+        },
+        {
+          "key": "peak",
+          "items": 26,
+          "visible": 3,
+          "ghost": false,
+          "level": 3,
+          "triangles": 78,
+          "alphaTest": false
+        }
+      ],
+      "total": 1681
+    }
+  },
+  "initial": {
+    "x": 219.44722215136426,
+    "y": 2704.1852454804884,
+    "t": 3.016666666666661,
+    "score": [
+      0,
+      0
+    ],
+    "bases": [
+      1900,
+      1900
+    ]
+  },
+  "landmark": {
+    "enabled": true,
+    "active": true,
+    "alphaTest": true,
+    "triangles": 6700,
+    "thin": 0
+  },
+  "frames": [
+    {
+      "label": "native-preview-etalon",
+      "time": 150,
+      "mode": 0,
+      "triangles": 724210,
+      "draws": 204,
+      "rigs": 10,
+      "textures": 139,
+      "eye": [
+        970.9717075721657,
+        85.2499209045549,
+        2366.074989567065
+      ],
+      "target": [
+        1185.1395324641555,
+        63.20992083778448,
+        2317.714509796479
+      ],
+      "night": {
+        "visible": false,
+        "strength": 0,
+        "front": 0,
+        "texture": [
+          128,
+          128
+        ],
+        "shadow": false
+      },
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.74,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.82,
+          "direction": [
+            0.45,
+            -0.9,
+            0.35
+          ]
+        }
+      ],
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 1893.5,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 52.5999999998603,
+            "workerMs": 549.4000000001397,
+            "applyMs": 1.3999999999068677,
+            "totalMs": 627.7999999998137
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          },
+          "meadowPatches": 240
+        },
+        "pools": {
+          "count": 72,
+          "triangles": 6912,
+          "enabled": false,
+          "alpha": 0
+        },
+        "active": true,
+        "total": 1681
+      }
+    },
+    {
+      "label": "night-baseline",
+      "time": 390,
+      "mode": 0,
+      "triangles": 544368,
+      "draws": 86,
+      "rigs": 10,
+      "textures": 139,
+      "eye": [
+        482.1721066097492,
+        82.47761083577608,
+        2620.4215771176623
+      ],
+      "target": [
+        275.9234307118784,
+        55.89376603533506,
+        2695.708219071738
+      ],
+      "night": {
+        "visible": false,
+        "strength": 0,
+        "front": 0,
+        "texture": [
+          128,
+          128
+        ],
+        "shadow": false
+      },
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.68,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.54,
+          "direction": [
+            -0.48,
+            -0.74,
+            -0.4
+          ]
+        }
+      ],
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 1893.5,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 52.5999999998603,
+            "workerMs": 549.4000000001397,
+            "applyMs": 1.3999999999068677,
+            "totalMs": 627.7999999998137
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          },
+          "meadowPatches": 240
+        },
+        "pools": {
+          "count": 72,
+          "triangles": 6912,
+          "enabled": false,
+          "alpha": 0
+        },
+        "active": true,
+        "total": 1681
+      }
+    },
+    {
+      "label": "night-enhanced",
+      "time": 390,
+      "mode": 0,
+      "triangles": 554010,
+      "draws": 90,
+      "rigs": 10,
+      "textures": 139,
+      "eye": [
+        482.1721066097492,
+        82.47761083577608,
+        2620.4215771176623
+      ],
+      "target": [
+        275.9234307118784,
+        55.89376603533506,
+        2695.708219071738
+      ],
+      "night": {
+        "visible": true,
+        "strength": 1,
+        "front": 0.9341817896222193,
+        "texture": [
+          128,
+          128
+        ],
+        "shadow": false
+      },
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.54,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.66,
+          "direction": [
+            0.9114693286561006,
+            -0.24192189559966776,
+            -0.332712277123434
+          ]
+        }
+      ],
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 1893.5,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 52.5999999998603,
+            "workerMs": 549.4000000001397,
+            "applyMs": 1.3999999999068677,
+            "totalMs": 627.7999999998137
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          },
+          "meadowPatches": 240
+        },
+        "pools": {
+          "count": 72,
+          "triangles": 6912,
+          "enabled": true,
+          "alpha": 0.72
+        },
+        "active": true,
+        "total": 1681
+      }
+    },
+    {
+      "label": "night-restored",
+      "time": 390,
+      "mode": 0,
+      "triangles": 544368,
+      "draws": 86,
+      "rigs": 10,
+      "textures": 139,
+      "eye": [
+        482.1721066097492,
+        82.47761083577608,
+        2620.4215771176623
+      ],
+      "target": [
+        275.9234307118784,
+        55.89376603533506,
+        2695.708219071738
+      ],
+      "night": {
+        "visible": false,
+        "strength": 0,
+        "front": 0.9341817896222193,
+        "texture": [
+          128,
+          128
+        ],
+        "shadow": false
+      },
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.68,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.54,
+          "direction": [
+            -0.48,
+            -0.74,
+            -0.4
+          ]
+        }
+      ],
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 1893.5,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 52.5999999998603,
+            "workerMs": 549.4000000001397,
+            "applyMs": 1.3999999999068677,
+            "totalMs": 627.7999999998137
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          },
+          "meadowPatches": 240
+        },
+        "pools": {
+          "count": 72,
+          "triangles": 6912,
+          "enabled": false,
+          "alpha": 0
+        },
+        "active": true,
+        "total": 1681
+      }
+    },
+    {
+      "label": "night-turn",
+      "time": 390,
+      "mode": 0,
+      "triangles": 825370,
+      "draws": 199,
+      "rigs": 10,
+      "textures": 139,
+      "eye": [
+        149.02122795643592,
+        77.93376595052084,
+        2667.3698302579446
+      ],
+      "target": [
+        368.0435203367514,
+        55.89376588375042,
+        2682.72647714009
+      ],
+      "night": {
+        "visible": false,
+        "strength": 1,
+        "front": -0.9056992761331774,
+        "texture": [
+          128,
+          128
+        ],
+        "shadow": false
+      },
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.54,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.66,
+          "direction": [
+            0.9114693286561006,
+            -0.24192189559966776,
+            -0.332712277123434
+          ]
+        }
+      ],
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 1893.5,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 52.5999999998603,
+            "workerMs": 549.4000000001397,
+            "applyMs": 1.3999999999068677,
+            "totalMs": 627.7999999998137
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          },
+          "meadowPatches": 240
+        },
+        "pools": {
+          "count": 72,
+          "triangles": 6912,
+          "enabled": true,
+          "alpha": 0.72
+        },
+        "active": true,
+        "total": 1681
+      }
+    },
+    {
+      "label": "day-restored",
+      "time": 150,
+      "mode": 0,
+      "triangles": 539686,
+      "draws": 78,
+      "rigs": 10,
+      "textures": 139,
+      "eye": [
+        482.1721066097492,
+        82.47761083577608,
+        2620.4215771176623
+      ],
+      "target": [
+        275.9234307118784,
+        55.89376603533506,
+        2695.708219071738
+      ],
+      "night": {
+        "visible": false,
+        "strength": 0,
+        "front": -0.9056992761331774,
+        "texture": [
+          128,
+          128
+        ],
+        "shadow": false
+      },
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.74,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.82,
+          "direction": [
+            0.45,
+            -0.9,
+            0.35
+          ]
+        }
+      ],
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 1893.5,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 52.5999999998603,
+            "workerMs": 549.4000000001397,
+            "applyMs": 1.3999999999068677,
+            "totalMs": 627.7999999998137
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          },
+          "meadowPatches": 240
+        },
+        "pools": {
+          "count": 72,
+          "triangles": 6912,
+          "enabled": false,
+          "alpha": 0
+        },
+        "active": true,
+        "total": 1681
+      }
+    },
+    {
+      "label": "night-overhead",
+      "time": 390,
+      "mode": 1,
+      "triangles": 337702,
+      "draws": 171,
+      "rigs": 10,
+      "textures": 139,
+      "eye": [
+        -154.49509267057329,
+        3386.13811429112,
+        6489.528259724331
+      ],
+      "target": [
+        1416.3683777645692,
+        0.00018175213381255162,
+        2450.1648158728603
+      ],
+      "night": {
+        "visible": false,
+        "strength": 0,
+        "front": -0.9056992761331774,
+        "texture": [
+          128,
+          128
+        ],
+        "shadow": false
+      },
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.54,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.66,
+          "direction": [
+            0.9114693286561006,
+            -0.24192189559966776,
+            -0.332712277123434
+          ]
+        }
+      ],
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 1893.5,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 52.5999999998603,
+            "workerMs": 549.4000000001397,
+            "applyMs": 1.3999999999068677,
+            "totalMs": 627.7999999998137
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          },
+          "meadowPatches": 240
+        },
+        "pools": {
+          "count": 72,
+          "triangles": 6912,
+          "enabled": true,
+          "alpha": 0.72
+        },
+        "active": true,
+        "total": 1681
+      }
+    }
+  ],
+  "errors": []
+}

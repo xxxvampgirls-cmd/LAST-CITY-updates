@@ -1,0 +1,150 @@
+--- classic-world-nature-preview-v2.mjs
++++ classic-world-nature-preview-v9.mjs
+@@ -5,7 +5,7 @@
+ import {foundryOn,foundryAnchors} from './classic-cyberwolf-foundry.mjs?v=1';
+ import {scarabRuinsOn,scarabRuinAnchors} from './classic-scarab-ruins.mjs?v=1';
+ import { battlegroundBridge } from './classic-battleground.mjs?v=1';
+-import { makeValley, paintValley, shorelineRiverGeometry } from './classic-terrain.mjs?v=sakura-river-depth1';
++import { makeValley, paintValley, shorelineRiverGeometry } from './classic-terrain.mjs?v=sakura-river-depth1-nature3';
+ 
+ // Only existing Classic asset paths. Reuse the original vertex pigments and static geometry.
+ const KIT={
+@@ -524,7 +524,7 @@
+       const start=performance.now(),made=[];
+       try {
+         const [loader,ground]=await Promise.all([import('./nature-pack.mjs?v=nature2-1'),import('./nature-ground-loader.mjs?v=nature2-1')]);
+-        const raw=await loader.fetchNaturePack(new URL('./classic-nature-pack.bin.gz?v=nature2-1',import.meta.url));
++        const raw=await loader.fetchNaturePack(new URL('./classic-nature-hybrid-pack.bin.gz?v=nature2-5',import.meta.url));
+         const art={};
+         for(const [key,item] of Object.entries(raw)){
+           const base=key==='sakura-landmark'?'sakura':key.replace('-rich',''),src=library.get(['limestone','basalt'].includes(base)?'crag':base);
+@@ -542,15 +542,25 @@
+           atlases[name]=tex;
+         }));
+         const v=makeValley(w,mobile||fast||(params.get('battleground')!=='off'&&window.classicHUD?.quality==='Low'),params.get('battleground')||'full');
+-        const layout=layoutWorld(w,v,library,params),res=natureGroundRes(v),canvas=paintGroundCanvas(w,v,layout,res),img=new Image();
++        const [contact,meadow,meadowDecor]=await Promise.all([import('./nature-contact.mjs?v=nature2-3'),import('./nature-meadow.mjs?v=nature2-3'),import('./nature-meadow-decor-v2.mjs?v=2')]);
++        const natureArt={contactProfile:contact.contactProfile,paintMeadow:meadow.paintMeadow,meadowPatches:0};
++        const originalLayout=layoutWorld(w,v,library,params),decor=meadowDecor.planMeadowDecor(w,v),layout=originalLayout.concat(decor),res=natureGroundRes(v),canvas=paintGroundCanvas(w,v,layout,res,natureArt),img=new Image();
+         img.src=new URL('./terrain-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await img.decode();
+         const meanLuma=[0.40882, 0.33733, 0.52188, 0.54992, 0.36856, 0.65224];
+         const bake=await ground.prepareNatureGround(canvas,img,{S:w.size,meanLuma,strength:.82});
+         if(disposed)throw Error('disposed while preparing nature');
+         const nativeHorizon=await import('./nature-horizon.mjs?v=nature2-1');
+         const horizon=await nativeHorizon.prepareNatureHorizon(scene,new URL('./sakura-horizon-painted.jpg?v=nature2-1',import.meta.url).href);
+-        naturePrepared={id:w.id,art,textures:atlases,valley:v,layout,canvas,bake};
+-        natureStatus={enabled:true,prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon};
++        let detail=null;
++        if(params.get('natureDetail')==='1'){
++          detail=new B.Texture(new URL('./ground-microdetail.png?v=1',import.meta.url).href,scene,false,false,B.Texture.TRILINEAR_SAMPLINGMODE);made.push(detail);detail.name='Nature micro ground detail';detail.gammaSpace=false;
++          detail.wrapU=detail.wrapV=B.Texture.WRAP_ADDRESSMODE;detail.uScale=detail.vScale=w.size/50;detail.anisotropicFilteringLevel=4;
++          await new Promise((ok,no)=>{if(detail.isReady())ok();else{detail.onLoadObservable.addOnce(ok);setTimeout(()=>detail.isReady()?ok():no(Error('microdetail texture timeout')),12000)}});
++          atlases.detail=detail;
++        }
++        const [night,ridgeArt]=await Promise.all([import('./nature-night.mjs?v=nature2-4'),import('./nature-ridge.mjs?v=1')]);
++        naturePrepared={id:w.id,art,textures:atlases,valley:v,layout,canvas,bake,night,ridgeArt};
++        natureStatus={enabled:true,prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,meadowPatches:natureArt.meadowPatches,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length};
+       }catch(e){for(const t of made)t.dispose();naturePrepared=null;natureStatus={enabled:false,error:String(e.message||e)};console.warn('Nature preview fallback',e);}
+     }
+   }
+@@ -558,8 +568,8 @@
+     const tier=window.classicHUD?.quality;
+     return valley.battleground?({Low:1024,Medium:1536,High:2048,Ultra:mobile?2048:3072}[tier]||2048):fast?1024:mobile?1536:high?3072:2048;
+   }
+-  function paintGroundCanvas(w,valley,layout,res){
+-    const S=valley.S,canvas=paintValley(w,valley,layout,res);
++  function paintGroundCanvas(w,valley,layout,res,natureArt=null){
++    const S=valley.S,canvas=paintValley(w,valley,layout,res,natureArt);
+     // A feathered dirt/moss trail follows the safe lair entry; texture only.
+     if(w.index===0&&w.nightLairs?.length){
+       const c=canvas.getContext('2d'),rand=seedGen(9271);c.save();c.scale(res/S,res/S);c.lineCap='round';c.lineJoin='round';
+@@ -580,6 +590,7 @@
+     tex.anisotropicFilteringLevel=4;tex.wrapU=tex.wrapV=B.Texture.CLAMP_ADDRESSMODE;
+     const m=surface('moss / limestone');
+     m.diffuseTexture=tex;m.diffuseColor=rgb(.94,.94,.95);m.specularColor=rgb(.012,.014,.012);
++    if(natureActive?.textures.detail&&m.detailMap){const d=m.detailMap;d.texture=natureActive.textures.detail;d.isEnabled=true;d.diffuseBlendLevel=.30;d.bumpLevel=.19;d.roughnessBlendLevel=0;window.engine2DetailSwitch=on=>{d.diffuseBlendLevel=on ? .30:0;d.bumpLevel=on ? .19:0;};}
+     const data=new B.VertexData(),p=[],uv=[],idx=[],normals=[];
+     for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){
+       const k=j*(n+1)+i;
+@@ -687,7 +698,8 @@
+     geometry('cutaway banks',wall,skirt).freezeWorldMatrix();
+   }
+   // Continuous foothills with staggered ridgelines. The low edge leaves room for the outer village.
+-  function makeRidges(){
++  let natureRidgeMaterial=null,natureEmbeddedPeaks=0;
++  function makeRidges(layout){
+     const S=valley.S,rand=seedGen(171),p=[],c=[],idx=[],normals=[];
+     const steps=90,rows=11;
+     for(let side=0;side<4;side++)for(let i=0;i<=steps;i++){
+@@ -704,11 +716,13 @@
+         if(i&&j)idx.push(k-rows-2,k-1,k,k-rows-2,k,k-rows-1);
+       }
+     }
++    if(natureActive?.ridgeArt){const softened=natureActive.ridgeArt.softenRidges(p,c,steps,rows),embedded=natureActive.ridgeArt.embedExteriorPeaks(softened.positions,softened.colors,layout,S);p.splice(0,p.length,...embedded.positions);c.splice(0,c.length,...embedded.colors);natureEmbeddedPeaks=embedded.embedded;}
+     const data=new B.VertexData();
+     B.VertexData.ComputeNormals(p,idx,normals,{useRightHandedSystem:true});
+     if(normals[4]<0)for(let i=0;i<normals.length;i++)normals[i]*=-1;
+     Object.assign(data,{positions:p,indices:idx,colors:c,normals});
+     const mesh=geometry('cedar ridges',data,surface('mountain strata'));
++    if(natureActive){natureRidgeMaterial=mesh.material;natureRidgeMaterial.specularColor=rgb(.005,.007,.009);natureRidgeMaterial.emissiveColor=rgb(.019,.026,.029);}
+     mesh.useVertexColors=true;mesh.freezeWorldMatrix()
+   }
+   function makeRiver(smoothShore=false) {
+@@ -926,6 +940,7 @@
+     if(indices.length<3)return null;
+     d.positions=p;d.normals=n;d.indices=indices;return d;
+   }
++  let naturePools=null;
+   function populate(layout){
+     const stone=surface('painted basalt'),wood=surface('cedar and lacquer'),leaf=surface('garden foliage');
+     stone.specularColor=rgb(.035,.036,.049);wood.specularColor=rgb(.092,.056,.04);wood.specularPower=36;
+@@ -933,6 +948,7 @@
+     const spray=surface('cascade foam');spray.diffuseTexture=foam;spray.alpha=.9;
+     const grouped=new Map();
+     const natureMats={};
++    if(natureActive&&natureActive.night)naturePools=natureActive.night.createNatureLanternPools(B,scene,layout,valley);
+     if(natureActive){
+       for(const [name,atlasName] of Object.entries({tree:'tree',green:'green',rock:'rock',limestone:'rock'})){
+         const m=surface('Nature preview / '+name);m.diffuseTexture=natureActive.textures[atlasName];
+@@ -944,6 +960,7 @@
+     const variantBases={limestone:'crag',basalt:'crag',cedar:'bush',vermilion:'bush','sakura-rich':'sakura','maple-rich':'maple','sakura-landmark':'sakura'};
+     const variantTints={limestone:[1.16,1.14,.97],basalt:[.84,.76,.91],cedar:[.75,1.06,.86],vermilion:[1.23,.81,.66]};
+     for(const a of layout){
++      if(natureActive?.ridgeArt?.isExteriorRidgePeak(a,valley.S))continue;
+       let key=library.has(a.asset)?a.asset:(a.asset==='bridge'?null:'crag');
+       if(!key||!library.has(key))continue;
+       if(valley.battleground?.coverage(a.x,a.y)>.42){
+@@ -1013,6 +1030,7 @@
+     }
+   }
+   function clear(){
++    naturePools?.dispose();naturePools=null;natureRidgeMaterial=null;natureEmbeddedPeaks=0;
+     deckBridges=[];bridgeCasters=[];nightLairCasters=[];bridgeState=null;bridgeVisuals=[];bridgeFragments=null;duelGround=null;
+     for(const o of objects)o.dispose();
+     for(const m of materials)m.dispose();
+@@ -1103,7 +1121,7 @@
+     valley=natureActive?.valley||makeValley(w,mobile||fast||(p.get('battleground')!=='off'&&window.classicHUD?.quality==='Low'),p.get('battleground')||'full');
+     bridgeState=w.index===0?w.river?.bridgeState||null:null;
+     const layout=natureActive?.layout||layoutWorld(w,valley,library,p);
+-    makeLand(w,layout);makeRidges();makeRiver(w.index===0);makeBattlegroundBridges();
++    makeLand(w,layout);makeRidges(layout);makeRiver(w.index===0);makeBattlegroundBridges();
+     if(w.index===0&&w.duelPocket)makeDuelShrine(w.duelPocket,layout);
+     populate(layout);
+     w.nightLamps=layout.filter(a=>a.asset==='lantern'&&a.renderHeight>0).map(a=>({x:a.x,z:a.y,y:a.renderGround+a.renderHeight*.73,size:Math.max(7,Math.min(22,a.renderHeight*.85))}));
+@@ -1123,6 +1141,7 @@
+   function update(v,sky=null){
+     if(!valley)return;syncBridgeVisuals();syncBridgeDebris(v);
+     if(sky!==lastSky&&riverMat){
++      naturePools?.update(sky);if(natureRidgeMaterial){const n=sky?.moonStrength||0;natureRidgeMaterial.emissiveColor.set(.019+.013*n,.026+.019*n,.029+.029*n);}
+       if(sky){riverMat.diffuseColor.set(...sky.waterTint);riverMat.emissiveColor.set(...sky.waterGlow)}
+       else {riverMat.diffuseColor.set(1,1,1);riverMat.emissiveColor.set(.012,.045,.051)}
+       if(nightGlowMat){
+@@ -1217,7 +1236,7 @@
+       if(Math.abs(x-b.x)<142+extent&&Math.abs(y-b.y)<142+extent)return null;
+     return valley.land;
+   }
+-  if(typeof window!=='undefined')window.naturePreviewInspect=()=>({status:natureStatus,active:!!natureActive,batches:batches.filter(b=>b.engine2Landmark||b.engine2RockActive||b.engine2OrdinaryAiryActive||['pine','bamboo','grass','flower','bush','cedar','vermilion'].includes(b.key)).map(b=>({key:b.key,items:b.items.length,visible:b.shown.length,ghost:b.ghost?.isEnabled()||false,level:b.level,triangles:b.mesh.getTotalIndices()/3,alphaTest:b.mesh.material.needAlphaTesting()})),total:batches.reduce((n,b)=>n+b.items.length,0)});
++  if(typeof window!=='undefined')window.naturePreviewInspect=()=>({status:natureStatus,pools:naturePools?.info()||null,embeddedExteriorPeaks:natureEmbeddedPeaks,active:!!natureActive,batches:batches.filter(b=>b.engine2Landmark||b.engine2RockActive||b.engine2OrdinaryAiryActive||['pine','bamboo','grass','flower','bush','cedar','vermilion'].includes(b.key)).map(b=>({key:b.key,items:b.items.length,visible:b.shown.length,ghost:b.ghost?.isEnabled()||false,level:b.level,triangles:b.mesh.getTotalIndices()/3,alphaTest:b.mesh.material.needAlphaTesting()})),total:batches.reduce((n,b)=>n+b.items.length,0)});
+   return {prepare,setup,update,clear,preflightBridgeFragments,shadowCasters:()=>batches.filter(b=>/^(sakura|maple|sakura-rich|maple-rich|sakura-landmark|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|lantern)$/.test(b.key)).map(b=>b.mesh).concat(bridgeCasters,nightLairCasters),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:bridgeState?.bridges.some(b=>!bridgeState.isPassable(b)&&bridgeState.onDeck(b,{x,y}))?valley.land(x,y):valley?.height(x,y)||0,
+     info:()=>({naturePreview:{...natureStatus,active:!!natureActive},bridgeVisuals:bridgeVisuals.map(q=>({id:q.id,variant:q.variant,wear:q.wear||0,triangles:q.triangles,water:q.variant==='closed'||q.variant==='repairing',debris:q.rubble.isEnabled()})),terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,droneCanopyFocus:lastDroneX,droneCanopyFaded,
+       sceneryGLB:Object.keys(KIT).filter(key=>library.has(key)).length,sceneryPlaced:worldInstances,sceneryErrors:failures.size,
