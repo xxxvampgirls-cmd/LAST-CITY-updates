@@ -57,8 +57,9 @@ vec3 lcTerrainTex(float tile,vec2 q){
 #endif`;
  return {CUSTOM_FRAGMENT_DEFINITIONS:common,CUSTOM_FRAGMENT_UPDATE_DIFFUSE:code};
 }
+export function smartGroundBackend(B,engine){return !!B?.MaterialPluginBase&&!!engine&&!engine.isWebGPU&&Number(engine.webGLVersion)>=2}
 export function installSmartGround(B,material,texture,profile){
- if(!B?.MaterialPluginBase||!material||!texture||!['B','C'].includes(profile)||material.getScene().getEngine().isWebGPU)return {active:false,reason:'native GLSL and detail texture required'};
+ if(!material||!texture||!['B','C'].includes(profile)||!smartGroundBackend(B,material.getScene().getEngine()))return {active:false,reason:'native GLSL and detail texture required'};
  class SmartGroundPlugin extends B.MaterialPluginBase{
    constructor(m){super(m,'LCSmartGround',215,{LC_SMART_GROUND:false,LC_SMART_GROUND_RICH:false});this.mode=profile;this._enable(true)}
    getClassName(){return 'LCSmartGroundPlugin'}

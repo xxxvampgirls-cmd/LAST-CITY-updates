@@ -21,6 +21,14 @@ import {installSmartGround} from './smart-ground-detail.mjs';
 test('Babylon registers custom code during superclass constructor, before profile assignment',()=>{
  class Base{constructor(){this.registered=this.getCustomCode('fragment')} _enable(){} }
  const B={MaterialPluginBase:Base,ShaderLanguage:{GLSL:0}};
- const material={getScene:()=>({getEngine:()=>({isWebGPU:false})})};const texture={name:'test'};
+ const material={getScene:()=>({getEngine:()=>({isWebGPU:false,webGLVersion:2})})};const texture={name:'test'};
  const p=installSmartGround(B,material,texture,'C');assert.ok(p.active);assert.ok(p.plugin.registered.CUSTOM_FRAGMENT_UPDATE_DIFFUSE.includes('LC_SMART_GROUND_RICH'));
+});
+import {smartGroundBackend} from './smart-ground-detail.mjs';
+test('unsupported WebGPU/WebGL1 backend keeps original generic detail texture path',()=>{
+ const B={MaterialPluginBase:class{}};
+ assert.equal(smartGroundBackend(B,{isWebGPU:false,webGLVersion:2}),true);
+ assert.equal(smartGroundBackend(B,{isWebGPU:true,webGLVersion:2}),false);
+ assert.equal(smartGroundBackend(B,{isWebGPU:false,webGLVersion:1}),false);
+ assert.equal(smartGroundBackend({}, {isWebGPU:false,webGLVersion:2}),false);
 });
