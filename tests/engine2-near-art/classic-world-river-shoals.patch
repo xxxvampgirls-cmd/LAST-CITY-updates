@@ -1,0 +1,34 @@
+--- classic-world-focal-bridge.mjs	2026-12-28 22:39:20.205067145 +0200
++++ classic-world-river-shoals.mjs	2026-12-28 22:48:21.196626576 +0200
+@@ -1,3 +1,4 @@
++import {planShoals,mergeShoals} from './river-shoal-kit.mjs?v=1';
+ import {buildFocalField,woodDeckArt,reedSilhouette,paintFocalBridgeGround} from './focal-bridge-art.mjs?v=1';
+ import {installFocalRiverShader} from './focal-river-shader.mjs?v=1';
+ import {paintNaturalRiverbed,selectNaturalShorePoint,riverbedProfile} from './riverbank-natural-v1.1.mjs?v=1';
+@@ -835,7 +836,7 @@
+     const riverMesh=geometry('river of lanterns',d,mat);riverMesh.freezeWorldMatrix();
+     const smartProfile=new URLSearchParams(location.search).get('smartRiver');
+     if(natureActive&&recessed&&['A','B'].includes(smartProfile)){
+-      const focal=new URLSearchParams(location.search).get('focalBridge');if(['A','B'].includes(focal)){const bridge=valley.bridges[1],rocks=(natureActive?.layout||[]).filter(a=>a.shoreToken&&a.asset==='crag'&&Math.hypot(a.x-bridge.x,a.y-bridge.y)<450);riverMesh.setVerticesData('lcRiverField',buildFocalField(d.positions,valley,bridge,rocks),false,4);}
++      const focal=new URLSearchParams(location.search).get('focalBridge');if(['A','B'].includes(focal)){const bridge=valley.bridges[1],rocks=(natureActive?.layout||[]).filter(a=>a.shoreToken&&a.asset==='crag'&&Math.hypot(a.x-bridge.x,a.y-bridge.y)<450);const shoal=new URLSearchParams(location.search).get('riverShoals');if(['A','B'].includes(shoal)){const plan=planShoals(modernWorld,valley,bridge,shoal);rocks.push(...plan.map(a=>({x:a.x,y:a.z,r:a.radius})));}riverMesh.setVerticesData('lcRiverField',buildFocalField(d.positions,valley,bridge,rocks),false,4);}
+       const smart=['A','B'].includes(focal)?installFocalRiverShader(B,mat,smartProfile):installSmartRiverShader(B,mat,smartProfile);
+       if(smart.active&&new URLSearchParams(location.search).get('smartRiverLab')==='1'){
+         window.smartRiverSelect=mode=>smart.plugin.select(mode);
+@@ -1020,6 +1021,17 @@
+         natureMats[name]=m;
+       }
+     }
++    if(natureActive&&natureMats.rock){
++      const shoalProfile=new URLSearchParams(location.search).get('riverShoals');
++      if(['A','B'].includes(shoalProfile)){
++        const started=performance.now(),plan=planShoals(modernWorld,valley,valley.bridges[1],shoalProfile),d=mergeShoals(plan,natureActive.art);
++        if(d.indices.length){
++          const mesh=geometry('river shoals / static visual kit',Object.assign(new B.VertexData(),d),natureMats.rock);mesh.useVertexColors=true;mesh.freezeWorldMatrix();
++          window.riverShoalInspect=()=>({profile:shoalProfile,plan,vertices:mesh.getTotalVertices(),triangles:mesh.getTotalIndices()/3,material:mesh.material.name,atlas:mesh.material.diffuseTexture?.name,drawMesh:1,ms:elapsed,worldCollision:mesh.checkCollisions,pickable:mesh.isPickable});
++        }
++        const elapsed=performance.now()-started;
++      }
++    }
+     const variantBases={'reed-focal':'grass','lantern-focal':'lantern',limestone:'crag',basalt:'crag',cedar:'bush',vermilion:'bush','sakura-rich':'sakura','maple-rich':'maple','sakura-landmark':'sakura'};
+     const variantTints={limestone:[1.16,1.14,.97],basalt:[.84,.76,.91],cedar:[.75,1.06,.86],vermilion:[1.23,.81,.66]};
+     for(const a of layout){
