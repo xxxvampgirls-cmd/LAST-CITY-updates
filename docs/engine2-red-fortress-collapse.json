@@ -1,0 +1,848 @@
+{
+  "collapse": {
+    "initial": [
+      {
+        "name": "base:1:2835:165 section 0",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "indices": 552,
+        "material": "E2 Sakura fortress trim",
+        "uv": 720
+      },
+      {
+        "name": "base:1:2835:165 section 1",
+        "position": [
+          0,
+          18,
+          42
+        ],
+        "indices": 1620,
+        "material": "E2 Sakura fortress trim",
+        "uv": 2160
+      },
+      {
+        "name": "base:1:2835:165 section 2",
+        "position": [
+          0,
+          58,
+          -15
+        ],
+        "indices": 7068,
+        "material": "E2 Sakura fortress trim",
+        "uv": 9392
+      },
+      {
+        "name": "base:1:2835:165 section 3",
+        "position": [
+          -47,
+          11,
+          -6
+        ],
+        "indices": 1014,
+        "material": "E2 Sakura fortress trim",
+        "uv": 1344
+      },
+      {
+        "name": "base:1:2835:165 section 4",
+        "position": [
+          47,
+          11,
+          -6
+        ],
+        "indices": 1014,
+        "material": "E2 Sakura fortress trim",
+        "uv": 1344
+      }
+    ],
+    "legal": true,
+    "hp": 0,
+    "over": true,
+    "settled": true,
+    "destroyedAt": 131021.30000000005
+  },
+  "trace": [
+    {
+      "dt": 41.799999999813735,
+      "sections": [
+        {
+          "name": "base:1:2835:165 section 0",
+          "position": [
+            0.48000000000000004,
+            2.5012413793103447,
+            0
+          ],
+          "visibility": 1,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 552
+        },
+        {
+          "name": "base:1:2835:165 section 1",
+          "position": [
+            0,
+            18,
+            42
+          ],
+          "visibility": 1,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1620
+        },
+        {
+          "name": "base:1:2835:165 section 2",
+          "position": [
+            0,
+            58,
+            -15
+          ],
+          "visibility": 1,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 7068
+        },
+        {
+          "name": "base:1:2835:165 section 3",
+          "position": [
+            -47,
+            11,
+            -6
+          ],
+          "visibility": 1,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        },
+        {
+          "name": "base:1:2835:165 section 4",
+          "position": [
+            47,
+            11,
+            -6
+          ],
+          "visibility": 1,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        }
+      ]
+    },
+    {
+      "dt": 466.79999999981374,
+      "sections": [
+        {
+          "name": "base:1:2835:165 section 0",
+          "position": [
+            10.79279999999888,
+            27.85469712413812,
+            0
+          ],
+          "visibility": 1,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 552
+        },
+        {
+          "name": "base:1:2835:165 section 1",
+          "position": [
+            -8.120855407497034,
+            44.24461115410188,
+            49.43941701634724
+          ],
+          "visibility": 1,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1620
+        },
+        {
+          "name": "base:1:2835:165 section 2",
+          "position": [
+            0.4872903863143792,
+            81.12649122068893,
+            -20.552834466660414
+          ],
+          "visibility": 1,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 7068
+        },
+        {
+          "name": "base:1:2835:165 section 3",
+          "position": [
+            -42.38998125500436,
+            33.91256077692992,
+            0.012832450458890143
+          ],
+          "visibility": 1,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        },
+        {
+          "name": "base:1:2835:165 section 4",
+          "position": [
+            42.62751369183218,
+            30.140943894170395,
+            -6.773373006430715
+          ],
+          "visibility": 1,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        }
+      ]
+    },
+    {
+      "dt": 953,
+      "sections": [
+        {
+          "name": "base:1:2835:165 section 0",
+          "position": [
+            22.552799999998882,
+            -9.433356668958623,
+            0
+          ],
+          "visibility": 1,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 552
+        },
+        {
+          "name": "base:1:2835:165 section 1",
+          "position": [
+            -18.432384688849783,
+            10.847858859221951,
+            58.885683764236816
+          ],
+          "visibility": 1,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1620
+        },
+        {
+          "name": "base:1:2835:165 section 2",
+          "position": [
+            1.22858901808737,
+            46.87630225517963,
+            -29.000176561239726
+          ],
+          "visibility": 1,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 7068
+        },
+        {
+          "name": "base:1:2835:165 section 3",
+          "position": [
+            -33.64468824281592,
+            21.597652382168732,
+            11.419289673553692
+          ],
+          "visibility": 1,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        },
+        {
+          "name": "base:1:2835:165 section 4",
+          "position": [
+            31.61199548616253,
+            27.33771274078852,
+            -8.721716313120387
+          ],
+          "visibility": 1,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        }
+      ]
+    },
+    {
+      "dt": 1509.0999999998603,
+      "sections": [
+        {
+          "name": "base:1:2835:165 section 0",
+          "position": [
+            33.779999999999994,
+            -110.85033189655172,
+            0
+          ],
+          "visibility": 0.08620689655172414,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 552
+        },
+        {
+          "name": "base:1:2835:165 section 1",
+          "position": [
+            -28.276738561946306,
+            -90.69005240261592,
+            67.90397679416168
+          ],
+          "visibility": 0.2156186612576066,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1620
+        },
+        {
+          "name": "base:1:2835:165 section 2",
+          "position": [
+            1.9363022832780628,
+            -64.00068588275865,
+            -37.06480234051441
+          ],
+          "visibility": 0.3450304259634887,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 7068
+        },
+        {
+          "name": "base:1:2835:165 section 3",
+          "position": [
+            -25.295610546689066,
+            -58.32179801117716,
+            22.308964548991
+          ],
+          "visibility": 0.4744421906693712,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        },
+        {
+          "name": "base:1:2835:165 section 4",
+          "position": [
+            21.095547697156867,
+            -43.5009976249703,
+            -10.581787739384712
+          ],
+          "visibility": 0.6038539553752533,
+          "enabled": true,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        }
+      ]
+    },
+    {
+      "dt": 2201.6999999999534,
+      "sections": [
+        {
+          "name": "base:1:2835:165 section 0",
+          "position": [
+            33.779999999999994,
+            -110.85033189655172,
+            0
+          ],
+          "visibility": 0.08620689655172414,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 552
+        },
+        {
+          "name": "base:1:2835:165 section 1",
+          "position": [
+            -28.276738561946306,
+            -90.69005240261592,
+            67.90397679416168
+          ],
+          "visibility": 0.2156186612576066,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1620
+        },
+        {
+          "name": "base:1:2835:165 section 2",
+          "position": [
+            1.9363022832780628,
+            -64.00068588275865,
+            -37.06480234051441
+          ],
+          "visibility": 0.3450304259634887,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 7068
+        },
+        {
+          "name": "base:1:2835:165 section 3",
+          "position": [
+            -25.295610546689066,
+            -58.32179801117716,
+            22.308964548991
+          ],
+          "visibility": 0.4744421906693712,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        },
+        {
+          "name": "base:1:2835:165 section 4",
+          "position": [
+            21.095547697156867,
+            -43.5009976249703,
+            -10.581787739384712
+          ],
+          "visibility": 0.6038539553752533,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        }
+      ]
+    },
+    {
+      "dt": 2436.5,
+      "sections": [
+        {
+          "name": "base:1:2835:165 section 0",
+          "position": [
+            33.779999999999994,
+            -110.85033189655172,
+            0
+          ],
+          "visibility": 0.08620689655172414,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 552
+        },
+        {
+          "name": "base:1:2835:165 section 1",
+          "position": [
+            -28.276738561946306,
+            -90.69005240261592,
+            67.90397679416168
+          ],
+          "visibility": 0.2156186612576066,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1620
+        },
+        {
+          "name": "base:1:2835:165 section 2",
+          "position": [
+            1.9363022832780628,
+            -64.00068588275865,
+            -37.06480234051441
+          ],
+          "visibility": 0.3450304259634887,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 7068
+        },
+        {
+          "name": "base:1:2835:165 section 3",
+          "position": [
+            -25.295610546689066,
+            -58.32179801117716,
+            22.308964548991
+          ],
+          "visibility": 0.4744421906693712,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        },
+        {
+          "name": "base:1:2835:165 section 4",
+          "position": [
+            21.095547697156867,
+            -43.5009976249703,
+            -10.581787739384712
+          ],
+          "visibility": 0.6038539553752533,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        }
+      ]
+    },
+    {
+      "dt": 2751.0999999998603,
+      "sections": [
+        {
+          "name": "base:1:2835:165 section 0",
+          "position": [
+            33.779999999999994,
+            -110.85033189655172,
+            0
+          ],
+          "visibility": 0.08620689655172414,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 552
+        },
+        {
+          "name": "base:1:2835:165 section 1",
+          "position": [
+            -28.276738561946306,
+            -90.69005240261592,
+            67.90397679416168
+          ],
+          "visibility": 0.2156186612576066,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1620
+        },
+        {
+          "name": "base:1:2835:165 section 2",
+          "position": [
+            1.9363022832780628,
+            -64.00068588275865,
+            -37.06480234051441
+          ],
+          "visibility": 0.3450304259634887,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 7068
+        },
+        {
+          "name": "base:1:2835:165 section 3",
+          "position": [
+            -25.295610546689066,
+            -58.32179801117716,
+            22.308964548991
+          ],
+          "visibility": 0.4744421906693712,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        },
+        {
+          "name": "base:1:2835:165 section 4",
+          "position": [
+            21.095547697156867,
+            -43.5009976249703,
+            -10.581787739384712
+          ],
+          "visibility": 0.6038539553752533,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        }
+      ]
+    },
+    {
+      "dt": 3036.5999999998603,
+      "sections": [
+        {
+          "name": "base:1:2835:165 section 0",
+          "position": [
+            33.779999999999994,
+            -110.85033189655172,
+            0
+          ],
+          "visibility": 0.08620689655172414,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 552
+        },
+        {
+          "name": "base:1:2835:165 section 1",
+          "position": [
+            -28.276738561946306,
+            -90.69005240261592,
+            67.90397679416168
+          ],
+          "visibility": 0.2156186612576066,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1620
+        },
+        {
+          "name": "base:1:2835:165 section 2",
+          "position": [
+            1.9363022832780628,
+            -64.00068588275865,
+            -37.06480234051441
+          ],
+          "visibility": 0.3450304259634887,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 7068
+        },
+        {
+          "name": "base:1:2835:165 section 3",
+          "position": [
+            -25.295610546689066,
+            -58.32179801117716,
+            22.308964548991
+          ],
+          "visibility": 0.4744421906693712,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        },
+        {
+          "name": "base:1:2835:165 section 4",
+          "position": [
+            21.095547697156867,
+            -43.5009976249703,
+            -10.581787739384712
+          ],
+          "visibility": 0.6038539553752533,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        }
+      ]
+    },
+    {
+      "dt": 3283.899999999907,
+      "sections": [
+        {
+          "name": "base:1:2835:165 section 0",
+          "position": [
+            33.779999999999994,
+            -110.85033189655172,
+            0
+          ],
+          "visibility": 0.08620689655172414,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 552
+        },
+        {
+          "name": "base:1:2835:165 section 1",
+          "position": [
+            -28.276738561946306,
+            -90.69005240261592,
+            67.90397679416168
+          ],
+          "visibility": 0.2156186612576066,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1620
+        },
+        {
+          "name": "base:1:2835:165 section 2",
+          "position": [
+            1.9363022832780628,
+            -64.00068588275865,
+            -37.06480234051441
+          ],
+          "visibility": 0.3450304259634887,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 7068
+        },
+        {
+          "name": "base:1:2835:165 section 3",
+          "position": [
+            -25.295610546689066,
+            -58.32179801117716,
+            22.308964548991
+          ],
+          "visibility": 0.4744421906693712,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        },
+        {
+          "name": "base:1:2835:165 section 4",
+          "position": [
+            21.095547697156867,
+            -43.5009976249703,
+            -10.581787739384712
+          ],
+          "visibility": 0.6038539553752533,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        }
+      ]
+    },
+    {
+      "dt": 3604.899999999907,
+      "sections": [
+        {
+          "name": "base:1:2835:165 section 0",
+          "position": [
+            33.779999999999994,
+            -110.85033189655172,
+            0
+          ],
+          "visibility": 0.08620689655172414,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 552
+        },
+        {
+          "name": "base:1:2835:165 section 1",
+          "position": [
+            -28.276738561946306,
+            -90.69005240261592,
+            67.90397679416168
+          ],
+          "visibility": 0.2156186612576066,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1620
+        },
+        {
+          "name": "base:1:2835:165 section 2",
+          "position": [
+            1.9363022832780628,
+            -64.00068588275865,
+            -37.06480234051441
+          ],
+          "visibility": 0.3450304259634887,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 7068
+        },
+        {
+          "name": "base:1:2835:165 section 3",
+          "position": [
+            -25.295610546689066,
+            -58.32179801117716,
+            22.308964548991
+          ],
+          "visibility": 0.4744421906693712,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        },
+        {
+          "name": "base:1:2835:165 section 4",
+          "position": [
+            21.095547697156867,
+            -43.5009976249703,
+            -10.581787739384712
+          ],
+          "visibility": 0.6038539553752533,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        }
+      ]
+    },
+    {
+      "dt": 3936.1999999999534,
+      "sections": [
+        {
+          "name": "base:1:2835:165 section 0",
+          "position": [
+            33.779999999999994,
+            -110.85033189655172,
+            0
+          ],
+          "visibility": 0.08620689655172414,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 552
+        },
+        {
+          "name": "base:1:2835:165 section 1",
+          "position": [
+            -28.276738561946306,
+            -90.69005240261592,
+            67.90397679416168
+          ],
+          "visibility": 0.2156186612576066,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1620
+        },
+        {
+          "name": "base:1:2835:165 section 2",
+          "position": [
+            1.9363022832780628,
+            -64.00068588275865,
+            -37.06480234051441
+          ],
+          "visibility": 0.3450304259634887,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 7068
+        },
+        {
+          "name": "base:1:2835:165 section 3",
+          "position": [
+            -25.295610546689066,
+            -58.32179801117716,
+            22.308964548991
+          ],
+          "visibility": 0.4744421906693712,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        },
+        {
+          "name": "base:1:2835:165 section 4",
+          "position": [
+            21.095547697156867,
+            -43.5009976249703,
+            -10.581787739384712
+          ],
+          "visibility": 0.6038539553752533,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        }
+      ]
+    },
+    {
+      "dt": 4118.899999999907,
+      "sections": [
+        {
+          "name": "base:1:2835:165 section 0",
+          "position": [
+            33.779999999999994,
+            -110.85033189655172,
+            0
+          ],
+          "visibility": 0.08620689655172414,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 552
+        },
+        {
+          "name": "base:1:2835:165 section 1",
+          "position": [
+            -28.276738561946306,
+            -90.69005240261592,
+            67.90397679416168
+          ],
+          "visibility": 0.2156186612576066,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1620
+        },
+        {
+          "name": "base:1:2835:165 section 2",
+          "position": [
+            1.9363022832780628,
+            -64.00068588275865,
+            -37.06480234051441
+          ],
+          "visibility": 0.3450304259634887,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 7068
+        },
+        {
+          "name": "base:1:2835:165 section 3",
+          "position": [
+            -25.295610546689066,
+            -58.32179801117716,
+            22.308964548991
+          ],
+          "visibility": 0.4744421906693712,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        },
+        {
+          "name": "base:1:2835:165 section 4",
+          "position": [
+            21.095547697156867,
+            -43.5009976249703,
+            -10.581787739384712
+          ],
+          "visibility": 0.6038539553752533,
+          "enabled": false,
+          "material": "E2 Sakura fortress trim",
+          "indices": 1014
+        }
+      ]
+    }
+  ]
+}
