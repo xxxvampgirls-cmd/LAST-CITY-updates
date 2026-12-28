@@ -1,0 +1,231 @@
+{
+  "profile": "C",
+  "boss": [
+    {
+      "x": 880,
+      "y": 1323,
+      "kind": "lord",
+      "name": "Лорд",
+      "home": {
+        "x": 880,
+        "y": 1323
+      }
+    },
+    {
+      "x": 2120,
+      "y": 1677.0000000000002,
+      "kind": "guardian",
+      "name": "Хранитель"
+    }
+  ],
+  "frames": [
+    {
+      "time": 150,
+      "camera": 1,
+      "eye": [
+        -690.8635326705732,
+        3386.13811429112,
+        5362.363369724331
+      ],
+      "counts": [
+        73,
+        375040,
+        134
+      ],
+      "camps": {
+        "sites": 14,
+        "visible": 7,
+        "sanctuaries": 1,
+        "batches": 28,
+        "materials": 1,
+        "scarabRuins": 2,
+        "plasmaReactors": 2,
+        "plasmaCrystals": 2,
+        "cyberwolfFoundries": 2,
+        "energyQuarries": 2,
+        "energyQuarryRocks": 2,
+        "triangles": 12184
+      },
+      "meshes": [
+        {
+          "name": "camp floor lord 12",
+          "tri": 428,
+          "material": "Sunken Sun • shared fortress trim",
+          "atlas": "Nature fortress trim",
+          "ready": true,
+          "uv": true,
+          "emission": "Nature fortress warm window mask",
+          "emissionLevel": 0.06,
+          "lights": 3
+        },
+        {
+          "name": "camp trim lord 12",
+          "tri": 2276,
+          "material": "Sunken Sun • shared fortress trim",
+          "atlas": "Nature fortress trim",
+          "ready": true,
+          "uv": true,
+          "emission": "Nature fortress warm window mask",
+          "emissionLevel": 0.06,
+          "lights": 3
+        }
+      ]
+    },
+    {
+      "time": 150,
+      "camera": 0,
+      "eye": [
+        1022.3625664770586,
+        77.0815044670105,
+        1583.9980385412741
+      ],
+      "counts": [
+        216,
+        697278,
+        138
+      ],
+      "camps": {
+        "sites": 14,
+        "visible": 14,
+        "sanctuaries": 1,
+        "batches": 28,
+        "materials": 1,
+        "scarabRuins": 2,
+        "plasmaReactors": 2,
+        "plasmaCrystals": 2,
+        "cyberwolfFoundries": 2,
+        "energyQuarries": 2,
+        "energyQuarryRocks": 2,
+        "triangles": 12184
+      },
+      "meshes": [
+        {
+          "name": "camp floor lord 12",
+          "tri": 428,
+          "material": "Sunken Sun • shared fortress trim",
+          "atlas": "Nature fortress trim",
+          "ready": true,
+          "uv": true,
+          "emission": "Nature fortress warm window mask",
+          "emissionLevel": 0.06,
+          "lights": 3
+        },
+        {
+          "name": "camp trim lord 12",
+          "tri": 2276,
+          "material": "Sunken Sun • shared fortress trim",
+          "atlas": "Nature fortress trim",
+          "ready": true,
+          "uv": true,
+          "emission": "Nature fortress warm window mask",
+          "emissionLevel": 0.06,
+          "lights": 3
+        }
+      ]
+    },
+    {
+      "time": 390,
+      "camera": 0,
+      "eye": [
+        1022.3625664770586,
+        77.0815044670105,
+        1583.9980385412741
+      ],
+      "counts": [
+        270,
+        709003,
+        138
+      ],
+      "camps": {
+        "sites": 14,
+        "visible": 14,
+        "sanctuaries": 1,
+        "batches": 28,
+        "materials": 1,
+        "scarabRuins": 2,
+        "plasmaReactors": 2,
+        "plasmaCrystals": 2,
+        "cyberwolfFoundries": 2,
+        "energyQuarries": 2,
+        "energyQuarryRocks": 2,
+        "triangles": 12184
+      },
+      "meshes": [
+        {
+          "name": "camp floor lord 12",
+          "tri": 428,
+          "material": "Sunken Sun • shared fortress trim",
+          "atlas": "Nature fortress trim",
+          "ready": true,
+          "uv": true,
+          "emission": "Nature fortress warm window mask",
+          "emissionLevel": 0.76,
+          "lights": 3
+        },
+        {
+          "name": "camp trim lord 12",
+          "tri": 2276,
+          "material": "Sunken Sun • shared fortress trim",
+          "atlas": "Nature fortress trim",
+          "ready": true,
+          "uv": true,
+          "emission": "Nature fortress warm window mask",
+          "emissionLevel": 0.76,
+          "lights": 3
+        }
+      ]
+    }
+  ],
+  "old": {
+    "retained": 30,
+    "limit": 64,
+    "acquired": 30,
+    "evicted": 0,
+    "perspectiveAcquired": 2,
+    "perspectiveEvicted": 0,
+    "currentPerspective": 2
+  },
+  "replay": {
+    "sameRenderer": true,
+    "rigs": 10,
+    "retention": {
+      "retained": 31,
+      "limit": 64,
+      "acquired": 31,
+      "evicted": 0,
+      "perspectiveAcquired": 2,
+      "perspectiveEvicted": 0,
+      "currentPerspective": 2
+    },
+    "shrine": [
+      {
+        "name": "camp floor lord 12",
+        "atlasReady": true,
+        "emissionReady": true,
+        "tri": 428
+      },
+      {
+        "name": "camp trim lord 12",
+        "atlasReady": true,
+        "emissionReady": true,
+        "tri": 2276
+      }
+    ]
+  },
+  "full": {
+    "time": 663.0999999997256,
+    "over": true,
+    "settled": true,
+    "score": [
+      24,
+      26
+    ],
+    "bases": [
+      0,
+      1900
+    ],
+    "rigs": 10,
+    "passable": 3
+  },
+  "errors": []
+}

@@ -1,0 +1,11 @@
+--- a/arena/babylon-engine.mjs
++++ b/arena/babylon-engine.mjs
+@@ -97,7 +97,7 @@
+   }
+   return skySample;
+  }
+- const campArt=createLivingCampArchitecture(B,scene,{height:classic.height,sanctuary:w=>sanctuaryOn(w,settings),scarab:w=>scarabRuinsOn(w,settings),foundry:w=>foundryOn(w,settings),reactor:w=>reactorOn(w,settings),reactorNormals:w=>w.index===0&&settings.get('nature2')==='1',quarryPalette:w=>w.index===0&&settings.get('nature2')==='1'&&settings.get('natureComposition')==='1',quarry:w=>energyQuarryOn(w,settings)});
++ const campArt=createLivingCampArchitecture(B,scene,{height:classic.height,sanctuary:w=>sanctuaryOn(w,settings),scarab:w=>scarabRuinsOn(w,settings),foundry:w=>foundryOn(w,settings),reactor:w=>reactorOn(w,settings),reactorNormals:w=>w.index===0&&settings.get('nature2')==='1',quarryPalette:w=>w.index===0&&settings.get('nature2')==='1'&&settings.get('natureComposition')==='1',quarry:w=>energyQuarryOn(w,settings),sanctuaryTrim:w=>w.index===0&&settings.get('nature2')==='1'?fortArt:null});
+  const campOutlines=new WeakMap();
+  scene.onDisposeObservable.addOnce(()=>campArt.dispose());
+  const nightHuntView=createNightHuntView(B,scene,(x,y)=>classic.height(x,y),()=>shadowGen);

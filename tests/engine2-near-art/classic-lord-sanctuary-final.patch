@@ -1,0 +1,85 @@
+--- a/arena/classic-lord-sanctuary.mjs
++++ b/arena/classic-lord-sanctuary.mjs
+@@ -36,21 +36,45 @@
+   }
+   return null;
+ }
+-const buffer=()=>({positions:[],normals:[],colors:[],indices:[]});
+-function surface(g,pts,col,shade=1,up=false){
++// Reuse the existing fortress trim: upper-left ceramic, upper-right timber,
++ // lower-left worked stone, lower-right plaster, and the neutral edge.
++const roofing=new Set(['202f42','344b61','283c52','486068','537985','263748','689391','427175']);
++const timber=new Set(['604244','814d45']);
++const metal=new Set(['cbab6b','bdad8c','e6cc95','b29265','be9e72','825f3f','c5a16a','92744d','d2aa6b','483627','c2a870','a28b5d','b39b66','837553','5f5849']);
++export function shrineAtlasSlot(col){return roofing.has(col)?0:timber.has(col)?1:metal.has(col)?4:2;}
++const grade={'485e6f':'69736c','637b88':'81877b','7a8f98':'92978b','4e6573':'646d65','687982':'788275','82939a':'969b8b','5a6f77':'68746a','74828c':'879083','728590':'7e887e','435760':'566359','4b6068':'69716b','75888d':'91978b','919f9d':'acafa1','a4acaa':'b1b0a1','abb7bb':'bdbeab','cbab6b':'bca46c'};
++const buffer=(mode='off',home=null,kind='floor')=>{const g={positions:[],normals:[],colors:[],indices:[]};if(mode!=='off'){g.uvs=[];Object.defineProperty(g,'art',{value:{mode,home,kind}})}return g};
++function shrineUV(slot,points,normal,ctx,local){
++ if(slot===5)return points.map(()=>[.94,.017]);
++ if(slot===4)return points.map(()=>[.994,.006]);
++ const atlas=(u,v)=>[slot%2*.5+(12+clamp(u,.025,.975)*488)/1024,1-(Math.floor(slot/2)*.5+(12+clamp(v,.025,.975)*488)/1024)];
++ // Floor is world-continuous, preserving material joints at all ring boundaries.
++ if(ctx.kind==='floor'||!local)return points.map(p=>atlas(.5+(p[0]-ctx.home.x)/174,.5+(p[2]-ctx.home.y)/174));
++ // Local architectural coordinates avoid stretching when the shrine is rotated.
++ const P=local||points,extent=k=>Math.max(...P.map(p=>p[k]))-Math.min(...P.map(p=>p[k]));
++ const axes=[0,1,2].sort((a,b)=>extent(b)-extent(a));let [a,b]=axes;
++ if(slot===0&&extent(0)>.01&&extent(2)>.01){a=0;b=2}
++ if(slot===1&&extent(1)>.01){a=axes.find(i=>i!==1);b=1}
++ if(b===0&&a!==0)[a,b]=[b,a];
++ const scale=k=>slot===0?(k===0?96:34):slot===1?(k===1?76:86):112;
++ return P.map(p=>atlas((a===1?.1:.5)+p[a]/scale(a),(b===1?.1:.5)+p[b]/scale(b)));
++}
++
++function surface(g,pts,col,shade=1,up=false,local=null){
+   const [a,b,c]=pts, u=b.map((n,i)=>n-a[i]),v=c.map((n,i)=>n-a[i]);
+   const N=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+-  const n=Math.hypot(...N)||1,i=g.positions.length/3,value=parseInt(col,16);
++  const n=Math.hypot(...N)||1,i=g.positions.length/3,slot=g.art?.mode==='C'&&col==='e6cc95'?5:g.art?shrineAtlasSlot(col):4,paint=['B','C'].includes(g.art?.mode)?(grade[col]||col):col,value=parseInt(paint,16);
++  if(g.art)g.uvs.push(...shrineUV(slot,pts,N,g.art,local).flat());
+   for(const p of pts){
+     g.positions.push(...p);g.normals.push(...(up?[0,1,0]:N.map(a=>a/n)));
+     g.colors.push(...[value>>16,value>>8&255,value&255].map(n=>clamp(n*shade/255,0,1)),1);
+   }
+   for(let j=1;j+1<pts.length;j++)g.indices.push(i,i+j+1,i+j);
+ }
+-export function buildLordSanctuary(home,{height,river,entryAngle=0}){
++export function buildLordSanctuary(home,{height,river,entryAngle=0,artMode='off'}){
+   const plan=planLordSanctuary(home,river);
+   if(!plan)return null;
+-  const {x,z,point,side}=plan, floor=buffer(), details=buffer();
++  const {x,z,point,side}=plan, floor=buffer(artMode,home,'floor'), details=buffer(artMode,home,'details');
+   const stone=['687982','82939a','5a6f77','74828c','728590'];
+   const metal=['202f42','344b61','283c52'];
+   const calm='485e6f',sand='abb7bb',gold='cbab6b',wood='604244',beam='814d45',teal='427175';
+@@ -85,6 +109,22 @@
+       surface(details,[ring(i+.22,70,.66),ring(i+.34,73,.66),ring(i+.46,70,.66),ring(i+.34,67,.66)],gold,.88,true);
+     }
+   }
++  // C: the ancient sun crest is made of flush stone/bronze inlay, not a new
++  // collision platform or emissive combat effect. Existing outer outline stays exact.
++  if(artMode==='C'){
++    const crest='a28b5d',rim='b39b66',worn='837553',joint='5f5849';
++    const segment=(i,ri,ro,half,color,h=.71)=>surface(details,[ring(i-half,ri,h),ring(i-half,ro,h),ring(i+half,ro,h),ring(i+half,ri,h)],color,1,true);
++    for(let i=0;i<N;i++){
++      // two narrow concentric engraved seal lines, not a luminous boundary
++      surface(details,[ring(i,13.7,.71),ring(i,15.2,.71),ring(i+1,15.2,.71),ring(i+1,13.7,.71)],rim,1,true);
++      surface(details,[ring(i,42.7,.72),ring(i,44.0,.72),ring(i+1,44.0,.72),ring(i+1,42.7,.72)],worn,1,true);
++      if(i%2===0){
++        surface(details,[ring(i-.28,17.3,.73),ring(i,29.8+(i%4===0?3:0),.73),ring(i+.28,17.3,.73),ring(i,20.1,.73)],crest,.94,true);
++        segment(i,57,72,.032,joint,.7);
++      }
++      if(i%4===0)segment(i,44.5,53.1,.054,worn,.71);
++    }
++  }
+   // Inlaid path references the real lane; every tile stays flush with the movement surface.
+   for(let i=0;i<6;i++){
+     const u=76+i*5.7,w=11.8-i*.92;
+@@ -99,7 +139,7 @@
+   // Monument sits above the water in three levels. No overlap with bridges.
+   const Y=height(x,z);
+   const v=(u,y,d)=>{const a=point(u,d);return [a[0],Y+y,a[1]]};
+-  const f=(pts,c,s,up)=>surface(details,pts.map(p=>v(...p)),c,s,up);
++  const f=(pts,c,s,up)=>surface(details,pts.map(p=>v(...p)),c,s,up,pts);
+   function ringRect(u,d,l,w,y){
+     const k=Math.min(l,w)*.46;
+     return [[u-l+k,y,d-w],[u+l-k,y,d-w],[u+l,y,d-w+k],[u+l,y,d+w-k],

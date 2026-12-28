@@ -1,0 +1,11 @@
+--- a/arena/classic-living-camps.mjs
++++ b/arena/classic-living-camps.mjs
+@@ -270,7 +270,7 @@
+         const params={height,entryAngle:livingCampEntrance(w,z),river:worldRiver(w)};
+         const style=livingCampStyle(z);
+         const lab=typeof location!=='undefined'?new URLSearchParams(location.search):null;
+-        const shrineMode=lab?.get('shrineArt'),borrowed=style.id==='lord'&&['A','B'].includes(shrineMode)?sanctuaryTrim(w):null;
++        const shrineMode=lab?.get('shrineArt'),borrowed=style.id==='lord'&&['A','B','C'].includes(shrineMode)?sanctuaryTrim(w):null;
+         const shrine=style.id==='lord'&&sanctuary(w)?buildLordSanctuary(pin(z),{...params,artMode:borrowed?.isReady()?shrineMode:'off'}):null;
+         const anchor=ruins.get(z);
+         const precinct=lab?.get('nature2')==='1'&&lab.get('worldArt')==='B'&&lab.get('precinctArt')==='C';
