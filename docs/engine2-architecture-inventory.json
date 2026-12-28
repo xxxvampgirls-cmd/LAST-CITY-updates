@@ -1,0 +1,92 @@
+[
+  {
+    "name": "classic / castle",
+    "vertices": 20023,
+    "indices": 29370,
+    "uv": false,
+    "color": true,
+    "material": "cedar and lacquer",
+    "instances": 1
+  },
+  {
+    "name": "classic / shrine",
+    "vertices": 13673,
+    "indices": 20028,
+    "uv": false,
+    "color": true,
+    "material": "cedar and lacquer",
+    "instances": 2
+  },
+  {
+    "name": "classic / house",
+    "vertices": 7389,
+    "indices": 10758,
+    "uv": false,
+    "color": true,
+    "material": "cedar and lacquer",
+    "instances": 2
+  },
+  {
+    "name": "classic / inn",
+    "vertices": 7391,
+    "indices": 10758,
+    "uv": false,
+    "color": true,
+    "material": "cedar and lacquer",
+    "instances": 3
+  },
+  {
+    "name": "classic / wall",
+    "vertices": 336,
+    "indices": 504,
+    "uv": false,
+    "color": true,
+    "material": "painted basalt",
+    "instances": 16
+  },
+  {
+    "name": "classic / merchant",
+    "vertices": 13720,
+    "indices": 20100,
+    "uv": false,
+    "color": true,
+    "material": "cedar and lacquer",
+    "instances": 4
+  },
+  {
+    "name": "classic / villa",
+    "vertices": 13735,
+    "indices": 20100,
+    "uv": false,
+    "color": true,
+    "material": "cedar and lacquer",
+    "instances": 2
+  },
+  {
+    "name": "classic / forge",
+    "vertices": 7658,
+    "indices": 11082,
+    "uv": false,
+    "color": true,
+    "material": "cedar and lacquer",
+    "instances": 1
+  },
+  {
+    "name": "classic / lantern",
+    "vertices": 486,
+    "indices": 660,
+    "uv": false,
+    "color": true,
+    "material": "cedar and lacquer",
+    "instances": 18
+  },
+  {
+    "name": "classic / gate",
+    "vertices": 5211,
+    "indices": 7722,
+    "uv": false,
+    "color": true,
+    "material": "cedar and lacquer",
+    "instances": 2
+  }
+]
