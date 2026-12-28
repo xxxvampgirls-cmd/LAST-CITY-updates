@@ -1,0 +1,14 @@
+--- classic-world-precinct-audit.mjs	2026-12-28 20:04:56.924647089 +0200
++++ classic-world-precinct-C-audit.mjs	2026-12-28 20:09:04.042942823 +0200
+@@ -561,9 +561,9 @@
+         const worldProfile=params.get('worldArt'),worldArt=composition&&['A','B','C'].includes(worldProfile)?await import('./world-composition-system.mjs?v=1'):null;
+         if(worldArt)natureArt.paintComposition=g=>worldArt.paintWorldComposition(g,w,v,originalLayout,patches,worldProfile);
+         const precinctProfile=params.get('precinctArt');
+-        if(worldArt&&['A','B'].includes(precinctProfile)){
++        if(worldArt&&['A','B','C'].includes(precinctProfile)){
+           const precinct=await import('./precinct-composition.mjs?v=1');
+-          natureArt.paintPrecincts=g=>precinct.paintPrecincts(g,w,v,scarabRuinAnchors(w),precinctProfile);
++          natureArt.paintPrecincts=g=>precinct.paintPrecincts(g,w,v,scarabRuinAnchors(w),precinctProfile==='C'?'B':precinctProfile);
+         }
+         const riverProfile=params.get('riverArt');if(worldArt&&['A','B','C'].includes(riverProfile))natureArt.paintChannel=(g,v)=>paintRiverbed(g,v,riverProfile);
+         const canvas=paintGroundCanvas(w,v,layout,res,natureArt),img=new Image();

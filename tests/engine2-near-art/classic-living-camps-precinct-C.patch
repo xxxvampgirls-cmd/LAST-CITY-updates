@@ -1,0 +1,24 @@
+--- classic-living-camps-precinct.mjs	2026-12-28 20:04:56.925511095 +0200
++++ classic-living-camps-precinct-C.mjs	2026-12-28 20:09:04.042086098 +0200
+@@ -2,7 +2,7 @@
+ import {energyQuarryAnchors,energyQuarryCamp,buildEnergyQuarry} from './classic-energy-quarry.mjs?v=1';
+ import {reactorAnchors,buildReactor} from './classic-plasma-reactor.mjs?v=1';
+ import {foundryAnchors,buildFoundry} from './classic-cyberwolf-foundry.mjs?v=1';
+-import {scarabRuinAnchors,buildScarabRuins} from './classic-scarab-ruins.mjs?v=1';
++import {scarabRuinAnchors,buildScarabRuins} from './classic-scarab-ruins-normal.mjs?v=1';
+ import {buildLordSanctuary,lordShrineOpacity} from './classic-lord-sanctuary.mjs?v=sakura-world1';
+ /* Original Sakura Citadel jungle architecture. Visual only: no water, physics,
+  * pathfinder or simulation mutations. Positions are sampled against existing terrain.
+@@ -257,9 +257,10 @@
+         const style=livingCampStyle(z);
+         const shrine=style.id==='lord'&&sanctuary(w)?buildLordSanctuary(pin(z),params):null;
+         const anchor=ruins.get(z);
+-        const scarabArt=anchor?buildScarabRuins(z,{...params,anchor}):null;
+         const lab=typeof location!=='undefined'?new URLSearchParams(location.search):null;
+-        if(scarabArt&&w.index===0&&lab?.get('nature2')==='1'&&lab.get('worldArt')==='B'&&lab.get('precinctArt')==='B')scarabArt.details=tintScarabGeometry(scarabArt.details,anchor,height,'B');
++        const precinct=lab?.get('nature2')==='1'&&lab.get('worldArt')==='B'&&lab.get('precinctArt')==='C';
++        const scarabArt=anchor?buildScarabRuins(z,{...params,anchor,outwardNormals:precinct}):null;
++        if(scarabArt&&w.index===0&&lab?.get('nature2')==='1'&&lab.get('worldArt')==='B'&&['B','C'].includes(lab.get('precinctArt')))scarabArt.details=tintScarabGeometry(scarabArt.details,anchor,height,'B');
+         const machine=foundries.get(z);
+         const foundryArt=machine?buildFoundry(z,{...params,anchor:machine}):null;
+         const crystal=reactors.get(z);

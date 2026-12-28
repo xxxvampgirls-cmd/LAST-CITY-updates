@@ -1,0 +1,24 @@
+--- classic-scarab-ruins-original.mjs	2026-12-28 20:07:56.120463901 +0200
++++ classic-scarab-ruins-normal.mjs	2026-12-28 20:08:26.727776699 +0200
+@@ -38,7 +38,7 @@
+ const stone=['c5bca0','cfc6a8','aaa48a','b9ae90','d3cab2'], seam='737d77',bronze='b89d59';
+ const pigment=(i,p)=>p[((i%p.length)+p.length)%p.length];
+ 
+-export function buildScarabRuins(actor,{height,entryAngle,anchor}){
++export function buildScarabRuins(actor,{height,entryAngle,anchor,outwardNormals=false}){
+  const p=home(actor),floor=buffer(),details=buffer();
+  const cs=Math.cos(entryAngle),sn=Math.sin(entryAngle);
+  const at=(u,v,h)=>{
+@@ -108,7 +108,12 @@
+     const corners=(e,z)=>[[u-l+e,z,w-d+e],[u+l-e,z+jag,w-d+e],[u+l-e,z-jag,w+d-e],[u-l+e,z,w+d-e]];
+     const A=corners(0,y),B=corners(0,y+h-bevel),C=corners(bevel*.65,y+h);
+     wall([...C].reverse(),c,1.08,true);
++    const sideStart=details.normals.length;
+     for(let i=0;i<4;i++){const j=(i+1)%4;wall([A[i],A[j],B[j],B[i]],c,.75+i*.06);wall([B[i],B[j],C[j],C[i]],c,.94+i*.03);}
++    // Block wall vertices are authored with reversed cross-product orientation
++    // relative to the rendered face. Preserve the exact mesh, correct only
++    // the side/bevel normals; flat up-facing tops and accents stay intact.
++    if(outwardNormals)for(let i=sideStart;i<details.normals.length;i++)details.normals[i]=-details.normals[i];
+   }
+   block(0,0,16,17,-2.5,4.7,'8f9690');
+   block(0,0,14.3,15.9,2.2,3.2,stone[2]);
