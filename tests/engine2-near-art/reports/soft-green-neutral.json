@@ -1,0 +1,39 @@
+{
+  "stats": {
+    "engine": "9.39.0",
+    "api": 2,
+    "assets": [
+      {
+        "name": "pine",
+        "triangles": 990,
+        "vertices": 3763,
+        "alphaTest": true
+      },
+      {
+        "name": "bamboo",
+        "triangles": 1920,
+        "vertices": 4066,
+        "alphaTest": true
+      },
+      {
+        "name": "bush",
+        "triangles": 60,
+        "vertices": 308,
+        "alphaTest": true
+      },
+      {
+        "name": "grass",
+        "triangles": 16,
+        "vertices": 84,
+        "alphaTest": true
+      },
+      {
+        "name": "flower",
+        "triangles": 26,
+        "vertices": 136,
+        "alphaTest": true
+      }
+    ]
+  },
+  "errors": []
+}

@@ -1,0 +1,22 @@
+{
+  "r": {
+    "syncMs": 809.3999999999069,
+    "output": {
+      "applied": true,
+      "preparedMs": 82.60000000009313,
+      "workerMs": 723.5,
+      "applyMs": 1.5,
+      "totalMs": 832.7000000001863
+    },
+    "ticks": 47,
+    "worst": 85.89999999990687,
+    "byteDiff": 0,
+    "maxDiff": 0,
+    "assets": 14,
+    "abortResult": {
+      "applied": false,
+      "reason": "worker unavailable"
+    }
+  },
+  "errors": []
+}

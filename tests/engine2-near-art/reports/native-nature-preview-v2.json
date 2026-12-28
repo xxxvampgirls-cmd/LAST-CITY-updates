@@ -1,0 +1,775 @@
+{
+  "enabled": {
+    "wallMs": 148843,
+    "info": {
+      "status": {
+        "enabled": true,
+        "prepareMs": 3502.7999999998137,
+        "assets": 14,
+        "worker": {
+          "applied": true,
+          "preparedMs": 62.1999999997206,
+          "workerMs": 780.3999999999069,
+          "applyMs": 1.6999999997206032,
+          "totalMs": 1070.1999999997206
+        },
+        "horizon": {
+          "applied": true,
+          "size": [
+            1024,
+            512
+          ],
+          "seamMax": 0,
+          "extraTexture": 0,
+          "extraDraws": 0
+        }
+      },
+      "active": true,
+      "batches": [
+        {
+          "key": "maple",
+          "items": 71,
+          "visible": 1,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1354,
+          "alphaTest": true
+        },
+        {
+          "key": "maple-rich",
+          "items": 54,
+          "visible": 2,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1410,
+          "alphaTest": true
+        },
+        {
+          "key": "pine",
+          "items": 161,
+          "visible": 5,
+          "ghost": false,
+          "level": 0,
+          "triangles": 990,
+          "alphaTest": true
+        },
+        {
+          "key": "sakura-rich",
+          "items": 48,
+          "visible": 11,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1496,
+          "alphaTest": true
+        },
+        {
+          "key": "sakura",
+          "items": 64,
+          "visible": 14,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1272,
+          "alphaTest": true
+        },
+        {
+          "key": "limestone",
+          "items": 118,
+          "visible": 22,
+          "ghost": false,
+          "level": 3,
+          "triangles": 104,
+          "alphaTest": false
+        },
+        {
+          "key": "flower",
+          "items": 166,
+          "visible": 11,
+          "ghost": false,
+          "level": 2,
+          "triangles": 14,
+          "alphaTest": true
+        },
+        {
+          "key": "basalt",
+          "items": 142,
+          "visible": 0,
+          "ghost": false,
+          "level": 3,
+          "triangles": 104,
+          "alphaTest": false
+        },
+        {
+          "key": "bamboo",
+          "items": 120,
+          "visible": 8,
+          "ghost": false,
+          "level": 0,
+          "triangles": 1920,
+          "alphaTest": true
+        },
+        {
+          "key": "grass",
+          "items": 348,
+          "visible": 15,
+          "ghost": false,
+          "level": 1,
+          "triangles": 12,
+          "alphaTest": true
+        },
+        {
+          "key": "sakura-landmark",
+          "items": 1,
+          "visible": 1,
+          "ghost": false,
+          "level": 2,
+          "triangles": 1986,
+          "alphaTest": true
+        },
+        {
+          "key": "cedar",
+          "items": 60,
+          "visible": 9,
+          "ghost": false,
+          "level": 1,
+          "triangles": 46,
+          "alphaTest": true
+        },
+        {
+          "key": "vermilion",
+          "items": 68,
+          "visible": 0,
+          "ghost": false,
+          "level": 2,
+          "triangles": 30,
+          "alphaTest": true
+        },
+        {
+          "key": "bush",
+          "items": 12,
+          "visible": 0,
+          "ghost": false,
+          "level": 2,
+          "triangles": 30,
+          "alphaTest": true
+        },
+        {
+          "key": "crag",
+          "items": 20,
+          "visible": 0,
+          "ghost": false,
+          "level": 3,
+          "triangles": 104,
+          "alphaTest": false
+        },
+        {
+          "key": "peak",
+          "items": 26,
+          "visible": 3,
+          "ghost": false,
+          "level": 3,
+          "triangles": 104,
+          "alphaTest": false
+        }
+      ],
+      "total": 1681
+    }
+  },
+  "initial": {
+    "x": 219.44722215136426,
+    "y": 2704.1852454804884,
+    "t": 3.016666666666661,
+    "score": [
+      0,
+      0
+    ],
+    "bases": [
+      1900,
+      1900
+    ]
+  },
+  "landmark": {
+    "enabled": true,
+    "active": true,
+    "alphaTest": true,
+    "triangles": 6700,
+    "thin": 0
+  },
+  "textures": [
+    {
+      "name": "Nature preview / tree",
+      "url": "https://last-city-classic.pages.dev/rounded-foliage-atlas.webp?v=nature2-1",
+      "size": {
+        "width": 1024,
+        "height": 1024
+      },
+      "hasAlpha": true,
+      "ready": true
+    },
+    {
+      "name": "Nature preview / green",
+      "url": "https://last-city-classic.pages.dev/green-foliage-atlas.webp?v=nature2-1",
+      "size": {
+        "width": 1024,
+        "height": 512
+      },
+      "hasAlpha": true,
+      "ready": true
+    },
+    {
+      "name": "Nature preview / rock",
+      "url": "https://last-city-classic.pages.dev/stone-moss-albedo-atlas.jpg?v=nature2-1",
+      "size": {
+        "width": 1024,
+        "height": 512
+      },
+      "hasAlpha": false,
+      "ready": true
+    }
+  ],
+  "frames": [
+    {
+      "label": "native-preview-etalon",
+      "time": 150,
+      "mode": 0,
+      "triangles": 736014,
+      "draws": 204,
+      "rigs": 10,
+      "textures": 138,
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 3502.7999999998137,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 62.1999999997206,
+            "workerMs": 780.3999999999069,
+            "applyMs": 1.6999999997206032,
+            "totalMs": 1070.1999999997206
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          }
+        },
+        "active": true,
+        "batches": [
+          {
+            "key": "maple",
+            "items": 71,
+            "visible": 7,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1354,
+            "alphaTest": true
+          },
+          {
+            "key": "maple-rich",
+            "items": 54,
+            "visible": 6,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1410,
+            "alphaTest": true
+          },
+          {
+            "key": "pine",
+            "items": 161,
+            "visible": 23,
+            "ghost": false,
+            "level": 1,
+            "triangles": 724,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-rich",
+            "items": 48,
+            "visible": 25,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1496,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura",
+            "items": 64,
+            "visible": 29,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1272,
+            "alphaTest": true
+          },
+          {
+            "key": "limestone",
+            "items": 118,
+            "visible": 87,
+            "ghost": false,
+            "level": 1,
+            "triangles": 208,
+            "alphaTest": false
+          },
+          {
+            "key": "flower",
+            "items": 166,
+            "visible": 56,
+            "ghost": false,
+            "level": 3,
+            "triangles": 8,
+            "alphaTest": true
+          },
+          {
+            "key": "basalt",
+            "items": 142,
+            "visible": 0,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "bamboo",
+            "items": 120,
+            "visible": 49,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1400,
+            "alphaTest": true
+          },
+          {
+            "key": "grass",
+            "items": 348,
+            "visible": 115,
+            "ghost": false,
+            "level": 2,
+            "triangles": 8,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-landmark",
+            "items": 1,
+            "visible": 1,
+            "ghost": false,
+            "level": 0,
+            "triangles": 6700,
+            "alphaTest": true
+          },
+          {
+            "key": "cedar",
+            "items": 60,
+            "visible": 53,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "vermilion",
+            "items": 68,
+            "visible": 2,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "bush",
+            "items": 12,
+            "visible": 4,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "crag",
+            "items": 20,
+            "visible": 3,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "peak",
+            "items": 26,
+            "visible": 4,
+            "ghost": false,
+            "level": 1,
+            "triangles": 208,
+            "alphaTest": false
+          }
+        ],
+        "total": 1681
+      }
+    },
+    {
+      "label": "native-preview-night",
+      "time": 390,
+      "mode": 0,
+      "triangles": 752765,
+      "draws": 249,
+      "rigs": 10,
+      "textures": 138,
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 3502.7999999998137,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 62.1999999997206,
+            "workerMs": 780.3999999999069,
+            "applyMs": 1.6999999997206032,
+            "totalMs": 1070.1999999997206
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          }
+        },
+        "active": true,
+        "batches": [
+          {
+            "key": "maple",
+            "items": 71,
+            "visible": 7,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1354,
+            "alphaTest": true
+          },
+          {
+            "key": "maple-rich",
+            "items": 54,
+            "visible": 6,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1410,
+            "alphaTest": true
+          },
+          {
+            "key": "pine",
+            "items": 161,
+            "visible": 23,
+            "ghost": false,
+            "level": 1,
+            "triangles": 724,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-rich",
+            "items": 48,
+            "visible": 25,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1496,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura",
+            "items": 64,
+            "visible": 29,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1272,
+            "alphaTest": true
+          },
+          {
+            "key": "limestone",
+            "items": 118,
+            "visible": 87,
+            "ghost": false,
+            "level": 1,
+            "triangles": 208,
+            "alphaTest": false
+          },
+          {
+            "key": "flower",
+            "items": 166,
+            "visible": 56,
+            "ghost": false,
+            "level": 3,
+            "triangles": 8,
+            "alphaTest": true
+          },
+          {
+            "key": "basalt",
+            "items": 142,
+            "visible": 0,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "bamboo",
+            "items": 120,
+            "visible": 49,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1400,
+            "alphaTest": true
+          },
+          {
+            "key": "grass",
+            "items": 348,
+            "visible": 115,
+            "ghost": false,
+            "level": 2,
+            "triangles": 8,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-landmark",
+            "items": 1,
+            "visible": 1,
+            "ghost": false,
+            "level": 0,
+            "triangles": 6700,
+            "alphaTest": true
+          },
+          {
+            "key": "cedar",
+            "items": 60,
+            "visible": 53,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "vermilion",
+            "items": 68,
+            "visible": 2,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "bush",
+            "items": 12,
+            "visible": 4,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "crag",
+            "items": 20,
+            "visible": 3,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "peak",
+            "items": 26,
+            "visible": 4,
+            "ghost": false,
+            "level": 1,
+            "triangles": 208,
+            "alphaTest": false
+          }
+        ],
+        "total": 1681
+      }
+    },
+    {
+      "label": "native-preview-moba",
+      "time": 390,
+      "mode": 1,
+      "triangles": 396904,
+      "draws": 174,
+      "rigs": 10,
+      "textures": 138,
+      "nature": {
+        "status": {
+          "enabled": true,
+          "prepareMs": 3502.7999999998137,
+          "assets": 14,
+          "worker": {
+            "applied": true,
+            "preparedMs": 62.1999999997206,
+            "workerMs": 780.3999999999069,
+            "applyMs": 1.6999999997206032,
+            "totalMs": 1070.1999999997206
+          },
+          "horizon": {
+            "applied": true,
+            "size": [
+              1024,
+              512
+            ],
+            "seamMax": 0,
+            "extraTexture": 0,
+            "extraDraws": 0
+          }
+        },
+        "active": true,
+        "batches": [
+          {
+            "key": "maple",
+            "items": 71,
+            "visible": 4,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1354,
+            "alphaTest": true
+          },
+          {
+            "key": "maple-rich",
+            "items": 54,
+            "visible": 4,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1410,
+            "alphaTest": true
+          },
+          {
+            "key": "pine",
+            "items": 161,
+            "visible": 14,
+            "ghost": false,
+            "level": 0,
+            "triangles": 990,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-rich",
+            "items": 48,
+            "visible": 10,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1496,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura",
+            "items": 64,
+            "visible": 13,
+            "ghost": false,
+            "level": 1,
+            "triangles": 1272,
+            "alphaTest": true
+          },
+          {
+            "key": "limestone",
+            "items": 118,
+            "visible": 65,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "flower",
+            "items": 166,
+            "visible": 29,
+            "ghost": false,
+            "level": 2,
+            "triangles": 14,
+            "alphaTest": true
+          },
+          {
+            "key": "basalt",
+            "items": 142,
+            "visible": 0,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "bamboo",
+            "items": 120,
+            "visible": 16,
+            "ghost": false,
+            "level": 0,
+            "triangles": 1920,
+            "alphaTest": true
+          },
+          {
+            "key": "grass",
+            "items": 348,
+            "visible": 46,
+            "ghost": false,
+            "level": 1,
+            "triangles": 12,
+            "alphaTest": true
+          },
+          {
+            "key": "sakura-landmark",
+            "items": 1,
+            "visible": 1,
+            "ghost": false,
+            "level": 2,
+            "triangles": 1986,
+            "alphaTest": true
+          },
+          {
+            "key": "cedar",
+            "items": 60,
+            "visible": 23,
+            "ghost": false,
+            "level": 1,
+            "triangles": 46,
+            "alphaTest": true
+          },
+          {
+            "key": "vermilion",
+            "items": 68,
+            "visible": 0,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "bush",
+            "items": 12,
+            "visible": 0,
+            "ghost": false,
+            "level": 2,
+            "triangles": 30,
+            "alphaTest": true
+          },
+          {
+            "key": "crag",
+            "items": 20,
+            "visible": 0,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          },
+          {
+            "key": "peak",
+            "items": 26,
+            "visible": 3,
+            "ghost": false,
+            "level": 3,
+            "triangles": 104,
+            "alphaTest": false
+          }
+        ],
+        "total": 1681
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,15 @@
+{
+  "stats": {
+    "engine": "9.39.0",
+    "api": 2,
+    "assets": [
+      {
+        "name": "landmark",
+        "triangles": 6700,
+        "vertices": 13214,
+        "alphaTest": true
+      }
+    ]
+  },
+  "errors": []
+}
