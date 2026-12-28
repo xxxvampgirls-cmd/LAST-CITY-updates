@@ -1,0 +1,544 @@
+{
+  "before": {
+    "r": {
+      "retained": 30,
+      "limit": 64,
+      "acquired": 30,
+      "evicted": 0,
+      "perspectiveAcquired": 2,
+      "perspectiveEvicted": 0,
+      "currentPerspective": 2
+    },
+    "idx": 0,
+    "time": 390,
+    "rigs": 10
+  },
+  "replay": {
+    "r": {
+      "retained": 31,
+      "limit": 64,
+      "acquired": 31,
+      "evicted": 0,
+      "perspectiveAcquired": 2,
+      "perspectiveEvicted": 0,
+      "currentPerspective": 2
+    },
+    "idx": 0,
+    "rigs": 10,
+    "sameEngine": true,
+    "sameWrapper": true
+  },
+  "quarryBefore": [
+    {
+      "plan": [
+        {
+          "x": 1570.4763507358043,
+          "z": 669.4488852363231,
+          "y": 31.46523506144266,
+          "radius": 20.48,
+          "height": 19.1488,
+          "kind": "crag",
+          "angle": 2.228358783594015,
+          "squash": 0.76,
+          "tint": 0.94
+        },
+        {
+          "x": 1571.9891046158045,
+          "z": 684.7676702958031,
+          "y": 25.520979481410524,
+          "radius": 14.72,
+          "height": 12.6336,
+          "kind": "limestone",
+          "angle": 2.628358783594015,
+          "squash": 0.83,
+          "tint": 0.96
+        },
+        {
+          "x": 1551.589218229915,
+          "z": 669.8233524645066,
+          "y": 21.30424817335023,
+          "radius": 13.76,
+          "height": 14.137599999999999,
+          "kind": "basalt",
+          "angle": 3.0283587835940153,
+          "squash": 0.83,
+          "tint": 0.98
+        }
+      ],
+      "rockTriangles": 312,
+      "landmarkPlan": [
+        {
+          "x": 1566.1378683656073,
+          "z": 671.4021930855729,
+          "y": 45.67581066421593,
+          "radius": 6.211764705882352,
+          "height": 22.400000000000002,
+          "kind": "lamp",
+          "angle": 2.228358783594015,
+          "squash": 0.88,
+          "tint": 1.03
+        },
+        {
+          "x": 1549.550979262784,
+          "z": 672.8632288351595,
+          "y": 37.38404595833358,
+          "radius": 7.152941176470588,
+          "height": 14.588235294117647,
+          "kind": "ore",
+          "angle": 3.078358783594015,
+          "squash": 0.88,
+          "tint": 1.03
+        },
+        {
+          "x": 1579.339503887045,
+          "z": 669.705299065046,
+          "y": 34.08992831127476,
+          "radius": 7.0588235294117645,
+          "height": 12.235294117647058,
+          "kind": "ore",
+          "angle": 1.5983587835940152,
+          "squash": 0.88,
+          "tint": 1.03
+        }
+      ],
+      "propTriangles": 580,
+      "retainedTriangles": 86,
+      "profile": "C",
+      "atlas": "Nature preview / rock",
+      "anchor": {
+        "x": 1564.9873942155164,
+        "y": 672.8920460397693,
+        "r": 32
+      },
+      "site": {
+        "x": 1490,
+        "y": 770
+      },
+      "floorTriangles": 263,
+      "trimTriangles": 978,
+      "material": "quarry • shared stone atlas",
+      "trimMaterial": "quarry • shared stone atlas",
+      "texture": "Nature preview / rock",
+      "pickable": false,
+      "collision": false
+    },
+    {
+      "plan": [
+        {
+          "x": 1429.5236492641957,
+          "z": 2330.5511147636767,
+          "y": 31.46523506144265,
+          "radius": 20.48,
+          "height": 19.1488,
+          "kind": "crag",
+          "angle": -0.9132338699957775,
+          "squash": 0.76,
+          "tint": 0.94
+        },
+        {
+          "x": 1428.0108953841955,
+          "z": 2315.2323297041967,
+          "y": 25.520979481410233,
+          "radius": 14.72,
+          "height": 12.6336,
+          "kind": "limestone",
+          "angle": -0.5132338699957775,
+          "squash": 0.83,
+          "tint": 0.96
+        },
+        {
+          "x": 1448.410781770085,
+          "z": 2330.1766475354934,
+          "y": 21.304248173350153,
+          "radius": 13.76,
+          "height": 14.137599999999999,
+          "kind": "basalt",
+          "angle": -0.11323386999577745,
+          "squash": 0.83,
+          "tint": 0.98
+        }
+      ],
+      "rockTriangles": 312,
+      "landmarkPlan": [
+        {
+          "x": 1433.8621316343927,
+          "z": 2328.597806914427,
+          "y": 45.675810664216044,
+          "radius": 6.211764705882352,
+          "height": 22.400000000000002,
+          "kind": "lamp",
+          "angle": -0.9132338699957775,
+          "squash": 0.88,
+          "tint": 1.03
+        },
+        {
+          "x": 1450.449020737216,
+          "z": 2327.1367711648404,
+          "y": 37.38404595833369,
+          "radius": 7.152941176470588,
+          "height": 14.588235294117647,
+          "kind": "ore",
+          "angle": -0.06323386999577751,
+          "squash": 0.88,
+          "tint": 1.03
+        },
+        {
+          "x": 1420.660496112955,
+          "z": 2330.2947009349537,
+          "y": 34.08992831127487,
+          "radius": 7.0588235294117645,
+          "height": 12.235294117647058,
+          "kind": "ore",
+          "angle": -1.5432338699957775,
+          "squash": 0.88,
+          "tint": 1.03
+        }
+      ],
+      "propTriangles": 580,
+      "retainedTriangles": 86,
+      "profile": "C",
+      "atlas": "Nature preview / rock",
+      "anchor": {
+        "x": 1435.0126057844836,
+        "y": 2327.1079539602306,
+        "r": 32
+      },
+      "site": {
+        "x": 1510,
+        "y": 2230
+      },
+      "floorTriangles": 263,
+      "trimTriangles": 978,
+      "material": "quarry • shared stone atlas",
+      "trimMaterial": "quarry • shared stone atlas",
+      "texture": "Nature preview / rock",
+      "pickable": false,
+      "collision": false
+    }
+  ],
+  "quarryAfter": {
+    "sites": [
+      {
+        "plan": [
+          {
+            "x": 1570.4763507358043,
+            "z": 669.4488852363231,
+            "y": 31.46523506144266,
+            "radius": 20.48,
+            "height": 19.1488,
+            "kind": "crag",
+            "angle": 2.228358783594015,
+            "squash": 0.76,
+            "tint": 0.94
+          },
+          {
+            "x": 1571.9891046158045,
+            "z": 684.7676702958031,
+            "y": 25.520979481410524,
+            "radius": 14.72,
+            "height": 12.6336,
+            "kind": "limestone",
+            "angle": 2.628358783594015,
+            "squash": 0.83,
+            "tint": 0.96
+          },
+          {
+            "x": 1551.589218229915,
+            "z": 669.8233524645066,
+            "y": 21.30424817335023,
+            "radius": 13.76,
+            "height": 14.137599999999999,
+            "kind": "basalt",
+            "angle": 3.0283587835940153,
+            "squash": 0.83,
+            "tint": 0.98
+          }
+        ],
+        "rockTriangles": 312,
+        "landmarkPlan": [
+          {
+            "x": 1566.1378683656073,
+            "z": 671.4021930855729,
+            "y": 45.67581066421593,
+            "radius": 6.211764705882352,
+            "height": 22.400000000000002,
+            "kind": "lamp",
+            "angle": 2.228358783594015,
+            "squash": 0.88,
+            "tint": 1.03
+          },
+          {
+            "x": 1549.550979262784,
+            "z": 672.8632288351595,
+            "y": 37.38404595833358,
+            "radius": 7.152941176470588,
+            "height": 14.588235294117647,
+            "kind": "ore",
+            "angle": 3.078358783594015,
+            "squash": 0.88,
+            "tint": 1.03
+          },
+          {
+            "x": 1579.339503887045,
+            "z": 669.705299065046,
+            "y": 34.08992831127476,
+            "radius": 7.0588235294117645,
+            "height": 12.235294117647058,
+            "kind": "ore",
+            "angle": 1.5983587835940152,
+            "squash": 0.88,
+            "tint": 1.03
+          }
+        ],
+        "propTriangles": 580,
+        "retainedTriangles": 86,
+        "profile": "C",
+        "atlas": "Nature preview / rock",
+        "anchor": {
+          "x": 1564.9873942155164,
+          "y": 672.8920460397693,
+          "r": 32
+        },
+        "site": {
+          "x": 1490,
+          "y": 770
+        },
+        "floorTriangles": 263,
+        "trimTriangles": 978,
+        "material": "quarry • shared stone atlas",
+        "trimMaterial": "quarry • shared stone atlas",
+        "texture": "Nature preview / rock",
+        "pickable": false,
+        "collision": false
+      },
+      {
+        "plan": [
+          {
+            "x": 1429.5236492641957,
+            "z": 2330.5511147636767,
+            "y": 31.46523506144265,
+            "radius": 20.48,
+            "height": 19.1488,
+            "kind": "crag",
+            "angle": -0.9132338699957775,
+            "squash": 0.76,
+            "tint": 0.94
+          },
+          {
+            "x": 1428.0108953841955,
+            "z": 2315.2323297041967,
+            "y": 25.520979481410233,
+            "radius": 14.72,
+            "height": 12.6336,
+            "kind": "limestone",
+            "angle": -0.5132338699957775,
+            "squash": 0.83,
+            "tint": 0.96
+          },
+          {
+            "x": 1448.410781770085,
+            "z": 2330.1766475354934,
+            "y": 21.304248173350153,
+            "radius": 13.76,
+            "height": 14.137599999999999,
+            "kind": "basalt",
+            "angle": -0.11323386999577745,
+            "squash": 0.83,
+            "tint": 0.98
+          }
+        ],
+        "rockTriangles": 312,
+        "landmarkPlan": [
+          {
+            "x": 1433.8621316343927,
+            "z": 2328.597806914427,
+            "y": 45.675810664216044,
+            "radius": 6.211764705882352,
+            "height": 22.400000000000002,
+            "kind": "lamp",
+            "angle": -0.9132338699957775,
+            "squash": 0.88,
+            "tint": 1.03
+          },
+          {
+            "x": 1450.449020737216,
+            "z": 2327.1367711648404,
+            "y": 37.38404595833369,
+            "radius": 7.152941176470588,
+            "height": 14.588235294117647,
+            "kind": "ore",
+            "angle": -0.06323386999577751,
+            "squash": 0.88,
+            "tint": 1.03
+          },
+          {
+            "x": 1420.660496112955,
+            "z": 2330.2947009349537,
+            "y": 34.08992831127487,
+            "radius": 7.0588235294117645,
+            "height": 12.235294117647058,
+            "kind": "ore",
+            "angle": -1.5432338699957775,
+            "squash": 0.88,
+            "tint": 1.03
+          }
+        ],
+        "propTriangles": 580,
+        "retainedTriangles": 86,
+        "profile": "C",
+        "atlas": "Nature preview / rock",
+        "anchor": {
+          "x": 1435.0126057844836,
+          "y": 2327.1079539602306,
+          "r": 32
+        },
+        "site": {
+          "x": 1510,
+          "y": 2230
+        },
+        "floorTriangles": 263,
+        "trimTriangles": 978,
+        "material": "quarry • shared stone atlas",
+        "trimMaterial": "quarry • shared stone atlas",
+        "texture": "Nature preview / rock",
+        "pickable": false,
+        "collision": false
+      }
+    ],
+    "ready": [
+      {
+        "name": "camp floor energygolem 4",
+        "material": "quarry • shared stone atlas",
+        "atlasReady": true
+      },
+      {
+        "name": "camp trim energygolem 4",
+        "material": "quarry • shared stone atlas",
+        "atlasReady": true
+      },
+      {
+        "name": "camp floor energygolem 5",
+        "material": "quarry • shared stone atlas",
+        "atlasReady": true
+      },
+      {
+        "name": "camp trim energygolem 5",
+        "material": "quarry • shared stone atlas",
+        "atlasReady": true
+      }
+    ]
+  },
+  "trace": [
+    {
+      "stage": "prepare-start",
+      "t": 7784.800000000279,
+      "mode": 1
+    },
+    {
+      "stage": "first-pose-start",
+      "t": 20616.600000000093,
+      "mode": 1
+    },
+    {
+      "stage": "object-variants-start",
+      "t": 20641.30000000028,
+      "mode": 1
+    },
+    {
+      "stage": "shadow-start",
+      "t": 20641.30000000028,
+      "mode": 1
+    },
+    {
+      "stage": "fx-start",
+      "t": 20660.30000000028,
+      "mode": 1
+    },
+    {
+      "stage": "atmosphere-start",
+      "t": 20674.30000000028,
+      "mode": 1
+    },
+    {
+      "stage": "retention-preflight-start",
+      "t": 20757.30000000028,
+      "mode": 1
+    },
+    {
+      "stage": "night-preflight-start",
+      "t": 20893.5,
+      "mode": 1
+    },
+    {
+      "stage": "standard-preflight-start",
+      "t": 21057.700000000186,
+      "mode": 1
+    },
+    {
+      "stage": "scene-ready-start",
+      "t": 21112.900000000373,
+      "mode": 1
+    },
+    {
+      "stage": "scene-ready-end",
+      "t": 22147.900000000373,
+      "mode": 1
+    },
+    {
+      "stage": "prepare-start",
+      "t": 79373.5,
+      "mode": 1
+    },
+    {
+      "stage": "first-pose-start",
+      "t": 82701,
+      "mode": 1
+    },
+    {
+      "stage": "object-variants-start",
+      "t": 82701.6000000001,
+      "mode": 1
+    },
+    {
+      "stage": "shadow-start",
+      "t": 82701.6000000001,
+      "mode": 1
+    },
+    {
+      "stage": "fx-start",
+      "t": 82702,
+      "mode": 1
+    },
+    {
+      "stage": "atmosphere-start",
+      "t": 82702.20000000019,
+      "mode": 1
+    },
+    {
+      "stage": "retention-preflight-start",
+      "t": 82710.20000000019,
+      "mode": 1
+    },
+    {
+      "stage": "night-preflight-start",
+      "t": 82713.80000000028,
+      "mode": 1
+    },
+    {
+      "stage": "standard-preflight-start",
+      "t": 82739.80000000028,
+      "mode": 1
+    },
+    {
+      "stage": "scene-ready-start",
+      "t": 82755.6000000001,
+      "mode": 1
+    },
+    {
+      "stage": "scene-ready-end",
+      "t": 83160.1000000001,
+      "mode": 1
+    }
+  ],
+  "errors": []
+}

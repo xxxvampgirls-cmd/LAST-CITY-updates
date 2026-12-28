@@ -1,0 +1,138 @@
+{
+  "before": {
+    "r": {
+      "retained": 28,
+      "limit": 64,
+      "acquired": 28,
+      "evicted": 0
+    },
+    "idx": 0,
+    "time": 390,
+    "rigs": 10
+  },
+  "replay": {
+    "r": {
+      "retained": 47,
+      "limit": 64,
+      "acquired": 47,
+      "evicted": 0
+    },
+    "idx": 0,
+    "rigs": 10,
+    "sameEngine": true,
+    "sameWrapper": true
+  },
+  "trace": [
+    {
+      "stage": "prepare-start",
+      "t": 15811.5,
+      "mode": 1
+    },
+    {
+      "stage": "first-pose-start",
+      "t": 26032.40000000014,
+      "mode": 1
+    },
+    {
+      "stage": "object-variants-start",
+      "t": 26060.5,
+      "mode": 1
+    },
+    {
+      "stage": "shadow-start",
+      "t": 26060.5,
+      "mode": 1
+    },
+    {
+      "stage": "fx-start",
+      "t": 26079.90000000014,
+      "mode": 1
+    },
+    {
+      "stage": "atmosphere-start",
+      "t": 26154.600000000093,
+      "mode": 1
+    },
+    {
+      "stage": "retention-preflight-start",
+      "t": 26256.40000000014,
+      "mode": 1
+    },
+    {
+      "stage": "night-preflight-start",
+      "t": 26415,
+      "mode": 1
+    },
+    {
+      "stage": "standard-preflight-start",
+      "t": 26612.700000000186,
+      "mode": 1
+    },
+    {
+      "stage": "scene-ready-start",
+      "t": 26664.200000000186,
+      "mode": 1
+    },
+    {
+      "stage": "scene-ready-end",
+      "t": 27571.700000000186,
+      "mode": 1
+    },
+    {
+      "stage": "prepare-start",
+      "t": 82844.1000000001,
+      "mode": 0
+    },
+    {
+      "stage": "first-pose-start",
+      "t": 84115.20000000019,
+      "mode": 0
+    },
+    {
+      "stage": "object-variants-start",
+      "t": 84115.8999999999,
+      "mode": 0
+    },
+    {
+      "stage": "shadow-start",
+      "t": 84115.8999999999,
+      "mode": 0
+    },
+    {
+      "stage": "fx-start",
+      "t": 84129.20000000019,
+      "mode": 0
+    },
+    {
+      "stage": "atmosphere-start",
+      "t": 84140.30000000028,
+      "mode": 0
+    },
+    {
+      "stage": "retention-preflight-start",
+      "t": 84206,
+      "mode": 0
+    },
+    {
+      "stage": "night-preflight-start",
+      "t": 84333.80000000028,
+      "mode": 0
+    },
+    {
+      "stage": "standard-preflight-start",
+      "t": 84414.20000000019,
+      "mode": 0
+    },
+    {
+      "stage": "scene-ready-start",
+      "t": 84457.1000000001,
+      "mode": 0
+    },
+    {
+      "stage": "scene-ready-end",
+      "t": 84959.8999999999,
+      "mode": 0
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,451 @@
+{
+  "retention-ownership-fixed.log": {
+    "BEFORE": {
+      "r": {
+        "retained": 30,
+        "limit": 64,
+        "acquired": 30,
+        "evicted": 0,
+        "perspectiveAcquired": 2,
+        "perspectiveEvicted": 0,
+        "currentPerspective": 2
+      },
+      "idx": 0,
+      "time": 390,
+      "rigs": 10
+    },
+    "RESET STATE": {
+      "idx": 0,
+      "inMatch": true,
+      "assetLoading": true,
+      "preparedSerial": 2,
+      "modernSerial": 3,
+      "active3D": false,
+      "time": 0,
+      "paused": false,
+      "freezeUntil": 0,
+      "babylonFailed": false,
+      "renderer": {
+        "retained": 55,
+        "limit": 64,
+        "acquired": 55,
+        "evicted": 0,
+        "perspectiveAcquired": 2,
+        "perspectiveEvicted": 0,
+        "currentPerspective": 2
+      },
+      "rigs": 10,
+      "progress": "CLASSIC \u00b7 \u0410\u0420\u0415\u041d\u0410 5\u00d75\n\u0421\u0430\u0434 \u0441\u0430\u043a\u0443\u0440\u044b\n\u041a\u043e\u043c\u043f\u0438\u043b\u044f\u0446\u0438\u044f \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u043e\u0432 \u0438 \u0448\u0435\u0439\u0434\u0435\u0440\u043e\u0432\n87%\n\u0412\u0435\u0440\u043d\u0443\u0442\u044c\u0441\u044f \u0432 \u043b\u043e\u0431\u0431\u0438"
+    },
+    "timeout": [
+      "Timeout 100000ms exceeded"
+    ]
+  },
+  "retention-restart.log": {
+    "BEFORE": {
+      "r": {
+        "retained": 30,
+        "limit": 64,
+        "acquired": 30,
+        "evicted": 0,
+        "perspectiveAcquired": 2,
+        "perspectiveEvicted": 0,
+        "currentPerspective": 2
+      },
+      "idx": 0,
+      "time": 390,
+      "rigs": 10
+    },
+    "RESET STATE": {
+      "idx": 0,
+      "inMatch": true,
+      "assetLoading": true,
+      "preparedSerial": 2,
+      "modernSerial": 3,
+      "active3D": false,
+      "time": 0,
+      "paused": false,
+      "freezeUntil": 0,
+      "babylonFailed": false,
+      "renderer": {
+        "retained": 31,
+        "limit": 64,
+        "acquired": 31,
+        "evicted": 0,
+        "perspectiveAcquired": 2,
+        "perspectiveEvicted": 0,
+        "currentPerspective": 2
+      },
+      "rigs": 10,
+      "cameraMode": 1,
+      "progress": "CLASSIC \u00b7 \u0410\u0420\u0415\u041d\u0410 5\u00d75\n\u0421\u0430\u0434 \u0441\u0430\u043a\u0443\u0440\u044b\n\u041a\u043e\u043c\u043f\u0438\u043b\u044f\u0446\u0438\u044f \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u043e\u0432 \u0438 \u0448\u0435\u0439\u0434\u0435\u0440\u043e\u0432\n87%\n\u0412\u0435\u0440\u043d\u0443\u0442\u044c\u0441\u044f \u0432 \u043b\u043e\u0431\u0431\u0438"
+    },
+    "timeout": [
+      "Timeout 100000ms exceeded"
+    ]
+  },
+  "retention-restart-trace.log": {
+    "BEFORE": {
+      "r": {
+        "retained": 30,
+        "limit": 64,
+        "acquired": 30,
+        "evicted": 0,
+        "perspectiveAcquired": 2,
+        "perspectiveEvicted": 0,
+        "currentPerspective": 2
+      },
+      "idx": 0,
+      "time": 390,
+      "rigs": 10
+    },
+    "RESET STATE": {
+      "idx": 0,
+      "inMatch": true,
+      "assetLoading": true,
+      "preparedSerial": 2,
+      "modernSerial": 3,
+      "active3D": false,
+      "time": 0,
+      "paused": false,
+      "freezeUntil": 0,
+      "babylonFailed": false,
+      "renderer": {
+        "retained": 31,
+        "limit": 64,
+        "acquired": 31,
+        "evicted": 0,
+        "perspectiveAcquired": 2,
+        "perspectiveEvicted": 0,
+        "currentPerspective": 2
+      },
+      "rigs": 10,
+      "cameraMode": 1,
+      "trace": [
+        {
+          "stage": "prepare-start",
+          "t": 9066.700000000186,
+          "mode": 1
+        },
+        {
+          "stage": "first-pose-start",
+          "t": 20362.700000000186,
+          "mode": 1
+        },
+        {
+          "stage": "object-variants-start",
+          "t": 20389.300000000047,
+          "mode": 1
+        },
+        {
+          "stage": "shadow-start",
+          "t": 20389.300000000047,
+          "mode": 1
+        },
+        {
+          "stage": "fx-start",
+          "t": 20413.300000000047,
+          "mode": 1
+        },
+        {
+          "stage": "atmosphere-start",
+          "t": 20427.40000000014,
+          "mode": 1
+        },
+        {
+          "stage": "retention-preflight-start",
+          "t": 20512.300000000047,
+          "mode": 1
+        },
+        {
+          "stage": "night-preflight-start",
+          "t": 20651.5,
+          "mode": 1
+        },
+        {
+          "stage": "standard-preflight-start",
+          "t": 20851.90000000014,
+          "mode": 1
+        },
+        {
+          "stage": "scene-ready-start",
+          "t": 20909.40000000014,
+          "mode": 1
+        },
+        {
+          "stage": "scene-ready-end",
+          "t": 21801.600000000093,
+          "mode": 1
+        },
+        {
+          "stage": "prepare-start",
+          "t": 76941.20000000019,
+          "mode": 1
+        },
+        {
+          "stage": "first-pose-start",
+          "t": 80274.40000000014,
+          "mode": 1
+        },
+        {
+          "stage": "object-variants-start",
+          "t": 80277.1000000001,
+          "mode": 1
+        },
+        {
+          "stage": "shadow-start",
+          "t": 80277.1000000001,
+          "mode": 1
+        },
+        {
+          "stage": "fx-start",
+          "t": 80277.5,
+          "mode": 1
+        },
+        {
+          "stage": "atmosphere-start",
+          "t": 80277.6000000001,
+          "mode": 1
+        },
+        {
+          "stage": "retention-preflight-start",
+          "t": 80282.5,
+          "mode": 1
+        },
+        {
+          "stage": "night-preflight-start",
+          "t": 80285.80000000005,
+          "mode": 1
+        },
+        {
+          "stage": "standard-preflight-start",
+          "t": 80310.1000000001,
+          "mode": 1
+        },
+        {
+          "stage": "scene-ready-start",
+          "t": 80326.70000000019,
+          "mode": 1
+        }
+      ],
+      "progress": "CLASSIC \u00b7 \u0410\u0420\u0415\u041d\u0410 5\u00d75\n\u0421\u0430\u0434 \u0441\u0430\u043a\u0443\u0440\u044b\n\u041a\u043e\u043c\u043f\u0438\u043b\u044f\u0446\u0438\u044f \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u043e\u0432 \u0438 \u0448\u0435\u0439\u0434\u0435\u0440\u043e\u0432\n87%\n\u0412\u0435\u0440\u043d\u0443\u0442\u044c\u0441\u044f \u0432 \u043b\u043e\u0431\u0431\u0438"
+    },
+    "timeout": [
+      "Timeout 60000ms exceeded"
+    ]
+  },
+  "lab-restart-control.log": {
+    "BEFORE": {
+      "r": {
+        "retained": 28,
+        "limit": 64,
+        "acquired": 28,
+        "evicted": 0
+      },
+      "idx": 0,
+      "time": 390,
+      "rigs": 10
+    },
+    "RESET STATE": {
+      "idx": 0,
+      "inMatch": true,
+      "assetLoading": true,
+      "preparedSerial": 2,
+      "modernSerial": 3,
+      "active3D": false,
+      "time": 0,
+      "paused": false,
+      "freezeUntil": 0,
+      "babylonFailed": false,
+      "renderer": {
+        "retained": 29,
+        "limit": 64,
+        "acquired": 29,
+        "evicted": 0
+      },
+      "rigs": 10,
+      "cameraMode": 1,
+      "readiness": {
+        "waiting": 0,
+        "pending": [],
+        "textures": [
+          {
+            "name": "tower:0:300:2055.5405524913276leveltex",
+            "url": null,
+            "blocking": true,
+            "delayLoadState": 0
+          },
+          {
+            "name": "tower:0:300:2055.5405524913276leveltex",
+            "url": null,
+            "blocking": true,
+            "delayLoadState": 0
+          },
+          {
+            "name": "tower:0:300:2055.5405524913276leveltex",
+            "url": null,
+            "blocking": true,
+            "delayLoadState": 0
+          },
+          {
+            "name": "tower:0:300:2055.5405524913276leveltex",
+            "url": null,
+            "blocking": true,
+            "delayLoadState": 0
+          },
+          {
+            "name": "tower:1:777.9031854822081:300leveltex",
+            "url": null,
+            "blocking": true,
+            "delayLoadState": 0
+          },
+          {
+            "name": "tower:1:777.9031854822081:300leveltex",
+            "url": null,
+            "blocking": true,
+            "delayLoadState": 0
+          },
+          {
+            "name": "tower:0:300:2055.5405524913276leveltex",
+            "url": null,
+            "blocking": true,
+            "delayLoadState": 0
+          },
+          {
+            "name": "tower:0:300:2055.5405524913276leveltex",
+            "url": null,
+            "blocking": true,
+            "delayLoadState": 0
+          },
+          {
+            "name": "tower:1:777.9031854822081:300leveltex",
+            "url": null,
+            "blocking": true,
+            "delayLoadState": 0
+          }
+        ],
+        "meshes": [
+          {
+            "name": "camp floor energygolem 4",
+            "material": "quarry \u2022 shared stone atlas",
+            "ready": false
+          },
+          {
+            "name": "camp trim energygolem 4",
+            "material": "quarry \u2022 shared stone atlas",
+            "ready": false
+          }
+        ],
+        "sceneReady": false
+      },
+      "trace": [
+        {
+          "stage": "prepare-start",
+          "t": 8026.700000000186,
+          "mode": 1
+        },
+        {
+          "stage": "first-pose-start",
+          "t": 20285.700000000186,
+          "mode": 1
+        },
+        {
+          "stage": "object-variants-start",
+          "t": 20316.30000000028,
+          "mode": 1
+        },
+        {
+          "stage": "shadow-start",
+          "t": 20316.30000000028,
+          "mode": 1
+        },
+        {
+          "stage": "fx-start",
+          "t": 20341.200000000186,
+          "mode": 1
+        },
+        {
+          "stage": "atmosphere-start",
+          "t": 20352.899999999907,
+          "mode": 1
+        },
+        {
+          "stage": "retention-preflight-start",
+          "t": 20456.5,
+          "mode": 1
+        },
+        {
+          "stage": "night-preflight-start",
+          "t": 20600,
+          "mode": 1
+        },
+        {
+          "stage": "standard-preflight-start",
+          "t": 20784.5,
+          "mode": 1
+        },
+        {
+          "stage": "scene-ready-start",
+          "t": 20836.600000000093,
+          "mode": 1
+        },
+        {
+          "stage": "scene-ready-end",
+          "t": 21830.200000000186,
+          "mode": 1
+        },
+        {
+          "stage": "prepare-start",
+          "t": 81999.80000000028,
+          "mode": 1
+        },
+        {
+          "stage": "first-pose-start",
+          "t": 85447.6000000001,
+          "mode": 1
+        },
+        {
+          "stage": "object-variants-start",
+          "t": 85448.6000000001,
+          "mode": 1
+        },
+        {
+          "stage": "shadow-start",
+          "t": 85448.6000000001,
+          "mode": 1
+        },
+        {
+          "stage": "fx-start",
+          "t": 85448.8999999999,
+          "mode": 1
+        },
+        {
+          "stage": "atmosphere-start",
+          "t": 85449,
+          "mode": 1
+        },
+        {
+          "stage": "retention-preflight-start",
+          "t": 85454.30000000028,
+          "mode": 1
+        },
+        {
+          "stage": "night-preflight-start",
+          "t": 85458.1000000001,
+          "mode": 1
+        },
+        {
+          "stage": "standard-preflight-start",
+          "t": 85483,
+          "mode": 1
+        },
+        {
+          "stage": "scene-ready-start",
+          "t": 85499.3999999999,
+          "mode": 1
+        }
+      ],
+      "progress": "CLASSIC \u00b7 \u0410\u0420\u0415\u041d\u0410 5\u00d75\n\u0421\u0430\u0434 \u0441\u0430\u043a\u0443\u0440\u044b\n\u041a\u043e\u043c\u043f\u0438\u043b\u044f\u0446\u0438\u044f \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u043e\u0432 \u0438 \u0448\u0435\u0439\u0434\u0435\u0440\u043e\u0432\n87%\n\u0412\u0435\u0440\u043d\u0443\u0442\u044c\u0441\u044f \u0432 \u043b\u043e\u0431\u0431\u0438"
+    }
+  }
+}

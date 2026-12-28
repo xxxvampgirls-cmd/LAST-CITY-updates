@@ -19,3 +19,18 @@ test('bounded ownership evicts oldest hold, resets original method once, and rep
  hold.dispose();hold.dispose();assert.equal(engine.createEffect,original);
  assert.deepEqual([...refs.values()],[1,1,1]);assert.equal(hold.info().retained,0);
 });
+test('match preparation preflights in startup MOBA projection, not the last match perspective',()=>{
+ const s=readFileSync(new URL('./babylon-engine-perspective-restart.mjs',import.meta.url),'utf8');
+ const start=s.indexOf('async function prepare(w');
+ const end=s.indexOf('progress(18',start);
+ assert.ok(start>=0&&end>start);
+ assert.match(s.slice(start,end),/camera\.mode=B\.Camera\.ORTHOGRAPHIC_CAMERA;camera\.maxZ=13000;/);
+});
+test('camp meshes and their borrowed atlas are released before a new match can dispose world textures',()=>{
+ const engine=readFileSync(new URL('./babylon-engine-quarry-lifecycle.mjs',import.meta.url),'utf8');
+ const p=engine.slice(engine.indexOf('async function prepare(w'),engine.indexOf('const range=!final04On'));
+ assert.match(p,/campArt\.clear\(\)/);
+ const camps=readFileSync(new URL('./classic-living-camps-quarry-lifecycle.mjs',import.meta.url),'utf8');
+ const c=camps.slice(camps.indexOf('  function clear(){'),camps.indexOf('  return {\n    sync'));
+ assert.match(c,/quarryMaterial\.diffuseTexture=null/);
+});

@@ -1,0 +1,11 @@
+--- a/arena/babylon-engine.mjs
++++ b/arena/babylon-engine.mjs
+@@ -983,6 +983,8 @@
+  async function prepare(w,templates,progress,specs){
+   // New matches start in MOBA mode; do not preflight the previous match's perspective materials.
+   camera.mode=B.Camera.ORTHOGRAPHIC_CAMERA;camera.maxZ=13000;
++  // Remove render-only camp meshes before the world replaces their borrowed atlas.
++  campArt.clear();
+   const tick=()=>new Promise(r=>setTimeout(r,0));
+   if(archiveRequest.signal.aborted&&!jungleCanceled()){
+    // A deadline affects this match only. A fresh match may have a healthy connection.

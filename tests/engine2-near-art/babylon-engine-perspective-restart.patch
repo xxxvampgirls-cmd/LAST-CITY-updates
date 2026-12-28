@@ -1,0 +1,11 @@
+--- a/arena/babylon-engine.mjs
++++ b/arena/babylon-engine.mjs
+@@ -981,6 +981,8 @@
+   }plasmaView.sync(w,v);droneView.sync(w,v);const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!wolfView.has(p.neutral)&&!scarabView.has(p.neutral)&&!lordView.has(p.neutral)&&!plasmaView.has(p.neutral)&&!droneView.has(p.neutral)&&!jungleHidden.has(p.key));updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time,fortressOn(w.index,settings)));updateRigs(v.heroes||[],v.heroTime??v.time,w.index===0);updatePartyFoxRender(v,w.index===0);if(w.index===0&&v.bushLife){bushInsect??=makeBushLifeVisual(B,scene);bushInsect.update(v.bushLife,v.heroTime??v.time,classic.height);}else bushInsect?.hide();characterDebug(v.characterDebug);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
+  }
+  async function prepare(w,templates,progress,specs){
++  // New matches start in MOBA mode; do not preflight the previous match's perspective materials.
++  camera.mode=B.Camera.ORTHOGRAPHIC_CAMERA;camera.maxZ=13000;
+   const tick=()=>new Promise(r=>setTimeout(r,0));
+   if(archiveRequest.signal.aborted&&!jungleCanceled()){
+    // A deadline affects this match only. A fresh match may have a healthy connection.

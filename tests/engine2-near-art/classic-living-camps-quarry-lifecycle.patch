@@ -1,0 +1,11 @@
+--- a/arena/classic-living-camps.mjs
++++ b/arena/classic-living-camps.mjs
+@@ -245,6 +245,8 @@
+   function clear(){
+     for(const site of sites){site.floor.dispose();site.details.dispose();}
+     sites.length=0;visible=0;worldId=worldRef=undefined;
++    // The rock atlas belongs to the world; never retain it across world rebuilds.
++    if(quarryMaterial)quarryMaterial.diffuseTexture=null;
+   }
+   return {
+     sync(w,actors){
