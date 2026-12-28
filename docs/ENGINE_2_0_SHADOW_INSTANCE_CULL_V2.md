@@ -1,0 +1,12 @@
+# ENGINE 2.0 — extend exact shadow-only clipping to all original static caster batches
+
+Original live Classic 181.0 Ultra, WebGL, ten native rigs. Private test only, no production changes. Builds on proven per-instance orthographic light clip (X/Y conservative AABB +30 units, never Z). Added 19 original Sakura static caster batches (foliage, roofs, walls, rock groups, lanterns), pre-created layer-mask-zero geometry-sharing proxies before measured camera trial. Updated existing shadow target custom render-list only; original full main render, LOD and geometry unchanged. Captured actual sun shadow RTT/direct draw counts. Same source indices, no texture or format changes.
+
+Four real A/B/A views, 96 frames, no page errors; three perspective views, one MOBA. 
+- t390 yaw0: total 1468448→1412788→1468448, shadow579503→523843, main888957 exact, draws323→320.
+- t390 yaw1: total1175408→1119748→1175408, shadow459022→403362, main716398 exact, draws222→219.
+- t459 yaw0: total1139781→1030941→1139781, shadow436608→327768 (-24.9%), main703185 exact, draws242→241. **108,840 fewer triangles overall (~9.55%)** in a view with magnitude close to user's reported 1.13M. This is real geometry count, not physical FPS.
+- MOBA t459 463670 exact, shadow176368 and main287312 exact, draws61 exact. 
+- Actual screenshot candidate→restored per channel RGB mean .0395/.0219/.0014 for three perspective views; MOBA exact 0. Baseline→candidate/restored color difference from camera/animation settling is essentially equal. No visible missing trees (unlike rejected main frustum candidate).
+- Instrumented original engine shader compile observable after boot. 18 preexisting events while advancing simulation/loading/restored, **0 in candidate phases**; don't claim all shader variants eliminated. Proxy callback sample software wall-time 0.1–0.2ms (not hardware performance). No per-frame geometry allocation; buffers are retained. 
+Next: production code must isolate Sakura perspective WebGL only, create proxies during existing setup before gameplay, dispose before source map rebuild/renderer disposal, fail open on unsupported or disposed meshes, preserve original non-instanced shadow cull and MOBA. Verify originals after camera movement/toggle/shadow changes, real 5×5, existing 181.0 late-variant preflight, full CI and user decision. Maintain independently rejected main frustum candidate out of production. 

@@ -1,0 +1,661 @@
+{
+  "boot": {
+    "release": "181.0",
+    "quality": "Ultra",
+    "api": "babylon",
+    "rigs": 10
+  },
+  "setup": {
+    "name": "sun_shadowMap",
+    "renderList": 634,
+    "generator": "MZ",
+    "size": {
+      "width": 1024,
+      "height": 1024
+    },
+    "cameraMask": 268435455,
+    "shadowMode": true,
+    "warm": [
+      "classic / castle",
+      "classic / shrine",
+      "classic / house",
+      "classic / inn",
+      "classic / wall",
+      "classic / merchant",
+      "classic / villa",
+      "classic / forge",
+      "classic / maple",
+      "classic / pine",
+      "classic / sakura",
+      "classic / limestone",
+      "classic / lantern",
+      "classic / gate",
+      "classic / basalt",
+      "classic / bamboo",
+      "classic / ruin",
+      "classic / crag",
+      "classic / peak"
+    ]
+  },
+  "shaderCompiles": [
+    {
+      "t": 18.11666666666692,
+      "phase": "loading"
+    },
+    {
+      "t": 390.0166666666406,
+      "phase": "loading"
+    },
+    {
+      "t": 390.0166666666406,
+      "phase": "loading"
+    },
+    {
+      "t": 390.0166666666406,
+      "phase": "loading"
+    },
+    {
+      "t": 390.0166666666406,
+      "phase": "loading"
+    },
+    {
+      "t": 390.0166666666406,
+      "phase": "loading"
+    },
+    {
+      "t": 390.0166666666406,
+      "phase": "loading"
+    },
+    {
+      "t": 390.0166666666406,
+      "phase": "loading"
+    },
+    {
+      "t": 390.0166666666406,
+      "phase": "loading"
+    },
+    {
+      "t": 390.0166666666406,
+      "phase": "loading"
+    },
+    {
+      "t": 390.0166666666406,
+      "phase": "loading"
+    },
+    {
+      "t": 405.016666666627,
+      "phase": "restored"
+    },
+    {
+      "t": 405.016666666627,
+      "phase": "restored"
+    },
+    {
+      "t": 420.01666666661333,
+      "phase": "restored"
+    },
+    {
+      "t": 420.01666666661333,
+      "phase": "restored"
+    },
+    {
+      "t": 435.0166666665997,
+      "phase": "restored"
+    },
+    {
+      "t": 459.01666666657786,
+      "phase": "restored"
+    },
+    {
+      "t": 459.01666666657786,
+      "phase": "restored"
+    }
+  ],
+  "errors": [],
+  "results": [
+    {
+      "time": 390,
+      "view": "third yaw 0",
+      "mode": 0,
+      "active": [
+        1468448,
+        1412788,
+        1468448
+      ],
+      "shadow": [
+        579503,
+        523843,
+        579503
+      ],
+      "main": [
+        888957,
+        888957,
+        888957
+      ],
+      "draws": [
+        323,
+        320,
+        323
+      ],
+      "meanAbs": [
+        4.1043,
+        4.0836,
+        0.0395
+      ],
+      "diff8pct": [
+        13.633783853136784,
+        13.515745048257042,
+        0.2193227410361452
+      ],
+      "cull": {
+        "calls": 12,
+        "proxies": 19,
+        "skips": 0,
+        "source": 305,
+        "kept": 259,
+        "removedTriangles": 55660,
+        "batches": [
+          {
+            "name": "classic / shrine",
+            "n": 1,
+            "kept": 1,
+            "tris": 6676
+          },
+          {
+            "name": "classic / wall",
+            "n": 4,
+            "kept": 2,
+            "tris": 168
+          },
+          {
+            "name": "classic / merchant",
+            "n": 1,
+            "kept": 0,
+            "tris": 6700
+          },
+          {
+            "name": "classic / villa",
+            "n": 1,
+            "kept": 0,
+            "tris": 6700
+          },
+          {
+            "name": "classic / forge",
+            "n": 1,
+            "kept": 1,
+            "tris": 3694
+          },
+          {
+            "name": "classic / maple",
+            "n": 11,
+            "kept": 10,
+            "tris": 1970
+          },
+          {
+            "name": "classic / pine",
+            "n": 30,
+            "kept": 24,
+            "tris": 1758
+          },
+          {
+            "name": "classic / sakura",
+            "n": 57,
+            "kept": 49,
+            "tris": 1988
+          },
+          {
+            "name": "classic / limestone",
+            "n": 90,
+            "kept": 84,
+            "tris": 104
+          },
+          {
+            "name": "classic / lantern",
+            "n": 24,
+            "kept": 18,
+            "tris": 220
+          },
+          {
+            "name": "classic / basalt",
+            "n": 2,
+            "kept": 0,
+            "tris": 104
+          },
+          {
+            "name": "classic / bamboo",
+            "n": 69,
+            "kept": 64,
+            "tris": 1810
+          },
+          {
+            "name": "classic / ruin",
+            "n": 2,
+            "kept": 1,
+            "tris": 1572
+          },
+          {
+            "name": "classic / crag",
+            "n": 8,
+            "kept": 4,
+            "tris": 104
+          },
+          {
+            "name": "classic / peak",
+            "n": 4,
+            "kept": 1,
+            "tris": 104
+          }
+        ],
+        "cpuMs": 0.10000000009313226
+      }
+    },
+    {
+      "time": 390,
+      "view": "third yaw 1",
+      "mode": 0,
+      "active": [
+        1175408,
+        1119748,
+        1175408
+      ],
+      "shadow": [
+        459022,
+        403362,
+        459022
+      ],
+      "main": [
+        716398,
+        716398,
+        716398
+      ],
+      "draws": [
+        222,
+        219,
+        222
+      ],
+      "meanAbs": [
+        0.0199,
+        0.0116,
+        0.0219
+      ],
+      "diff8pct": [
+        0.0946423665723765,
+        0.053585390962031354,
+        0.10868022955679599
+      ],
+      "cull": {
+        "calls": 34,
+        "proxies": 19,
+        "skips": 0,
+        "source": 305,
+        "kept": 259,
+        "removedTriangles": 55660,
+        "batches": [
+          {
+            "name": "classic / shrine",
+            "n": 1,
+            "kept": 1,
+            "tris": 6676
+          },
+          {
+            "name": "classic / wall",
+            "n": 4,
+            "kept": 2,
+            "tris": 168
+          },
+          {
+            "name": "classic / merchant",
+            "n": 1,
+            "kept": 0,
+            "tris": 6700
+          },
+          {
+            "name": "classic / villa",
+            "n": 1,
+            "kept": 0,
+            "tris": 6700
+          },
+          {
+            "name": "classic / forge",
+            "n": 1,
+            "kept": 1,
+            "tris": 3694
+          },
+          {
+            "name": "classic / maple",
+            "n": 11,
+            "kept": 10,
+            "tris": 1970
+          },
+          {
+            "name": "classic / pine",
+            "n": 30,
+            "kept": 24,
+            "tris": 1758
+          },
+          {
+            "name": "classic / sakura",
+            "n": 57,
+            "kept": 49,
+            "tris": 1988
+          },
+          {
+            "name": "classic / limestone",
+            "n": 90,
+            "kept": 84,
+            "tris": 104
+          },
+          {
+            "name": "classic / lantern",
+            "n": 24,
+            "kept": 18,
+            "tris": 220
+          },
+          {
+            "name": "classic / basalt",
+            "n": 2,
+            "kept": 0,
+            "tris": 104
+          },
+          {
+            "name": "classic / bamboo",
+            "n": 69,
+            "kept": 64,
+            "tris": 1810
+          },
+          {
+            "name": "classic / ruin",
+            "n": 2,
+            "kept": 1,
+            "tris": 1572
+          },
+          {
+            "name": "classic / crag",
+            "n": 8,
+            "kept": 4,
+            "tris": 104
+          },
+          {
+            "name": "classic / peak",
+            "n": 4,
+            "kept": 1,
+            "tris": 104
+          }
+        ],
+        "cpuMs": 0.19999999972060323
+      }
+    },
+    {
+      "time": 459,
+      "view": "third yaw 0",
+      "mode": 0,
+      "active": [
+        1139781,
+        1030941,
+        1139781
+      ],
+      "shadow": [
+        436608,
+        327768,
+        436608
+      ],
+      "main": [
+        703185,
+        703185,
+        703185
+      ],
+      "draws": [
+        242,
+        241,
+        242
+      ],
+      "meanAbs": [
+        2.206,
+        2.206,
+        0.0014
+      ],
+      "diff8pct": [
+        7.845806905421031,
+        7.846863518763944,
+        0.004377398134926505
+      ],
+      "cull": {
+        "calls": 56,
+        "proxies": 19,
+        "skips": 0,
+        "source": 274,
+        "kept": 203,
+        "removedTriangles": 108840,
+        "batches": [
+          {
+            "name": "classic / shrine",
+            "n": 3,
+            "kept": 2,
+            "tris": 6676
+          },
+          {
+            "name": "classic / house",
+            "n": 1,
+            "kept": 1,
+            "tris": 3586
+          },
+          {
+            "name": "classic / inn",
+            "n": 2,
+            "kept": 1,
+            "tris": 3586
+          },
+          {
+            "name": "classic / wall",
+            "n": 12,
+            "kept": 8,
+            "tris": 168
+          },
+          {
+            "name": "classic / merchant",
+            "n": 3,
+            "kept": 2,
+            "tris": 6700
+          },
+          {
+            "name": "classic / villa",
+            "n": 1,
+            "kept": 1,
+            "tris": 6700
+          },
+          {
+            "name": "classic / forge",
+            "n": 1,
+            "kept": 1,
+            "tris": 3694
+          },
+          {
+            "name": "classic / maple",
+            "n": 9,
+            "kept": 9,
+            "tris": 1970
+          },
+          {
+            "name": "classic / pine",
+            "n": 23,
+            "kept": 5,
+            "tris": 1758
+          },
+          {
+            "name": "classic / sakura",
+            "n": 59,
+            "kept": 47,
+            "tris": 1988
+          },
+          {
+            "name": "classic / limestone",
+            "n": 88,
+            "kept": 79,
+            "tris": 104
+          },
+          {
+            "name": "classic / lantern",
+            "n": 21,
+            "kept": 19,
+            "tris": 220
+          },
+          {
+            "name": "classic / bamboo",
+            "n": 44,
+            "kept": 27,
+            "tris": 1810
+          },
+          {
+            "name": "classic / ruin",
+            "n": 2,
+            "kept": 0,
+            "tris": 1572
+          },
+          {
+            "name": "classic / peak",
+            "n": 5,
+            "kept": 1,
+            "tris": 104
+          }
+        ],
+        "cpuMs": 0.20000000018626451
+      }
+    },
+    {
+      "time": 459,
+      "view": "player",
+      "mode": 1,
+      "active": [
+        463670,
+        463670,
+        463670
+      ],
+      "shadow": [
+        176368,
+        176368,
+        176368
+      ],
+      "main": [
+        287312,
+        287312,
+        287312
+      ],
+      "draws": [
+        61,
+        61,
+        61
+      ],
+      "meanAbs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diff8pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cull": {
+        "calls": 65,
+        "proxies": 19,
+        "skips": 0,
+        "source": 274,
+        "kept": 203,
+        "removedTriangles": 108840,
+        "batches": [
+          {
+            "name": "classic / shrine",
+            "n": 3,
+            "kept": 2,
+            "tris": 6676
+          },
+          {
+            "name": "classic / house",
+            "n": 1,
+            "kept": 1,
+            "tris": 3586
+          },
+          {
+            "name": "classic / inn",
+            "n": 2,
+            "kept": 1,
+            "tris": 3586
+          },
+          {
+            "name": "classic / wall",
+            "n": 12,
+            "kept": 8,
+            "tris": 168
+          },
+          {
+            "name": "classic / merchant",
+            "n": 3,
+            "kept": 2,
+            "tris": 6700
+          },
+          {
+            "name": "classic / villa",
+            "n": 1,
+            "kept": 1,
+            "tris": 6700
+          },
+          {
+            "name": "classic / forge",
+            "n": 1,
+            "kept": 1,
+            "tris": 3694
+          },
+          {
+            "name": "classic / maple",
+            "n": 9,
+            "kept": 9,
+            "tris": 1970
+          },
+          {
+            "name": "classic / pine",
+            "n": 23,
+            "kept": 5,
+            "tris": 1758
+          },
+          {
+            "name": "classic / sakura",
+            "n": 59,
+            "kept": 47,
+            "tris": 1988
+          },
+          {
+            "name": "classic / limestone",
+            "n": 88,
+            "kept": 79,
+            "tris": 104
+          },
+          {
+            "name": "classic / lantern",
+            "n": 21,
+            "kept": 19,
+            "tris": 220
+          },
+          {
+            "name": "classic / bamboo",
+            "n": 44,
+            "kept": 27,
+            "tris": 1810
+          },
+          {
+            "name": "classic / ruin",
+            "n": 2,
+            "kept": 0,
+            "tris": 1572
+          },
+          {
+            "name": "classic / peak",
+            "n": 5,
+            "kept": 1,
+            "tris": 104
+          }
+        ],
+        "cpuMs": 0.10000000009313226
+      }
+    }
+  ]
+}
