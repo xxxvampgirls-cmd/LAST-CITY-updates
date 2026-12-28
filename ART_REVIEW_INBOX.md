@@ -219,3 +219,16 @@ Matched native BEFORE (riverbank1.1 B) / AFTER (Focal B), actual game frames, no
 
 ## ART-RIVER-SHOALS-1810-016 — rejected river alternatives (22:57 IL)
 [Actual isolated evidence](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/6f6513dc5738a624c35740f491e8ec6cb95c8a62). Five exact Library files: ART-RIVER-SHOALS-1810-016-bridge-day.jpg, -bridge-night.jpg, -shore-third-day.jpg, -depth-comparison.jpg, -report.md (full filenames start ART-RIVER-SHOALS-1810-016). V1.2 actual merged 32 rock pieces, 8 asymmetrical groups, 29 submerged under broad route margins; safe blocked rings, existing stone atlas, all original placements/strategic geometry and nav exact. +1–2 draws/+3328–3862 active triangles, same texture count; full native5x5 13:14, settled10rigs3bridges, no errors. V1.3 rock-aware static depth field, same meshes/positions, two exact overhead counters, third-person small LOD variation; day delta only 134 pixels >10, night135; no extra full match for attribute-only change. Both rejected internally: no artistic jump yet, additional cost. Please evaluate root composition against owner reference, not grade technical operation. Keep reusable generator and evidence, no publication. Temporarily move to independent camps/architecture/ground composition while reviewer checks, revisit with large visual bank/substrate and bridge architectural solution rather than iterative recolor. 
+
+
+## ART-QUARRY-1810-017 — energy golem precinct A/B/C (23:21 IL)
+[Exact isolated source and native evidence](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/3402e987c1cd8626fb26c7ab26521abfefa6dc83). Eight files in ChatGPT Library:
+- ART-QUARRY-1810-017-quarry-day.jpg
+- ART-QUARRY-1810-017-quarry-night.jpg
+- ART-QUARRY-1810-017-quarry-mirror.jpg
+- ART-QUARRY-1810-017-quarry-focal-third-day.jpg
+- ART-QUARRY-1810-017-quarry-focal-third-night.jpg
+- ART-QUARRY-1810-017-variants.jpg (actual same-camera pixel crops)
+- ART-QUARRY-1810-017-neutral-floor.jpg (actual C generator mesh and existing atlas, Blender isolated flat model only, not gameplay)
+- ART-QUARRY-1810-017-report.md
+Off/A/B/C: original plain slate; A texture only; B genuine beveled tessellation, 38 baked apron patches, reused 3 actual rock shapes at existing anchor; C coherent slate palette, retained source retaining tiers with outward normals, existing designed lantern and 2 ore clusters, 8 geological terrace stamps. Mirrored exact camps and anchors, no collision, all 2235 original items/strategic/bank/physical unchanged except four render-only camp meshes. Per site C floor263/trim978 vs42/156; all overhead matched draw/texture counts exact, +1043 active tri when visible. Third draw count also exact, residency differs 134/140 due warmup; no device FPS claim. Native full B9:26 and C14:41 settle, 10 rigs3 bridges, no errors. Eleven targeted pure tests pass. First three screenshots sent user. C provisional visual improvement not final; night lamp has no convincing local light, surrounding land still relatively blurry and sparse. Please assess coherent mining precinct, material grain, landmark roof/lamp and visible natural transition; no new tree/mountain work. While reviewing, move independent ground detail work; no publication.
