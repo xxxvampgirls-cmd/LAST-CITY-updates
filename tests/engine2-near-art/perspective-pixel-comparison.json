@@ -1,0 +1,139 @@
+{
+  "source": "579aa157a18afd8bab3f4f492f2fd9d33ac27042",
+  "resolution": [
+    1198,
+    553
+  ],
+  "method": "actual paired native screenshots with same phase, camera and time; central animated actor/shadow ROI not claimed pixel-identical; no strong changes outside central ROI",
+  "phases": [
+    {
+      "phase": "MOBA-warm",
+      "sameCounts": [
+        102,
+        236525,
+        134
+      ],
+      "meanAbsRGB": 0.0014686925466494791,
+      "exactPixelFraction": 0.9996709404160642,
+      "changedAbove10Fraction": 6.03779053093311e-05,
+      "changedAbove10Bounds": [
+        543,
+        224,
+        647,
+        257
+      ],
+      "outsideCentralROIAbove10": 0,
+      "outsideCentralROIExact": 1.0,
+      "sha256": [
+        "7739670900df6d9e23425fd655d5ae5017d678cedb343af76698f1d49634862d",
+        "4ab57311d8d7d0f354bbd5b9df6dc7b012d163b066311684e932ba9e98f6e7b9"
+      ]
+    },
+    {
+      "phase": "first-third-day",
+      "sameCounts": [
+        160,
+        1033356,
+        134
+      ],
+      "meanAbsRGB": 0.06449769104827113,
+      "exactPixelFraction": 0.9907425576684468,
+      "changedAbove10Fraction": 0.0024770035653153086,
+      "changedAbove10Bounds": [
+        507,
+        234,
+        654,
+        411
+      ],
+      "outsideCentralROIAbove10": 0,
+      "outsideCentralROIExact": 0.9999982978549569,
+      "sha256": [
+        "f69737b0942541252aab581c0b69b69581ca2f95a022037b8b1dff10874a05db",
+        "a75492736c2ce871f956df002756b893ed9be502741dd8886f6556e8ccb17ead"
+      ]
+    },
+    {
+      "phase": "third-night",
+      "sameCounts": [
+        195,
+        1078578,
+        134
+      ],
+      "meanAbsRGB": 0.021843719842494173,
+      "exactPixelFraction": 0.9932572974245805,
+      "changedAbove10Fraction": 0.0008935929985781003,
+      "changedAbove10Bounds": [
+        487,
+        242,
+        650,
+        408
+      ],
+      "outsideCentralROIAbove10": 0,
+      "outsideCentralROIExact": 1.0,
+      "sha256": [
+        "ab806d749e79f826f87dcd7b2ee9354cfab8d102a6de369fc0a4e996c776ac98",
+        "aacbb07fffd72a67746b63abee2dc12007b4e887af2f11814971a65e23f5fe73"
+      ]
+    },
+    {
+      "phase": "return-MOBA",
+      "sameCounts": [
+        123,
+        310553,
+        134
+      ],
+      "meanAbsRGB": 0.0068473576112890585,
+      "exactPixelFraction": 0.9973599760903495,
+      "changedAbove10Fraction": 0.0003079273170775886,
+      "changedAbove10Bounds": [
+        544,
+        156,
+        646,
+        274
+      ],
+      "outsideCentralROIAbove10": 0,
+      "outsideCentralROIExact": 1.0,
+      "sha256": [
+        "12930a829201be69da886559fa7f1ca8fcbf16778c4244a7f6b8c5a3d8c8e76c",
+        "8c02c74971bb43de8a891cad17e447ab45ec54a1867fddd8a15f14540ad5a403"
+      ]
+    },
+    {
+      "phase": "second-third-night",
+      "sameCounts": [
+        195,
+        1078578,
+        134
+      ],
+      "meanAbsRGB": 0.016018761427776453,
+      "exactPixelFraction": 0.994199192747406,
+      "changedAbove10Fraction": 0.000570571205173179,
+      "changedAbove10Bounds": [
+        487,
+        242,
+        647,
+        401
+      ],
+      "outsideCentralROIAbove10": 0,
+      "outsideCentralROIExact": 1.0,
+      "sha256": [
+        "87dde7cc3d0703ac0a2ffe6063f13f25191b40e1e0b5246cf12a88f7cd0dcbd6",
+        "38f145a9fb0f8000921071af0a8271ceb9314493d5ffc10510100d2d429520ea"
+      ]
+    }
+  ],
+  "linkTally": [
+    {
+      "startup": 87,
+      "first-third-day": 4,
+      "third-night": 2,
+      "second-third-night": 2
+    },
+    {
+      "startup": 87,
+      "first-third-day": 4,
+      "third-night": 2
+    }
+  ],
+  "errors": []
+}
