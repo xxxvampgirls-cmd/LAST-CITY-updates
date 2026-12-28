@@ -1,0 +1,147 @@
+{
+  "status": "ground B no additional link invocations compared to generic A in this exact instrumented lab sequence; existing late links remain",
+  "source": "35546853405d2281e7699291d757a713e93cbcd0",
+  "phaseCounts": {
+    "startup": 87,
+    "first-third-day": 4,
+    "third-night": 2,
+    "second-third-night": 2
+  },
+  "startupA": 87,
+  "startupB": 87,
+  "totalA": 95,
+  "totalB": 95,
+  "lateMatched": [
+    [
+      "first-third-day",
+      "e27bdc59/292bfb3"
+    ],
+    [
+      "first-third-day",
+      "9f27adcf/af648369"
+    ],
+    [
+      "first-third-day",
+      "6a1e27ab/4312fd83"
+    ],
+    [
+      "first-third-day",
+      "b13f5446/7cb0b010"
+    ],
+    [
+      "third-night",
+      "deed171d/55018812"
+    ],
+    [
+      "third-night",
+      "813b7b7c/8e29e78a"
+    ],
+    [
+      "second-third-night",
+      "9f27adcf/af648369"
+    ],
+    [
+      "second-third-night",
+      "b13f5446/7cb0b010"
+    ]
+  ],
+  "startupSignatureChanged": 3,
+  "phases": [
+    {
+      "name": "MOBA-warm",
+      "counts": [
+        102,
+        236525,
+        134
+      ],
+      "retention": {
+        "retained": 27,
+        "limit": 64,
+        "acquired": 27,
+        "evicted": 0
+      },
+      "medianSoftwareIntervalMs": [
+        218.20000000018626,
+        228.60000000009313
+      ]
+    },
+    {
+      "name": "first-third-day",
+      "counts": [
+        160,
+        1033356,
+        134
+      ],
+      "retention": {
+        "retained": 28,
+        "limit": 64,
+        "acquired": 28,
+        "evicted": 0
+      },
+      "medianSoftwareIntervalMs": [
+        351.40000000037253,
+        341.29999999981374
+      ]
+    },
+    {
+      "name": "third-night",
+      "counts": [
+        195,
+        1078578,
+        134
+      ],
+      "retention": {
+        "retained": 28,
+        "limit": 64,
+        "acquired": 28,
+        "evicted": 0
+      },
+      "medianSoftwareIntervalMs": [
+        360.10000000009313,
+        332.1999999997206
+      ]
+    },
+    {
+      "name": "return-MOBA",
+      "counts": [
+        123,
+        310553,
+        134
+      ],
+      "retention": {
+        "retained": 28,
+        "limit": 64,
+        "acquired": 28,
+        "evicted": 0
+      },
+      "medianSoftwareIntervalMs": [
+        245,
+        246.5
+      ]
+    },
+    {
+      "name": "second-third-night",
+      "counts": [
+        195,
+        1078578,
+        134
+      ],
+      "retention": {
+        "retained": 28,
+        "limit": 64,
+        "acquired": 28,
+        "evicted": 0
+      },
+      "medianSoftwareIntervalMs": [
+        368.70000000018626,
+        342
+      ]
+    }
+  ],
+  "bootMs": {
+    "A": 82707,
+    "B": 59467
+  },
+  "gpuTiming": false,
+  "errors": []
+}
