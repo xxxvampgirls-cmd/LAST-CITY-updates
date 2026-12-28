@@ -10,15 +10,24 @@ export function planShoals(w,v,b,profile='B'){
  for(let k=0;k<groups.length;k++){
   const [side,off]=groups[k],rng=random(83712+k*716),n=profile==='A'?3:4;
   for(let j=0;j<n;j++){
-   const t=t0+off+(j===0?0:(j%2?1:-1)*(9+j*7+6*rng())),d=side*(j===0?17:15+7*rng()),p=v.stream(t),x=p.x+d,z=p.y-d,radius=j===0?9.5:5.0+rng()*2.7;
-   // The 16-ring check bounds every reused source vertex inside the already
-   // impassable river. No alternative collision shape/actor support is added.
-   if(!w.river?.blocked(x,z)||Array.from({length:16},(_,i)=>i*TAU/16).some(a=>!w.river.blocked(x+radius*Math.cos(a),z+radius*Math.sin(a))))continue;
-   if((w.paths||[]).some(l=>pathDist({x,z},l)<64+radius)||(w.cross||[]).some(l=>pathDist({x,z},l)<36+radius))continue;
-   if((v.bridges||[]).some(c=>Math.hypot(x-c.x,z-c.y)<120+radius)||(w.rocks||[]).some(c=>Math.hypot(x-c.x,z-c.y)<(c.r||0)+radius))continue;
-   const y=Math.min(-.6,v.land(x,z)-.2);if(!Number.isFinite(y))continue;
-   const height=clamp(-y+(j===0?3.4:.75)+rng()*(j===0?3.8:1.9),2.0,15.5);
-   plan.push({x,y,z,radius,height,t,side,group:k,kind:['crag','limestone','basalt'][(k+j)%3],angle:rng()*TAU,squash:j===0?.66:.82+rng()*.12,clear:true,tint:.83+rng()*.17});
+   const targetT=t0+off+(j===0?0:(j%2?1:-1)*(9+j*7+6*rng())),radius=j===0?9.5:5.0+rng()*2.7;
+   let found=null;
+   for(const dt of [0,9,-11,23,-25,36,-39]){if(found)break;
+    for(const dd of [22,19,16,13,10,7]){const t=targetT+dt,d=side*dd,p=v.stream(t),x=p.x+d,z=p.y-d;
+     if(!w.river?.blocked(x,z)||Array.from({length:16},(_,i)=>i*TAU/16).some(a=>!w.river.blocked(x+radius*Math.cos(a),z+radius*Math.sin(a))))continue;
+     if((v.bridges||[]).some(c=>Math.hypot(x-c.x,z-c.y)<120+radius)||(w.rocks||[]).some(c=>Math.hypot(x-c.x,z-c.y)<(c.r||0)+radius))continue;
+     if(plan.some(q=>Math.hypot(q.x-x,q.z-z)<.60*(q.radius+radius)))continue;
+     const y=Math.min(-.6,v.land(x,z)-.2);if(!Number.isFinite(y))continue;
+     // A shoal may be within a route's broad visual margin but entirely below
+     // the water plane there. No false obstacle in a movement corridor.
+     const margin=(w.paths||[]).some(l=>pathDist({x,z},l)<64+radius)||(w.cross||[]).some(l=>pathDist({x,z},l)<36+radius);
+     const top=margin?-1.4:j===0?3.4+rng()*3.8:.75+rng()*1.9;
+     const height=clamp(top-y,.25,15.5);
+     if(margin&&y+height>-.8)continue;
+     found={x,y,z,radius,height,t,side,group:k,kind:['crag','limestone','basalt'][(k+j)%3],angle:rng()*TAU,squash:j===0?.66:.82+rng()*.12,clear:true,submerged:margin,tint:.83+rng()*.17};break;
+    }
+   }
+   if(found)plan.push(found);
   }
  }
  return plan;

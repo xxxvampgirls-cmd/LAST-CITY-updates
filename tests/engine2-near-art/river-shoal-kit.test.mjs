@@ -14,3 +14,6 @@ test('merge transformed source vertices, UVs and normals into one mesh, compact 
  const plan=planShoals(w,v,v.bridges[0]).slice(0,3),d=mergeShoals(plan,{crag:{data:src,lods:[[0,1,2]]},basalt:{data:src,lods:[[0,1,2]]},limestone:{data:src,lods:[[0,1,2]]}});
  assert.equal(d.indices.length,9);assert.equal(d.positions.length,27);assert.equal(d.uvs.length,18);assert.ok(d.indices.every(x=>x>=0&&x<9));assert.ok(d.normals.every(Number.isFinite));assert.ok(d.colors.every(Number.isFinite));
 });
+test('broad route margin has only submerged geometry',()=>{
+ const q=planShoals({...w,cross:[[{x:1100,y:1100},{x:1900,y:1900}]]},v,v.bridges[0]);assert.ok(q.length>8);assert.ok(q.some(x=>x.submerged));assert.ok(q.filter(x=>x.submerged).every(x=>x.y+x.height<=-.8));
+});
