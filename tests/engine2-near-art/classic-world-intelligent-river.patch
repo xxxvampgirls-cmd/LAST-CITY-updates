@@ -1,0 +1,23 @@
+--- classic-world-intelligent-art.mjs	2026-12-28 18:36:22.856648153 +0200
++++ classic-world-intelligent-river.mjs	2026-12-28 19:06:11.717290569 +0200
+@@ -1,3 +1,4 @@
++import {riverPigmentPixels,paintRiverbed} from './river-surface-art.mjs?v=1';
+ import {DRONE_CANOPY_ASSETS,chooseDroneFocus,chooseDroneCanopy} from './classic-drone-canopy.mjs?v=1';
+ import {energyQuarryOn,energyQuarryAnchors} from './classic-energy-quarry.mjs?v=1';
+ import {livingCampEntrance} from './classic-living-camps.mjs?v=sakura-world1';
+@@ -548,6 +549,7 @@
+         const originalLayout=layoutWorld(w,v,library,params),decor=composition?composition.coherentDecor(w,v,patches):edge.planEdgeDecor(w,v,patches),layout=originalLayout.concat(decor),res=natureGroundRes(v);
+         const worldProfile=params.get('worldArt'),worldArt=composition&&['A','B','C'].includes(worldProfile)?await import('./world-composition-system.mjs?v=1'):null;
+         if(worldArt)natureArt.paintComposition=g=>worldArt.paintWorldComposition(g,w,v,originalLayout,patches,worldProfile);
++        const riverProfile=params.get('riverArt');if(worldArt&&['A','B','C'].includes(riverProfile))natureArt.paintChannel=(g,v)=>paintRiverbed(g,v,riverProfile);
+         const canvas=paintGroundCanvas(w,v,layout,res,natureArt),img=new Image();
+         img.src=new URL('./terrain-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await img.decode();
+         const meanLuma=[0.40882, 0.33733, 0.52188, 0.54992, 0.36856, 0.65224];
+@@ -738,6 +740,7 @@
+     const tones=natureActive&&recessed?[[0,'#b2ad90'],[.075,'#9ca78a'],[.15,'#82a99a'],[.24,'#528980'],[.36,'#3b6969'],[.48,'#27505a'],[.52,'#294f58'],[.64,'#3b6767'],[.76,'#568b80'],[.86,'#83a89a'],[.94,'#9fad92'],[1,'#b5b69a']]:recessed?[[0,'#b3bda0'],[.075,'#91b59c'],[.15,'#6baba1'],[.25,'#377f89'],[.36,'#205868'],[.48,'#154054'],[.52,'#133d52'],[.64,'#225e71'],[.76,'#397f87'],[.86,'#79aaa1'],[.94,'#97ba9e'],[1,'#bac9a8']]:[[0,'#91c5a1'],[.2,'#469397'],[.51,'#227087'],[.76,'#3b979a'],[1,'#b6c995']];
+     for(const [k,c] of tones)gradient.addColorStop(k,c);
+     g.fillStyle=gradient;g.fillRect(0,0,256,512);
++    const riverProfile=new URLSearchParams(location.search).get('riverArt');if(natureActive&&recessed&&['A','B','C'].includes(riverProfile))g.putImageData(new ImageData(riverPigmentPixels(256,512,riverProfile),256,512),0,0);
+     // Broken reflections of the bright sky and shaded banks, elongated with the current.
+     for(let i=0;i<(recessed?240:370);i++){
+       const x=rand()*256,y=rand()*512;

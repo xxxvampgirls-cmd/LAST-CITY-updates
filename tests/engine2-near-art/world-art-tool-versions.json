@@ -90,6 +90,29 @@
       "status": "lab diagnostics verified on actual Sakura B",
       "changes": "Exact rendered-radius clearance distinguished from authored reserve; local same-family monotony and even-spacing candidates, spatial de-duplication, interior low-cover priority. Old schema input accepted with unknown actual-clearance marked.",
       "next": "Use 6 interior priority cells for matched real visual review; keep intentional forest/rock groups, no automatic asset update."
+    },
+    {
+      "id": "lc-river-pigment-bed",
+      "version": "1.0.0-lab",
+      "contract": 1,
+      "baseline": "2db6f9c9eb06b18db7011e4a0eec0460dd613242 world B river",
+      "source": "river-surface-art.mjs",
+      "sha256": "6e6b6360837249e0f62e8924a328038365fbde1add38ac2f928b82c5f84932e3",
+      "tests": [
+        "river-surface-art.test.mjs",
+        "test-native-river-root.cjs",
+        "test-native-river-art-abc.cjs"
+      ],
+      "evidence": [
+        "river-root-report.json"
+      ],
+      "profiles": {
+        "A": "brightened center; original bed",
+        "B": "multiscale pigment + earthy bed",
+        "C": "stronger ripple + brighter bed"
+      },
+      "status": "isolated lab A/B/C pending",
+      "invariant": "no geometry, normals, UV, collision, surface width, dynamic texture resource or pass changes"
     }
   ]
 }
