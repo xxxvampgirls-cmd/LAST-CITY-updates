@@ -217,6 +217,29 @@
         "smart-river-luma-comparison.json"
       ],
       "limitations": "GPU timing unavailable; software WebGL2 only; mobile Medium night/overhead counter samples unmatched due to transition, not valid head-to-head. No physical FPS claim."
+    },
+    {
+      "id": "lc-precinct-composition",
+      "version": "1.0.0-lab",
+      "contract": 1,
+      "source": "precinct-composition.mjs",
+      "sha256": "c11f7631aee1edd96ef9f4e77a954a5401132d63e772cc6850de8d3f248f47f8",
+      "tests": [
+        "precinct-composition.test.mjs",
+        "scarab-ruin-normals.test.mjs",
+        "test-native-precinct-abc.cjs",
+        "test-native-precinct-C.cjs"
+      ],
+      "sourceCommit": "c57066340d198d14b044c18ad96dc530dd6ee202",
+      "status": "C selected for lab only; true side normal defect corrected, A/B ground gains minor, same render counts; physical device untested",
+      "evidence": [
+        "precinct-off-report.json",
+        "precinct-A-report.json",
+        "precinct-B-report.json",
+        "precinct-C-report.json",
+        "precinct-comparison-C-report.json"
+      ],
+      "invariant": "same camps/rocks/bridges/nav/cover and exact geometry; only baked pigments and two scarab monument color/normal buffers; no added passes"
     }
   ]
 }
