@@ -8,6 +8,9 @@ export function groundAtlasUV(tile,x,z,period){const u=.045+.91*(1-Math.abs(mod(
 export function groundFade(pixelWorld){return 1-smooth(.63,1.85,pixelWorld)}
 export function groundGain(detail,fade,profile){return clamp(1+(detail-.5)*(profile==='C'?1.35:.88)*fade,.58,1.42)}
 export function smartGroundCode(profile){
+ // Babylon calls getCustomCode while registering the subclass during super(),
+ // before its profile fields are assigned. Keep injection points invariant.
+ if(profile==='switch'){const b=smartGroundCode('B'),c=smartGroundCode('C');return {CUSTOM_FRAGMENT_DEFINITIONS:b.CUSTOM_FRAGMENT_DEFINITIONS,CUSTOM_FRAGMENT_UPDATE_DIFFUSE:'#ifdef LC_SMART_GROUND_RICH\n'+c.CUSTOM_FRAGMENT_UPDATE_DIFFUSE+'\n#else\n'+b.CUSTOM_FRAGMENT_UPDATE_DIFFUSE+'\n#endif'};}
  if(!['B','C'].includes(profile))throw Error('smart ground profile');
  const common=`
 #if defined(LC_SMART_GROUND)
@@ -65,7 +68,7 @@ export function installSmartGround(B,material,texture,profile){
    hasTexture(t){return t===texture}
    prepareDefines(defines){defines.LC_SMART_GROUND=true;defines.LC_SMART_GROUND_RICH=this.mode==='C'}
    bindForSubMesh(ubo){ubo.setTexture('lcTerrainDetailSampler',texture)}
-   getCustomCode(type){return type==='fragment'?smartGroundCode(this.mode):null}
+   getCustomCode(type){return type==='fragment'?smartGroundCode('switch'):null}
    select(mode){if(!['B','C'].includes(mode))throw Error('profile');if(mode!==this.mode){this.mode=mode;this.markAllDefinesAsDirty()}}
  }
  return {active:true,plugin:new SmartGroundPlugin(material),profile,texture:texture.name};

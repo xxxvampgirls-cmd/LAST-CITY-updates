@@ -17,3 +17,10 @@ test('projected detail fades smoothly to neutral and gain bounded',()=>{
 test('native code has one sampler, no render target or alpha changes, optional normal detail',()=>{
  const b=smartGroundCode('B'),c=smartGroundCode('C');assert.ok(b.CUSTOM_FRAGMENT_DEFINITIONS.includes('sampler2D lcTerrainDetailSampler'));assert.ok(c.CUSTOM_FRAGMENT_UPDATE_DIFFUSE.includes('normalW=normalize'));assert.ok(!b.CUSTOM_FRAGMENT_UPDATE_DIFFUSE.includes('normalW=normalize'));assert.ok(!('CUSTOM_FRAGMENT_UPDATE_ALPHA' in c));
 });
+import {installSmartGround} from './smart-ground-detail.mjs';
+test('Babylon registers custom code during superclass constructor, before profile assignment',()=>{
+ class Base{constructor(){this.registered=this.getCustomCode('fragment')} _enable(){} }
+ const B={MaterialPluginBase:Base,ShaderLanguage:{GLSL:0}};
+ const material={getScene:()=>({getEngine:()=>({isWebGPU:false})})};const texture={name:'test'};
+ const p=installSmartGround(B,material,texture,'C');assert.ok(p.active);assert.ok(p.plugin.registered.CUSTOM_FRAGMENT_UPDATE_DIFFUSE.includes('LC_SMART_GROUND_RICH'));
+});
