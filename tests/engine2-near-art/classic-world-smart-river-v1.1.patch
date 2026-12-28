@@ -1,0 +1,8 @@
+--- classic-world-smart-river-audit.mjs	2026-12-28 19:24:43.876075303 +0200
++++ classic-world-smart-river-audit-v1.1.mjs	2026-12-28 19:28:55.197801879 +0200
+@@ -1,4 +1,4 @@
+-import {installSmartRiverShader,smartShorePoint} from './smart-river-shader.mjs?v=1';
++import {installSmartRiverShader,smartShorePoint} from './smart-river-shader-v1.1.mjs?v=1';
+ import {shoreMotifVariation} from './shore-motif-variation.mjs?v=1';
+ import {riverPigmentPixels,paintRiverbed} from './river-surface-art.mjs?v=1';
+ import {DRONE_CANOPY_ASSETS,chooseDroneFocus,chooseDroneCanopy} from './classic-drone-canopy.mjs?v=1';
