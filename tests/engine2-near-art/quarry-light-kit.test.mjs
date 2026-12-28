@@ -14,3 +14,7 @@ test('append visible lamp glow matrices without mutating original geometry or or
 test('pool entries are only synthetic visual lamp centers, not layout mutations',()=>{
  const a=[{x:1,z:2,kind:'lamp'},{x:2,z:3,kind:'ore'}],p=quarryPoolEntries(a);assert.deepEqual(p,[{asset:'lantern',x:1,y:2}]);assert.equal(a.length,2);
 });
+test('elevated quarry lamps request a bounded broad local pool only for their synthetic entries',()=>{
+ const p=quarryPoolEntries([{kind:'lamp',x:3,z:4,poolRadius:60.8},{kind:'lamp',x:5,z:6,poolRadius:100}]);
+ assert.equal(p[0].lightRadius,60.8);assert.equal(p[1].lightRadius,64);
+});

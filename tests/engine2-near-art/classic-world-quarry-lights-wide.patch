@@ -1,0 +1,11 @@
+--- classic-world-quarry-lights.mjs	2026-12-28 23:38:42.615214920 +0200
++++ classic-world-quarry-lights-wide.mjs	2026-12-28 23:41:30.711033571 +0200
+@@ -607,7 +607,7 @@
+             }
+             natureArt.quarryApron=paintQuarryApron(canvas,w,v,near,atlasImg);if(params.get('quarryKit')==='C'){
+               natureArt.quarryTerrace=paintQuarryTerrace(canvas,w,v,pairs,atlasImg);
+-              if(params.get('quarryLights')==='1'&&focalProfile==='B')natureArt.quarryLightPlans=pairs.flatMap(({actor,anchor})=>quarryLandmarkPlan(actor,anchor,(x,y)=>v.height(x,y))).filter(p=>p.kind==='lamp');
++              if(params.get('quarryLights')==='1'&&focalProfile==='B')natureArt.quarryLightPlans=pairs.flatMap(({actor,anchor})=>quarryLandmarkPlan(actor,anchor,(x,y)=>v.height(x,y)).map(p=>({...p,poolRadius:anchor.r*1.9}))).filter(p=>p.kind==='lamp');
+             }
+           }
+         }

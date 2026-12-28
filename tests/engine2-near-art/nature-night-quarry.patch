@@ -1,0 +1,11 @@
+--- nature-night.mjs	2026-12-28 17:17:42.380766172 +0200
++++ nature-night-quarry.mjs	2026-12-28 23:41:30.711504167 +0200
+@@ -49,7 +49,7 @@
+  for(const a of layout){
+   if(a.asset!=='lantern'||a.x<15||a.y<15||a.x>valley.S-15||a.y>valley.S-15)continue;
+   if(centers.some(p=>Math.hypot(p.x-a.x,p.y-a.y)<12))continue;centers.push(a);
+-  const rings=[0,11,24,39],alpha=[.29,.24,.085,0],base=P.length/3;
++  const scale=a.lightRadius?clamp(a.lightRadius/39,1,1.65):1,rings=[0,11*scale,24*scale,39*scale],alpha=[.29,.24,.085,0],base=P.length/3;
+   for(let r=0;r<rings.length;r++)for(let j=0;j<sides;j++){
+    const ang=j*2*Math.PI/sides,rad=Math.max(.3,rings[r]),x=a.x+rad*Math.cos(ang),z=a.y+rad*Math.sin(ang);
+    P.push(x,valley.land(x,z)+.62,z);C.push(1,.63+.11*r/3,.23+.08*r/3,alpha[r]);N.push(0,1,0);

@@ -15,4 +15,4 @@ export function appendVisibleLampMatrices(out,shown,extra,view){
  }
  return n;
 }
-export function quarryPoolEntries(plans){return plans.filter(p=>p.kind==='lamp').map(p=>({asset:'lantern',x:p.x,y:p.z}))}
+export function quarryPoolEntries(plans){return plans.filter(p=>p.kind==='lamp').map(p=>({asset:'lantern',x:p.x,y:p.z,...(p.poolRadius?{lightRadius:Math.max(39,Math.min(64,p.poolRadius))}:{})}))}
