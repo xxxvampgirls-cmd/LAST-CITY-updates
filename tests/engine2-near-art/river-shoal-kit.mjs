@@ -10,14 +10,14 @@ export function planShoals(w,v,b,profile='B'){
  for(let k=0;k<groups.length;k++){
   const [side,off]=groups[k],rng=random(83712+k*716),n=profile==='A'?3:4;
   for(let j=0;j<n;j++){
-   const t=t0+off+(j===0?0:(j%2?1:-1)*(9+j*7+6*rng())),d=side*(j===0?26:20+9*rng()),p=v.stream(t),x=p.x+d,z=p.y-d,radius=j===0?11.7:6.4+rng()*3.2;
+   const t=t0+off+(j===0?0:(j%2?1:-1)*(9+j*7+6*rng())),d=side*(j===0?17:15+7*rng()),p=v.stream(t),x=p.x+d,z=p.y-d,radius=j===0?9.5:5.0+rng()*2.7;
    // The 16-ring check bounds every reused source vertex inside the already
    // impassable river. No alternative collision shape/actor support is added.
    if(!w.river?.blocked(x,z)||Array.from({length:16},(_,i)=>i*TAU/16).some(a=>!w.river.blocked(x+radius*Math.cos(a),z+radius*Math.sin(a))))continue;
    if((w.paths||[]).some(l=>pathDist({x,z},l)<64+radius)||(w.cross||[]).some(l=>pathDist({x,z},l)<36+radius))continue;
    if((v.bridges||[]).some(c=>Math.hypot(x-c.x,z-c.y)<120+radius)||(w.rocks||[]).some(c=>Math.hypot(x-c.x,z-c.y)<(c.r||0)+radius))continue;
    const y=Math.min(-.6,v.land(x,z)-.2);if(!Number.isFinite(y))continue;
-   const height=clamp(-y+(j===0?3.1:1.0)+rng()*(j===0?4.7:1.4),2.0,14.5);
+   const height=clamp(-y+(j===0?3.4:.75)+rng()*(j===0?3.8:1.9),2.0,15.5);
    plan.push({x,y,z,radius,height,t,side,group:k,kind:['crag','limestone','basalt'][(k+j)%3],angle:rng()*TAU,squash:j===0?.66:.82+rng()*.12,clear:true,tint:.83+rng()*.17});
   }
  }
