@@ -1,0 +1,15 @@
+{
+  "stats": {
+    "engine": "9.39.0",
+    "api": 2,
+    "triangles": 7512,
+    "vertices": 15846,
+    "texture": {
+      "width": 1024,
+      "height": 1024
+    },
+    "alphaTest": true,
+    "gpuTimer": false
+  },
+  "errors": []
+}
