@@ -285,6 +285,24 @@
       "sha256": "aaacba6e4ffc933a79999dd33583af4d78d79d8a64b2e656407cad5ce7143f1b",
       "status": "Rejected dark texture, attempted gamma compensation; change method next.",
       "upgrade": "Prior source and reports preserved; no production edits."
+    },
+    {
+      "id": "lc-natural-riverbank",
+      "version": "1.0.0-lab",
+      "contract": 1,
+      "source": "riverbank-natural.mjs",
+      "sha256": "84d21575f450aa2e911f11b8bfb313b2515b33dd1ec5fcdd43583eb2a21c06cd",
+      "status": "Rejected: retained transform caused displaced stones; fallback reverted previous safe movements.",
+      "upgrade": "Preserve old source, original shore positions, matching geometry and shader B; source-specific tests."
+    },
+    {
+      "id": "lc-natural-riverbank",
+      "version": "1.1.0-lab",
+      "contract": 1,
+      "source": "riverbank-natural-v1.1.mjs",
+      "sha256": "f05854f073bd4f07e18584c1a8039bc719e60444db173ca2ba9513f9a63df9ca",
+      "status": "Native verified; B provisional stationary substrate and 7 safe group moves, full 5x5, no release.",
+      "upgrade": "Preserve old source, original shore positions, matching geometry and shader B; source-specific tests."
     }
   ]
 }

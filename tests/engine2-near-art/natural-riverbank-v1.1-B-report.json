@@ -1,0 +1,1035 @@
+{
+  "profile": "B",
+  "enabled": {
+    "wallMs": 54414,
+    "info": {
+      "status": {
+        "enabled": true,
+        "prepareMs": 2520.7999999998137,
+        "assets": 14,
+        "worker": {
+          "applied": true,
+          "preparedMs": 11.699999999953434,
+          "workerMs": 435,
+          "applyMs": 1.6000000000931323,
+          "totalMs": 457.60000000009313
+        },
+        "horizon": {
+          "applied": true,
+          "size": [
+            1024,
+            512
+          ],
+          "seamMax": 0,
+          "extraTexture": 0,
+          "extraDraws": 0
+        },
+        "worldArt": {
+          "profile": "B",
+          "counts": {
+            "rock": 48,
+            "forest": 511,
+            "meadow": 358,
+            "river": 138,
+            "mountain": 78,
+            "camp": 14,
+            "architecture": 88,
+            "road": 1144
+          },
+          "width": 384,
+          "temporaryBytes": 5308416,
+          "ms": 106.89999999990687
+        },
+        "precinct": {
+          "profile": "B",
+          "anchors": [
+            {
+              "x": 750,
+              "y": 1730,
+              "r": 104,
+              "inner": 36,
+              "k": "scarab"
+            },
+            {
+              "x": 557.8224650977588,
+              "y": 1827.4645879417076,
+              "r": 96,
+              "inner": 12,
+              "k": "monument"
+            },
+            {
+              "x": 2250,
+              "y": 1270,
+              "r": 104,
+              "inner": 36,
+              "k": "scarab"
+            },
+            {
+              "x": 2442.177534902241,
+              "y": 1172.5354120582924,
+              "r": 96,
+              "inner": 12,
+              "k": "monument"
+            },
+            {
+              "x": 1490,
+              "y": 770,
+              "r": 91,
+              "inner": 32,
+              "k": "energygolem"
+            },
+            {
+              "x": 1510,
+              "y": 2230,
+              "r": 91,
+              "inner": 32,
+              "k": "energygolem"
+            },
+            {
+              "x": 1200,
+              "y": 540,
+              "r": 91,
+              "inner": 32,
+              "k": "cyberwolf"
+            },
+            {
+              "x": 1800,
+              "y": 2460,
+              "r": 91,
+              "inner": 32,
+              "k": "cyberwolf"
+            },
+            {
+              "x": 600,
+              "y": 1260,
+              "r": 91,
+              "inner": 32,
+              "k": "cyberwolf"
+            },
+            {
+              "x": 2400,
+              "y": 1740,
+              "r": 91,
+              "inner": 32,
+              "k": "cyberwolf"
+            },
+            {
+              "x": 1115,
+              "y": 1515,
+              "r": 104,
+              "inner": 36,
+              "k": "scarab"
+            },
+            {
+              "x": 1885,
+              "y": 1485,
+              "r": 104,
+              "inner": 36,
+              "k": "scarab"
+            }
+          ],
+          "painted": 22126,
+          "temporaryBytes": 2949120,
+          "ms": 47.4000000001397
+        },
+        "naturalRiverbank": {
+          "patches": 76,
+          "stones": 1473,
+          "ms": 17.5,
+          "source": "existing stone atlas, baked stationary substrate",
+          "extraRuntimeTextures": 0
+        },
+        "meadowPatches": 240,
+        "shorePoints": 377,
+        "meadowDecorations": 578,
+        "meadowFlowers": 30
+      },
+      "pools": {
+        "count": 72,
+        "triangles": 6912,
+        "enabled": false,
+        "alpha": 0
+      },
+      "embeddedExteriorPeaks": 24,
+      "active": true,
+      "batches": [
+        {
+          "key": "maple",
+          "items": 71,
+          "visible": 1,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1354,
+          "alphaTest": true
+        },
+        {
+          "key": "maple-rich",
+          "items": 54,
+          "visible": 2,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1410,
+          "alphaTest": true
+        },
+        {
+          "key": "pine",
+          "items": 161,
+          "visible": 5,
+          "ghost": false,
+          "level": 0,
+          "triangles": 990,
+          "alphaTest": true
+        },
+        {
+          "key": "sakura-rich",
+          "items": 48,
+          "visible": 11,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1496,
+          "alphaTest": true
+        },
+        {
+          "key": "sakura",
+          "items": 64,
+          "visible": 14,
+          "ghost": false,
+          "level": 1,
+          "triangles": 1272,
+          "alphaTest": true
+        },
+        {
+          "key": "limestone",
+          "items": 118,
+          "visible": 22,
+          "ghost": false,
+          "level": 3,
+          "triangles": 104,
+          "alphaTest": false
+        },
+        {
+          "key": "flower",
+          "items": 196,
+          "visible": 11,
+          "ghost": false,
+          "level": 2,
+          "triangles": 14,
+          "alphaTest": true
+        },
+        {
+          "key": "basalt",
+          "items": 142,
+          "visible": 0,
+          "ghost": false,
+          "level": 3,
+          "triangles": 104,
+          "alphaTest": false
+        },
+        {
+          "key": "bamboo",
+          "items": 120,
+          "visible": 8,
+          "ghost": false,
+          "level": 0,
+          "triangles": 1920,
+          "alphaTest": true
+        },
+        {
+          "key": "grass",
+          "items": 896,
+          "visible": 49,
+          "ghost": false,
+          "level": 1,
+          "triangles": 12,
+          "alphaTest": true
+        },
+        {
+          "key": "sakura-landmark",
+          "items": 1,
+          "visible": 1,
+          "ghost": false,
+          "level": 2,
+          "triangles": 1986,
+          "alphaTest": true
+        },
+        {
+          "key": "cedar",
+          "items": 60,
+          "visible": 9,
+          "ghost": false,
+          "level": 1,
+          "triangles": 46,
+          "alphaTest": true
+        },
+        {
+          "key": "vermilion",
+          "items": 68,
+          "visible": 0,
+          "ghost": false,
+          "level": 2,
+          "triangles": 30,
+          "alphaTest": true
+        },
+        {
+          "key": "bush",
+          "items": 12,
+          "visible": 0,
+          "ghost": false,
+          "level": 2,
+          "triangles": 30,
+          "alphaTest": true
+        },
+        {
+          "key": "crag",
+          "items": 20,
+          "visible": 0,
+          "ghost": false,
+          "level": 3,
+          "triangles": 104,
+          "alphaTest": false
+        },
+        {
+          "key": "peak",
+          "items": 2,
+          "visible": 0,
+          "ghost": false,
+          "level": 0,
+          "triangles": 416,
+          "alphaTest": false
+        }
+      ],
+      "total": 2235
+    }
+  },
+  "geometry": {
+    "meshes": [
+      {
+        "name": "river of lanterns",
+        "vertices": 3971,
+        "indices": 21600,
+        "p": 2794792503,
+        "n": 1684968223,
+        "i": 2527167301,
+        "uv": 692832815,
+        "physical": null
+      },
+      {
+        "name": "vermilion stone crossing",
+        "vertices": 2728,
+        "indices": 4092,
+        "p": 2831042257,
+        "n": 1999411741,
+        "i": 2347637685,
+        "uv": 2166136261,
+        "physical": {
+          "topUp": 290,
+          "topDown": 0,
+          "sideOut": 392,
+          "sideIn": 0,
+          "sideUnknown": 0
+        }
+      },
+      {
+        "name": "vermilion stone crossing",
+        "vertices": 2728,
+        "indices": 4092,
+        "p": 3896323015,
+        "n": 3524814179,
+        "i": 2347637685,
+        "uv": 2166136261,
+        "physical": {
+          "topUp": 290,
+          "topDown": 0,
+          "sideOut": 392,
+          "sideIn": 0,
+          "sideUnknown": 0
+        }
+      },
+      {
+        "name": "vermilion stone crossing",
+        "vertices": 2728,
+        "indices": 4092,
+        "p": 4238681070,
+        "n": 1765609571,
+        "i": 2347637685,
+        "uv": 2166136261,
+        "physical": {
+          "topUp": 290,
+          "topDown": 0,
+          "sideOut": 392,
+          "sideIn": 0,
+          "sideUnknown": 0
+        }
+      },
+      {
+        "name": "camp floor scarab 0",
+        "vertices": 832,
+        "indices": 1248,
+        "p": 2513280937,
+        "n": 3957401797,
+        "i": 956324421,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp trim scarab 0",
+        "vertices": 1272,
+        "indices": 1920,
+        "p": 2471129087,
+        "n": 2819747321,
+        "i": 2941687269,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp floor scarab 1",
+        "vertices": 832,
+        "indices": 1248,
+        "p": 3717029643,
+        "n": 3957401797,
+        "i": 956324421,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp trim scarab 1",
+        "vertices": 1272,
+        "indices": 1920,
+        "p": 1141772469,
+        "n": 3430240793,
+        "i": 2941687269,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp floor plasmabeast 2",
+        "vertices": 540,
+        "indices": 756,
+        "p": 639584549,
+        "n": 82538581,
+        "i": 3962457813,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp trim plasmabeast 2",
+        "vertices": 668,
+        "indices": 966,
+        "p": 4220796555,
+        "n": 317981469,
+        "i": 2988556125,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp floor plasmabeast 3",
+        "vertices": 540,
+        "indices": 756,
+        "p": 3959741125,
+        "n": 82538581,
+        "i": 3962457813,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp trim plasmabeast 3",
+        "vertices": 668,
+        "indices": 966,
+        "p": 3174092359,
+        "n": 851546595,
+        "i": 2988556125,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp floor energygolem 4",
+        "vertices": 62,
+        "indices": 126,
+        "p": 2503614137,
+        "n": 2884922029,
+        "i": 2609365597,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp trim energygolem 4",
+        "vertices": 306,
+        "indices": 468,
+        "p": 804314443,
+        "n": 3561216765,
+        "i": 1924836277,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp floor energygolem 5",
+        "vertices": 62,
+        "indices": 126,
+        "p": 3658654111,
+        "n": 2884922029,
+        "i": 2609365597,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp trim energygolem 5",
+        "vertices": 306,
+        "indices": 468,
+        "p": 328288365,
+        "n": 3059492573,
+        "i": 1924836277,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp floor cyberwolf 6",
+        "vertices": 748,
+        "indices": 1086,
+        "p": 1895007516,
+        "n": 435771925,
+        "i": 2304193149,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp trim cyberwolf 6",
+        "vertices": 1838,
+        "indices": 2778,
+        "p": 3932479654,
+        "n": 336096257,
+        "i": 68680973,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp floor cyberwolf 7",
+        "vertices": 748,
+        "indices": 1086,
+        "p": 3584272708,
+        "n": 435771925,
+        "i": 2304193149,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp trim cyberwolf 7",
+        "vertices": 1838,
+        "indices": 2778,
+        "p": 3065614460,
+        "n": 357483897,
+        "i": 68680973,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp floor drone 8",
+        "vertices": 368,
+        "indices": 528,
+        "p": 2204567595,
+        "n": 3107581701,
+        "i": 2937995909,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp trim drone 8",
+        "vertices": 248,
+        "indices": 372,
+        "p": 833687453,
+        "n": 2558189589,
+        "i": 180384533,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp floor drone 9",
+        "vertices": 368,
+        "indices": 528,
+        "p": 1060916907,
+        "n": 1414192069,
+        "i": 2937995909,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp trim drone 9",
+        "vertices": 248,
+        "indices": 372,
+        "p": 106506759,
+        "n": 3270920213,
+        "i": 180384533,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp floor orebeetle 10",
+        "vertices": 92,
+        "indices": 132,
+        "p": 4082568805,
+        "n": 1495263829,
+        "i": 2412279957,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp trim orebeetle 10",
+        "vertices": 196,
+        "indices": 294,
+        "p": 1304641101,
+        "n": 1859626293,
+        "i": 3567971933,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp floor orebeetle 11",
+        "vertices": 92,
+        "indices": 132,
+        "p": 1882645933,
+        "n": 202253013,
+        "i": 2412279957,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp trim orebeetle 11",
+        "vertices": 196,
+        "indices": 294,
+        "p": 1789231601,
+        "n": 1774406325,
+        "i": 3567971933,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp floor lord 12",
+        "vertices": 888,
+        "indices": 1284,
+        "p": 1477204210,
+        "n": 2933869237,
+        "i": 3884032213,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp trim lord 12",
+        "vertices": 4036,
+        "indices": 6204,
+        "p": 3473024363,
+        "n": 1495611269,
+        "i": 2602672885,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp floor guardian 13",
+        "vertices": 184,
+        "indices": 264,
+        "p": 4294262757,
+        "n": 4220796325,
+        "i": 2800857509,
+        "uv": 2166136261,
+        "physical": null
+      },
+      {
+        "name": "camp trim guardian 13",
+        "vertices": 380,
+        "indices": 570,
+        "p": 3920586114,
+        "n": 471895765,
+        "i": 2255434989,
+        "uv": 2166136261,
+        "physical": null
+      }
+    ],
+    "shader": {
+      "active": true,
+      "mode": "B",
+      "ready": true,
+      "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_8\n#define LC_SMART_RIVER\n#define LC_SMART_RIVER_RICH\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_ORTHOGRAPHIC\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+      "sourceContains": true,
+      "noNewSampler": true,
+      "vertices": 3971,
+      "indices": 21600,
+      "material": "StandardMaterial"
+    }
+  },
+  "frames": [
+    {
+      "label": "bridge-day",
+      "time": 150,
+      "mode": 1,
+      "counts": [
+        144,
+        132090,
+        134
+      ],
+      "countsTail": [
+        [
+          144,
+          132090,
+          134
+        ],
+        [
+          144,
+          132090,
+          134
+        ],
+        [
+          144,
+          132090,
+          134
+        ],
+        [
+          144,
+          132090,
+          134
+        ],
+        [
+          144,
+          132090,
+          134
+        ]
+      ],
+      "cpuRenderMs": 6.2999999998137355,
+      "intervalMs": 123.60000000009313,
+      "gpuTimerSupported": false,
+      "heap": 533569258,
+      "rigs": 10,
+      "eye": [
+        -70.86353267057325,
+        3386.13811429112,
+        5539.363369724331
+      ],
+      "target": [
+        1499.999937764569,
+        0.00018175213426729897,
+        1499.9999258728608
+      ],
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.74,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.82,
+          "direction": [
+            0.45,
+            -0.9,
+            0.35
+          ]
+        }
+      ]
+    },
+    {
+      "label": "shore-day",
+      "time": 150,
+      "mode": 1,
+      "counts": [
+        87,
+        178358,
+        134
+      ],
+      "countsTail": [
+        [
+          87,
+          178358,
+          134
+        ],
+        [
+          87,
+          178358,
+          134
+        ],
+        [
+          87,
+          178358,
+          134
+        ],
+        [
+          87,
+          178358,
+          134
+        ],
+        [
+          87,
+          178358,
+          134
+        ]
+      ],
+      "cpuRenderMs": 4.800000000046566,
+      "intervalMs": 129.80000000004657,
+      "gpuTimerSupported": false,
+      "heap": 529378030,
+      "rigs": 10,
+      "eye": [
+        244.13646732942675,
+        3386.13811429112,
+        5754.363369724331
+      ],
+      "target": [
+        1814.9999377645693,
+        0.00018175213381255162,
+        1714.9999258728603
+      ],
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.74,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.82,
+          "direction": [
+            0.45,
+            -0.9,
+            0.35
+          ]
+        }
+      ]
+    },
+    {
+      "label": "bridge-night",
+      "time": 390,
+      "mode": 1,
+      "counts": [
+        184,
+        145175,
+        134
+      ],
+      "countsTail": [
+        [
+          184,
+          145175,
+          134
+        ],
+        [
+          184,
+          145175,
+          134
+        ],
+        [
+          184,
+          145175,
+          134
+        ],
+        [
+          184,
+          145175,
+          134
+        ],
+        [
+          184,
+          145175,
+          134
+        ]
+      ],
+      "cpuRenderMs": 6.899999999906868,
+      "intervalMs": 132.60000000009313,
+      "gpuTimerSupported": false,
+      "heap": 533218766,
+      "rigs": 10,
+      "eye": [
+        -70.86353267057325,
+        3386.13811429112,
+        5539.363369724331
+      ],
+      "target": [
+        1499.9999377645693,
+        0.00018175213381255162,
+        1499.9999258728603
+      ],
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.54,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.66,
+          "direction": [
+            0.9114693286561006,
+            -0.24192189559966776,
+            -0.332712277123434
+          ]
+        }
+      ]
+    },
+    {
+      "label": "shore-third-day",
+      "time": 150,
+      "mode": 0,
+      "counts": [
+        177,
+        682132,
+        136
+      ],
+      "countsTail": [
+        [
+          177,
+          682132,
+          136
+        ],
+        [
+          177,
+          682132,
+          136
+        ],
+        [
+          177,
+          682132,
+          136
+        ],
+        [
+          177,
+          682132,
+          136
+        ],
+        [
+          177,
+          682132,
+          136
+        ]
+      ],
+      "cpuRenderMs": 8,
+      "intervalMs": 233.5999999998603,
+      "gpuTimerSupported": false,
+      "heap": 540126214,
+      "rigs": 10,
+      "eye": [
+        2014.1455184626066,
+        84.39708808898925,
+        1476.0534079826584
+      ],
+      "target": [
+        1893.9676644105334,
+        59.7570882610315,
+        1659.802908215722
+      ],
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.74,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.82,
+          "direction": [
+            0.45,
+            -0.9,
+            0.35
+          ]
+        }
+      ]
+    },
+    {
+      "label": "shore-third-night",
+      "time": 390,
+      "mode": 0,
+      "counts": [
+        209,
+        714478,
+        136
+      ],
+      "countsTail": [
+        [
+          209,
+          714478,
+          136
+        ],
+        [
+          209,
+          714478,
+          136
+        ],
+        [
+          209,
+          714478,
+          136
+        ],
+        [
+          209,
+          714478,
+          136
+        ],
+        [
+          209,
+          714478,
+          136
+        ]
+      ],
+      "cpuRenderMs": 8.399999999906868,
+      "intervalMs": 230,
+      "gpuTimerSupported": false,
+      "heap": 547589641,
+      "rigs": 10,
+      "eye": [
+        2014.1455184626066,
+        84.39708808898925,
+        1476.0534079826584
+      ],
+      "target": [
+        1893.9676644105334,
+        59.7570882610315,
+        1659.802908215722
+      ],
+      "lighting": [
+        {
+          "name": "sky",
+          "intensity": 0.54,
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sun",
+          "intensity": 0.66,
+          "direction": [
+            0.9114693286561006,
+            -0.24192189559966776,
+            -0.332712277123434
+          ]
+        }
+      ]
+    }
+  ],
+  "full": {
+    "time": 836.399999999568,
+    "over": true,
+    "settled": true,
+    "score": [
+      26,
+      28
+    ],
+    "bases": [
+      0,
+      637.4000000000005
+    ],
+    "rigs": 10,
+    "passable": 3
+  },
+  "errors": []
+}
