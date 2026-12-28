@@ -1,0 +1,53 @@
+{
+  "before": {
+    "r": {
+      "retained": 30,
+      "limit": 64,
+      "acquired": 30,
+      "evicted": 0,
+      "perspectiveAcquired": 2,
+      "perspectiveEvicted": 0,
+      "currentPerspective": 2
+    },
+    "idx": 0,
+    "time": 390,
+    "rigs": 10
+  },
+  "changed": {
+    "r": null,
+    "idx": 1,
+    "rigs": 10,
+    "oldDisposed": true,
+    "restored": true
+  },
+  "back": {
+    "r": {
+      "retained": 24,
+      "limit": 64,
+      "acquired": 24,
+      "evicted": 0,
+      "perspectiveAcquired": 0,
+      "perspectiveEvicted": 0,
+      "currentPerspective": 0
+    },
+    "idx": 0,
+    "rigs": 10,
+    "newRenderer": true
+  },
+  "full": {
+    "time": 712.9999999996802,
+    "over": true,
+    "settled": true,
+    "score": [
+      29,
+      23
+    ],
+    "bases": [
+      0,
+      1900
+    ],
+    "rigs": 10,
+    "passable": 3
+  },
+  "errors": []
+}
