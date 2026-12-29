@@ -1,0 +1,17 @@
+--- babylon-engine-premium-precinct-c.mjs	2026-12-29 07:46:52.458711999 +0200
++++ babylon-engine-architecture-strategic-audit.mjs	2026-12-29 07:56:01.165687076 +0200
+@@ -603,6 +603,14 @@
+    if(m.root.isEnabled())m.root.setEnabled(false);
+    if(m.fragments){m.fragments.dispose(false,false);m.fragments=null;m.debris=null}
+  }window.LCTowerStatus='original '+seen.size;return out}
++ // Isolated test-only audit: instantiate the *existing* native tower/citadel templates at authoritative poses,
++ // including those outside current frustum. No game state edits; invoke only after screenshot capture or in dedicated audit.
++ if(settings.get('architectureStrategicAudit')==='1')window.captureAllStrategicTerrain=(w,t=150)=>{
++  if(!w||w.index!==0||!window.captureArchitectureTerrain)throw Error('No active Sakura audit');
++  const poses=[...(w.towers||[]).map(a=>({key:'tower:'+a.team+':1',x:a.x,y:a.y,angle:a.angle||0,hp:1,tier:1,shotAge:100})),...(w.bases||[]).map(a=>({key:'base:'+a.team+':1',x:a.x,y:a.y,angle:0,hp:1,tier:1,shotAge:100}))];
++  updateTowerKit(poses,t,fortressOn(w.index,settings));
++  const result=window.captureArchitectureTerrain();return {...result,strategicAudit:'All authoritative poses instantiated via existing native template path; no game state mutation, separate measurement'};
++ };
+  function setup(w,readyGround=null){clearWorld();ice=w.ice||null;if(ice)snowTracks=createSnowTracks(B,scene,ice,w,mobile);
+   sakuraPresetActive=w.index===0&&!readyGround||!!ice;
+   sakuraPresetTier=window.classicHUD?.quality||'High';
