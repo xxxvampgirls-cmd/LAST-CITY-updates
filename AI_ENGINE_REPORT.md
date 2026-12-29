@@ -54,3 +54,6 @@ Actual static baseline audit: 104 source definitions, 86 native detected; 68 ext
 
 
 2026-12-29 H038/K039: matched H views same draws/tris, +10 texture wrappers unassigned; K actual named inventory saved privately. Native exterior terrain -564 triangles, matched two views same draws. No physical GPU/FPS claim. Next analyze unified visual terrain datum, not main release. [QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/b4cf91c1a7ae7c5470ef83b9f24c05c697147523).
+
+
+ART040 native: basalt915/915 pigments, detail shader active three samplers (diffuse, existing detail, shadow); 5 paired counts exact. Native real camera eye advances with yaw but ghost count0 all four angles; need deliberate obstructed hero test, not claim fixed visual. CPU scene timings mixed software only. [QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/02a072fe9be289dd829cc5c9058ce73eb5bbd0c5).

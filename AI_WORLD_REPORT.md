@@ -130,3 +130,6 @@ Actual static baseline audit: 104 source definitions, 86 native detected; 68 ext
 
 
 2026-12-29 H038/K039: four tree species diagnostic game frames captured. H preserve existing 52 donor plants; K alternate pine visible but root residual10.10485, reject. Exterior K shoulder buries tree crowns. WORLD next jointly solve visual elevation from actual native shoulder, root terrain integration, no changes to gameplay or additional new draw allocation. [QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/b4cf91c1a7ae7c5470ef83b9f24c05c697147523).
+
+
+ART040 actual native: 7 existing donors and104 material patches, 8/21 contact rejects (4 basalt,4 maple); source offline estimated zero but native scene differs. Reject, use one local lower-footing geometry method + larger irregular naturally connected ground/foliage beds. [QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/02a072fe9be289dd829cc5c9058ce73eb5bbd0c5).
