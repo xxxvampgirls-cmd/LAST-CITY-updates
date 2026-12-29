@@ -1,0 +1,943 @@
+{
+  "status": "PASS_NATIVE_LANDMARK_INVARIANTS_ONLY",
+  "worldExact": true,
+  "bankExact": true,
+  "speciesExact": true,
+  "mainAnchorsExact": true,
+  "nonselectedExact": true,
+  "FPlantsReseated": 162,
+  "movedDecorativeSupportLedges": 36,
+  "supportEnvelopeAudit": [
+    {
+      "key": "limestone",
+      "source": [
+        1060.367353657873,
+        2277.2531076750683
+      ],
+      "target": [
+        1087.1121794843596,
+        2269.8808356577297
+      ],
+      "originalD_centerDistance": 19.759999999999835,
+      "F_centerDistance": 19.759999999999835,
+      "G_centerDistance": 19.75999999999996,
+      "G_maxExtent": 37.93919999999996,
+      "anchor": [
+        1070,
+        2260,
+        38
+      ]
+    },
+    {
+      "key": "limestone",
+      "source": [
+        1056.6640031169827,
+        2268.767712765377
+      ],
+      "target": [
+        1084.9573218326118,
+        2254.432224537962
+      ],
+      "originalD_centerDistance": 15.96000000000001,
+      "F_centerDistance": 15.96000000000001,
+      "G_centerDistance": 15.959999999999882,
+      "G_maxExtent": 35.719999999999885,
+      "anchor": [
+        1070,
+        2260,
+        38
+      ]
+    },
+    {
+      "key": "limestone",
+      "source": [
+        1057.902698135149,
+        2261.23324271361
+      ],
+      "target": [
+        1073.6764790644588,
+        2271.5909059908445
+      ],
+      "originalD_centerDistance": 12.159999999999998,
+      "F_centerDistance": 12.159999999999998,
+      "G_centerDistance": 12.159999999999933,
+      "G_maxExtent": 33.50079999999994,
+      "anchor": [
+        1070,
+        2260,
+        38
+      ]
+    },
+    {
+      "key": "limestone",
+      "source": [
+        1174.7496927058764,
+        2326.657156107138
+      ],
+      "target": [
+        1200.2017156494774,
+        2306.8541033851925
+      ],
+      "originalD_centerDistance": 16.64,
+      "F_centerDistance": 16.64,
+      "G_centerDistance": 16.639999999999958,
+      "G_maxExtent": 31.94879999999996,
+      "anchor": [
+        1190,
+        2320,
+        32
+      ]
+    },
+    {
+      "key": "limestone",
+      "source": [
+        1176.5914344159366,
+        2319.081322157733
+      ],
+      "target": [
+        1187.0664463375585,
+        2306.8840607309435
+      ],
+      "originalD_centerDistance": 13.440000000000007,
+      "F_centerDistance": 13.440000000000007,
+      "G_centerDistance": 13.4400000000001,
+      "G_maxExtent": 30.0800000000001,
+      "anchor": [
+        1190,
+        2320,
+        32
+      ]
+    },
+    {
+      "key": "limestone",
+      "source": [
+        1181.2616355823031,
+        2314.661593186771
+      ],
+      "target": [
+        1200.0909325705334,
+        2318.259115208594
+      ],
+      "originalD_centerDistance": 10.24000000000006,
+      "F_centerDistance": 10.24000000000006,
+      "G_centerDistance": 10.240000000000027,
+      "G_maxExtent": 28.21120000000003,
+      "anchor": [
+        1190,
+        2320,
+        32
+      ]
+    },
+    {
+      "key": "limestone",
+      "source": [
+        1275.0391556237066,
+        2183.99323812452
+      ],
+      "target": [
+        1247.3765230061363,
+        2209.465759148046
+      ],
+      "originalD_centerDistance": 21.84000000000023,
+      "F_centerDistance": 21.84000000000023,
+      "G_centerDistance": 21.840000000000224,
+      "G_maxExtent": 41.93280000000023,
+      "anchor": [
+        1268.73469378285,
+        2204.903507393403,
+        42
+      ]
+    },
+    {
+      "key": "limestone",
+      "source": [
+        1281.050347763144,
+        2192.2744034252796
+      ],
+      "target": [
+        1260.5833998959035,
+        2220.5472284331245
+      ],
+      "originalD_centerDistance": 17.639999999999898,
+      "F_centerDistance": 17.639999999999898,
+      "G_centerDistance": 17.639999999999983,
+      "G_maxExtent": 39.47999999999998,
+      "anchor": [
+        1268.73469378285,
+        2204.903507393403,
+        42
+      ]
+    },
+    {
+      "key": "limestone",
+      "source": [
+        1281.5010021786252,
+        2200.7017256351533
+      ],
+      "target": [
+        1255.5912040741032,
+        2207.7110469347217
+      ],
+      "originalD_centerDistance": 13.440000000000012,
+      "F_centerDistance": 13.440000000000012,
+      "G_centerDistance": 13.440000000000033,
+      "G_maxExtent": 37.027200000000036,
+      "anchor": [
+        1268.73469378285,
+        2204.903507393403,
+        42
+      ]
+    },
+    {
+      "key": "limestone",
+      "source": [
+        1208.42134326808,
+        2086.843212808455
+      ],
+      "target": [
+        1175.1036277871133,
+        2102.349553157507
+      ],
+      "originalD_centerDistance": 18.719999999999885,
+      "F_centerDistance": 18.719999999999885,
+      "G_centerDistance": 18.71999999999986,
+      "G_maxExtent": 35.942399999999864,
+      "anchor": [
+        1193.2726370121788,
+        2097.8411716541873,
+        36
+      ]
+    },
+    {
+      "key": "limestone",
+      "source": [
+        1208.227426703936,
+        2095.6121213462516
+      ],
+      "target": [
+        1186.7290207685276,
+        2111.471853458698
+      ],
+      "originalD_centerDistance": 15.1199999999999,
+      "F_centerDistance": 15.1199999999999,
+      "G_centerDistance": 15.120000000000061,
+      "G_maxExtent": 33.84000000000006,
+      "anchor": [
+        1193.2726370121788,
+        2097.8411716541873,
+        36
+      ]
+    },
+    {
+      "key": "limestone",
+      "source": [
+        1204.163419138853,
+        2101.596336719709
+      ],
+      "target": [
+        1183.1451359631478,
+        2092.3508053183336
+      ],
+      "originalD_centerDistance": 11.520000000000026,
+      "F_centerDistance": 11.520000000000026,
+      "G_centerDistance": 11.51999999999998,
+      "G_maxExtent": 31.73759999999998,
+      "anchor": [
+        1193.2726370121788,
+        2097.8411716541873,
+        36
+      ]
+    },
+    {
+      "key": "limestone",
+      "source": [
+        1078.3551774881819,
+        2148.229453795657
+      ],
+      "target": [
+        1081.483688401735,
+        2133.8622535234977
+      ],
+      "originalD_centerDistance": 16.63999999999983,
+      "F_centerDistance": 16.63999999999983,
+      "G_centerDistance": 16.639999999999766,
+      "G_maxExtent": 31.948799999999768,
+      "anchor": [
+        1065.3334579794546,
+        2137.869703748671,
+        32
+      ]
+    },
+    {
+      "key": "limestone",
+      "source": [
+        1070.7985321081571,
+        2150.148407457442
+      ],
+      "target": [
+        1071.150005751589,
+        2125.7535421446614
+      ],
+      "originalD_centerDistance": 13.440000000000017,
+      "F_centerDistance": 13.440000000000017,
+      "G_centerDistance": 13.439999999999849,
+      "G_maxExtent": 30.07999999999985,
+      "anchor": [
+        1065.3334579794546,
+        2137.869703748671,
+        32
+      ]
+    },
+    {
+      "key": "limestone",
+      "source": [
+        1064.706748135201,
+        2148.090507766512
+      ],
+      "target": [
+        1069.7651134248904,
+        2128.638342526568
+      ],
+      "originalD_centerDistance": 10.240000000000101,
+      "F_centerDistance": 10.240000000000101,
+      "G_centerDistance": 10.240000000000208,
+      "G_maxExtent": 28.21120000000021,
+      "anchor": [
+        1065.3334579794546,
+        2137.869703748671,
+        32
+      ]
+    },
+    {
+      "key": "limestone",
+      "source": [
+        843.1515660761718,
+        2373.526109052316
+      ],
+      "target": [
+        858.5158901389394,
+        2345.51871201742
+      ],
+      "originalD_centerDistance": 21.840000000000206,
+      "F_centerDistance": 21.840000000000206,
+      "G_centerDistance": 21.840000000000213,
+      "G_maxExtent": 41.93280000000021,
+      "anchor": [
+        837.7745160303803,
+        2352.358375758336,
+        42
+      ]
+    },
+    {
+      "key": "limestone",
+      "source": [
+        833.7316910647263,
+        2369.528849435468
+      ],
+      "target": [
+        853.8708183267846,
+        2359.574929810151
+      ],
+      "originalD_centerDistance": 17.640000000000054,
+      "F_centerDistance": 17.640000000000054,
+      "G_centerDistance": 17.639999999999958,
+      "G_maxExtent": 39.47999999999996,
+      "anchor": [
+        837.7745160303803,
+        2352.358375758336,
+        42
+      ]
+    },
+    {
+      "key": "limestone",
+      "source": [
+        829.0012342044731,
+        2362.539884782209
+      ],
+      "target": [
+        850.5384385587241,
+        2348.1493519177725
+      ],
+      "originalD_centerDistance": 13.439999999999896,
+      "F_centerDistance": 13.439999999999896,
+      "G_centerDistance": 13.439999999999863,
+      "G_maxExtent": 37.027199999999866,
+      "anchor": [
+        837.7745160303803,
+        2352.358375758336,
+        42
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        1939.632646342127,
+        722.7468923249314
+      ],
+      "target": [
+        1912.8878205156404,
+        730.1191643422703
+      ],
+      "originalD_centerDistance": 19.760000000000034,
+      "F_centerDistance": 19.760000000000034,
+      "G_centerDistance": 19.75999999999996,
+      "G_maxExtent": 37.93919999999996,
+      "anchor": [
+        1930,
+        740,
+        38
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        1943.3359968830173,
+        731.2322872346231
+      ],
+      "target": [
+        1915.0426781673882,
+        745.5677754620378
+      ],
+      "originalD_centerDistance": 15.96000000000001,
+      "F_centerDistance": 15.96000000000001,
+      "G_centerDistance": 15.959999999999882,
+      "G_maxExtent": 35.719999999999885,
+      "anchor": [
+        1930,
+        740,
+        38
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        1942.097301864851,
+        738.7667572863901
+      ],
+      "target": [
+        1926.3235209355412,
+        728.4090940091555
+      ],
+      "originalD_centerDistance": 12.160000000000009,
+      "F_centerDistance": 12.160000000000009,
+      "G_centerDistance": 12.159999999999933,
+      "G_maxExtent": 33.50079999999994,
+      "anchor": [
+        1930,
+        740,
+        38
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        1825.2503072941236,
+        673.3428438928621
+      ],
+      "target": [
+        1799.7982843505226,
+        693.1458966148075
+      ],
+      "originalD_centerDistance": 16.640000000000047,
+      "F_centerDistance": 16.640000000000047,
+      "G_centerDistance": 16.639999999999958,
+      "G_maxExtent": 31.94879999999996,
+      "anchor": [
+        1810,
+        680,
+        32
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        1823.4085655840634,
+        680.9186778422669
+      ],
+      "target": [
+        1812.9335536624415,
+        693.1159392690565
+      ],
+      "originalD_centerDistance": 13.440000000000014,
+      "F_centerDistance": 13.440000000000014,
+      "G_centerDistance": 13.4400000000001,
+      "G_maxExtent": 30.0800000000001,
+      "anchor": [
+        1810,
+        680,
+        32
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        1818.7383644176969,
+        685.3384068132291
+      ],
+      "target": [
+        1799.9090674294666,
+        681.7408847914062
+      ],
+      "originalD_centerDistance": 10.24000000000006,
+      "F_centerDistance": 10.24000000000006,
+      "G_centerDistance": 10.240000000000027,
+      "G_maxExtent": 28.21120000000003,
+      "anchor": [
+        1810,
+        680,
+        32
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        1724.9608443762934,
+        816.0067618754802
+      ],
+      "target": [
+        1752.6234769938637,
+        790.5342408519541
+      ],
+      "originalD_centerDistance": 21.840000000000014,
+      "F_centerDistance": 21.840000000000014,
+      "G_centerDistance": 21.840000000000273,
+      "G_maxExtent": 41.93280000000027,
+      "anchor": [
+        1731.26530621715,
+        795.0964926065974,
+        42
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        1718.949652236856,
+        807.7255965747207
+      ],
+      "target": [
+        1739.4166001040965,
+        779.4527715668755
+      ],
+      "originalD_centerDistance": 17.63999999999998,
+      "F_centerDistance": 17.63999999999998,
+      "G_centerDistance": 17.64000000000018,
+      "G_maxExtent": 39.48000000000018,
+      "anchor": [
+        1731.26530621715,
+        795.0964926065974,
+        42
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        1718.4989978213748,
+        799.2982743648471
+      ],
+      "target": [
+        1744.4087959258968,
+        792.2889530652783
+      ],
+      "originalD_centerDistance": 13.440000000000047,
+      "F_centerDistance": 13.440000000000047,
+      "G_centerDistance": 13.440000000000081,
+      "G_maxExtent": 37.02720000000008,
+      "anchor": [
+        1731.26530621715,
+        795.0964926065974,
+        42
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        1791.57865673192,
+        913.1567871915452
+      ],
+      "target": [
+        1824.8963722128867,
+        897.6504468424928
+      ],
+      "originalD_centerDistance": 18.719999999999953,
+      "F_centerDistance": 18.719999999999953,
+      "G_centerDistance": 18.71999999999989,
+      "G_maxExtent": 35.94239999999989,
+      "anchor": [
+        1806.7273629878212,
+        902.1588283458128,
+        36
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        1791.772573296064,
+        904.3878786537485
+      ],
+      "target": [
+        1813.2709792314724,
+        888.5281465413018
+      ],
+      "originalD_centerDistance": 15.1199999999999,
+      "F_centerDistance": 15.1199999999999,
+      "G_centerDistance": 15.120000000000164,
+      "G_maxExtent": 33.84000000000016,
+      "anchor": [
+        1806.7273629878212,
+        902.1588283458128,
+        36
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        1795.836580861147,
+        898.403663280291
+      ],
+      "target": [
+        1816.8548640368522,
+        907.6491946816664
+      ],
+      "originalD_centerDistance": 11.520000000000026,
+      "F_centerDistance": 11.520000000000026,
+      "G_centerDistance": 11.519999999999927,
+      "G_maxExtent": 31.73759999999993,
+      "anchor": [
+        1806.7273629878212,
+        902.1588283458128,
+        36
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        1921.6448225118181,
+        851.7705462043433
+      ],
+      "target": [
+        1918.516311598265,
+        866.1377464765023
+      ],
+      "originalD_centerDistance": 16.6399999999999,
+      "F_centerDistance": 16.6399999999999,
+      "G_centerDistance": 16.639999999999713,
+      "G_maxExtent": 31.948799999999714,
+      "anchor": [
+        1934.6665420205454,
+        862.1302962513294,
+        32
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        1929.2014678918429,
+        849.8515925425584
+      ],
+      "target": [
+        1928.849994248411,
+        874.2464578553386
+      ],
+      "originalD_centerDistance": 13.440000000000017,
+      "F_centerDistance": 13.440000000000017,
+      "G_centerDistance": 13.439999999999644,
+      "G_maxExtent": 30.079999999999643,
+      "anchor": [
+        1934.6665420205454,
+        862.1302962513294,
+        32
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        1935.293251864799,
+        851.9094922334883
+      ],
+      "target": [
+        1930.2348865751096,
+        871.3616574734319
+      ],
+      "originalD_centerDistance": 10.239999999999988,
+      "F_centerDistance": 10.239999999999988,
+      "G_centerDistance": 10.240000000000002,
+      "G_maxExtent": 28.211200000000005,
+      "anchor": [
+        1934.6665420205454,
+        862.1302962513294,
+        32
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        2156.848433923828,
+        626.4738909476844
+      ],
+      "target": [
+        2141.4841098610605,
+        654.4812879825799
+      ],
+      "originalD_centerDistance": 21.840000000000042,
+      "F_centerDistance": 21.840000000000042,
+      "G_centerDistance": 21.840000000000323,
+      "G_maxExtent": 41.93280000000033,
+      "anchor": [
+        2162.2254839696197,
+        647.641624241664,
+        42
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        2166.2683089352736,
+        630.471150564532
+      ],
+      "target": [
+        2146.1291816732155,
+        640.4250701898491
+      ],
+      "originalD_centerDistance": 17.63999999999992,
+      "F_centerDistance": 17.63999999999992,
+      "G_centerDistance": 17.63999999999985,
+      "G_maxExtent": 39.47999999999985,
+      "anchor": [
+        2162.2254839696197,
+        647.641624241664,
+        42
+      ]
+    },
+    {
+      "key": "basalt",
+      "source": [
+        2170.998765795527,
+        637.460115217791
+      ],
+      "target": [
+        2149.461561441276,
+        651.8506480822275
+      ],
+      "originalD_centerDistance": 13.440000000000131,
+      "F_centerDistance": 13.440000000000131,
+      "G_centerDistance": 13.439999999999756,
+      "G_maxExtent": 37.02719999999975,
+      "anchor": [
+        2162.2254839696197,
+        647.641624241664,
+        42
+      ]
+    }
+  ],
+  "villageExact": 166,
+  "capturedTowerRootsExact": 11,
+  "ruinGeometryExact": true,
+  "visualPaletteChangedCells": 172,
+  "visualPaletteMaxExtent": 279.5564857629875,
+  "materialCountAvailable": false,
+  "frames": [
+    {
+      "label": "grove-day-overhead",
+      "counts": {
+        "A": [
+          118,
+          304350,
+          134
+        ],
+        "G": [
+          118,
+          304350,
+          134
+        ]
+      },
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "countsTailStable": {
+        "A": true,
+        "G": true
+      },
+      "cpuMedianMs": [
+        5.300000000046566,
+        5.5
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 9.490501046047209
+    },
+    {
+      "label": "grove-day-third",
+      "counts": {
+        "A": [
+          202,
+          736389,
+          136
+        ],
+        "G": [
+          202,
+          736389,
+          136
+        ]
+      },
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "countsTailStable": {
+        "A": true,
+        "G": true
+      },
+      "cpuMedianMs": [
+        8.800000000046566,
+        8.699999999953434
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 3.9906776514202393
+    },
+    {
+      "label": "grove-mirror-overhead",
+      "counts": {
+        "A": [
+          113,
+          320830,
+          138
+        ],
+        "G": [
+          113,
+          320830,
+          138
+        ]
+      },
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "countsTailStable": {
+        "A": true,
+        "G": true
+      },
+      "cpuMedianMs": [
+        6,
+        5.900000000139698
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 9.246574308597513
+    },
+    {
+      "label": "grove-night-overhead",
+      "counts": {
+        "A": [
+          149,
+          320048,
+          134
+        ],
+        "G": [
+          149,
+          320048,
+          134
+        ]
+      },
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "countsTailStable": {
+        "A": true,
+        "G": true
+      },
+      "cpuMedianMs": [
+        6.600000000093132,
+        6.199999999953434
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 6.8691942870426
+    },
+    {
+      "label": "grove-night-third",
+      "counts": {
+        "A": [
+          292,
+          783651,
+          136
+        ],
+        "G": [
+          292,
+          783651,
+          136
+        ]
+      },
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "countsTailStable": {
+        "A": true,
+        "G": true
+      },
+      "cpuMedianMs": [
+        9,
+        9.200000000186265
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 3.004102678665769
+    },
+    {
+      "label": "grove-reverse-day",
+      "counts": {
+        "A": [
+          176,
+          789963,
+          136
+        ],
+        "G": [
+          176,
+          789963,
+          136
+        ]
+      },
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "countsTailStable": {
+        "A": true,
+        "G": true
+      },
+      "cpuMedianMs": [
+        6.400000000139698,
+        6.5
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 5.5037479584720765
+    }
+  ],
+  "errors": [],
+  "artApproval": false,
+  "releaseApproval": false,
+  "deviceFPSVerified": false,
+  "fullRegressionVerified": false
+}

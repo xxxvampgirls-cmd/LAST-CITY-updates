@@ -1,0 +1,18 @@
+# WORLD BOT — Landmark premium / Sakura garden
+Status: isolated planner complete; native engine integration and independent art evaluation pending. F030 remains preserved outside the local paired reference.
+
+## Visual evidence and decision
+Inspected actual F overhead, third-person and reverse day screenshots together with user concept 13852.png. Current F plants are closer than D but large rock silhouettes still read as individual boulders on grass humps. User reference emphasizes large dominant outcrops, smaller broken toes, moss/flowers rooted at stone and a layered, coherent garden floor. Repeating F scale changes would be insufficient. This package instead aims at material/geometric composition: stone-root relationships and directional formation, no new meshes.
+
+## Actual F calibrated plan
+- Six existing canonical physical rocks, no change to primary position, radius, model, height scale or world arrays. Directional fan arrangement of 36 existing decorative support ledges (18 per half) across the six anchors, all stay within F radius and original 1.04*authored radial envelope. No landmark tree movement or shape change. Unselected F layout objects exactly preserved.
+- Three outcrop families: dominant root zone anchors (1070,2260;1190,2320;1268.735,2204.904), quieter shoulder (1193.273,2097.841;1065.333,2137.870) and isolated satellite (837.775,2352.358). Four safe directional links across the first two families. Preserve walkable separation and strategic barriers; these are raster exposed shelves/talus, not physical terrain ramps.
+- 113 canonical bounded ground patches, including 34 bedrock plus irregular talus/moss/petal support, mirror by 180°. Terrain art should use distinct high-contrast stratified atlas material at the rock core and fade into earth/moss under plants, clipped internally to full patch radii. Do not extend a blur outside guard radius or draw a new lane. No new texture/material bindings.
+- Four layered planting groups, 23/20/19/19 canonical, all 162 F paired marked plants re-seated, unchanged total species and original recipe marker budget; no new donors. Root flower pockets and spreading low understory with connected ground-pigment support. Unselected F decor byte-for-byte identical.
+
+## Interface
+`planGroveLandmarkPremium(w,v,F.layout,F.decor)` returns {layout,decor,groups,groundPatches,anchors,focus,mirror,moved,changes,version}. Canonical patch {x,y,r,rx,ry,angle,kind,seed}, kind bedrock/talus/moss/petals; rx and ry never exceed r. Renderer paints mirrored second half. `clearLandmarkFloor(w,v,p,r,plan.anchors)` validates the complete conservative disc against strategic roads/cross, river and visual wet margin, bushes, camps, boss, bases/towers and non-selected rocks. Only the six selected rock envelopes and their mirrors are allowed beneath raster ground. Decorative plant placement uses full original edgeBandClear and extra 2.
+Ledge markers: landmarkPremium, landmarkRole='directional-ledge', landmarkSourceX/Y, existing gardenRole/source/anchor/height/narrow/sink unchanged. Plant markers landmarkPremium, landmarkRole='root-flower-pocket' or 'layered-understory', original F integrated recipe marks intact.
+
+## QA evidence
+`node --test grove-landmark-premium.test.mjs`: 3/3 on actual F snapshot (including pre-populate asset key sakura). Verified all floor footprint mirrors, original authored radii, source records, unchanged world/layout outside selected companions, exact plant species/count, deterministic outputs and paired strategic clearance. Approximate sampled bank fixture does not substitute for native clearance checks, screenshots, gameplay/full match, CPU/GPU or physical device FPS. No high art score or release claimed.
