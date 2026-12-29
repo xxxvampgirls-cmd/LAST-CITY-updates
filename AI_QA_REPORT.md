@@ -72,3 +72,7 @@ Actual daylight overhead and day/night third-person comparisons reviewed: D has 
 
 
 [Isolated architecture source and native QA (no standalone GLB)](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/1176f89c0f02926e771be4e6cc7bdf75400268cc).
+
+
+## HYBRID ENGINE ARCHITECTURE — independent QA conclusion
+See AI_QA_REPORT_HYBRID.md. Prior evidence verified against user device logs and CI, exact 181.1 qualified private candidate still requires release authorization. QA asks matched alternating device runs, non-regression and negative fallback matrix, lifecycle, same seed/camera/quality/state; incorporated in plan. No tests rerun, plan only.

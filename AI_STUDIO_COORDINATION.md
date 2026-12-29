@@ -51,3 +51,7 @@ First ARCHITECT BOT task delivered distinct collapsed hall geometry from existin
 
 
 [Isolated architecture source and native QA (no standalone GLB)](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/1176f89c0f02926e771be4e6cc7bdf75400268cc).
+
+
+## HYBRID ENGINE ARCHITECTURE — owner assigned specifically to ENGINE BOT, 07:07 IL
+ENGINE source audit and priority/risk/gate plan completed; Dot researched primary official sources, reviewed and accepts direction without authorizing release; QA independent review and negative fallback/physical test gates incorporated. Files HYBRID_ENGINE_SOURCE_AUDIT.md and LAST_CITY_HYBRID_ENGINE_ARCHITECTURE.md; AI_QA_REPORT_HYBRID.md. Stable WebGL2+Classic JS remain; no rewrite/new lab/new runtime modules now. P0 matched physical benchmark and exact private CI-qualified 181.1 candidate, not published; P1 targeted shader lifetime, P2 selective workload, P3 asset/worker, later optional WGSL/WebGPU; no blanket WASM/full render graph. No active art impediment: WORLD landmark premium independent work remains underway, Dot native capture. No production implementation approved by this audit.

@@ -41,3 +41,7 @@ Actual C paint 188 mirrored pigment patches, 116 mosaic cells, 470248B transient
 
 
 [Exact isolated implementation and native QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/46553179ffbf12eaa00515bbc5a532f6fa83c8a0).
+
+
+## HYBRID ENGINE ARCHITECTURE · 07:10 IL
+Owner assigned to ENGINE BOT, exact 181.0/181.1 source audit completed separately in HYBRID_ENGINE_SOURCE_AUDIT.md, concrete P0–P6 modernization and owner/lifecycle module catalog in LAST_CITY_HYBRID_ENGINE_ARCHITECTURE.md. Existing Classic renderer boundary and fixed tick, transient mutation during interpolation must be separated only at proven boundary; shader spikes physical wall time not GPU performance. Preserve WebGL first, optional WebGPU parity/fallback, selective LOD/material/asset worker, no broad rewrite. QA reviewed and gates integrated, Dot accepts technical plan as planning authorization only; no release, runtime change, duplicate test or device FPS claim.

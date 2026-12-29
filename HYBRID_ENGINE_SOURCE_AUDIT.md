@@ -1,0 +1,45 @@
+# LAST CITY Classic — аудит источников гибридной архитектуры
+29.12.2026. ENGINE BOT. Только чтение и анализ уже полученных свидетельств; исходники, main, игровой баланс и релиз не менялись, повторных прогонов не было.
+
+## Точная база
+- Публичный релиз 181.0: [cf3b3fdc22030f3d519e8f4a0436f75dadad8172](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/cf3b3fdc22030f3d519e8f4a0436f75dadad8172); документированная контрольная точка 29b2cd220096d27f14e326a3457c3693e9c0bd2c. Из GitHub точного SHA получены arena/index.html (blob fa7869b2b20bbcdebdbd43e46eb33dd5e291825d), arena/babylon-engine.mjs (f55c03b5575ee38bbcb7e06a3968dd38c9d26711), arena/classic-world.mjs (24789c4cc01cf67a492945a315ddbee30ce844b6), arena/classic-shader-retention.mjs (968ec7ed5eb1cd3ef1f272968e77ae1a0c74c82e). Локальная копия public-1810/babylon-engine.mjs совпадает по blob SHA. Babylon.js 9.39, исходная игра WebGL, существующий WebGPU путь опционален.
+- 181.1: [83ee3376f8101e9d2a717beef85ee6d4f3f412fb](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/83ee3376f8101e9d2a717beef85ee6d4f3f412fb), PR220, только кандидат. Независимый записанный аудит CI: [run 52224381802](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/actions/runs/52224381802), 6/6, не повторял. Не объединять с экспериментами ENGINE 2.0. Документ 181.1 прямо указывает «not published».
+
+## Реальная граница симуляции и отрисовки
+Ссылки на строки — исходный 181.0, каталог arena.
+| Участок | Реализация, вывод |
+|---|---|
+| index.html:1388,1524,2428 | Навигационный индекс/маршрут; update(dt) авторитетно изменяет время, урон, мосты и AI. Это не Babylon физика. |
+| index.html:4339–4367,4388–4416 | Фиксированный tick 1/60, аккумулятор реального dt, cap, speed, pause/visibility. drawFrame синхронно подменяет интерполированные x/y и восстанавливает в finally. **Нельзя** переносить этот код в worker без отделения временных визуальных координат: возникнут гонки и расхождение игрового состояния. |
+| index.html:2867,2880–2896 | worldForRender кэш по modernSerial; загрузка с токеном и защитой от устаревшего матча, prepare, ready. Это существующая граница карты/движка. |
+| index.html:2911–2994 | renderModern3D формирует снимок кадра, вызывает modernRenderer.render(world,view,data), HUD читает info; при ошибке fallback. Три отдельные ветки Babylon, Three reserve, raw WebGL/2D; зимняя карта не имеет полной эквивалентности резервного пути. |
+| babylon-engine.mjs:61–76,950–965 | Babylon adapter создаёт Scene, камеру, hemi/sun; качество, размер, day-night/post, world/camp/rig/VFX update, render. Данные render v.poses фильтруются в адаптере; перед будущей публикацией снимков worker нужен явный контракт владения, не делить мутируемые структуры. |
+| babylon-engine.mjs:951–956 | Уже есть динамическое разрешение и разные quality scale; shadow/post fallback зависит от среднего кадра. Не плодить второй adaptive controller; среднее не заменяет p95/p99. |
+| classic-world.mjs:416–520,925–950 | World/asset-library Map, GLB containers, проверяемые 3 уровня foliage индексов, ограниченный параллелизм загрузки 4 mobile/6 desktop, тонкие инстансы. Функция async worker() здесь НЕ Web Worker. |
+| babylon-engine.mjs:241,978–989 | Подготовка и пауза невидимых hero animation groups; загрузка GLB/LOD и архивный range на подходящем mobile, AbortController, preflight. Обработку моделей необходимо согласовывать с Codex. |
+| classic-shader-retention.mjs:7–29,37–75 | Match-local Effect references с лимитом 64 и cleanup, preflight действительных вариантов, не постоянный глобальный cache. |
+
+## Рендер и backends — реальные пробелы
+- babylon-engine.mjs:1023–1027: IsSupportedAsync и initAsync WebGPU, при исключении dispose/replacement canvas + WebGL. index.html:2991 восстанавливает после ошибки/помечает WebGPU failed. Это существующее создание и recovery на уровне ошибок, не доказательство полноценного device-loss parity; проверить события loss/restore, повторное создание буферов, отмену загрузки, сохранение матча и корректную запись fallback.
+- babylon-engine.mjs:65,68: non-compat WebGPU; debug GPU timer только WebGL. Не сравнивать недоступные/разные GPU метрики как одинаковые.
+- babylon-engine.mjs:100–120: custom hero shadow имеет GLSL и WGSL ветки; :124 culling только WebGL; :980,987 preflight/retention только Sakura WebGL. 181.1 static clip тоже WebGL perspective. Lab smart-ground detail использует native GLSL WebGL2 и отключается WebGPU; C night — обычные light параметры, но визуальный parity всё равно не подтверждён.
+- Renderer compatibility матрица обязательна: shadows/caster proxies; GLSL material/detail и WGSL; depth/alpha/skinning; instancing/LOD; particles; third camera/horizon; hero visibility/fog; day/night; fallback/replay/lobby; screenshots + 5×5 + error logs отдельно для WebGL2 и WebGPU. Пока WebGPU не подменяет стабильный WebGL и не навязывается на мобильном. Existing fallback не обещает идентичную графику.
+- Lab nature-ground-worker.mjs:1–2 уже использует чистое bakeGroundPixels и transferable ArrayBuffer. Это локальный эксперимент, не доказано как production active на точном 181.0. Перспективно для bake/decode/terrain генерации и подготовительных данных, но не для WebGL сцены на главном потоке. Оффлайн GLB processing, asset atlas, KTX2/Basis and EXT_meshopt только после проверки декодеров, лицензий, памяти и времени загрузки. Wasm не нужен для уже дешёвых функций; профиль указывает на рендер.
+
+## Измерения: что доказано, а что нет
+Физический Galaxy S25 FE: записи пользователя 27–28 декабря (реальные foreground интервалы, WebGL).
+| Запись | Среднее | 1% low | p95/p99 ms | max ms | ≥50ms |
+|---|---:|---:|---|---:|---:|
+| 180.7 Medium, 1560x720, cap60, x4 первая |57.32|14.46|24.7/31.4|170.9|19|
+| 180.7 Medium, те же номинальные settings, x4 вторая |56.24|11.44|24.8/49.3|347.5|32|
+| 28.12 Ultra 1200x554 без cap |64.50|18.45|21.7/28.7|163.5|16|
+Последняя запись не содержит release; не приписывать ей 181.0 как доказанный результат. В ней 371934→1126400 треугольников, zoom~100%, minions30→43. Сценарии/этапы/разрешения различаются, не A/B. В худшем кадре 180.7 v2 interval347.5, render329.7, scene250.4, четыре observed shader compile callbacks суммой141.9, sim15.5; многие повторяющиеся 150–157ms render кадры содержали три compile callbacks ~82–88ms. Это main-thread wall и вложенные стадии, не GPU completion, их нельзя суммировать между уровнями. Отдельные simulation spikes 43.1ms тоже существуют; не нулевой CPU bottleneck, но приоритет shader/render.
+- [181.0 preflight report](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/cf3b3fdc22030f3d519e8f4a0436f75dadad8172/docs/FRAME_PREFLIGHT_1810.md): реальные fixtures cut/weapon/wolves/tower/bridge и восьмой alpha PBR hash. Финальная exact bootstrap 65 startup links, восемь целевых t0, ноль live в коротком boot probe, 10 rigs. Не доказан ноль всех future late links, физическая стоимость загрузки не измерена.
+- [181.1 candidate](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/blob/83ee3376f8101e9d2a717beef85ee6d4f3f412fb/docs/CLASSIC_1811_SHADOW_CLIP.md): 19 proxy batches только shadow-pass, conservative actual ortho light XY, margin30, fail open. Полный 5×5 935.633s, 10 rigs, 3 bridges, без ошибок. Измерено 37,304–190,116 исключённых shadow triangles в selected perspective frames; не GPU/FPS выигрыш.
+- Lab ART-NATIVE-DRAW-AUDIT-1810-024-report.md: 219s MOBA 376357 tri/133calls, third 940532/189, shadow390132 vs190270; 459s MOBA251483/117 vs third566768/164. CPU software only, не телефон. native-asset-budget-report.md разделяет реальные идентичности hero и generic node0: 90s third 1,191,704 submitted tri, shadows507135, custom heroes346810. В одном ракурсе Sakura body 62709 triangles/pass. Корень проблемы — перспектива, широкий visibility, vegetation/character shadows; нельзя слепо упрощать generic names.
+- Lab ART-PERSPECTIVE-LOD-1810-025: +4 draws, −31608/−11280 tris third; CPU wall mixed. Не считать победой, сохранить opt-in.
+- Lab ART-MINT-LOD-1810-026: coin 2716→984 tris, fixed matched instances, 0 additional draw; no GPU timer. Small geometry win, not mobile acceptance. ART-AREA-RING-LOD-1810-027 and native-shadow-clip-lab-report.md similarly evidence-limited, don't repeat.
+- Lab perspective-retention-report.md: two repeated perspective-night Standard links removed (8→6 live in scoped paired replay, first unique links remain), no draw/triangle/texture delta, +2 cache references, not hardware. Scope/lifetime before merge.
+
+## Вывод и первый следующий технический шаг
+Основную игру не переписывать. На базе этой границы определить renderer facade + неизменяемый визуальный snapshot, budget/profile descriptors и отдельный версионированный worker contract; внедрять по необходимости, не выносить симуляцию вслепую. Сначала выпустить/не выпускать отдельно 181.1 согласно существующему разрешению; получить matched 181.0/candidate phone evidence. Затем targeted shader attribution, lifecycle, mobile device and exact native image A/B. Независимые WORLD and asset tasks продолжаются. План и gate — LAST_CITY_HYBRID_ENGINE_ARCHITECTURE.md.

@@ -210,3 +210,7 @@ Original House1 roof/frame plus Temple1_Ruin exact footing, partial asymmetrical
 
 
 [Isolated architecture source and native QA (no standalone GLB)](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/1176f89c0f02926e771be4e6cc7bdf75400268cc).
+
+
+## K041 — hybrid engine architecture audit and decision (ENGINE BOT, reviewed by QA/Dot)
+Detailed source baseline and official primary-source references in HYBRID_ENGINE_SOURCE_AUDIT.md and LAST_CITY_HYBRID_ENGINE_ARCHITECTURE.md, separate AI_QA_REPORT_HYBRID.md. Existing fixed simulation and renderer facade already exist; drawFrame interpolation temporarily mutates positions, hence no naive worker port. Real S25 180.7 worst347.5ms interval/329.7 render/141.9 shader callback sum, nested main wall not GPU. Later Ultra no release field/nonmatching settings. 181.1 private exact CI6/6 shadow reductions are submitted workload, not device FPS or authorization. Principles RDG/URP explicit passes and resource lifetime, Godot capability profiles, CryEngine LOD, Babylon WebGL baseline/WebGPU WGSL optional, KTX2/meshopt offline asset and fallback, Wasm only profiled hotspot. P0–P6 and acceptance matrix agreed as technical roadmap, not production implementation. Artistic development continues in same lab. No money/new framework/duplicate tests.
