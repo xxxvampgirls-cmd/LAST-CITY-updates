@@ -1,7 +1,7 @@
 // Installed only by the native browser regression immediately before reset.
 // Does not change reset, timeouts, asset state, or rendering.
 module.exports = function installResetReadinessAudit() {
-  const start=performance.now(),events=[],limit=100;
+  const start=performance.now(),events=[],limit=320;
   let dropped=0,phaseObject,restorePhase=null;
   function mark(stage,details={}) {
     if(events.length>=limit){dropped++;return;}
@@ -46,8 +46,24 @@ module.exports = function installResetReadinessAudit() {
   });
   if(step)observer.observe(step,{childList:true,subtree:true,characterData:true});
   if(pct)observer.observe(pct,{childList:true,subtree:true,characterData:true});
+  // Read names and timestamps only, never alter readiness or invoke any additional compilation.
+  const disposers=[];
+  function traceAsync(proto,name,stage,describe) {
+    if(!proto||typeof proto[name]!=='function')return;
+    const original=proto[name];let calls=0;
+    const wrapper=function(...args){
+      const n=++calls,begin=performance.now(),details=describe(this,args);
+      mark(stage+'-begin',{n,...details});
+      let result;try{result=original.apply(this,args)}catch(e){mark(stage+'-error',{n,...details,message:String(e?.message||e)});throw e}
+      Promise.resolve(result).then(()=>mark(stage+'-end',{n,...details,elapsed:Math.round((performance.now()-begin)*10)/10}),e=>mark(stage+'-error',{n,...details,elapsed:Math.round((performance.now()-begin)*10)/10,message:String(e?.message||e)}));
+      return result;
+    };
+    proto[name]=wrapper;disposers.push(()=>{if(proto[name]===wrapper)proto[name]=original});
+  }
+  traceAsync(window.BABYLON?.Material?.prototype,'forceCompilationAsync','material-compile',(m,args)=>({material:m.name,mesh:args[0]?.name,instances:!!args[1]?.useInstances}));
+  traceAsync(window.BABYLON?.Scene?.prototype,'whenReadyAsync','scene-ready',(s)=>({meshes:s.meshes?.length,materials:s.materials?.length,textures:s.textures?.length}));
   window.__finishResetReadinessAudit=()=>{
-    observer.disconnect();if(proto.getImageData===wrapped)proto.getImageData=original;
+    observer.disconnect();for(const dispose of disposers)dispose();if(proto.getImageData===wrapped)proto.getImageData=original;
     restorePhase?.();
     if(!previous||previous.configurable!==false)Object.defineProperty(window,'__turboPrep',{configurable:true,enumerable:true,writable:true,value:phaseObject});
     const result={events:events.slice(),dropped,elapsed:Math.round((performance.now()-start)*10)/10};

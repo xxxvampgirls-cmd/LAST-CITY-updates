@@ -12,14 +12,18 @@ export function isPerspectiveFoliageEffect(name,opts,legacyDefines){
  const required=['MAINUV1','UV1','DIFFUSE','DIFFUSEDIRECTUV 1','NORMAL','VERTEXCOLOR','NUM_BONE_INFLUENCERS 0','INSTANCES','THIN_INSTANCES','SHADOWS','CAMERA_PERSPECTIVE','MAXLIGHTCOUNT 3'];
  return required.every(f=>flags.has(f))&&(flags.has('ALPHABLEND')||flags.has('ALPHATEST'))&&!flags.has('DETAIL')&&!flags.has('EMISSIVE')&&!flags.has('LC_SMART_GROUND');
 }
-export function retainPbrEffects(engine,maxEntries=64,{retainPerspectiveFoliage=false}={}){
- const original=engine.createEffect,holds=new Map();let active=true,acquired=0,evicted=0,standardWarm=0,perspectiveAcquired=0,perspectiveEvicted=0;
- const limit=Math.max(0,Math.floor(maxEntries));
+export function retainPbrEffects(engine,maxEntries=64,{retainPerspectiveFoliage=false,maxWorldStandardEntries=0}={}){
+ const original=engine.createEffect,holds=new Map(),worldHolds=new Map();let worldWarm=0,worldHits=0,worldAcquired=0,worldEvicted=0;let active=true,acquired=0,evicted=0,standardWarm=0,perspectiveAcquired=0,perspectiveEvicted=0;
+ const limit=Math.max(0,Math.floor(maxEntries)),worldLimit=Math.max(0,Math.min(32,Math.floor(maxWorldStandardEntries)||0));
  function wrapped(...args){
   const effect=original.apply(this,args);
   const perspective=retainPerspectiveFoliage&&isPerspectiveFoliageEffect(args[0],args[1],args[4]);
-  if(!active||this!==engine||!limit||!effect||!(isPbr(args[0])||standardWarm&&isStandard(args[0])||perspective))return effect;
+  if(!active||this!==engine||!effect)return effect;
+  const ordinary=limit>0&&(isPbr(args[0])||standardWarm&&isStandard(args[0])||perspective);
+  const world=worldLimit>0&&worldWarm>0&&isStandard(args[0]);
+  if(!ordinary&&!world)return effect;
   if(holds.has(effect)){const classification=holds.get(effect);holds.delete(effect);holds.set(effect,classification);return effect;}
+  if(worldHolds.has(effect)){worldHolds.delete(effect);worldHolds.set(effect,true);if(world)worldHits++;return effect;}
   // A cache hit acquires ownership through the engine's ordinary public API.
   // Suppress duplicate callbacks; the caller's original invocation is untouched.
   const pinArgs=args.slice();
@@ -27,6 +31,11 @@ export function retainPbrEffects(engine,maxEntries=64,{retainPerspectiveFoliage=
   pinArgs[6]=undefined;pinArgs[7]=undefined;
   const pin=original.apply(this,pinArgs);
   if(pin!==effect){pin?.dispose();return effect;} // never substitute a shader
+  if(world&&!ordinary){
+   worldHolds.set(effect,true);worldAcquired++;
+   if(worldHolds.size>worldLimit){const oldest=worldHolds.keys().next().value;worldHolds.delete(oldest);oldest.dispose();worldEvicted++}
+   return effect;
+  }
   holds.set(effect,perspective?'perspective':'other');acquired++;if(perspective)perspectiveAcquired++;
   if(holds.size>limit){const oldest=holds.keys().next().value;if(holds.get(oldest)==='perspective')perspectiveEvicted++;holds.delete(oldest);oldest.dispose();evicted++}
   return effect;
@@ -34,8 +43,9 @@ export function retainPbrEffects(engine,maxEntries=64,{retainPerspectiveFoliage=
  engine.createEffect=wrapped;
  return {
   async withStandard(fn){standardWarm++;try{return await fn()}finally{standardWarm--}},
-  info(){return{retained:holds.size,limit,acquired,evicted,...(retainPerspectiveFoliage?{perspectiveAcquired,perspectiveEvicted,currentPerspective:[...holds.values()].filter(x=>x==='perspective').length}:{})}},
-  dispose(){if(!active)return;active=false;if(engine.createEffect===wrapped)engine.createEffect=original;for(const effect of holds.keys())effect.dispose();holds.clear()}
+  async withWorldStandard(fn){worldWarm++;try{return await fn()}finally{worldWarm--}},
+  info(){return{retained:holds.size,limit,acquired,evicted,...(worldLimit?{worldRetained:worldHolds.size,worldLimit,worldHits,worldAcquired,worldEvicted}:{}),...(retainPerspectiveFoliage?{perspectiveAcquired,perspectiveEvicted,currentPerspective:[...holds.values()].filter(x=>x==='perspective').length}:{})}},
+  dispose(){if(!active)return;active=false;if(engine.createEffect===wrapped)engine.createEffect=original;for(const effect of holds.keys())effect.dispose();holds.clear();for(const effect of worldHolds.keys())effect.dispose();worldHolds.clear()}
  };
 }
 
