@@ -1,0 +1,1126 @@
+{
+  "status": "CHECK_FAILED",
+  "errors": [
+    "all applied contact samples complete/resolved",
+    "actual support bound ('basalt', 2511.9500845322605, 672.2633859153125, 38)",
+    "actual support bound ('basalt', 2416.9500845322605, 782.2633859153125, 32)",
+    "actual support bound ('basalt', 2405.9340151724173, 774.564047251562, 16)",
+    "actual support bound ('basalt', 2412.214234375457, 773.1843263113498, 17.28)",
+    "actual support bound ('maple', 2518.5376659643057, 643.4013058508249, 18.08101812149398)",
+    "actual support bound ('maple', 2519.4831088466844, 705.2677218971047, 22.872304383986627)",
+    "actual support bound ('maple', 2407.6137847724194, 805.6110178660432, 23.11371497057378)",
+    "actual support bound ('maple', 2415.309935374854, 758.3199772684854, 16.1920388045907)",
+    "native low stone gap ('basalt', 2511.9500845322605, 672.2633859153125, 38)",
+    "native low stone gap ('basalt', 2416.9500845322605, 782.2633859153125, 32)",
+    "native low stone gap ('basalt', 2405.9340151724173, 774.564047251562, 16)",
+    "native low stone gap ('basalt', 2412.214234375457, 773.1843263113498, 17.28)"
+  ],
+  "notes": [
+    "tree terrain-only gap >.65, verify stone support: ('maple', 2518.5376659643057, 643.4013058508249, 18.08101812149398) 3.8646621914260244",
+    "tree terrain-only gap >.65, verify stone support: ('maple', 2542.121997386521, 657.7333584838279, 22.68833550732117) 1.5684534581235816",
+    "tree terrain-only gap >.65, verify stone support: ('maple', 2519.4831088466844, 705.2677218971047, 22.872304383986627) 3.892624054466175",
+    "tree terrain-only gap >.65, verify stone support: ('maple', 2441.737236549739, 786.1619907443579, 16.776792017892003) 1.6619573476902616",
+    "tree terrain-only gap >.65, verify stone support: ('maple', 2407.6137847724194, 805.6110178660432, 23.11371497057378) 4.217637359017294",
+    "tree terrain-only gap >.65, verify stone support: ('maple', 2415.309935374854, 758.3199772684854, 16.1920388045907) 4.096433679452183",
+    "tree terrain-only gap >.65, verify stone support: ('pine', 2539.9347036256013, 685.7400681876621, 20.152728256639094) 1.1786877492782288"
+  ],
+  "roles": {
+    "root-datum": 13,
+    "bedrock-datum": 8,
+    "root-linked-understory": 7
+  },
+  "contact": {
+    "baselineMax": 22.028713295404458,
+    "candidateMax": 7.528713295404458,
+    "changedMatrices": 12,
+    "missing": 0,
+    "rejected": 8
+  },
+  "nativeProbes": [
+    {
+      "id": [
+        "maple",
+        2518.5376659643057,
+        643.4013058508249,
+        18.08101812149398
+      ],
+      "maxGap": [
+        3.8646621914260244,
+        3.8646621914260244
+      ],
+      "minGap": [
+        -2.347318020329496,
+        -2.347318020329496
+      ],
+      "samples": 152,
+      "missing": 0
+    },
+    {
+      "id": [
+        "maple",
+        2542.121997386521,
+        657.7333584838279,
+        22.68833550732117
+      ],
+      "maxGap": [
+        1.5684534581235816,
+        1.5684534581235816
+      ],
+      "minGap": [
+        -4.489011778080162,
+        -4.489011778080162
+      ],
+      "samples": 152,
+      "missing": 0
+    },
+    {
+      "id": [
+        "maple",
+        2519.4831088466844,
+        705.2677218971047,
+        22.872304383986627
+      ],
+      "maxGap": [
+        3.892624054466175,
+        3.892624054466175
+      ],
+      "minGap": [
+        -1.400341451701678,
+        -1.400341451701678
+      ],
+      "samples": 152,
+      "missing": 0
+    },
+    {
+      "id": [
+        "maple",
+        2489.56381339167,
+        700.3348820337764,
+        18.709805158013477
+      ],
+      "maxGap": [
+        2.229531819620579,
+        -0.8717241719092428
+      ],
+      "minGap": [
+        -3.554618433907244,
+        -6.655874425437066
+      ],
+      "samples": 152,
+      "missing": 0
+    },
+    {
+      "id": [
+        "maple",
+        2441.737236549739,
+        786.1619907443579,
+        16.776792017892003
+      ],
+      "maxGap": [
+        1.6619573476902616,
+        1.6619573476902616
+      ],
+      "minGap": [
+        -2.5839244763674536,
+        -2.5839244763674536
+      ],
+      "samples": 152,
+      "missing": 0
+    },
+    {
+      "id": [
+        "maple",
+        2429.81115341266,
+        804.8726436845441,
+        17.082071788311005
+      ],
+      "maxGap": [
+        2.3963328062862814,
+        -0.2500000000000142
+      ],
+      "minGap": [
+        -1.626898320007765,
+        -4.2732311262940605
+      ],
+      "samples": 152,
+      "missing": 0
+    },
+    {
+      "id": [
+        "maple",
+        2407.6137847724194,
+        805.6110178660432,
+        23.11371497057378
+      ],
+      "maxGap": [
+        4.217637359017294,
+        4.217637359017294
+      ],
+      "minGap": [
+        -3.4189130109147996,
+        -3.4189130109147996
+      ],
+      "samples": 152,
+      "missing": 0
+    },
+    {
+      "id": [
+        "maple",
+        2396.508486624034,
+        768.133889950189,
+        18.85676292873919
+      ],
+      "maxGap": [
+        3.2201197277943976,
+        0.10443168976297734
+      ],
+      "minGap": [
+        -2.949602738833619,
+        -6.0652907768650355
+      ],
+      "samples": 152,
+      "missing": 0
+    },
+    {
+      "id": [
+        "maple",
+        2415.309935374854,
+        758.3199772684854,
+        16.1920388045907
+      ],
+      "maxGap": [
+        4.096433679452183,
+        4.096433679452183
+      ],
+      "minGap": [
+        -1.312661315101014,
+        -1.312661315101014
+      ],
+      "samples": 152,
+      "missing": 0
+    },
+    {
+      "id": [
+        "pine",
+        2476.0933182341873,
+        672.2633859153125,
+        22.89814197681844
+      ],
+      "maxGap": [
+        1.0845115835635148,
+        -0.8519464776948382
+      ],
+      "minGap": [
+        -2.5433610052897784,
+        -4.479819066548128
+      ],
+      "samples": 22,
+      "missing": 0
+    },
+    {
+      "id": [
+        "pine",
+        2539.9347036256013,
+        685.7400681876621,
+        20.152728256639094
+      ],
+      "maxGap": [
+        1.1786877492782288,
+        1.1786877492782288
+      ],
+      "minGap": [
+        -2.3010874207373497,
+        -2.3010874207373497
+      ],
+      "samples": 22,
+      "missing": 0
+    },
+    {
+      "id": [
+        "pine",
+        2437.0377887453174,
+        763.8627618094196,
+        15.663402408212422
+      ],
+      "maxGap": [
+        0.06801726724759405,
+        0.06801726724759405
+      ],
+      "minGap": [
+        -1.7237786760893776,
+        -1.7237786760893776
+      ],
+      "samples": 22,
+      "missing": 0
+    },
+    {
+      "id": [
+        "pine",
+        2388.7799190901437,
+        790.7555024639232,
+        18.585618181377647
+      ],
+      "maxGap": [
+        0.4904582663321655,
+        0.4904582663321655
+      ],
+      "minGap": [
+        -2.81592402773391,
+        -2.81592402773391
+      ],
+      "samples": 22,
+      "missing": 0
+    },
+    {
+      "id": [
+        "basalt",
+        2511.9500845322605,
+        672.2633859153125,
+        38
+      ],
+      "maxGap": [
+        21.832690329959295,
+        7.332690329959291
+      ],
+      "minGap": [
+        5.303365323132624,
+        -9.196634676867372
+      ],
+      "samples": 41,
+      "missing": 0
+    },
+    {
+      "id": [
+        "basalt",
+        2494.80197754183,
+        682.0817374391047,
+        17.48
+      ],
+      "maxGap": [
+        3.9276047971225765,
+        -2.249719254900029
+      ],
+      "minGap": [
+        -6.202038031972478,
+        -12.379362083995083
+      ],
+      "samples": 41,
+      "missing": 0
+    },
+    {
+      "id": [
+        "basalt",
+        2496.002850829951,
+        672.9016156889312,
+        19
+      ],
+      "maxGap": [
+        11.304750964339458,
+        0.32275096433945905
+      ],
+      "minGap": [
+        -7.1801648730074135,
+        -18.162164873007413
+      ],
+      "samples": 41,
+      "missing": 0
+    },
+    {
+      "id": [
+        "basalt",
+        2500.9483043075056,
+        667.0839620201099,
+        20.520000000000003
+      ],
+      "maxGap": [
+        13.61262873900571,
+        -0.6684620026556516
+      ],
+      "minGap": [
+        -8.673151131664653,
+        -22.954241873326016
+      ],
+      "samples": 41,
+      "missing": 0
+    },
+    {
+      "id": [
+        "basalt",
+        2416.9500845322605,
+        782.2633859153125,
+        32
+      ],
+      "maxGap": [
+        16.210477338783313,
+        1.7104773387833152
+      ],
+      "minGap": [
+        3.616987575605716,
+        -10.883012424394284
+      ],
+      "samples": 41,
+      "missing": 0
+    },
+    {
+      "id": [
+        "basalt",
+        2400.4504946208463,
+        780.1062737821208,
+        14.72
+      ],
+      "maxGap": [
+        5.722163931417114,
+        0.28216393141711293
+      ],
+      "minGap": [
+        -6.571665213968192,
+        -12.011665213968193
+      ],
+      "samples": 41,
+      "missing": 0
+    },
+    {
+      "id": [
+        "basalt",
+        2405.9340151724173,
+        774.564047251562,
+        16
+      ],
+      "maxGap": [
+        13.197753287379658,
+        3.9497532873796573
+      ],
+      "minGap": [
+        -4.484452382586312,
+        -13.732452382586313
+      ],
+      "samples": 41,
+      "missing": 0
+    },
+    {
+      "id": [
+        "basalt",
+        2412.214234375457,
+        773.1843263113498,
+        17.28
+      ],
+      "maxGap": [
+        14.884654041225643,
+        1.8286540412256418
+      ],
+      "minGap": [
+        1.1812999064867569,
+        -11.874700093513244
+      ],
+      "samples": 41,
+      "missing": 0
+    }
+  ],
+  "frames": {
+    "grove-day-overhead": {
+      "counts": [
+        [
+          120,
+          347492,
+          128
+        ],
+        [
+          120,
+          347492,
+          128
+        ]
+      ],
+      "cpuMedianMs": [
+        13.700000000186265,
+        17.700000000186265
+      ],
+      "cpuP95Ms": [
+        28.200000000186265,
+        25.399999999906868
+      ],
+      "intervalSamplesMs": [
+        [
+          917.7000000001863,
+          506.60000000009313,
+          961.8999999999069,
+          22.899999999906868,
+          901.7999999998137,
+          463.3000000002794,
+          408.79999999981374
+        ],
+        [
+          1616.2999999998137,
+          514.2000000001863,
+          450.29999999981374,
+          1014.3999999999069,
+          930.5,
+          1419.8999999999069,
+          63.200000000186265
+        ]
+      ],
+      "changedPixelsGt12": 2.2563223214097032
+    },
+    "grove-night-overhead": {
+      "counts": [
+        [
+          154,
+          367467,
+          128
+        ],
+        [
+          154,
+          367467,
+          128
+        ]
+      ],
+      "cpuMedianMs": [
+        21.300000000279397,
+        18.199999999720603
+      ],
+      "cpuP95Ms": [
+        23.899999999906868,
+        35.5
+      ],
+      "intervalSamplesMs": [
+        [
+          81.1999999997206,
+          349.10000000009313,
+          32.200000000186265,
+          378.29999999981374,
+          381.70000000018626,
+          37.89999999990687,
+          432.60000000009313
+        ],
+        [
+          235.39999999990687,
+          164.20000000018626,
+          359.29999999981374,
+          506.39999999990687,
+          694.1000000000931,
+          422.29999999981374,
+          370.5
+        ]
+      ],
+      "changedPixelsGt12": 1.6341280071970463
+    },
+    "grove-day-third": {
+      "counts": [
+        [
+          160,
+          953437,
+          128
+        ],
+        [
+          160,
+          953437,
+          128
+        ]
+      ],
+      "cpuMedianMs": [
+        18.100000000093132,
+        15.100000000093132
+      ],
+      "cpuP95Ms": [
+        25,
+        30.899999999906868
+      ],
+      "intervalSamplesMs": [
+        [
+          40,
+          538.7000000001863,
+          38,
+          366.70000000018626,
+          34,
+          358.6999999997206,
+          50.700000000186265
+        ],
+        [
+          373.59999999962747,
+          62.40000000037253,
+          45.09999999962747,
+          296.5,
+          120.3000000002794,
+          716.6000000000931,
+          383.39999999990687
+        ]
+      ],
+      "changedPixelsGt12": 3.198066699471995
+    },
+    "grove-night-third": {
+      "counts": [
+        [
+          201,
+          976846,
+          128
+        ],
+        [
+          201,
+          976846,
+          128
+        ]
+      ],
+      "cpuMedianMs": [
+        22.399999999906868,
+        19.700000000186265
+      ],
+      "cpuP95Ms": [
+        59.60000000009313,
+        25.600000000093132
+      ],
+      "intervalSamplesMs": [
+        [
+          185.39999999990687,
+          429.3000000002794,
+          555.2999999998137,
+          622.8000000002794,
+          122.6999999997206,
+          121.20000000018626,
+          612.5
+        ],
+        [
+          977.5,
+          276.1999999997206,
+          603.6000000000931,
+          577.6000000000931,
+          1142,
+          635.7000000001863,
+          638.3999999999069
+        ]
+      ],
+      "changedPixelsGt12": 2.107943619112022
+    },
+    "grove-reverse-third": {
+      "counts": [
+        [
+          173,
+          679909,
+          132
+        ],
+        [
+          173,
+          679909,
+          132
+        ]
+      ],
+      "cpuMedianMs": [
+        18.200000000186265,
+        19.600000000093132
+      ],
+      "cpuP95Ms": [
+        24.699999999720603,
+        51.89999999990687
+      ],
+      "intervalSamplesMs": [
+        [
+          558.9000000003725,
+          1192.1999999997206,
+          34.3000000002794,
+          24.399999999906868,
+          27.299999999813735,
+          21.899999999906868,
+          27.90000000037253
+        ],
+        [
+          26.5,
+          1067.5,
+          550.9000000003725,
+          544.2999999998137,
+          36.89999999990687,
+          26.700000000186265,
+          60.6999999997206
+        ]
+      ],
+      "changedPixelsGt12": 2.5308908458038863
+    }
+  },
+  "material": {
+    "key": "basalt",
+    "vertices": 915,
+    "changed": 915,
+    "meanAbsRGB": 0.04410905497104527,
+    "contactWeight": 0.34594509224019065,
+    "sideWeight": 0.46443745732851976,
+    "addedResidentColorBytes": 0,
+    "temporaryBytes": 14640
+  },
+  "shader": {
+    "mode": "B",
+    "active": true,
+    "garden": true,
+    "gardenSoft": true,
+    "texture": "Nature material detail atlas",
+    "dimensions": {
+      "width": 512,
+      "height": 256
+    },
+    "legacyDetail": false,
+    "ready": true,
+    "sourceContains": true,
+    "naturalWorldRelief": true,
+    "samplers": [
+      "diffuseSampler",
+      "lcTerrainDetailSampler",
+      "shadowTexture1"
+    ],
+    "baseTexture": {
+      "width": 2048,
+      "height": 2048
+    },
+    "material": "moss / limestone",
+    "sectorCount": 18
+  },
+  "occlusion": {
+    "playerStart": {
+      "x": 2580,
+      "y": 770,
+      "angle": -2.768604931789055
+    },
+    "rows": [
+      {
+        "delta": 0,
+        "player": {
+          "x": 2580,
+          "y": 770
+        },
+        "camera": [
+          2740.173758109347,
+          81.8745134235355,
+          832.6766879559566
+        ],
+        "target": [
+          2535.710096766514,
+          56.517513570565725,
+          752.6691597084683
+        ],
+        "inspection": {
+          "eye": {
+            "x": 2740.173758109347,
+            "y": 832.6766879559566,
+            "z": 81.8745134235355
+          },
+          "player": {
+            "x": 2580,
+            "y": 770
+          },
+          "batches": [
+            {
+              "key": "maple",
+              "opaque": 35,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "maple-rich",
+              "opaque": 20,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "pine",
+              "opaque": 43,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "sakura-rich",
+              "opaque": 1,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "sakura",
+              "opaque": 3,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "bamboo",
+              "opaque": 11,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "sakura-landmark",
+              "opaque": 0,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "pine",
+              "opaque": 1,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "bamboo",
+              "opaque": 0,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "maple-rich",
+              "opaque": 1,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            }
+          ]
+        }
+      },
+      {
+        "delta": 1.5707963267948966,
+        "player": {
+          "x": 2580,
+          "y": 770
+        },
+        "camera": [
+          2517.3233120440436,
+          81.15751356124878,
+          930.1737581093471
+        ],
+        "target": [
+          2597.330832066236,
+          56.517513733291025,
+          725.7100958304119
+        ],
+        "inspection": {
+          "eye": {
+            "x": 2517.3233120440436,
+            "y": 930.1737581093471,
+            "z": 81.15751356124878
+          },
+          "player": {
+            "x": 2580,
+            "y": 770
+          },
+          "batches": [
+            {
+              "key": "maple",
+              "opaque": 35,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "maple-rich",
+              "opaque": 20,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "pine",
+              "opaque": 43,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "sakura-rich",
+              "opaque": 1,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "sakura",
+              "opaque": 3,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "bamboo",
+              "opaque": 11,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "sakura-landmark",
+              "opaque": 0,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "pine",
+              "opaque": 1,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "bamboo",
+              "opaque": 0,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "maple-rich",
+              "opaque": 1,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            }
+          ]
+        }
+      },
+      {
+        "delta": 3.141592653589793,
+        "player": {
+          "x": 2580,
+          "y": 770
+        },
+        "camera": [
+          2419.826241890653,
+          81.502578537172,
+          707.3233120440434
+        ],
+        "target": [
+          2624.2899118261817,
+          56.51751350907348,
+          787.3308301946552
+        ],
+        "inspection": {
+          "eye": {
+            "x": 2419.826241890653,
+            "y": 707.3233120440434,
+            "z": 81.502578537172
+          },
+          "player": {
+            "x": 2580,
+            "y": 770
+          },
+          "batches": [
+            {
+              "key": "maple",
+              "opaque": 35,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "maple-rich",
+              "opaque": 20,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "pine",
+              "opaque": 43,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "sakura-rich",
+              "opaque": 1,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "sakura",
+              "opaque": 3,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "bamboo",
+              "opaque": 11,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "sakura-landmark",
+              "opaque": 0,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "pine",
+              "opaque": 1,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "bamboo",
+              "opaque": 0,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "maple-rich",
+              "opaque": 1,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            }
+          ]
+        }
+      },
+      {
+        "delta": 4.71238898038469,
+        "player": {
+          "x": 2580,
+          "y": 770
+        },
+        "camera": [
+          2642.6766879559564,
+          81.15751356124878,
+          609.8262418906529
+        ],
+        "target": [
+          2562.669167933764,
+          56.51751373329101,
+          814.2899041695882
+        ],
+        "inspection": {
+          "eye": {
+            "x": 2642.6766879559564,
+            "y": 609.8262418906529,
+            "z": 81.15751356124878
+          },
+          "player": {
+            "x": 2580,
+            "y": 770
+          },
+          "batches": [
+            {
+              "key": "maple",
+              "opaque": 35,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "maple-rich",
+              "opaque": 20,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "pine",
+              "opaque": 43,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "sakura-rich",
+              "opaque": 1,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "sakura",
+              "opaque": 3,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "bamboo",
+              "opaque": 11,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "sakura-landmark",
+              "opaque": 0,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "pine",
+              "opaque": 1,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "bamboo",
+              "opaque": 0,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            },
+            {
+              "key": "maple-rich",
+              "opaque": 1,
+              "ghostEnabled": false,
+              "ghostCount": 0,
+              "alpha": 0.24,
+              "instances": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "SwiftShader wall-time only; not physical device GPU FPS",
+    "native probes lowest2.5% world vertices, not all silhouette or root-lateral contacts",
+    "actual art, hero visibility, phone performance and CI separate gates"
+  ]
+}
