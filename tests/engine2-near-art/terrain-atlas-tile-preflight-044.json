@@ -1,0 +1,74 @@
+{
+  "atlasSHA256": "3b488b556f5d14006a1f3f9e44be8cdee749fde8a63ccbd838df272e534a2c43",
+  "periods": [
+    29,
+    39,
+    35,
+    35,
+    35,
+    35
+  ],
+  "meanLuma": [
+    0.40882,
+    0.33733,
+    0.52188,
+    0.54992,
+    0.36856,
+    0.65224
+  ],
+  "nativeReference": [
+    "d22e2aa85b2745acc36b79b2684998db9f949b4004f7520f40c078259354e0be",
+    "7b4be81de05a31cee005b966f25495b9d1323001b2c0e2daf2cc7a6163c6f029",
+    "476f5bb637f35eb0b670a8c31dd72b68469ee12fdc5f0f6e3cf8cfc70909cb6d",
+    "d12081b8492e71522502d1dc56e278d89cb4c07be79bd63900c4ab40cea6b3d7",
+    "7f06c200f5a27d7ae6a659eabd2d18376d66e40dbaa35d73b05934a9feeede94",
+    "9fbc59139cb62ea0a0773f8682c999989475a711ed58c48139c58feb1a6dbf19"
+  ],
+  "results": [
+    {
+      "cpu": false,
+      "elapsed": 218.29999999993015,
+      "timings": [
+        186.29999999993015,
+        26.099999999976717,
+        1.5,
+        1.5,
+        1.400000000023283,
+        1.2999999999301508
+      ],
+      "hashes": [
+        "d22e2aa85b2745acc36b79b2684998db9f949b4004f7520f40c078259354e0be",
+        "7b4be81de05a31cee005b966f25495b9d1323001b2c0e2daf2cc7a6163c6f029",
+        "476f5bb637f35eb0b670a8c31dd72b68469ee12fdc5f0f6e3cf8cfc70909cb6d",
+        "d12081b8492e71522502d1dc56e278d89cb4c07be79bd63900c4ab40cea6b3d7",
+        "7f06c200f5a27d7ae6a659eabd2d18376d66e40dbaa35d73b05934a9feeede94",
+        "9fbc59139cb62ea0a0773f8682c999989475a711ed58c48139c58feb1a6dbf19"
+      ],
+      "tileBytes": 87144,
+      "exactReference": true
+    },
+    {
+      "cpu": true,
+      "elapsed": 8.20000000006985,
+      "timings": [
+        5.300000000046566,
+        0.6999999999534339,
+        0.40000000002328306,
+        0.5,
+        0.7000000000698492,
+        0.5
+      ],
+      "hashes": [
+        "7a5e01c55aca2d0153632926d86a0963ac69557115b66b932d04d900dd188280",
+        "d55d80c15ba3ab739aade4b58df008e5c690df0280b97d1291f0eda2cc65804d",
+        "40aada9f37e6ffc84da4180f9e8664cca65ad5fad6409ead78176bed690862e1",
+        "8984f157c17dc1ce10ca51dfcefda792dc1d369673006bf22e722fa28e3da940",
+        "25607c5966b2a74dab091f3ce759b8d1a2ac0b62060399abc8a118197bae1a29",
+        "629a438619926a25889b9921bdf2e6a263d24d43e1804f4b36dd898ab31d1a0c"
+      ],
+      "tileBytes": 87144,
+      "exactReference": false
+    }
+  ],
+  "note": "Standalone extraction preflight, not full match or end-to-end native speed proof"
+}

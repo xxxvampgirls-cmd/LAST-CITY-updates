@@ -1,0 +1,309 @@
+{
+  "reports": [
+    {
+      "file": "house-0.glb",
+      "sha256": "90b5a0ec9ac207ccd6d866851a89f6965341a8d13cf57f6a54d178f429a62d62",
+      "mesh": {
+        "vertices": 5786,
+        "triangles": 2892,
+        "bounds": {
+          "lo": [
+            1610.571533203125,
+            0.6816200017929077,
+            546.2371826171875
+          ],
+          "hi": [
+            1889.428466796875,
+            143.9669189453125,
+            716.4579467773438
+          ],
+          "span": [
+            278.85693359375,
+            143.2852989435196,
+            170.22076416015625
+          ]
+        },
+        "minNormal": 0.9999999677754586,
+        "maxNormal": 1.0000000334107098,
+        "normalOutliers": 0,
+        "degenerate": 0,
+        "inverted": 0,
+        "mixedTile": 0,
+        "edgeLeak": 0,
+        "duplicateTriangles": 96,
+        "tiles": [
+          1882,
+          288,
+          420,
+          302
+        ],
+        "valid": true
+      },
+      "scale": {
+        "radius": 156.73132030135312,
+        "declaredRadius": 163.88690109711874,
+        "height": 143.2852989435196,
+        "heroRatio": 2.985110394656658,
+        "doorHeight": 52,
+        "doorWidth": 47.407966433791444,
+        "doorBottom": 12,
+        "doorTop": 12,
+        "doorReadable": true,
+        "entry": -26.203983216895722,
+        "steps": 4,
+        "rise": 2.7639479742750415,
+        "toeGap": 2.763947974275041,
+        "stepSamples": [
+          {
+            "index": 0,
+            "expectedTop": 23.118408154851867,
+            "matchedVertices": 12
+          },
+          {
+            "index": 1,
+            "expectedTop": 20.354460180576826,
+            "matchedVertices": 12
+          },
+          {
+            "index": 2,
+            "expectedTop": 17.59051220630178,
+            "matchedVertices": 12
+          },
+          {
+            "index": 3,
+            "expectedTop": 14.826564232026742,
+            "matchedVertices": 12
+          }
+        ],
+        "terrainVerticesBelow": 144,
+        "terrainVerticesAbove": 5642,
+        "limitations": "Closed decorative door, not a traversable portal. Stair expected top and toe sampled from supplied terrain; no physical collision claim."
+      },
+      "eaves": {
+        "sampled": 332,
+        "supported": 310,
+        "missing": 22,
+        "minDepth": 0.788400853491737,
+        "maxDepth": 5.50066040880921,
+        "limitation": "Centroid geometry ray only; misses can be caps/ribs/ventilation, inspect affected real mesh before plugging."
+      }
+    },
+    {
+      "file": "temple-1.glb",
+      "sha256": "2588d5860c98691dd2fb8f036aa2ca4aa9471b0d35e6dad33b775b78c82286b2",
+      "mesh": {
+        "vertices": 12848,
+        "triangles": 6392,
+        "bounds": {
+          "lo": [
+            2016.1217041015625,
+            -4.179214000701904,
+            481.1118469238281
+          ],
+          "hi": [
+            2363.87841796875,
+            260.25347900390625,
+            786.588134765625
+          ],
+          "span": [
+            347.7567138671875,
+            264.43269300460815,
+            305.4762878417969
+          ]
+        },
+        "minNormal": 0.999999959964213,
+        "maxNormal": 1.0000000396294972,
+        "normalOutliers": 0,
+        "degenerate": 0,
+        "inverted": 0,
+        "mixedTile": 0,
+        "edgeLeak": 0,
+        "duplicateTriangles": 0,
+        "tiles": [
+          4110,
+          552,
+          1256,
+          474
+        ],
+        "valid": true
+      },
+      "scale": {
+        "radius": 226.63662539483332,
+        "declaredRadius": 234.29372693344635,
+        "height": 264.43269300460815,
+        "heroRatio": 5.5090144375960035,
+        "doorHeight": 52,
+        "doorWidth": 48.59407262317836,
+        "doorBottom": 12,
+        "doorTop": 12,
+        "doorReadable": true,
+        "entry": 0,
+        "steps": 6,
+        "rise": 2.7232421000131164,
+        "toeGap": 2.723242100013117,
+        "stepSamples": [
+          {
+            "index": 0,
+            "expectedTop": 31.17774645876839,
+            "matchedVertices": 12
+          },
+          {
+            "index": 1,
+            "expectedTop": 28.454504358755273,
+            "matchedVertices": 12
+          },
+          {
+            "index": 2,
+            "expectedTop": 25.731262258742156,
+            "matchedVertices": 12
+          },
+          {
+            "index": 3,
+            "expectedTop": 23.00802015872904,
+            "matchedVertices": 12
+          },
+          {
+            "index": 4,
+            "expectedTop": 20.284778058715922,
+            "matchedVertices": 12
+          },
+          {
+            "index": 5,
+            "expectedTop": 17.56153595870281,
+            "matchedVertices": 12
+          }
+        ],
+        "terrainVerticesBelow": 312,
+        "terrainVerticesAbove": 12536,
+        "limitations": "Closed decorative door, not a traversable portal. Stair expected top and toe sampled from supplied terrain; no physical collision claim."
+      },
+      "eaves": {
+        "sampled": 996,
+        "supported": 968,
+        "missing": 28,
+        "minDepth": 0.2246157540982665,
+        "maxDepth": 5.357403848090087,
+        "limitation": "Centroid geometry ray only; misses can be caps/ribs/ventilation, inspect affected real mesh before plugging."
+      }
+    },
+    {
+      "file": "ruin-2.glb",
+      "sha256": "57dfe85d80d8fea9cd1cb2957d3e6fe5a7dfaac4ac62c7d145facd00fc85e051",
+      "mesh": {
+        "vertices": 6229,
+        "triangles": 3107,
+        "bounds": {
+          "lo": [
+            2520.338623046875,
+            -4.224117755889893,
+            523.596435546875
+          ],
+          "hi": [
+            2734.70361328125,
+            165.9119110107422,
+            740.5803833007812
+          ],
+          "span": [
+            214.364990234375,
+            170.13602876663208,
+            216.98394775390625
+          ]
+        },
+        "minNormal": 0.9999999592688119,
+        "maxNormal": 1.0000000366235324,
+        "normalOutliers": 0,
+        "degenerate": 0,
+        "inverted": 0,
+        "mixedTile": 0,
+        "edgeLeak": 0,
+        "duplicateTriangles": 55,
+        "tiles": [
+          1479,
+          540,
+          739,
+          349
+        ],
+        "valid": true
+      },
+      "scale": {
+        "radius": 147.12243304813998,
+        "declaredRadius": 154.43881103601623,
+        "height": 170.13602876663208,
+        "heroRatio": 3.544500599304835,
+        "doorHeight": 52,
+        "doorWidth": 46.02025118144229,
+        "doorBottom": 12,
+        "doorTop": 0,
+        "doorReadable": false,
+        "entry": 0,
+        "steps": 4,
+        "rise": 2.247228636206449,
+        "toeGap": 2.247228636206449,
+        "stepSamples": [
+          {
+            "index": 0,
+            "expectedTop": 15.951173082390044,
+            "matchedVertices": 12
+          },
+          {
+            "index": 1,
+            "expectedTop": 13.703944446183595,
+            "matchedVertices": 12
+          },
+          {
+            "index": 2,
+            "expectedTop": 11.456715809977146,
+            "matchedVertices": 12
+          },
+          {
+            "index": 3,
+            "expectedTop": 9.209487173770697,
+            "matchedVertices": 12
+          }
+        ],
+        "terrainVerticesBelow": 225,
+        "terrainVerticesAbove": 6001,
+        "limitations": "Closed decorative door, not a traversable portal. Stair expected top and toe sampled from supplied terrain; no physical collision claim."
+      },
+      "eaves": {
+        "sampled": 227,
+        "supported": 205,
+        "missing": 22,
+        "minDepth": 0.2826092196532386,
+        "maxDepth": 5.794190640551676,
+        "limitation": "Centroid geometry ray only; misses can be caps/ribs/ventilation, inspect affected real mesh before plugging."
+      }
+    }
+  ],
+  "atlas": {
+    "valid": false,
+    "groups": [
+      {
+        "fingerprint": "ed863673",
+        "bytes": 370746,
+        "assets": [
+          "house"
+        ],
+        "existing": false
+      },
+      {
+        "fingerprint": "29df6cc9",
+        "bytes": 407282,
+        "assets": [
+          "temple"
+        ],
+        "existing": false
+      },
+      {
+        "fingerprint": "fb414829",
+        "bytes": 431540,
+        "assets": [
+          "ruin"
+        ],
+        "existing": false
+      }
+    ],
+    "newTexturesIfAllImported": 3,
+    "reason": "different embedded atlas bytes; reject silent sharing"
+  }
+}

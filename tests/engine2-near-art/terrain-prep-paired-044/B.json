@@ -1,0 +1,95 @@
+{
+  "phase": "B",
+  "query": "/?native=1&gpu=0&nature2=1&natureDetail=1&natureComposition=1&worldArt=B&riverArt=C&shoreArt=1&smartShore=1&smartRiver=B&smartRiverLab=1&worldArtAudit=1&precinctArt=C&bridgeNormals=1&naturalRiverbank=B&focalBridge=B&quarryKit=C&quarryLights=off&perspectiveRetention=1&groundDetail=B&shrineArt=C&mintRim=B&areaRing=B&cinematicNight=1&integratedNature=F&towerPavilion=Q&premiumPrecinct=1&architectRuin=1&architectureTerrainAudit=1&architectureTerrainCandidate=1&treeGroundCandidate=1&shrinePrecinctFinal=1&turboPrecinct044=1&groundBakeHash=1&groundCanvasCPU=1",
+  "lobbyMs": 15176,
+  "clickedToStatusMs": 121571,
+  "wallMs": 136980,
+  "worker": {
+    "applied": true,
+    "preparedMs": 104635,
+    "workerMs": 693.6000000000931,
+    "applyMs": 2.700000000069849,
+    "totalMs": 105435.69999999995,
+    "profile": {
+      "context": {
+        "alpha": false,
+        "colorSpace": "srgb",
+        "colorType": "unorm8",
+        "desynchronized": false,
+        "toneMapping": {
+          "mode": "standard"
+        },
+        "willReadFrequently": true
+      },
+      "W": 2048,
+      "H": 2048,
+      "S": 3000,
+      "periods": [
+        29,
+        39,
+        35,
+        35,
+        35,
+        35
+      ],
+      "strength": 0.82,
+      "chroma": 0.72,
+      "terrainPaint": {
+        "start": 25279.5,
+        "stages": {
+          "initialHalos": 22.099999999976717,
+          "underpaintBattleground": 172.40000000002328,
+          "worldComposition": 170.5,
+          "grassUnderpaint": 17.199999999953434,
+          "rockAndDistrictHalos": 1.2000000000698492,
+          "meadowAndPrecinct": 191.89999999990687,
+          "lanesRiverAndShore": 98.60000000009313,
+          "bushAndCourtyards": 1.099999999976717,
+          "microGroundNoise": 24.900000000023283,
+          "layoutContactAndLitter": 105
+        },
+        "cpuRequested": true,
+        "paintCallMs": 805,
+        "end": 26084.5,
+        "context": {
+          "alpha": false,
+          "colorSpace": "srgb",
+          "colorType": "unorm8",
+          "desynchronized": false,
+          "toneMapping": {
+            "mode": "standard"
+          },
+          "willReadFrequently": true
+        }
+      },
+      "paintToLoaderMs": 110.90000000002328,
+      "atlasTilesMs": 104584,
+      "canvasReadbackMs": 50.699999999953434,
+      "workerCreateMs": 0.2000000000698492,
+      "inputRGBA": "f8b7f32dcb97463e072894f1ba8effec7481762ce0a715fcb83dd1676fd8c07d",
+      "tileRGBA": [
+        "d22e2aa85b2745acc36b79b2684998db9f949b4004f7520f40c078259354e0be",
+        "7b4be81de05a31cee005b966f25495b9d1323001b2c0e2daf2cc7a6163c6f029",
+        "476f5bb637f35eb0b670a8c31dd72b68469ee12fdc5f0f6e3cf8cfc70909cb6d",
+        "d12081b8492e71522502d1dc56e278d89cb4c07be79bd63900c4ab40cea6b3d7",
+        "7f06c200f5a27d7ae6a659eabd2d18376d66e40dbaa35d73b05934a9feeede94",
+        "9fbc59139cb62ea0a0773f8682c999989475a711ed58c48139c58feb1a6dbf19"
+      ],
+      "inputHashMs": 29.699999999953434,
+      "outputRGBA": "e3fa8f106774283509cdd8ecc87c9dba1447abc0c16a5393917716f714c11b07",
+      "outputHashMs": 21.599999999976717
+    }
+  },
+  "prepareMs": 119398.70000000007,
+  "active": true,
+  "errors": [],
+  "engine": {
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+    "viewport": [
+      832,
+      384
+    ],
+    "dpr": 1.440000057220459,
+    "quality": "Ultra"
+  }
+}

@@ -1,0 +1,14 @@
+✔ exact regenerated PR source GLBs match hashes, packed UV/normal/index and actual scale/depth diagnostics (258.821374ms)
+✔ different authored embedded atlases cannot share silently; exact duplicate may reuse (18.382903ms)
+✔ full world-baked review geometry cannot fit existing 044 anchors; strict modular contract rejects footprint and transform/collision drift (15.694426ms)
+✔ decoder rejects corrupt GLB and audit rejects bad index (4.14189ms)
+✔ native review cleanup and modular shared material contracts (mock Babylon, not native render) (30.380018ms)
+✔ inventory diff tracks wrappers separately from distinct internal resources (0.364511ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 663.971036
