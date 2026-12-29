@@ -1,0 +1,69 @@
+{
+  "before": {
+    "ruinReady": true,
+    "ruinTris": 1310,
+    "ruinTexture": "Nature fortress trim",
+    "triangles": 984,
+    "vertices": 1592,
+    "rigs": 10,
+    "mesh": 78,
+    "material": 80,
+    "ringTriangles": 512,
+    "labToggle": "undefined",
+    "ringToggle": "undefined"
+  },
+  "replay": {
+    "ruinReady": true,
+    "ruinTris": 1310,
+    "ruinTexture": "Nature fortress trim",
+    "sameRenderer": true,
+    "triangles": 984,
+    "vertices": 1592,
+    "rigs": 10,
+    "mesh": 78,
+    "material": 80,
+    "ringTriangles": 512,
+    "labToggle": "undefined",
+    "ringToggle": "undefined"
+  },
+  "full": {
+    "time": 628.6333333330903,
+    "over": true,
+    "settled": true,
+    "score": [
+      36,
+      19
+    ],
+    "bases": [
+      1900,
+      0
+    ],
+    "rigs": 10,
+    "passable": 3,
+    "gold": [
+      313,
+      2299,
+      479,
+      797,
+      328,
+      29,
+      988,
+      145,
+      1286,
+      611
+    ],
+    "maxLoot": 19,
+    "maxRadiusFx": 2,
+    "fxSamples": 106,
+    "fxPositive": 13,
+    "instances": 9,
+    "triangles": 984,
+    "ringTriangles": 512
+  },
+  "maxLoot": 23,
+  "maxInstances": 12,
+  "maxRadiusFx": 6,
+  "fxSamples": 6256,
+  "fxPositive": 2076,
+  "errors": []
+}

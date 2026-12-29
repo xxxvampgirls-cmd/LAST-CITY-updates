@@ -1,0 +1,561 @@
+{
+  "status": "PASS_NATIVE_PREMIUM_C_INVARIANTS_ONLY",
+  "worldExact": true,
+  "bankExact": true,
+  "FMarkedTransformsExact": true,
+  "CLayoutExactVsArchivedB": true,
+  "CPlanExactVsArchivedB": true,
+  "C_MosaicCells": 116,
+  "crossRunComparison": true,
+  "FMarkedCount": 272,
+  "decorMoves": 166,
+  "allChangedClear": true,
+  "canonicalGroundPatches": 94,
+  "canonicalStones": 28,
+  "ruin": {
+    "position": [
+      1230,
+      816
+    ],
+    "authoredR": 28.48,
+    "nativeR": 29.619200000000003,
+    "nativeH": 43.620796137242536,
+    "meshTriangles": [
+      1572,
+      1310
+    ]
+  },
+  "authoritativeTowerCount": 18,
+  "capturedTowerRootCount": 11,
+  "towers": [
+    {
+      "name": "tower:0:1313.1:1686.9",
+      "position": [
+        1313.1,
+        2,
+        1686.9
+      ],
+      "triA": 13086,
+      "triC": 13086,
+      "triDelta": 0,
+      "partsA": 50,
+      "partsC": 51,
+      "matchedNamedMotionParts": 37,
+      "turretCapTriangles": [
+        96,
+        60,
+        36
+      ],
+      "turretCapMaterial": "tower:0:300:2055.5405524913276team"
+    },
+    {
+      "name": "tower:0:1583.2781310132323:2700",
+      "position": [
+        1583.2781310132323,
+        2,
+        2700
+      ],
+      "triA": 13086,
+      "triC": 13086,
+      "triDelta": 0,
+      "partsA": 50,
+      "partsC": 51,
+      "matchedNamedMotionParts": 37,
+      "turretCapTriangles": [
+        96,
+        60,
+        36
+      ],
+      "turretCapMaterial": "tower:0:300:2055.5405524913276team"
+    },
+    {
+      "name": "tower:0:300:2055.5405524913276",
+      "position": [
+        300,
+        2,
+        2055.5405524913276
+      ],
+      "triA": 13086,
+      "triC": 13086,
+      "triDelta": 0,
+      "partsA": 50,
+      "partsC": 51,
+      "matchedNamedMotionParts": 37,
+      "turretCapTriangles": [
+        96,
+        60,
+        36
+      ],
+      "turretCapMaterial": "tower:0:300:2055.5405524913276team"
+    },
+    {
+      "name": "tower:0:303.0765243914749:1416.9260670639385",
+      "position": [
+        303.0765243914749,
+        2,
+        1416.9260670639385
+      ],
+      "triA": 13086,
+      "triC": 13086,
+      "triDelta": 0,
+      "partsA": 50,
+      "partsC": 51,
+      "matchedNamedMotionParts": 37,
+      "turretCapTriangles": [
+        96,
+        60,
+        36
+      ],
+      "turretCapMaterial": "tower:0:300:2055.5405524913276team"
+    },
+    {
+      "name": "tower:0:618.9000000000001:2381.1",
+      "position": [
+        618.9000000000001,
+        2,
+        2381.1
+      ],
+      "triA": 13086,
+      "triC": 13086,
+      "triDelta": 0,
+      "partsA": 50,
+      "partsC": 51,
+      "matchedNamedMotionParts": 37,
+      "turretCapTriangles": [
+        96,
+        60,
+        36
+      ],
+      "turretCapMaterial": "tower:0:300:2055.5405524913276team"
+    },
+    {
+      "name": "tower:0:944.4594475086722:2700",
+      "position": [
+        944.4594475086722,
+        2,
+        2700
+      ],
+      "triA": 13086,
+      "triC": 13086,
+      "triDelta": 0,
+      "partsA": 50,
+      "partsC": 51,
+      "matchedNamedMotionParts": 37,
+      "turretCapTriangles": [
+        96,
+        60,
+        36
+      ],
+      "turretCapMaterial": "tower:0:300:2055.5405524913276team"
+    },
+    {
+      "name": "tower:0:966.0000000000001:2034",
+      "position": [
+        966.0000000000001,
+        2,
+        2034
+      ],
+      "triA": 13086,
+      "triC": 13086,
+      "triDelta": 0,
+      "partsA": 50,
+      "partsC": 51,
+      "matchedNamedMotionParts": 37,
+      "turretCapTriangles": [
+        96,
+        60,
+        36
+      ],
+      "turretCapMaterial": "tower:0:300:2055.5405524913276team"
+    },
+    {
+      "name": "tower:1:1686.9000000000003:1313.0999999999997",
+      "position": [
+        1686.9000000000003,
+        2,
+        1313.0999999999997
+      ],
+      "triA": 13086,
+      "triC": 13086,
+      "triDelta": 0,
+      "partsA": 50,
+      "partsC": 51,
+      "matchedNamedMotionParts": 37,
+      "turretCapTriangles": [
+        96,
+        60,
+        36
+      ],
+      "turretCapMaterial": "tower:1:777.9031854822081:300team"
+    },
+    {
+      "name": "tower:1:2034:966.0000000000002",
+      "position": [
+        2034,
+        2,
+        966.0000000000002
+      ],
+      "triA": 13086,
+      "triC": 13086,
+      "triDelta": 0,
+      "partsA": 50,
+      "partsC": 51,
+      "matchedNamedMotionParts": 37,
+      "turretCapTriangles": [
+        96,
+        60,
+        36
+      ],
+      "turretCapMaterial": "tower:1:777.9031854822081:300team"
+    },
+    {
+      "name": "tower:1:2696.923475608525:1583.0739329360613",
+      "position": [
+        2696.923475608525,
+        2,
+        1583.0739329360613
+      ],
+      "triA": 13086,
+      "triC": 13086,
+      "triDelta": 0,
+      "partsA": 50,
+      "partsC": 51,
+      "matchedNamedMotionParts": 37,
+      "turretCapTriangles": [
+        96,
+        60,
+        36
+      ],
+      "turretCapMaterial": "tower:1:777.9031854822081:300team"
+    },
+    {
+      "name": "tower:1:777.9031854822081:300",
+      "position": [
+        777.9031854822081,
+        2,
+        300
+      ],
+      "triA": 13086,
+      "triC": 13086,
+      "triDelta": 0,
+      "partsA": 50,
+      "partsC": 51,
+      "matchedNamedMotionParts": 37,
+      "turretCapTriangles": [
+        96,
+        60,
+        36
+      ],
+      "turretCapMaterial": "tower:1:777.9031854822081:300team"
+    }
+  ],
+  "frames": [
+    {
+      "label": "blue-tower-day",
+      "counts": {
+        "A": [
+          239,
+          1084383,
+          144
+        ],
+        "C": [
+          243,
+          1084303,
+          144
+        ]
+      },
+      "delta": [
+        4,
+        -80,
+        0
+      ],
+      "countsTailStable": {
+        "A": true,
+        "C": true
+      },
+      "cpuMedianMs": [
+        8.5,
+        9.300000000046566
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 1.5606179074829358,
+      "archivedBCounts": [
+        239,
+        1084303,
+        144
+      ],
+      "deltaFromArchivedB": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "red-tower-night",
+      "counts": {
+        "A": [
+          233,
+          1208547,
+          144
+        ],
+        "C": [
+          237,
+          1208279,
+          144
+        ]
+      },
+      "delta": [
+        4,
+        -268,
+        0
+      ],
+      "countsTailStable": {
+        "A": true,
+        "C": true
+      },
+      "cpuMedianMs": [
+        8.800000000046566,
+        9.70000000006985
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 0.9671030982922109,
+      "archivedBCounts": [
+        235,
+        1208279,
+        144
+      ],
+      "deltaFromArchivedB": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "village-day-overhead",
+      "counts": {
+        "A": [
+          87,
+          264555,
+          134
+        ],
+        "C": [
+          89,
+          264395,
+          134
+        ]
+      },
+      "delta": [
+        2,
+        -160,
+        0
+      ],
+      "countsTailStable": {
+        "A": true,
+        "C": true
+      },
+      "cpuMedianMs": [
+        4.400000000023283,
+        7
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 10.313300950650119,
+      "archivedBCounts": [
+        89,
+        264395,
+        134
+      ],
+      "deltaFromArchivedB": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "village-day-third",
+      "counts": {
+        "A": [
+          165,
+          968062,
+          142
+        ],
+        "C": [
+          169,
+          967506,
+          142
+        ]
+      },
+      "delta": [
+        4,
+        -556,
+        0
+      ],
+      "countsTailStable": {
+        "A": true,
+        "C": true
+      },
+      "cpuMedianMs": [
+        7.5,
+        9
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 16.447394240551613,
+      "archivedBCounts": [
+        168,
+        967982,
+        142
+      ],
+      "deltaFromArchivedB": [
+        1,
+        -476,
+        0
+      ]
+    },
+    {
+      "label": "village-mirror-overhead",
+      "counts": {
+        "A": [
+          92,
+          264511,
+          142
+        ],
+        "C": [
+          92,
+          264875,
+          142
+        ]
+      },
+      "delta": [
+        0,
+        364,
+        0
+      ],
+      "countsTailStable": {
+        "A": true,
+        "C": true
+      },
+      "cpuMedianMs": [
+        4.7000000000116415,
+        5.399999999906868
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 6.760212167959256,
+      "archivedBCounts": [
+        92,
+        264875,
+        142
+      ],
+      "deltaFromArchivedB": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "village-night-overhead",
+      "counts": {
+        "A": [
+          91,
+          271796,
+          134
+        ],
+        "C": [
+          93,
+          271636,
+          134
+        ]
+      },
+      "delta": [
+        2,
+        -160,
+        0
+      ],
+      "countsTailStable": {
+        "A": true,
+        "C": true
+      },
+      "cpuMedianMs": [
+        4.899999999965075,
+        4.900000000023283
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 9.151328162972042,
+      "archivedBCounts": [
+        93,
+        271636,
+        134
+      ],
+      "deltaFromArchivedB": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "village-night-third",
+      "counts": {
+        "A": [
+          196,
+          1015415,
+          142
+        ],
+        "C": [
+          200,
+          1014859,
+          142
+        ]
+      },
+      "delta": [
+        4,
+        -556,
+        0
+      ],
+      "countsTailStable": {
+        "A": true,
+        "C": true
+      },
+      "cpuMedianMs": [
+        7.900000000023283,
+        8
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 13.893861680256729,
+      "archivedBCounts": [
+        199,
+        1015335,
+        142
+      ],
+      "deltaFromArchivedB": [
+        1,
+        -476,
+        0
+      ]
+    }
+  ],
+  "maxTextureDelta": 0,
+  "errors": [],
+  "artApproval": false,
+  "releaseApproval": false,
+  "deviceFPSVerified": false,
+  "fullRegressionVerified": false
+}
