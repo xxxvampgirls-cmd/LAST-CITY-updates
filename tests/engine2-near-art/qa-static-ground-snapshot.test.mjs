@@ -18,6 +18,8 @@ test('actual canvas raw RGBA compression + sealing + restore exact pixels; sourc
  const packed=Uint8Array.from(cap.readChunk(0,cap.manifest.packedBytes)),sealed=await sealQAGroundSnapshot(cap.manifest,sm),options={params:'qaGroundRestore=1',sourceManifest:sm,manifest:sealed,packedBytes:packed,canvasFactory:()=>createCanvas(1,1)};
  const result=await restoreQAGroundSnapshot(input,options);assert.ok(result.restored);assert.deepEqual(result.canvas.getContext('2d').getImageData(0,0,64,64).data,original);
  assert.equal((await restoreQAGroundSnapshot(input,{...options,manifest:cap.manifest})).restored,false);
+ assert.equal((await restoreQAGroundSnapshot(input,{...options,manifest:{...sealed,metadata:{moves:84}}})).reason,'snapshot metadata integrity mismatch');
+ const pre=await fingerprintQAGroundRuntime(input),mutated=await captureQAGroundSnapshot(c,{...input,seed:814},{params:'qaGroundCapture=1',expectedRuntimeSHA256:pre.inputSHA256});assert.ok(mutated.captured&&!mutated.restorable);assert.match(mutated.manifest.fingerprintError,/prepaint runtime input mutated/);
  assert.equal((await restoreQAGroundSnapshot({...input,seed:814},options)).reason,'runtime input fingerprint mismatch');
  const changed={...sm,files:sm.files.map(a=>a.name==='terrain-albedo-atlas.jpg'?{...a,sha256:'a'.repeat(64)}:a)};assert.equal((await restoreQAGroundSnapshot(input,{...options,sourceManifest:changed})).reason,'paint source fingerprint mismatch');
  const bad=packed.slice();bad[0]^=1;assert.equal((await restoreQAGroundSnapshot(input,{...options,packedBytes:bad})).reason,'packed bytes integrity mismatch');
