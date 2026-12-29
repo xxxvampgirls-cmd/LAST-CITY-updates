@@ -1,5 +1,5 @@
 --- test-native-art-arch-pr222.cjs	2026-12-29 12:16:51.415504411 +0200
-+++ test-native-art-arch-qa-ground.cjs	2026-12-29 12:29:25.833860910 +0200
++++ test-native-art-arch-qa-ground.cjs	2026-12-29 12:30:42.419352225 +0200
 @@ -1,9 +1,29 @@
  const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright-core');
 -const started=Date.now();const out=path.join(__dirname,'rendered-art-arch-pr222');fs.mkdirSync(out,{recursive:true});
@@ -28,7 +28,7 @@
 + const origin='https://last-city-classic.pages.dev',inventory=createGroundSourceInventory({dir:path.join(out,'ground-cache'),origin}),localBytes=new Map();
 + for(const n of REQUIRED_GROUND_SOURCES_044){const p=groundLocal(n);if(p&&fs.existsSync(p))localBytes.set(n,fs.readFileSync(p))}
 + let restore=null,restoreInvalid=null,reference=null;
-+ if(mode==='restore'&&process.env.LC_QA_GROUND_REFERENCE){const dir=path.resolve(__dirname,process.env.LC_QA_GROUND_REFERENCE);reference={dir,manifest:JSON.parse(fs.readFileSync(path.join(dir,'ground-snapshot-sealed.json'),'utf8')),bytes:fs.readFileSync(path.join(dir,'ground-snapshot.bin'))};restore=await prepareGroundRestoreInventory({dir,localBytes,worldBytes:fs.readFileSync(worldFile),pinRemote:process.env.LC_QA_PIN_REMOTE==='1'});if(!restore.ok){restoreInvalid=restore.reason;console.log('QA GROUND PRECHECK MISS',restore.reason)}}
++ if(mode==='restore'&&process.env.LC_QA_GROUND_REFERENCE){const dir=path.resolve(__dirname,process.env.LC_QA_GROUND_REFERENCE);reference={dir,manifest:JSON.parse(fs.readFileSync(path.join(dir,'ground-snapshot-sealed.json'),'utf8')),bytes:fs.readFileSync(path.join(dir,'ground-snapshot.bin'))};const priorInventory=JSON.parse(fs.readFileSync(path.join(dir,'ground-source-inventory.json'),'utf8'));for(const {name} of priorInventory.sourceManifest.files){requiredGround.add(name);const p=groundLocal(name);if(p&&fs.existsSync(p))localBytes.set(name,fs.readFileSync(p));}restore=await prepareGroundRestoreInventory({dir,localBytes,worldBytes:fs.readFileSync(worldFile),pinRemote:process.env.LC_QA_PIN_REMOTE==='1'});if(!restore.ok){restoreInvalid=restore.reason;console.log('QA GROUND PRECHECK MISS',restore.reason)}}
   const page=await browser.newPage({viewport:{width:832,height:384},deviceScaleFactor:1.44,isMobile:true,hasTouch:true,ignoreHTTPSErrors:true});const errors=[],pendingRequests=new Map();page.on("request",r=>pendingRequests.set(r.url(),Date.now()));page.on("requestfinished",r=>pendingRequests.delete(r.url()));page.on("requestfailed",r=>{console.log("REQFAIL",r.url(),r.failure()?.errorText);pendingRequests.delete(r.url());});
   page.on('pageerror',e=>{errors.push(e.message);console.error('PAGEERROR',e.message)});page.on('console',m=>{if(['warning','error'].includes(m.type()))console.log('CONSOLE',m.type(),m.text().slice(0,1800));if(m.type()==='warning'&&m.text().includes('Nature preview fallback'))console.log('FALLBACK',m.text());if(m.type()==='error'&&/shader|effect|compile/i.test(m.text())){errors.push(m.text());console.error('SHADERERROR',m.text().slice(0,1200))}});
   await page.addInitScript(()=>{

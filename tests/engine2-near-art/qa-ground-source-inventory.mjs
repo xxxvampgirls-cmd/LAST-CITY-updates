@@ -10,7 +10,16 @@ export function extractGroundPipeline(source){
  return Buffer.from(parts.join('\n---QA-GROUND-SECTION---\n'),'utf8')
 }
 const safe=n=>{if(!/^[a-zA-Z0-9_.-]+$/.test(n))throw Error('invalid source name');return n};
-function nameOf(url,origin){try{const u=new URL(url);if(u.origin!==origin)return null;const n=u.pathname==='/'||u.pathname==='/index.html'?'index.html':u.pathname.split('/').at(-1);return required.has(n)||n==='classic-world.mjs'?n:null}catch{return null}}
+function nameOf(url,origin){try{const u=new URL(url);if(u.origin!==origin)return null;const n=u.pathname==='/'||u.pathname==='/index.html'?'index.html':u.pathname.split('/').at(-1);return required.has(n)||n==='classic-world.mjs'||/\.(?:m?js)$/.test(n)?n:null}catch{return null}}
+// Detect literal static import/export dependencies of every required
+// script. Unknown transitive modules are passively captured from actual
+// same-origin responses, then included in the exact manifest, never guessed.
+function dependencies(bytes,url,origin){
+ const text=Buffer.from(bytes).toString('utf8'),out=[];
+ const rx=/(?:\bimport\s*(?:[^'";]*?\sfrom\s*)?|\bexport\s+[^'";]*?\sfrom\s*)['"]([^'"]+)['"]/g;
+ for(const m of text.matchAll(rx)){const spec=m[1];if(!spec.startsWith('.')&&!spec.startsWith('/'))continue;try{const u=new URL(spec,url);if(u.origin!==origin)continue;const name=u.pathname.split('/').at(-1);if(/\.(?:m?js)$/.test(name))out.push(name)}catch{}}
+ return out
+}
 function putEntry(entries,conflicts,name,bytes,url,dir){
  safe(name);const b=Buffer.from(bytes),hash=sha(b),prior=entries.get(name);if(prior){if(prior.sha256!==hash)conflicts.push({name,previous:prior.sha256,current:hash,url});else if(!prior.urls.includes(url))prior.urls.push(url);return}
  const rel='source-bytes/'+safe(name);fs.mkdirSync(path.join(dir,'source-bytes'),{recursive:true});fs.writeFileSync(path.join(dir,rel),b);entries.set(name,{name,sha256:hash,bytes:b.length,path:rel,urls:[url]});
@@ -26,10 +35,12 @@ export function createGroundSourceInventory({dir,origin}){
   // All requests for ground preparation must already have completed before
   // this is called; wait for actual response body hashes still in flight.
   while(pending.size)await Promise.all([...pending]);
-  const rows=[...entries.values()].sort((a,b)=>a.name.localeCompare(b.name)),missing=[...required].filter(k=>!entries.has(k));
-  const sourceManifest={files:rows.filter(a=>required.has(a.name)).map(({name,sha256})=>({name,sha256})),pinnedIndexSHA256:entries.get('index.html')?.sha256,groundPipelineSHA256:entries.get('classic-world-ground-pipeline')?.sha256};
-  let verified=null;if(!missing.length&&!conflicts.length&&!errors.length)verified=await fingerprintQAGroundSources(sourceManifest);
-  const result={complete:Boolean(verified),sourceManifest,verified,entries:rows,missing,conflicts,errors};fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'ground-source-inventory.json'),JSON.stringify(result,null,2));return result
+  const rows=[...entries.values()].sort((a,b)=>a.name.localeCompare(b.name)),needed=new Set(required),queue=[...required];
+  for(let i=0;i<queue.length;i++){const name=queue[i],entry=entries.get(name);if(!entry||!/\.(?:m?js)$/.test(name))continue;for(const dep of dependencies(fs.readFileSync(path.join(dir,entry.path)),entry.urls[0],origin))if(!needed.has(dep)){needed.add(dep);queue.push(dep)}}
+  const missing=[...needed].filter(k=>!entries.has(k));
+  const sourceManifest={files:rows.filter(a=>needed.has(a.name)).map(({name,sha256})=>({name,sha256})),pinnedIndexSHA256:entries.get('index.html')?.sha256,groundPipelineSHA256:entries.get('classic-world-ground-pipeline')?.sha256};
+  const relevantConflicts=conflicts.filter(a=>needed.has(a.name)||a.name==='classic-world.mjs'),relevantErrors=errors.filter(a=>needed.has(a.name)||a.name==='classic-world.mjs');let verified=null;if(!missing.length&&!relevantConflicts.length&&!relevantErrors.length)verified=await fingerprintQAGroundSources(sourceManifest);
+  const result={complete:Boolean(verified),sourceManifest,verified,entries:rows,missing,conflicts:relevantConflicts,errors:relevantErrors,unrelatedResponseErrors:errors.filter(a=>!relevantErrors.includes(a))};fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'ground-source-inventory.json'),JSON.stringify(result,null,2));return result
  }
  return {observe,finalize};
 }
@@ -40,7 +51,7 @@ function verifiedArchiveEntry(dir,entry){const expected='source-bytes/'+safe(ent
 export async function prepareGroundRestoreInventory({dir,localBytes,worldBytes,pinRemote=false}){
  try{const previous=JSON.parse(fs.readFileSync(path.join(dir,'ground-source-inventory.json'),'utf8'));if(!previous.complete||previous.missing.length||previous.conflicts.length||previous.errors.length)throw Error('previous source inventory incomplete');
   const old=await fingerprintQAGroundSources(previous.sourceManifest),byName=new Map(previous.entries.map(a=>[a.name,a])),files=[],pins=new Map();
-  for(const name of required){const entry=byName.get(name);if(!entry)throw Error('missing archived source '+name);const archived=verifiedArchiveEntry(dir,entry);let current;
+  for(const {name} of previous.sourceManifest.files){const entry=byName.get(name);if(!entry)throw Error('missing archived source '+name);const archived=verifiedArchiveEntry(dir,entry);let current;
    if(name==='classic-world-ground-pipeline')current=extractGroundPipeline(worldBytes);
    else if(localBytes.has(name))current=Buffer.from(localBytes.get(name));
    else if(pinRemote){current=archived;pins.set(name,{bytes:archived,urls:entry.urls.slice(),sha256:entry.sha256})}
