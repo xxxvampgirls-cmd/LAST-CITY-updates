@@ -1,4 +1,4 @@
-import {removeFallWaterWall} from './fall-wall-repair.mjs';
+import {toggleNativeFallWall} from './fall-wall-repair.mjs';
 import {createSeparatedThinGeometry,syncSeparatedThinGeometry} from './separate-thin-geometry.mjs';
 import {selectDistantInstances,compactDistantGeometry} from './third-world-distance.mjs';
 import {paintCleanSakuraCrests} from './classic-premium-terrain.mjs?v=1';
@@ -1195,7 +1195,6 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       let westShrineCandidate=null;if(groupKey==='shrine:west-precinct'){const nativeTerrain=createNativeTerrainHeight(B,scene,{x:WEST_SHRINE.x,z:WEST_SHRINE.z,radius:130});const nativeValley={...valley,land:(x,z)=>nativeTerrain.height(x,z)??NaN};westShrineCandidate=turboTreeFade?createWesternShrine(nativeValley,items[0],info,data):createShrinePrecinct(nativeValley,items[0],info,data);if(turboTreeFade&&!westShrineCandidate.ok){natureStatus.westernPrecinct??={};natureStatus.westernPrecinct.shrineFailed={ok:false,reason:westShrineCandidate.reason};westShrineCandidate=createShrinePrecinct(nativeValley,items[0],info,data);}if(!westShrineCandidate.ok)throw Error('West shrine candidate rejected '+westShrineCandidate.reason);westShrineCandidate=refineArch222Candidate(westShrineCandidate,info.data,'shrine',items[0],nativeTerrain);data=Object.assign(new B.VertexData(),westShrineCandidate.data);natureStatus.westShrineReport={...westShrineCandidate.report,terrainMeshes:nativeTerrain.terrainMeshes};}
       const artMat=art?(['crag','basalt','limestone','peak'].includes(key)?natureMats[key==='limestone'?'limestone':'rock']:['sakura','maple'].includes(base)?natureMats.tree:natureMats.green):null;
       const chosenMat=(westShrineCandidate?.ok||['ruin-smart','ruin-architect'].includes(key))?(villageRuinMat??=surface('Smart Ruin existing neutral trim')):artMat||(key.includes('_flow')?spray:wind?leaf:['crag','peak','ruin','guardian','wall','fall'].includes(base)?stone:wood);
-      if(key==='fall'&&base==='fall'){const repair=removeFallWaterWall(data);if(repair.ok)data=Object.assign(new B.VertexData(),data,{indices:repair.indices});}
       const mesh=geometry('classic / '+groupKey,data,chosenMat);
       mesh.useVertexColors=!!data.colors;
       const matrices=new Float32Array(items.length*16);
@@ -1437,6 +1436,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       w.groves=layout.filter(a=>a.asset==='sakura'||a.asset==='bamboo')
         .map(a=>({x:a.x,z:a.y,y:valley.land(a.x,a.y),height:a.height,pink:a.asset==='sakura',seed:a.seed}));
     }
+    if(w.index===0){const repaired=toggleNativeFallWall(B,scene,true);if(repaired.some(r=>!r.ok))console.warn('Sakura waterfall repair guard',repaired);}
     source=(valley.battleground?'Sakura Battleground · ':'Classic · ')+(valley.n+1)+'²';
   }
   function update(v,sky=null){
