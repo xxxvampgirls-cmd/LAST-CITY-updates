@@ -1,0 +1,365 @@
+{
+  "status": "PASS_NATIVE_CLOSE_WITH_ART_QA_OPEN",
+  "errors": [],
+  "moved": 52,
+  "pairs": 26,
+  "changedKeys": {
+    "flower": 10,
+    "grass": 42
+  },
+  "frames": {
+    "sakura": {
+      "G": [
+        191,
+        715355,
+        116
+      ],
+      "H": [
+        191,
+        715355,
+        126
+      ],
+      "changedPixelsGt12": 5.832807542407932
+    },
+    "maple": {
+      "G": [
+        128,
+        670905,
+        122
+      ],
+      "H": [
+        128,
+        670905,
+        132
+      ],
+      "changedPixelsGt12": 7.113422914018844
+    },
+    "pine": {
+      "G": [
+        161,
+        952191,
+        124
+      ],
+      "H": [
+        161,
+        952191,
+        134
+      ],
+      "changedPixelsGt12": 6.546625327927498
+    },
+    "bamboo": {
+      "G": [
+        238,
+        742476,
+        124
+      ],
+      "H": [
+        238,
+        742476,
+        134
+      ],
+      "changedPixelsGt12": 2.195793471337099
+    }
+  },
+  "roots": {
+    "sakura": {
+      "changedVertices": [
+        748,
+        773
+      ],
+      "rejected": [
+        25,
+        0
+      ],
+      "maxGapBefore": [
+        6.904799964711806,
+        6.904799964711806
+      ],
+      "maxGapAfter": [
+        6.904799964711806,
+        0.2964594108042924
+      ],
+      "maxActualDrop": [
+        5.994921963359844,
+        7.104799964711806
+      ],
+      "upperVertices": [
+        12466,
+        12441
+      ]
+    },
+    "pine": {
+      "changedVertices": [
+        124,
+        124
+      ],
+      "rejected": [
+        0,
+        0
+      ],
+      "maxGapBefore": [
+        4.913685627779568,
+        4.913685627779568
+      ],
+      "maxGapAfter": [
+        0.2836906175494853,
+        0.2836906175494853
+      ],
+      "maxActualDrop": [
+        5.113685627779568,
+        5.113685627779568
+      ],
+      "upperVertices": [
+        3639,
+        3639
+      ]
+    },
+    "bamboo": {
+      "changedVertices": [
+        50,
+        50
+      ],
+      "rejected": [
+        0,
+        0
+      ],
+      "maxGapBefore": [
+        4.640851377140017,
+        4.640851377140017
+      ],
+      "maxGapAfter": [
+        0.27729698436814587,
+        0.27729698436814587
+      ],
+      "maxActualDrop": [
+        4.840851377140017,
+        4.840851377140017
+      ],
+      "upperVertices": [
+        4016,
+        4016
+      ]
+    },
+    "maple": {
+      "changedVertices": [
+        257,
+        257
+      ],
+      "rejected": [
+        0,
+        0
+      ],
+      "maxGapBefore": [
+        4.975564071810609,
+        4.975564071810609
+      ],
+      "maxGapAfter": [
+        0,
+        0
+      ],
+      "maxActualDrop": [
+        5.1755640718106095,
+        5.1755640718106095
+      ],
+      "upperVertices": [
+        5794,
+        5794
+      ]
+    }
+  },
+  "exterior": {
+    "count": 68,
+    "status": {
+      "partial": 68
+    },
+    "missing": 5902,
+    "samples": 1266,
+    "worst": [
+      {
+        "id": "static:merchant:3078:522",
+        "key": "merchant",
+        "x": 3078,
+        "z": 522,
+        "samples": 22,
+        "missing": 117,
+        "maxGap": 42.30164317325527,
+        "worst": {
+          "x": 3094.387592120237,
+          "z": 509.9223927807321,
+          "supportY": 36.824060485839844,
+          "terrainY": -5.477582687415428,
+          "gap": 42.30164317325527,
+          "surface": "cedar ridges"
+        },
+        "status": "partial"
+      },
+      {
+        "id": "static:merchant:-78:2478",
+        "key": "merchant",
+        "x": -78,
+        "z": 2478,
+        "samples": 22,
+        "missing": 117,
+        "maxGap": 40.59126599315947,
+        "worst": {
+          "x": -94.38759212023729,
+          "z": 2490.077607219268,
+          "supportY": 36.82406048583984,
+          "terrainY": -3.767205507319633,
+          "gap": 40.59126599315947,
+          "surface": "cedar ridges"
+        },
+        "status": "partial"
+      },
+      {
+        "id": "static:inn:3064:431",
+        "key": "inn",
+        "x": 3064,
+        "z": 431,
+        "samples": 20,
+        "missing": 126,
+        "maxGap": 40.24360120289035,
+        "worst": {
+          "x": 3092.030539297379,
+          "z": 461.65364172782614,
+          "supportY": 33.2655557047526,
+          "terrainY": -6.978045498137754,
+          "gap": 40.24360120289035,
+          "surface": "cedar ridges"
+        },
+        "status": "partial"
+      },
+      {
+        "id": "static:inn:-64:2569",
+        "key": "inn",
+        "x": -64,
+        "z": 2569,
+        "samples": 20,
+        "missing": 126,
+        "maxGap": 40.24019709973433,
+        "worst": {
+          "x": -92.03053929737916,
+          "z": 2599.653641727826,
+          "supportY": 33.265555704752614,
+          "terrainY": -6.974641394981715,
+          "gap": 40.24019709973433,
+          "surface": "cedar ridges"
+        },
+        "status": "partial"
+      },
+      {
+        "id": "static:castle:-45:3045",
+        "key": "castle",
+        "x": -45,
+        "z": 3045,
+        "samples": 69,
+        "missing": 227,
+        "maxGap": 40.2161672101882,
+        "worst": {
+          "x": -92.43318294802793,
+          "z": 3073.8857517479846,
+          "supportY": 33.647123221816514,
+          "terrainY": -6.569043988371689,
+          "gap": 40.2161672101882,
+          "surface": "cedar ridges"
+        },
+        "status": "partial"
+      },
+      {
+        "id": "static:castle:3045:-45",
+        "key": "castle",
+        "x": 3045,
+        "z": -45,
+        "samples": 69,
+        "missing": 227,
+        "maxGap": 40.00905457939815,
+        "worst": {
+          "x": 3073.8857517479846,
+          "z": -92.43318294802793,
+          "supportY": 33.647123221816514,
+          "terrainY": -6.361931357581643,
+          "gap": 40.00905457939815,
+          "surface": "cedar ridges"
+        },
+        "status": "partial"
+      },
+      {
+        "id": "static:merchant:3092:886",
+        "key": "merchant",
+        "x": 3092,
+        "z": 886,
+        "samples": 35,
+        "missing": 104,
+        "maxGap": 36.687719804730435,
+        "worst": {
+          "x": 3093.719143077376,
+          "z": 858.6293216745062,
+          "supportY": 31.588176615397135,
+          "terrainY": -5.099543189333296,
+          "gap": 36.687719804730435,
+          "surface": "cedar ridges"
+        },
+        "status": "partial"
+      },
+      {
+        "id": "static:merchant:-92:2114",
+        "key": "merchant",
+        "x": -92,
+        "z": 2114,
+        "samples": 35,
+        "missing": 104,
+        "maxGap": 36.5802203368928,
+        "worst": {
+          "x": -94.1641630093207,
+          "z": 2085.8421365597806,
+          "supportY": 31.588176615397135,
+          "terrainY": -4.992043721495666,
+          "gap": 36.5802203368928,
+          "surface": "cedar ridges"
+        },
+        "status": "partial"
+      },
+      {
+        "id": "static:inn:1932:-82",
+        "key": "inn",
+        "x": 1932,
+        "z": -82,
+        "samples": 39,
+        "missing": 117,
+        "maxGap": 35.60964825272008,
+        "worst": {
+          "x": 1917.8511465248905,
+          "z": -92.94189601984196,
+          "supportY": 29.68381936645508,
+          "terrainY": -5.925828886265002,
+          "gap": 35.60964825272008,
+          "surface": "cedar ridges"
+        },
+        "status": "partial"
+      },
+      {
+        "id": "static:house:3092:613",
+        "key": "house",
+        "x": 3092,
+        "z": 613,
+        "samples": 40,
+        "missing": 97,
+        "maxGap": 35.57816466001404,
+        "worst": {
+          "x": 3092.7335250824017,
+          "z": 584.7201828717409,
+          "supportY": 29.105354136149085,
+          "terrainY": -6.472810523864957,
+          "gap": 35.57816466001404,
+          "surface": "cedar ridges"
+        },
+        "status": "partial"
+      }
+    ],
+    "limitations": [
+      "highest native ground surface at sample position, not gameplay support",
+      "does not classify habitability or visible occlusion",
+      "decorative scenery outside playable terrain; do not change placement automatically"
+    ]
+  }
+}
