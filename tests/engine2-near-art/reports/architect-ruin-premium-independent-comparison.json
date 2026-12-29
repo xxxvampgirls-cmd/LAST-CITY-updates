@@ -1,0 +1,353 @@
+{
+  "status": "PASS_NATIVE_ARCHITECT_RUIN_PREMIUM_INVARIANTS_ONLY",
+  "crossRunComparison": true,
+  "foundationContact": {
+    "changedVertices": 40,
+    "maxDrop": 26.624464024167185,
+    "maxGapBefore": 25.403984984830004,
+    "maxGapAfter": 0,
+    "untouchedUpper": 3264,
+    "uniqueXY": 12,
+    "rejected": 0,
+    "edgeCount": 17,
+    "edgeSamples": 199,
+    "maxEdgeGapBefore": 0,
+    "maxEdgeGapAfter": 0,
+    "edgeRejected": 0,
+    "matrix": [
+      15.854910845067325,
+      0,
+      -7.341158782090108,
+      0,
+      0,
+      23.41248100350031,
+      0,
+      0,
+      7.341158782090108,
+      0,
+      15.854910845067325,
+      0,
+      1322.2254839696195,
+      34.563559434335026,
+      914.641624241664,
+      1
+    ]
+  },
+  "foundationPaint": {
+    "paintedPixels": 3212,
+    "maxRadius": 72,
+    "maxChangedRadius": 71.46313137546309,
+    "bounds": {
+      "minX": 1250.2254839696195,
+      "minY": 842.641624241664,
+      "maxX": 1394.2254839696195,
+      "maxY": 986.641624241664
+    },
+    "shards": 12,
+    "patches": 1,
+    "extraTextures": 0,
+    "extraDraws": 0,
+    "temporaryBytes": 186660,
+    "profile": {
+      "baseY": 34.563559434335026,
+      "maxGap": 25.403984899333775,
+      "minGap": -0.45000000000000284,
+      "points": [
+        {
+          "x": 1272.4495208782025,
+          "y": 899.6622542548488,
+          "u": -38.87520000000001,
+          "z": -34.507200000000005,
+          "terrainY": 17.449073235657565,
+          "gap": 17.11448619867746
+        },
+        {
+          "x": 1286.9483088513869,
+          "y": 930.975701831707,
+          "u": -38.87520000000001,
+          "z": 0,
+          "terrainY": 21.53200150802297,
+          "gap": 13.031557926312058
+        },
+        {
+          "x": 1301.4470968245712,
+          "y": 962.2891494085653,
+          "u": -38.87520000000001,
+          "z": 34.507200000000005,
+          "terrainY": 14.779454188958908,
+          "gap": 19.784105245376118
+        },
+        {
+          "x": 1307.7266959964352,
+          "y": 883.3281766648057,
+          "u": 0,
+          "z": -34.507200000000005,
+          "terrainY": 22.62451372356914,
+          "gap": 11.939045710765885
+        },
+        {
+          "x": 1322.2254839696195,
+          "y": 914.641624241664,
+          "u": 0,
+          "z": 0,
+          "terrainY": 35.01355943433503,
+          "gap": -0.45000000000000284
+        },
+        {
+          "x": 1336.7242719428039,
+          "y": 945.9550718185222,
+          "u": 0,
+          "z": 34.507200000000005,
+          "terrainY": 17.849134804520602,
+          "gap": 16.714424629814424
+        },
+        {
+          "x": 1343.0038711146678,
+          "y": 866.9940990747626,
+          "u": 38.87520000000001,
+          "z": -34.507200000000005,
+          "terrainY": 12.079110463302333,
+          "gap": 22.48444897103269
+        },
+        {
+          "x": 1357.5026590878522,
+          "y": 898.3075466516209,
+          "u": 38.87520000000001,
+          "z": 0,
+          "terrainY": 16.37515644224625,
+          "gap": 18.188402992088776
+        },
+        {
+          "x": 1372.0014470610365,
+          "y": 929.6209942284792,
+          "u": 38.87520000000001,
+          "z": 34.507200000000005,
+          "terrainY": 9.159574535001251,
+          "gap": 25.403984899333775
+        }
+      ]
+    },
+    "ms": 83.70000000018626
+  },
+  "runtimeAudit": {
+    "uvCount": 6608,
+    "rawCount": 6608,
+    "maxRawDelta": 0,
+    "maxVFlipDelta": 0.9879999998956919,
+    "invertY": true,
+    "meshVertices": 3304,
+    "allNormalsFinite": true,
+    "maxMeshVertexGap": -0.6499993708900931,
+    "maxSampleDisagreement": 0
+  },
+  "paletteAudit": {
+    "changedCells": 8,
+    "maxSampleCenterDistance": 61.485063434629694,
+    "maxContactRadius": 72.0,
+    "sampleHalfDiagonal": 22.097086912079615
+  },
+  "nativeQueryProfile": "C",
+  "worldExact": true,
+  "bankExact": true,
+  "paletteExactOutsideTarget": true,
+  "allOtherItemsExact": true,
+  "FMarkedExact": 272,
+  "villageMarkedExact": 166,
+  "firstRuinExact": true,
+  "secondRuin": {
+    "at": [
+      1322.2254839696195,
+      914.641624241664
+    ],
+    "authoredR": 37.38,
+    "nativeR": 38.87520000000001,
+    "nativeH": 57.25229493013083,
+    "meshTriangles": [
+      1479,
+      1571
+    ],
+    "originalSourceTriangles": 1572,
+    "modelSHA256": "16b4b9feca338c9b89fa839e817ba60ad0349048566e7992be7912bf9f491dbf",
+    "sourceBoundsExact": true,
+    "texture": "Nature fortress trim",
+    "ready": true
+  },
+  "capturedTowerRootsExact": 11,
+  "frames": [
+    {
+      "label": "village-day-overhead",
+      "counts": {
+        "D": [
+          89,
+          264209,
+          134
+        ],
+        "E": [
+          89,
+          264393,
+          134
+        ]
+      },
+      "delta": [
+        0,
+        184,
+        0
+      ],
+      "countsTailStable": {
+        "D": true,
+        "E": true
+      },
+      "cameraDelta": 4.547473508864641e-13,
+      "cpuMedianMs": [
+        4.399999999906868,
+        4.300000000046566
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 1.9179041621509025
+    },
+    {
+      "label": "village-day-third",
+      "counts": {
+        "D": [
+          171,
+          967320,
+          142
+        ],
+        "E": [
+          171,
+          967504,
+          142
+        ]
+      },
+      "delta": [
+        0,
+        184,
+        0
+      ],
+      "countsTailStable": {
+        "D": true,
+        "E": true
+      },
+      "cameraDelta": 0.0,
+      "cpuMedianMs": [
+        7,
+        6.899999999906868
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 1.7769217532536143
+    },
+    {
+      "label": "village-mirror-overhead",
+      "counts": {
+        "D": [
+          92,
+          264875,
+          142
+        ],
+        "E": [
+          92,
+          264875,
+          142
+        ]
+      },
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "countsTailStable": {
+        "D": true,
+        "E": true
+      },
+      "cameraDelta": 0.0,
+      "cpuMedianMs": [
+        5.400000000023283,
+        6.599999999860302
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 0.0009056685796399665
+    },
+    {
+      "label": "village-night-overhead",
+      "counts": {
+        "D": [
+          93,
+          271450,
+          134
+        ],
+        "E": [
+          93,
+          271634,
+          134
+        ]
+      },
+      "delta": [
+        0,
+        184,
+        0
+      ],
+      "countsTailStable": {
+        "D": true,
+        "E": true
+      },
+      "cameraDelta": 4.547473508864641e-13,
+      "cpuMedianMs": [
+        5,
+        4.7000000001862645
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 0.8185734512312564
+    },
+    {
+      "label": "village-night-third",
+      "counts": {
+        "D": [
+          202,
+          1014673,
+          142
+        ],
+        "E": [
+          202,
+          1014857,
+          142
+        ]
+      },
+      "delta": [
+        0,
+        184,
+        0
+      ],
+      "countsTailStable": {
+        "D": true,
+        "E": true
+      },
+      "cameraDelta": 0.0,
+      "cpuMedianMs": [
+        8.099999999976717,
+        8.100000000093132
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 1.198803309916769
+    }
+  ],
+  "errors": [],
+  "artApproval": false,
+  "releaseApproval": false,
+  "deviceFPSVerified": false,
+  "fullRegressionVerified": false
+}

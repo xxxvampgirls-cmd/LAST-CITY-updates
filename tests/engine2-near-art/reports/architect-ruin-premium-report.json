@@ -1,0 +1,46 @@
+{
+  "triangles": 1571,
+  "sourceTriangles": 1572,
+  "vertices": 3304,
+  "sourceRetainedHouseTriangles": 1157,
+  "roofRetained": 305,
+  "roofRemoved": 173,
+  "roofCutCaps": 37,
+  "atlasSlots": {
+    "stone": 110,
+    "wood": 572,
+    "plaster": 176,
+    "roof": 569,
+    "gold": 144
+  },
+  "bounds": [
+    [
+      -2.2249999046325684,
+      0.0,
+      -1.975000023841858
+    ],
+    [
+      2.2249999046325684,
+      2.4453749656677246,
+      1.975000023841858
+    ]
+  ],
+  "sourceBounds": [
+    [
+      -2.2249999046325684,
+      0.0,
+      -1.975000023841858
+    ],
+    [
+      2.2249999046325684,
+      2.4453749656677246,
+      1.975000023841858
+    ]
+  ],
+  "sha256": "16b4b9feca338c9b89fa839e817ba60ad0349048566e7992be7912bf9f491dbf",
+  "onePrimitive": true,
+  "source": [
+    "House1-original.glb",
+    "Temple1_Ruin-original.glb"
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "status": "PASS_NATIVE_ARCHITECT_RUIN_F_INVARIANTS_ONLY",
+  "checkedLabels": [
+    "village-day-overhead",
+    "village-day-third",
+    "village-mirror-overhead",
+    "village-night-overhead",
+    "village-night-third"
+  ],
+  "fullFiveViewsVerified": true,
+  "crossRunComparison": true,
+  "foundationContact": {
+    "changedVertices": 48,
+    "maxDrop": 22.930849055824243,
+    "maxGapBefore": 21.033562124163304,
+    "maxGapAfter": 0,
+    "untouchedUpper": 3159,
+    "uniqueXY": 16,
+    "rejected": 0,
+    "edgeCount": 20,
+    "edgeSamples": 108,
+    "maxEdgeGapBefore": 0.6090296377547268,
+    "maxEdgeGapAfter": 0,
+    "edgeRejected": 0,
+    "matrix": [
+      15.854910845067325,
+      0,
+      -7.341158782090108,
+      0,
+      0,
+      23.41248100350031,
+      0,
+      0,
+      7.341158782090108,
+      0,
+      15.854910845067325,
+      0,
+      1322.2254839696195,
+      34.563559434335026,
+      914.641624241664,
+      1
+    ],
+    "nativeUpload": {
+      "maxHorizontalDelta": 0,
+      "maxUpperYDelta": 0,
+      "maxUVDelta": 0,
+      "indicesEqual": true,
+      "sourceBounds": [
+        [
+          -2.0425000190734863,
+          0,
+          -1.8608676195144653
+        ],
+        [
+          2.0973198413848877,
+          2.4453749656677246,
+          1.8598310947418213
+        ]
+      ],
+      "runtimeBounds": [
+        [
+          -2.0425000190734863,
+          -0.9794284105300903,
+          -1.8608676195144653
+        ],
+        [
+          2.0973198413848877,
+          2.4453749656677246,
+          1.8598310947418213
+        ]
+      ]
+    }
+  },
+  "foundationPaint": {
+    "version": "ruin-pier-contact-v1",
+    "paintedPixels": 1831,
+    "maxRadius": 72,
+    "maxChangedRadius": 53.81421694472654,
+    "bounds": {
+      "minX": 1250.2254839696195,
+      "minY": 842.641624241664,
+      "maxX": 1394.2254839696195,
+      "maxY": 986.641624241664
+    },
+    "patches": 4,
+    "supports": 4,
+    "supportProfiles": [
+      {
+        "id": 0,
+        "x": 1295.7116101342383,
+        "y": 907.2790060337783,
+        "rx": 10.832640000000001,
+        "rz": 9.434880000000001,
+        "polygon": [
+          [
+            -10.419022462808975,
+            -15.670499422748325
+          ],
+          [
+            -23.4534553221956,
+            -8.57007820060038
+          ],
+          [
+            -31.364793736045527,
+            -19.94199811468152
+          ],
+          [
+            -18.44455164291567,
+            -27.20222511820645
+          ]
+        ]
+      },
+      {
+        "id": 1,
+        "x": 1333.9453954977007,
+        "y": 888.8057945512912,
+        "rx": 10.4832,
+        "rz": 9.609600000000002,
+        "polygon": [
+          [
+            27.26519235128684,
+            -9.07462241911784
+          ],
+          [
+            13.546871432564316,
+            -14.439613213575896
+          ],
+          [
+            15.669941922150386,
+            -28.04123748056156
+          ],
+          [
+            29.356415747571006,
+            -22.56104373402571
+          ]
+        ]
+      },
+      {
+        "id": 2,
+        "x": 1349.1415935252912,
+        "y": 921.6254585938717,
+        "rx": 11.531520000000002,
+        "rz": 9.26016,
+        "polygon": [
+          [
+            18.48314724884839,
+            24.95383272564985
+          ],
+          [
+            8.702238387790821,
+            14.252619892806344
+          ],
+          [
+            24.50581924762722,
+            10.32054263673873
+          ],
+          [
+            34.248801122068286,
+            21.032836557990912
+          ]
+        ]
+      },
+      {
+        "id": 3,
+        "x": 1311.383455466794,
+        "y": 939.8784353223358,
+        "rx": 10.13376,
+        "rz": 8.910720000000001,
+        "polygon": [
+          [
+            -30.5979169781808,
+            22.35056005509145
+          ],
+          [
+            -24.20560000706534,
+            10.967053468710162
+          ],
+          [
+            -10.396247066384971,
+            14.38389459136004
+          ],
+          [
+            -16.628404808885367,
+            25.823109557278304
+          ]
+        ]
+      }
+    ],
+    "shards": 16,
+    "extraTextures": 0,
+    "extraDraws": 0,
+    "temporaryBytes": 186660,
+    "ms": 106.19999999995343
+  },
+  "runtimeAudit": {
+    "maxHorizontalDelta": 0,
+    "maxUpperYDelta": 0,
+    "maxUVDelta": 0,
+    "indicesEqual": true,
+    "sourceBounds": [
+      [
+        -2.0425000190734863,
+        0,
+        -1.8608676195144653
+      ],
+      [
+        2.0973198413848877,
+        2.4453749656677246,
+        1.8598310947418213
+      ]
+    ],
+    "runtimeBounds": [
+      [
+        -2.0425000190734863,
+        -0.9794284105300903,
+        -1.8608676195144653
+      ],
+      [
+        2.0973198413848877,
+        2.4453749656677246,
+        1.8598310947418213
+      ]
+    ],
+    "uvCount": 6414,
+    "rawCount": 6414,
+    "maxRawDelta": 0,
+    "maxVFlipDelta": 0.9879999998956919,
+    "invertY": true,
+    "meshVertices": 3207,
+    "allNormalsFinite": true,
+    "maxMeshVertexGap": -0.6499994834627643,
+    "maxSampleDisagreement": 0
+  },
+  "nativeUpload": {
+    "maxHorizontalDelta": 0,
+    "maxUpperYDelta": 0,
+    "maxUVDelta": 0,
+    "indicesEqual": true,
+    "sourceBounds": [
+      [
+        -2.0425000190734863,
+        0,
+        -1.8608676195144653
+      ],
+      [
+        2.0973198413848877,
+        2.4453749656677246,
+        1.8598310947418213
+      ]
+    ],
+    "runtimeBounds": [
+      [
+        -2.0425000190734863,
+        -0.9794284105300903,
+        -1.8608676195144653
+      ],
+      [
+        2.0973198413848877,
+        2.4453749656677246,
+        1.8598310947418213
+      ]
+    ]
+  },
+  "paletteAudit": {
+    "changedCells": 5,
+    "maxSampleCenterDistance": 46.08272178649196,
+    "maxContactRadius": 72.0,
+    "sampleHalfDiagonal": 22.097086912079615
+  },
+  "nativeQueryProfile": "C",
+  "worldExact": true,
+  "bankExact": true,
+  "paletteExactOutsideTarget": true,
+  "allOtherItemsExact": true,
+  "FMarkedExact": 272,
+  "villageMarkedExact": 166,
+  "firstRuinExact": true,
+  "secondRuin": {
+    "at": [
+      1322.2254839696195,
+      914.641624241664
+    ],
+    "authoredR": 37.38,
+    "nativeR": 38.87520000000001,
+    "nativeH": 57.25229493013083,
+    "meshTriangles": [
+      1479,
+      1569
+    ],
+    "originalSourceTriangles": 1572,
+    "modelSHA256": "681941905e3ae080166bd035080465a18d7185db51882727d1e7e7d0c78e814e",
+    "sourceBoundsWithinOriginal": true,
+    "sourceTopExact": true,
+    "sourceBounds": [
+      [
+        -2.0425000190734863,
+        0.0,
+        -1.8608676195144653
+      ],
+      [
+        2.0973198413848877,
+        2.4453749656677246,
+        1.8598310947418213
+      ]
+    ],
+    "texture": "Nature fortress trim",
+    "ready": true
+  },
+  "capturedTowerRootsExact": 11,
+  "frames": [
+    {
+      "label": "village-day-overhead",
+      "counts": {
+        "D": [
+          89,
+          264209,
+          134
+        ],
+        "F": [
+          89,
+          264389,
+          134
+        ]
+      },
+      "delta": [
+        0,
+        180,
+        0
+      ],
+      "countsTailStable": {
+        "D": true,
+        "F": true
+      },
+      "cameraDelta": 0.0,
+      "cpuMedianMs": [
+        4.399999999906868,
+        5
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 1.7539781492360684
+    },
+    {
+      "label": "village-day-third",
+      "counts": {
+        "D": [
+          171,
+          967320,
+          142
+        ],
+        "F": [
+          171,
+          967500,
+          142
+        ]
+      },
+      "delta": [
+        0,
+        180,
+        0
+      ],
+      "countsTailStable": {
+        "D": true,
+        "F": true
+      },
+      "cameraDelta": 0.0,
+      "cpuMedianMs": [
+        7,
+        9.5
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 1.5474857130781563
+    },
+    {
+      "label": "village-mirror-overhead",
+      "counts": {
+        "D": [
+          92,
+          264875,
+          142
+        ],
+        "F": [
+          92,
+          264875,
+          142
+        ]
+      },
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "countsTailStable": {
+        "D": true,
+        "F": true
+      },
+      "cameraDelta": 0.0,
+      "cpuMedianMs": [
+        5.400000000023283,
+        4.900000000139698
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 0.0003018895265466555
+    },
+    {
+      "label": "village-night-overhead",
+      "counts": {
+        "D": [
+          93,
+          271450,
+          134
+        ],
+        "F": [
+          93,
+          271630,
+          134
+        ]
+      },
+      "delta": [
+        0,
+        180,
+        0
+      ],
+      "countsTailStable": {
+        "D": true,
+        "F": true
+      },
+      "cameraDelta": 0.0,
+      "cpuMedianMs": [
+        5,
+        4.599999999860302
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 0.9074799167992466
+    },
+    {
+      "label": "village-night-third",
+      "counts": {
+        "D": [
+          202,
+          1014673,
+          142
+        ],
+        "F": [
+          202,
+          1014853,
+          142
+        ]
+      },
+      "delta": [
+        0,
+        180,
+        0
+      ],
+      "countsTailStable": {
+        "D": true,
+        "F": true
+      },
+      "cameraDelta": 0.0,
+      "cpuMedianMs": [
+        8.099999999976717,
+        9.300000000046566
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 0.8964609490802935
+    }
+  ],
+  "errors": [],
+  "artApproval": false,
+  "releaseApproval": false,
+  "deviceFPSVerified": false,
+  "fullRegressionVerified": false
+}

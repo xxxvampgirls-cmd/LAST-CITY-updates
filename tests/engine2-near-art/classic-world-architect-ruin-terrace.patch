@@ -1,0 +1,58 @@
+--- classic-world-architect-ruin.mjs	2026-12-29 06:59:17.236046975 +0200
++++ classic-world-architect-ruin-terrace.mjs	2026-12-29 07:36:01.487387159 +0200
+@@ -1,3 +1,5 @@
++import {conformFoundationData} from './ruin-foundation-contact.mjs?v=1';
++import {paintRuinPierContact} from './ruin-pier-contact.mjs?v=1';
+ import {lampPanelMatrix,appendVisibleLampMatrices,quarryPoolEntries} from './quarry-light-kit.mjs?v=1';
+ import {installSmartGround,smartGroundBackend} from './smart-ground-detail.mjs?v=1';
+ import {installSmartGround as installGardenGround} from './smart-ground-detail-garden.mjs?v=1';
+@@ -619,6 +621,7 @@
+           const gardenGround=await import('./grove-garden-ground.mjs?v=1');
+           integrated.ground=gardenGround.paintGardenGround(canvas,w,v,integrated,img,{refine:params.get('integratedNature')==='F'});
+         }
++        let ruinFoundationPaint=null;
+         const shoreProfile=riverbedProfile(params.get('naturalRiverbank'));
+         if(shoreProfile.paint||['B','C'].includes(params.get('quarryKit'))||village?.groundPatches?.length){
+           const atlasImg=new Image();atlasImg.src=new URL('./stone-moss-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await atlasImg.decode();
+@@ -626,6 +629,11 @@
+             const [painter,originalVillage]=await Promise.all([import('./village-courtyard-premium-mosaic.mjs?v=1'),import('./village-precinct.mjs?v=1')]);
+             village.paint=painter.paintPremiumVillageCourtyard(canvas,w,v,village,atlasImg,img,originalVillage.clearVillageGround);
+           }
++          if(params.get('architectRuinPremium')==='1'&&library.has('ruin-architect')){
++            const target=layout.find(a=>a.asset==='ruin'&&Math.hypot(a.x-1322.2254839696195,a.y-914.641624241664)<.001);
++            if(!target)throw Error('Premium Ruin canonical anchor missing');
++            ruinFoundationPaint=paintRuinPierContact(canvas,w,v,target,atlasImg,img);
++          }
+           if(shoreProfile.paint){natureArt.naturalRiverbank=paintNaturalRiverbed(canvas,v,atlasImg,w);if(focalProfile==='B')natureArt.focalGround=paintFocalBridgeGround(canvas,v,v.bridges[1],atlasImg);}
+           if(['B','C'].includes(params.get('quarryKit'))&&energyQuarryOn(w,params)){
+             const scarabMarks=new Set(scarabRuinAnchors(w).values()),reserved=new Set(scarabRuinsOn(w,params)?scarabMarks:[]);
+@@ -658,7 +666,7 @@
+         }
+         const [night,ridgeArt]=await Promise.all([import(['E','F'].includes(params.get('integratedNature'))?'./nature-night-garden.mjs?v=1':'./nature-night.mjs?v=nature2-4'),import('./nature-ridge.mjs?v=1')]);
+         naturePrepared={id:w.id,art,textures:atlases,valley:v,layout,canvas,bake,night,ridgeArt,quarryLightPlans:natureArt.quarryLightPlans||[]};
+-        natureStatus={enabled:true,prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,naturalRiverbank:natureArt.naturalRiverbank||null,focalGround:natureArt.focalGround||null,quarryApron:natureArt.quarryApron||null,quarryTerrace:natureArt.quarryTerrace||null,quarryLightPlans:natureArt.quarryLightPlans||[],meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length,villagePrecinct:village?{version:village.version,focus:village.focus,moved:village.moved,routeCount:village.routes.length,groups:village.groups.map(g=>({x:g.x,y:g.y,points:g.points.length,anchor:g.anchor})),stones:village.stones,groundPatches:village.groundPatches,paint:village.paint||null}:null,integratedNature:integrated?{version:integrated.version,moved:integrated.moved,foundationCount:integrated.foundationCount||0,gardenGround:integrated.ground||null,gardenChanges:integrated.changes||null,focus:integrated.focus,hierarchy:hierarchyLayout.filter(a=>a.integratedRole).map(a=>({x:a.x,y:a.y,asset:a.asset,role:a.integratedRole,scale:a.integratedHeightScale})),groups:integrated.groups.map(g=>({id:g.id,x:g.x,y:g.y,anchor:g.anchor,points:g.points.length,flowers:g.points.filter(p=>p.asset==='flower').length}))}:null};
++        natureStatus={enabled:true,ruinFoundationPaint,prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,naturalRiverbank:natureArt.naturalRiverbank||null,focalGround:natureArt.focalGround||null,quarryApron:natureArt.quarryApron||null,quarryTerrace:natureArt.quarryTerrace||null,quarryLightPlans:natureArt.quarryLightPlans||[],meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length,villagePrecinct:village?{version:village.version,focus:village.focus,moved:village.moved,routeCount:village.routes.length,groups:village.groups.map(g=>({x:g.x,y:g.y,points:g.points.length,anchor:g.anchor})),stones:village.stones,groundPatches:village.groundPatches,paint:village.paint||null}:null,integratedNature:integrated?{version:integrated.version,moved:integrated.moved,foundationCount:integrated.foundationCount||0,gardenGround:integrated.ground||null,gardenChanges:integrated.changes||null,focus:integrated.focus,hierarchy:hierarchyLayout.filter(a=>a.integratedRole).map(a=>({x:a.x,y:a.y,asset:a.asset,role:a.integratedRole,scale:a.integratedHeightScale})),groups:integrated.groups.map(g=>({id:g.id,x:g.x,y:g.y,anchor:g.anchor,points:g.points.length,flowers:g.points.filter(p=>p.asset==='flower').length}))}:null};
+       }catch(e){for(const t of made)t.dispose();naturePrepared=null;natureStatus={enabled:false,error:String(e.message||e)};console.warn('Nature preview fallback',e);}
+     }
+   }
+@@ -1154,6 +1162,20 @@
+         a.matrix=[sx*co,0,-sx*si,0, 0,sy,0,0, sz*si,0,sz*co,0,
+           a.x-centerX*co-centerZ*si,ground-info.minY*sy-(a.base==null?.45:0),a.y+centerX*si-centerZ*co,1];
+       }
++      if(key==='ruin-architect'&&new URLSearchParams(location.search).get('architectRuinPremium')==='1'){
++        if(items.length!==1)throw Error('Premium Ruin must be a unique local visual');
++        const result=conformFoundationData(data,items[0].matrix,valley);
++        mesh.setVerticesData(B.VertexBuffer.PositionKind,result.data.positions);
++        mesh.setVerticesData(B.VertexBuffer.NormalKind,result.data.normals);
++        // Verify native buffer against immutable original local geometry; only source bottom Y may move.
++        const actualP=mesh.getVerticesData(B.VertexBuffer.PositionKind),actualUV=mesh.getVerticesData(B.VertexBuffer.UVKind),actualI=mesh.getIndices();
++        let maxHorizontalDelta=0,maxUpperYDelta=0,maxUVDelta=0,indicesEqual=actualI.length===data.indices.length;
++        for(let i=0;i<actualP.length;i++){const change=Math.abs(actualP[i]-data.positions[i]);if(i%3!==1)maxHorizontalDelta=Math.max(maxHorizontalDelta,change);else if(Math.abs(data.positions[i])>1e-6)maxUpperYDelta=Math.max(maxUpperYDelta,change);}
++        for(let i=0;i<actualUV.length;i++)maxUVDelta=Math.max(maxUVDelta,Math.abs(actualUV[i]-data.uvs[i]));
++        if(indicesEqual)indicesEqual=actualI.every((v,i)=>v===data.indices[i]);
++        const aabb=q=>{const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];for(let i=0;i<q.length;i++){const k=i%3;min[k]=Math.min(min[k],q[i]);max[k]=Math.max(max[k],q[i]);}return [min,max];};
++        natureStatus.ruinFoundationContact={...result.report,matrix:items[0].matrix.slice(),nativeUpload:{maxHorizontalDelta,maxUpperYDelta,maxUVDelta,indicesEqual,sourceBounds:aabb(data.positions),runtimeBounds:aabb(actualP)}};
++      }
+       for(let i=0;i<items.length;i++)matrices.set(items[i].matrix,16*i);
+       if(direct){if(items.length!==1)throw Error('nature landmark should be unique');mesh.freezeWorldMatrix(B.Matrix.FromArray(matrices));mesh.refreshBoundingInfo(true);if(batch.ghost){batch.ghost.freezeWorldMatrix(B.Matrix.FromArray(matrices));batch.ghost.refreshBoundingInfo(true);} }
+       else{mesh.thinInstanceSetBuffer('matrix',matrices,16,false);mesh.thinInstanceRefreshBoundingInfo(true);mesh.freezeWorldMatrix();}
