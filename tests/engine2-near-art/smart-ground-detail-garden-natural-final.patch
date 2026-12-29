@@ -1,0 +1,16 @@
+--- smart-ground-detail-garden.mjs	2026-12-29 07:45:37.487977062 +0200
++++ smart-ground-detail-garden-natural-final.mjs	2026-12-29 08:33:12.068024050 +0200
+@@ -1,3 +1,4 @@
++import {enhanceGroundFragment} from './natural-world-material-final.mjs';
+ // GROVE-E: local direct material detail in the same original sampler and atlas.
+ // Existing B/C code remains unmodified unless explicit opt-in with matching atlas.
+ import {smartGroundCode as legacyCode,groundWeights,smartGroundBackend} from './smart-ground-detail.mjs';
+@@ -91,7 +92,7 @@
+    hasTexture(t){return t===texture}
+    prepareDefines(defines){defines.LC_SMART_GROUND=true;defines.LC_SMART_GROUND_RICH=this.mode==='C';defines.LC_SMART_GARDEN=this.garden&&this.mode==='B';defines.LC_SMART_GARDEN_SOFT=this.gardenSoft&&this.mode==='B'}
+    bindForSubMesh(ubo){ubo.setTexture('lcTerrainDetailSampler',texture)}
+-   getCustomCode(type){return type==='fragment'?smartGroundCode('switch'):null}
++   getCustomCode(type){return type==='fragment'?(new URLSearchParams(location.search).get('naturalWorldMaterials')==='1'?enhanceGroundFragment(smartGroundCode('switch')):smartGroundCode('switch')):null}
+    select(mode){if(!['B','C'].includes(mode))throw Error('profile');if(mode!==this.mode){this.mode=mode;this.markAllDefinesAsDirty()}}
+  }
+  return {active:true,plugin:new SmartGroundPlugin(material),profile,texture:texture.name,garden:!!garden&&!gardenSoft,gardenSoft:!!gardenSoft};

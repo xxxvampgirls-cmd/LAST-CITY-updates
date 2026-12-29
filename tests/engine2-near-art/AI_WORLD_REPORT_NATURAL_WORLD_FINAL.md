@@ -1,0 +1,22 @@
+# WORLD — NATURAL WORLD FINAL INTEGRATION
+Isolated new method on H038 base; K039 rejected exterior and alternate pine are NOT included. Native visual acceptance outstanding.
+
+## Reference scene
+One playable asymmetrical red-maple/pine grove, center (2465,725), physical rock anchors (2511.9500845322605,672.2633859153125,r38) and (2416.9500845322605,782.2633859153125,r32). This differs from prior F/G/H focal tree references; established Sakura, Maple, Pine source models and other areas untouched. Existing 8 basalt rock/ledge records, 9 Maple +4 Pine, 14 original low plants and seven otherwise-unused local grass donors. Nearby real cover remains untouched. No strategy position, terrain height, actor support, collision/nav/world modifications.
+
+## Different method
+Actual native vertex/matrix contact support, not fixed sinking or cosmetic ground alone. Sample downward underside vertices of existing rock geometry and their indexed edges at <=4 world units. Compute required visual Y-only datum correction under actual slopes; rock cap min(14.5 world,34% visible source height). Trees sampled separately at root underside; actual selected rock triangles may support roots where relevant (terrain and stone gap are reported separately). Whole-tree shift capped at min(3.6 world,7.5% source height) and only applied if all required support samples fit cap; any unresolved severe gap rejected, not hidden. No extra mesh, index, UV, colors, model size, XZ or draw/texture changes. Existing thin instance matrices updated and bounds refreshed; native ghost culling later uses corrected original instance matrix.
+
+Ground paint follows actual low support projections and rooted flora, with 104 conservative asymmetric contact patches, actual existing atlas earth/moss/grit/stratified stone texels, maple litter and pine needles. No circle/platform, no new texture binding/render pass. Entire footprint within 176 world units of center; full per-pixel strategic/wet/cover guard. Only two exact underlying rock footprints are exempt from visual pigment guard; donor vegetation remains strict authored radius+2 guard. Seven existing local grass donors from around (2545,820) re-seated in adjacent natural understory; source species/count, source authored radius bound, all other donor and F/G/H approval markers unchanged. Fourteen pre-existing low authored plant positions untouched.
+
+## API and integration
+planNaturalWorldFinal(w,v,layout,decor,art) after H F/precinct/tree decor preparation, use returned decor in layout; output unchanged nondecor layout, center/anchors, rocks/trees diagnostics, patches, sourcePlants, moved/changes.
+paintNaturalWorldFinal(canvas,w,v,plan,stoneAtlas,terrainAtlas) after prior terrain/river/village bake, one local CPU overlay; no added runtime resources. Report paintedPixels/maxRadius/maxChangedRadius/patches/ms/temporaryBytes/zero extras.
+auditNaturalWorldBatches(B,w,valley,batches,{apply:false}) read-only baseline; {apply:true} immediately after populate, before first cull, same actual geometry/matrix source support probes. Selected item a.matrix[13] and renderGround updated only; existing batch.matrices row updated, thin instance matrix buffer and bounds refreshed. Markers naturalWorldFinal, naturalFinalRole, naturalFinalSourceX/Y/R, naturalFinalSink. Report per record key/X/Y/sourceR/original/proposed/actual matrices, support samples x/z/worldY/terrainY/stoneY/supportY/gap before/after, missing/rejected, vertex/edge count, cap, sink and unchangedXZ/Indices/UV. Baseline untouched. Matched camera root harness provisioned from actual same coordinates.
+
+## Offline QA
+node --test natural-world-final.test.mjs — 3/3 on actual H snapshot + restored source nature pack and reconstructed 128-grid authored terrain.
+- Eight actual basalt records, each 211 low underside vertices and 84 sampled edge pairs. Max positive estimate 12.525→0; max required visual sink 12.775. Other rock sinks 1.57–8.34. Source geometry and XZ unchanged.
+- Full simulated native mesh batches: 8 rock +13 tree records, 18 actual matrices changed, zero missing/rejected. All selected sampled positive support gap 0; max tree sink3.483. Terrain and stone diagnostics remain distinct.
+- All seven donor records remain clear (strict full radius+2), original model keys/species/count preserved, all other source arrays immutable. No arbitrary support platform.
+- Native actual terrain, artist close views, measured draw/triangles/memory and game regression remain mandatory gates. No visual score or phone FPS claimed from this offline test.

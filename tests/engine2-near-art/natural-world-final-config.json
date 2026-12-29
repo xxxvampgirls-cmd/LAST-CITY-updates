@@ -1,0 +1,73 @@
+{
+  "region": {
+    "x": 2465,
+    "z": 725,
+    "radius": 150
+  },
+  "baselineRoutes": {
+    "classic-world.mjs": "classic-world-natural-final-baseline.mjs"
+  },
+  "routes": {
+    "classic-world.mjs": "classic-world-natural-final-candidate.mjs",
+    "smart-ground-detail-garden.mjs": "smart-ground-detail-garden-natural-final.mjs"
+  },
+  "commonFiles": [
+    "natural-world-final-native-probe.mjs",
+    "natural-world-final.mjs"
+  ],
+  "files": [
+    "natural-world-material-final.mjs",
+    "third-tree-occlusion.mjs"
+  ],
+  "views": [
+    {
+      "label": "grove-day-overhead",
+      "mode": "moba",
+      "x": 2465,
+      "y": 725,
+      "heroX": 2350,
+      "heroY": 710,
+      "yaw": 0.1297025371559121,
+      "t": 150,
+      "zoom": 0.78
+    },
+    {
+      "label": "grove-night-overhead",
+      "mode": "moba",
+      "x": 2465,
+      "y": 725,
+      "heroX": 2350,
+      "heroY": 710,
+      "yaw": 0.1297025371559121,
+      "t": 390,
+      "zoom": 0.78
+    },
+    {
+      "label": "grove-day-third",
+      "mode": "third",
+      "x": 2350,
+      "y": 710,
+      "yaw": 0.1297025371559121,
+      "t": 150,
+      "zoom": 0.78
+    },
+    {
+      "label": "grove-night-third",
+      "mode": "third",
+      "x": 2350,
+      "y": 710,
+      "yaw": 0.1297025371559121,
+      "t": 390,
+      "zoom": 0.78
+    },
+    {
+      "label": "grove-reverse-third",
+      "mode": "third",
+      "x": 2580,
+      "y": 770,
+      "yaw": -2.768604931789055,
+      "t": 150,
+      "zoom": 0.78
+    }
+  ]
+}
