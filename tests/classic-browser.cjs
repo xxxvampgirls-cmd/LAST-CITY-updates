@@ -2,7 +2,7 @@
 if(process.env.CI){
  const {spawnSync}=require('node:child_process');
  const cases=[
-  ['--test','tests/classic-battleground.cjs','tests/classic-fortress.mjs','tests/classic-lord-sanctuary.mjs','tests/classic-scarab-ruins.mjs','tests/classic-cyberwolf-foundry.mjs','tests/classic-plasma-reactor.mjs','tests/classic-neo-tokyo.mjs','tests/classic-tutorial.cjs','tests/classic-living-camps.mjs','tests/classic-living-respawn.cjs','tests/classic-hunter-drone.cjs','tests/classic-sakura-asset.cjs'],
+  ['--test','tests/classic-third-distant-landmarks.test.mjs','tests/classic-battleground.cjs','tests/classic-fortress.mjs','tests/classic-lord-sanctuary.mjs','tests/classic-scarab-ruins.mjs','tests/classic-cyberwolf-foundry.mjs','tests/classic-plasma-reactor.mjs','tests/classic-neo-tokyo.mjs','tests/classic-tutorial.cjs','tests/classic-living-camps.mjs','tests/classic-living-respawn.cjs','tests/classic-hunter-drone.cjs','tests/classic-sakura-asset.cjs'],
   ['tests/classic-living-browser-regression.cjs'],
   ['--test','tests/classic-timed-lord.test.cjs'],
   ['tests/classic-lord-battlefield-browser.cjs'],
@@ -53,7 +53,7 @@ const server=require('http').createServer((req,res)=>{
   const p=await browser.newPage({viewport:touch?{width:844,height:390}:{width:1280,height:720},hasTouch:touch,isMobile:touch});
   p.on('pageerror',e=>{if(errors.length<4){errors.push(e.message);console.log(e.stack?.slice(0,400))}});
   p.on('console',m=>{if(['warning','error'].includes(m.type()))console.log(m.text().slice(0,140))});
-  await p.goto(new URL('?ronin=1',process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
+  await p.goto(new URL(touch?'?ronin=1':'?ronin=1&farview=1',process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
   if(process.env.CI)await p.evaluate(()=>{document.getElementById('classicQuality').value='Low'});
   // Commands below belong to Ronin. Fresh profiles may default to Mayk.
   await p.evaluate(()=>{selected=ROSTER.findIndex(h=>h.name==='Ронин');begin('classic',1)});
@@ -92,6 +92,16 @@ const server=require('http').createServer((req,res)=>{
   await p.waitForFunction(()=>modernRenderer.info().roninMetrics.level===100);
   await p.screenshot({path:id+'100.jpg'});
   if(!touch){
+   // LAB trial: compare the real distant static shell against normal gameplay range.
+   const beforeFar=await p.evaluate(()=>({paused,zoom:cameraZoom,yaw:thirdYaw,goal:thirdYawGoal}));
+   await p.evaluate(()=>{paused=true;cameraZoom=cameraGoal=.78;setThirdPerson(true);const enemy=bases.find(b=>b.team!==side);thirdYaw=thirdYawGoal=Math.atan2(enemy.y-player.y,enemy.x-player.x);thirdPose=null;});
+   await p.waitForFunction(()=>modernRenderer?.info().farView?.enabled,null,{timeout:30000});
+   await p.evaluate(async()=>{for(let i=0;i<4;i++)await new Promise(requestAnimationFrame)});
+   await p.screenshot({path:'desktop-farview-distant.jpg'});
+   const far=await p.evaluate(()=>modernRenderer.info().farView);console.log('farview',far);
+   assert.equal(far.combatFar,1350);assert.ok(far.renderFar>4200);assert.ok(far.shown.length>=1&&far.shown.length<=2,'expected real far citadel anchor');
+   await p.evaluate(b=>{setThirdPerson(false);paused=b.paused;cameraZoom=cameraGoal=b.zoom;thirdYaw=b.yaw;thirdYawGoal=b.goal},beforeFar);
+   await p.waitForFunction(()=>!modernRenderer.info().farView?.enabled&&modernRenderer.info().farView?.shown.length===0);
    const actions=await p.evaluate(()=>{
     player.cd=0;const enemy=heroes.find(h=>h.team!==side);
     enemy.x=player.x+24;enemy.y=player.y;
