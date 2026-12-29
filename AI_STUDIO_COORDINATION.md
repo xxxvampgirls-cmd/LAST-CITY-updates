@@ -55,3 +55,10 @@ First ARCHITECT BOT task delivered distinct collapsed hall geometry from existin
 
 ## HYBRID ENGINE ARCHITECTURE — owner assigned specifically to ENGINE BOT, 07:07 IL
 ENGINE source audit and priority/risk/gate plan completed; Dot researched primary official sources, reviewed and accepts direction without authorizing release; QA independent review and negative fallback/physical test gates incorporated. Files HYBRID_ENGINE_SOURCE_AUDIT.md and LAST_CITY_HYBRID_ENGINE_ARCHITECTURE.md; AI_QA_REPORT_HYBRID.md. Stable WebGL2+Classic JS remain; no rewrite/new lab/new runtime modules now. P0 matched physical benchmark and exact private CI-qualified 181.1 candidate, not published; P1 targeted shader lifetime, P2 selective workload, P3 asset/worker, later optional WGSL/WebGPU; no blanket WASM/full render graph. No active art impediment: WORLD landmark premium independent work remains underway, Dot native capture. No production implementation approved by this audit.
+
+
+## LANDMARK-PREMIUM-01 · 07:14 IL — art continued during ENGINE technical audit
+WORLD and Dot implemented G as a full reference-grove arrangement alternative, QA native six views technically exact. **Rejected by both Dot and QA artistically as whole**; local contact/talus improves but main boulders remain isolated and foliage scattered. Retain F intermediate, C/D other candidates intact, no G propagation, no further same approach. Next radically different authored layered rock composition within exact existing envelope and geometry budget or complete architecture grounds when fresh review arrives. All role exclusives released. No production change.
+
+
+[Archive of rejected G implementation and actual technical evidence](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/3249f32eb8f6d95d5dfae6edcb7f8af558427ff1).

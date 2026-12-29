@@ -214,3 +214,10 @@ Original House1 roof/frame plus Temple1_Ruin exact footing, partial asymmetrical
 
 ## K041 — hybrid engine architecture audit and decision (ENGINE BOT, reviewed by QA/Dot)
 Detailed source baseline and official primary-source references in HYBRID_ENGINE_SOURCE_AUDIT.md and LAST_CITY_HYBRID_ENGINE_ARCHITECTURE.md, separate AI_QA_REPORT_HYBRID.md. Existing fixed simulation and renderer facade already exist; drawFrame interpolation temporarily mutates positions, hence no naive worker port. Real S25 180.7 worst347.5ms interval/329.7 render/141.9 shader callback sum, nested main wall not GPU. Later Ultra no release field/nonmatching settings. 181.1 private exact CI6/6 shadow reductions are submitted workload, not device FPS or authorization. Principles RDG/URP explicit passes and resource lifetime, Godot capability profiles, CryEngine LOD, Babylon WebGL baseline/WebGPU WGSL optional, KTX2/meshopt offline asset and fallback, Wasm only profiled hotspot. P0–P6 and acceptance matrix agreed as technical roadmap, not production implementation. Artistic development continues in same lab. No money/new framework/duplicate tests.
+
+
+## K042 — G landmark composition rejected despite technical success
+World/QA 36 ledges within old envelopes,162 F donors pair/actual-clear, all unselected/world/bank/profile/2235/species/village166/ruins/towers exact. Dot same atlas ground paint 226 paired patches/620 fragments, 65536B scratch60.6ms native software;172 sample palette cells local max279.56. Six actual matches draw/tri/tex identical, tails stable/no page errors, five focused tests. G visually more texture at contact but still separate boulders and partly scattered bushes, no major scene jump; rejected by QA/Dot. Retain F, no new repeated positioning/pigment variants. Next different geometry/whole composition method within exact boundaries and source budget. Art continued in parallel with completed ENGINE audit; no main runtime/CI/device FPS claim.
+
+
+[Archive of rejected G implementation and actual technical evidence](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/3249f32eb8f6d95d5dfae6edcb7f8af558427ff1).

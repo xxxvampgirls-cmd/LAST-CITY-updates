@@ -391,3 +391,17 @@ Art: D is visibly a damaged traditional building rather than crossed-bars placeh
 
 
 [Isolated architecture source and native QA (no standalone GLB)](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/1176f89c0f02926e771be4e6cc7bdf75400268cc).
+
+
+## ART-LANDMARK-PREMIUM-1810-035 · 29 Dec 07:14 IL — REJECTED; archive only, no new priority review request
+Two selected actual matched A/G images and report saved in ChatGPT Library:
+- ART-LANDMARK-PREMIUM-1810-035-day-overhead-REJECTED.jpg
+- ART-LANDMARK-PREMIUM-1810-035-reverse-day-REJECTED.jpg
+- ART-LANDMARK-PREMIUM-1810-035-report.md
+
+# ART-LANDMARK-PREMIUM-1810-035 — rejected whole-reference alternative
+While ENGINE BOT prepared hybrid audit, WORLD and Dot tried a coherent grove with existing F030 anchors and assets. A = F030 + C032/C033/D034 isolated commitments, G = 36 decorative ledges redirected within original certified rock envelopes, 162 F plant donors re-seated in same reference, local actual stone-moss/terrain atlas contact and talus. Actual 226 mirrored bounded paint patches, 620 fragments, existing canvas, 65536B temporary stamp, 60.6ms software bake. No new runtime textures. Native A/G six paired matched cameras/light/time/hero/10 rigs; exact authoritative world/bank/2235/all species and unselected placements, 166 village, both ruins and 11 captured tower roots unchanged. Actual all 36 ledges preserved envelope and sink, all 162 decor actual clear; 172 sampled palette cells changed local only. All six draw/triangle/texture counts identical, stable tails zero reported errors. Five focused pure tests (WORLD3 + painter2). No physical FPS/GPU/full regression/CI.
+Independent visual review: ground contact and local striated textures improve but foliage in some regions becomes scattered dots and major boulders remain isolated. The whole scene is not sufficiently better. **Reject G as replacement; retain F as owner-approved intermediate.** Keep only technical idea as possible later candidate, do not spread G or repeat marker rearrangements. To reach reference quality next substantially different approach: shape a visually coherent stratified rock mass / authored source geometry at one canonical existing anchor within its old envelope and exact poly budget, with attached natural material and scene-level placement; avoid repeating generic lawn pigment/relocation. These two actual frames illustrate rejection, all six comparison views saved locally. No production change.
+
+
+[Archive of rejected G implementation and actual technical evidence](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/3249f32eb8f6d95d5dfae6edcb7f8af558427ff1).
