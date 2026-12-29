@@ -136,3 +136,6 @@ ART040 actual native: 7 existing donors and104 material patches, 8/21 contact re
 
 
 ART041 native 8/8 rock supports fitted, independent sample max0.503, 42 visual grass/flower adds clear. Four maple roots still unresolved; actual black elongated lower rock silhouette and scattered vegetation, +2 draw budget exceeded. Reject combined and switch art method. [QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/e456238df2e6445e352590f6d6a4f137661d7ede).
+
+
+ART042 replaced giant west courtyard paver mask with 10-world-unit irregular entrance track around maple root: actual painter4218 changed pixels,1044 paved1812 beds, 0 objects moved/added. Same-run source CPU outside/mirror/boundary unchanged; cross-run native coarse palette max outside2/255, strict QA hold. Actual scene remains sparse and route subtle. [QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/263dfa4ad4fff1200ed15f5858d11649cf2b3aed).

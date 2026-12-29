@@ -71,3 +71,6 @@ Actual static baseline audit: 104 source definitions, 86 native detected; 68 ext
 
 
 2026-12-29 K039: native exterior audit complete 68/68 buildings sampled. Outer 62 max positive gap42.30→3.341; Duel island six separately sampled unchanged. Architectural terrain support method accepted technically, combined scene rejected due buried plants and inadequate landscape quality; coordinate with WORLD to ground exterior visual tree/rock datum. [QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/b4cf91c1a7ae7c5470ef83b9f24c05c697147523).
+
+
+ART042 native west shrine actual 6651 tris/12967 verts (<6676/13673), 6532 source retained, visual datum Y−1.115, exact strategic XZ/radius/matrix identity except Y. Actual foundation edge−.7/53, floor+.35/251, stairs entrance+1.476. Generic audit max+1.046 shoe top classified as bottom; true shoe bottoms≤−.837. Conservative combined gate not cleared; unique mesh third-person +2/+3 draws. Art better local detail and narrower path, but empty court/hidden entry; not final. [QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/263dfa4ad4fff1200ed15f5858d11649cf2b3aed).

@@ -247,3 +247,6 @@ ART040 lesson: offline simplified terrain source fixture is not actual native co
 
 
 ART041 actual terrain triangle sampler and lower-rim data confirm 21.833→0.503 max positive gap but shape deformation visually stretched dark skirt, additional mesh +2 calls. Numeric contact is not art quality. Retain exact sampler, use natural authored material/shape contact transition not further blanket Y or vertical stretching. [QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/e456238df2e6445e352590f6d6a4f137661d7ede).
+
+
+ART042 lesson: native rendered triangle support normal classifier can confuse lowest decorative shoe top and real support, distinguish actual bottoms and visible floor. Existing 2x2 roof/wood/plaster/stone trim shared and 96 contained duplicate faces removed to afford local foundation/stairs within original triangle budget; added unique batch costs +2/+3 in third views, measure rather than assume. Replacing large-scale pavers via local clip (not overpaint) can improve scale but leave empty court; needs coherent architecture-led composition and clear entrance view. [QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/263dfa4ad4fff1200ed15f5858d11649cf2b3aed).
