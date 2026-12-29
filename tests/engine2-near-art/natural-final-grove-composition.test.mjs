@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import zlib from 'node:zlib';import {decodeNaturePack} from './nature-pack.mjs';import {edgeBandClear} from './nature-edge-band.mjs';import {planGroveComposition,groveBeddingField,clearGrovePaint} from './natural-final-grove-composition.mjs';
+const s=JSON.parse(fs.readFileSync(new URL('./rendered-natural-world-final/candidate/snapshot.json',import.meta.url))),w={...s.w,index:0},N=s.bank.width,S=w.size,bank=(x,z)=>s.bank.values[Math.max(0,Math.min(N-1,Math.round(z*(N-1)/S)))*N+Math.max(0,Math.min(N-1,Math.round(x*(N-1)/S)))],v={bank},layout=s.items.filter(a=>!a.decorative),decor=s.items.filter(a=>a.decorative);
+test('native J rejected art fixture: local diverse understory, explicit visual-only increase, original state preserved',()=>{
+ const saved=JSON.stringify({w,layout,decor}),p=planGroveComposition(w,v,layout,decor),q=planGroveComposition(w,v,layout,decor);
+ assert.deepEqual(p,q);assert.equal(JSON.stringify({w,layout,decor}),saved);assert.deepEqual(p.layout,layout);assert.deepEqual(p.decor.slice(0,decor.length),decor);assert.ok(p.added.length>=34&&p.added.length<=52);assert.equal(p.decor.length-decor.length,p.added.length);assert.equal(new Set(p.added.map(a=>a.naturalGroveBed)).size,5);
+ for(const a of p.added){assert.ok(a.decorative&&a.naturalGroveComposition);assert.ok(a.height<=11.3);assert.ok(edgeBandClear(w,v,{...a,r:a.r+2}));assert.ok(Math.hypot(a.x-2465,a.y-725)+a.r<170)}
+ const pack=decodeNaturePack(zlib.gunzipSync(fs.readFileSync(new URL('./classic-nature-hybrid-pack.bin.gz',import.meta.url))));const worst=p.added.reduce((a,b)=>a+pack[b.asset].levels[0].length/3,0);assert.ok(worst<=p.budget.estimatedMaxTriangles&&worst/s.frames[0].triangles<.01);console.log({added:p.added.length,budget:p.budget,actualMaxLod0Triangles:worst});
+});
+test('bedding reaches 1.5x previous approximate pixel area, guard and asymmetric lobe field',()=>{
+ const scale=2048/3000;let n=0,strong=0;for(let j=Math.floor(555*scale);j<Math.ceil(895*scale);j++)for(let i=Math.floor(2295*scale);i<Math.ceil(2635*scale);i++){const x=(i+.5)/scale,y=(j+.5)/scale,f=groveBeddingField(x,y);if(f.total>.015&&clearGrovePaint(w,v,{x,y},.5*Math.SQRT2/scale)){n++;if(f.total>.5)strong++}}
+ assert.ok(n>8700&&strong>5200);assert.equal(clearGrovePaint(w,v,{x:2700,y:725},1),false);assert.equal(planGroveComposition({...w,index:1},v,layout,decor).added.length,0);console.log({estimatedPixelCoverage2048:n,strong});
+});

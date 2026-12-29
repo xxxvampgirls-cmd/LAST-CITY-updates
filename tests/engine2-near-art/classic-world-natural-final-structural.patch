@@ -1,0 +1,108 @@
+--- classic-world-natural-final-candidate.mjs	2026-12-29 08:36:55.620978805 +0200
++++ classic-world-natural-final-structural.mjs	2026-12-29 08:50:22.064922506 +0200
+@@ -1,7 +1,9 @@
+-import {planNaturalWorldFinal,paintNaturalWorldFinal,auditNaturalWorldBatches} from './natural-world-final.mjs';
++import {planNaturalWorldFinal,paintNaturalWorldFinal} from './natural-world-final.mjs';
+ import {isFadeTree,thirdEyeChanged,thirdTreeOccludes} from './third-tree-occlusion.mjs';
+ import {enhanceRockPigment} from './natural-world-material-final.mjs';
+-import {focalNativeProbe} from './natural-world-final-native-probe.mjs';
++import {createNativeTerrainHeight,focalStructuralNativeProbe} from './natural-world-final-structural-probe.mjs';
++import {buildRockFootingBatch,fitGroveTreeContacts} from './natural-world-final-structural-batch.mjs';
++import {planGroveComposition,paintGroveComposition} from './natural-final-grove-composition.mjs';
+ import {planTreeRootComposition} from './tree-root-composition.mjs?v=1';
+ import {paintTreeCompositionContacts} from './tree-root-composition-paint.mjs?v=1';
+ import {auditExteriorSupports} from './architecture-exterior-audit-runtime.mjs?v=1';
+@@ -627,6 +629,8 @@
+         }
+         const naturalWorldFinal=params.get('naturalWorldFinal')==='1'?planNaturalWorldFinal(w,v,hierarchyLayout,decor,art):null;
+         if(naturalWorldFinal){decor=naturalWorldFinal.decor;if(naturalWorldFinal.moved!==7)throw Error('Natural grove donor count '+naturalWorldFinal.moved);}
++        const groveComposition=naturalWorldFinal?planGroveComposition(w,v,hierarchyLayout,decor):null;
++        if(groveComposition){decor=groveComposition.decor;if(groveComposition.added.length<34||groveComposition.added.length>52)throw Error('Grove composition budget '+groveComposition.added.length);}
+         const layout=hierarchyLayout.concat(decor),res=natureGroundRes(v);
+         const worldProfile=params.get('worldArt'),worldArt=composition&&['A','B','C'].includes(worldProfile)?await import('./world-composition-system.mjs?v=1'):null;
+         if(worldArt)natureArt.paintComposition=g=>worldArt.paintWorldComposition(g,w,v,originalLayout,patches,worldProfile);
+@@ -678,7 +682,7 @@
+             }
+           }
+         }
+-        let naturalWorldPaint=null;if(naturalWorldFinal){const stoneAtlas=new Image();stoneAtlas.src=new URL('./stone-moss-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await stoneAtlas.decode();naturalWorldPaint=paintNaturalWorldFinal(canvas,w,v,naturalWorldFinal,stoneAtlas,img);}
++        let naturalWorldPaint=null,groveCompositionPaint=null;if(naturalWorldFinal){const stoneAtlas=new Image();stoneAtlas.src=new URL('./stone-moss-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await stoneAtlas.decode();naturalWorldPaint=paintNaturalWorldFinal(canvas,w,v,naturalWorldFinal,stoneAtlas,img);if(groveComposition)groveCompositionPaint=paintGroveComposition(canvas,w,v,groveComposition,stoneAtlas,img);}
+         if(disposed)throw Error('disposed while preparing nature');
+         const nativeHorizon=await import('./nature-horizon.mjs?v=nature2-1');
+         const horizon=await nativeHorizon.prepareNatureHorizon(scene,new URL('./sakura-horizon-painted.jpg?v=nature2-1',import.meta.url).href);
+@@ -694,7 +698,7 @@
+         }
+         const [night,ridgeArt]=await Promise.all([import(['E','F'].includes(params.get('integratedNature'))?'./nature-night-garden.mjs?v=1':'./nature-night.mjs?v=nature2-4'),import('./nature-ridge.mjs?v=1')]);
+         naturePrepared={id:w.id,ruinCandidate,treePlan,treeComposition,art,textures:atlases,valley:v,layout,canvas,bake,night,ridgeArt,quarryLightPlans:natureArt.quarryLightPlans||[]};
+-        natureStatus={enabled:true,naturalWorldRockMaterial,naturalWorldFinal:naturalWorldFinal?{moved:naturalWorldFinal.moved,changes:naturalWorldFinal.changes,patches:naturalWorldFinal.patches.length,paint:naturalWorldPaint}:null,architectureTerrain:ruinCandidate?.report||null,architecturePaint,treeGround:treePaint,treeComposition:treeComposition?{moved:treeComposition.moved,changes:treeComposition.changes,groups:treeComposition.groups.map(q=>({species:q.species,points:q.points.length})),paint:treeCompositionPaint}:null,treeRootReports:[],prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,naturalRiverbank:natureArt.naturalRiverbank||null,focalGround:natureArt.focalGround||null,quarryApron:natureArt.quarryApron||null,quarryTerrace:natureArt.quarryTerrace||null,quarryLightPlans:natureArt.quarryLightPlans||[],meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length,villagePrecinct:village?{version:village.version,focus:village.focus,moved:village.moved,routeCount:village.routes.length,groups:village.groups.map(g=>({x:g.x,y:g.y,points:g.points.length,anchor:g.anchor})),stones:village.stones,groundPatches:village.groundPatches,paint:village.paint||null}:null,integratedNature:integrated?{version:integrated.version,moved:integrated.moved,foundationCount:integrated.foundationCount||0,gardenGround:integrated.ground||null,gardenChanges:integrated.changes||null,focus:integrated.focus,hierarchy:hierarchyLayout.filter(a=>a.integratedRole).map(a=>({x:a.x,y:a.y,asset:a.asset,role:a.integratedRole,scale:a.integratedHeightScale})),groups:integrated.groups.map(g=>({id:g.id,x:g.x,y:g.y,anchor:g.anchor,points:g.points.length,flowers:g.points.filter(p=>p.asset==='flower').length}))}:null};
++        natureStatus={enabled:true,naturalWorldRockMaterial,naturalWorldFinal:naturalWorldFinal?{moved:naturalWorldFinal.moved,changes:naturalWorldFinal.changes,patches:naturalWorldFinal.patches.length,paint:naturalWorldPaint,groveComposition:{added:groveComposition.added,budget:groveComposition.budget,paint:groveCompositionPaint}}:null,architectureTerrain:ruinCandidate?.report||null,architecturePaint,treeGround:treePaint,treeComposition:treeComposition?{moved:treeComposition.moved,changes:treeComposition.changes,groups:treeComposition.groups.map(q=>({species:q.species,points:q.points.length})),paint:treeCompositionPaint}:null,treeRootReports:[],prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,naturalRiverbank:natureArt.naturalRiverbank||null,focalGround:natureArt.focalGround||null,quarryApron:natureArt.quarryApron||null,quarryTerrace:natureArt.quarryTerrace||null,quarryLightPlans:natureArt.quarryLightPlans||[],meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length,villagePrecinct:village?{version:village.version,focus:village.focus,moved:village.moved,routeCount:village.routes.length,groups:village.groups.map(g=>({x:g.x,y:g.y,points:g.points.length,anchor:g.anchor})),stones:village.stones,groundPatches:village.groundPatches,paint:village.paint||null}:null,integratedNature:integrated?{version:integrated.version,moved:integrated.moved,foundationCount:integrated.foundationCount||0,gardenGround:integrated.ground||null,gardenChanges:integrated.changes||null,focus:integrated.focus,hierarchy:hierarchyLayout.filter(a=>a.integratedRole).map(a=>({x:a.x,y:a.y,asset:a.asset,role:a.integratedRole,scale:a.integratedHeightScale})),groups:integrated.groups.map(g=>({id:g.id,x:g.x,y:g.y,anchor:g.anchor,points:g.points.length,flowers:g.points.filter(p=>p.asset==='flower').length}))}:null};
+       }catch(e){for(const t of made)t.dispose();naturePrepared=null;natureStatus={enabled:false,error:String(e.message||e)};console.warn('Nature preview fallback',e);}
+     }
+   }
+@@ -1326,20 +1330,26 @@
+     makeLand(w,layout);makeRidges(layout);makeRiver(w.index===0);makeBattlegroundBridges();
+     if(w.index===0&&w.duelPocket)makeDuelShrine(w.duelPocket,layout);
+     populate(layout);
+-    if(natureActive&&p.get('naturalWorldFinal')==='1')natureStatus.naturalWorldFinal.contact=auditNaturalWorldBatches(B,w,valley,batches,{apply:true});
++    if(natureActive&&p.get('naturalWorldFinal')==='1'){
++      const nativeTerrain=createNativeTerrainHeight(B,scene,{x:2465,z:725,radius:180});
++      const footing=buildRockFootingBatch(B,batches,nativeTerrain.height,geometry),{batch:rockBatch,...footingReport}=footing;
++      const treeContact=fitGroveTreeContacts(B,batches,nativeTerrain.height,rockBatch);
++      natureStatus.naturalWorldFinal.structural={...footingReport,terrainMeshes:nativeTerrain.terrainMeshes};
++      natureStatus.naturalWorldFinal.contact={...treeContact,rockCount:footingReport.selected,treeCount:treeContact.treeCount,rockStructural:footingReport.ok,rockRejected:footingReport.records.filter(r=>!r.ok).length};
++    }
+     if(p.get('architectureTerrainAudit')==='1'){window.captureArchitectureTerrain=()=>captureArchitectureTerrain(B,scene,w,valley,layout,batches);window.captureExteriorArchitecture=()=>auditExteriorSupports(B,scene,w,batches);}
+     if(p.get('worldArtAudit')==='1'&&natureActive){
+-      window.captureNaturalWorldFinal=region=>focalNativeProbe(B,scene,batches,region);
++      window.captureNaturalWorldFinal=region=>focalStructuralNativeProbe(B,scene,batches,region);
+       window.thirdTreeFadeInspect=()=>({eye:lastThirdEye,player:{x:lastHX,y:lastHY},batches:batches.filter(b=>b.ghost&&isFadeTree(b.key)).map(b=>({key:b.key,opaque:b.shown.length,ghostEnabled:b.ghost.isEnabled(),ghostCount:b.ghost.isEnabled()?(b.engine2LandmarkDirect?1:b.ghost.thinInstanceCount):0,alpha:b.ghost.material.alpha,instances:b.ghost.isEnabled()?Array.from(b.faded.subarray(0,(b.engine2LandmarkDirect?1:b.ghost.thinInstanceCount)*16)).filter((_,i)=>i%16===12||i%16===14):[]}))});
+       window.worldArtAuditSnapshot=async(label='scene')=>{
+         const edge=await import('./nature-edge-band.mjs?v=1'),N=97,S=w.size,values=[];
+         for(let y=0;y<N;y++)for(let x=0;x<N;x++)values.push(valley.bank(x*S/(N-1),y*S/(N-1)));
+         const points=a=>(a||[]).map(q=>({x:q.x,y:q.y,r:q.r||0}));
+         const groups={size:S,paths:(w.paths||[]).map(points),cross:(w.cross||[]).map(points),rocks:points(w.rocks),bush:points(w.bush),bases:points(w.bases),towers:points(w.towers),bosses:points(w.bosses),camps:points(w.camps)};
+-        const items=batches.flatMap(b=>b.items.map(a=>({key:b.key,x:a.x,y:a.y,r:a.renderRadius||a.r,h:a.renderHeight||a.height,angle:a.angle||0,decorative:Boolean(a.decorative),village:Boolean(a.village),villageGroup:a.villageGroup??null,naturalWorldFinal:Boolean(a.naturalWorldFinal),naturalFinalRole:a.naturalFinalRole??null,naturalFinalSourceX:a.naturalFinalSourceX??null,naturalFinalSourceY:a.naturalFinalSourceY??null,naturalFinalSourceR:a.naturalFinalSourceR??null,naturalFinalSink:a.naturalFinalSink??null,treeComposition:Boolean(a.treeComposition),treeCompositionSpecies:a.treeCompositionSpecies??null,treeCompositionLayer:a.treeCompositionLayer??null,treeCompositionRole:a.treeCompositionRole??null,treeCompositionSourceX:a.treeCompositionSourceX??null,treeCompositionSourceY:a.treeCompositionSourceY??null,treeCompositionSourceR:a.treeCompositionSourceR??null,treeCompositionPairId:a.treeCompositionPairId??null,integrated:a.integrated||null,integratedRole:a.integratedRole||null,integratedHeightScale:a.integratedHeightScale||1,gardenRole:a.gardenRole||null,gardenSourceX:a.gardenSourceX??null,gardenSourceY:a.gardenSourceY??null,gardenSourceR:a.gardenSourceR??null,gardenAnchorX:a.gardenAnchorX??null,gardenAnchorY:a.gardenAnchorY??null,gardenAnchorR:a.gardenAnchorR??null,gardenComplex:a.gardenComplex??null,gardenNarrowX:a.gardenNarrowX??null,gardenNarrowZ:a.gardenNarrowZ??null,gardenSink:a.gardenSink??null,gardenTerrainGround:a.gardenTerrainGround??null,gardenVisualGround:a.gardenVisualGround??null,smartShore:Boolean(a.smartShore),shoreMoved:Boolean(a.shoreMoved),shoreToken:a.shoreToken||null,shoreBlocked:a.smartShore?w.river.blocked(a.x,a.y):null,shoreRing:a.shoreMoved?Array.from({length:8},(_,i)=>i*Math.PI/4).every(t=>w.river.blocked(a.x+Math.cos(t)*a.r*.8,a.y+Math.sin(t)*a.r*.8)):null,shorePathClear:a.shoreMoved?!w.paths.some(l=>pathDist(a,l)<100+a.r*.35)&&!w.cross.some(l=>pathDist(a,l)<45+a.r*.35)&&!valley.bridges.some(b=>Math.hypot(a.x-b.x,a.y-b.y)<116+a.r):null,authoredRadius:a.r,focalRole:a.focalRole||null,focalSafe:a.focalSafe||null,clear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:Math.max(a.r,a.renderRadius||0)}):null,actualClear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:a.renderRadius||a.r}):null})));
++        const items=batches.flatMap(b=>b.items.map(a=>({key:b.key,x:a.x,y:a.y,r:a.renderRadius||a.r,h:a.renderHeight||a.height,angle:a.angle||0,decorative:Boolean(a.decorative),village:Boolean(a.village),villageGroup:a.villageGroup??null,naturalWorldFinal:Boolean(a.naturalWorldFinal),naturalFinalRole:a.naturalFinalRole??null,naturalFinalSourceX:a.naturalFinalSourceX??null,naturalFinalSourceY:a.naturalFinalSourceY??null,naturalFinalSourceR:a.naturalFinalSourceR??null,naturalFinalSink:a.naturalFinalSink??null,naturalRockFooting:Boolean(a.naturalRockFooting),naturalGroveComposition:Boolean(a.naturalGroveComposition),naturalGroveBed:a.naturalGroveBed??null,naturalGroveOrdinal:a.naturalGroveOrdinal??null,naturalGroveRole:a.naturalGroveRole??null,treeComposition:Boolean(a.treeComposition),treeCompositionSpecies:a.treeCompositionSpecies??null,treeCompositionLayer:a.treeCompositionLayer??null,treeCompositionRole:a.treeCompositionRole??null,treeCompositionSourceX:a.treeCompositionSourceX??null,treeCompositionSourceY:a.treeCompositionSourceY??null,treeCompositionSourceR:a.treeCompositionSourceR??null,treeCompositionPairId:a.treeCompositionPairId??null,integrated:a.integrated||null,integratedRole:a.integratedRole||null,integratedHeightScale:a.integratedHeightScale||1,gardenRole:a.gardenRole||null,gardenSourceX:a.gardenSourceX??null,gardenSourceY:a.gardenSourceY??null,gardenSourceR:a.gardenSourceR??null,gardenAnchorX:a.gardenAnchorX??null,gardenAnchorY:a.gardenAnchorY??null,gardenAnchorR:a.gardenAnchorR??null,gardenComplex:a.gardenComplex??null,gardenNarrowX:a.gardenNarrowX??null,gardenNarrowZ:a.gardenNarrowZ??null,gardenSink:a.gardenSink??null,gardenTerrainGround:a.gardenTerrainGround??null,gardenVisualGround:a.gardenVisualGround??null,smartShore:Boolean(a.smartShore),shoreMoved:Boolean(a.shoreMoved),shoreToken:a.shoreToken||null,shoreBlocked:a.smartShore?w.river.blocked(a.x,a.y):null,shoreRing:a.shoreMoved?Array.from({length:8},(_,i)=>i*Math.PI/4).every(t=>w.river.blocked(a.x+Math.cos(t)*a.r*.8,a.y+Math.sin(t)*a.r*.8)):null,shorePathClear:a.shoreMoved?!w.paths.some(l=>pathDist(a,l)<100+a.r*.35)&&!w.cross.some(l=>pathDist(a,l)<45+a.r*.35)&&!valley.bridges.some(b=>Math.hypot(a.x-b.x,a.y-b.y)<116+a.r):null,authoredRadius:a.r,focalRole:a.focalRole||null,focalSafe:a.focalSafe||null,clear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:Math.max(a.r,a.renderRadius||0)}):null,actualClear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:a.renderRadius||a.r}):null})));
+         const cam=scene.activeCamera,e=scene.getEngine(),perspective=cam.mode===B.Camera.PERSPECTIVE_CAMERA,focal=e.getRenderHeight()/(2*Math.tan(cam.fov*.5));
+         const ortho=e.getRenderWidth()/Math.max(1,(cam.orthoRight-cam.orthoLeft)||1);
+-        const batchStats=batches.map(b=>({key:b.key,visible:b.shown.length,triangles:b.mesh.getTotalIndices()/3,level:b.level,small:b.shown.filter(a=>{
++        const batchStats=batches.map(b=>({key:b.key,visible:b.shown.length,triangles:b.mesh.getTotalIndices()/3,mergedFooting:Boolean(b.mergedFooting),level:b.level,small:b.shown.filter(a=>{
+            const span=Math.max(a.renderHeight,a.renderRadius*2);
+            return span*(perspective?focal/Math.max(10,Math.hypot(a.x-cam.position.x,(a.renderGround||0)+a.renderHeight*.5-cam.position.y,a.y-cam.position.z)):ortho)<28
+         }).length}));
+@@ -1390,6 +1400,27 @@
+     if(visible)droneCanopyFaded=Number(Boolean(screened));
+     for(const b of batches){
+       if(!visible&&(!wind||!b.wind))continue;
++      if(b.mergedFooting){
++        if(!visible)continue;
++        b.shown.length=0;const owner=b.mergedFooting.owner;let ghosts=owner.lastGhosts||0;
++        for(const a of b.items){
++          const x=a.x-cx,y=a.y-cy,margin=Math.max(a.r*1.6,62)+58;
++          if(Math.abs(x*v.ca+y*v.sa)>width*.5+margin||Math.abs((x*v.sa-y*v.ca)*s)>height*.57+margin+a.height*c)continue;
++          if(owner.ghost&&a.height>32&&width<valley.S){
++            const dx=a.x-hx,dy=a.y-hy,front=dy*v.ca-dx*v.sa;
++            if(front>0&&front*s<(a.height-14)*c+8&&Math.abs(dx*v.ca+dy*v.sa)<a.r*.88+10){owner.faded.set(a.matrix,ghosts++*16);continue;}
++          }
++          b.shown.push(a);
++        }
++        if(owner.ghost&&ghosts!==(owner.lastGhosts||0)){owner.ghost.setEnabled(ghosts>0);owner.ghost.thinInstanceCount=ghosts;owner.ghost.thinInstanceBufferUpdated('matrix');}
++        const count=b.shown.length;b.mesh.setEnabled(count>0);if(!count)continue;
++        let size=0;const cam=scene.activeCamera,threshold=[135,70,28];
++        if(cam?.mode===B.Camera.PERSPECTIVE_CAMERA){const focal=scene.getEngine().getRenderHeight()/(2*Math.tan(cam.fov*.5));for(const a of b.shown){const height=Math.max(a.renderHeight,a.renderRadius*2),dist=Math.max(10,Math.hypot(a.x-cam.position.x,(a.renderGround||0)+a.renderHeight*.5-cam.position.y,a.y-cam.position.z));size=Math.max(size,height*focal/dist);}}
++        let level=b.level;while(level<3&&size<threshold[level]*.93)level++;while(level>0&&size>threshold[level-1]*1.07)level--;
++        const mask=b.shown.map(a=>b.mergedFooting.ranges.get(a).start).join(',')+':'+level;
++        if(mask!==b.mergedFooting.visibleMask){const indices=[];for(const a of b.shown)indices.push(...b.mergedFooting.ranges.get(a).levels[level]);b.mesh.setIndices(indices,null,false);b.level=level;b.mergedFooting.visibleMask=mask;}
++        continue;
++      }
+       if(visible){
+         b.shown.length=0;let ghosts=0;
+         for(const a of b.items){
+@@ -1407,6 +1438,7 @@
+           b.shown.push(a);
+         }
+         if(b.ghost){
++          b.lastGhosts=ghosts;
+           b.ghost.setEnabled(ghosts>0);if(b.engine2LandmarkDirect){if(ghosts)b.ghost.freezeWorldMatrix(B.Matrix.FromArray(b.faded));}else{b.ghost.thinInstanceCount=ghosts;if(ghosts)b.ghost.thinInstanceBufferUpdated('matrix')}
+         }
+       }
