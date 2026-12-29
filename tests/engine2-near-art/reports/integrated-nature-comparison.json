@@ -1,0 +1,301 @@
+{
+  "decorCounts": {
+    "flower": 30,
+    "grass": 548
+  },
+  "moved": 162,
+  "perRecipe": {
+    "orchard-low-flowers": 14,
+    "petal-wildflower-edge": 14,
+    "woodland-glade": 14,
+    "dry-maple-litter": 12,
+    "shaded-root-pocket": 12,
+    "open-verge-bloom": 12,
+    "sakura-carpet": 18,
+    "bamboo-understory": 14,
+    "stone-scree-meadow": 12,
+    "moss-stone-shoulder": 14,
+    "trail-bend-fern": 14,
+    "slope-grass-tufts": 12
+  },
+  "focusDensityBefore": [
+    25,
+    25
+  ],
+  "focusDensityAfter": [
+    81,
+    81
+  ],
+  "groups": [
+    {
+      "id": "sakura-carpet",
+      "x": 936,
+      "y": 2376,
+      "anchor": {
+        "x": 874.8900115309385,
+        "y": 2367.934773686485,
+        "asset": "crag"
+      },
+      "points": 9,
+      "flowers": 2
+    },
+    {
+      "id": "moss-stone-shoulder",
+      "x": 1116,
+      "y": 2196,
+      "anchor": {
+        "x": 1082.8334603813132,
+        "y": 2229.6139528360845,
+        "asset": "sakura"
+      },
+      "points": 7,
+      "flowers": 0
+    },
+    {
+      "id": "bamboo-understory",
+      "x": 972,
+      "y": 2184,
+      "anchor": {
+        "x": 1038.708817287676,
+        "y": 2150.140089233205,
+        "asset": "maple"
+      },
+      "points": 7,
+      "flowers": 0
+    },
+    {
+      "id": "petal-wildflower-edge",
+      "x": 1152,
+      "y": 2376,
+      "anchor": {
+        "x": 1173.474230230002,
+        "y": 2346.6169483644585,
+        "asset": "sakura"
+      },
+      "points": 7,
+      "flowers": 2
+    },
+    {
+      "id": "stone-scree-meadow",
+      "x": 1296,
+      "y": 2136,
+      "anchor": {
+        "x": 1276.2672422371197,
+        "y": 2171.5523216293454,
+        "asset": "crag"
+      },
+      "points": 6,
+      "flowers": 0
+    },
+    {
+      "id": "woodland-glade",
+      "x": 768,
+      "y": 2388,
+      "anchor": {
+        "x": 824.8556241781213,
+        "y": 2383.141556479996,
+        "asset": "crag"
+      },
+      "points": 7,
+      "flowers": 1
+    },
+    {
+      "id": "trail-bend-fern",
+      "x": 996,
+      "y": 2460,
+      "anchor": {
+        "x": 874.8900115309385,
+        "y": 2367.934773686485,
+        "asset": "crag"
+      },
+      "points": 7,
+      "flowers": 0
+    },
+    {
+      "id": "dry-maple-litter",
+      "x": 1272,
+      "y": 2460,
+      "anchor": {
+        "x": 1310.8222109257295,
+        "y": 2436.987825694028,
+        "asset": "sakura"
+      },
+      "points": 6,
+      "flowers": 1
+    },
+    {
+      "id": "slope-grass-tufts",
+      "x": 804,
+      "y": 2436,
+      "anchor": {
+        "x": 824.8556241781213,
+        "y": 2383.141556479996,
+        "asset": "crag"
+      },
+      "points": 6,
+      "flowers": 0
+    },
+    {
+      "id": "orchard-low-flowers",
+      "x": 1152,
+      "y": 2016,
+      "anchor": {
+        "x": 1177.5818787685932,
+        "y": 2070.4026024986515,
+        "asset": "maple"
+      },
+      "points": 7,
+      "flowers": 2
+    },
+    {
+      "id": "shaded-root-pocket",
+      "x": 876,
+      "y": 1968,
+      "anchor": {
+        "x": 829.4533072599656,
+        "y": 1996.3708203603821,
+        "asset": "sakura"
+      },
+      "points": 6,
+      "flowers": 1
+    },
+    {
+      "id": "open-verge-bloom",
+      "x": 804,
+      "y": 2496,
+      "anchor": {
+        "x": 824.8556241781213,
+        "y": 2383.141556479996,
+        "asset": "crag"
+      },
+      "points": 6,
+      "flowers": 1
+    }
+  ],
+  "totalItems": 2235,
+  "originalNonDecorSame": true,
+  "strategySame": true,
+  "bankSame": true,
+  "newAllClear": true,
+  "prepMs": [
+    3144.5,
+    2824
+  ],
+  "frames": [
+    {
+      "label": "grove-day-overhead",
+      "eyeTargetMaxDelta": 0.0,
+      "A": [
+        116,
+        303810,
+        134
+      ],
+      "B": [
+        116,
+        304410,
+        134
+      ],
+      "cpuMs": [
+        5.099999999976717,
+        5.099999999976717
+      ],
+      "diffGT12Pct": 8.577738062533397
+    },
+    {
+      "label": "grove-night-overhead",
+      "eyeTargetMaxDelta": 0.0,
+      "A": [
+        147,
+        319508,
+        134
+      ],
+      "B": [
+        147,
+        320108,
+        134
+      ],
+      "cpuMs": [
+        5.5,
+        5.5
+      ],
+      "diffGT12Pct": 5.254689099071086
+    },
+    {
+      "label": "grove-day-third",
+      "eyeTargetMaxDelta": 0.0,
+      "A": [
+        201,
+        754933,
+        136
+      ],
+      "B": [
+        201,
+        755021,
+        136
+      ],
+      "cpuMs": [
+        8.799999999988358,
+        8.100000000034925
+      ],
+      "diffGT12Pct": 6.456209414726775
+    },
+    {
+      "label": "grove-night-third",
+      "eyeTargetMaxDelta": 0.0,
+      "A": [
+        289,
+        800639,
+        136
+      ],
+      "B": [
+        289,
+        800727,
+        136
+      ],
+      "cpuMs": [
+        9.099999999976717,
+        9.799999999988358
+      ],
+      "diffGT12Pct": 4.527135340093646
+    },
+    {
+      "label": "grove-reverse-day",
+      "eyeTargetMaxDelta": 0.0,
+      "A": [
+        174,
+        789723,
+        136
+      ],
+      "B": [
+        174,
+        789779,
+        136
+      ],
+      "cpuMs": [
+        6.7999999999883585,
+        6.099999999976717
+      ],
+      "diffGT12Pct": 8.457435086204553
+    },
+    {
+      "label": "grove-mirror-overhead",
+      "eyeTargetMaxDelta": 0.0,
+      "A": [
+        111,
+        320290,
+        140
+      ],
+      "B": [
+        111,
+        320890,
+        140
+      ],
+      "cpuMs": [
+        6.100000000034925,
+        5.7999999999883585
+      ],
+      "diffGT12Pct": 8.050035170129844
+    }
+  ],
+  "errors": []
+}
