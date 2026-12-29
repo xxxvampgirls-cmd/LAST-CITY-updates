@@ -51,7 +51,7 @@ import {deathVisual,makeCorpseContact} from './classic-hero-death.mjs?v=1';
 import {loadLibrary,loadFinal04MaykLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=habits1770';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
-import {createClassicWorld} from './classic-world.mjs?v=night-lairs1-preflight1810';
+import {createClassicWorld} from './classic-world.mjs?v=farflora0465';
 import {dayNightAt} from './classic-day-night.mjs?v=1';
 window.ClassicDayNight=Object.freeze({sample:dayNightAt});
 

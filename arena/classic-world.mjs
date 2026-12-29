@@ -1,3 +1,4 @@
+import {selectDistantInstances,compactDistantGeometry} from './third-world-distance.mjs';
 import {paintCleanSakuraCrests} from './classic-premium-terrain.mjs?v=1';
 import {refine044Architecture} from './architect-pr222-revise/refine-044-architecture.mjs';
 import {planArchitectureGroundSite044} from './architecture-ground-composition-044.mjs';
@@ -459,7 +460,7 @@ function guardianData(B) {
 export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,high=false}){
   const library=new Map(),failures=new Set(),pending=new Map();
   let valley=null,deckBridges=[],bridgeCasters=[],nightLairCasters=[],bridgeState=null,bridgeVisuals=[],bridgeFragments=null,objects=[],materials=[],textures=[],batches=[],water=null,foam=null,riverMat=null,lastSky=null,nightGlowMat=null,disposed=false;
-  let lastHX=NaN,lastHY=NaN,lastThirdEye=null;const turboTreeFade=new URLSearchParams(location.search).get('turboPrecinct044')==='1';const useArch222=new URLSearchParams(location.search).get('artArchPr222')==='1';
+  let lastHX=NaN,lastHY=NaN,lastThirdEye=null,lastFarPose=null;const farFlora=new URLSearchParams(location.search).get('farview')==='1'&&new URLSearchParams(location.search).get('farflora')==='1',farFloraAudit=new URLSearchParams(location.search).has('farfloraAudit');const turboTreeFade=new URLSearchParams(location.search).get('turboPrecinct044')==='1';const useArch222=new URLSearchParams(location.search).get('artArchPr222')==='1';
   let droneCanopies=new Map(),lastDroneX=null,lastDroneY=null,droneCanopyFaded=0;
   let naturePrepared=null,natureActive=null,natureStatus={enabled:false};
   let source='painted',worldInstances=0,lastX=NaN,lastY=NaN,lastWidth=NaN,lastHeight=NaN,lastCa=NaN,lastSa=NaN,lastPitch=NaN,lastWind=-1;
@@ -1240,6 +1241,17 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         if(extra.length){batch.extraLightPlans=extra;batch.lightMatrices=new Float32Array((items.length+extra.length)*16);batch.lightMatrices.set(matrices);batch.lightCount=0;}
         lit.thinInstanceSetBuffer('matrix',batch.lightMatrices||matrices,16,false);lit.thinInstanceCount=0;lit.freezeWorldMatrix();lit.setEnabled(false);batch.light=lit;
       }
+      // Opt-in, separate coarse thin-instance batch; no new texture, material, shadow or game object.
+      if(farFlora&&['sakura','pine','crag'].includes(key)&&groupKey===key&&items.length>1&&batch.lods?.length>=2){
+        const coarse=batch.lods.at(-1),triangles=coarse.length/3,max=Math.min(items.length,Math.floor(8000/triangles));
+        if(Number.isInteger(triangles)&&triangles>0&&max>0){
+          const packed=Object.assign(new B.VertexData(),compactDistantGeometry(data,coarse));
+          const farMesh=geometry('distant flora / '+key,packed,chosenMat),farMatrices=new Float32Array(max*16);
+          farMesh.useVertexColors=!!packed.colors;farMesh.receiveShadows=false;farMesh.alwaysSelectAsActiveMesh=true;
+          farMesh.thinInstanceSetBuffer('matrix',farMatrices,16,false);farMesh.thinInstanceCount=0;farMesh.freezeWorldMatrix();farMesh.setEnabled(false);
+          batch.far={mesh:farMesh,matrices:farMatrices,triangles,budget:8000,count:0};
+        }
+      }
       if(useArch222&&items.length===1&&natureStatus.arch222?.[key]&&natureStatus.arch222[key].ok){batch.arch222={expected:data,matrix:items[0].matrix.slice(),sourceMaterial:chosenMat};}
       batches.push(batch);worldInstances+=items.length;
     }
@@ -1252,7 +1264,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     for(const m of materials)m.dispose();
     for(const t of textures)t.dispose();
     objects=[];materials=[];textures=[];batches=[];water=null;foam=null;riverMat=null;lastSky=null;nightGlowMat=null;
-    droneCanopies.clear();lastThirdEye=null;lastDroneX=lastDroneY=null;droneCanopyFaded=0;
+    droneCanopies.clear();lastThirdEye=null;lastFarPose=null;lastDroneX=lastDroneY=null;droneCanopyFaded=0;
     valley=null;natureActive=null;worldInstances=0;lastX=lastY=lastWidth=NaN;lastWind=-1;
   }
   // The honour shrine is part of the existing scene, but behind the mountain
@@ -1446,7 +1458,9 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     const fx=focus?.x??null,fy=focus?.y??null;
     const focusMoved=(fx===null)!==(lastDroneX===null)||fx!==null&&(Math.abs(fx-lastDroneX)>=5||Math.abs(fy-lastDroneY)>=5);
     const cp=scene.activeCamera?.position,thirdEye=turboTreeFade&&v.thirdPerson&&scene.activeCamera?.mode===B.Camera.PERSPECTIVE_CAMERA&&cp?{x:cp.x,y:cp.z,z:cp.y}:null,heroGround=thirdEye?valley.land(hx,hy):0;
-    const visible=thirdEyeChanged(lastThirdEye,thirdEye)||focusMoved||!(Math.abs(hx-lastHX)<9&&Math.abs(hy-lastHY)<9&&Math.abs(cx-lastX)<18&&Math.abs(cy-lastY)<18&&Math.abs(width-lastWidth)<22&&Math.abs(height-lastHeight)<22&&v.ca===lastCa&&v.sa===lastSa&&v.sin===lastPitch);
+    const farPose=farFlora&&(!farFloraAudit||window.farSceneryPreviewEnabled!==false)&&v.thirdPerson&&scene.activeCamera?.mode===B.Camera.PERSPECTIVE_CAMERA&&scene.activeCamera.maxZ>v.thirdPerson.far?v.thirdPerson:null;
+    const farMoved=!!farPose!==!!lastFarPose||!!farPose&&(Math.hypot(farPose.eye.x-lastFarPose.eye.x,farPose.eye.y-lastFarPose.eye.y,farPose.eye.z-lastFarPose.eye.z)>12||Math.hypot(farPose.forward.x-lastFarPose.forward.x,farPose.forward.y-lastFarPose.forward.y,farPose.forward.z-lastFarPose.forward.z)>.025);
+    const visible=farMoved||thirdEyeChanged(lastThirdEye,thirdEye)||focusMoved||!(Math.abs(hx-lastHX)<9&&Math.abs(hy-lastHY)<9&&Math.abs(cx-lastX)<18&&Math.abs(cy-lastY)<18&&Math.abs(width-lastWidth)<22&&Math.abs(height-lastHeight)<22&&v.ca===lastCa&&v.sa===lastSa&&v.sin===lastPitch);
     const tick=Math.floor(t*(mobile?12:18)),wind=tick!==lastWind&&!fast;
     if(!visible&&!wind)return;
     const s=v.sin||.65,c=v.cos||.74;
@@ -1455,11 +1469,12 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     for(const b of batches){
       if(!visible&&(!wind||!b.wind))continue;
       if(visible){
-        b.shown.length=0;let ghosts=0;
+        b.shown.length=0;let ghosts=0;const near=b.far&&farPose?new Set():null;
         for(const a of b.items){
           const x=a.x-cx,y=a.y-cy,margin=Math.max(a.r*1.6,62)+58;
           if(Math.abs(x*v.ca+y*v.sa)>width*.5+margin)continue;
           if(Math.abs((x*v.sa-y*v.ca)*s)>height*.57+margin+a.height*c)continue;
+          if(near)near.add(a);
           if(a===screened){b.faded.set(a.matrix,ghosts++*16);continue}
           if(b.ghost&&a.height>32&&width<valley.S){
             const dx=a.x-hx,dy=a.y-hy;
@@ -1469,6 +1484,12 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
             }
           }
           b.shown.push(a);
+        }
+        if(b.far){
+          const f=b.far,cam=scene.activeCamera,aspect=scene.getEngine().getRenderWidth()/Math.max(1,scene.getEngine().getRenderHeight());
+          const chosen=farPose?selectDistantInstances(b.items,near,farPose,aspect,cam.maxZ,f.triangles,f.budget):[];
+          for(let i=0;i<chosen.length;i++)f.matrices.set(chosen[i].matrix,i*16);
+          f.count=chosen.length;f.mesh.thinInstanceCount=f.count;f.mesh.setEnabled(f.count>0);if(f.count)f.mesh.thinInstanceBufferUpdated('matrix');
         }
         if(b.ghost){
           b.ghost.setEnabled(ghosts>0);if(b.engine2LandmarkDirect){if(ghosts)b.ghost.freezeWorldMatrix(B.Matrix.FromArray(b.faded));}else{b.ghost.thinInstanceCount=ghosts;if(ghosts)b.ghost.thinInstanceBufferUpdated('matrix')}
@@ -1502,7 +1523,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       }
       if(b.engine2LandmarkDirect)b.mesh.freezeWorldMatrix(B.Matrix.FromArray(b.matrices));else b.mesh.thinInstanceBufferUpdated('matrix');
     }
-    if(visible){lastX=cx;lastY=cy;lastHX=hx;lastHY=hy;lastWidth=width;lastHeight=height;lastCa=v.ca;lastSa=v.sa;lastPitch=v.sin;lastDroneX=fx;lastDroneY=fy;lastThirdEye=thirdEye?{...thirdEye}:null}
+    if(visible){lastFarPose=farPose?{eye:{...farPose.eye},forward:{...farPose.forward}}:null;lastX=cx;lastY=cy;lastHX=hx;lastHY=hy;lastWidth=width;lastHeight=height;lastCa=v.ca;lastSa=v.sa;lastPitch=v.sin;lastDroneX=fx;lastDroneY=fy;lastThirdEye=thirdEye?{...thirdEye}:null}
     lastWind=tick;
   }
   // The rendered Sakura crossing has a stone cap .55 above the navigation surface.
@@ -1527,7 +1548,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
   if(typeof window!=='undefined'&&new URLSearchParams(location.search).get('quarryLights')==='1')window.quarryLightsInspect=()=>{const b=batches.find(x=>x.key==='lantern-focal');return {plans:b?.extraLightPlans||[],pool:naturePools?.info(),baseVisible:b?.shown.length||0,lightCount:b?.lightCount||0,enabled:b?.light?.isEnabled()||false,sourceTriangles:b?.light?.getTotalIndices()/3,mat:b?.light?.material?.name,sceneLightCount:scene.lights.length};};
   if(typeof window!=='undefined')window.naturePreviewInspect=()=>({status:natureStatus,pools:naturePools?.info()||null,embeddedExteriorPeaks:natureEmbeddedPeaks,active:!!natureActive,batches:batches.filter(b=>b.engine2Landmark||b.engine2RockActive||b.engine2OrdinaryAiryActive||['pine','bamboo','grass','flower','bush','cedar','vermilion'].includes(b.key)).map(b=>({key:b.key,items:b.items.length,visible:b.shown.length,ghost:b.ghost?.isEnabled()||false,level:b.level,triangles:b.mesh.getTotalIndices()/3,alphaTest:b.mesh.material.needAlphaTesting()})),total:batches.reduce((n,b)=>n+b.items.length,0)});
   return {prepare,setup,update,clear,preflightBridgeFragments,bindVillageRuinTrim:tex=>{if(villageRuinMat&&tex)villageRuinMat.diffuseTexture=tex;},shadowCasters:()=>batches.filter(b=>/^(sakura|maple|sakura-rich|maple-rich|sakura-landmark|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|ruin-smart|ruin-architect|lantern)$/.test(b.key)).map(b=>b.mesh).concat(bridgeCasters,nightLairCasters),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:bridgeState?.bridges.some(b=>!bridgeState.isPassable(b)&&bridgeState.onDeck(b,{x,y}))?valley.land(x,y):valley?.height(x,y)||0,
-    info:()=>({naturePreview:{...natureStatus,active:!!natureActive},bridgeVisuals:bridgeVisuals.map(q=>({id:q.id,variant:q.variant,wear:q.wear||0,triangles:q.triangles,water:q.variant==='closed'||q.variant==='repairing',debris:q.rubble.isEnabled()})),terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,droneCanopyFocus:lastDroneX,droneCanopyFaded,
+    info:()=>({naturePreview:{...natureStatus,active:!!natureActive},bridgeVisuals:bridgeVisuals.map(q=>({id:q.id,variant:q.variant,wear:q.wear||0,triangles:q.triangles,water:q.variant==='closed'||q.variant==='repairing',debris:q.rubble.isEnabled()})),terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,farScenery:batches.filter(b=>b.far).map(b=>({key:b.key,count:b.far.count,triangles:b.far.count*b.far.triangles,active:b.far.mesh.isEnabled()})),droneCanopyFocus:lastDroneX,droneCanopyFaded,
       sceneryGLB:Object.keys(KIT).filter(key=>library.has(key)).length,sceneryPlaced:worldInstances,sceneryErrors:failures.size,
       nightPanels:batches.reduce((n,b)=>n+(b.light?.isEnabled()?b.light.thinInstanceCount:0),0),foliageLevels:batches.filter(b=>b.lods).map(b=>b.level),sceneryVisible:batches.reduce((n,b)=>n+b.shown.length,0)}),
     dispose(){disposed=true;clear();library.clear();failures.clear()}

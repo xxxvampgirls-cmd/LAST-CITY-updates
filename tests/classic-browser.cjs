@@ -2,7 +2,7 @@
 if(process.env.CI){
  const {spawnSync}=require('node:child_process');
  const cases=[
-  ['--test','tests/classic-third-distant-landmarks.test.mjs','tests/classic-battleground.cjs','tests/classic-fortress.mjs','tests/classic-lord-sanctuary.mjs','tests/classic-scarab-ruins.mjs','tests/classic-cyberwolf-foundry.mjs','tests/classic-plasma-reactor.mjs','tests/classic-neo-tokyo.mjs','tests/classic-tutorial.cjs','tests/classic-living-camps.mjs','tests/classic-living-respawn.cjs','tests/classic-hunter-drone.cjs','tests/classic-sakura-asset.cjs'],
+  ['--test','tests/classic-third-world-distance.test.mjs','tests/classic-third-distant-landmarks.test.mjs','tests/classic-battleground.cjs','tests/classic-fortress.mjs','tests/classic-lord-sanctuary.mjs','tests/classic-scarab-ruins.mjs','tests/classic-cyberwolf-foundry.mjs','tests/classic-plasma-reactor.mjs','tests/classic-neo-tokyo.mjs','tests/classic-tutorial.cjs','tests/classic-living-camps.mjs','tests/classic-living-respawn.cjs','tests/classic-hunter-drone.cjs','tests/classic-sakura-asset.cjs'],
   ['tests/classic-living-browser-regression.cjs'],
   ['--test','tests/classic-timed-lord.test.cjs'],
   ['tests/classic-lord-battlefield-browser.cjs'],
@@ -53,7 +53,7 @@ const server=require('http').createServer((req,res)=>{
   const p=await browser.newPage({viewport:touch?{width:844,height:390}:{width:1280,height:720},hasTouch:touch,isMobile:touch});
   p.on('pageerror',e=>{if(errors.length<4){errors.push(e.message);console.log(e.stack?.slice(0,400))}});
   p.on('console',m=>{if(['warning','error'].includes(m.type()))console.log(m.text().slice(0,140))});
-  await p.goto(new URL(touch?'?ronin=1':'?ronin=1&farview=1',process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
+  await p.goto(new URL(touch?'?ronin=1':'?ronin=1&farview=1&farflora=1&farfloraAudit=1',process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
   if(process.env.CI)await p.evaluate(()=>{document.getElementById('classicQuality').value='Low'});
   // Commands below belong to Ronin. Fresh profiles may default to Mayk.
   await p.evaluate(()=>{selected=ROSTER.findIndex(h=>h.name==='Ронин');begin('classic',1)});
@@ -94,14 +94,27 @@ const server=require('http').createServer((req,res)=>{
   if(!touch){
    // LAB trial: compare the real distant static shell against normal gameplay range.
    const beforeFar=await p.evaluate(()=>({paused,zoom:cameraZoom,yaw:thirdYaw,goal:thirdYawGoal}));
-   await p.evaluate(()=>{paused=true;cameraZoom=cameraGoal=.78;setThirdPerson(true);const enemy=bases.find(b=>b.team!==side);thirdYaw=thirdYawGoal=Math.atan2(enemy.y-player.y,enemy.x-player.x);thirdPose=null;});
+   await p.evaluate(()=>{window.farSceneryPreviewEnabled=false;paused=true;cameraZoom=cameraGoal=.78;setThirdPerson(true);const enemy=bases.find(b=>b.team!==side);thirdYaw=thirdYawGoal=Math.atan2(enemy.y-player.y,enemy.x-player.x);thirdPose=null;});
    await p.waitForFunction(()=>modernRenderer?.info().farView?.enabled,null,{timeout:30000});
    await p.evaluate(async()=>{for(let i=0;i<4;i++)await new Promise(requestAnimationFrame)});
+   // Capture actual rendered scene, suppress only the identical overlay canvas in both frames.
+   await p.evaluate(()=>{document.getElementById('game').style.visibility='hidden'});
+   const baseFlora=await p.evaluate(()=>({stats:modernRenderer.info().farScenery,draws:modernRenderer.info().drawCalls,indices:modernRenderer.info().activeIndices,camera:modernRenderer.info().cameraPosition}));
+   await p.screenshot({path:'desktop-farflora-before.jpg'});
+   await p.evaluate(()=>{window.farSceneryPreviewEnabled=true});
+   await p.waitForFunction(()=>modernRenderer.info().farScenery?.some(x=>x.count>0),null,{timeout:30000});
+   await p.evaluate(async()=>{for(let i=0;i<4;i++)await new Promise(requestAnimationFrame)});
+   const flora=await p.evaluate(()=>({stats:modernRenderer.info().farScenery,draws:modernRenderer.info().drawCalls,indices:modernRenderer.info().activeIndices,camera:modernRenderer.info().cameraPosition}));
+   console.log('farflora comparison',JSON.stringify({before:baseFlora,after:flora}));
+   assert.ok(baseFlora.stats.every(x=>!x.active&&x.count===0));assert.ok(flora.stats.some(x=>x.active&&x.count>0));
+   assert.ok(flora.stats.filter(x=>x.active).length<=3&&flora.stats.reduce((n,x)=>n+x.triangles,0)<=24000);
+   await p.screenshot({path:'desktop-farflora-after.jpg'});
+   await p.evaluate(()=>{document.getElementById('game').style.visibility=''});
    await p.screenshot({path:'desktop-farview-distant.jpg'});
    const far=await p.evaluate(()=>modernRenderer.info().farView);console.log('farview',far);
    assert.equal(far.combatFar,1350);assert.ok(far.renderFar>4200);assert.ok(far.shown.length>=1&&far.shown.length<=2,'expected real far citadel anchor');
    await p.evaluate(b=>{setThirdPerson(false);paused=b.paused;cameraZoom=cameraGoal=b.zoom;thirdYaw=b.yaw;thirdYawGoal=b.goal},beforeFar);
-   await p.waitForFunction(()=>!modernRenderer.info().farView?.enabled&&modernRenderer.info().farView?.shown.length===0);
+   await p.waitForFunction(()=>!modernRenderer.info().farView?.enabled&&modernRenderer.info().farView?.shown.length===0&&modernRenderer.info().farScenery.every(x=>!x.active&&x.count===0));
    const actions=await p.evaluate(()=>{
     player.cd=0;const enemy=heroes.find(h=>h.team!==side);
     enemy.x=player.x+24;enemy.y=player.y;
