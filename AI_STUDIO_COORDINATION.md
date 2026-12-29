@@ -16,3 +16,10 @@ WORLD, ENGINE and QA parallel local assignments delivered, root integrated and t
 
 ## Independent next sprint · VILLAGE-PRECINCT-01 · 05:14 IL
 While awaiting 030 whole-grove art review, do not propagate F. WORLD BOT exclusive local village-precinct.mjs/.test.mjs; create one existing shrine + two ruin anchor composition (1090,743 / 1230,816 / 1322,915 and mirror), safe visual worn courtyard and planting with existing assets only. No spreading SmartRuins014, no collision/nav changes. ENGINE: no duplicate optimization; optional only if existing atlas reuse needs an isolated material solution. QA: independent native invariants after actual capture. Dot paints/integrates and verifies actual matched views; no main runtime/deploy. Read current reports before work. No new research or new lab.
+
+
+## VILLAGE-PRECINCT-01 closed experiment · 05:24 IL
+WORLD produced deterministic linked footpaths and four planting beds; Dot integrated existing atlas and one previously tested architectural pilot, QA independently verified native A/B/C. C visually preferable but court and scale still weak; not accepted, no propagation, no release. Preserve the result and let ART DIRECTOR judge 031. Exclusive paths released; next stage read current role/review files and focus on composition, not incremental patches. F030 still pending; do not duplicate or publish.
+
+
+[Isolated lab source and independent native QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/62633d78534845413ff6ecdc0b735bee5f899c0d).

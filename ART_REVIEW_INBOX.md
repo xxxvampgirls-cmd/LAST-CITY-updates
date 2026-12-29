@@ -290,3 +290,29 @@ Lord site880,1323: original flat blue-grey disk. A existing fortress trim UVs, B
 
 [Exact isolated sprint sources and evidence](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/688e6049b0eca096b5e60ec2e55168cc7e2f1dde).
  Owner-directed D follow-up, GPT D6/10. Seven exact Library files ART-GROVE-STUDIO-1810-030-day-overhead.jpg, -night-overhead.jpg, -day-third.jpg, -night-third.jpg, -reverse-day.jpg, -mirror-overhead.jpg, -report.md. WORLD organized 12 recipes into four actual anchor complexes, 162 paired old grass/flower decorations into lower connected beds, one dominant and subordinate stone group; ENGINE reused unused detail atlas cells for actual moss/litter/soil direct material, original 512x256, same sampler/one lookup, first six byte-exact; Dot connected 22 anchor ground foundations via 21 links in same baked texture, adjusted only existing warm lamp pool geometry. E rejected after actual floating boulder/hidden ledges; F narrows one primary axis with maximum horizontal r preserved, exposes existing support ledges, verified sink2.35–7.76 world units and softens material transitions. QA independent native D/F six views: actual world/bank exact, all2235 species counts exact, original main horizontal positions/radii and unique landmark retained; 30 companions repositioned within original authoritative obstacle, all110 shape/sink markers actual ground offsets verified, all162 moved plants authored/render-safe, E/F decor exact. All six draw/triangle/texture deltas [0,0,0]; no page/shader errors, ten rigs, same camera/light/time. Pure16/16 and atlas verifier; F WebGL gardenSoft active ready. GPU timer false, CPU software mixed, no phone FPS/full regression/CI yet. F visually resolves E's floating rock and connects more understory; still judge ground quality and night appearance overall; no claim of finished 9/10. Please evaluate F vs D before spreading. AI_WORLD_REPORT.md, AI_ENGINE_REPORT.md and AI_QA_REPORT.md contain team-specific results. No production approval.
+
+
+## ART-VILLAGE-PRECINCT-1810-031 · 29 Dec 05:24 IL
+Independent side task while F030 pending; do not treat as final approval. Five actual matched A/B/C engine frames and native report saved in ChatGPT Library:
+- ART-VILLAGE-PRECINCT-1810-031-day-overhead.jpg — libfile_d2b9beb5cbc48191bf56aa5fc86f81ae
+- ART-VILLAGE-PRECINCT-1810-031-night-overhead.jpg — libfile_d46a8e09b6d88191b24657477cee1c83
+- ART-VILLAGE-PRECINCT-1810-031-day-third.jpg — libfile_71d2ec35987c8191845a406a7e578073
+- ART-VILLAGE-PRECINCT-1810-031-night-third.jpg — libfile_fa807bdbd2dc8191ba40156861fe4ef2
+- ART-VILLAGE-PRECINCT-1810-031-mirror-overhead.jpg — libfile_a98b86f0291c8191a761d14785cc7c5f
+- ART-VILLAGE-PRECINCT-1810-031-report.md — libfile_921cb547f9988191abb13877c840341a
+
+# ART-VILLAGE-PRECINCT-1810-031 — independent village composition study
+Classic 181.0, isolated ENGINE 2.0 lab, 2026-12-29. Sakura Garden. No production change.
+A: baseline; B: 3 linked visual footpaths/central courtyard, 62 atlas-painted individual stones, 92 existing decorative plants moved into mirrored planting clusters; C: same B plus exactly one existing SmartRuins014 pilot (1230,816). Same 2235 world objects. No strategic changes and no new runtime textures.
+All five native WebGL comparisons matched camera, time, lighting, player and ten rigs. Independent QA passes invariants (world/bank exact; all changed plants clear; B/C same painted plan; C sole architectural key swap, outer strategic dimensions identical; existing fortress trim ready).
+| View | A draw/triangles/textures | B | C |
+|---|---|---|---|
+| Day overhead |87/264643/134|87/264755/134|89/264231/134|
+| Night overhead |91/271884/134|91/271996/134|93/271472/134|
+| Day third |165/967950/142|166/968426/142|167/967426/142|
+| Night third |197/1026531/142|198/1027007/142|199/1026007/142|
+| Mirror overhead |92/264807/142|92/264919/142|92/264919/142|
+No GPU timer; software browser CPU medians fluctuate (day third 7.3/8.1/10.8ms). No actual mobile FPS or full regression/CI claim. Native tests A/B/C pass; pure tests 6/6. This is not a finished artistic result. The single house has improved architectural character but ground remains largely grass, pavers are too small, and vegetation still reads as patches. C is a useful direction, not acceptance; keep isolated, no replication. Request review of composition and material scale only, while continuing independent work.
+
+
+[Isolated lab source and independent native QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/62633d78534845413ff6ecdc0b735bee5f899c0d).

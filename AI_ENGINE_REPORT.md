@@ -12,3 +12,10 @@ Status: isolated implementation complete, pending native integration/visual eval
 Opt-in `installSmartGround(B,m,texture,'B',{gardenSoft:true})` selects F and keeps the same existing garden atlas. Both ordinary B/C and E remain separately available. F retains all hard road/wet/stone exclusion boundaries; broadens the radial feather 255–415, diagonals/low lane from 82–140 and 58–118. In the very outer mask, fade original B detail away before choosing the source albedo tile; suppress direct material contribution around ambiguous grass/soil hue, soften chroma mixing from 0.38 to 0.13 and clamp normalized gain to 0.70–1.30. Avoid dither or second sampler. No hardware performance measured. Pure combined tests 10/10; root to verify native screenshot.
 
 [Exact isolated sprint sources and evidence](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/688e6049b0eca096b5e60ec2e55168cc7e2f1dde).
+
+
+## VILLAGE-PRECINCT-01 — integrator note (not a new ENGINE BOT research task)
+Existing canvas/stone-moss atlas reused; no new runtime texture. C uses existing fortress trim on single pilot. Native C A/B comparison: texture count unchanged, draw +0–2, triangles −524 to +112. Software CPU medians fluctuate; no GPU timer/device measurement. No duplicate engine optimization performed.
+
+
+[Isolated lab source and independent native QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/62633d78534845413ff6ecdc0b735bee5f899c0d).
