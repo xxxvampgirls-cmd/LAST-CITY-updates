@@ -1,0 +1,14 @@
+# Independent QA — ART042 west shrine precinct
+Native PASS C, offline conservative CHECK_FAILED; no extra capture or CI. Exact gameplay world/bank/profile and all 2235 source snapshot records, one visual marker for shrine1090,743. All other static native architecture records and previous G pilot root/foundation reports exact. Four archived G matched village views plus two new unmatched close; zero page/shader errors, 10 rigs.
+
+Target original mesh6676 tris/13673 verts→6651/12967, existing Nature fortress trim ready. Original target metadata exact; actual source/matrix Y only −1.115063. Retained6532 source triangles, removed96 contained duplicate +48 old footing;36 post corner refs modified. Source upper identity established in architect fixture, not independent raw native upper vertex equality. Actual terrain floor min+0.350 with251 samples, planned foundation edge−0.700 with53 samples, 5 steps, entry landing32.753039 vs terrain31.277469 (+1.475570).
+
+Generic independent native low-contact audit max14.4486→1.046 (171→10 support probes). **+1.046 is intentional torii shoe TOP local(-2.44,-1.174734,2.54), classified by global bottom-band generic sampler as vertex and edge; all other sampled shoe bottom vertices/edges ≤−.837.** Do not interpret top as actual floating foundation. Generic independent sampler covers fewer points and not all newly generated lower rim; retain limitation. Actual native full foundation edge/floor planner values above, separate art proof lacking.
+
+Paint only, exact mask bounds x1050..1249,y747..955,4218 painted pixels,1044 paved,1812 bed; moved/added0, legacy clipped and mirror preserved declared. Coarse96×96 cross-run sample65 changed cells,32 outside mask+1texel support;29 differ by1 channel unit,3 by2 (max2/255), fails conservative bit-local gate. Source same-run painter fixture reported outside0, native small numeric differences are not proof of major off-scope paint; no strict bit equality claim. No position/model/nav changes.
+
+Matched actual [draws,triangles,textures] deltas: day/night overhead 0/−50/−5; day third +2/−50/−5; night third +3/−50/−5. Cross-run caches differ despite same static architecture; cannot claim −5 textures optimizes memory. Software median7.3→13.1,9.4→10.8,13.1→17.5,11→18.1ms, no physical phone/GPU FPS inference.
+
+Art: gray giant paver blob gone; smaller winding weathered stones better scale, shrine lower and posts more grounded. But court visually emptier, thin faint trail insufficiently connects ruins, broad gray skirt remains, entrance close hero and existing maple obscure steps/landing; night shrine dim. No full stair visual proof or whole composition premium improvement; technical intermediate only, no art approval or publication.
+
+Artifacts: compare-shrine-precinct-final.py, shrine-precinct-final-QA.json, four village-*-shrine-AB.jpg and two unmatched native close PNGs.
