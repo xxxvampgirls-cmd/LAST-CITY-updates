@@ -1,0 +1,211 @@
+{
+  "pairs": [
+    {
+      "label": "219-moba",
+      "sameTime": true,
+      "sameEye": true,
+      "sameScore": true,
+      "sameMinions": true,
+      "A": {
+        "cpuMs": 7.800000000046566,
+        "calls": 84,
+        "indices": 1204572,
+        "engineCalls": 84,
+        "activeIndices": 1204542
+      },
+      "B": {
+        "cpuMs": 6.699999999953434,
+        "calls": 84,
+        "indices": 1204572,
+        "engineCalls": 84,
+        "activeIndices": 1204542
+      },
+      "triReduction": 0,
+      "drawDelta": 0,
+      "meanAbsPixel": 0.04334026672945969,
+      "gt12Pct": 0.13252950215398177,
+      "gt35Pct": 0.048151379484191556,
+      "cohorts": [
+        {
+          "key": "pine",
+          "level": 0,
+          "near": 11,
+          "far": 0,
+          "total": 11,
+          "mainTri": 990,
+          "farTri": 448,
+          "allocatedBytes": 65764
+        },
+        {
+          "key": "bamboo",
+          "level": 0,
+          "near": 30,
+          "far": 0,
+          "total": 30,
+          "mainTri": 1920,
+          "farTri": 440,
+          "allocatedBytes": 64152
+        }
+      ],
+      "medCPU_A": 6.899999999906868,
+      "medCPU_B": 6.5
+    },
+    {
+      "label": "219-third",
+      "sameTime": true,
+      "sameEye": true,
+      "sameScore": true,
+      "sameMinions": true,
+      "A": {
+        "cpuMs": 10.900000000139698,
+        "calls": 260,
+        "indices": 3156849,
+        "engineCalls": 260,
+        "activeIndices": 3156813
+      },
+      "B": {
+        "cpuMs": 9.700000000186265,
+        "calls": 264,
+        "indices": 3062025,
+        "engineCalls": 264,
+        "activeIndices": 3061989
+      },
+      "triReduction": 31608,
+      "drawDelta": 4,
+      "meanAbsPixel": 0.029337624189803985,
+      "gt12Pct": 0.10475566571168946,
+      "gt35Pct": 0.01554731061715276,
+      "cohorts": [
+        {
+          "key": "pine",
+          "level": 1,
+          "near": 22,
+          "far": 19,
+          "total": 41,
+          "mainTri": 724,
+          "farTri": 448,
+          "allocatedBytes": 65764
+        },
+        {
+          "key": "bamboo",
+          "level": 1,
+          "near": 58,
+          "far": 11,
+          "total": 69,
+          "mainTri": 1400,
+          "farTri": 440,
+          "allocatedBytes": 64152
+        }
+      ],
+      "medCPU_A": 10.900000000139698,
+      "medCPU_B": 9.800000000046566
+    },
+    {
+      "label": "459-moba",
+      "sameTime": true,
+      "sameEye": true,
+      "sameScore": true,
+      "sameMinions": true,
+      "A": {
+        "cpuMs": 9.5,
+        "calls": 94,
+        "indices": 1252872,
+        "engineCalls": 94,
+        "activeIndices": 1252842
+      },
+      "B": {
+        "cpuMs": 6.399999999906868,
+        "calls": 94,
+        "indices": 1252872,
+        "engineCalls": 94,
+        "activeIndices": 1252842
+      },
+      "triReduction": 0,
+      "drawDelta": 0,
+      "meanAbsPixel": 0.02740200917542901,
+      "gt12Pct": 0.08332150932687692,
+      "gt35Pct": 0.027321002152472327,
+      "cohorts": [
+        {
+          "key": "pine",
+          "level": 0,
+          "near": 17,
+          "far": 0,
+          "total": 17,
+          "mainTri": 990,
+          "farTri": 448,
+          "allocatedBytes": 65764
+        },
+        {
+          "key": "bamboo",
+          "level": 0,
+          "near": 43,
+          "far": 0,
+          "total": 43,
+          "mainTri": 1920,
+          "farTri": 440,
+          "allocatedBytes": 64152
+        }
+      ],
+      "medCPU_A": 6.5,
+      "medCPU_B": 6.399999999906868
+    },
+    {
+      "label": "459-third",
+      "sameTime": true,
+      "sameEye": true,
+      "sameScore": true,
+      "sameMinions": true,
+      "A": {
+        "cpuMs": 6.5,
+        "calls": 96,
+        "indices": 1938594,
+        "engineCalls": 96,
+        "activeIndices": 1938558
+      },
+      "B": {
+        "cpuMs": 8.199999999953434,
+        "calls": 100,
+        "indices": 1904754,
+        "engineCalls": 100,
+        "activeIndices": 1904718
+      },
+      "triReduction": 11280,
+      "drawDelta": 4,
+      "meanAbsPixel": 0.007811391499394711,
+      "gt12Pct": 0.03501918507941204,
+      "gt35Pct": 0.004679287661473161,
+      "cohorts": [
+        {
+          "key": "pine",
+          "level": 1,
+          "near": 24,
+          "far": 10,
+          "total": 34,
+          "mainTri": 724,
+          "farTri": 448,
+          "allocatedBytes": 65764
+        },
+        {
+          "key": "bamboo",
+          "level": 1,
+          "near": 57,
+          "far": 3,
+          "total": 60,
+          "mainTri": 1400,
+          "farTri": 440,
+          "allocatedBytes": 64152
+        }
+      ],
+      "medCPU_A": 6.5,
+      "medCPU_B": 7.300000000046566
+    }
+  ],
+  "snapshotMatches": {
+    "w": true,
+    "items": true,
+    "bank": true,
+    "palette": true
+  },
+  "errors": []
+}

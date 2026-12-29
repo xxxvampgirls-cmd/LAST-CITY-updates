@@ -1,0 +1,11 @@
+# ART-PERSPECTIVE-LOD-1810-025 · EXP022
+Native Classic181.0 laboratory with prior EXP019 B. Existing bamboo and pine LOD index sets, same material/atlas and world positions. Near cohort keeps original batch LOD. Far cohort selects existing LOD2 when conservative projected size falls below 32.4 pixels; hysteresis returns near above39.6 pixels. Same transforms including wind; all instances accounted for, MOBA disables far cohort. Two pure tests pass. First native capture exposed far geometry actually using LOD0 and independent seeded match states differing; rejected these numbers, explicitly set far mesh indices and use within-scene toggles A/B at exact same state and camera. Final 8 real views, no page or shader errors; all ten rigs, fixed same time, camera, score and minions within each pair. All2235 items, strategic arrays,97² bank and96² palette equal to prior lab snapshot. Far mesh actual pine448tri and bamboo440tri, not merely intended LOD.
+ 
+| View | A→B active triangles | draw calls | median instrumented CPU wall ms | pixels >12 RGB difference |
+|---|---:|---:|---:|---:|
+|219 MOBA|401514→401514|84→84|6.9→6.5|0.133%|
+|219 third|1052271→1020663|260→264|10.9→9.8|0.105%|
+|459 MOBA|417614→417614|94→94|6.5→6.4|0.083%|
+|459 third|646186→634906|96→100|6.5→7.3|0.035%|
+
+Savings 31,608 and 11,280 tris exactly predicted by 19/11 and10/3 far pine/bamboo instances in color and shadow passes. All overhead counters exactly equal; slight screenshot differences also present in A/B overhead from live visual animation/timing, so not pixel-identical. Third-person frames show no obvious visual quality regression at this size. Four additional draw calls each third-person view, no new textures created by this implementation (resident count not separately measured), extra matrix + position buffer lower bound129,916 bytes (not complete geometry/GPU memory). CPU wall has mixed results; no timer query, no measured handset FPS. This is not yet a demonstrated performance win: retain as opt-in research variant only, do not integrate into default lab or production until projected-size cohorts combined with a stronger geometry/shadow optimization and tested on representative frames/device. No need repeat full match for this unselected experiment; two sample match states and pure tests only. User maps and pets unchanged.
