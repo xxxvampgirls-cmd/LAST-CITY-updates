@@ -244,3 +244,6 @@ A visually continuous terrain shoulder can remove support gaps without extra mes
 
 
 ART040 lesson: offline simplified terrain source fixture is not actual native contact. Native support residual max7.53 and deep penetration −22.95 after sinking. Adapt lower-rim geometry locally on exact rendered terrain triangles with per-vertex bounds; preserve highest silhouette/UV/XZ/collision, merged same material. Compare actual terrain samples, raw images and mobile budget; no blanket lowering. Source lighting shader marker active but hardware not verified. [QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/02a072fe9be289dd829cc5c9058ce73eb5bbd0c5).
+
+
+ART041 actual terrain triangle sampler and lower-rim data confirm 21.833→0.503 max positive gap but shape deformation visually stretched dark skirt, additional mesh +2 calls. Numeric contact is not art quality. Retain exact sampler, use natural authored material/shape contact transition not further blanket Y or vertical stretching. [QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/e456238df2e6445e352590f6d6a4f137661d7ede).

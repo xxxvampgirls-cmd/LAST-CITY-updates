@@ -133,3 +133,6 @@ Actual static baseline audit: 104 source definitions, 86 native detected; 68 ext
 
 
 ART040 actual native: 7 existing donors and104 material patches, 8/21 contact rejects (4 basalt,4 maple); source offline estimated zero but native scene differs. Reject, use one local lower-footing geometry method + larger irregular naturally connected ground/foliage beds. [QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/02a072fe9be289dd829cc5c9058ce73eb5bbd0c5).
+
+
+ART041 native 8/8 rock supports fitted, independent sample max0.503, 42 visual grass/flower adds clear. Four maple roots still unresolved; actual black elongated lower rock silhouette and scattered vegetation, +2 draw budget exceeded. Reject combined and switch art method. [QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/e456238df2e6445e352590f6d6a4f137661d7ede).
