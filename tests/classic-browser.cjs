@@ -2,7 +2,7 @@
 if(process.env.CI){
  const {spawnSync}=require('node:child_process');
  const cases=[
-  ['--test','tests/classic-reset-shader-reuse.test.mjs','tests/classic-third-world-distance.test.mjs','tests/classic-third-distant-landmarks.test.mjs','tests/classic-battleground.cjs','tests/classic-fortress.mjs','tests/classic-lord-sanctuary.mjs','tests/classic-scarab-ruins.mjs','tests/classic-cyberwolf-foundry.mjs','tests/classic-plasma-reactor.mjs','tests/classic-neo-tokyo.mjs','tests/classic-tutorial.cjs','tests/classic-living-camps.mjs','tests/classic-living-respawn.cjs','tests/classic-hunter-drone.cjs','tests/classic-sakura-asset.cjs'],
+  ['--test','tests/classic-stall-trace.test.mjs','tests/classic-reset-shader-reuse.test.mjs','tests/classic-third-world-distance.test.mjs','tests/classic-third-distant-landmarks.test.mjs','tests/classic-battleground.cjs','tests/classic-fortress.mjs','tests/classic-lord-sanctuary.mjs','tests/classic-scarab-ruins.mjs','tests/classic-cyberwolf-foundry.mjs','tests/classic-plasma-reactor.mjs','tests/classic-neo-tokyo.mjs','tests/classic-tutorial.cjs','tests/classic-living-camps.mjs','tests/classic-living-respawn.cjs','tests/classic-hunter-drone.cjs','tests/classic-sakura-asset.cjs'],
   ['tests/classic-living-browser-regression.cjs'],
   ['--test','tests/classic-timed-lord.test.cjs'],
   ['tests/classic-lord-battlefield-browser.cjs'],
@@ -52,8 +52,8 @@ const server=require('http').createServer((req,res)=>{
   const id=touch?'phone':'desktop',errors=[];
   const p=await browser.newPage({viewport:touch?{width:844,height:390}:{width:1280,height:720},hasTouch:touch,isMobile:touch});
   p.on('pageerror',e=>{if(errors.length<4){errors.push(e.message);console.log(e.stack?.slice(0,400))}});
-  p.on('console',m=>{const t=m.text();if(t.startsWith('[reset-audit]'))console.log(t);else if(['warning','error'].includes(m.type()))console.log(t.slice(0,140))});
-  await p.goto(new URL(touch?'?ronin=1':'?ronin=1&farview=1&farflora=1&farfloraAudit=1&resetShaderReuse=1',process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
+  p.on('console',m=>{const t=m.text();if(t.startsWith('[reset-audit]')||t.startsWith('[qa-readiness]'))console.log(t);else if(['warning','error'].includes(m.type()))console.log(t.slice(0,140))});
+  await p.goto(new URL(touch?'?ronin=1':'?ronin=1&farview=1&farflora=1&farfloraAudit=1&resetCampLifecycle=1',process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
   if(process.env.CI)await p.evaluate(()=>{document.getElementById('classicQuality').value='Low'});
   // Commands below belong to Ronin. Fresh profiles may default to Mayk.
   await p.evaluate(()=>{selected=ROSTER.findIndex(h=>h.name==='Ронин');begin('classic',1)});
@@ -131,8 +131,12 @@ const server=require('http').createServer((req,res)=>{
    // Diagnose the actual reset failure without relaxing the readiness timeout.
    console.log('[reset-audit] pre-reset retention',JSON.stringify(await p.evaluate(()=>modernRenderer.info().shaderRetention)));
    await p.evaluate(require('./classic-reset-readiness-audit.cjs'));
+   await p.evaluate(require('./classic-scene-readiness-observer.cjs'),{});
    await p.evaluate(()=>reset(0));
    await p.waitForFunction(()=>!assetLoading&&time>.25);
+   console.log('[qa-readiness] complete',JSON.stringify(await p.evaluate(()=>window.__qaReadiness.stop())));
+   assert.equal(await p.evaluate(()=>modernRenderer.info().riggedHeroes),10);
+   assert.equal(await p.evaluate(()=>modernRenderer.info().campArt.sanctuaries),1);
    console.log('[reset-audit] complete',JSON.stringify(await p.evaluate(()=>({trace:window.__finishResetReadinessAudit?.(),retention:modernRenderer.info().shaderRetention}))));
    const result=await p.evaluate(()=>{player.lane??=1;
     for(let i=0;i<72000&&!over;i++){

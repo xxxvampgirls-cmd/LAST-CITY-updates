@@ -337,7 +337,7 @@ function create(canvas,providedEngine=null){
  return {...w,rocks};
  }
 
- function clearWorld(){for(const mesh of distantBaseMeshes.values())mesh.dispose(false,false);distantBaseMeshes.clear();distantBaseMaterial?.dispose(false,false);distantBaseMaterial=null;farViewStats=null;sakuraShadowClipEnabled=false;shadowInstanceClip.clear();natureContrast.reset();iceLandscapeInfo=null;iceDriftInfo=null;winterAppliedAtlas=null;winterSharedTextures.clear();snowTracks?.dispose();snowTracks=null;snowTrackCount=0;if(shadowGen)for(const u of customHeroes.values())for(const m of [...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])])if(heroCastOwners.has(m)){shadowGen.removeShadowCaster(m,false);heroCastOwners.delete(m)}heroShadow?.setEnabled(false);if(skySample){hemi.groundColor.set(.39,.43,.46);hemi.intensity=.74;sun.direction.set(.45,-.9,.35);sun.intensity=.82;}lastSkyKey='';skySample=null;mapWindowMaterial=mapLampMaterial=mapLampBatch=cloudSeaMat=cloudSeaTex=cloudMistTex=null;if(shadowGen)for(const m of classic.shadowCasters())shadowGen.removeShadowCaster(m,false);classic.clear();
+ function clearWorld(){for(const mesh of distantBaseMeshes.values())mesh.dispose(false,false);distantBaseMeshes.clear();distantBaseMaterial?.dispose(false,false);distantBaseMaterial=null;farViewStats=null;sakuraShadowClipEnabled=false;shadowInstanceClip.clear();natureContrast.reset();iceLandscapeInfo=null;iceDriftInfo=null;winterAppliedAtlas=null;winterSharedTextures.clear();snowTracks?.dispose();snowTracks=null;snowTrackCount=0;if(shadowGen)for(const u of customHeroes.values())for(const m of [...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])])if(heroCastOwners.has(m)){shadowGen.removeShadowCaster(m,false);heroCastOwners.delete(m)}heroShadow?.setEnabled(false);if(skySample){hemi.groundColor.set(.39,.43,.46);hemi.intensity=.74;sun.direction.set(.45,-.9,.35);sun.intensity=.82;}lastSkyKey='';skySample=null;mapWindowMaterial=mapLampMaterial=mapLampBatch=cloudSeaMat=cloudSeaTex=cloudMistTex=null;if(shadowGen)for(const m of classic.shadowCasters())shadowGen.removeShadowCaster(m,false);if(settings.get('resetCampLifecycle')==='1')campArt.clear();classic.clear();
  for(const m of [...towerModels.values()].reverse()){
    m.fragments?.dispose(false,false);
    if(shadowGen)shadowGen.removeShadowCaster(m.root,true);
@@ -1060,6 +1060,8 @@ if(g){
   if(w.index===0&&settings.get('nature2')==='1'&&!fortArt){try{fortArtModule=await import('./nature-fortress-art.mjs?v=1');fortArt=await fortArtModule.prepareNatureFortress(B,scene)}catch(e){console.warn('Nature fortress fallback',e)}}
   prepareDistantBases(w);
   if(w.index===0&&settings.get('premiumPrecinct')==='1'&&fortArt?.trim)classic.bindVillageRuinTrim?.(fortArt.trim);
+  // World-owned camp atlases are now live; instantiate current borrowers before the readiness gate.
+  if(w.index===0&&settings.get('resetCampLifecycle')==='1')campArt.sync(w,ice?w.bosses:undefined);
   progress(35,'Модели и кадры анимации');await tick();
   for(let i=0;i<templates.length;i++){let t=templates[i];if(!poses.has(t.key))addPose(t.key,t.build());if(i%3===0||i===templates.length-1){progress(35+Math.round(48*(i+1)/templates.length),'GPU-модели '+(i+1)+' / '+templates.length);await tick()}}
   const nativeLord=lordView.prepare();

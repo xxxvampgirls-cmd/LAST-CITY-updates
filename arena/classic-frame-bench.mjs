@@ -31,7 +31,37 @@ export function createFrameSample(durationMs) {
   };
 }
 
-export function installFrameBench({ inMatch, ready, matchId, snapshot, categoryReport }) {
+/** Completion-to-completion attribution. Outside-loop is not GPU time:
+ * it contains scheduling, cap waits, browser work and earlier diagnostic overhead. */
+export function createStallTrace({capacity=12,thresholdMs=50}={}) {
+  capacity=Math.max(1,Math.min(40,Math.floor(capacity)||12));
+  let previous=null,previousContext=null,stalls50=0,unattributedStalls=0;
+  const worst=[];
+  return {
+    frame(now,phase) {
+      if(!Number.isFinite(now)||previous!==null&&now<=previous)return;
+      const context=phase?.context??null;
+      if(previous!==null&&now-previous>=thresholdMs) {
+        const intervalMs=now-previous;
+        const valid=phase&&[phase.begin,phase.preEnd,phase.simEnd,phase.drawEnd,phase.end].every(Number.isFinite)
+          &&previous<=phase.begin&&phase.begin<=phase.preEnd&&phase.preEnd<=phase.simEnd
+          &&phase.simEnd<=phase.drawEnd&&phase.drawEnd<=phase.end&&phase.end===now;
+        stalls50++;
+        if(!valid)unattributedStalls++;
+        const row={intervalMs, outsideLoopMs:valid?phase.begin-previous:null,
+          preMs:valid?phase.preEnd-phase.begin:null,simMs:valid?phase.simEnd-phase.preEnd:null,
+          drawMs:valid?phase.drawEnd-phase.simEnd:null,uiMs:valid?phase.end-phase.drawEnd:null,
+          context,previousContext};
+        worst.push(row);worst.sort((a,b)=>b.intervalMs-a.intervalMs);if(worst.length>capacity)worst.pop();
+      }
+      previous=now;previousContext=context;
+    },
+    report(){return {note:'Completion interval = outside-loop + pre + simulation + draw (including render preparation and overlay) + UI. Outside-loop includes scheduling and cap waits; CPU wall time, not GPU completion. Null means no valid phase trace.',
+      stalls50,unattributedStalls,worstFrames:worst.slice()};}
+  };
+}
+
+export function installFrameBench({ inMatch, ready, matchId, snapshot, categoryReport, stallTrace = false }) {
   const panel = document.createElement('div');
   panel.id = 'classicFrameBench';
   panel.setAttribute('aria-label', 'Замер кадров Classic');
@@ -61,7 +91,7 @@ export function installFrameBench({ inMatch, ready, matchId, snapshot, categoryR
     const durationMs = Number(select.value) * 1000;
     report = null;
     copy.hidden = true;
-    attempt = { sample: createFrameSample(durationMs), match: matchId(), durationMs, start: snapshot(), categoryStart:categoryReport?performance.now():null };
+    attempt = { sample: createFrameSample(durationMs), match: matchId(), durationMs, start: snapshot(), categoryStart:categoryReport?performance.now():null, trace:stallTrace?createStallTrace():null };
     select.disabled = true;
     start.textContent = 'Отменить';
     status('Замер: ' + select.selectedOptions[0].textContent + '. Продолжай играть.');
@@ -88,7 +118,8 @@ export function installFrameBench({ inMatch, ready, matchId, snapshot, categoryR
   });
   document.body.append(panel);
   return {
-    frame(rendered) {
+    tracing(){return !!attempt?.trace},
+    frame(rendered, phase) {
       const playing = inMatch();
       if (panel.hidden === playing) panel.hidden = !playing;
       if (!attempt) return;
@@ -97,12 +128,15 @@ export function installFrameBench({ inMatch, ready, matchId, snapshot, categoryR
         return;
       }
       if (!rendered) return;
-      const result = attempt.sample.frame(performance.now());
+      const stamp = performance.now();
+      if(attempt.trace) { if(phase) phase.end=stamp; attempt.trace.frame(stamp,phase); }
+      const result = attempt.sample.frame(stamp);
       if (!result) return;
       report = { scenario: 'Classic rendered loop, foreground', date: new Date().toISOString(),
         targetMs: attempt.durationMs, browser: navigator.userAgent,
         first: attempt.start, last: snapshot(), ...result,
       };
+      if(attempt.trace) report.stallTrace=attempt.trace.report();
       if(categoryReport){try{report.renderCategories=categoryReport(attempt.categoryStart,performance.now())}catch{report.renderCategories=null}}
       const f = x => x.toFixed(1);
       cancel('FPS ' + f(result.fps) + ' · 1% Low ' + f(result.low1) +
