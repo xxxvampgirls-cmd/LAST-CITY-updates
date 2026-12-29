@@ -1,0 +1,1586 @@
+{
+  "source_sha256": "a5367e50a628b9f71659cce9b66dadd2b5d46813334342b264b638ace4515f22",
+  "errors": [],
+  "frames": [
+    {
+      "label": "219-moba",
+      "time": 219.00000000006642,
+      "score": [
+        7,
+        9
+      ],
+      "minions": 30,
+      "rigs": 10,
+      "eye": [
+        -147.38175135302413,
+        3386.13811429112,
+        5579.339294046758
+      ],
+      "camera": 1,
+      "gpuTimer": false,
+      "heap": 580030901,
+      "totals": [
+        {
+          "cpuMs": 9.100000000093132,
+          "calls": 133,
+          "indices": 1129101,
+          "engineCalls": 133,
+          "activeIndices": 1129071
+        },
+        {
+          "cpuMs": 11.400000000023283,
+          "calls": 133,
+          "indices": 1129101,
+          "engineCalls": 133,
+          "activeIndices": 1129071
+        },
+        {
+          "cpuMs": 9.099999999976717,
+          "calls": 133,
+          "indices": 1129101,
+          "engineCalls": 133,
+          "activeIndices": 1129071
+        }
+      ],
+      "passTriangleMean": {
+        "target:sun_shadowMap": 190270.0,
+        "target:PostProcessRTT-highlights": 186087.0,
+        "target:PostProcessRTT-horizontal blur": 2.0,
+        "target:PostProcessRTT-vertical blur": 2.0,
+        "target:PostProcessRTT-bloomMerge": 2.0,
+        "target:PostProcessRTT-fxaa": 2.0,
+        "main": 2.0
+      },
+      "meshTriangleMeanTop20": {
+        "node0": 157800.0,
+        "Mesh_0": 60000.0,
+        "classic / shrine": 26704.0,
+        "classic / bamboo": 15360.0,
+        "Buran_LOD1": 14796.0,
+        "classic / pine": 9900.0,
+        "cedar ridges": 7920.0,
+        "river of lanterns": 7200.0,
+        "classic / maple-rich": 5640.0,
+        "classic / maple": 5416.0,
+        "classic / sakura": 5088.0,
+        "tower:0:300:2055.5405524913276 shell 54501-1": 4608.0,
+        "cached-m0:run:0": 3237.0,
+        "cached-m0:run:1": 3237.0,
+        "cached-m0:run:17": 3237.0,
+        "tower:0:300:2055.5405524913276 shell 54506-0": 3072.0,
+        "vermilion stone crossing": 2728.0,
+        "classic / lantern": 2640.0,
+        "classic / limestone": 2496.0,
+        "garden sector 32:0": 2048.0
+      },
+      "top40Rows": [
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "node0",
+          "mat": "material0",
+          "calls": 12,
+          "indices": 980100,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "node0",
+          "mat": "material0",
+          "calls": 6,
+          "indices": 440100,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "Mesh_0",
+          "mat": "Material_0",
+          "calls": 3,
+          "indices": 270000,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "Mesh_0",
+          "mat": "Material_0",
+          "calls": 3,
+          "indices": 270000,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "Buran_LOD1",
+          "mat": "Buran painted coat mobile LOD",
+          "calls": 9,
+          "indices": 133164,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / shrine",
+          "mat": "cedar and lacquer",
+          "calls": 3,
+          "indices": 120168,
+          "maxInstances": 2
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / shrine",
+          "mat": "cedar and lacquer",
+          "calls": 3,
+          "indices": 120168,
+          "maxInstances": 2
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cedar ridges",
+          "mat": "mountain strata",
+          "calls": 3,
+          "indices": 71280,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / bamboo",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 69120,
+          "maxInstances": 4
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / bamboo",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 69120,
+          "maxInstances": 4
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "river of lanterns",
+          "mat": "jade river",
+          "calls": 3,
+          "indices": 64800,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / pine",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 44550,
+          "maxInstances": 5
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / pine",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 44550,
+          "maxInstances": 5
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:0",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 29133,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:1",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 29133,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:17",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 29133,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / maple-rich",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 25380,
+          "maxInstances": 2
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / maple-rich",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 25380,
+          "maxInstances": 2
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / maple",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 24372,
+          "maxInstances": 2
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / maple",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 24372,
+          "maxInstances": 2
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / sakura",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 22896,
+          "maxInstances": 2
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / sakura",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 22896,
+          "maxInstances": 2
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "tower:0:300:2055.5405524913276 shell 54501-1",
+          "mat": "tower:0:300:2055.5405524913276stone",
+          "calls": 3,
+          "indices": 20736,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "tower:0:300:2055.5405524913276 shell 54501-1",
+          "mat": "tower:0:300:2055.5405524913276stone",
+          "calls": 3,
+          "indices": 20736,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "garden sector 32:0",
+          "mat": "moss / limestone",
+          "calls": 3,
+          "indices": 18432,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "garden sector 32:32",
+          "mat": "moss / limestone",
+          "calls": 3,
+          "indices": 18432,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "garden sector 64:32",
+          "mat": "moss / limestone",
+          "calls": 3,
+          "indices": 18432,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "garden sector 32:64",
+          "mat": "moss / limestone",
+          "calls": 3,
+          "indices": 18432,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "garden sector 64:64",
+          "mat": "moss / limestone",
+          "calls": 3,
+          "indices": 18432,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "tower:0:300:2055.5405524913276 shell 54506-0",
+          "mat": "tower:0:300:2055.5405524913276trim",
+          "calls": 3,
+          "indices": 13824,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "tower:0:300:2055.5405524913276 shell 54506-0",
+          "mat": "tower:0:300:2055.5405524913276trim",
+          "calls": 3,
+          "indices": 13824,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "vermilion stone crossing",
+          "mat": "focal timber bridge",
+          "calls": 3,
+          "indices": 12276,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "vermilion stone crossing",
+          "mat": "focal timber bridge",
+          "calls": 3,
+          "indices": 12276,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / lantern",
+          "mat": "cedar and lacquer",
+          "calls": 3,
+          "indices": 11880,
+          "maxInstances": 6
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / lantern",
+          "mat": "cedar and lacquer",
+          "calls": 3,
+          "indices": 11880,
+          "maxInstances": 6
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / limestone",
+          "mat": "Nature preview / limestone",
+          "calls": 3,
+          "indices": 11232,
+          "maxInstances": 12
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / limestone",
+          "mat": "Nature preview / limestone",
+          "calls": 3,
+          "indices": 11232,
+          "maxInstances": 12
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "ninja-forged-crescent",
+          "mat": "Ninja crescent \u2022 forged steel and lacquer",
+          "calls": 3,
+          "indices": 10908,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cutaway banks",
+          "mat": "mountain shelf",
+          "calls": 3,
+          "indices": 9216,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / grass",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 9072,
+          "maxInstances": 63
+        }
+      ],
+      "screenshot_sha256": "9e91314aa99ad8653fdaedc4ac5fa3fc2b4d1d5efe22383c00c21125517570dc"
+    },
+    {
+      "label": "219-third",
+      "time": 219.00000000006642,
+      "score": [
+        7,
+        9
+      ],
+      "minions": 30,
+      "rigs": 10,
+      "eye": [
+        1542.1860219856112,
+        83.77331035069503,
+        1415.503826053704
+      ],
+      "camera": 0,
+      "gpuTimer": false,
+      "heap": 572716916,
+      "totals": [
+        {
+          "cpuMs": 9.800000000046566,
+          "calls": 189,
+          "indices": 2821632,
+          "engineCalls": 189,
+          "activeIndices": 2821596
+        },
+        {
+          "cpuMs": 10.600000000093132,
+          "calls": 189,
+          "indices": 2821632,
+          "engineCalls": 189,
+          "activeIndices": 2821596
+        },
+        {
+          "cpuMs": 10.5,
+          "calls": 189,
+          "indices": 2821632,
+          "engineCalls": 189,
+          "activeIndices": 2821596
+        }
+      ],
+      "passTriangleMean": {
+        "target:PostProcessRTT-highlights": 550402.0,
+        "target:sun_shadowMap": 390132.0,
+        "target:PostProcessRTT-horizontal blur": 2.0,
+        "target:PostProcessRTT-vertical blur": 2.0,
+        "target:PostProcessRTT-bloomMerge": 2.0,
+        "target:PostProcessRTT-fxaa": 2.0,
+        "main": 2.0
+      },
+      "meshTriangleMeanTop20": {
+        "classic / bamboo": 182000.0,
+        "classic / pine": 82536.0,
+        "classic / maple": 81240.0,
+        "classic / shrine": 80112.0,
+        "classic / maple-rich": 78960.0,
+        "Mesh_0": 60000.0,
+        "node0": 60000.0,
+        "classic / sakura-rich": 26928.0,
+        "tower:0:300:2055.5405524913276 shell 54501-1": 23040.0,
+        "classic / sakura": 20352.0,
+        "cached-m0:run:4": 19422.0,
+        "blank_merged": 19012.0,
+        "classic / ruin": 18864.0,
+        "tower:0:300:2055.5405524913276 shell 54506-0": 15360.0,
+        "Buran_LOD1": 14796.0,
+        "classic / limestone": 9568.0,
+        "cedar ridges": 7920.0,
+        "tower:0:300:2055.5405524913276 shell 54504-0": 7680.0,
+        "tower:0:300:2055.5405524913276 shell 54508-1": 7680.0,
+        "classic / basalt": 7488.0
+      },
+      "top40Rows": [
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / bamboo",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 819000,
+          "maxInstances": 65
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / bamboo",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 819000,
+          "maxInstances": 65
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / pine",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 371412,
+          "maxInstances": 57
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / pine",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 371412,
+          "maxInstances": 57
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / maple",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 365580,
+          "maxInstances": 30
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / maple",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 365580,
+          "maxInstances": 30
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / shrine",
+          "mat": "cedar and lacquer",
+          "calls": 3,
+          "indices": 360504,
+          "maxInstances": 6
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / shrine",
+          "mat": "cedar and lacquer",
+          "calls": 3,
+          "indices": 360504,
+          "maxInstances": 6
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / maple-rich",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 355320,
+          "maxInstances": 28
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / maple-rich",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 355320,
+          "maxInstances": 28
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "Mesh_0",
+          "mat": "Material_0",
+          "calls": 3,
+          "indices": 270000,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "node0",
+          "mat": "material0",
+          "calls": 3,
+          "indices": 270000,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "Mesh_0",
+          "mat": "Material_0",
+          "calls": 3,
+          "indices": 270000,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "node0",
+          "mat": "material0",
+          "calls": 3,
+          "indices": 270000,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:4",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 174798,
+          "maxInstances": 6
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "blank_merged",
+          "mat": "LC ducats",
+          "calls": 3,
+          "indices": 171108,
+          "maxInstances": 7
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "tower:0:300:2055.5405524913276 shell 54501-1",
+          "mat": "tower:0:300:2055.5405524913276stone",
+          "calls": 3,
+          "indices": 145152,
+          "maxInstances": 7
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "Buran_LOD1",
+          "mat": "Buran painted coat mobile LOD",
+          "calls": 9,
+          "indices": 133164,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / sakura-rich",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 121176,
+          "maxInstances": 9
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / sakura-rich",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 121176,
+          "maxInstances": 9
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "tower:0:300:2055.5405524913276 shell 54506-0",
+          "mat": "tower:0:300:2055.5405524913276trim",
+          "calls": 3,
+          "indices": 96768,
+          "maxInstances": 7
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / sakura",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 91584,
+          "maxInstances": 8
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / sakura",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 91584,
+          "maxInstances": 8
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / ruin",
+          "mat": "painted basalt",
+          "calls": 3,
+          "indices": 84888,
+          "maxInstances": 6
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / ruin",
+          "mat": "painted basalt",
+          "calls": 3,
+          "indices": 84888,
+          "maxInstances": 6
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cedar ridges",
+          "mat": "mountain strata",
+          "calls": 3,
+          "indices": 71280,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "river of lanterns",
+          "mat": "jade river",
+          "calls": 3,
+          "indices": 64800,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "tower:0:300:2055.5405524913276 shell 54501-1",
+          "mat": "tower:0:300:2055.5405524913276stone",
+          "calls": 3,
+          "indices": 62208,
+          "maxInstances": 3
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "tower:0:300:2055.5405524913276 shell 54504-0",
+          "mat": "tower:0:300:2055.5405524913276dark",
+          "calls": 3,
+          "indices": 48384,
+          "maxInstances": 7
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "tower:0:300:2055.5405524913276 shell 54508-1",
+          "mat": "tower:0:300:2055.5405524913276team",
+          "calls": 3,
+          "indices": 48384,
+          "maxInstances": 7
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / limestone",
+          "mat": "Nature preview / limestone",
+          "calls": 3,
+          "indices": 43056,
+          "maxInstances": 46
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / limestone",
+          "mat": "Nature preview / limestone",
+          "calls": 3,
+          "indices": 43056,
+          "maxInstances": 46
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "tower:0:300:2055.5405524913276 shell 54506-0",
+          "mat": "tower:0:300:2055.5405524913276trim",
+          "calls": 3,
+          "indices": 41472,
+          "maxInstances": 3
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / basalt",
+          "mat": "Nature preview / rock",
+          "calls": 3,
+          "indices": 33696,
+          "maxInstances": 18
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / basalt",
+          "mat": "Nature preview / rock",
+          "calls": 3,
+          "indices": 33696,
+          "maxInstances": 18
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / lantern",
+          "mat": "cedar and lacquer",
+          "calls": 3,
+          "indices": 29700,
+          "maxInstances": 15
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / lantern",
+          "mat": "cedar and lacquer",
+          "calls": 3,
+          "indices": 29700,
+          "maxInstances": 15
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:0",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 29133,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:1",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 29133,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:23",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 29133,
+          "maxInstances": 1
+        }
+      ],
+      "screenshot_sha256": "d15a1c34d7f6bc13cdba6e4c230075155b596b8bfe74d76eb81dc6293717dccf"
+    },
+    {
+      "label": "459-moba",
+      "time": 459.01666666657786,
+      "score": [
+        18,
+        16
+      ],
+      "minions": 45,
+      "rigs": 10,
+      "eye": [
+        730.9889929563271,
+        3386.13811429112,
+        6429.403679303018
+      ],
+      "camera": 1,
+      "gpuTimer": false,
+      "heap": 666039852,
+      "totals": [
+        {
+          "cpuMs": 7.400000000023283,
+          "calls": 117,
+          "indices": 754479,
+          "engineCalls": 117,
+          "activeIndices": 754449
+        },
+        {
+          "cpuMs": 8,
+          "calls": 117,
+          "indices": 754479,
+          "engineCalls": 117,
+          "activeIndices": 754449
+        },
+        {
+          "cpuMs": 7.199999999953434,
+          "calls": 117,
+          "indices": 754479,
+          "engineCalls": 117,
+          "activeIndices": 754449
+        }
+      ],
+      "passTriangleMean": {
+        "target:PostProcessRTT-highlights": 157165.0,
+        "target:sun_shadowMap": 94318.0,
+        "target:PostProcessRTT-horizontal blur": 2.0,
+        "target:PostProcessRTT-vertical blur": 2.0,
+        "target:PostProcessRTT-bloomMerge": 2.0,
+        "target:PostProcessRTT-fxaa": 2.0,
+        "main": 2.0
+      },
+      "meshTriangleMeanTop20": {
+        "Mesh_0": 60000.0,
+        "classic / maple": 29788.0,
+        "classic / pine": 19800.0,
+        "classic / bamboo": 19200.0,
+        "classic / maple-rich": 16920.0,
+        "cached-m0:run:17": 9711.0,
+        "blank_merged": 8148.0,
+        "cedar ridges": 7920.0,
+        "river of lanterns": 7200.0,
+        "canopy fade shrine": 6676.0,
+        "Buran_LOD1": 4932.0,
+        "classic / lantern": 3960.0,
+        "cached-m0:run:3": 3237.0,
+        "cached-m0:run:4": 3237.0,
+        "cached-m0:run:14": 3237.0,
+        "cached-m0:run:18": 3237.0,
+        "cached-m0:run:19": 3237.0,
+        "classic / ruin": 3144.0,
+        "vermilion stone crossing": 2728.0,
+        "tower:0:300:2055.5405524913276 shell 54501-1": 2304.0
+      },
+      "top40Rows": [
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "Mesh_0",
+          "mat": "Material_0",
+          "calls": 3,
+          "indices": 270000,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "Mesh_0",
+          "mat": "Material_0",
+          "calls": 3,
+          "indices": 270000,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / maple",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 134046,
+          "maxInstances": 11
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / maple",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 134046,
+          "maxInstances": 11
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / pine",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 89100,
+          "maxInstances": 10
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / pine",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 89100,
+          "maxInstances": 10
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:17",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 87399,
+          "maxInstances": 3
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / bamboo",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 86400,
+          "maxInstances": 5
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / bamboo",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 86400,
+          "maxInstances": 5
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / maple-rich",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 76140,
+          "maxInstances": 6
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / maple-rich",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 76140,
+          "maxInstances": 6
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "blank_merged",
+          "mat": "LC ducats",
+          "calls": 3,
+          "indices": 73332,
+          "maxInstances": 3
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cedar ridges",
+          "mat": "mountain strata",
+          "calls": 3,
+          "indices": 71280,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "river of lanterns",
+          "mat": "jade river",
+          "calls": 3,
+          "indices": 64800,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "canopy fade shrine",
+          "mat": "screened shrine",
+          "calls": 3,
+          "indices": 60084,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "Buran_LOD1",
+          "mat": "Buran painted coat mobile LOD",
+          "calls": 3,
+          "indices": 44388,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:3",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 29133,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:4",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 29133,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:14",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 29133,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:18",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 29133,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:19",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 29133,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "tower:0:300:2055.5405524913276 shell 54501-1",
+          "mat": "tower:0:300:2055.5405524913276stone",
+          "calls": 3,
+          "indices": 20736,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "garden sector 64:64",
+          "mat": "moss / limestone",
+          "calls": 3,
+          "indices": 18432,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "garden sector 96:64",
+          "mat": "moss / limestone",
+          "calls": 3,
+          "indices": 18432,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "garden sector 64:96",
+          "mat": "moss / limestone",
+          "calls": 3,
+          "indices": 18432,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "garden sector 96:96",
+          "mat": "moss / limestone",
+          "calls": 3,
+          "indices": 18432,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / lantern",
+          "mat": "cedar and lacquer",
+          "calls": 3,
+          "indices": 17820,
+          "maxInstances": 9
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / lantern",
+          "mat": "cedar and lacquer",
+          "calls": 3,
+          "indices": 17820,
+          "maxInstances": 9
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / ruin",
+          "mat": "painted basalt",
+          "calls": 3,
+          "indices": 14148,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / ruin",
+          "mat": "painted basalt",
+          "calls": 3,
+          "indices": 14148,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "tower:0:300:2055.5405524913276 shell 54506-0",
+          "mat": "tower:0:300:2055.5405524913276trim",
+          "calls": 3,
+          "indices": 13824,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "canopy fade maple-rich",
+          "mat": "screened maple-rich",
+          "calls": 3,
+          "indices": 12690,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "vermilion stone crossing",
+          "mat": "river crossings: stone and vermilion",
+          "calls": 3,
+          "indices": 12276,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "vermilion stone crossing",
+          "mat": "river crossings: stone and vermilion",
+          "calls": 3,
+          "indices": 12276,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "ninja-forged-crescent",
+          "mat": "Ninja crescent \u2022 forged steel and lacquer",
+          "calls": 3,
+          "indices": 10908,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cutaway banks",
+          "mat": "mountain shelf",
+          "calls": 3,
+          "indices": 9216,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / grass",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 9216,
+          "maxInstances": 64
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "camp trim cyberwolf 7",
+          "mat": "living-camps \u2022 single palette",
+          "calls": 3,
+          "indices": 8334,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "tower:0:300:2055.5405524913276 shell 54504-0",
+          "mat": "tower:0:300:2055.5405524913276dark",
+          "calls": 3,
+          "indices": 6912,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "tower:0:300:2055.5405524913276 shell 54508-1",
+          "mat": "tower:0:300:2055.5405524913276team",
+          "calls": 3,
+          "indices": 6912,
+          "maxInstances": 1
+        }
+      ],
+      "screenshot_sha256": "c83d01d0312f7c23fc99c7ca6aed57f65262c393cf7c9aea6bb3334d3c09456b"
+    },
+    {
+      "label": "459-third",
+      "time": 459.01666666657786,
+      "score": [
+        18,
+        16
+      ],
+      "minions": 45,
+      "rigs": 10,
+      "eye": [
+        2172.995185940205,
+        85.53694751499538,
+        2276.111445769433
+      ],
+      "camera": 0,
+      "gpuTimer": false,
+      "heap": 646250100,
+      "totals": [
+        {
+          "cpuMs": 9.29999999993015,
+          "calls": 164,
+          "indices": 1700340,
+          "engineCalls": 164,
+          "activeIndices": 1700304
+        },
+        {
+          "cpuMs": 9.400000000023283,
+          "calls": 164,
+          "indices": 1700340,
+          "engineCalls": 164,
+          "activeIndices": 1700304
+        },
+        {
+          "cpuMs": 7.599999999976717,
+          "calls": 164,
+          "indices": 1700340,
+          "engineCalls": 164,
+          "activeIndices": 1700304
+        }
+      ],
+      "passTriangleMean": {
+        "target:PostProcessRTT-highlights": 332258.0,
+        "target:sun_shadowMap": 234512.0,
+        "target:PostProcessRTT-horizontal blur": 2.0,
+        "target:PostProcessRTT-vertical blur": 2.0,
+        "target:PostProcessRTT-bloomMerge": 2.0,
+        "target:PostProcessRTT-fxaa": 2.0,
+        "main": 2.0
+      },
+      "meshTriangleMeanTop20": {
+        "classic / bamboo": 84000.0,
+        "classic / pine": 62264.0,
+        "Mesh_0": 60000.0,
+        "classic / maple": 51452.0,
+        "classic / maple-rich": 47940.0,
+        "classic / sakura-rich": 35904.0,
+        "classic / sakura": 33072.0,
+        "blank_merged": 32592.0,
+        "classic / shrine": 26704.0,
+        "classic / limestone": 10400.0,
+        "cached-m0:run:17": 9711.0,
+        "classic / ruin": 9432.0,
+        "cedar ridges": 7920.0,
+        "river of lanterns": 7200.0,
+        "classic / lantern": 7040.0,
+        "Buran_LOD1": 4932.0,
+        "tower:0:300:2055.5405524913276 shell 54501-1": 4608.0,
+        "classic / crag": 4160.0,
+        "cached-m0:run:3": 3237.0,
+        "cached-m0:run:4": 3237.0
+      },
+      "top40Rows": [
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / bamboo",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 378000,
+          "maxInstances": 30
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / bamboo",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 378000,
+          "maxInstances": 30
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "blank_merged",
+          "mat": "LC ducats",
+          "calls": 3,
+          "indices": 293328,
+          "maxInstances": 12
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / pine",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 280188,
+          "maxInstances": 43
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / pine",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 280188,
+          "maxInstances": 43
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "Mesh_0",
+          "mat": "Material_0",
+          "calls": 3,
+          "indices": 270000,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "Mesh_0",
+          "mat": "Material_0",
+          "calls": 3,
+          "indices": 270000,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / maple",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 231534,
+          "maxInstances": 19
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / maple",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 231534,
+          "maxInstances": 19
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / maple-rich",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 215730,
+          "maxInstances": 17
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / maple-rich",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 215730,
+          "maxInstances": 17
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / sakura-rich",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 161568,
+          "maxInstances": 12
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / sakura-rich",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 161568,
+          "maxInstances": 12
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / sakura",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 148824,
+          "maxInstances": 13
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / sakura",
+          "mat": "Nature preview / tree",
+          "calls": 3,
+          "indices": 148824,
+          "maxInstances": 13
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / shrine",
+          "mat": "cedar and lacquer",
+          "calls": 3,
+          "indices": 120168,
+          "maxInstances": 2
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / shrine",
+          "mat": "cedar and lacquer",
+          "calls": 3,
+          "indices": 120168,
+          "maxInstances": 2
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:17",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 87399,
+          "maxInstances": 3
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cedar ridges",
+          "mat": "mountain strata",
+          "calls": 3,
+          "indices": 71280,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "river of lanterns",
+          "mat": "jade river",
+          "calls": 3,
+          "indices": 64800,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / limestone",
+          "mat": "Nature preview / limestone",
+          "calls": 3,
+          "indices": 46800,
+          "maxInstances": 50
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / limestone",
+          "mat": "Nature preview / limestone",
+          "calls": 3,
+          "indices": 46800,
+          "maxInstances": 50
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "Buran_LOD1",
+          "mat": "Buran painted coat mobile LOD",
+          "calls": 3,
+          "indices": 44388,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / ruin",
+          "mat": "painted basalt",
+          "calls": 3,
+          "indices": 42444,
+          "maxInstances": 3
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / ruin",
+          "mat": "painted basalt",
+          "calls": 3,
+          "indices": 42444,
+          "maxInstances": 3
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / lantern",
+          "mat": "cedar and lacquer",
+          "calls": 3,
+          "indices": 31680,
+          "maxInstances": 16
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / lantern",
+          "mat": "cedar and lacquer",
+          "calls": 3,
+          "indices": 31680,
+          "maxInstances": 16
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:3",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 29133,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:4",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 29133,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:14",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 29133,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:18",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 29133,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "cached-m0:run:19",
+          "mat": "painted-battle",
+          "calls": 3,
+          "indices": 29133,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / grass",
+          "mat": "Nature preview / green",
+          "calls": 3,
+          "indices": 20808,
+          "maxInstances": 289
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "tower:0:300:2055.5405524913276 shell 54501-1",
+          "mat": "tower:0:300:2055.5405524913276stone",
+          "calls": 3,
+          "indices": 20736,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "tower:0:300:2055.5405524913276 shell 54501-1",
+          "mat": "tower:0:300:2055.5405524913276stone",
+          "calls": 3,
+          "indices": 20736,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:sun_shadowMap",
+          "mesh": "classic / crag",
+          "mat": "Nature preview / rock",
+          "calls": 3,
+          "indices": 18720,
+          "maxInstances": 10
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "classic / crag",
+          "mat": "Nature preview / rock",
+          "calls": 3,
+          "indices": 18720,
+          "maxInstances": 10
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "garden sector 64:64",
+          "mat": "moss / limestone",
+          "calls": 3,
+          "indices": 18432,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "garden sector 96:64",
+          "mat": "moss / limestone",
+          "calls": 3,
+          "indices": 18432,
+          "maxInstances": 1
+        },
+        {
+          "pass": "target:PostProcessRTT-highlights",
+          "mesh": "garden sector 64:96",
+          "mat": "moss / limestone",
+          "calls": 3,
+          "indices": 18432,
+          "maxInstances": 1
+        }
+      ],
+      "screenshot_sha256": "6fe53854329a93d21074faca7e3ed8c5e6504c8585abf06fa4097e4553ce7941"
+    }
+  ]
+}
