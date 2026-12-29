@@ -196,7 +196,7 @@ function courtyard(g,z) {
   g.restore();
 }
 
-export function paintValley(w,valley,layout,resolution){
+export function paintValley(w,valley,layout,resolution,natureArt=null){
   const c=document.createElement('canvas');c.width=c.height=resolution;
   const g=c.getContext('2d',{alpha:false}),S=w.size,rand=random(51223+w.index);
   g.scale(resolution/S,resolution/S);g.lineJoin='round';g.lineCap='round';
@@ -208,12 +208,14 @@ export function paintValley(w,valley,layout,resolution){
     ['#65885c','#b0b773','#263e47','#b5c985']
   ];
   const pal=palettes[w.index]||palettes[0];
+  const naturalFloor=w.index===0&&!!natureArt;
   g.fillStyle=pal[0];g.fillRect(0,0,S,S);
   for(let i=0;i<Math.min(1200,S*S/4200);i++){
     const r=45+rand()*94;
     halo(g,rand()*S,rand()*S,r,r*(.4+rand()*.67),pal[1+i%3]+'56',rand()*TAU);
   }
   underpaintBattleground(g,S,valley,w,halo,random(993));
+  if(naturalFloor&&natureArt.paintComposition)natureArt.compositionStats=natureArt.paintComposition(g);
   // Clusters of short grass follow the soil color beneath the roads and river.
   for(let i=0;i<Math.min(6000,S*S/590);i++){
     const x=rand()*S,y=rand()*S;
@@ -225,13 +227,13 @@ export function paintValley(w,valley,layout,resolution){
     }
     g.fill();
   }
-  for(const z of w.rocks)halo(g,z.x,z.y,z.r*3.3,z.r*2.6,pal[2]+'d8',z.x);
+  for(const z of w.rocks)halo(g,z.x,z.y,z.r*(naturalFloor?2.45:3.3),z.r*(naturalFloor?1.92:2.6),naturalFloor?'#43533f75':pal[2]+'d8',z.x);
   if(w.rocks.some(o=>o.zone)){
     // Broad soil transitions are baked once. Never repaint the road or water layer.
     for(const o of w.rocks){
       const tone=({blossom:'#cc8d86',bamboo:'#237566',ruins:'#b99b65',canyon:'#926449',shrine:'#245050'})[o.zone];
       halo(g,o.x,o.y,255,170,tone+(valley.battleground?'57':'bb'),-.67);
-      halo(g,o.x,o.y,110,91,'#223734b8');
+      halo(g,o.x,o.y,naturalFloor?82:110,naturalFloor?68:91,naturalFloor?'#344b366b':'#223734b8');
     }
     for(const z of [...w.bosses,...w.camps,...w.bases]){
       const boss=z.kind==='lord'||z.kind==='guardian',base=z.kind==='base';
@@ -248,6 +250,7 @@ export function paintValley(w,valley,layout,resolution){
       g.restore();
     }
   }
+  if(naturalFloor){natureArt.meadowPatches=natureArt.paintMeadow(g,w,valley,halo);if(natureArt.paintPrecincts)natureArt.precinctStats=natureArt.paintPrecincts(g);}
   const premium=w.index===0&&!!valley.battleground;
   if(premium)paintPremiumTrails(g,w,valley.battleground);
   else for(const ps of w.cross) {
@@ -257,7 +260,7 @@ export function paintValley(w,valley,layout,resolution){
   const river=Array.from({length:181},(_,i)=>valley.stream(S*i/180));
   const drawChannel=()=>{
     const bands=premium?[[143,'#35443a36'],[128,'#42534566'],[115,'#716c55a0'],[105,'#a79d76ba'],[95,'#767d63'],[85,'#4b6b60'],[72,'#2a5d5f'],[53,'#174858'],[34,'#102e40']]:[[130,'#365f5d39'],[108,'#2c545859'],[91,'#d8bb7eaf'],[82,'#96bc99'],[74,'#518e87'],[62,'#276d73'],[42,'#185069']];
-    for(const [d,col] of bands)line(g,river,d,col);
+    if(premium&&naturalFloor&&natureArt.paintChannel)natureArt.paintChannel(g,valley);else for(const [d,col] of bands)line(g,river,d,col);
     if(!premium)return;
     // Wet stone and exposed silt: organic little patches on the bank shelf,
     // baked into the existing diffuse atlas, never physical obstacles.
@@ -286,6 +289,7 @@ export function paintValley(w,valley,layout,resolution){
     // Paint continuous river last over the lane/trail layer. The native stone
     // bridge supplies all paving across the water, including its own arches.
     drawChannel();
+    if(naturalFloor&&natureArt.paintShoreVerge)natureArt.shorePoints=natureArt.paintShoreVerge(g,w,valley,halo);
   }
   // Distinct recessed ambush areas and lantern light spill are baked into the diffuse atlas.
   for(const b of w.bush) {
@@ -300,14 +304,30 @@ export function paintValley(w,valley,layout,resolution){
   for(const a of layout){
     const r=a.r;
     if(!r||a.x<-r||a.x>S+r||a.y<-r||a.y>S+r) continue;
-    halo(g,a.x+r*.27,a.y+r*.36,r*1.66,r*1.20,'#18303783',.66);
-    halo(g,a.x,a.y,r*1.15,r*.9,'#152f39bb');
+    if(naturalFloor){
+      for(const [dx,dy,rx,ry,color] of natureArt.contactProfile(a.asset))halo(g,a.x+r*dx,a.y+r*dy,r*rx,r*ry,color,.66);
+      // Broken rings of litter just around existing tree/plant groups, not new
+      // hiding places or terrain features. Preserve original random stream.
+      if(['sakura','maple','pine','bamboo'].includes(a.asset)){
+        const scatter=random((Math.round(a.x*191+a.y*73)^0x17653)>>>0);
+        const forest=['#71765378','#a9ad6c79','#5c734a70','#98865d7d'];
+        for(let i=0;i<30;i++){
+          const ang=scatter()*TAU,d=r*(.38+scatter()*1.03),x=a.x+Math.cos(ang)*d,y=a.y+Math.sin(ang)*d;
+          g.fillStyle=forest[i%4];g.beginPath();g.ellipse(x,y,.6+scatter()*2.8,.4+scatter()*1.1,ang,0,TAU);g.fill();
+        }
+      }
+    }else{
+      halo(g,a.x+r*.27,a.y+r*.36,r*1.66,r*1.20,'#18303783',.66);
+      halo(g,a.x,a.y,r*1.15,r*.9,'#152f39bb');
+    }
     if(a.asset==='lantern')halo(g,a.x,a.y,31,31,'#f6b955b2');
     if(a.asset==='sakura'||a.asset==='maple'){
       g.fillStyle=a.asset==='sakura'?'#f6bac8ba':'#eb874fae';
       for(let i=0;i<57;i++){
         const d=r*(.76+rand()*1.05),p=rand()*TAU;
-        g.fillRect(a.x+d*Math.cos(p),a.y+d*Math.sin(p),2.2,1.7);
+        const x=a.x+d*Math.cos(p),y=a.y+d*Math.sin(p);
+        if(naturalFloor){g.beginPath();g.ellipse(x,y,1.25+.65*Math.abs(Math.sin(p*3)),.7+.25*Math.abs(Math.cos(p)),p,0,TAU);g.fill();}
+        else g.fillRect(x,y,2.2,1.7);
       }
     }
   }

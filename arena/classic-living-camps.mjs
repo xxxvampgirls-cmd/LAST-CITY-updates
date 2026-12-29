@@ -1,7 +1,10 @@
+import {coherentQuarryFloor,buildQuarryLandmark} from './quarry-landmark-kit.mjs?v=1';
+import {getQuarryKit,textureLegacyQuarryFloor,buildQuarryFloor,addQuarryAnchor} from './quarry-world-kit.mjs?v=1';
+import {tintScarabGeometry} from './precinct-composition.mjs?v=1';
 import {energyQuarryAnchors,energyQuarryCamp,buildEnergyQuarry} from './classic-energy-quarry.mjs?v=1';
 import {reactorAnchors,buildReactor} from './classic-plasma-reactor.mjs?v=1';
 import {foundryAnchors,buildFoundry} from './classic-cyberwolf-foundry.mjs?v=1';
-import {scarabRuinAnchors,buildScarabRuins} from './classic-scarab-ruins.mjs?v=1';
+import {scarabRuinAnchors,buildScarabRuins} from './classic-scarab-ruins-normal.mjs?v=1';
 import {buildLordSanctuary,lordShrineOpacity} from './classic-lord-sanctuary.mjs?v=sakura-world1';
 /* Original Sakura Citadel jungle architecture. Visual only: no water, physics,
  * pathfinder or simulation mutations. Positions are sampled against existing terrain.
@@ -215,9 +218,9 @@ export function buildLivingCampGeometry(z,{height=()=>0,entryAngle=0,river=null}
   return {style,center:{x,y},entryAngle:a0,floor,details};
 }
 
-export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=>false,scarab=()=>false,foundry=()=>false,reactor=()=>false,quarry=()=>false}={}){
+export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=>false,scarab=()=>false,foundry=()=>false,reactor=()=>false,reactorNormals=()=>false,quarryPalette=()=>false,quarry=()=>false,sanctuaryTrim=()=>null}={}){
   const sites=[];
-  let material=null,worldId,worldRef,disposed=false,visible=0;
+  let material=null,quarryMaterial=null,shrineMaterial=null,worldId,worldRef,disposed=false,visible=0;
   function ensureMaterial(){
     if(material)return material;
     material=new B.StandardMaterial('living-camps • single palette',scene);
@@ -228,15 +231,27 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
     material.backFaceCulling=false;material.maxSimultaneousLights=2;
     return material;
   }
-  function mesh(name,g){
+  function kitMaterial(texture){
+    if(!quarryMaterial){quarryMaterial=ensureMaterial().clone('quarry • shared stone atlas');quarryMaterial.diffuseColor=new B.Color3(.97,.97,.97);quarryMaterial.specularColor=new B.Color3(.013,.016,.018);}
+    quarryMaterial.diffuseTexture=texture;
+    return quarryMaterial;
+  }
+  function shrineKitMaterial(texture,emission=null){
+    if(!shrineMaterial){shrineMaterial=ensureMaterial().clone('Sunken Sun • shared fortress trim');shrineMaterial.specularColor=new B.Color3(.012,.014,.016);}
+    shrineMaterial.diffuseTexture=texture;shrineMaterial.emissiveTexture=emission;return shrineMaterial;
+  }
+  function mesh(name,g,customMaterial=null){
     const m=new B.Mesh(name,scene),d=new B.VertexData();
     Object.assign(d,g);d.applyToMesh(m);
-    m.material=ensureMaterial();m.isPickable=false;m.receiveShadows=true;
+    m.material=customMaterial||ensureMaterial();m.isPickable=false;m.receiveShadows=true;
     m.freezeWorldMatrix();return m;
   }
   function clear(){
     for(const site of sites){site.floor.dispose();site.details.dispose();}
     sites.length=0;visible=0;worldId=worldRef=undefined;
+    // The rock atlas belongs to the world; never retain it across world rebuilds.
+    if(quarryMaterial)quarryMaterial.diffuseTexture=null;
+    if(shrineMaterial){shrineMaterial.diffuseTexture=null;shrineMaterial.emissiveTexture=null;}
   }
   return {
     sync(w,actors){
@@ -254,22 +269,45 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
         if(!finite(pin(z)))continue;
         const params={height,entryAngle:livingCampEntrance(w,z),river:worldRiver(w)};
         const style=livingCampStyle(z);
-        const shrine=style.id==='lord'&&sanctuary(w)?buildLordSanctuary(pin(z),params):null;
+        const lab=typeof location!=='undefined'?new URLSearchParams(location.search):null;
+        const shrineMode=lab?.get('shrineArt'),borrowed=style.id==='lord'&&['A','B','C'].includes(shrineMode)?sanctuaryTrim(w):null;
+        const shrine=style.id==='lord'&&sanctuary(w)?buildLordSanctuary(pin(z),{...params,artMode:borrowed?.trim?.isReady()?shrineMode:'off'}):null;
         const anchor=ruins.get(z);
-        const scarabArt=anchor?buildScarabRuins(z,{...params,anchor}):null;
+        const precinct=lab?.get('nature2')==='1'&&lab.get('worldArt')==='B'&&lab.get('precinctArt')==='C';
+        const scarabArt=anchor?buildScarabRuins(z,{...params,anchor,outwardNormals:precinct}):null;
+        if(scarabArt&&w.index===0&&lab?.get('nature2')==='1'&&lab.get('worldArt')==='B'&&['B','C'].includes(lab.get('precinctArt')))scarabArt.details=tintScarabGeometry(scarabArt.details,anchor,height,'B');
         const machine=foundries.get(z);
         const foundryArt=machine?buildFoundry(z,{...params,anchor:machine}):null;
         const crystal=reactors.get(z);
-        const reactorArt=style.id==='plasmabeast'&&reactor(w)?buildReactor(z,{...params,anchor:crystal}):null;
+        const reactorArt=style.id==='plasmabeast'&&reactor(w)?buildReactor(z,{...params,anchor:crystal,outwardNormals:reactorNormals(w)}):null;
         const quarryRock=quarryRocks.get(z),v=pin(z);
-        const quarryArt=quarryActive&&energyQuarryCamp(z)?buildEnergyQuarry(z,{...params,anchor:quarryRock,clip:(x,y)=>clipToBank(v,x,y,params.river)}):null;
+        const quarryArt=quarryActive&&energyQuarryCamp(z)?buildEnergyQuarry(z,{...params,anchor:quarryRock,naturalPalette:quarryPalette(w),clip:(x,y)=>clipToBank(v,x,y,params.river)}):null;
         const special=shrine||scarabArt||foundryArt||reactorArt||quarryArt;
         const g=special?{...special,center:pin(z),style}:buildLivingCampGeometry(z,params);
+        const mode=lab?.get('quarryKit'),kit=quarryArt&&['A','B','C'].includes(mode)?getQuarryKit(w):null;
+        let floorMat=shrine?.floor.uvs&&borrowed?.trim?.isReady()?shrineKitMaterial(borrowed.trim,shrineMode==='C'&&borrowed.emission?.isReady()?borrowed.emission:null):null,trimMat=floorMat,kitInfo=null;
+        if(kit){
+          floorMat=kitMaterial(kit.atlas);
+          if(mode==='A')g.floor=textureLegacyQuarryFloor(g.floor,z,params.entryAngle);
+          else{
+            g.floor=buildQuarryFloor(z,{...params,profile:'B',clip:(x,y)=>clipToBank(v,x,y,params.river)});
+            if(mode==='C')g.floor=coherentQuarryFloor(g.floor);
+            if(quarryRock){
+              let result;
+              if(mode==='C'&&kit.art.lamp&&kit.art.ore){
+                const bare=buildEnergyQuarry(z,{...params,anchor:null,naturalPalette:true,clip:(x,y)=>clipToBank(v,x,y,params.river)});
+                result=buildQuarryLandmark(g.details,bare.details,z,quarryRock,height,kit);
+              }else result=addQuarryAnchor(g.details,z,quarryRock,height,kit.art);
+              g.details=result.geometry;trimMat=floorMat;kitInfo={plan:result.plan,rockTriangles:result.rockTriangles,landmarkPlan:result.landmarkPlan||null,propTriangles:result.propTriangles||0,retainedTriangles:result.retainedTriangles||null};
+            }
+          }
+          kitInfo={...kitInfo,profile:mode,atlas:kit.atlas.name,anchor:quarryRock?{x:quarryRock.x,y:quarryRock.y,r:quarryRock.r}:null,site:{x:v.x,y:v.y},floorTriangles:g.floor.indices.length/3,trimTriangles:g.details.indices.length/3};
+        }
         const id=g.style.id+' '+sites.length;
         sites.push({...g.center,radius:quarryRock?distTo(g.center,quarryRock)+quarryRock.r:crystal?distTo(g.center,crystal)+crystal.r:machine?distTo(g.center,machine)+machine.r:scarabArt?255:shrine?165:g.style.radius,shrine:shrine?.anchor,ruin:anchor,machine,crystal,reactor:Boolean(reactorArt),quarry:Boolean(quarryArt),quarryRock,opacity:1,visible:true,detailed:true,triangles:(g.floor.indices.length+g.details.indices.length)/3,
-          floor:mesh('camp floor '+id,g.floor),details:mesh('camp trim '+id,g.details)});
+          kitInfo,floor:mesh('camp floor '+id,g.floor,floorMat),details:mesh('camp trim '+id,g.details,trimMat)});
       }
-      visible=sites.length;return sites.length;
+      visible=sites.length;if(typeof window!=='undefined'&&new URLSearchParams(location.search).get('quarryKit'))window.quarryKitInspect=()=>sites.filter(x=>x.kitInfo).map(x=>({...x.kitInfo,material:x.floor.material.name,trimMaterial:x.details.material.name,texture:x.floor.material.diffuseTexture?.name,pickable:x.floor.isPickable||x.details.isPickable,collision:x.floor.checkCollisions||x.details.checkCollisions}));return sites.length;
     },
     update(target,radius,view,dt=1/60){
       if(!target||!Number.isFinite(radius)||radius<=0)return;
@@ -292,6 +330,6 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
     },
     stats(){return {sites:sites.length,visible,sanctuaries:sites.filter(s=>s.shrine).length,batches:sites.length*2,materials:Number(Boolean(material)),scarabRuins:sites.filter(s=>s.ruin).length,plasmaReactors:sites.filter(s=>s.reactor).length,plasmaCrystals:sites.filter(s=>s.crystal).length,cyberwolfFoundries:sites.filter(s=>s.machine).length,energyQuarries:sites.filter(s=>s.quarry).length,energyQuarryRocks:sites.filter(s=>s.quarryRock).length,triangles:sites.reduce((t,s)=>t+s.triangles,0)};},
     clear,
-    dispose(){if(disposed)return;disposed=true;clear();material?.dispose();material=null;}
+    dispose(){if(disposed)return;disposed=true;clear();quarryMaterial?.dispose();quarryMaterial=null;shrineMaterial?.dispose();shrineMaterial=null;material?.dispose();material=null;}
   };
 }

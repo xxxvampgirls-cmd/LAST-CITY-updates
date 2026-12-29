@@ -47,9 +47,11 @@ export function horizonView(pose,width,height){
  return{uScale,vScale,uOffset:yaw/TAU-uScale*.5,vOffset:clamp(.5+pitch/Math.PI-vScale*.5,0,1-vScale)};
 }
 export function horizonTint(sky){
+ const explicit=sky?.horizonTint;if(Array.isArray(explicit)&&explicit.length===3&&explicit.every(c=>Number.isFinite(c)&&c>=0&&c<=1))return [...explicit];
  const night=clamp(sky?.audioNight||0,0,1),sun=sky?.sunColor||[1,.924,.792];
  const warmth=clamp((sun[0]-sun[2])*.65,0,.32);
- return [1-night*.54,1-night*.56-warmth*.18,1-night*.31-warmth*.30];
+ const base=[1-night*.54,1-night*.56-warmth*.18,1-night*.31-warmth*.30],moon=clamp(sky?.moonStrength||0,0,1);
+ return base.map((v,i)=>mix(v,[.39,.56,.86][i],moon));
 }
 export function horizonEnabled(map,pose){return map===0&&!!pose;}
 export function createThirdHorizon(B,scene){
@@ -69,3 +71,4 @@ export function createThirdHorizon(B,scene){
   info(){return{enabled,width,height,drawLayer:enabled?1:0,angle:texture.uOffset,vertical:texture.vOffset,tint:[layer.color.r,layer.color.g,layer.color.b]}}
  };
 }
+

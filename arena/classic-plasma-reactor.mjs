@@ -28,7 +28,7 @@ function face(g,pts,hex,light=1,flat=true){
  for(const x of pts){g.positions.push(...x);g.normals.push(...(flat?[0,1,0]:n.map(y=>y/len)));g.colors.push(...clr,1)}
  for(let j=1;j+1<pts.length;j++)g.indices.push(i,i+j+1,i+j);
 }
-export function buildReactor(actor,{height,entryAngle,anchor}){
+export function buildReactor(actor,{height,entryAngle,anchor,outwardNormals=false}){
  const p=home(actor),floor=buffer(),details=buffer();
  const c=Math.cos(entryAngle),s=Math.sin(entryAngle);
  const place=(u,v,h)=>{const x=p.x+c*u-s*v,z=p.y+s*u+c*v;return [x,height(x,z)+h,z]};
@@ -62,7 +62,13 @@ export function buildReactor(actor,{height,entryAngle,anchor}){
  if(anchor){
   const a=Math.atan2(p.y-anchor.y,p.x-anchor.x),c=Math.cos(a),s=Math.sin(a),Y=height(anchor.x,anchor.y),k=anchor.r/35;
   const at=(u,y,v)=>[anchor.x+(c*u-s*v)*k,Y+y*k,anchor.y+(s*u+c*v)*k];
-  const high=(ps,color,light=1,flat=false)=>face(details,ps.map(v=>at(...v)),color,light,flat);
+  const high=(ps,color,light=1,flat=false)=>{
+   const start=details.normals.length;face(details,ps.map(v=>at(...v)),color,light,flat);
+   // This anchored shelf/crystal kit has inward-facing vertex order. The
+   // shared two-sided material renders it, but lighting requires outward normals.
+   // Leave positions, indices, colors, UVs and all gameplay untouched.
+   if(outwardNormals&&!flat)for(let i=start;i<details.normals.length;i++)details.normals[i]*=-1;
+  };
   function shelf(r0,r1,y0,y1,color){
    for(let i=0;i<8;i++){
     const t=i*TAU/8,n=(i+1)*TAU/8;
