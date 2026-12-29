@@ -2,7 +2,7 @@
 if(process.env.CI){
  const {spawnSync}=require('node:child_process');
  const cases=[
-  ['--test','tests/classic-stall-trace.test.mjs','tests/classic-render-detail.test.mjs','tests/classic-reset-shader-reuse.test.mjs','tests/classic-third-world-distance.test.mjs','tests/classic-third-distant-landmarks.test.mjs','tests/classic-battleground.cjs','tests/classic-fortress.mjs','tests/classic-lord-sanctuary.mjs','tests/classic-scarab-ruins.mjs','tests/classic-cyberwolf-foundry.mjs','tests/classic-plasma-reactor.mjs','tests/classic-neo-tokyo.mjs','tests/classic-tutorial.cjs','tests/classic-living-camps.mjs','tests/classic-living-respawn.cjs','tests/classic-hunter-drone.cjs','tests/classic-sakura-asset.cjs'],
+  ['--test','tests/classic-stall-trace.test.mjs','tests/classic-render-detail.test.mjs','tests/classic-stable-fog.test.mjs','tests/classic-reset-shader-reuse.test.mjs','tests/classic-third-world-distance.test.mjs','tests/classic-third-distant-landmarks.test.mjs','tests/classic-battleground.cjs','tests/classic-fortress.mjs','tests/classic-lord-sanctuary.mjs','tests/classic-scarab-ruins.mjs','tests/classic-cyberwolf-foundry.mjs','tests/classic-plasma-reactor.mjs','tests/classic-neo-tokyo.mjs','tests/classic-tutorial.cjs','tests/classic-living-camps.mjs','tests/classic-living-respawn.cjs','tests/classic-hunter-drone.cjs','tests/classic-sakura-asset.cjs'],
   ['tests/classic-living-browser-regression.cjs'],
   ['--test','tests/classic-timed-lord.test.cjs'],
   ['tests/classic-lord-battlefield-browser.cjs'],
@@ -53,7 +53,7 @@ const server=require('http').createServer((req,res)=>{
   const p=await browser.newPage({viewport:touch?{width:844,height:390}:{width:1280,height:720},hasTouch:touch,isMobile:touch});
   p.on('pageerror',e=>{if(errors.length<4){errors.push(e.message);console.log(e.stack?.slice(0,400))}});
   p.on('console',m=>{const t=m.text();if(t.startsWith('[reset-audit]')||t.startsWith('[qa-readiness]'))console.log(t);else if(['warning','error'].includes(m.type()))console.log(t.slice(0,140))});
-  await p.goto(new URL(touch?'?ronin=1':'?ronin=1&farview=1&farflora=1&farfloraAudit=1&resetCampLifecycle=1',process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
+  await p.goto(new URL(touch?'?ronin=1':'?ronin=1&farview=1&farflora=1&farfloraAudit=1&resetCampLifecycle=1&stableFog=1',process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
   if(process.env.CI)await p.evaluate(()=>{document.getElementById('classicQuality').value='Low'});
   // Commands below belong to Ronin. Fresh profiles may default to Mayk.
   await p.evaluate(()=>{selected=ROSTER.findIndex(h=>h.name==='Ронин');begin('classic',1)});
@@ -121,7 +121,7 @@ const server=require('http').createServer((req,res)=>{
     try{paused=true;cameraZoom=cameraGoal=.78;
       for(const mode of [false,true,false,true,false]){
         setThirdPerson(mode);thirdPose=null;const phase={simEnd:performance.now(),renderDetail:{}};drawFrame(phase.renderDetail);phase.drawEnd=performance.now();
-        const stat=modernRenderer.info();rows.push({mode:stat.cameraMode,resolution:stat.resolution,drawMs:phase.drawEnd-phase.simEnd,renderStages:summarizeRenderDetail(phase)});
+        const stat=modernRenderer.info(),s=BABYLON.EngineStore.LastCreatedScene;rows.push({mode:stat.cameraMode,resolution:stat.resolution,drawMs:phase.drawEnd-phase.simEnd,renderStages:summarizeRenderDetail(phase),fogMode:s.fogMode,fogStart:s.fogStart,fogEnd:s.fogEnd});
       }
     }finally{setThirdPerson(false);paused=prior.paused;cameraZoom=prior.zoom;cameraGoal=prior.goal;thirdYaw=prior.yaw;thirdYawGoal=prior.yawGoal;thirdPose=null;}
     return rows;
@@ -129,6 +129,24 @@ const server=require('http').createServer((req,res)=>{
    console.log('[camera-detail]',JSON.stringify(cameraDetails));
    assert.deepEqual(cameraDetails.map(q=>q.mode),[1,0,1,0,1]); // Babylon ortho=1, perspective=0.
    for(const row of cameraDetails){const q=row.renderStages;assert.ok(q,'native render detail present');assert.ok(q.sceneRenderMs>=0);const sum=['drawBeforeEngineMs','engineSetupMs','resizeMs','cameraMs','distanceHorizonMs','worldPrepMs','actorPrepMs','sceneRenderMs','engineTailMs','drawAfterEngineMs'].reduce((n,k)=>n+q[k],0);assert.ok(Math.abs(sum-row.drawMs)<.001,'exclusive native stages');}
+   assert.equal(new Set(cameraDetails.map(q=>q.fogMode)).size,1,'fog shader mode stays constant across native camera switches');
+   assert.ok(cameraDetails.every(q=>q.fogMode===3),'native LINEAR fog remains prepared');
+   assert.ok(cameraDetails.filter(q=>q.mode===1).every(q=>q.fogStart>=100000),'overhead fog neutral beyond render extent');
+   assert.ok(cameraDetails.filter(q=>q.mode===0).every(q=>q.fogStart<100000&&q.fogEnd<100000),'perspective fog range retained');
+   // One actual full-scene visual parity probe. Temporarily bypass game draw loop,
+   // not gameplay state; render the same frozen overhead scene with original NONE
+   // and neutral LINEAR, then restore candidate (including authored fog bounds).
+   const fogParity=await p.evaluate(async()=>{
+    const prev={paused,rotateBlocked},s=BABYLON.EngineStore.LastCreatedScene,e=s.getEngine();
+    let old;const ready=()=>Promise.race([s.whenReadyAsync(),new Promise((_,fail)=>setTimeout(()=>fail(Error('fog parity readiness timeout')),20000))]);
+    const draw=async mode=>{s.fogMode=mode;s.render(true,true);await ready();s.render(true,true);return new Uint8Array(await e.readPixels(0,0,e.getRenderWidth(),e.getRenderHeight()));};
+    let a,b,c;try{paused=true;setThirdPerson(false);drawFrame(null);rotateBlocked=true;old={mode:s.fogMode,start:s.fogStart,end:s.fogEnd};
+      a=await draw(BABYLON.Scene.FOGMODE_LINEAR);b=await draw(BABYLON.Scene.FOGMODE_NONE);c=await draw(BABYLON.Scene.FOGMODE_LINEAR);
+      let changed=0,control=0,max=0;for(let i=0;i<a.length;i+=4){let delta=0,drift=0;for(let j=0;j<3;j++){delta=Math.max(delta,Math.abs(a[i+j]-b[i+j]));drift=Math.max(drift,Math.abs(a[i+j]-c[i+j]));}changed+=delta>8;control+=drift>8;max=Math.max(max,delta);}
+      return {pixels:a.length/4,changed,control,max,resolution:[e.getRenderWidth(),e.getRenderHeight()]};
+    }finally{if(old){s.fogMode=old.mode;s.fogStart=old.start;s.fogEnd=old.end;}rotateBlocked=prev.rotateBlocked;paused=prev.paused;}
+   });
+   console.log('[stable-fog-parity]',JSON.stringify(fogParity));assert.ok(fogParity.pixels>1000);assert.ok(fogParity.control<=fogParity.pixels*.001,'same-scene control stable');assert.ok(fogParity.changed<=fogParity.pixels*.001,'neutral overhead fog full game pixel parity');
    const actions=await p.evaluate(()=>{
     player.cd=0;const enemy=heroes.find(h=>h.team!==side);
     enemy.x=player.x+24;enemy.y=player.y;
