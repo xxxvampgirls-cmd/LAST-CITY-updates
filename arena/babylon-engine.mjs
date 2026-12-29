@@ -2,7 +2,7 @@ import {createStableFarFog,stableFogScope} from './stable-fog.mjs?v=0468-fog1';
 import {observeShaderCompile} from './classic-render-detail.mjs?v=0467detail1';
 import {makeRenderCategoryProbe,summarizeRenderCategories} from './render-category-probe.mjs';
 import {replaceFortLabelTexture} from './fort-label-texture-attribution.mjs';
-import {createShadowInstanceClip} from './classic-shadow-instance-clip.mjs?v=1811';
+import {createShadowInstanceClip} from './classic-shadow-instance-clip.mjs?v=lab04610';
 import {compactRimIndices} from './coin-rim-lod.mjs?v=1';
 import {pavilionShell,staticPavilionMaterial} from './tower-pavilion-shell.mjs?v=1';
 import {premiumTowerEaves,premiumPavilionMaterial} from './premium-pavilion.mjs?v=1';
@@ -53,7 +53,7 @@ import {deathVisual,makeCorpseContact} from './classic-hero-death.mjs?v=1';
 import {loadLibrary,loadFinal04MaykLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=habits1770';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
-import {createClassicWorld} from './classic-world.mjs?v=farflora0465';
+import {createClassicWorld} from './classic-world.mjs?v=lab04610';
 import {dayNightAt} from './classic-day-night.mjs?v=1';
 window.ClassicDayNight=Object.freeze({sample:dayNightAt});
 

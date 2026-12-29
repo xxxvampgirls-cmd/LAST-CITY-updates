@@ -1,3 +1,5 @@
+import {removeFallWaterWall} from './fall-wall-repair.mjs';
+import {createSeparatedThinGeometry,syncSeparatedThinGeometry} from './separate-thin-geometry.mjs';
 import {selectDistantInstances,compactDistantGeometry} from './third-world-distance.mjs';
 import {paintCleanSakuraCrests} from './classic-premium-terrain.mjs?v=1';
 import {refine044Architecture} from './architect-pr222-revise/refine-044-architecture.mjs';
@@ -1193,6 +1195,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       let westShrineCandidate=null;if(groupKey==='shrine:west-precinct'){const nativeTerrain=createNativeTerrainHeight(B,scene,{x:WEST_SHRINE.x,z:WEST_SHRINE.z,radius:130});const nativeValley={...valley,land:(x,z)=>nativeTerrain.height(x,z)??NaN};westShrineCandidate=turboTreeFade?createWesternShrine(nativeValley,items[0],info,data):createShrinePrecinct(nativeValley,items[0],info,data);if(turboTreeFade&&!westShrineCandidate.ok){natureStatus.westernPrecinct??={};natureStatus.westernPrecinct.shrineFailed={ok:false,reason:westShrineCandidate.reason};westShrineCandidate=createShrinePrecinct(nativeValley,items[0],info,data);}if(!westShrineCandidate.ok)throw Error('West shrine candidate rejected '+westShrineCandidate.reason);westShrineCandidate=refineArch222Candidate(westShrineCandidate,info.data,'shrine',items[0],nativeTerrain);data=Object.assign(new B.VertexData(),westShrineCandidate.data);natureStatus.westShrineReport={...westShrineCandidate.report,terrainMeshes:nativeTerrain.terrainMeshes};}
       const artMat=art?(['crag','basalt','limestone','peak'].includes(key)?natureMats[key==='limestone'?'limestone':'rock']:['sakura','maple'].includes(base)?natureMats.tree:natureMats.green):null;
       const chosenMat=(westShrineCandidate?.ok||['ruin-smart','ruin-architect'].includes(key))?(villageRuinMat??=surface('Smart Ruin existing neutral trim')):artMat||(key.includes('_flow')?spray:wind?leaf:['crag','peak','ruin','guardian','wall','fall'].includes(base)?stone:wood);
+      if(key==='fall'&&base==='fall'){const repair=removeFallWaterWall(data);if(repair.ok)data=Object.assign(new B.VertexData(),data,{indices:repair.indices});}
       const mesh=geometry('classic / '+groupKey,data,chosenMat);
       mesh.useVertexColors=!!data.colors;
       const matrices=new Float32Array(items.length*16);
@@ -1200,7 +1203,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       const batch={mesh,wind,matrices,items,shown:[],key,level:0,engine2LandmarkDirect:direct,engine2RockActive:Boolean(art&&['crag','basalt','limestone','peak'].includes(key)),engine2OrdinaryAiryActive:Boolean(art&&['sakura','maple'].includes(base)&&!direct),engine2Landmark:direct};
       if(['pine','sakura','maple','bamboo','house','shrine','castle','forge','gate','crag'].includes(base)||valley.battleground&&base==='ruin'){
         const ghost=new B.Mesh('canopy fade '+key,scene);
-        mesh.geometry.applyToMesh(ghost);
+        if(direct)mesh.geometry.applyToMesh(ghost);else{batch.ghostLink=createSeparatedThinGeometry(B,mesh,ghost);if(!batch.ghostLink){mesh.geometry.applyToMesh(ghost);ghost.makeGeometryUnique();}}
         ghost.isPickable=false;ghost.alwaysSelectAsActiveMesh=true;
         const translucent=art?surface('screened '+key):mesh.material.clone('screened '+key);
         if(art){translucent.diffuseTexture=mesh.material.diffuseTexture;translucent.diffuseColor=mesh.material.diffuseColor.clone();translucent.emissiveColor=mesh.material.emissiveColor.clone();translucent.specularColor=mesh.material.specularColor.clone();if(artMat===natureMats.tree||artMat===natureMats.green){translucent.useAlphaFromDiffuseTexture=true;translucent.alphaCutOff=.44;translucent.transparencyMode=B.Material.MATERIAL_ALPHATESTANDBLEND;}else translucent.transparencyMode=B.Material.MATERIAL_ALPHABLEND;}
@@ -1469,14 +1472,14 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     for(const b of batches){
       if(!visible&&(!wind||!b.wind))continue;
       if(visible){
-        b.shown.length=0;let ghosts=0;const near=b.far&&farPose?new Set():null;
+        b.shown.length=0;let ghosts=0;const ghostGeometryReady=!b.ghostLink||syncSeparatedThinGeometry(b.ghostLink,b.mesh,b.ghost);const near=b.far&&farPose?new Set():null;
         for(const a of b.items){
           const x=a.x-cx,y=a.y-cy,margin=Math.max(a.r*1.6,62)+58;
           if(Math.abs(x*v.ca+y*v.sa)>width*.5+margin)continue;
           if(Math.abs((x*v.sa-y*v.ca)*s)>height*.57+margin+a.height*c)continue;
           if(near)near.add(a);
           if(a===screened){b.faded.set(a.matrix,ghosts++*16);continue}
-          if(b.ghost&&a.height>32&&width<valley.S){
+          if(b.ghost&&ghostGeometryReady&&a.height>32&&width<valley.S){
             const dx=a.x-hx,dy=a.y-hy;
             const front=dy*v.ca-dx*v.sa;
             if(thirdEye&&isFadeTree(b.key)?(thirdTreeOccludes(a,{x:hx,y:hy},thirdEye,heroGround)&&thirdTreeCoverageStable(b.treeCoverage,b.level,a.matrix,{x:hx,y:hy},thirdEye,heroGround).hit):(front>0&&front*s<(a.height-14)*c+8&&Math.abs(dx*v.ca+dy*v.sa)<a.r*.88+10)){
@@ -1506,13 +1509,13 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         let l=b.level;
         while(l<3&&size<threshold[l]*.93)l++;
         while(l>0&&size>threshold[l-1]*1.07)l--;
-        if(l!==b.level){b.mesh.setIndices(b.lods[l],null,false);b.level=l}
+        if(l!==b.level){b.mesh.setIndices(b.lods[l],null,false);if(b.ghostLink)syncSeparatedThinGeometry(b.ghostLink,b.mesh,b.ghost);else if(b.ghost&&!b.engine2LandmarkDirect&&b.ghost.geometry!==b.mesh.geometry)b.ghost.setIndices(b.lods[l],null,false);b.level=l}
       }
       if(visible){b.mesh.setEnabled(count>0);if(!b.engine2LandmarkDirect)b.mesh.thinInstanceCount=count;
         if(b.light){const lights=b.extraLightPlans?(b.lightCount=appendVisibleLampMatrices(b.lightMatrices,b.shown,b.extraLightPlans,{cx,cy,width,height,ca:v.ca,sa:v.sa,s,c})):count;
-          b.light.thinInstanceCount=lights;b.light.setEnabled(lights>0&&(sky?.lamp||0)>.018);if(lights)b.light.thinInstanceBufferUpdated('matrix')}
+          b.light.thinInstanceCount=lights;b.light.setEnabled(lights>0&&(sky?.lamp||0)>.018);}
       }
-      if(!count)continue;
+      if(!count){if(visible&&b.light?.thinInstanceCount)b.light.thinInstanceBufferUpdated('matrix');continue;}
       for(let i=0;i<count;i++){
         const a=b.shown[i],k=i*16;
         if(visible)b.matrices.set(a.matrix,k);
@@ -1522,6 +1525,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         }
       }
       if(b.engine2LandmarkDirect)b.mesh.freezeWorldMatrix(B.Matrix.FromArray(b.matrices));else b.mesh.thinInstanceBufferUpdated('matrix');
+      if(visible&&b.light?.thinInstanceCount)b.light.thinInstanceBufferUpdated('matrix');
     }
     if(visible){lastFarPose=farPose?{eye:{...farPose.eye},forward:{...farPose.forward}}:null;lastX=cx;lastY=cy;lastHX=hx;lastHY=hy;lastWidth=width;lastHeight=height;lastCa=v.ca;lastSa=v.sa;lastPitch=v.sin;lastDroneX=fx;lastDroneY=fy;lastThirdEye=thirdEye?{...thirdEye}:null}
     lastWind=tick;
