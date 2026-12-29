@@ -1,0 +1,22 @@
+# ENGINE 2.0 / EXP026 — compatibility of Classic 181.1 static instance shadow clipping
+29 Dec 2026. Experimental selected art baseline after EXP024, not a new production candidate. Exact pending 181.1 branch remains unchanged, do not merge or publish. Reuse its existing 30-world-unit conservative light-clip algorithm, static mesh whitelist, shared original geometry/material and matrix-buffer-only shadow proxies. No new LOD or any actor/model changes. Lab integration explicit `engine2ShadowClip=1`; diagnostic toggle only `engine2ShadowClipLab=1`. WebGL Sakura perspective only, fail open unsupported and MOBA off. Geometry sharing remains intact; no texture or source index changes. Additional proxy matrix storage and per-frame compaction cost require device testing.
+
+## A/B: same actual scene, camera and game state
+Two natural stages 90.0167s and 330s, Ultra mobile viewport, ten native rigs, both camera modes. Same engine scene, frozen simulation. Three measured render frames per sample, actual draw calls and index counts cross-checked. Shadows alone changed when enabled: all other native draw rows, every tracked source matrix/geometry/index count, hero state/gold/score, camera eye and time identical. At 90s MOBA the toggle was inactive in both samples and two existing live monster FX meshes disappeared independently; 60 tris and 2 draws difference from FX, no shadow change. The original live test assertion incorrectly required all color draws equal even when both toggles inactive; it exited 1 after capturing all 8. Corrected independent verifier passes the existing captured data, permits only named already-present final04 FX fluctuations when clipping is off, retains strict non-shadow equality while active, counts exact shadow reductions. No repeated capture.
+
+| view | active triangles A → B | draws A → B | clip removed | shadow tris A → B | instrumented CPU median ms A → B |
+|---|---:|---:|---:|---:|---:|
+| 90 MOBA | 259048 → 258988 | 146 → 144 | 0 | 100202 → 100202 | 8.3 → 6.5 |
+| 90 third | 1132811 → 1034113 | 181 → 181 | 98698 | 474001 → 375303 | 8.2 → 10.2 |
+| 330 MOBA | 379318 → 379318 | 127 → 127 | 0 | 157100 → 157100 | 6.8 → 7.2 |
+| 330 third | 852436 → 830046 | 248 → 248 | 22390 | 316970 → 294580 | 9.9 → 9.8 |
+
+19 proxies in both A/B; 90 third selected 10 batches, 271 candidate instances→175; 330 third selected8, 215→167. 90 third 8.71% fewer total active triangles, 20.82% fewer shadow triangles; 330 third 2.63% /7.06%. Native calls unchanged in active pairs. CPU mixed including overhead, no GPU timer available. Do not infer smoothness or physical phone FPS from geometry or software CPU.
+
+Matched actual image changes >12 RGB: early third 0.7146%, late third 0.01962%; even MOBA toggles both off differ 0.1718% /0.0488% from live visual animation. Inspected true early/late third comparisons; no obvious missing shadow/art change; not pixel-identical proof. Coin and water animation, foliage and UI remain live. Do not claim artistic quality upgrade. Three comparison images named ART-SHADOW-COMPAT-1810-028-third-early.jpg, -third-late.jpg, -moba.jpg. No generated concepts.
+
+## Actual lifecycle (selected path, no diagnostic global)
+Re-entered a full match through real lobby UI, same renderer, all ten rigs, 19 new shadow proxies (old identities not reused). Each distinct proxy references the original mesh geometry and has matrix storage only; aggregate allocated typed matrix buffer capacity measured 55,680 bytes before and after replay. This is not total process or GPU memory. Existing selected coin 984 and area ring 512 triangle index counts retained. The actual match then switches to perspective and back to MOBA before simulation; see exact full report for final result.
+
+Selected real replay passed: perspective flag activated and MOBA return disabled it, then complete natural 5×5 settled at 906.15s (15:06), score36:37, bases0:1249, ten rigs, three passable bridges, finite hero gold, coin/ring geometry preserved and zero page/shader errors. Proxy identities replaced correctly between worlds. No new changes to simulation. 
+Decision: compatible optional laboratory mode for future device A/B. Do not default-enable in the art experiment or merge into the pending production candidate based only on these software results: early CPU median increased and no hardware GPU/FPS measurement exists. Primary game remains 181.0; exact 181.1 still awaiting owner approval.

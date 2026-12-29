@@ -1,0 +1,130 @@
+[
+  {
+    "label": "90-moba",
+    "time": 90.01666666666284,
+    "camera": 1,
+    "clip": {
+      "active": false,
+      "proxies": 19,
+      "selected": 0,
+      "source": 0,
+      "kept": 0,
+      "removedTriangles": 0
+    },
+    "calls": [
+      146,
+      144
+    ],
+    "triangles": [
+      259048,
+      258988
+    ],
+    "cpuMedianMs": [
+      8.300000000046566,
+      6.5
+    ],
+    "gpuTimers": [
+      false,
+      false
+    ],
+    "equalPixelsPct": 98.7317620989775,
+    "differenceGT12Pct": 0.171775140605047,
+    "meanMaxRGBDelta": 0.07678258218187636
+  },
+  {
+    "label": "90-third",
+    "time": 90.01666666666284,
+    "camera": 0,
+    "clip": {
+      "active": true,
+      "proxies": 19,
+      "selected": 10,
+      "source": 271,
+      "kept": 175,
+      "removedTriangles": 98698
+    },
+    "calls": [
+      181,
+      181
+    ],
+    "triangles": [
+      1132811,
+      1034113
+    ],
+    "cpuMedianMs": [
+      8.200000000186265,
+      10.200000000186265
+    ],
+    "gpuTimers": [
+      false,
+      false
+    ],
+    "equalPixelsPct": 95.73701799563467,
+    "differenceGT12Pct": 0.7145725093359336,
+    "meanMaxRGBDelta": 0.3906556134848014
+  },
+  {
+    "label": "330-moba",
+    "time": 330.00000000002854,
+    "camera": 1,
+    "clip": {
+      "active": false,
+      "proxies": 19,
+      "selected": 0,
+      "source": 0,
+      "kept": 0,
+      "removedTriangles": 0
+    },
+    "calls": [
+      127,
+      127
+    ],
+    "triangles": [
+      379318,
+      379318
+    ],
+    "cpuMedianMs": [
+      6.800000000046566,
+      7.199999999953434
+    ],
+    "gpuTimers": [
+      false,
+      false
+    ],
+    "equalPixelsPct": 99.52195793471337,
+    "differenceGT12Pct": 0.04875515853728487,
+    "meanMaxRGBDelta": 0.02405002913233931
+  },
+  {
+    "label": "330-third",
+    "time": 330.00000000002854,
+    "camera": 0,
+    "clip": {
+      "active": true,
+      "proxies": 19,
+      "selected": 8,
+      "source": 215,
+      "kept": 167,
+      "removedTriangles": 22390
+    },
+    "calls": [
+      248,
+      248
+    ],
+    "triangles": [
+      852436,
+      830046
+    ],
+    "cpuMedianMs": [
+      9.900000000139698,
+      9.800000000046566
+    ],
+    "gpuTimers": [
+      false,
+      false
+    ],
+    "equalPixelsPct": 99.50610873456968,
+    "differenceGT12Pct": 0.01962281922553261,
+    "meanMaxRGBDelta": 0.014256732891165807
+  }
+]

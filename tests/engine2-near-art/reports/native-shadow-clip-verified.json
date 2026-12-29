@@ -1,0 +1,58 @@
+[
+  {
+    "label": "90-moba-A",
+    "clip": {
+      "active": false,
+      "proxies": 19,
+      "selected": 0,
+      "source": 0,
+      "kept": 0,
+      "removedTriangles": 0
+    },
+    "nonshadowExact": false,
+    "shadowBefore": 100202,
+    "shadowAfter": 100202
+  },
+  {
+    "label": "90-third-A",
+    "clip": {
+      "active": true,
+      "proxies": 19,
+      "selected": 10,
+      "source": 271,
+      "kept": 175,
+      "removedTriangles": 98698
+    },
+    "nonshadowExact": true,
+    "shadowBefore": 474001,
+    "shadowAfter": 375303
+  },
+  {
+    "label": "330-moba-A",
+    "clip": {
+      "active": false,
+      "proxies": 19,
+      "selected": 0,
+      "source": 0,
+      "kept": 0,
+      "removedTriangles": 0
+    },
+    "nonshadowExact": true,
+    "shadowBefore": 157100,
+    "shadowAfter": 157100
+  },
+  {
+    "label": "330-third-A",
+    "clip": {
+      "active": true,
+      "proxies": 19,
+      "selected": 8,
+      "source": 215,
+      "kept": 167,
+      "removedTriangles": 22390
+    },
+    "nonshadowExact": true,
+    "shadowBefore": 316970,
+    "shadowAfter": 294580
+  }
+]
