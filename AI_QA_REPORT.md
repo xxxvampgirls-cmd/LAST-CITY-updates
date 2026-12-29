@@ -105,3 +105,52 @@ Art decision: F visibly removes massive enclosing dark wall of E and replaces D 
 
 
 [Isolated source and native QA archive (no standalone derived GLB)](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/d58820e2777867eb2b840ce2424755d920e3177b).
+
+
+# QA BOT — Architecture Terrain Audit
+
+Status: NATIVE_ARCHITECTURE_TERRAIN_AUDIT_PARTIAL_COVERAGE
+Coverage source 104 / native 86 / sampled 18. Authoritative world unchanged evidence: True.
+
+| Kind | Source | Native | Sampled | Support | Visible floor |
+|---|---:|---:|---:|---:|---:|
+| castle | 2 | 2 | 0 | 0 | 0 |
+| citadel | 2 | 0 | 0 | 0 | 0 |
+| forge | 2 | 2 | 0 | 0 | 0 |
+| gate | 8 | 8 | 4 | 4 | 0 |
+| house | 4 | 4 | 0 | 0 | 0 |
+| inn | 6 | 6 | 0 | 0 | 0 |
+| merchant | 8 | 8 | 0 | 0 | 0 |
+| ruin | 6 | 6 | 6 | 6 | 2 |
+| shrine | 12 | 12 | 6 | 6 | 0 |
+| tower | 18 | 2 | 2 | 2 | 0 |
+| villa | 4 | 4 | 0 | 0 | 0 |
+| wall | 32 | 32 | 0 | 0 | 0 |
+
+## Prioritized issues (sampled native geometry, world units)
+| Priority | ID / kind | X,Z | Max support gap | Max floor penetration | Contact/floor probes |
+|---|---|---|---:|---:|---:|
+| P0 | static:ruin:1322.2254839696195:914.641624241664 / ruin | 1322.225, 914.642 | 25.40 | -9.99 | 101/16 |
+| P0 | static:ruin:1677.7745160303805:2085.358375758336 / ruin | 1677.775, 2085.358 | 25.40 | unknown | 138/0 |
+| P0 | static:ruin:578.7273629878212:747.1588283458128 / ruin | 578.727, 747.159 | 20.99 | unknown | 120/0 |
+| P0 | static:ruin:2421.272637012179:2252.8411716541873 / ruin | 2421.273, 2252.841 | 20.99 | unknown | 120/0 |
+| P0 | static:ruin:1770:2184 / ruin | 1770.000, 2184.000 | 18.21 | unknown | 98/0 |
+| P0 | static:shrine:1090:743 / shrine | 1090.000, 743.000 | 14.45 | unknown | 143/0 |
+| P0 | static:shrine:1910:2257 / shrine | 1910.000, 2257.000 | 14.45 | unknown | 143/0 |
+| P0 | static:ruin:1230:816 / ruin | 1230.000, 816.000 | 13.86 | -3.85 | 109/16 |
+| P0 | static:shrine:2275.8743814505037:2448.555354034321 / shrine | 2275.874, 2448.555 | 12.65 | unknown | 117/0 |
+| P0 | static:shrine:724.1256185494964:551.4446459656789 / shrine | 724.126, 551.445 | 12.65 | unknown | 117/0 |
+| P0 | static:shrine:1910:1370 / shrine | 1910.000, 1370.000 | 11.63 | unknown | 117/0 |
+| P0 | static:shrine:1090:1630 / shrine | 1090.000, 1630.000 | 11.63 | unknown | 117/0 |
+| P1 | static:gate:2951:216 / gate | 2951.000, 216.000 | 2.73 | unknown | 20/0 |
+| P1 | static:gate:49:2784 / gate | 49.000, 2784.000 | 2.73 | unknown | 20/0 |
+| P1 | static:gate:216:2951 / gate | 216.000, 2951.000 | 2.68 | unknown | 20/0 |
+| P1 | static:gate:2784:49 / gate | 2784.000, 49.000 | 2.68 | unknown | 20/0 |
+
+## Coverage limits
+Source-only (not loaded/sampled): 18. Unknown support evidence: 0. Explicit exterior/decorative exclusions: 68. See JSON for exact IDs, coordinates, worst native sample and limitations.
+Support gap and low flat visible-facade/floor candidate penetration are distinct. Heuristic floor classification is not proof of a habitable surface. A buried foundation is not by itself a buried habitable floor. Sample counts are not physical area. Absence of confirmed floor or edge samples cannot establish absence of defects. Severity is QA triage, not visual art approval. No simulation changes, device FPS, CI, release, or full all-map claims.
+
+
+## 037 — experimental terrain integration, 29 Dec 07:59 IL
+Actual static baseline audit: 104 source definitions, 86 native detected; 68 exterior deliberately excluded, 18 interior sampled (6 ruins,6 shrines,4 gates,2 towers), 16 towers+2 citadels still source only. P0 12 ruins/shrines, P1 four gates, two sampled towers no gap. World exact. Worst ruin pair gap25.404, target (1322.22548,914.64162). G localized native candidate: 1567 tris under original1572, 1489 inherited F nonstone +78 terrain-shaped support tris, actual whole footprint datum down7.017575, floor clearance0.35, max retaining height15.214, sampled target gap25.404→−0.7, 4 verified low contact points, 9 low-floor samples no intrusion threshold; 360 footprint probes. Exact game world/bank/profile/2235 item records, static transforms unchanged except visual target Y; no nav/collision changes. 23 atlas contacts, radius40.73, zero new ground textures/passes. Four actual tree reference source matrices exact: 64 patches/115 litter marks existing atlas; roots corrected 748 Sakura (25 rejected beyond6 cap, max residual6.9048),124 pine gap4.914→.284,50 bamboo4.641→.277,257 maple4.976→0; same source UV/indices/XZ, three extra unique tree render batches, actual performance comparison not valid due different strategic caches. Nine matching real camera scenes recorded, candidate PASS C static, not handset/full game/CI or art score. Visual G grounding better, not 8/10; tree differences subtle, focal shots poorly framed, no rollout. Priority art review files saved in Library: ART-TERRAIN-1810-037-village-day-overhead.jpg, ART-TERRAIN-1810-037-village-day-third.jpg, ART-TERRAIN-1810-037-village-night-third.jpg, ART-TERRAIN-1810-037-tree-sakura.jpg, ART-TERRAIN-1810-037-tree-maple.jpg, ART-TERRAIN-1810-037-tree-pine.jpg, ART-TERRAIN-1810-037-tree-bamboo.jpg. Tree next actual close views that reveal exact trunks/root base, compare same camera with existing D baseline if feasible; strengthen real root/ground coherent plants in separate task, no repeated tiny paint. Dedicated strategic template audit in progress to cover remaining 18; no all map clearance or publication claim. Source [isolated archive](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/6d7511e27f26803f6eac43e75b541d866eb795e1).
