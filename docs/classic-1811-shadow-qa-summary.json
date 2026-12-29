@@ -1,0 +1,170 @@
+{
+  "boot": {
+    "release": "181.1",
+    "quality": "Ultra",
+    "api": "babylon",
+    "rigs": 10
+  },
+  "full": {
+    "time": 935.633333332811,
+    "over": true,
+    "settled": true,
+    "score": [
+      33,
+      45
+    ],
+    "bases": [
+      458.400000000001,
+      0
+    ],
+    "rigs": 10,
+    "passable": 3
+  },
+  "errors": [],
+  "snapshots": [
+    {
+      "target": 150,
+      "view": "third yaw 0",
+      "cameraMode": 0,
+      "clip": {
+        "active": true,
+        "proxies": 19,
+        "selected": 7,
+        "source": 327,
+        "kept": 197,
+        "removedTriangles": 190116
+      },
+      "activeTriangles": 1270106,
+      "shadowTriangles": 382467,
+      "mainTriangles": 887651,
+      "proxyMainTriangles": 0,
+      "draws": 203
+    },
+    {
+      "target": 390,
+      "view": "third yaw 0",
+      "cameraMode": 0,
+      "clip": {
+        "active": true,
+        "proxies": 19,
+        "selected": 7,
+        "source": 257,
+        "kept": 212,
+        "removedTriangles": 37304
+      },
+      "activeTriangles": 1008502,
+      "shadowTriangles": 397146,
+      "mainTriangles": 611368,
+      "proxyMainTriangles": 0,
+      "draws": 219
+    },
+    {
+      "target": 390,
+      "view": "third yaw 1",
+      "cameraMode": 0,
+      "clip": {
+        "active": true,
+        "proxies": 19,
+        "selected": 7,
+        "source": 257,
+        "kept": 212,
+        "removedTriangles": 37304
+      },
+      "activeTriangles": 842890,
+      "shadowTriangles": 332278,
+      "mainTriangles": 510624,
+      "proxyMainTriangles": 0,
+      "draws": 180
+    },
+    {
+      "target": 390,
+      "view": "third yaw 2",
+      "cameraMode": 0,
+      "clip": {
+        "active": true,
+        "proxies": 19,
+        "selected": 7,
+        "source": 257,
+        "kept": 212,
+        "removedTriangles": 37304
+      },
+      "activeTriangles": 923117,
+      "shadowTriangles": 385087,
+      "mainTriangles": 538042,
+      "proxyMainTriangles": 0,
+      "draws": 98
+    },
+    {
+      "target": 390,
+      "view": "third yaw 3",
+      "cameraMode": 0,
+      "clip": {
+        "active": true,
+        "proxies": 19,
+        "selected": 7,
+        "source": 257,
+        "kept": 212,
+        "removedTriangles": 37304
+      },
+      "activeTriangles": 1114567,
+      "shadowTriangles": 419955,
+      "mainTriangles": 694624,
+      "proxyMainTriangles": 0,
+      "draws": 211
+    },
+    {
+      "target": 390,
+      "view": "MOBA",
+      "cameraMode": 1,
+      "clip": {
+        "active": false,
+        "proxies": 19,
+        "selected": 0,
+        "source": 0,
+        "kept": 0,
+        "removedTriangles": 0
+      },
+      "activeTriangles": 550366,
+      "shadowTriangles": 243173,
+      "mainTriangles": 307203,
+      "proxyMainTriangles": 0,
+      "draws": 148
+    },
+    {
+      "target": 459,
+      "view": "third yaw 0",
+      "cameraMode": 0,
+      "clip": {
+        "active": true,
+        "proxies": 19,
+        "selected": 8,
+        "source": 283,
+        "kept": 226,
+        "removedTriangles": 88270
+      },
+      "activeTriangles": 975136,
+      "shadowTriangles": 311616,
+      "mainTriangles": 663532,
+      "proxyMainTriangles": 0,
+      "draws": 193
+    },
+    {
+      "target": 459,
+      "view": "MOBA",
+      "cameraMode": 1,
+      "clip": {
+        "active": false,
+        "proxies": 19,
+        "selected": 0,
+        "source": 0,
+        "kept": 0,
+        "removedTriangles": 0
+      },
+      "activeTriangles": 481262,
+      "shadowTriangles": 183976,
+      "mainTriangles": 297296,
+      "proxyMainTriangles": 0,
+      "draws": 76
+    }
+  ]
+}
