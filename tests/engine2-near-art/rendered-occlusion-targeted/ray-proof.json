@@ -1,0 +1,835 @@
+{
+  "source": "pine",
+  "vertices": 3763,
+  "matrix": [
+    -10.536386701336845,
+    0,
+    -1.2903352248370906e-15,
+    0,
+    0,
+    14.118758179791373,
+    0,
+    0,
+    1.2903352248370906e-15,
+    0,
+    -10.536386701336845,
+    0,
+    2476.7662868075117,
+    17.65617523942214,
+    671.155762602232,
+    1
+  ],
+  "rows": [
+    {
+      "label": "positive",
+      "levels": [
+        {
+          "lod": 0,
+          "triangles": 990,
+          "hits": [
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            }
+          ]
+        },
+        {
+          "lod": 1,
+          "triangles": 724,
+          "hits": [
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "triangles": 448,
+          "hits": [
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "triangles": 302,
+          "hits": [
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            }
+          ]
+        }
+      ],
+      "allLodsIntersect": false
+    },
+    {
+      "label": "negative",
+      "levels": [
+        {
+          "lod": 0,
+          "triangles": 990,
+          "hits": [
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            }
+          ]
+        },
+        {
+          "lod": 1,
+          "triangles": 724,
+          "hits": [
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "triangles": 448,
+          "hits": [
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "triangles": 302,
+          "hits": [
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            }
+          ]
+        }
+      ],
+      "allLodsIntersect": false
+    },
+    {
+      "label": "positive-return",
+      "levels": [
+        {
+          "lod": 0,
+          "triangles": 990,
+          "hits": [
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            }
+          ]
+        },
+        {
+          "lod": 1,
+          "triangles": 724,
+          "hits": [
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "triangles": 448,
+          "hits": [
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "triangles": 302,
+          "hits": [
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 20,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 0,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 8,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": -12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            },
+            {
+              "endpointHeight": 35,
+              "lateralOffset": 12,
+              "trianglesHit": 0,
+              "firstFraction": null
+            }
+          ]
+        }
+      ],
+      "allLodsIntersect": false
+    }
+  ],
+  "limitation": "Exact indexed triangles from existing source pack and observed transform; tested every LOD, not sampled active buffer. Root-reference/other modified geometry and texture alpha holes not inferred. Raw indexed triangle intersection is not alpha-coverage or screenshot evidence."
+}

@@ -1,0 +1,93 @@
+{
+  "status": "PASS_GHOST_STATE_TRANSITION_ONLY_FAIL_OCCLUSION_GEOMETRY",
+  "capturedProgramExit": 1,
+  "exitReason": "original harness compared transformed instance matrix translation with authored center; independent offline comparison corrects only test assertion, not game",
+  "observedSourceVariant": "original capsule-only probe; output has no hits/activeTriangles fields; source reconstructed from original patch, route hash not captured",
+  "futureProbe": "classic-world-occlusion-targeted-probe.mjs (revised live triangle-aware helper, not served in observed run); test-native-occlusion-exact-future.cjs (not run)",
+  "treeAuthored": [
+    2476.0933182341873,
+    672.2633859153125
+  ],
+  "treeMatrixTranslation": [
+    2476.7662868075117,
+    671.155762602232
+  ],
+  "rows": [
+    {
+      "label": "positive",
+      "player": {
+        "x": 2447.465362482001,
+        "y": 602.1892034967419
+      },
+      "eye": {
+        "x": 2465.2524946554427,
+        "y": 773.2670159945774,
+        "z": 81.73097801760696
+      },
+      "counts": [
+        170,
+        956695,
+        123
+      ],
+      "rigs": 10,
+      "targetGhostMatches": 1,
+      "opaqueBatchCount": 49,
+      "ghostBatchCount": 1,
+      "alpha": 0.24,
+      "ghostEnabled": true,
+      "allLodsIntersect": false
+    },
+    {
+      "label": "negative",
+      "player": {
+        "x": 2447.465362482001,
+        "y": 602.1892034967419
+      },
+      "eye": {
+        "x": 2361.465362482001,
+        "y": 453.23283404581855,
+        "z": 80.73110411262178
+      },
+      "counts": [
+        159,
+        680835,
+        125
+      ],
+      "rigs": 10,
+      "targetGhostMatches": 0,
+      "opaqueBatchCount": 50,
+      "ghostBatchCount": 0,
+      "alpha": 0.24,
+      "ghostEnabled": false,
+      "allLodsIntersect": false
+    },
+    {
+      "label": "positive-return",
+      "player": {
+        "x": 2447.465362482001,
+        "y": 602.1892034967419
+      },
+      "eye": {
+        "x": 2465.2524946554427,
+        "y": 773.2670159945774,
+        "z": 81.73097801760696
+      },
+      "counts": [
+        170,
+        956695,
+        125
+      ],
+      "rigs": 10,
+      "targetGhostMatches": 1,
+      "opaqueBatchCount": 49,
+      "ghostBatchCount": 1,
+      "alpha": 0.24,
+      "ghostEnabled": true,
+      "allLodsIntersect": false
+    }
+  ],
+  "stateTransitionVerified": true,
+  "actualGeometryIntersectionVerified": false,
+  "errors": [],
+  "nativeSoftwareOnly": true
+}

@@ -1,0 +1,12 @@
+--- classic-world-natural-final-candidate.mjs
++++ classic-world-occlusion-targeted-served-reconstructed.mjs
+@@ -1331,6 +1331,9 @@
+     if(p.get('worldArtAudit')==='1'&&natureActive){
+       window.captureNaturalWorldFinal=region=>focalNativeProbe(B,scene,batches,region);
+       window.thirdTreeFadeInspect=()=>({eye:lastThirdEye,player:{x:lastHX,y:lastHY},batches:batches.filter(b=>b.ghost&&isFadeTree(b.key)).map(b=>({key:b.key,opaque:b.shown.length,ghostEnabled:b.ghost.isEnabled(),ghostCount:b.ghost.isEnabled()?(b.engine2LandmarkDirect?1:b.ghost.thinInstanceCount):0,alpha:b.ghost.material.alpha,instances:b.ghost.isEnabled()?Array.from(b.faded.subarray(0,(b.engine2LandmarkDirect?1:b.ghost.thinInstanceCount)*16)).filter((_,i)=>i%16===12||i%16===14):[]}))});
++      // One-shot test-only introspection of actual existing vegetation.
++      window.__lcOcclusionSites=()=>batches.filter(b=>b.ghost&&isFadeTree(b.key)).flatMap(b=>b.items.map(a=>({key:b.key,x:a.x,y:a.y,height:a.height,renderHeight:a.renderHeight,renderRadius:a.renderRadius,r:a.r,renderGround:a.renderGround,matrix:Array.from(a.matrix||[])})));
++      window.__lcOcclusionPredict=(hero,eye)=>batches.filter(b=>b.ghost&&isFadeTree(b.key)).flatMap(b=>b.items.filter(a=>a.height>32&&thirdTreeOccludes(a,hero,eye,valley.land(hero.x,hero.y))).map(a=>({key:b.key,x:a.x,y:a.y,height:a.height,renderGround:a.renderGround,renderRadius:a.renderRadius,renderHeight:a.renderHeight})));
+       window.worldArtAuditSnapshot=async(label='scene')=>{
+         const edge=await import('./nature-edge-band.mjs?v=1'),N=97,S=w.size,values=[];
+         for(let y=0;y<N;y++)for(let x=0;x<N;x++)values.push(valley.bank(x*S/(N-1),y*S/(N-1)));

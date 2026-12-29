@@ -1,0 +1,22 @@
+--- classic-world-natural-final-candidate.mjs
++++ classic-world-occlusion-targeted-probe.mjs
+@@ -1331,6 +1331,19 @@
+     if(p.get('worldArtAudit')==='1'&&natureActive){
+       window.captureNaturalWorldFinal=region=>focalNativeProbe(B,scene,batches,region);
+       window.thirdTreeFadeInspect=()=>({eye:lastThirdEye,player:{x:lastHX,y:lastHY},batches:batches.filter(b=>b.ghost&&isFadeTree(b.key)).map(b=>({key:b.key,opaque:b.shown.length,ghostEnabled:b.ghost.isEnabled(),ghostCount:b.ghost.isEnabled()?(b.engine2LandmarkDirect?1:b.ghost.thinInstanceCount):0,alpha:b.ghost.material.alpha,instances:b.ghost.isEnabled()?Array.from(b.faded.subarray(0,(b.engine2LandmarkDirect?1:b.ghost.thinInstanceCount)*16)).filter((_,i)=>i%16===12||i%16===14):[]}))});
++      // One-shot test-only introspection of actual existing vegetation.
++      window.__lcOcclusionSites=()=>batches.filter(b=>b.ghost&&isFadeTree(b.key)).flatMap(b=>b.items.map(a=>({key:b.key,x:a.x,y:a.y,height:a.height,renderHeight:a.renderHeight,renderRadius:a.renderRadius,r:a.r,renderGround:a.renderGround,matrix:Array.from(a.matrix||[])})));
++      window.__lcOcclusionPredict=(hero,eye)=>{
++        const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],o=[eye.x,eye.y,eye.z],ground=valley.land(hero.x,hero.y);
++        return batches.filter(b=>b.ghost&&isFadeTree(b.key)).flatMap(b=>b.items.filter(a=>a.height>32&&thirdTreeOccludes(a,hero,eye,ground)).flatMap(a=>{
++          const p=b.mesh.getVerticesData(B.VertexBuffer.PositionKind),ix=b.mesh.getIndices(),M=a.matrix,pts=[];
++          for(let i=0;i<p.length;i+=3){const x=p[i],y=p[i+1],z=p[i+2];pts.push([M[0]*x+M[4]*y+M[8]*z+M[12],M[2]*x+M[6]*y+M[10]*z+M[14],M[1]*x+M[5]*y+M[9]*z+M[13]])}
++          const hits=[20,35].map(h=>{const d=sub([hero.x,hero.y,ground+h],o),where=[];for(let i=0;i<ix.length;i+=3){const q=pts[ix[i]],e1=sub(pts[ix[i+1]],q),e2=sub(pts[ix[i+2]],q),k=cross(d,e2),det=dot(e1,k);if(Math.abs(det)<1e-9)continue;const inv=1/det,ss=sub(o,q),u=inv*dot(ss,k);if(u<0||u>1)continue;const j=cross(ss,e1),v=inv*dot(d,j);if(v<0||u+v>1)continue;const t=inv*dot(e2,j);if(t>0&&t<1)where.push(t)}
++            return {endpointHeight:h,trianglesHit:where.length,firstFraction:where.length?Math.min(...where):null};});
++          if(!hits.some(h=>h.trianglesHit))return [];
++          return [{key:b.key,x:a.x,y:a.y,height:a.height,renderGround:a.renderGround,renderRadius:a.renderRadius,renderHeight:a.renderHeight,mesh:b.mesh.name,activeTriangles:ix.length/3,hits}];
++        }));
++      };
+       window.worldArtAuditSnapshot=async(label='scene')=>{
+         const edge=await import('./nature-edge-band.mjs?v=1'),N=97,S=w.size,values=[];
+         for(let y=0;y<N;y++)for(let x=0;x<N;x++)values.push(valley.bank(x*S/(N-1),y*S/(N-1)));
