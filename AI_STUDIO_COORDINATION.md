@@ -62,3 +62,7 @@ WORLD and Dot implemented G as a full reference-grove arrangement alternative, Q
 
 
 [Archive of rejected G implementation and actual technical evidence](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/3249f32eb8f6d95d5dfae6edcb7f8af558427ff1).
+
+
+## ARCHITECT-RUIN-02 — owner approved D intermediate · 29 Dec 07:28 IL
+Preserve D034 as intermediate, not final or production. Owner assigned one coherent premium pass: break rectangular plinth naturally without changing game bounds, expressive Japanese roof tile, credible roof and beam damage, aged wood and broken plaster UV/materials, architectural detail and rubble, existing atlas and geometry budget. ARCHITECT owns revised single source model; WORLD owns localized natural terrain contact at the same exact second ruin anchor; Dot integrates and captures matched actual native views; QA independently checks D→candidate exact game bounds, existing budget, atlas, palette scope and unaffected objects. White-background comparisons plus real-game day/night overhead/third-person. Target 8/10 subject to honest independent art review. No propagation, release, or duplicate lab. In progress.
