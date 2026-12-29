@@ -1,3 +1,4 @@
+import {paintCleanSakuraCrests} from './classic-premium-terrain.mjs?v=1';
 import {refine044Architecture} from './architect-pr222-revise/refine-044-architecture.mjs';
 import {planArchitectureGroundSite044} from './architecture-ground-composition-044.mjs';
 import {auditArchitectureMesh,validateModularArchitecture,inspectBabylonModularArchitecture} from './codex-222-import-qa.mjs';
@@ -677,6 +678,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
             }
           }
         }
+        if(v.battleground)paintCleanSakuraCrests(canvas,w);
         if(disposed)throw Error('disposed while preparing nature');
         const nativeHorizon=await import('./nature-horizon.mjs?v=nature2-1');
         const horizon=await nativeHorizon.prepareNatureHorizon(scene,new URL('./sakura-horizon-painted.jpg?v=nature2-1',import.meta.url).href);

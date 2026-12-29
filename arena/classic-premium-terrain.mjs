@@ -155,21 +155,24 @@ function entranceJunction(w,b){
  const candidates=w.paths.flatMap(p=>[p[1],p.at(-2)]).filter(p=>p&&length(b,p)>1);
  return candidates.reduce((x,y)=>length(b,x)<=length(b,y)?x:y);
 }
-function ringTile(g,c,r0,r1,n,team,phase=0){
+const cleanCrestStone=['#b8b7b2','#afaea9','#c0bfb9','#b5b4ae','#c6c5bf','#b0afaa','#bcbbb6'];
+function ringTile(g,c,r0,r1,n,team,phase=0,clean=false){
  const t=team?1:-1;
  for(let i=0;i<n;i++){
   const a=phase+i*TAU/n+.012,b=phase+(i+1)*TAU/n-.012;
   g.beginPath();g.arc(c.x,c.y,r1,a,b);g.arc(c.x,c.y,r0,b,a,true);g.closePath();
-  g.fillStyle=stoneColor(t,(i*3+Math.floor(r0))%7);g.fill();
+  const slot=(i*3+Math.floor(r0))%7;
+  g.fillStyle=clean?cleanCrestStone[slot]:stoneColor(t,slot);g.fill();
  }
 }
 function circleStroke(g,c,r,col,width){g.strokeStyle=col;g.lineWidth=width;g.beginPath();g.arc(c.x,c.y,r,0,TAU);g.stroke()}
-function crest(g,c,team,phase){
+function crest(g,c,team,phase,clean=false){
  const ink=team?'#80605a':'#527d78',gold=team?'#c3a27b':'#c3b08b';
- ringTile(g,c,101,120,30,team,phase);
- ringTile(g,c,78,98,24,team,phase+.04);
+ ringTile(g,c,101,120,30,team,phase,clean);
+ ringTile(g,c,78,98,24,team,phase+.04,clean);
  circleStroke(g,c,99,ink,3.8);circleStroke(g,c,121,gold,3.2);circleStroke(g,c,76,'#827e6d',1.8);
- blob(g,c.x,c.y,73,73,team?'#aaa091':'#b9bba7');
+ blob(g,c.x,c.y,73,73,clean?'#bab9b4':team?'#aaa091':'#b9bba7');
+ if(clean){const grain=rand(0x73b6);g.save();g.beginPath();g.arc(c.x,c.y,72,0,TAU);g.clip();for(let k=0;k<600;k++){const a=grain()*TAU,r=72*Math.sqrt(grain()),x=c.x+Math.cos(a)*r,y=c.y+Math.sin(a)*r,rr=.35+grain()*.75;blob(g,x,y,rr*1.5,rr,k%2?'#72716b1f':'#f3f1e720',a);}g.restore();}
  g.save();g.translate(c.x,c.y);g.rotate(phase);
  // Incised, stylised sakura crest; subdued inlay, never a target marker.
  for(let i=0;i<5;i++){
@@ -212,4 +215,18 @@ export function paintPremiumPlazas(g,w,art){
    }
   }
  }
+}
+
+export const CLEAN_SAKURA_CREST_RADIUS=122.6;
+export function cleanSakuraCrestSites(w){
+ if(w?.index!==0||!Array.isArray(w.bases)||w.bases.length!==2||!Array.isArray(w.paths)||w.paths.some(p=>p.length<3)||!w.paths.length)return [];
+ const sites=w.bases.map((b,i)=>{const j=entranceJunction(w,b),phase=Math.atan2(j.y-b.y,j.x-b.x)-Math.PI/2;return {x:j.x,y:j.y,team:b.team??i,phase,r:CLEAN_SAKURA_CREST_RADIUS}});
+ if(sites.some(s=>![s.x,s.y,s.phase].every(Number.isFinite)||s.x<s.r||s.y<s.r||s.x>w.size-s.r||s.y>w.size-s.r)||Math.hypot(sites[0].x+sites[1].x-w.size,sites[0].y+sites[1].y-w.size)>1e-6)return [];
+ return sites;
+}
+export function paintCleanSakuraCrests(canvas,w){
+ const sites=cleanSakuraCrestSites(w);if(!sites.length||!canvas?.getContext||!(canvas.width>0&&canvas.height>0))return {applied:0,sites:[]};
+ const g=canvas.getContext('2d');g.save();g.setTransform(canvas.width/w.size,0,0,canvas.height/w.size,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.setLineDash([]);
+ for(const c of sites){g.save();g.beginPath();g.arc(c.x,c.y,c.r,0,TAU);g.clip();blob(g,c.x,c.y,c.r+1,c.r+1,'#92918c');crest(g,c,c.team,c.phase,true);g.restore();}
+ g.restore();return {applied:sites.length,sites};
 }
