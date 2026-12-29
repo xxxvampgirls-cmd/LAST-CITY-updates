@@ -675,7 +675,7 @@ body.inmatch .skills #petBattleUltimate:before,body.inmatch .skills #petBattleUl
 'use strict';
 const $=id=>document.getElementById(id),C=$('game'),g=C.getContext('2d'),colors=['#55cbfa','#ff6667'];let CW=1280,CH=720,uiSafe={left:0,right:0,top:0,bottom:0},menuOpen=false,exitOpen=false,rotateBlocked=false,portraitAllowed=false;
 const CLASSIC_RELEASE='181.1';
-const CLASSIC_LAB_BUILD='046.2';
+const CLASSIC_LAB_BUILD='046.3';
 document.title='LAST CITY Classic '+CLASSIC_RELEASE+' — Sakura Citadel';for(const label of document.querySelectorAll('[data-classic-version]'))label.textContent=CLASSIC_RELEASE;
 const MAPS=[
  {name:'Сад сакуры',size:3000,ground:'#9db482',road:'#f5eee0',edge:'#bbc1a1',rock:'#6e8075',leaf:'#477447',accent:'#e3a2bf',bend:0,camps:6,desc:'Расширенная арена: просторные фланги и отдельные площадки штабов.'},
@@ -2891,7 +2891,7 @@ async function prepareMatch(){let serial=modernSerial,token=++loadingToken;loadi
  let owner=null;
  const paint=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
  try{await paint();if(token!==loadingToken||!inMatch)return;
- if(idx===0&&CLASSIC_LAB_BUILD==='046.2'&&new URLSearchParams(location.search).get('nature2')==='1'){
+ if(idx===0&&CLASSIC_LAB_BUILD==='046.3'&&new URLSearchParams(location.search).get('nature2')==='1'){
   const fade=await finishMenuFadeBeforeArt({playing:()=>!document.hidden&&soundOn&&audioCtx?.state==='running'&&!!quietAudio?.menuPlaying(),valid:()=>token===loadingToken&&inMatch,paint});
   if(!fade.valid)return;
  }
@@ -4386,11 +4386,12 @@ if(new URLSearchParams(location.search).get('framebench')==='1')import('./classi
   inMatch:()=>inMatch,
   ready:()=>inMatch&&!assetLoading&&!paused&&!over&&!menuOpen&&!exitOpen&&!rotateBlocked&&!overview&&$('shop').hidden&&modernBackend==='babylon'&&!$('artScene').hidden,
   matchId:()=>modernSerial,
+  categoryReport:new URLSearchParams(location.search).get('renderCategories')==='1'?(from,to)=>modernRenderer?.renderCategories?.(from,to):undefined,
   snapshot:()=>{const stat=modernRenderer?.info()||{};return{release:CLASSIC_RELEASE,labBuild:CLASSIC_LAB_BUILD,map:M.name,api:stat.api,riggedHeroes:stat.riggedHeroes,
    resolution:stat.resolution,viewport:innerWidth+'×'+innerHeight,dpr:devicePixelRatio,
    quality:window.classicHUD?.quality,frameCap:window.classicHUD?.limit,shadows:stat.shadows,
    drawCalls:stat.drawCalls,triangles:Math.round((stat.activeIndices||0)/3),matchSeconds:Math.round(time),
-   heroes:heroes.length,minions:minions.length,cameraZoom,stress:stressTest};
+   heroes:heroes.length,minions:minions.length,cameraZoom,simulationSpeed:Number($('speed').value),motionSpeed:devMotionSpeed,cameraMode:stat.cameraMode,renderScale:stat.scale,stress:stressTest};
   }
  });
 }).catch(e=>console.warn('Frame bench unavailable',e));

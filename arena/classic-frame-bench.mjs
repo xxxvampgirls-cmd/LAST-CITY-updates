@@ -31,7 +31,7 @@ export function createFrameSample(durationMs) {
   };
 }
 
-export function installFrameBench({ inMatch, ready, matchId, snapshot }) {
+export function installFrameBench({ inMatch, ready, matchId, snapshot, categoryReport }) {
   const panel = document.createElement('div');
   panel.id = 'classicFrameBench';
   panel.setAttribute('aria-label', 'Замер кадров Classic');
@@ -61,7 +61,7 @@ export function installFrameBench({ inMatch, ready, matchId, snapshot }) {
     const durationMs = Number(select.value) * 1000;
     report = null;
     copy.hidden = true;
-    attempt = { sample: createFrameSample(durationMs), match: matchId(), durationMs, start: snapshot() };
+    attempt = { sample: createFrameSample(durationMs), match: matchId(), durationMs, start: snapshot(), categoryStart:categoryReport?performance.now():null };
     select.disabled = true;
     start.textContent = 'Отменить';
     status('Замер: ' + select.selectedOptions[0].textContent + '. Продолжай играть.');
@@ -103,6 +103,7 @@ export function installFrameBench({ inMatch, ready, matchId, snapshot }) {
         targetMs: attempt.durationMs, browser: navigator.userAgent,
         first: attempt.start, last: snapshot(), ...result,
       };
+      if(categoryReport){try{report.renderCategories=categoryReport(attempt.categoryStart,performance.now())}catch{report.renderCategories=null}}
       const f = x => x.toFixed(1);
       cancel('FPS ' + f(result.fps) + ' · 1% Low ' + f(result.low1) +
         ' · P95 / P99 ' + f(result.p95) + ' / ' + f(result.p99) + ' мс · ' +

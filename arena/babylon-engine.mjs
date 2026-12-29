@@ -1,3 +1,4 @@
+import {makeRenderCategoryProbe,summarizeRenderCategories} from './render-category-probe.mjs';
 import {replaceFortLabelTexture} from './fort-label-texture-attribution.mjs';
 import {createShadowInstanceClip} from './classic-shadow-instance-clip.mjs?v=1811';
 import {compactRimIndices} from './coin-rim-lod.mjs?v=1';
@@ -70,6 +71,7 @@ function create(canvas,providedEngine=null){
  const mobile=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/i.test(navigator.userAgent);
  const settings=new URLSearchParams(location.search),painted=!['classic','studio'].includes(settings.get('art')),high=settings.get('quality')==='high',fast=settings.get('quality')==='performance',debug=settings.get('debug')==='1';const engine=providedEngine||new B.Engine(canvas,false,{preserveDrawingBuffer:false,stencil:false,adaptToDeviceRatio:false,powerPreference:'high-performance'},false);
  const scene=new B.Scene(engine);
+ let categoryProbe=settings.get('framebench')==='1'&&settings.get('renderCategories')==='1'?makeRenderCategoryProbe(()=>engine._drawCalls?.current):null,categoryShadowMap=null;
  let bushInsect=null,shaderRetention=null,thirdHorizon=null;
  if(engine.isWebGPU&&settings.get('compat')!=='1')engine.compatibilityMode=false;
  
@@ -138,7 +140,14 @@ function create(canvas,providedEngine=null){
  // Keep animated/instanced meshes and a margin around the clip edges for PCF.
  const shadowBoundsSafe=new WeakSet(),shadowVisible=[],shadowInstanceClip=createShadowInstanceClip(B,scene);
  let sakuraShadowClipEnabled=false;scene.onDisposeObservable.addOnce(()=>shadowInstanceClip.clear());
- function installShadowCulling(){if(shadowGen&&!engine.isWebGPU){
+ function installShadowCulling(){
+ if(categoryProbe&&shadowGen&&!engine.isWebGPU){
+  const map=shadowGen.getShadowMap();
+  if(map&&map!==categoryShadowMap&&map.onBeforeRenderObservable&&map.onAfterRenderObservable){
+   map.onBeforeRenderObservable.add(()=>categoryProbe?.shadowBegin());map.onAfterRenderObservable.add(()=>categoryProbe?.shadowEnd());categoryShadowMap=map;
+  }
+ }
+ if(shadowGen&&!engine.isWebGPU){
   shadowGen.getShadowMap().getCustomRenderList=(_face,list,count)=>{
    if(frame<2){shadowInstanceClip.begin(false);return null}
    const m=shadowGen.getTransformMatrix().m;
@@ -608,7 +617,7 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
    if(m.root.isEnabled())m.root.setEnabled(false);
    if(m.fragments){m.fragments.dispose(false,false);m.fragments=null;m.debris=null}
  }window.LCTowerStatus='original '+seen.size;return out}
- function setup(w,readyGround=null){clearWorld();previewSakuraMap=w.index===0;ice=w.ice||null;if(ice)snowTracks=createSnowTracks(B,scene,ice,w,mobile);
+ function setup(w,readyGround=null){clearWorld();categoryProbe?.clear();previewSakuraMap=w.index===0;ice=w.ice||null;if(ice)snowTracks=createSnowTracks(B,scene,ice,w,mobile);
   sakuraPresetActive=w.index===0&&!readyGround||!!ice;
   sakuraPresetTier=window.classicHUD?.quality||'High';
   sakuraPresetUltra=sakuraPresetActive&&sakuraPresetTier==='Ultra';
@@ -1005,7 +1014,12 @@ if(g){
    else sun.position.set(v.cam.x-450,900,v.cam.y+350)
   }if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y)}if(w.index===0&&settings.get("legacyWorld")!=="1")classic.update(v,sky);campArt.sync(w,ice?w.bosses:undefined);campArt.update({x:v.cam.x,z:v.cam.y},Math.hypot(W,H)*.72+105,v,Math.min(.1,avg*.001));atmosphere.update(v,w,classic.height,sky);lastSnowTrackTime=v.heroTime??v.time??0;snowTrackCount=snowTracks?.update(v)||0;updateContacts(v.contacts||[],sameTerrain);updateHeroShadows(v.contacts||[],sky);updateEffects(v.effects||[]);let newPet=fox&&rigEnabled?v.fox:null;if(newPet){fox.setVariant?.(newPet.variant);fox.update(newPet,v.heroTime??v.time,(x,y)=>classic.height(x,y));fox.root.position.y+=classic.height(newPet.x,newPet.y)}else fox?.hide();nightHuntView.sync(w,v);wolfView.sync(w,v);scarabView.sync(w,v);lordView.sync(w,v.siegeLord?{...v,bosses:[...(v.bosses||[]),v.siegeLord]}:v);if(jungleNativeOnly&&!jungleLordRecovery&&!jungleModels.has('lord')&&!candidateJungle(w,'lord')&&(v.bosses||[]).some(z=>z.kind==='lord'&&z.hp>0&&!lordView.has(z))){
    jungleLordRecovery=withJungleArchiveBudget(archiveRequest,signal=>loadJungleArchive(['lord'],null,signal)).catch(e=>{if(!scene.isDisposed)console.warn('Jungle Lord recovery',e)});
-  }plasmaView.sync(w,v);droneView.sync(w,v);const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!wolfView.has(p.neutral)&&!scarabView.has(p.neutral)&&!lordView.has(p.neutral)&&!plasmaView.has(p.neutral)&&!droneView.has(p.neutral)&&!jungleHidden.has(p.key));updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time,fortressOn(w.index,settings)));updateRigs(v.heroes||[],v.heroTime??v.time,w.index===0);updatePartyFoxRender(v,w.index===0);if(w.index===0&&v.bushLife){bushInsect??=makeBushLifeVisual(B,scene);bushInsect.update(v.bushLife,v.heroTime??v.time,classic.height);}else bushInsect?.hide();characterDebug(v.characterDebug);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
+  }plasmaView.sync(w,v);droneView.sync(w,v);const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!wolfView.has(p.neutral)&&!scarabView.has(p.neutral)&&!lordView.has(p.neutral)&&!plasmaView.has(p.neutral)&&!droneView.has(p.neutral)&&!jungleHidden.has(p.key));updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time,fortressOn(w.index,settings)));updateRigs(v.heroes||[],v.heroTime??v.time,w.index===0);updatePartyFoxRender(v,w.index===0);if(w.index===0&&v.bushLife){bushInsect??=makeBushLifeVisual(B,scene);bushInsect.update(v.bushLife,v.heroTime??v.time,classic.height);}else bushInsect?.hide();characterDebug(v.characterDebug);updateRaw(data);engine.beginFrame();
+ let categorySample=false,sceneStart=0;
+ if(categoryProbe){try{categorySample=categoryProbe.begin(frame,now,{shadowExpected:!!shadowGen&&scene.shadowsEnabled,shadowObserved:!!categoryShadowMap&&categoryShadowMap===shadowGen?.getShadowMap()});if(categorySample)sceneStart=performance.now()}catch{categoryProbe=null;categorySample=false}}
+ try{scene.render()}finally{
+  try{if(categorySample&&categoryProbe)categoryProbe.end({cameraMode:camera.mode===B.Camera.PERSPECTIVE_CAMERA?'third-person':'overhead',simulationSpeed:Number(document.getElementById('speed')?.value),quality:window.classicHUD?.quality,resolution:canvas.width+'×'+canvas.height,renderScale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),frameCap:window.classicHUD?.limit,shadows:!!shadowGen&&scene.shadowsEnabled,zoom:v.zoom,activeIndices:scene.getActiveIndices(),meterDraws:meter.drawCallsCounter?.current,rigTriangles,poseTriangles,rawTriangles,sceneWallMs:performance.now()-sceneStart})}catch{categoryProbe=null}finally{engine.endFrame()}
+ }cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
  }
  async function prepare(w,templates,progress,specs){
   const tick=()=>new Promise(r=>setTimeout(r,0));
@@ -1034,7 +1048,7 @@ if(g){
   await scene.whenReadyAsync();
   progress(97,'Буферы подготовлены');await tick();last=0;frame=0;samples=[];p95=p99=fps1low=0;avg=mobile?22:16.7;
  }
- return {name:'Babylon.js',mobile,legacyUnits:true,cachedUnits:true,cancelJungleLoading:()=>jungleRequest.abort(),get riggedHeroes(){return rigEnabled},get renderedFrames(){return frame},height:classic.height,disableRigs,prepare,render,heroClips,
+ return {name:'Babylon.js',mobile,renderCategories:(from,to)=>categoryProbe?summarizeRenderCategories(categoryProbe.between(from,to)):null,legacyUnits:true,cachedUnits:true,cancelJungleLoading:()=>jungleRequest.abort(),get riggedHeroes(){return rigEnabled},get renderedFrames(){return frame},height:classic.height,disableRigs,prepare,render,heroClips,
  emberShotOrigin(x,z){
   const u=customHeroes.get(8),m=u?.weapon?.mesh;
   if(!u?.visible||!m?.isEnabled()||Math.hypot(u.root.position.x-x,u.root.position.z-z)>28)return null;
