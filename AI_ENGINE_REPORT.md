@@ -28,3 +28,16 @@ Root's native B frames established deeper sky, but environment still resembles d
 
 
 [Isolated sources and native invariant evidence](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/31d5b42cbbfac6bad396e43ee6211d0b16ceb818).
+
+
+# ENGINE BOT — premium precinct paint
+031 C native overhead shows a sparse arc of visually tiny stone objects, with the ruined houses reading as disconnected objects on a grassy field. New painter uses WORLD's larger safe ellipse plan and existing terrain (tile 1 moss, 2 soil, 3 stone, 4 gravel) and stone (3 limestone, 4 stratified stone, 5 lichen) atlases. Broad overlapping soil/stone fields and vegetation beds connect the architecture; individual irregular slabs have a darker mineral contact under them, retained texture, restrained hairline seams, and moss aging. No new runtime texture, shadow pass or geometry. Temporary scratch RGBA canvas 128x128 = 65536 bytes nominal. Exact 180° canonical mirror painting and all primitives constrained to validated circle; rejects both copies if either mask fails. Pixels beyond selected patch/stone bounds remain untouched, original terrain maintained outside. API: `paintPremiumVillageCourtyard(canvas,w,v,plan,stoneAtlas,terrainAtlas,clear)`. Pure tests red then 3/3 green: deterministic outlined shape and safe extents, atlas source crop guard, symmetric rejection/no-op. Native visual and performance evidence pending parent integration; do not publish as an accepted visual result until matched real A/B.
+
+
+# ENGINE BOT — premium precinct C mosaic
+Actual B overhead improved scale and planting but resembled isolated rounded stepping stones scattered on a worn brown field. C keeps B's broad underlying paint and bed/plant regions, replaces individual stamps with a deterministic jittered-seed Voronoi tessellation in contiguous local court/walk union. Cells are typically ~20 world units and share polygon boundaries with narrow moss seams; occasional gaps suggest erosion rather than repeated round pebbles. Uses existing stone atlas with warm, low-opacity pigment to unify limestone, strata and lichen samples; partial hairline seams and soft aged edges. Entire layer composited into existing terrain canvas using union of paired safe ellipses, with bed protection and 180-degree mirrored copy. Each patch must pass original legality on both sides. No new runtime texture, passes, models, or gameplay geometry. API identical to B: `paintPremiumVillageCourtyard(canvas,w,v,plan,stoneAtlas,terrainAtlas,clear)`. Result `patches` carries underlying validated paint count; `mosaicCells` and `stones` report rendered polygon pairs, not original isolated stamps. Tests verify deterministic cells cover exact rectangular generation bounds, no overflow, patch/mirror exclusions, and original painter regressions: 5/5. Native art/performance acceptance pending parent capture.
+
+Actual C paint 188 mirrored pigment patches, 116 mosaic cells, 470248B transient canvas scratch, 151ms startup software. No extra runtime texture, 7 view invariant QA independent. No new lighting experiment: C032 kept same across A/B/C.
+
+
+[Exact isolated implementation and native QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/46553179ffbf12eaa00515bbc5a532f6fa83c8a0).

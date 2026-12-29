@@ -196,3 +196,10 @@ Existing primary light and matte tint only, no new pass or runtime texture. Day/
 
 
 [Isolated sources and native invariant evidence](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/31d5b42cbbfac6bad396e43ee6211d0b16ceb818).
+
+
+## K039 — premium courtyard + budget-fixed pagoda crown
+F accepted intermediate by owner, preserve all272 F items. WORLD 94 canonical full-radius-safe patches/walk width20–52,6 planting pockets,166 paired relocated; ENGINE B broad clay/pebble still poor, C irregular clipped Voronoi interlocked slab mosaic (116 mirrored cells,188 existing safe pigment patches), same atlas/baked canvas, no runtime texture, 470248B startup scratch151ms actual software. Dot C crown within old overall tower bounds/above gun, roof60+gold rim36=96 replaces 96 cap; existing atlas/materials, per root13086 exact in11 captured loaded roots, 18 authoritative positions exact,37 named moving geometry rows same. One scoped SmartRuins014 pilot original1572→1310 exact dimensions and ready borrowed trim. All2235/world/bank/F272 exact, 166 actual-clear; independent A/B and separate C matched seven, draw0..+4, visible tris −556..+364, texture0, no page/shader errors. C crown more clear Japanese, C paving visibly coherent; remaining lawn/second ruin/approach and lower tower still weak, do not claim 9/10. 11 pure tests, native same-renderer replay and full after replay 628.63s settled36:19,bases1900:0,3bridges10rigs finite gold, zero errors. No hardware FPS or CI; publish only after art and exact release approval. Preserve C as scoped review candidate. Source fixtures, reports archive.
+
+
+[Exact isolated implementation and native QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/46553179ffbf12eaa00515bbc5a532f6fa83c8a0).

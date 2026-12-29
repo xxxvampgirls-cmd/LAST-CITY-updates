@@ -339,3 +339,34 @@ Counts vary slightly with direction-dependent shadow visibility, no new pass. So
 
 
 [Isolated sources and native invariant evidence](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/31d5b42cbbfac6bad396e43ee6211d0b16ceb818).
+
+
+## ART-PREMIUM-PRECINCT-1810-033 · 29 Dec 06:50 IL
+**Priority** under owner PREMIUM WORLD PRODUCTION request and 06:37 concept reference. Seven actual matched A/C gameplay frames and report saved in ChatGPT Library:
+- ART-PREMIUM-PRECINCT-1810-033-village-day-overhead.jpg
+- ART-PREMIUM-PRECINCT-1810-033-village-night-overhead.jpg
+- ART-PREMIUM-PRECINCT-1810-033-village-day-third.jpg
+- ART-PREMIUM-PRECINCT-1810-033-village-night-third.jpg
+- ART-PREMIUM-PRECINCT-1810-033-village-mirror-overhead.jpg
+- ART-PREMIUM-PRECINCT-1810-033-blue-tower-day.jpg
+- ART-PREMIUM-PRECINCT-1810-033-red-tower-night.jpg
+- ART-PREMIUM-PRECINCT-1810-033-report.md
+
+# ART-PREMIUM-PRECINCT-1810-033 — first integrated premium courtyard and pagoda towers
+Classic 181.0 ENGINE 2.0 existing isolated lab. Owner F030 retained as interim base; current user 06:37 design reference is illustrative only. These are real engine captures. A = F030 + C032 night (same lighting in all variants); B = larger court and paired planting, one existing SmartRuins014 pilot, small eaves (not enough); C = same layout, coherent irregular polygon masonry, larger recognizable pagoda crown with existing gold/roof texture atop current turret, existing moving gun/pivot preserved. No new geometry source assets or runtime textures.
+WORLD BOT: 94 canonical safe overlapping ground patches, 3 linked walks varying 20–52 width, six coherent planting pockets, 166 reused mirrored decorative instances; all 272 F marked records exact, all 2235 objects and strategic/bank coordinates exact. C actually painted 188 ground pigment patches and 116 mirrored mosaic cells. Existing roof and gold materials; replaced original 96-triangle cap with 60 roof+36 trim, each of 11 captured tower roots remains 13,086 triangles, all 18 authoritative tower positions exact, 37 named moving/upgrade/flash geometry rows unchanged. Existing single SmartRuins pilot 1572→1310 tris, same radius/height and ready borrowed trim. Independent native A/B and separately C vs archived A/B (camera, time, position, lighting and 10 rigs matched, not a simultaneous run).
+| View | A draw/tris/textures | C |
+|---|---|---|
+| Village day overhead |87/264555/134|89/264395/134|
+| Village night overhead |91/271796/134|93/271636/134|
+| Village day third |165/968062/142|169/967506/142|
+| Village night third |196/1015415/142|200/1014859/142|
+| Mirror overhead |92/264511/142|92/264875/142|
+| Blue tower day |239/1084383/144|243/1084303/144|
+| Red tower night |233/1208547/144|237/1208279/144|
+Actual native C count tails stable; zero page/shader errors. No new texture or total tower polygons; visible scene triangles vary with vegetation (−556 to +364) and draw calls 0–4 more. CPU software medians mixed; not GPU/phone FPS. Ground painter transient 470248B, 151 ms native startup, not GPU memory. 11 focused pure tests across World, Engine and Dot including original B and C.
+Replay native: same renderer, ruin 1310 and shared trim ready before and after, coin984/ring512, ten rigs. Full natural browser 5×5 after replay settled at 628.63 s, score 36:19 bases 1900:0, three bridges passable, finite gold, no reported runtime errors. This is functional regression evidence, not balance or actual Galaxy FPS. CI/release not run.
+Art assessment: C joined the previously empty lawn into a recognisable paved courtyard, with stone texture, moss seams and connected plants. Crown is more Japanese than B's colored belt but lower tower still mechanical, central court is not yet linked visually to all buildings and second ruin remains crude. C is the scoped candidate for impartial visual review, not 9/10 or final release. No propagation before necessary artistic acceptance. Prior packages 030/032 still separate and preserved.
+
+
+[Exact isolated implementation and native QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/46553179ffbf12eaa00515bbc5a532f6fa83c8a0).
