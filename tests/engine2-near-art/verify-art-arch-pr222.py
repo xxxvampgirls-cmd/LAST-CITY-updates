@@ -110,6 +110,29 @@ else:
   if floors:
    fg=[r['surfaceY']-r['terrainY'] for r in floors];ck(min(fg)>=.349,'full floor clearance '+k);rr['floor']={'count':len(fg),'minimum':min(fg)}
   roles[k]=rr
+# Actual integrated adapter audit and actual native buffer checks, separate from
+# full-ground positive clearance versus historic planned 0.35 margin.
+adapter=support.get('arch222',{}) if support else {};full=support.get('fullGround',{}) if support else {}
+expectedAdapters={'shrine','ruin-smart','ruin-architect'}
+ck(set(adapter)==expectedAdapters,'exact three integrated modular adapter audits')
+for name,r in adapter.items():
+ q=r.get('report',{});audit=r.get('audit',{});before=r.get('srcAudit',{});after=audit.get('mesh',{})
+ ck(r.get('ok') is True,name+' adapter accepted, no fallback')
+ ck(q.get('unchangedMatrix') is True and q.get('unchangedFoundation') is True,name+' retained transform and foundation')
+ ck(audit.get('outside')==audit.get('maskViolations')==0 and audit.get('expansion') is False,name+' no radius/mask/bounds expansion')
+ ck(audit.get('collisionUnchanged') is True and audit.get('transformUnchanged') is True,name+' protected collision/transform')
+ for metric in ['degenerate','inverted','normalOutliers']:
+  ck(metric in before and metric in after and after[metric]<=before[metric],name+' source mesh nonregression '+metric)
+ ck(q.get('triangles',math.inf)<=q.get('baseTriangles',-1) and q.get('vertices',math.inf)<=q.get('baseVertices',-1),name+' source metric no growth')
+ if name!='shrine':
+  ff=q.get('floorSupport',[]);ck(len(ff)>0,name+' new debris floor support samples')
+  ck(all(math.isfinite(x['gap']) and abs(x['gap'])<=.65 for x in ff),name+' debris contact with retained floor')
+ck(set(full)==set(mapping.values()),'full-ground actual target coverage')
+for k,q in full.items():
+ ck(q.get('ok') is True and q.get('supportReady') is True and q.get('supportMissing')==0 and q.get('missing')==0,k+' complete full-ground terrain/support')
+ ck(q['floorClearance']>=-.001,k+' full actual floor nonpenetration')
+ if q['floorClearance']<.35:notes.append(k+' measured full footprint clearance '+str(q['floorClearance'])+' < planned .35, positive only; retain warning and no lower datum')
+ for note in q.get('warnings',[]):notes.append(k+' '+note)
 # Native actual source mesh budget by exact name (candidate names and ceilings configured).
 for g in qa.get('geometryTargets',[]):
  q=next((x for x in rb['geometry'] if x['name']==g['name']),None)
@@ -146,6 +169,22 @@ for k in labels:
  i=Image.open(A/(k+'.png')).convert('RGB');j=Image.open(B/(k+'.png')).convert('RGB');ck(i.size==j.size,k+' matched resolution')
  h=ImageChops.difference(i,j).convert('L').histogram();z=Image.new('RGB',(i.width,i.height*2+48),'#15211b');d=ImageDraw.Draw(z);d.text((8,7),'044 archived actual native',fill='white');z.paste(i,(0,24));d.text((8,i.height+31),'PR222 candidate actual native',fill='white');z.paste(j,(0,i.height+48));z.save(root/(k+'-art-arch-pr222-AB.jpg'),quality=93)
  frames[k]={'counts':[x['counts'],y['counts']],'delta':delta,'cpuMedianMs':[x['cpuMedianMs'],y['cpuMedianMs']],'candidateCpuP95Ms':y.get('cpuP95Ms'),'changedPixelsGt12':sum(h[13:])/sum(h)*100}
+# Each target must have at least one actual visible native buffer+material proof.
+nativeByKey={k:[] for k in expectedAdapters}
+for label,frame in fb.items():
+ for q in frame.get('modularNative',[]):
+  k=q['key'];ck(k in nativeByKey,'no undeclared native modular target')
+  if k not in nativeByKey:continue
+  if q.get('valid') is None:continue # genuinely not visible in this camera; no claim
+  ck(q.get('valid') is True,label+' '+k+' actual native mesh valid')
+  if q.get('valid') is True:
+   ck(all(q.get(j,math.inf)<1e-4 for j in ['positionDelta','normalDelta','uvDelta','colorDelta']) and q.get('indexDelta')==0 and q.get('matrixDelta',math.inf)<1e-5,label+' '+k+' exact buffer/Float32 matrix')
+   ck(q.get('materialId') is not None and any(t.get('name')=='Nature fortress trim' for t in q.get('textureIds',[])),label+' '+k+' shared actual material')
+   nativeByKey[k].append({'label':label,'vertices':q['vertices'],'triangles':q['triangles'],'matrixDelta':q['matrixDelta'],'materialId':q['materialId'],'textureIds':q['textureIds']})
+for k,rows in nativeByKey.items():
+ ck(bool(rows),k+' at least one visible actual buffer proof')
+ if rows and k in adapter:
+  report=adapter[k]['report'];ck(all(q['vertices']==report['vertices'] and q['triangles']==report['triangles'] for q in rows),k+' actual mesh counts match adapter')
 # Close-up proof is candidate-only, with the whole footprint and nominal Ronin H48 reference.
 # Art judgment (actual hero visibility / broken roof / support / door / steps) is manual.
 closePlan=qa.get('closeViews',[])
@@ -174,7 +213,7 @@ else:
   ck(eq(r['inspection']['eye'],r['eye']) and eq(r['inspection']['player'],r['player']),'actual camera/player used by fade')
   positive=n!=1;ck(bool(selectedpredict(r))==positive,'actual selected triangle intersection '+r['label']);ck(len(selectedghost(r))==(1 if positive else 0),'exact selected ghost identity '+r['label'])
  notes.append('triangle ray proof excludes alpha holes unless ENGINE supplies opacity coverage; screenshots separately review hero and same target opaque return.')
-r={'status':'CHECK_FAILED' if errors else 'QA_PENDING' if pending else 'PASS_SCOPE_WITH_ART_QA_OPEN','errors':errors,'pending':pending,'notes':notes,'changes':changed,'roleSupport':roles,'rawSupport':support,'bounds':bounds,'assets':assets,'textureInventory':{k:{'count':v['count'],'distinctKnownInternal':v['distinctKnownInternal'],'unknownInternal':v['unknownInternal']} for k,v in textures.items()},'gameplayProof':{'probeCount':len(game['probes']),'obstacles':len(game['obstacles']),'cover':len(game['cover']),'bridges':game['bridges']},'frames':frames,'closeProof':closeProof,'fade':fade,'timing':timings,'limitations':['archived cross-run native baseline; software timings not handset/GPU FPS','actual art acceptance, alpha coverage, gameplay navigation runtime regression and CI separate']}
+r={'status':'CHECK_FAILED' if errors else 'QA_PENDING' if pending else 'PASS_SCOPE_WITH_ART_QA_OPEN','errors':errors,'pending':pending,'notes':notes,'changes':changed,'roleSupport':roles,'rawSupport':support,'bounds':bounds,'adapterAudit':{k:{'ok':v.get('ok'),'mesh':v.get('audit',{}).get('mesh'),'source':v.get('srcAudit'),'report':{k:z for k,z in v.get('report',{}).items() if k!='floorSupport'}} for k,v in adapter.items()},'fullGround':full,'nativeByKey':nativeByKey,'assets':assets,'textureInventory':{k:{'count':v['count'],'distinctKnownInternal':v['distinctKnownInternal'],'unknownInternal':v['unknownInternal']} for k,v in textures.items()},'gameplayProof':{'probeCount':len(game['probes']),'obstacles':len(game['obstacles']),'cover':len(game['cover']),'bridges':game['bridges']},'frames':frames,'closeProof':closeProof,'fade':fade,'timing':timings,'limitations':['archived cross-run native baseline; software timings not handset/GPU FPS','actual art acceptance, alpha coverage, gameplay navigation runtime regression and CI separate']}
 json.dump(r,open(root/'art-arch-pr222-QA.json','w'),indent=2)
-print(json.dumps({k:v for k,v in r.items() if k not in ['fade','changes','rawSupport']},indent=2));sys.exit(1 if errors else 2 if pending else 0)
+print(json.dumps({k:v for k,v in r.items() if k not in ['fade','changes','rawSupport','adapterAudit','nativeByKey']},indent=2));sys.exit(1 if errors else 2 if pending else 0)
 

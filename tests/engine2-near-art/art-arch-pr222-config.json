@@ -1,0 +1,196 @@
+{
+  "files": [
+    "architect-west-shrine.mjs",
+    "architect-western-precinct.mjs",
+    "shrine-entry-precinct.mjs",
+    "western-precinct-garden.mjs",
+    "natural-world-final-structural-probe.mjs",
+    "third-tree-occlusion.mjs",
+    "third-tree-coverage.mjs",
+    "architecture-ground-composition-044.mjs",
+    "codex-222-import-qa.mjs"
+  ],
+  "routes": {
+    "classic-world.mjs": "classic-world-art-arch-pr222.mjs",
+    "refine-044-architecture.mjs": "architect-pr222-revise/refine-044-architecture.mjs"
+  },
+  "query": "&turboPrecinct044=1&artArchPr222=1&groundSnapshot044=1",
+  "minInstances": 2235,
+  "maxInstances": 2235,
+  "fade": false,
+  "supportHook": "captureArtArch222Supports",
+  "qa": {
+    "architectureTargets": [
+      "static:shrine:1090:743",
+      "static:ruin:1230:816",
+      "static:ruin:1322.2254839696195:914.641624241664"
+    ],
+    "supportRoles": {
+      "static:shrine:1090:743": [
+        "foundation-bottom",
+        "step-bottom",
+        "shoe-bottom"
+      ],
+      "static:ruin:1230:816": [
+        "foundation-bottom",
+        "step-bottom"
+      ],
+      "static:ruin:1322.2254839696195:914.641624241664": [
+        "foundation-bottom"
+      ]
+    },
+    "geometryTargets": [
+      {
+        "name": "classic / shrine:west-precinct",
+        "maxTriangles": 6668,
+        "maxVertices": 12997,
+        "texture": "Nature fortress trim"
+      },
+      {
+        "name": "classic / ruin-smart",
+        "maxTriangles": 1298,
+        "maxVertices": 2666,
+        "texture": "Nature fortress trim"
+      },
+      {
+        "name": "classic / ruin-architect",
+        "maxTriangles": 1513,
+        "maxVertices": 3187,
+        "texture": "Nature fortress trim"
+      }
+    ],
+    "budget": {
+      "maxExtraDraws": 2,
+      "maxExtraTriangleFraction": 0.01,
+      "maxExtraTextures": 0
+    },
+    "approvedBounds": {
+      "static:shrine:1090:743": [
+        [
+          1052.8086164313177,
+          21.714859202905995,
+          706.2059814152359
+        ],
+        [
+          1126.651644567942,
+          116.05631170748674,
+          780.6396239664407
+        ]
+      ],
+      "static:ruin:1230:816": [
+        [
+          1200.2280454431502,
+          23.997415312137164,
+          785.0667919776284
+        ],
+        [
+          1256.2434626422705,
+          79.69350631997551,
+          842.6421440760739
+        ]
+      ],
+      "static:ruin:1322.2254839696195:914.641624241664": [
+        [
+          1276.4045713042344,
+          19.770046536599118,
+          870.3317652465905
+        ],
+        [
+          1368.9052675755227,
+          84.79827889344993,
+          947.647003609386
+        ]
+      ]
+    },
+    "approvedUpperRedesign": [
+      "static:shrine:1090:743",
+      "static:ruin:1230:816",
+      "static:ruin:1322.2254839696195:914.641624241664"
+    ],
+    "itemManifest": [],
+    "markerFields": [],
+    "closeViews": [
+      {
+        "label": "shrine-entry-close",
+        "targetId": "static:shrine:1090:743",
+        "focusParts": [
+          "footprint",
+          "door",
+          "step",
+          "support",
+          "hero"
+        ]
+      },
+      {
+        "label": "west-ruin-break-close",
+        "targetId": "static:ruin:1230:816",
+        "focusParts": [
+          "footprint",
+          "door",
+          "step",
+          "roof",
+          "support",
+          "hero"
+        ]
+      },
+      {
+        "label": "east-ruin-roof-close",
+        "targetId": "static:ruin:1322.2254839696195:914.641624241664",
+        "focusParts": [
+          "footprint",
+          "roof",
+          "support",
+          "hero"
+        ]
+      }
+    ]
+  },
+  "extraViews": [
+    {
+      "label": "shrine-entry-close",
+      "mode": "third",
+      "x": 1030,
+      "y": 790,
+      "yaw": -0.6440962287388972,
+      "t": 150,
+      "zoom": 1
+    },
+    {
+      "label": "west-ruin-break-close",
+      "mode": "third",
+      "x": 1172,
+      "y": 865,
+      "yaw": -0.4384362458467615,
+      "t": 150,
+      "zoom": 1
+    },
+    {
+      "label": "east-ruin-roof-close",
+      "mode": "third",
+      "x": 1260,
+      "y": 964,
+      "yaw": -0.670591971915725,
+      "t": 150,
+      "zoom": 1
+    }
+  ],
+  "assetManifest": [
+    {
+      "path": "classic-world-art-arch-pr222.mjs",
+      "sha256": "86064ca8f3e74a6431a475bde1ae00e787c654944920a8b19a00b7580eff9c77"
+    },
+    {
+      "path": "architect-pr222-revise/refine-044-architecture.mjs",
+      "sha256": "7b6115e2306ff5b7af2917940e3cea5d7808b63bbad7c55443f8d7dbeaa0c5f0"
+    },
+    {
+      "path": "architecture-ground-composition-044.mjs",
+      "sha256": "64ec0cd74d76b0c425219177d87cbc446b8708a7ba540514691b230990bb663c"
+    },
+    {
+      "path": "codex-222-import-qa.mjs",
+      "sha256": "24bc09f61a84424130c9384ad370f15537978929ee3c19861d9878f1d40e1650"
+    }
+  ],
+  "captureGround": true
+}

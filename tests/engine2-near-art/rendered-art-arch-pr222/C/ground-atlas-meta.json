@@ -1,0 +1,12 @@
+{
+  "width": 2048,
+  "height": 2048,
+  "rawBytes": 16777216,
+  "gzipBytes": 11322337,
+  "sha256": "d1db02bfc8df958f03d5195203010ee2d6fb00b80fa6e6adf2e600e51b86e92d",
+  "captureMs": 12719.59999999986,
+  "sourceRuntimeSHA256": "86064ca8f3e74a6431a475bde1ae00e787c654944920a8b19a00b7580eff9c77",
+  "historicalGitBlob": "fa7869b2b20bbcdebdbd43e46eb33dd5e291825d",
+  "query": "&turboPrecinct044=1&artArchPr222=1&groundSnapshot044=1",
+  "seed": 813
+}

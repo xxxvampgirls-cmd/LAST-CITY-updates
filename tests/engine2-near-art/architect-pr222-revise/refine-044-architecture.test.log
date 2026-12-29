@@ -1,0 +1,16 @@
+shrine 6668 6668 12997 12997 0 0 0 0
+ruin-smart 1354 1298 2679 2666 9 3 10 42
+WORLD_DEBRIS ruin-smart 13 / 13 accepted
+ruin-architect 1567 1513 3265 3187 9 3 6 25
+WORLD_DEBRIS ruin-architect 9 / 9 accepted
+✔ shrine modular review geometry (883.439255ms)
+✔ ruin-smart modular review geometry (172.036551ms)
+✔ ruin-architect modular review geometry (137.494604ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1557.531047
