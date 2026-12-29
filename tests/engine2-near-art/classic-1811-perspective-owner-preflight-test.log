@@ -1,0 +1,13 @@
+✔ manifest demands exact both target hashes, family and positive perspective define; refuses ambiguous owner (1.557727ms)
+✔ no manifest and ambiguous actual owner do not enter camera mode or compile (0.601389ms)
+✔ compile exactly two existing owner materials in perspective and restore visibility/count/mode, no verified claim (1.130447ms)
+✔ one compile failure still restores state, records failure and second owner; no unsupported buffer (0.334192ms)
+✔ trace only returns known target links and cleanup restores originals even for material prototypes (0.910509ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 189.501469

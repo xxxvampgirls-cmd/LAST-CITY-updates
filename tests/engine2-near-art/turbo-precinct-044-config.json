@@ -1,0 +1,76 @@
+{
+  "files": [
+    "architect-west-shrine.mjs",
+    "architect-western-precinct.mjs",
+    "shrine-entry-precinct.mjs",
+    "western-precinct-garden.mjs",
+    "natural-world-final-structural-probe.mjs",
+    "third-tree-occlusion.mjs",
+    "third-tree-coverage.mjs"
+  ],
+  "routes": {
+    "classic-world.mjs": "classic-world-turbo-precinct-044.mjs"
+  },
+  "query": "&turboPrecinct044=1",
+  "minInstances": 2235,
+  "maxInstances": 2235,
+  "fade": true,
+  "supportHook": "captureTurboPrecinctSupports",
+  "qa": {
+    "architectureTargets": [
+      "static:shrine:1090:743",
+      "static:ruin:1230:816",
+      "static:ruin:1322.2254839696195:914.641624241664"
+    ],
+    "supportRoles": {
+      "static:shrine:1090:743": [
+        "foundation-bottom",
+        "step-bottom",
+        "shoe-bottom"
+      ],
+      "static:ruin:1230:816": [
+        "foundation-bottom",
+        "step-bottom"
+      ],
+      "static:ruin:1322.2254839696195:914.641624241664": [
+        "foundation-bottom"
+      ]
+    },
+    "geometryTargets": [
+      {
+        "name": "classic / shrine:west-precinct",
+        "maxTriangles": 6676,
+        "maxVertices": 13673,
+        "texture": "Nature fortress trim"
+      },
+      {
+        "name": "classic / ruin-smart",
+        "maxTriangles": 1354,
+        "maxVertices": 3930,
+        "texture": "Nature fortress trim"
+      },
+      {
+        "name": "classic / ruin-architect",
+        "maxTriangles": 1567,
+        "maxVertices": 3281,
+        "texture": "Nature fortress trim"
+      }
+    ],
+    "budget": {
+      "maxExtraDraws": 2,
+      "maxExtraTriangleFraction": 0.01,
+      "maxExtraTextures": 0
+    }
+  },
+  "extraViews": [
+    {
+      "label": "precinct-entry-day",
+      "mode": "third",
+      "x": 1120,
+      "y": 842,
+      "yaw": -2.0,
+      "t": 150,
+      "zoom": 0.78
+    }
+  ]
+}

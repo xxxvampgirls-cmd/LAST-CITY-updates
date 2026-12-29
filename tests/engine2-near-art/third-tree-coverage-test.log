@@ -1,0 +1,17 @@
+ACTUAL_043_AND_POSITIVE [{"lod":0,"negative":{"hit":false,"tests":1,"cells":33,"capped":false},"positive":{"hit":true,"tests":15,"cells":15,"capped":false}},{"lod":1,"negative":{"hit":false,"tests":0,"cells":33,"capped":false},"positive":{"hit":true,"tests":12,"cells":15,"capped":false}},{"lod":2,"negative":{"hit":false,"tests":1,"cells":33,"capped":false},"positive":{"hit":true,"tests":10,"cells":15,"capped":false}},{"lod":3,"negative":{"hit":false,"tests":0,"cells":33,"capped":false},"positive":{"hit":true,"tests":7,"cells":15,"capped":false}}]
+BRUTE_COMPARISONS 132
+TREE_INDEX_BUDGET {"bytes":594382,"refs":188527,"ms":65.728477,"rows":[{"key":"sakura","levels":4,"cells":729,"references":28726,"bytes":85240,"vertices":5450},{"key":"sakura-rich","levels":4,"cells":729,"references":29537,"bytes":89342,"vertices":6444},{"key":"sakura-landmark","levels":4,"cells":729,"references":46112,"bytes":155152,"vertices":13214},{"key":"maple","levels":4,"cells":729,"references":25234,"bytes":79256,"vertices":5827},{"key":"maple-rich","levels":4,"cells":729,"references":31107,"bytes":91450,"vertices":6051},{"key":"pine","levels":4,"cells":648,"references":16031,"bytes":52302,"vertices":3763},{"key":"bamboo","levels":4,"cells":135,"references":11780,"bytes":41640,"vertices":4066}]}
+STABLE_GATE {"negative":{"hit":false,"tests":1,"cells":33,"capped":false,"levelsChecked":1},"positive":{"hit":true,"tests":44,"cells":60,"capped":false,"levelsChecked":4}}
+✔ actual 043 false positive rejected by every source LOD; known mesh-hit positive retained (59.816712ms)
+✔ bounded grid agrees with brute force around observed canopy and inverse rotated/nonuniform matrix (306.936645ms)
+✔ budget, invalid matrix, empty inputs and no-hit fail safely (6.980034ms)
+✔ actual original tree sources all build without new geometry allocation (66.852726ms)
+✔ all-LOD stable gate rejects 043 and accepts deterministic actual geometry hit within single shared budget (7.989943ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 900.311281

@@ -1,0 +1,315 @@
+{
+  "status": "CHECK_FAILED",
+  "errors": [
+    "village-day-overhead texture budget",
+    "village-night-overhead texture budget",
+    "village-day-third texture budget",
+    "village-night-third texture budget"
+  ],
+  "pending": [],
+  "notes": [
+    "triangle ray proof excludes alpha holes unless ENGINE supplies opacity coverage; screenshots separately review hero and same target opaque return."
+  ],
+  "roleSupport": {
+    "static:shrine:1090:743": {
+      "foundation-bottom": {
+        "count": 68,
+        "max": -0.7199999999999989,
+        "min": -2.7870555122002614
+      },
+      "step-bottom": {
+        "count": 90,
+        "max": -0.6999999999999993,
+        "min": -4.400974397632609
+      },
+      "shoe-bottom": {
+        "count": 24,
+        "max": -0.8367858586508206,
+        "min": -3.540975343557932
+      },
+      "floor": {
+        "count": 224,
+        "minimum": 0.3500000000000014
+      }
+    },
+    "static:ruin:1230:816": {
+      "foundation-bottom": {
+        "count": 68,
+        "max": -0.7199999999999989,
+        "min": -3.4206285266763565
+      },
+      "step-bottom": {
+        "count": 60,
+        "max": -0.6999999999999993,
+        "min": -5.22347623001972
+      },
+      "floor": {
+        "count": 241,
+        "minimum": 0.3500000000000014
+      }
+    },
+    "static:ruin:1322.2254839696195:914.641624241664": {
+      "foundation-bottom": {
+        "count": 74,
+        "max": -0.7199999999999989,
+        "min": -2.29829260461025
+      },
+      "floor": {
+        "count": 447,
+        "minimum": 0.3499999999999943
+      }
+    }
+  },
+  "frames": {
+    "village-day-overhead": {
+      "counts": [
+        [
+          89,
+          264335,
+          119
+        ],
+        [
+          89,
+          264457,
+          124
+        ]
+      ],
+      "delta": [
+        0,
+        122,
+        5
+      ],
+      "cpuMedianMs": [
+        13.100000000558794,
+        9.900000000139698
+      ],
+      "candidateCpuP95Ms": 23.100000000093132,
+      "changedPixelsGt12": 7.137423131379303
+    },
+    "village-night-overhead": {
+      "counts": [
+        [
+          93,
+          271576,
+          119
+        ],
+        [
+          93,
+          271698,
+          124
+        ]
+      ],
+      "delta": [
+        0,
+        122,
+        5
+      ],
+      "cpuMedianMs": [
+        10.799999999813735,
+        36.5
+      ],
+      "candidateCpuP95Ms": 65.10000000009313,
+      "changedPixelsGt12": 3.8509028006291377
+    },
+    "village-day-third": {
+      "counts": [
+        [
+          159,
+          663721,
+          127
+        ],
+        [
+          159,
+          663843,
+          132
+        ]
+      ],
+      "delta": [
+        0,
+        122,
+        5
+      ],
+      "cpuMedianMs": [
+        17.5,
+        15.300000000046566
+      ],
+      "candidateCpuP95Ms": 19.5,
+      "changedPixelsGt12": 11.713162685246962
+    },
+    "village-night-third": {
+      "counts": [
+        [
+          191,
+          711074,
+          127
+        ],
+        [
+          191,
+          711196,
+          132
+        ]
+      ],
+      "delta": [
+        0,
+        122,
+        5
+      ],
+      "cpuMedianMs": [
+        18.100000000558794,
+        13
+      ],
+      "candidateCpuP95Ms": 20.5999999998603,
+      "changedPixelsGt12": 6.832363764803907
+    }
+  },
+  "timing": {
+    "elapsedMs": 442593,
+    "bootMs": 239948,
+    "viewCount": 5,
+    "fadeStatus": "CAPTURED_PENDING_VERIFY",
+    "errors": []
+  },
+  "limitations": [
+    "archived cross-run native baseline; software timings not handset/GPU FPS",
+    "actual art acceptance, alpha coverage, gameplay navigation runtime regression and CI separate"
+  ],
+  "changedCount": 83,
+  "fade": {
+    "status": "CAPTURED_PENDING_VERIFY",
+    "fixture": {
+      "key": "maple-rich",
+      "x": 2328.351441225808,
+      "y": 919.2551584762676,
+      "height": 87.44425054562744,
+      "renderHeight": 65.00875124262525,
+      "renderRadius": 25.60254507412389,
+      "r": 24.6178318020422,
+      "renderGround": 20.53749434317498,
+      "matrix": [
+        8.316229761394498,
+        0,
+        -7.916995109595829,
+        0,
+        0,
+        15.386006332565955,
+        0,
+        0,
+        7.916995109595829,
+        0,
+        8.316229761394498,
+        0,
+        2328.9923762948474,
+        20.08749434317498,
+        919.6056359264295,
+        1
+      ]
+    },
+    "rows": [
+      {
+        "label": "fade-positive",
+        "player": {
+          "x": 2281.4008951989545,
+          "y": 978.7507884675078
+        },
+        "eye": {
+          "x": 2420.66506075923,
+          "y": 877.8077738959184,
+          "z": 74.4107740312744
+        },
+        "rigs": 10,
+        "counts": [
+          228,
+          692587,
+          136
+        ],
+        "prediction": [
+          {
+            "key": "maple-rich",
+            "x": 2328.351441225808,
+            "y": 919.2551584762676,
+            "height": 87.44425054562744,
+            "renderGround": 20.53749434317498,
+            "renderRadius": 25.60254507412389,
+            "renderHeight": 65.00875124262525,
+            "mesh": "classic / maple-rich",
+            "activeTriangles": 1410,
+            "hits": [
+              {
+                "endpointHeight": 20,
+                "trianglesHit": 0,
+                "firstFraction": null
+              },
+              {
+                "endpointHeight": 35,
+                "trianglesHit": 1,
+                "firstFraction": 0.5696195008426725
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "fade-negative",
+        "player": {
+          "x": 2281.4008951989545,
+          "y": 978.7507884675078
+        },
+        "eye": {
+          "x": 2195.4008951989545,
+          "y": 1127.7071579184314,
+          "z": 80.41218476401406
+        },
+        "rigs": 10,
+        "counts": [
+          160,
+          907999,
+          136
+        ],
+        "prediction": []
+      },
+      {
+        "label": "fade-return",
+        "player": {
+          "x": 2281.4008951989545,
+          "y": 978.7507884675078
+        },
+        "eye": {
+          "x": 2420.66506075923,
+          "y": 877.8077738959184,
+          "z": 74.4107740312744
+        },
+        "rigs": 10,
+        "counts": [
+          233,
+          695391,
+          136
+        ],
+        "prediction": [
+          {
+            "key": "maple-rich",
+            "x": 2328.351441225808,
+            "y": 919.2551584762676,
+            "height": 87.44425054562744,
+            "renderGround": 20.53749434317498,
+            "renderRadius": 25.60254507412389,
+            "renderHeight": 65.00875124262525,
+            "mesh": "classic / maple-rich",
+            "activeTriangles": 1410,
+            "hits": [
+              {
+                "endpointHeight": 20,
+                "trianglesHit": 0,
+                "firstFraction": null
+              },
+              {
+                "endpointHeight": 35,
+                "trianglesHit": 1,
+                "firstFraction": 0.5696195008426725
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

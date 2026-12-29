@@ -1,0 +1,15 @@
+west-shrine 6668 12997 datum 1.1150613695332523 foundation 16.39207073015373 { 'masonry-bottom': { samples: 68, maxGap: -0.7199999999999991 } }
+east-ruin 1567 3265 datum 7.017574687928766 foundation 16.19084953269867 { 'masonry-bottom': { samples: 74, maxGap: -0.7199999999999998 } }
+west-ruin 1354 2679 datum 1.3589877459451443 foundation 17.37674417508169 { 'masonry-bottom': { samples: 68, maxGap: -0.719999999999999 } }
+✔ west shrine actual source, original upper model and terrain semantic contact (727.149042ms)
+✔ east F/G ruin actual source, terrain-fit stepped masonry with preserved upper (118.727949ms)
+✔ strong west ruin actual source, source slab replacement and weathered steps (36.373933ms)
+✔ scope reject and deterministic static result (110.708335ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1373.425038
