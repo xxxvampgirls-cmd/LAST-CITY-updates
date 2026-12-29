@@ -29,3 +29,7 @@ Read role/review reports; F030/031 pending, no geometry rollout. ENGINE BOT excl
 
 
 [Isolated sources and native invariant evidence](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/31d5b42cbbfac6bad396e43ee6211d0b16ceb818).
+
+
+## PREMIUM WORLD PRODUCTION — 29 Dec 06:35 IL (owner instruction)
+Owner relayed GPT technical 9/10 and art 6.5/10; **preserve F030 as intermediate base**, not final art or publication. Target Sakura Garden 9/10. User supplied design sheet at 06:37: Japanese fantasy tower tiled eaves, stone paths with moss, clustered asymmetric rocks/flowers, layered natural planting, coherent architecture and sunrise/day/sunset/night. Preserve game geometry, paths, cover, strategy and mobile polygon budget; no new lab. Parallel sprint PREMIUM-PRECINCT-01: WORLD exclusive village-precinct-premium.mjs (existing shrine and two ruins, natural connected court/walk/plant beds, preserving F markers and paired donor budget); ENGINE exclusive village-courtyard-premium-paint.mjs (existing atlas bake with large visible weathered patches, contact and moss; C032 night reused, no new pass); Dot integrates over F and adds existing material Japanese eaves on deck and turret cap within preserved envelope and original triangle budget, one prior SmartRuins014 pilot only; QA independent native A/B once, world/bank/count, F exact, geometry/draw/budget, actual screenshot visual review. No production merge or CI until candidate and review; no other maps/pets. All work in existing lab.
