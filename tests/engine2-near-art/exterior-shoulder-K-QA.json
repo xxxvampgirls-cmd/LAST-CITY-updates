@@ -1,0 +1,253 @@
+{
+  "status": "PASS_SCOPE_NATIVE_WITH_ART_QA_OPEN",
+  "errors": [],
+  "changedPineDonors": 13,
+  "pine": {
+    "species": "pine",
+    "changedVertices": 121,
+    "upperVertices": 3642,
+    "maxGapBefore": 10.104847933193827,
+    "maxGapAfter": 10.104847933193827,
+    "maxActualDrop": 5.708391156922251,
+    "rejected": 50,
+    "unchangedXZ": true,
+    "unchangedIndices": true,
+    "unchangedUV": true,
+    "x": 1739.7665007954424,
+    "y": 757.456519718496,
+    "rootMatrix": [
+      2.3985753611946254,
+      0,
+      10.61995590548735,
+      0,
+      0,
+      14.517899914547804,
+      0,
+      0,
+      -10.61995590548735,
+      0,
+      2.3985753611946254,
+      0,
+      1738.4968932000852,
+      30.509793065663114,
+      757.0303604749602,
+      1
+    ],
+    "matrixDelta": 0
+  },
+  "shoulder": {
+    "version": "exterior-shoulder-ridges-v1",
+    "oldVertices": 4368,
+    "newVertices": 4156,
+    "oldTriangles": 7920,
+    "newTriangles": 7356,
+    "vertexReduction": 212,
+    "triangleReduction": 564,
+    "originalRowsPreserved": [
+      3,
+      11
+    ],
+    "preservedVertices": 3276,
+    "seamVertices": 516,
+    "maxSeamVertexError": 0,
+    "exactBoundaryStep": 23.4375,
+    "shoulderDepth": 155,
+    "nearArchitecture": 62,
+    "farArchitectureExcluded": 0,
+    "transitionStitches": 4,
+    "nightGuarded": 5,
+    "minExteriorVertex": 0,
+    "extraDraws": 0,
+    "extraTextures": 0,
+    "visualOnly": true
+  },
+  "exteriorGroups": {
+    "outer-district": {
+      "H": {
+        "n": 62,
+        "status": {
+          "partial": 62
+        },
+        "samples": 1266,
+        "missing": 5376,
+        "knownWorst": [
+          {
+            "id": "static:merchant:3078:522",
+            "gap": 42.30164317325527,
+            "missing": 117
+          },
+          {
+            "id": "static:merchant:-78:2478",
+            "gap": 40.59126599315947,
+            "missing": 117
+          },
+          {
+            "id": "static:inn:3064:431",
+            "gap": 40.24360120289035,
+            "missing": 126
+          },
+          {
+            "id": "static:inn:-64:2569",
+            "gap": 40.24019709973433,
+            "missing": 126
+          },
+          {
+            "id": "static:castle:-45:3045",
+            "gap": 40.2161672101882,
+            "missing": 227
+          },
+          {
+            "id": "static:castle:3045:-45",
+            "gap": 40.00905457939815,
+            "missing": 227
+          },
+          {
+            "id": "static:merchant:3092:886",
+            "gap": 36.687719804730435,
+            "missing": 104
+          },
+          {
+            "id": "static:merchant:-92:2114",
+            "gap": 36.5802203368928,
+            "missing": 104
+          }
+        ],
+        "maxPositiveGt8": 18
+      },
+      "K": {
+        "n": 62,
+        "status": {
+          "moderate": 11,
+          "minor": 22,
+          "contact-sampled": 29
+        },
+        "samples": 6642,
+        "missing": 0,
+        "knownWorst": [
+          {
+            "id": "static:merchant:3078:522",
+            "gap": 3.341489766734,
+            "missing": 0
+          },
+          {
+            "id": "static:merchant:-78:2478",
+            "gap": 2.994346642348404,
+            "missing": 0
+          },
+          {
+            "id": "static:inn:3064:431",
+            "gap": 2.8625818181573806,
+            "missing": 0
+          },
+          {
+            "id": "static:inn:-64:2569",
+            "gap": 2.686368965370111,
+            "missing": 0
+          },
+          {
+            "id": "static:merchant:2387:-66",
+            "gap": 2.5736722631771123,
+            "missing": 0
+          },
+          {
+            "id": "static:merchant:613:3066",
+            "gap": 2.5271057954882146,
+            "missing": 0
+          },
+          {
+            "id": "static:castle:-45:3045",
+            "gap": 2.3758490971411597,
+            "missing": 0
+          },
+          {
+            "id": "static:castle:3045:-45",
+            "gap": 2.1918644819268884,
+            "missing": 0
+          }
+        ],
+        "maxPositiveGt8": 0
+      }
+    },
+    "separate-duel-island": {
+      "H": {
+        "n": 6,
+        "status": {
+          "partial": 6
+        },
+        "samples": 0,
+        "missing": 526,
+        "knownWorst": [],
+        "maxPositiveGt8": 0
+      },
+      "K": {
+        "n": 6,
+        "status": {
+          "moderate": 6
+        },
+        "samples": 526,
+        "missing": 0,
+        "knownWorst": [
+          {
+            "id": "static:gate:4500:1255",
+            "gap": 6,
+            "missing": 0
+          },
+          {
+            "id": "static:gate:4500:1745",
+            "gap": 6,
+            "missing": 0
+          },
+          {
+            "id": "static:gate:4755:1500",
+            "gap": 6,
+            "missing": 0
+          },
+          {
+            "id": "static:gate:4245:1500",
+            "gap": 6,
+            "missing": 0
+          },
+          {
+            "id": "static:shrine:4155:1500",
+            "gap": 2.0552649747205614,
+            "missing": 0
+          },
+          {
+            "id": "static:shrine:4845:1500",
+            "gap": 2.0552649747205614,
+            "missing": 0
+          }
+        ],
+        "maxPositiveGt8": 0
+      }
+    }
+  },
+  "matchedFrames": {
+    "exterior-merchant": {
+      "H": [
+        63,
+        453204,
+        122
+      ],
+      "K": [
+        63,
+        452640,
+        127
+      ],
+      "changedPixelsGt12": 22.80518766962418
+    },
+    "exterior-castle": {
+      "H": [
+        94,
+        363532,
+        129
+      ],
+      "K": [
+        94,
+        362968,
+        129
+      ],
+      "changedPixelsGt12": 29.085999269427347
+    }
+  }
+}
