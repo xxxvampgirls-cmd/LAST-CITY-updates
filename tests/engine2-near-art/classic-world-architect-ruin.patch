@@ -1,0 +1,51 @@
+--- classic-world-premium-precinct-c.mjs	2026-12-29 06:43:39.272327944 +0200
++++ classic-world-architect-ruin.mjs	2026-12-29 06:59:17.236046975 +0200
+@@ -540,6 +540,7 @@
+     const focalProfile=new URLSearchParams(location.search).get('focalBridge');
+     if(w.index===0&&focalProfile==='B')KIT['lantern-focal']='Props/SmartLantern-focal';
+     if(w.index===0&&new URLSearchParams(location.search).get('premiumPrecinct')==='1')KIT['ruin-smart']='Ruins/SmartRuin-strong';
++    if(w.index===0&&new URLSearchParams(location.search).get('architectRuin')==='1')KIT['ruin-architect']='Ruins/Architect-Ruin-Collapsed-Hall';
+     levelsReady??=prepareIndices().catch(e=>console.warn('Original foliage only',e));
+     if(!B.SceneLoader.IsPluginForExtensionAvailable('.glb'))throw Error('Classic requires Babylon glTF loader');
+     const queue=Object.keys(KIT).filter(k=>!library.has(k));
+@@ -1084,13 +1085,14 @@
+         natureMats[name]=m;
+       }
+     }
+-    const variantBases={'ruin-smart':'ruin','reed-focal':'grass','lantern-focal':'lantern',limestone:'crag',basalt:'crag',cedar:'bush',vermilion:'bush','sakura-rich':'sakura','maple-rich':'maple','sakura-landmark':'sakura'};
++    const variantBases={'ruin-architect':'ruin','ruin-smart':'ruin','reed-focal':'grass','lantern-focal':'lantern',limestone:'crag',basalt:'crag',cedar:'bush',vermilion:'bush','sakura-rich':'sakura','maple-rich':'maple','sakura-landmark':'sakura'};
+     const variantTints={limestone:[1.16,1.14,.97],basalt:[.84,.76,.91],cedar:[.75,1.06,.86],vermilion:[1.23,.81,.66]};
+     for(const a of layout){
+       if(natureActive?.ridgeArt?.isExteriorRidgePeak(a,valley.S))continue;
+       let key=library.has(a.asset)?a.asset:(a.asset==='bridge'?null:'crag');
+       if(!key||!library.has(key))continue;
+       if(key==='ruin'&&natureActive&&new URLSearchParams(location.search).get('premiumPrecinct')==='1'&&library.has('ruin-smart')&&Math.hypot(a.x-1230,a.y-816)<.001)key='ruin-smart';
++      if(key==='ruin'&&natureActive&&new URLSearchParams(location.search).get('architectRuin')==='1'&&library.has('ruin-architect')&&Math.hypot(a.x-1322.2254839696195,a.y-914.641624241664)<.001)key='ruin-architect';
+       if(natureActive&&new URLSearchParams(location.search).get('focalBridge')==='B'){
+         const b=valley.bridges[1],d=Math.hypot(a.x-b.x,a.y-b.y);
+         if(key==='grass'&&a.shoreToken&&d<320&&natureActive.art['reed-focal'])key='reed-focal';
+@@ -1113,13 +1115,13 @@
+     for(const [key,items] of grouped) {
+       const base=variantBases[key]||key,info=library.get(base),wind=WIND.has(base),tint=variantTints[key];
+       const art=natureActive?.art[key]||(['cedar','vermilion'].includes(key)?natureActive?.art.bush:null);
+-      let data=['lantern-focal','ruin-smart'].includes(key)?library.get(key).data:art?.data||info.data;
++      let data=['lantern-focal','ruin-smart','ruin-architect'].includes(key)?library.get(key).data:art?.data||info.data;
+       if(tint&&data.colors&&!(art&&['limestone','basalt'].includes(key))){
+         const colors=Float32Array.from(data.colors,(v,i)=>i%4===3?v:Math.min(1,v*tint[i%4]));
+         data=Object.assign(new B.VertexData(),data,{colors});
+       }
+       const artMat=art?(['crag','basalt','limestone','peak'].includes(key)?natureMats[key==='limestone'?'limestone':'rock']:['sakura','maple'].includes(base)?natureMats.tree:natureMats.green):null;
+-      const chosenMat=key==='ruin-smart'?(villageRuinMat??=surface('Smart Ruin existing neutral trim')):artMat||(key.includes('_flow')?spray:wind?leaf:['crag','peak','ruin','guardian','wall','fall'].includes(base)?stone:wood);
++      const chosenMat=['ruin-smart','ruin-architect'].includes(key)?(villageRuinMat??=surface('Smart Ruin existing neutral trim')):artMat||(key.includes('_flow')?spray:wind?leaf:['crag','peak','ruin','guardian','wall','fall'].includes(base)?stone:wood);
+       const mesh=geometry('classic / '+key,data,chosenMat);
+       mesh.useVertexColors=!!data.colors;
+       const matrices=new Float32Array(items.length*16);
+@@ -1410,7 +1412,7 @@
+   }
+   if(typeof window!=='undefined'&&new URLSearchParams(location.search).get('quarryLights')==='1')window.quarryLightsInspect=()=>{const b=batches.find(x=>x.key==='lantern-focal');return {plans:b?.extraLightPlans||[],pool:naturePools?.info(),baseVisible:b?.shown.length||0,lightCount:b?.lightCount||0,enabled:b?.light?.isEnabled()||false,sourceTriangles:b?.light?.getTotalIndices()/3,mat:b?.light?.material?.name,sceneLightCount:scene.lights.length};};
+   if(typeof window!=='undefined')window.naturePreviewInspect=()=>({status:natureStatus,pools:naturePools?.info()||null,embeddedExteriorPeaks:natureEmbeddedPeaks,active:!!natureActive,batches:batches.filter(b=>b.engine2Landmark||b.engine2RockActive||b.engine2OrdinaryAiryActive||['pine','bamboo','grass','flower','bush','cedar','vermilion'].includes(b.key)).map(b=>({key:b.key,items:b.items.length,visible:b.shown.length,ghost:b.ghost?.isEnabled()||false,level:b.level,triangles:b.mesh.getTotalIndices()/3,alphaTest:b.mesh.material.needAlphaTesting()})),total:batches.reduce((n,b)=>n+b.items.length,0)});
+-  return {prepare,setup,update,clear,preflightBridgeFragments,bindVillageRuinTrim:tex=>{if(villageRuinMat&&tex)villageRuinMat.diffuseTexture=tex;},shadowCasters:()=>batches.filter(b=>/^(sakura|maple|sakura-rich|maple-rich|sakura-landmark|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|ruin-smart|lantern)$/.test(b.key)).map(b=>b.mesh).concat(bridgeCasters,nightLairCasters),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:bridgeState?.bridges.some(b=>!bridgeState.isPassable(b)&&bridgeState.onDeck(b,{x,y}))?valley.land(x,y):valley?.height(x,y)||0,
++  return {prepare,setup,update,clear,preflightBridgeFragments,bindVillageRuinTrim:tex=>{if(villageRuinMat&&tex)villageRuinMat.diffuseTexture=tex;},shadowCasters:()=>batches.filter(b=>/^(sakura|maple|sakura-rich|maple-rich|sakura-landmark|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|ruin-smart|ruin-architect|lantern)$/.test(b.key)).map(b=>b.mesh).concat(bridgeCasters,nightLairCasters),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:bridgeState?.bridges.some(b=>!bridgeState.isPassable(b)&&bridgeState.onDeck(b,{x,y}))?valley.land(x,y):valley?.height(x,y)||0,
+     info:()=>({naturePreview:{...natureStatus,active:!!natureActive},bridgeVisuals:bridgeVisuals.map(q=>({id:q.id,variant:q.variant,wear:q.wear||0,triangles:q.triangles,water:q.variant==='closed'||q.variant==='repairing',debris:q.rubble.isEnabled()})),terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,droneCanopyFocus:lastDroneX,droneCanopyFaded,
+       sceneryGLB:Object.keys(KIT).filter(key=>library.has(key)).length,sceneryPlaced:worldInstances,sceneryErrors:failures.size,
+       nightPanels:batches.reduce((n,b)=>n+(b.light?.isEnabled()?b.light.thinInstanceCount:0),0),foliageLevels:batches.filter(b=>b.lods).map(b=>b.level),sceneryVisible:batches.reduce((n,b)=>n+b.shown.length,0)}),

@@ -1,0 +1,205 @@
+{
+  "status": "PASS_NATIVE_ARCHITECT_RUIN_INVARIANTS_ONLY",
+  "crossRunComparison": true,
+  "nativeQueryProfile": "C",
+  "worldExact": true,
+  "bankExact": true,
+  "paletteExact": true,
+  "allOtherItemsExact": true,
+  "FMarkedExact": 272,
+  "villageMarkedExact": 166,
+  "firstRuinExact": true,
+  "secondRuin": {
+    "at": [
+      1322.2254839696195,
+      914.641624241664
+    ],
+    "authoredR": 37.38,
+    "nativeR": 38.87520000000001,
+    "nativeH": 57.25229493013083,
+    "meshTriangles": [
+      1572,
+      1479
+    ],
+    "texture": "Nature fortress trim",
+    "ready": true
+  },
+  "capturedTowerRootsExact": 11,
+  "frames": [
+    {
+      "label": "village-day-overhead",
+      "counts": {
+        "C": [
+          89,
+          264395,
+          134
+        ],
+        "D": [
+          89,
+          264209,
+          134
+        ]
+      },
+      "delta": [
+        0,
+        -186,
+        0
+      ],
+      "countsTailStable": {
+        "C": true,
+        "D": true
+      },
+      "cameraDelta": 4.547473508864641e-13,
+      "cpuMedianMs": [
+        7,
+        4.399999999906868
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 2.3799460825305587
+    },
+    {
+      "label": "village-day-third",
+      "counts": {
+        "C": [
+          169,
+          967506,
+          142
+        ],
+        "D": [
+          171,
+          967320,
+          142
+        ]
+      },
+      "delta": [
+        2,
+        -186,
+        0
+      ],
+      "countsTailStable": {
+        "C": true,
+        "D": true
+      },
+      "cameraDelta": 0.0,
+      "cpuMedianMs": [
+        9,
+        7
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 2.2578317690424368
+    },
+    {
+      "label": "village-mirror-overhead",
+      "counts": {
+        "C": [
+          92,
+          264875,
+          142
+        ],
+        "D": [
+          92,
+          264875,
+          142
+        ]
+      },
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "countsTailStable": {
+        "C": true,
+        "D": true
+      },
+      "cameraDelta": 0.0,
+      "cpuMedianMs": [
+        5.399999999906868,
+        5.400000000023283
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 0.0
+    },
+    {
+      "label": "village-night-overhead",
+      "counts": {
+        "C": [
+          93,
+          271636,
+          134
+        ],
+        "D": [
+          93,
+          271450,
+          134
+        ]
+      },
+      "delta": [
+        0,
+        -186,
+        0
+      ],
+      "countsTailStable": {
+        "C": true,
+        "D": true
+      },
+      "cameraDelta": 4.547473508864641e-13,
+      "cpuMedianMs": [
+        4.900000000023283,
+        5
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 2.210586058137885
+    },
+    {
+      "label": "village-night-third",
+      "counts": {
+        "C": [
+          200,
+          1014859,
+          142
+        ],
+        "D": [
+          202,
+          1014673,
+          142
+        ]
+      },
+      "delta": [
+        2,
+        -186,
+        0
+      ],
+      "countsTailStable": {
+        "C": true,
+        "D": true
+      },
+      "cameraDelta": 0.0,
+      "cpuMedianMs": [
+        8,
+        8.099999999976717
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "diffGt12Pct": 2.0428864261412176
+    }
+  ],
+  "errors": [],
+  "artApproval": false,
+  "releaseApproval": false,
+  "deviceFPSVerified": false,
+  "fullRegressionVerified": false
+}
