@@ -1,0 +1,290 @@
+{
+  "experiment": "EXP020",
+  "profile": "B rejected",
+  "authoritativeSnapshotEqual": {
+    "w": true,
+    "items": true,
+    "bank": true,
+    "palette": true
+  },
+  "views": [
+    {
+      "label": "bridge-day",
+      "sameCamera": true,
+      "time": 150,
+      "A": [
+        139,
+        131146,
+        134
+      ],
+      "B": [
+        139,
+        137206,
+        134
+      ],
+      "cpuA": 5.600000000034925,
+      "cpuB": 6
+    },
+    {
+      "label": "bridge-night",
+      "sameCamera": true,
+      "time": 390,
+      "A": [
+        180,
+        144059,
+        134
+      ],
+      "B": [
+        180,
+        150119,
+        134
+      ],
+      "cpuA": 6.900000000023283,
+      "cpuB": 6.599999999976717
+    },
+    {
+      "label": "shore-third-day",
+      "sameCamera": true,
+      "time": 150,
+      "A": [
+        233,
+        1045583,
+        136
+      ],
+      "B": [
+        232,
+        1051109,
+        136
+      ],
+      "cpuA": 9.600000000034925,
+      "cpuB": 9.800000000046566
+    },
+    {
+      "label": "shore-third-night",
+      "sameCamera": true,
+      "time": 390,
+      "A": [
+        292,
+        1092862,
+        136
+      ],
+      "B": [
+        291,
+        1098388,
+        136
+      ],
+      "cpuA": 10.799999999988358,
+      "cpuB": 9.20000000006985
+    }
+  ],
+  "meshChanges": {
+    "old": [
+      {
+        "name": "garden sector 0:0",
+        "p": 3413262259,
+        "i": 2864481733,
+        "n": 3091244023,
+        "tri": 2048,
+        "cells": 0
+      },
+      {
+        "name": "garden sector 32:0",
+        "p": 2040308537,
+        "i": 2864481733,
+        "n": 1141447247,
+        "tri": 2048,
+        "cells": 0
+      },
+      {
+        "name": "garden sector 64:0",
+        "p": 3022748418,
+        "i": 2864481733,
+        "n": 1711509920,
+        "tri": 2048,
+        "cells": 0
+      },
+      {
+        "name": "garden sector 96:0",
+        "p": 2465969827,
+        "i": 2864481733,
+        "n": 4093796038,
+        "tri": 2048,
+        "cells": 0
+      },
+      {
+        "name": "garden sector 0:32",
+        "p": 2746300798,
+        "i": 2864481733,
+        "n": 471142140,
+        "tri": 2048,
+        "cells": 0
+      },
+      {
+        "name": "garden sector 32:32",
+        "p": 85952089,
+        "i": 3528747933,
+        "n": 2723351431,
+        "tri": 4898,
+        "cells": 95
+      },
+      {
+        "name": "garden sector 64:32",
+        "p": 2544894091,
+        "i": 4049693685,
+        "n": 3711720080,
+        "tri": 2228,
+        "cells": 6
+      },
+      {
+        "name": "garden sector 96:32",
+        "p": 4231630986,
+        "i": 2864481733,
+        "n": 4036484077,
+        "tri": 2048,
+        "cells": 0
+      },
+      {
+        "name": "garden sector 0:64",
+        "p": 4281174930,
+        "i": 2864481733,
+        "n": 2842088943,
+        "tri": 2048,
+        "cells": 0
+      },
+      {
+        "name": "garden sector 32:64",
+        "p": 431150215,
+        "i": 2702598837,
+        "n": 2204847066,
+        "tri": 2228,
+        "cells": 6
+      },
+      {
+        "name": "garden sector 64:64",
+        "p": 1567832822,
+        "i": 760951965,
+        "n": 3702351571,
+        "tri": 4898,
+        "cells": 95
+      },
+      {
+        "name": "garden sector 96:64",
+        "p": 3244265858,
+        "i": 2864481733,
+        "n": 3188697506,
+        "tri": 2048,
+        "cells": 0
+      },
+      {
+        "name": "garden sector 0:96",
+        "p": 1615184483,
+        "i": 2864481733,
+        "n": 4208089836,
+        "tri": 2048,
+        "cells": 0
+      },
+      {
+        "name": "garden sector 32:96",
+        "p": 2431343026,
+        "i": 2864481733,
+        "n": 4223281058,
+        "tri": 2048,
+        "cells": 0
+      },
+      {
+        "name": "garden sector 64:96",
+        "p": 984181497,
+        "i": 2864481733,
+        "n": 3289960891,
+        "tri": 2048,
+        "cells": 0
+      },
+      {
+        "name": "garden sector 96:96",
+        "p": 724928038,
+        "i": 2864481733,
+        "n": 3844944826,
+        "tri": 2048,
+        "cells": 0
+      },
+      {
+        "name": "river of lanterns",
+        "p": 1060653103,
+        "i": 2527167301,
+        "n": 1684968223,
+        "tri": 7200,
+        "cells": 0
+      },
+      {
+        "name": "vermilion stone crossing",
+        "p": 2831042257,
+        "i": 2347637685,
+        "n": 1999411741,
+        "tri": 1364,
+        "cells": 0
+      },
+      {
+        "name": "vermilion stone crossing",
+        "p": 3896323015,
+        "i": 2347637685,
+        "n": 3524814179,
+        "tri": 1364,
+        "cells": 0
+      },
+      {
+        "name": "vermilion stone crossing",
+        "p": 4238681070,
+        "i": 2347637685,
+        "n": 1765609571,
+        "tri": 1364,
+        "cells": 0
+      }
+    ],
+    "contact": [
+      {
+        "name": "garden sector 32:32",
+        "p": 85952089,
+        "i": 3528747933,
+        "n": 2723351431,
+        "tri": 4898,
+        "cells": 95
+      },
+      {
+        "name": "garden sector 64:32",
+        "p": 2544894091,
+        "i": 4049693685,
+        "n": 3711720080,
+        "tri": 2228,
+        "cells": 6
+      },
+      {
+        "name": "garden sector 32:64",
+        "p": 431150215,
+        "i": 2702598837,
+        "n": 2204847066,
+        "tri": 2228,
+        "cells": 6
+      },
+      {
+        "name": "garden sector 64:64",
+        "p": 1567832822,
+        "i": 760951965,
+        "n": 3702351571,
+        "tri": 4898,
+        "cells": 95
+      }
+    ],
+    "shader": {
+      "active": true,
+      "mode": "B",
+      "ready": true,
+      "defines": "#define MATERIALPLUGIN_1\n#define DETAILDIRECTUV 0\n#define DETAIL_NORMALBLENDMETHOD 0\n#define MATERIALPLUGIN_9\n#define LC_SMART_RIVER\n#define LC_SMART_RIVER_RICH\n#define LC_FOCAL_DEPTH\n#define UV1\n#define PREPASS_COLOR_INDEX -1\n#define PREPASS_IRRADIANCE_LEGACY_INDEX -1\n#define PREPASS_IRRADIANCE_INDEX -1\n#define PREPASS_ALBEDO_INDEX -1\n#define PREPASS_ALBEDO_SQRT_INDEX -1\n#define PREPASS_DEPTH_INDEX -1\n#define PREPASS_SCREENSPACE_DEPTH_INDEX -1\n#define PREPASS_NORMALIZED_VIEW_DEPTH_INDEX -1\n#define PREPASS_NORMAL_INDEX -1\n#define PREPASS_WORLD_NORMAL_INDEX -1\n#define PREPASS_POSITION_INDEX -1\n#define PREPASS_LOCAL_POSITION_INDEX -1\n#define PREPASS_VELOCITY_INDEX -1\n#define PREPASS_VELOCITY_LINEAR_INDEX -1\n#define PREPASS_REFLECTIVITY_INDEX -1\n#define PREPASS_OBJECT_ID_INDEX -1\n#define PREPASS_MESH_BLEND_TAG_INDEX -1\n#define SCENE_MRT_COUNT 0\n#define IMAGEPROCESSING\n#define VIGNETTE\n#define VIGNETTEBLENDMODEMULTIPLY\n#define TONEMAPPING 0\n#define CONTRAST\n#define SAMPLER3DGREENDEPTH\n#define SAMPLER3DBGRMAP\n#define EXPOSURE\n#define DIFFUSE\n#define DIFFUSEDIRECTUV 0\n#define AMBIENTDIRECTUV 0\n#define OPACITYDIRECTUV 0\n#define EMISSIVEDIRECTUV 0\n#define SPECULARDIRECTUV 0\n#define BUMPDIRECTUV 0\n#define ALPHAFROMDIFFUSE\n#define SPECULARTERM\n#define NORMAL\n#define NUM_BONE_INFLUENCERS 0\n#define BonesPerMesh 0\n#define LIGHTMAPDIRECTUV 0\n#define SHADOWFLOAT\n#define NUM_MORPH_INFLUENCERS 0\n#define ALPHABLEND\n#define CAMERA_ORTHOGRAPHIC\n#define AREALIGHTSUPPORTED\n#define VERTEX_PULLING_USE_INDEX_BUFFER\n#define RIGHT_HANDED\n#define CLUSTLIGHT_SLICES 0\n#define CLUSTLIGHT_BATCH 0\n#define TEXTURE_REPETITION_MODE 0\n#define LIGHT0\n#define HEMILIGHT0\n#define LIGHT1\n#define DIRLIGHT1\n#define SHADOW1\n#define SHADOWPCF1\n#define LIGHT2\n#define POINTLIGHT2\n#define SHADOWS\n#define LIGHTCOUNT 3\n#define MAXLIGHTCOUNT 3\n",
+      "sourceContains": true,
+      "noNewSampler": true,
+      "vertices": 3971,
+      "indices": 21600,
+      "material": "StandardMaterial"
+    }
+  },
+  "limitations": "Software WebGL; no GPU timer. Pure safety margin tested; actual per-triangle audit metadata not captured. No full-match run on rejected variant."
+}

@@ -1,0 +1,62 @@
+--- classic-world-quarry-lights-wide.mjs	2026-12-28 23:41:30.711033571 +0200
++++ classic-world-river-contact.mjs	2026-12-29 02:03:16.085235165 +0200
+@@ -1,3 +1,4 @@
++import {makeContactBed,tessellateContactTile,makeContactWater} from './river-contact-bed.mjs?v=2';
+ import {lampPanelMatrix,appendVisibleLampMatrices,quarryPoolEntries} from './quarry-light-kit.mjs?v=1';
+ import {installSmartGround,smartGroundBackend} from './smart-ground-detail.mjs?v=1';
+ import {paintQuarryTerrace,quarryLandmarkPlan} from './quarry-landmark-kit.mjs?v=1';
+@@ -648,8 +649,11 @@
+     }
+     return canvas;
+   }
++  let contactBed=null;
+   function makeLand(w,layout){
+     const {n,step,samples,S}=valley,res=natureGroundRes(valley);
++    const contactMode=new URLSearchParams(location.search).get('riverContact');
++    contactBed=w.index===0&&natureActive&&!scene.getEngine().isWebGPU&&['B','C'].includes(contactMode)?makeContactBed(w,valley,valley.bridges[1],contactMode):null;
+     const canvas=natureActive?.canvas||paintGroundCanvas(w,valley,layout,res),tex=dynamic('garden atlas',res,res);
+     if(natureActive)natureActive.canvas=null;
+     tex.getContext().drawImage(canvas,0,0);tex.update(false);
+@@ -688,7 +692,21 @@
+           tile.positions.push(p[k*3],p[k*3+1],p[k*3+2]);tile.normals.push(normals[k*3],normals[k*3+1],normals[k*3+2]);tile.uvs.push(uv[k*2],uv[k*2+1]);
+           if(u<wp-1&&v<hp-1)tile.indices.push(t,t+wp,t+1,t+1,t+wp,t+wp+1);
+         }
+-        geometry('garden sector '+i+':'+j,tile,m).freezeWorldMatrix();
++        const contactTile=contactBed?tessellateContactTile(tile,wp,hp,contactBed):tile;
++        const mesh=geometry('garden sector '+i+':'+j,contactTile===tile?tile:Object.assign(new B.VertexData(),contactTile),m);mesh.freezeWorldMatrix();
++        if(contactTile.tessellatedCells){
++          let changed=0,unsafe=0,maxDelta=0;
++          const P=contactTile.positions,I=contactTile.indices;
++          for(let k=0;k<I.length;k+=3){
++            const a=I[k]*3,b=I[k+1]*3,c=I[k+2]*3;
++            if([a,b,c].every(q=>Math.abs(P[q+1]-valley.land(P[q],P[q+2]))<1e-5))continue;
++            for(const weights of [[1,0,0],[0,1,0],[0,0,1],[.5,.5,0],[0,.5,.5],[.5,0,.5],[1/3,1/3,1/3]]){
++              const [u,v,wgt]=weights,x=P[a]*u+P[b]*v+P[c]*wgt,z=P[a+2]*u+P[b+2]*v+P[c+2]*wgt,y=P[a+1]*u+P[b+1]*v+P[c+1]*wgt,delta=Math.abs(y-valley.land(x,z));
++              if(delta<1e-5)continue;changed++;maxDelta=Math.max(maxDelta,delta);if(!w.river.blocked(x,z)||valley.bridges.some(b=>Math.hypot(x-b.x,z-b.y)<=108))unsafe++;
++            }
++          }
++          mesh.metadata={...mesh.metadata,contactCells:contactTile.tessellatedCells,contactAudit:{changed,unsafe,maxDelta}};
++        }
+       }
+     }
+     // Stitch a non-playable mossy foothill shoulder to the exact terrain edge.
+@@ -864,12 +882,16 @@
+       }
+       const k=i*2;if(i)idx.push(k-2,k-1,k,k-1,k+1,k);
+     }
+-    Object.assign(d,smoothShore?shorelineRiverGeometry(valley):{positions:p,indices:idx,normals,uvs:uv});
++    const originalWater=smoothShore?shorelineRiverGeometry(valley):{positions:p,indices:idx,normals,uvs:uv};
++    const fitted=contactBed&&smoothShore?makeContactWater(originalWater,contactBed):originalWater;
++    Object.assign(d,{positions:fitted.positions,indices:fitted.indices,normals:fitted.normals,uvs:fitted.uvs});
+     const riverMesh=geometry('river of lanterns',d,mat);riverMesh.freezeWorldMatrix();
+     const smartProfile=new URLSearchParams(location.search).get('smartRiver');
+     if(natureActive&&recessed&&['A','B'].includes(smartProfile)){
+-      const focal=new URLSearchParams(location.search).get('focalBridge');if(['A','B'].includes(focal)){const bridge=valley.bridges[1],rocks=(natureActive?.layout||[]).filter(a=>a.shoreToken&&a.asset==='crag'&&Math.hypot(a.x-bridge.x,a.y-bridge.y)<450);riverMesh.setVerticesData('lcRiverField',buildFocalField(d.positions,valley,bridge,rocks),false,4);}
+-      const smart=['A','B'].includes(focal)?installFocalRiverShader(B,mat,smartProfile):installSmartRiverShader(B,mat,smartProfile);
++      const focal=new URLSearchParams(location.search).get('focalBridge');if(['A','B'].includes(focal)){const bridge=valley.bridges[1],rocks=(natureActive?.layout||[]).filter(a=>a.shoreToken&&a.asset==='crag'&&Math.hypot(a.x-bridge.x,a.y-bridge.y)<450);const field=buildFocalField(d.positions,valley,bridge,rocks);
++      if(contactBed&&fitted.depthField)for(let i=0;i<field.length/4;i++){const x=d.positions[i*3],z=d.positions[i*3+2],s=contactBed.strength(x,z);field[i*4+1]=s;field[i*4+3]=0;if(s){field[i*4]=Math.max(0,Math.min(1,(d.positions[i*3+1]-contactBed.height(x,z))/11.5));field[i*4+1]=s;field[i*4+3]=fitted.depthField[i];}}
++      riverMesh.setVerticesData('lcRiverField',field,false,4);}
++      const smart=['A','B'].includes(focal)?installFocalRiverShader(B,mat,smartProfile,!!contactBed):installSmartRiverShader(B,mat,smartProfile);
+       if(smart.active&&new URLSearchParams(location.search).get('smartRiverLab')==='1'){
+         window.smartRiverSelect=mode=>smart.plugin.select(mode);
+         window.smartRiverInspect=()=>{const fx=riverMesh.subMeshes[0]?.effect,src=fx?.getFragmentShaderSource?.()||fx?._fragmentSourceCode||'';return {active:true,mode:smart.plugin.mode,ready:mat.isReady(riverMesh,false),defines:fx?.defines||'',sourceContains:src.includes('lcRiverNoise'),noNewSampler:!src.includes('lcRiverSampler'),vertices:riverMesh.getTotalVertices(),indices:riverMesh.getTotalIndices(),material:mat.getClassName()}}
