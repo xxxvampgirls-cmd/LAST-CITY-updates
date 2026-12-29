@@ -52,7 +52,7 @@ const server=require('http').createServer((req,res)=>{
   const id=touch?'phone':'desktop',errors=[];
   const p=await browser.newPage({viewport:touch?{width:844,height:390}:{width:1280,height:720},hasTouch:touch,isMobile:touch});
   p.on('pageerror',e=>{if(errors.length<4){errors.push(e.message);console.log(e.stack?.slice(0,400))}});
-  p.on('console',m=>{if(['warning','error'].includes(m.type()))console.log(m.text().slice(0,140))});
+  p.on('console',m=>{const t=m.text();if(t.startsWith('[reset-audit]'))console.log(t);else if(['warning','error'].includes(m.type()))console.log(t.slice(0,140))});
   await p.goto(new URL(touch?'?ronin=1':'?ronin=1&farview=1&farflora=1&farfloraAudit=1',process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
   if(process.env.CI)await p.evaluate(()=>{document.getElementById('classicQuality').value='Low'});
   // Commands below belong to Ronin. Fresh profiles may default to Mayk.
@@ -128,7 +128,11 @@ const server=require('http').createServer((req,res)=>{
    });
    console.log(actions);
    assert.deepEqual(actions,[['Attack01','Attack02','Attack03','JumpAttack','Death','Respawn'],true]);
-   await p.evaluate(()=>reset(0));await p.waitForFunction(()=>!assetLoading&&time>.25);
+   // Diagnose the actual reset failure without relaxing the readiness timeout.
+   await p.evaluate(require('./classic-reset-readiness-audit.cjs'));
+   await p.evaluate(()=>reset(0));
+   await p.waitForFunction(()=>!assetLoading&&time>.25);
+   console.log('[reset-audit] complete',JSON.stringify(await p.evaluate(()=>window.__finishResetReadinessAudit?.())));
    const result=await p.evaluate(()=>{player.lane??=1;
     for(let i=0;i<72000&&!over;i++){
      update(.05);if(alive(player)&&!over)bot(player,.05);
