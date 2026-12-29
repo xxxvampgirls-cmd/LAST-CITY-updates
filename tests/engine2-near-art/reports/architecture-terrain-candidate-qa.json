@@ -1,0 +1,1310 @@
+{
+  "status": "NATIVE_ARCHITECTURE_TERRAIN_AUDIT_PARTIAL_COVERAGE",
+  "runtimeExclusions": [
+    "honour shrine outside playable terrain; camp interiors and bridge geometry separate systems",
+    "visible floor penetration sampled only classified low flat source ruin faces; ordinary building floors unverified",
+    "exterior scenery source/native inventory present but terrain support not sampled outside world bounds"
+  ],
+  "sourceCoverage": 104,
+  "nativeCoverage": 86,
+  "sampledCoverage": 18,
+  "worldExact": null,
+  "byKind": {
+    "castle": {
+      "source": 2,
+      "native": 2,
+      "sampled": 0,
+      "withSupport": 0,
+      "withFloor": 0
+    },
+    "citadel": {
+      "source": 2,
+      "native": 1,
+      "sampled": 1,
+      "withSupport": 1,
+      "withFloor": 0
+    },
+    "forge": {
+      "source": 2,
+      "native": 2,
+      "sampled": 0,
+      "withSupport": 0,
+      "withFloor": 0
+    },
+    "gate": {
+      "source": 8,
+      "native": 8,
+      "sampled": 4,
+      "withSupport": 4,
+      "withFloor": 0
+    },
+    "house": {
+      "source": 4,
+      "native": 4,
+      "sampled": 0,
+      "withSupport": 0,
+      "withFloor": 0
+    },
+    "inn": {
+      "source": 6,
+      "native": 6,
+      "sampled": 0,
+      "withSupport": 0,
+      "withFloor": 0
+    },
+    "merchant": {
+      "source": 8,
+      "native": 8,
+      "sampled": 0,
+      "withSupport": 0,
+      "withFloor": 0
+    },
+    "ruin": {
+      "source": 6,
+      "native": 6,
+      "sampled": 6,
+      "withSupport": 6,
+      "withFloor": 2
+    },
+    "shrine": {
+      "source": 12,
+      "native": 12,
+      "sampled": 6,
+      "withSupport": 6,
+      "withFloor": 0
+    },
+    "tower": {
+      "source": 18,
+      "native": 1,
+      "sampled": 1,
+      "withSupport": 1,
+      "withFloor": 0
+    },
+    "villa": {
+      "source": 4,
+      "native": 4,
+      "sampled": 0,
+      "withSupport": 0,
+      "withFloor": 0
+    },
+    "wall": {
+      "source": 32,
+      "native": 32,
+      "sampled": 0,
+      "withSupport": 0,
+      "withFloor": 0
+    }
+  },
+  "severityCounts": {
+    "P0": 11,
+    "P1": 4,
+    "PASS_SAMPLED": 3
+  },
+  "priorities": [
+    {
+      "id": "static:ruin:1677.7745160303805:2085.358375758336",
+      "kind": "ruin",
+      "asset": "ruin",
+      "scope": "interior",
+      "x": 1677.7745160303805,
+      "z": 2085.358375758336,
+      "severity": "P0",
+      "supportSamples": 138,
+      "floorSamples": 0,
+      "footprintTerrainSamples": 399,
+      "transformedLocalSamples": 537,
+      "contactSampleKinds": {
+        "contact_vertex": 21,
+        "contact_edge": 117
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 21,
+        "contact_edge": 137
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 0,
+      "supportGapStats": {
+        "min": -1.6831278915587262,
+        "median": 16.384132247100162,
+        "p95": 23.296308287847587,
+        "max": 25.403984984829997
+      },
+      "floorPenetrationStats": null,
+      "gapGt2": 133,
+      "gapGt8": 127,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": 25.403984984829997,
+      "maxFloorPenetration": null,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": 25.403984984829997,
+          "x": 1627.998552142493,
+          "z": 2070.3790040513604,
+          "terrainY": 9.15957444950503,
+          "kind": "contact_vertex",
+          "part": "ruin",
+          "supportY": 34.563559434335026
+        }
+      ],
+      "coverageCaveats": [
+        "No classified low visible/walkable floor candidate samples: penetration status unknown."
+      ]
+    },
+    {
+      "id": "static:ruin:578.7273629878212:747.1588283458128",
+      "kind": "ruin",
+      "asset": "ruin",
+      "scope": "interior",
+      "x": 578.7273629878212,
+      "z": 747.1588283458128,
+      "severity": "P0",
+      "supportSamples": 120,
+      "floorSamples": 0,
+      "footprintTerrainSamples": 323,
+      "transformedLocalSamples": 443,
+      "contactSampleKinds": {
+        "contact_vertex": 21,
+        "contact_edge": 99
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 21,
+        "contact_edge": 119
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 0,
+      "supportGapStats": {
+        "min": -1.8963916242531482,
+        "median": 13.581385502160648,
+        "p95": 18.50277443868034,
+        "max": 20.985985726409815
+      },
+      "floorPenetrationStats": null,
+      "gapGt2": 115,
+      "gapGt8": 108,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": 20.985985726409815,
+      "maxFloorPenetration": null,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": 20.985985726409815,
+          "x": 555.355847318897,
+          "z": 706.3466172453468,
+          "terrainY": 12.580924485696587,
+          "kind": "contact_vertex",
+          "part": "ruin",
+          "supportY": 33.5669102121064
+        }
+      ],
+      "coverageCaveats": [
+        "No classified low visible/walkable floor candidate samples: penetration status unknown."
+      ]
+    },
+    {
+      "id": "static:ruin:2421.272637012179:2252.8411716541873",
+      "kind": "ruin",
+      "asset": "ruin",
+      "scope": "interior",
+      "x": 2421.272637012179,
+      "z": 2252.8411716541873,
+      "severity": "P0",
+      "supportSamples": 120,
+      "floorSamples": 0,
+      "footprintTerrainSamples": 323,
+      "transformedLocalSamples": 443,
+      "contactSampleKinds": {
+        "contact_vertex": 21,
+        "contact_edge": 99
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 21,
+        "contact_edge": 119
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 0,
+      "supportGapStats": {
+        "min": -1.8963916242531553,
+        "median": 13.581385502160494,
+        "p95": 18.50277443868015,
+        "max": 20.98598572640974
+      },
+      "floorPenetrationStats": null,
+      "gapGt2": 115,
+      "gapGt8": 108,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": 20.98598572640974,
+      "maxFloorPenetration": null,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": 20.98598572640974,
+          "x": 2444.644152681103,
+          "z": 2293.653382754653,
+          "terrainY": 12.580924485696539,
+          "kind": "contact_vertex",
+          "part": "ruin",
+          "supportY": 33.56691021210628
+        }
+      ],
+      "coverageCaveats": [
+        "No classified low visible/walkable floor candidate samples: penetration status unknown."
+      ]
+    },
+    {
+      "id": "static:ruin:1770:2184",
+      "kind": "ruin",
+      "asset": "ruin",
+      "scope": "interior",
+      "x": 1770,
+      "z": 2184,
+      "severity": "P0",
+      "supportSamples": 98,
+      "floorSamples": 0,
+      "footprintTerrainSamples": 240,
+      "transformedLocalSamples": 338,
+      "contactSampleKinds": {
+        "contact_vertex": 21,
+        "contact_edge": 77
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 21,
+        "contact_edge": 97
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 0,
+      "supportGapStats": {
+        "min": -1.3453310600170596,
+        "median": 11.010477558126329,
+        "p95": 16.02550105527651,
+        "max": 18.210108372195236
+      },
+      "floorPenetrationStats": null,
+      "gapGt2": 92,
+      "gapGt8": 82,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": 18.210108372195236,
+      "maxFloorPenetration": null,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": 18.210108372195236,
+          "x": 1735.427068745838,
+          "z": 2203.319335043375,
+          "terrainY": 20.094006083981533,
+          "kind": "contact_vertex",
+          "part": "ruin",
+          "supportY": 38.30411445617677
+        }
+      ],
+      "coverageCaveats": [
+        "No classified low visible/walkable floor candidate samples: penetration status unknown."
+      ]
+    },
+    {
+      "id": "static:shrine:1090:743",
+      "kind": "shrine",
+      "asset": "shrine",
+      "scope": "interior",
+      "x": 1090,
+      "z": 743,
+      "severity": "P0",
+      "supportSamples": 143,
+      "floorSamples": 0,
+      "footprintTerrainSamples": 224,
+      "transformedLocalSamples": 367,
+      "contactSampleKinds": {
+        "contact_vertex": 28,
+        "contact_edge": 115
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 28,
+        "contact_edge": 143
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 0,
+      "supportGapStats": {
+        "min": -2.285959614676159,
+        "median": 5.395706505947317,
+        "p95": 11.274779935539286,
+        "max": 14.448562884067467
+      },
+      "floorPenetrationStats": null,
+      "gapGt2": 127,
+      "gapGt8": 31,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": 14.448562884067467,
+      "maxFloorPenetration": null,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": 14.448562884067467,
+          "x": 1054.8985378157897,
+          "z": 739.33796711156,
+          "terrainY": 22.922811617478768,
+          "kind": "contact_vertex",
+          "part": "shrine",
+          "supportY": 37.371374501546235
+        }
+      ],
+      "coverageCaveats": [
+        "No classified low visible/walkable floor candidate samples: penetration status unknown."
+      ]
+    },
+    {
+      "id": "static:shrine:1910:2257",
+      "kind": "shrine",
+      "asset": "shrine",
+      "scope": "interior",
+      "x": 1910,
+      "z": 2257,
+      "severity": "P0",
+      "supportSamples": 143,
+      "floorSamples": 0,
+      "footprintTerrainSamples": 224,
+      "transformedLocalSamples": 367,
+      "contactSampleKinds": {
+        "contact_vertex": 28,
+        "contact_edge": 115
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 28,
+        "contact_edge": 143
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 0,
+      "supportGapStats": {
+        "min": -2.2859596146762016,
+        "median": 5.395706505947203,
+        "p95": 11.27477993553925,
+        "max": 14.448562884067442
+      },
+      "floorPenetrationStats": null,
+      "gapGt2": 127,
+      "gapGt8": 31,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": 14.448562884067442,
+      "maxFloorPenetration": null,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": 14.448562884067442,
+          "x": 1945.1014621842103,
+          "z": 2260.6620328884396,
+          "terrainY": 22.9228116174788,
+          "kind": "contact_vertex",
+          "part": "shrine",
+          "supportY": 37.37137450154624
+        }
+      ],
+      "coverageCaveats": [
+        "No classified low visible/walkable floor candidate samples: penetration status unknown."
+      ]
+    },
+    {
+      "id": "static:ruin:1230:816",
+      "kind": "ruin",
+      "asset": "ruin",
+      "scope": "interior",
+      "x": 1230,
+      "z": 816,
+      "severity": "P0",
+      "supportSamples": 109,
+      "floorSamples": 16,
+      "footprintTerrainSamples": 210,
+      "transformedLocalSamples": 335,
+      "contactSampleKinds": {
+        "contact_vertex": 16,
+        "contact_edge": 93
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 16,
+        "contact_edge": 109
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 1,
+      "supportGapStats": {
+        "min": -1.390324464018839,
+        "median": 6.826580856880078,
+        "p95": 11.150688047233189,
+        "max": 13.861916567716179
+      },
+      "floorPenetrationStats": {
+        "min": -13.42029496722644,
+        "median": -9.644616097446756,
+        "p95": -3.8542685059902695,
+        "max": -3.8542685059902695
+      },
+      "gapGt2": 103,
+      "gapGt8": 38,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": 13.861916567716179,
+      "maxFloorPenetration": -3.8542685059902695,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": 13.861916567716179,
+          "x": 1256.648908642111,
+          "z": 798.2805376905549,
+          "terrainY": 24.442197888460605,
+          "kind": "contact_vertex",
+          "part": "ruin-smart",
+          "supportY": 38.304114456176784
+        },
+        {
+          "type": "maxFloorPenetration",
+          "value": -3.8542685059902695,
+          "x": 1235.537629238682,
+          "z": 821.9010977999875,
+          "terrainY": 38.87887954517409,
+          "kind": "floor_visible",
+          "part": "ruin-smart",
+          "floorY": 42.733148051164356
+        }
+      ],
+      "coverageCaveats": []
+    },
+    {
+      "id": "static:shrine:2275.8743814505037:2448.555354034321",
+      "kind": "shrine",
+      "asset": "shrine",
+      "scope": "interior",
+      "x": 2275.8743814505037,
+      "z": 2448.555354034321,
+      "severity": "P0",
+      "supportSamples": 117,
+      "floorSamples": 0,
+      "footprintTerrainSamples": 168,
+      "transformedLocalSamples": 285,
+      "contactSampleKinds": {
+        "contact_vertex": 28,
+        "contact_edge": 89
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 28,
+        "contact_edge": 117
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 0,
+      "supportGapStats": {
+        "min": -1.4190926527617265,
+        "median": 6.453621492577071,
+        "p95": 10.808218659069123,
+        "max": 12.64563014378406
+      },
+      "floorPenetrationStats": null,
+      "gapGt2": 110,
+      "gapGt8": 37,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": 12.64563014378406,
+      "maxFloorPenetration": null,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": 12.64563014378406,
+          "x": 2302.798566742138,
+          "z": 2461.1386806034943,
+          "terrainY": 15.790855008465467,
+          "kind": "contact_vertex",
+          "part": "shrine",
+          "supportY": 28.436485152249528
+        }
+      ],
+      "coverageCaveats": [
+        "No classified low visible/walkable floor candidate samples: penetration status unknown."
+      ]
+    },
+    {
+      "id": "static:shrine:724.1256185494964:551.4446459656789",
+      "kind": "shrine",
+      "asset": "shrine",
+      "scope": "interior",
+      "x": 724.1256185494964,
+      "z": 551.4446459656789,
+      "severity": "P0",
+      "supportSamples": 117,
+      "floorSamples": 0,
+      "footprintTerrainSamples": 168,
+      "transformedLocalSamples": 285,
+      "contactSampleKinds": {
+        "contact_vertex": 28,
+        "contact_edge": 89
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 28,
+        "contact_edge": 117
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 0,
+      "supportGapStats": {
+        "min": -1.4190926527616803,
+        "median": 6.453621492576733,
+        "p95": 10.808218659069176,
+        "max": 12.645630143783947
+      },
+      "floorPenetrationStats": null,
+      "gapGt2": 110,
+      "gapGt8": 37,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": 12.645630143783947,
+      "maxFloorPenetration": null,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": 12.645630143783947,
+          "x": 697.2014332578619,
+          "z": 538.861319396506,
+          "terrainY": 15.790855008465652,
+          "kind": "contact_vertex",
+          "part": "shrine",
+          "supportY": 28.4364851522496
+        }
+      ],
+      "coverageCaveats": [
+        "No classified low visible/walkable floor candidate samples: penetration status unknown."
+      ]
+    },
+    {
+      "id": "static:shrine:1910:1370",
+      "kind": "shrine",
+      "asset": "shrine",
+      "scope": "interior",
+      "x": 1910,
+      "z": 1370,
+      "severity": "P0",
+      "supportSamples": 117,
+      "floorSamples": 0,
+      "footprintTerrainSamples": 168,
+      "transformedLocalSamples": 285,
+      "contactSampleKinds": {
+        "contact_vertex": 28,
+        "contact_edge": 89
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 28,
+        "contact_edge": 117
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 0,
+      "supportGapStats": {
+        "min": -5.6301523822614215,
+        "median": -0.7971937965644749,
+        "p95": 8.933769790238827,
+        "max": 11.62837849826617
+      },
+      "floorPenetrationStats": null,
+      "gapGt2": 27,
+      "gapGt8": 6,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": 11.62837849826617,
+      "maxFloorPenetration": null,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": 11.62837849826617,
+          "x": 1906.0556142000694,
+          "z": 1397.1813933543694,
+          "terrainY": 5.81414156704146,
+          "kind": "contact_vertex",
+          "part": "shrine",
+          "supportY": 17.44252006530763
+        }
+      ],
+      "coverageCaveats": [
+        "No classified low visible/walkable floor candidate samples: penetration status unknown."
+      ]
+    },
+    {
+      "id": "static:shrine:1090:1630",
+      "kind": "shrine",
+      "asset": "shrine",
+      "scope": "interior",
+      "x": 1090,
+      "z": 1630,
+      "severity": "P0",
+      "supportSamples": 117,
+      "floorSamples": 0,
+      "footprintTerrainSamples": 168,
+      "transformedLocalSamples": 285,
+      "contactSampleKinds": {
+        "contact_vertex": 28,
+        "contact_edge": 89
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 28,
+        "contact_edge": 117
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 0,
+      "supportGapStats": {
+        "min": -5.6301523822615,
+        "median": -0.7971937965643008,
+        "p95": 8.933769790238816,
+        "max": 11.628378498266159
+      },
+      "floorPenetrationStats": null,
+      "gapGt2": 27,
+      "gapGt8": 6,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": 11.628378498266159,
+      "maxFloorPenetration": null,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": 11.628378498266159,
+          "x": 1093.9443857999306,
+          "z": 1602.8186066456306,
+          "terrainY": 5.81414156704146,
+          "kind": "contact_vertex",
+          "part": "shrine",
+          "supportY": 17.44252006530762
+        }
+      ],
+      "coverageCaveats": [
+        "No classified low visible/walkable floor candidate samples: penetration status unknown."
+      ]
+    },
+    {
+      "id": "static:gate:2951:216",
+      "kind": "gate",
+      "asset": "gate",
+      "scope": "interior",
+      "x": 2951,
+      "z": 216,
+      "severity": "P1",
+      "supportSamples": 20,
+      "floorSamples": 0,
+      "footprintTerrainSamples": 160,
+      "transformedLocalSamples": 180,
+      "contactSampleKinds": {
+        "contact_vertex": 8,
+        "contact_edge": 12
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 8,
+        "contact_edge": 20
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 0,
+      "supportGapStats": {
+        "min": -3.170587986303442,
+        "median": -0.3218645912327034,
+        "p95": 2.5487537681747767,
+        "max": 2.7314163236851954
+      },
+      "floorPenetrationStats": null,
+      "gapGt2": 4,
+      "gapGt8": 0,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": 2.7314163236851954,
+      "maxFloorPenetration": null,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": 2.7314163236851954,
+          "x": 2947.8217359596733,
+          "z": 244.2229850418248,
+          "terrainY": 8.78187411210584,
+          "kind": "contact_vertex",
+          "part": "gate",
+          "supportY": 11.513290435791035
+        }
+      ],
+      "coverageCaveats": [
+        "No classified low visible/walkable floor candidate samples: penetration status unknown."
+      ]
+    },
+    {
+      "id": "static:gate:49:2784",
+      "kind": "gate",
+      "asset": "gate",
+      "scope": "interior",
+      "x": 49,
+      "z": 2784,
+      "severity": "P1",
+      "supportSamples": 20,
+      "floorSamples": 0,
+      "footprintTerrainSamples": 160,
+      "transformedLocalSamples": 180,
+      "contactSampleKinds": {
+        "contact_vertex": 8,
+        "contact_edge": 12
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 8,
+        "contact_edge": 20
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 0,
+      "supportGapStats": {
+        "min": -3.170587986303527,
+        "median": -0.3218645912327407,
+        "p95": 2.5487537681747625,
+        "max": 2.7314163236851865
+      },
+      "floorPenetrationStats": null,
+      "gapGt2": 4,
+      "gapGt8": 0,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": 2.7314163236851865,
+      "maxFloorPenetration": null,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": 2.7314163236851865,
+          "x": 52.17826404032673,
+          "z": 2755.777014958175,
+          "terrainY": 8.781874112105843,
+          "kind": "contact_vertex",
+          "part": "gate",
+          "supportY": 11.51329043579103
+        }
+      ],
+      "coverageCaveats": [
+        "No classified low visible/walkable floor candidate samples: penetration status unknown."
+      ]
+    },
+    {
+      "id": "static:gate:216:2951",
+      "kind": "gate",
+      "asset": "gate",
+      "scope": "interior",
+      "x": 216,
+      "z": 2951,
+      "severity": "P1",
+      "supportSamples": 20,
+      "floorSamples": 0,
+      "footprintTerrainSamples": 160,
+      "transformedLocalSamples": 180,
+      "contactSampleKinds": {
+        "contact_vertex": 8,
+        "contact_edge": 12
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 8,
+        "contact_edge": 20
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 0,
+      "supportGapStats": {
+        "min": -3.128522201280072,
+        "median": -0.2828162959311076,
+        "p95": 2.5009902695748725,
+        "max": 2.6847441016357685
+      },
+      "floorPenetrationStats": null,
+      "gapGt2": 3,
+      "gapGt8": 0,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": 2.6847441016357685,
+      "maxFloorPenetration": null,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": 2.6847441016357685,
+          "x": 244.2229850418248,
+          "z": 2947.8217359596733,
+          "terrainY": 8.952619731473787,
+          "kind": "contact_vertex",
+          "part": "gate",
+          "supportY": 11.637363833109555
+        }
+      ],
+      "coverageCaveats": [
+        "No classified low visible/walkable floor candidate samples: penetration status unknown."
+      ]
+    },
+    {
+      "id": "static:gate:2784:49",
+      "kind": "gate",
+      "asset": "gate",
+      "scope": "interior",
+      "x": 2784,
+      "z": 49,
+      "severity": "P1",
+      "supportSamples": 20,
+      "floorSamples": 0,
+      "footprintTerrainSamples": 160,
+      "transformedLocalSamples": 180,
+      "contactSampleKinds": {
+        "contact_vertex": 8,
+        "contact_edge": 12
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 8,
+        "contact_edge": 20
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 0,
+      "supportGapStats": {
+        "min": -3.128522201280152,
+        "median": -0.2828162959311449,
+        "p95": 2.5009902695748565,
+        "max": 2.6847441016357596
+      },
+      "floorPenetrationStats": null,
+      "gapGt2": 3,
+      "gapGt8": 0,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": 2.6847441016357596,
+      "maxFloorPenetration": null,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": 2.6847441016357596,
+          "x": 2755.777014958175,
+          "z": 52.178264040326724,
+          "terrainY": 8.952619731473792,
+          "kind": "contact_vertex",
+          "part": "gate",
+          "supportY": 11.637363833109552
+        }
+      ],
+      "coverageCaveats": [
+        "No classified low visible/walkable floor candidate samples: penetration status unknown."
+      ]
+    },
+    {
+      "id": "base:165:2835",
+      "kind": "citadel",
+      "asset": "base",
+      "scope": "interior",
+      "x": 165,
+      "z": 2835,
+      "severity": "PASS_SAMPLED",
+      "supportSamples": 142,
+      "floorSamples": 0,
+      "footprintTerrainSamples": 1224,
+      "transformedLocalSamples": 1366,
+      "contactSampleKinds": {
+        "contact_vertex": 12,
+        "contact_edge": 130
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 12,
+        "contact_edge": 142
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 0,
+      "supportGapStats": {
+        "min": -0.08363828889929437,
+        "median": 0.0,
+        "p95": 0,
+        "max": 0
+      },
+      "floorPenetrationStats": null,
+      "gapGt2": 0,
+      "gapGt8": 0,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": 0,
+      "maxFloorPenetration": null,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": 0,
+          "x": 223.33630844950676,
+          "z": 2800.705321699381,
+          "terrainY": 8,
+          "kind": "contact_vertex",
+          "part": "base:0:165:2835 section 0",
+          "supportY": 8
+        }
+      ],
+      "coverageCaveats": [
+        "No classified low visible/walkable floor candidate samples: penetration status unknown."
+      ]
+    },
+    {
+      "id": "tower:618.9000000000001:2381.1",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 618.9000000000001,
+      "z": 2381.1,
+      "severity": "PASS_SAMPLED",
+      "supportSamples": 217,
+      "floorSamples": 0,
+      "footprintTerrainSamples": 512,
+      "transformedLocalSamples": 729,
+      "contactSampleKinds": {
+        "contact_vertex": 25,
+        "contact_edge": 192
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 25,
+        "contact_edge": 217
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 0,
+      "supportGapStats": {
+        "min": -0.8444697453498065,
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "floorPenetrationStats": null,
+      "gapGt2": 0,
+      "gapGt8": 0,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": 0,
+      "maxFloorPenetration": null,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": 0,
+          "x": 590.8881754516796,
+          "z": 2373.594345348277,
+          "terrainY": 2,
+          "kind": "contact_vertex",
+          "part": "tower:0:618.9000000000001:2381.1tower:0:300:2055.5405524913276 shell 54530-0",
+          "supportY": 2
+        }
+      ],
+      "coverageCaveats": [
+        "No classified low visible/walkable floor candidate samples: penetration status unknown."
+      ]
+    },
+    {
+      "id": "static:ruin:1322.2254839696195:914.641624241664",
+      "kind": "ruin",
+      "asset": "ruin",
+      "scope": "interior",
+      "x": 1322.2254839696195,
+      "z": 914.641624241664,
+      "severity": "PASS_SAMPLED",
+      "supportSamples": 4,
+      "floorSamples": 9,
+      "footprintTerrainSamples": 360,
+      "transformedLocalSamples": 373,
+      "contactSampleKinds": {
+        "contact_vertex": 4
+      },
+      "rawContactSampleKinds": {
+        "contact_vertex": 4,
+        "contact_edge": 2
+      },
+      "distinctSupportParts": 1,
+      "distinctFloorParts": 1,
+      "supportGapStats": {
+        "min": -1.3295740165670296,
+        "median": -0.7000000590303603,
+        "p95": -0.6999999302228623,
+        "max": -0.6999999302228623
+      },
+      "floorPenetrationStats": {
+        "min": -7.583313036416904,
+        "median": -4.641918544482902,
+        "p95": -2.6553624876905317,
+        "max": -2.6553624876905317
+      },
+      "gapGt2": 0,
+      "gapGt8": 0,
+      "floorPenetrationGt1": 0,
+      "floorPenetrationGt4": 0,
+      "maxGap": -0.6999999302228623,
+      "maxFloorPenetration": -2.6553624876905317,
+      "footprintSamplesAreNotArea": true,
+      "examples": [
+        {
+          "type": "maxSupportGap",
+          "value": -0.6999999302228623,
+          "x": 1337.9242639533404,
+          "z": 886.6439234836942,
+          "terrainY": 22.136095792763673,
+          "kind": "contact_vertex",
+          "part": "ruin-architect",
+          "supportY": 21.43609586254081
+        },
+        {
+          "type": "maxFloorPenetration",
+          "value": -2.6553624876905317,
+          "x": 1304.4791854640937,
+          "z": 914.3769040907714,
+          "terrainY": 32.827452223224846,
+          "kind": "floor_visible",
+          "part": "ruin-architect",
+          "floorY": 35.48281471091538
+        }
+      ],
+      "coverageCaveats": []
+    }
+  ],
+  "sourceOnly": [
+    {
+      "id": "base:2835:165",
+      "kind": "citadel",
+      "asset": "base",
+      "scope": "interior",
+      "x": 2835,
+      "z": 165,
+      "reason": "not present or not loaded in this native capture"
+    },
+    {
+      "id": "tower:1313.1:1686.9",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 1313.1,
+      "z": 1686.9,
+      "reason": "not present or not loaded in this native capture"
+    },
+    {
+      "id": "tower:1416.721868986768:300",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 1416.721868986768,
+      "z": 300,
+      "reason": "not present or not loaded in this native capture"
+    },
+    {
+      "id": "tower:1583.2781310132323:2700",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 1583.2781310132323,
+      "z": 2700,
+      "reason": "not present or not loaded in this native capture"
+    },
+    {
+      "id": "tower:1686.9000000000003:1313.0999999999997",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 1686.9000000000003,
+      "z": 1313.0999999999997,
+      "reason": "not present or not loaded in this native capture"
+    },
+    {
+      "id": "tower:2034:966.0000000000002",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 2034,
+      "z": 966.0000000000002,
+      "reason": "not present or not loaded in this native capture"
+    },
+    {
+      "id": "tower:2055.5405524913276:300",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 2055.5405524913276,
+      "z": 300,
+      "reason": "not present or not loaded in this native capture"
+    },
+    {
+      "id": "tower:2222.096814517792:2700",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 2222.096814517792,
+      "z": 2700,
+      "reason": "not present or not loaded in this native capture"
+    },
+    {
+      "id": "tower:2381.1:618.9000000000001",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 2381.1,
+      "z": 618.9000000000001,
+      "reason": "not present or not loaded in this native capture"
+    },
+    {
+      "id": "tower:2612.494821932916:2216.2888355031305",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 2612.494821932916,
+      "z": 2216.2888355031305,
+      "reason": "not present or not loaded in this native capture"
+    },
+    {
+      "id": "tower:2696.923475608525:1583.0739329360613",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 2696.923475608525,
+      "z": 1583.0739329360613,
+      "reason": "not present or not loaded in this native capture"
+    },
+    {
+      "id": "tower:2700:944.4594475086719",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 2700,
+      "z": 944.4594475086719,
+      "reason": "not present or not loaded in this native capture"
+    },
+    {
+      "id": "tower:300:2055.5405524913276",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 300,
+      "z": 2055.5405524913276,
+      "reason": "not present or not loaded in this native capture"
+    },
+    {
+      "id": "tower:303.0765243914749:1416.9260670639385",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 303.0765243914749,
+      "z": 1416.9260670639385,
+      "reason": "not present or not loaded in this native capture"
+    },
+    {
+      "id": "tower:387.50517806708416:783.7111644968692",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 387.50517806708416,
+      "z": 783.7111644968692,
+      "reason": "not present or not loaded in this native capture"
+    },
+    {
+      "id": "tower:777.9031854822081:300",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 777.9031854822081,
+      "z": 300,
+      "reason": "not present or not loaded in this native capture"
+    },
+    {
+      "id": "tower:944.4594475086722:2700",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 944.4594475086722,
+      "z": 2700,
+      "reason": "not present or not loaded in this native capture"
+    },
+    {
+      "id": "tower:966.0000000000001:2034",
+      "kind": "tower",
+      "asset": "tower",
+      "scope": "interior",
+      "x": 966.0000000000001,
+      "z": 2034,
+      "reason": "not present or not loaded in this native capture"
+    }
+  ],
+  "unknown": [],
+  "excludedScopeIDs": [
+    "static:castle:-45:3045",
+    "static:shrine:300:3040",
+    "static:shrine:-40:2700",
+    "static:house:431:3066",
+    "static:inn:-64:2569",
+    "static:wall:431:3001",
+    "static:wall:-1:2569",
+    "static:merchant:-78:2478",
+    "static:wall:522:3001",
+    "static:wall:-1:2478",
+    "static:merchant:613:3066",
+    "static:house:-92:2387",
+    "static:wall:613:3001",
+    "static:wall:-1:2387",
+    "static:villa:704:3082",
+    "static:wall:704:3001",
+    "static:wall:-1:2296",
+    "static:inn:795:3066",
+    "static:villa:-78:2205",
+    "static:wall:795:3001",
+    "static:wall:-1:2205",
+    "static:merchant:-92:2114",
+    "static:wall:886:3001",
+    "static:wall:-1:2114",
+    "static:merchant:977:3066",
+    "static:forge:-64:2023",
+    "static:wall:977:3001",
+    "static:wall:-1:2023",
+    "static:inn:1068:3082",
+    "static:wall:1068:3001",
+    "static:wall:-1:1932",
+    "static:castle:3045:-45",
+    "static:shrine:2700:-40",
+    "static:shrine:3040:300",
+    "static:house:2569:-66",
+    "static:inn:3064:431",
+    "static:wall:2569:-1",
+    "static:wall:3001:431",
+    "static:merchant:3078:522",
+    "static:wall:2478:-1",
+    "static:wall:3001:522",
+    "static:merchant:2387:-66",
+    "static:house:3092:613",
+    "static:wall:2387:-1",
+    "static:wall:3001:613",
+    "static:villa:2296:-82",
+    "static:wall:2296:-1",
+    "static:wall:3001:704",
+    "static:inn:2205:-66",
+    "static:villa:3078:795",
+    "static:wall:2205:-1",
+    "static:wall:3001:795",
+    "static:merchant:3092:886",
+    "static:wall:2114:-1",
+    "static:wall:3001:886",
+    "static:merchant:2023:-66",
+    "static:forge:3064:977",
+    "static:wall:2023:-1",
+    "static:wall:3001:977",
+    "static:inn:1932:-82",
+    "static:wall:1932:-1",
+    "static:wall:3001:1068",
+    "static:gate:4500:1255",
+    "static:gate:4500:1745",
+    "static:gate:4755:1500",
+    "static:gate:4245:1500",
+    "static:shrine:4155:1500",
+    "static:shrine:4845:1500"
+  ],
+  "thresholds": {
+    "P0": "gap >15 or penetration >8, or >=2 samples gap>8 or penetration>4",
+    "P1": "gap>2 or visible floor penetration>1",
+    "P2": "gap>0.65 or visible floor penetration>0.5",
+    "pass": "only sampled points within limits"
+  },
+  "artApproval": false,
+  "gameplayChanges": false,
+  "deviceFPSVerified": false
+}
