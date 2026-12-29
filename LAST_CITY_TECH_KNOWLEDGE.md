@@ -221,3 +221,9 @@ World/QA 36 ledges within old envelopes,162 F donors pair/actual-clear, all unse
 
 
 [Archive of rejected G implementation and actual technical evidence](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/3249f32eb8f6d95d5dfae6edcb7f8af558427ff1).
+
+
+## K043 — terrain-aware existing model foundations (ARCHITECT-RUIN-02 package036)
+Problem: model base anchored to terrain at center (34.56 world Y), corners lower by up to25.404. Painting cannot bridge true vertical gaps. Source: actual current Classic terrain triangulated samples (`classic-terrain-precinct.mjs::land`) & actual native matrix, actual shared atlas. Algorithm: clone only chosen model vertices, project local X/Z through transform, lower existing bottom vertices to terrain minus0.65, cap drop32, sample each existing bottom edge <=4 world units and propagate deficits across duplicate seam points, recompute affected facet normals aligned with native winding. Validate source/runtime UV, indices, upper-Y and XZ exact, no game geometry edit. Single static CPU operation, no new mesh/draw/texture. E continuous skirt closed contact but giant dark wall; art rejected. Alternative F removes enclosing slab, four separate piers and sill, 1569 vs1572 original; native 48 lower, 16 unique, 20 edges 108 checks, max drop22.931 and no positive gap; actual UV exact. Four separately masked ground islands using existing atlas, 1831 pixels and radius53.814, scratch186660B/106.2ms software preparation. Draw/tex unchanged, affected +180 active tris vs D in two passes. Actual rendered F improves contact but tall angular feet are not 8/10 evidence. No GPU/device FPS claims. Use only in scoped art-approved models, not automatic terrain/production propagation.
+
+[Isolated source and native QA archive (no standalone derived GLB)](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/d58820e2777867eb2b840ce2424755d920e3177b).

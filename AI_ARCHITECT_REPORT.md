@@ -33,3 +33,32 @@ Actual daylight overhead and day/night third-person comparisons reviewed: D has 
 
 
 [Isolated architecture source and native QA (no standalone GLB)](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/1176f89c0f02926e771be4e6cc7bdf75400268cc).
+
+
+# ARCHITECT-RUIN-02 — Premium architecture for approved D034
+Candidate P, not published. Existing second ruin only: canonical (1322.2254839696195, 914.641624241664).
+- D034 1479 triangles / 4437 vertices → P 1571 triangles / 3304 vertices (original Temple1_Ruin 1572 / 4572). 1157 source House1 triangles remain, including all 305 retained main roof triangles, 173 removed and 37 wooden cut-edge caps. No gameplay edits, texture additions, external assets, materials/pass increase or geometry outside original footprint.
+- Irregular 12-section masonry terrace replaces the old rectangular slab. Upper edge setback 0.14–0.24 from outer ring, stepped darker y≈.085–.135 course, irregular perimeter thickness and recessed mortar stripes. Bottom y=0 extents exact. Footprint remains X ±2.225, Z ±1.975, maximum Y 2.445374966 (ridge finial), radius 2.975105047225952.
+- Roof UV orientation follows dominant slope instead of uniform map projection; matte navy pigment lightened subtly with weather variation. Wood warmer/desaturated with local pigment shading; fracture ends include end-grain chips. Existing jagged plaster retained; two low plaster rubble shards added; floorboards preserve visible face and front profile using less geometry to fund masonry.
+- Shared fortress trim unchanged, no new image. UV [0,1], semantic slots roof569/wood572/plaster176/stone110/gold144, one indexed primitive and opaque material. Exact duplicate vertex reuse preserves normals, UV and colors.
+- SHA256 16b4b9feca338c9b89fa839e817ba60ad0349048566e7992bf9f491dbf. Model size 175 KiB approximately.
+- Standalone `python architect-ruin-premium.test.py` PASS: binary glTF readback exact source AABB/radial envelope, geometry and vertex budgets, finite UV/colors, unit normals, outward winding, nondegenerate triangles, deterministic SHA and distinct from Strong014.
+- Terrain contact caveat: D034 foundation reportedly floated above local hillside; no standalone geometry can resolve varying terrain while retaining exact source envelope. WORLD and Dot own actual native visual terrain-fit. Only 40 local vertices have y=0, at 12 unique perimeter locations; predicate |y|≤1e-6 safe, leave all y>.000001 unchanged. Preserve texture scale where practicable; recompute only affected visual side normals. Do not modify collision, paths or authored transforms. Lower-course texture may stretch if native visual terrain-fit is large; evaluate actual screenshots.
+- Neutral matched D/P renders made in Blender Cycles with actual trim and project UV convention; not engine or mobile FPS proof. Use identical camera day/night native combat views for acceptance. A target of 8/10 is a visual gate, not self-rating. Dot/QA/GPT must verify overall scene, native material load, terrain fit, visual quality, FPS on handset, and CI separately.
+
+
+# ARCHITECT-RUIN-02 F — remove rectangular slab, preserve body
+Candidate only for canonical Sakura second ruin (1322.2254839696195,914.641624241664).
+E native contact fixed floating but produced a continuous high dark retaining wall. Instead of changing color, F removes all 110 prior stone skirt tris, replacing them with four individual two-strata stone-bearing supports (80 tris) and an irregular thin wooden sill/floor (28 tris). Open gaps between supports; no continuous skirt. Upper building architecture, roof, frame, damaged walls and debris unchanged.
+- Binary proof: all 1461 E nonstone triangles byte-identical in F, including positions/normals/colors/UV. Existing source 1157 retained House1 tris, 305 roof retained, 173 removed, 37 cut edge caps unchanged.
+- 1569 triangles, 3207 vertices, one indexed primitive, one unchanged material and no new texture. Existing original geometry budget 1572/4572 respected, E 1571/3304.
+- Local visual AABB x[-2.042500019,2.097319841], z[-1.86086762,1.859831095], y[0,2.445374966]. Smaller than physical source. Runtime ORIGINAL key positioning/scaling/physical bounds must remain in force. Roof top unchanged. SHA256 681941905e3ae080166bd035080465a18d7185db51882727d1e7e7d0c78e814e.
+- Stone supports local center/radii (x,z,rx,rz): (-1.20,-1.02,.62,.54), (1.23,-1.06,.60,.55), (1.23,1.01,.66,.53), (-1.17,1.05,.58,.51). Bottom ring phase .23+k*.83; angles phase+j*pi/2; wobble 1+.17*sin(k*2.3+j*3.1). Two real sloping stone layers (y0→.16→.34), thin deck y.34→.42. Native bottom-only contact predicate |y|≤1e-6, 48 duplicated bottom vertices at 16 distinct positions. No upper edit. Maximum bottom ring radius=1.17×given radii.
+- Existing stone trim lower-course UV 0.54 quadrant range, reserved for actual hillside vertical stretch; no extra texture/pass. Roof/wood UV exactly as E. Independent E native UV check previously confirmed raw unchanged and invertY=true.
+- python architect-ruin-foundation-f.test.py PASS including geometry, exact upper preservation, bounds/no enlargement, finite UV, unit normals, outward winding, deterministic SHA, no texture resource; report JSON exact.
+- Neutral matched trim image architect-ruin-foundation-f-preview-foundation-f-front.png / reverse shows no continuous apron and visibly separated feet. Piers remain faceted due 1569 budget; actual native contact may alter apparent shape and vertical proportions. This is not claim of 8/10, actual native proof and art acceptance remain mandatory.
+
+
+Native E rejected, F is preferred limited review candidate only; no art score or release.
+
+[Isolated source and native QA archive (no standalone derived GLB)](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/d58820e2777867eb2b840ce2424755d920e3177b).
