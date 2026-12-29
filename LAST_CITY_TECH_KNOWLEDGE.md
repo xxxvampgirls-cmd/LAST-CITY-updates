@@ -203,3 +203,10 @@ F accepted intermediate by owner, preserve all272 F items. WORLD 94 canonical fu
 
 
 [Exact isolated implementation and native QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/46553179ffbf12eaa00515bbc5a532f6fa83c8a0).
+
+
+## K040 — ARCHITECT BOT distinct collapsed hall pilot
+Original House1 roof/frame plus Temple1_Ruin exact footing, partial asymmetrical collapse, retained roof305/rem173, outward normals verified and one material primitive using existing fortress trim UV/pigment. Source1572→1479 tris, vertices4572→4437, exact AABB and radial source envelope. Asset standalone private; generator/readback/rebuild tests and native integration archived only. Actual D changed only second ruin at1322.22548,914.64162; authoredR37.38/render38.8752/H57.25229493 exact. C vs fresh D five native matched views, actual world/bank/palette/2235 exact except target, F272/village166 first ruin & 11 captured tower roots exact; active triangles four views−186, +2 third draws, mirror pixel identical, textures0, errors0. Quiet foundation still visually heavy, distinct damaged roof and beams better; isolated review candidate, no new phone FPS/CI/full match claim. Do not clone globally. User explicitly added ARCHITECT BOT specialist without duplicate Codex/World/Engine.
+
+
+[Isolated architecture source and native QA (no standalone GLB)](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/1176f89c0f02926e771be4e6cc7bdf75400268cc).

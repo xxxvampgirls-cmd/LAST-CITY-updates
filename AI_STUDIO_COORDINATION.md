@@ -44,3 +44,10 @@ WORLD completed premium court plan, ENGINE baked B and C mosaic, Dot integrated 
 
 ## ARCHITECT BOT — activated by owner, 29 Dec 06:57 IL
 Role: Japanese fantasy architecture, houses/ruins, shrines, pagodas, towers/citadels, gates, stairs/walls/trim and modular architectural elements. Reuse project assets and existing materials, exact gameplay bounds and mobile triangle budget; no duplicate Codex models or WORLD landscaping/ENGINE materials. Dot integrates; QA independently validates; GPT art acceptance. Record work in AI_ARCHITECT_REPORT.md. First exclusive ARCHITECT-RUIN-01: second crude ruin at (1322.2254839696195,914.641624241664), one local candidate only, distinct recognizable damaged house built from existing source (not clone of first SmartRuins014), accurate old strategic footprint/height, ≤1572 triangle source budget, existing atlas UVs and outward normals. New isolated architect-ruin-* sources/asset/tests/report only, no edits to world/engine/main. Dot holds integration, no publish. Existing F030 base / C033 candidate intact. Assignment underway by actual specialist.
+
+
+## ARCHITECT-RUIN-01 complete isolated candidate · 07:04 IL
+First ARCHITECT BOT task delivered distinct collapsed hall geometry from existing intact house/source footprint; Dot integrated exact second canonical ruin only alongside C033, QA independently passed five actual matches. 1479 vs1572 source triangles, exact original bounds, same borrowed trim; no new runtime textures. Actual D improves recognizability but foundation remains heavy. No propagation or production approval. Source generator and checks archived, standalone derived GLB retained private (not public repo). Original F030 and C033 preserved, user instructions followed. Exclusive architecture path released; do not keep revising minor asset details until fresh artistic critique. Next work coherent garden/architecture grounds as complete location, not isolated object churn.
+
+
+[Isolated architecture source and native QA (no standalone GLB)](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/1176f89c0f02926e771be4e6cc7bdf75400268cc).

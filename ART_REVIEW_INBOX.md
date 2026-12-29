@@ -370,3 +370,24 @@ Art assessment: C joined the previously empty lawn into a recognisable paved cou
 
 
 [Exact isolated implementation and native QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/46553179ffbf12eaa00515bbc5a532f6fa83c8a0).
+
+
+## ART-ARCHITECT-RUIN-1810-034 · 29 Dec 07:04 IL
+First ARCHITECT BOT candidate. 5 matched actual game comparisons and 2 separately labeled Blender neutral shape previews, plus report in user's ChatGPT Library:
+- ART-ARCHITECT-RUIN-1810-034-village-day-overhead.jpg
+- ART-ARCHITECT-RUIN-1810-034-village-night-overhead.jpg
+- ART-ARCHITECT-RUIN-1810-034-village-day-third.jpg
+- ART-ARCHITECT-RUIN-1810-034-village-night-third.jpg
+- ART-ARCHITECT-RUIN-1810-034-village-mirror-overhead.jpg
+- ART-ARCHITECT-RUIN-1810-034-neutral-front.jpg
+- ART-ARCHITECT-RUIN-1810-034-neutral-reverse.jpg
+- ART-ARCHITECT-RUIN-1810-034-report.md
+
+# ART-ARCHITECT-RUIN-1810-034 — first ARCHITECT BOT candidate
+Existing Sakura Garden lab, Classic 181.0, F intermediate foundation + C033 courtyard and C032 lighting; no production change. C archived matched baseline; D fresh native variant. Goal: replace only the second crude ruin (1322.2254839696195,914.641624241664) with distinct, believable Japanese architectural decay using existing House1 roof/frame and Temple1_Ruin original footprint. First SmartRuins014 unchanged. No re-use on other placements yet.
+Architecture: asymmetrical front-west roof collapse, preserved rear/east gable/roof, exposed joinery, damaged plaster, leaning beams and grounded source roof debris; one existing shared fortress trim, original material pass. Native exact authored radius 37.38, rendered radius 38.8752, render H57.25229493, source AABB and radius exact. Source 1572→1479 triangles (-93, -5.9%), vertices4572→4437, unit outward normals, deterministic readback GLB PASS, source UV finite and no new textures. Neutral front/reverse Blender images show vertex pigments for shape only; not actual game screenshots, trim-bound images are the 5 real matched captures.
+Independent QA actual C-vs-fresh-D cross-run matched cameras/light/time/player/ten rigs: world/bank/palette and all 2235 items except exact target key unchanged, all F272, village166 and first ruin unchanged, all 11 captured loaded tower roots exact. Four affected frames −186 active triangles, overhead draws same, third +2 calls; mirror pixel-identical with no count changes. Texture delta zero, tails stable, no page/shader errors. D candidate native passes actual ready same trim. No actual handset FPS/full regression/CI for D. Prior C033 full match and replay remain independent evidence, not claimed for D.
+Art: D is visibly a damaged traditional building rather than crossed-bars placeholder; roof silhouette and timber materially better, but clean heavy original foundation and little visible rubble still weak. It is a scoped review candidate, not whole-map acceptance or 9/10. Exact project source generator, independent QA and report recorded; standalone asset retained privately because underlying source asset licenses may restrict standalone redistribution. No public GLB upload.
+
+
+[Isolated architecture source and native QA (no standalone GLB)](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/1176f89c0f02926e771be4e6cc7bdf75400268cc).
