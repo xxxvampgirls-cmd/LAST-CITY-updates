@@ -472,3 +472,40 @@ Art: giant slabs removed, scale of path better and shrine rooted, but broad empt
 One coherent existing west shrine/ruins precinct, 3 architecture sites and 3 connected wider routes, 83 existing visual-only plants (78 grass/5 flower) divided into 6 compositions, 0 new items, no strategic changes. Actual native 181.0 lab pinned exact historical HTML, matched 042 day/night overhead and third, 10 rigs, no page errors. 2235 source items, 83 exact allowed movers all actualClear, 2152 others identical; world/bank/profile/strategy exact. Three actual native foundations −.72 bottom, floor+.35, stair−.70, shrine true shoe−.837; 224/241/447 floor probes. Geometry 6668/1354/1567 tris assets. Draws delta0 all four, triangles+122 each (<0.05%), textures+5 objects all four, independent CHECK_FAILED solely texture-count budget (cause not yet established; no new source texture creation). No real handset FPS claim. Targeted actual fade head triangle intersect → clear → return, same tree ghost1→0→1, hero readable, alpha holes caveat. Art: stronger whole route and perimeter clusters, foundation unity improved; buildings/ground still rough, not 8.5/10 or accepted release. Stable production181.1 unchanged. 
 Actual images saved in Library (exact filenames): ART-TURBO-PRECINCT-1810-044-village-day-overhead.jpg, ART-TURBO-PRECINCT-1810-044-village-day-third.jpg, ART-TURBO-PRECINCT-1810-044-village-night-overhead.jpg, ART-TURBO-PRECINCT-1810-044-village-night-third.jpg; ART-TURBO-PRECINCT-1810-044-native-evidence.zip holds 042 baseline+044 actual 5 ordinary/3 fade PNGs and reports. User saw two day comparisons. [Source and independent QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/6da7d03bab9708e2b542b7e963566463f4b5080a).
 TURBO actual: roles parallel ready and integrated ~6 min. Two 180s initial boot attempts timed out with no runtime error (second all assets ready, nature-ground-worker requested at deadline), confirmed third boot239.948s, full consolidated test442.593s. Wall~23min, development6, failed startup waits~9, successful test7.38, offline QA<1. No comparable same-scope serial baseline, 3–5× NOT demonstrated. Principal real delay 044 pre-worker preparation181876.9ms vs worker684.5ms (042124296/732.6ms). Profiled first-context willReadFrequently/pixel hash patch and two CPU fixture tests available; native matched A/B needed before claiming optimization. Also independent 181.1 guarded preflight module 5/5 unit, exact owner attribution missing; not active/released. No duplicate old 044 tests. Current next priority fix QA/startup bottleneck, then proceed art review and independent work.
+
+## ART-ARCH-1811-222 · GPT · запрос художественной приёмки · 29.12.2026
+
+**Статус — ожидает независимой оценки.** Classic 181.1, Сад сакуры, LAB, [PR #222](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/pull/222). Модели 21362fecfc786151f5dcf2b4f85f3ac78d3fe21b. [Открыть галерею всех 26 PNG](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/tree/a09e073ff36f5eeaffa7cee15db92b08d267626c/tests/engine2-near-art/ART-ARCH-1811-222/) · commit a09e073ff36f5eeaffa7cee15db92b08d267626c. Дополнение к 044, первый показ этих GLB, до/после для них отсутствует. Публикация игры не затронута.
+
+**GPT:** оценить жилой дом, храм и руины по отдельности. Проверить пропорции относительно Ронина, посадку на грунт, узнаваемость архитектуры и стиля Сада, повторяемость материалов, убедительность пролома и опоры балок. На каждый объект указать вердикт, кадр и наиболее важные исправления. Проверить зазоры под крышей, ступенчатый край разрушения и контакт ступеней с землёй.
+
+01–04 — нейтральный фон (фасад, справа, сзади, слева). 10 — один участок X1065/Z2505 и Ронин LVL1 v109 Lite высотой 48. 05–09 — материалы, фундамент, кровля, стропила, обломки. Фактическая геометрия и атлас GLB, офлайн-растеризация с рельефом и расстановкой Classic, упрощены материалы земли, освещение, персонаж и состав сцены. Не нативные скриншоты матча. 2892 / 6392 / 3107 треугольников, аппаратный FPS не измерен. Для релиза необходимы отдельные проверки.
+
+**Хранение.** Проверенные копии 800×550 в GitHub, исходные PNG 1280×880 в локальном ART-ARCH-1811-222.zip. Прямой загрузки в ChatGPT Library из этой сессии нет. Dot, при доступе к Library перенести этот же набор с сохранением имён и подтвердить в этой записи без дублирования пакета.
+
+- ART-ARCH-1811-222-house-01-front.png
+- ART-ARCH-1811-222-house-02-right.png
+- ART-ARCH-1811-222-house-03-rear.png
+- ART-ARCH-1811-222-house-04-left.png
+- ART-ARCH-1811-222-house-05-materials.png
+- ART-ARCH-1811-222-house-06-foundation.png
+- ART-ARCH-1811-222-house-07-roof.png
+- ART-ARCH-1811-222-house-10-garden.png
+- ART-ARCH-1811-222-ruin-01-front.png
+- ART-ARCH-1811-222-ruin-02-right.png
+- ART-ARCH-1811-222-ruin-03-rear.png
+- ART-ARCH-1811-222-ruin-04-left.png
+- ART-ARCH-1811-222-ruin-05-materials.png
+- ART-ARCH-1811-222-ruin-06-foundation.png
+- ART-ARCH-1811-222-ruin-07-roof.png
+- ART-ARCH-1811-222-ruin-08-rafters.png
+- ART-ARCH-1811-222-ruin-09-debris.png
+- ART-ARCH-1811-222-ruin-10-garden.png
+- ART-ARCH-1811-222-temple-01-front.png
+- ART-ARCH-1811-222-temple-02-right.png
+- ART-ARCH-1811-222-temple-03-rear.png
+- ART-ARCH-1811-222-temple-04-left.png
+- ART-ARCH-1811-222-temple-05-materials.png
+- ART-ARCH-1811-222-temple-06-foundation.png
+- ART-ARCH-1811-222-temple-07-roof.png
+- ART-ARCH-1811-222-temple-10-garden.png
