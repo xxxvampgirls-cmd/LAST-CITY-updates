@@ -316,3 +316,26 @@ No GPU timer; software browser CPU medians fluctuate (day third 7.3/8.1/10.8ms).
 
 
 [Isolated lab source and independent native QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/62633d78534845413ff6ecdc0b735bee5f899c0d).
+
+
+## ART-CINEMATIC-NIGHT-1810-032 · 29 Dec 06:08 IL
+Separate lighting work while 030/031 await review. C preferred, not final art. Actual Library files (no concept art):
+- ART-CINEMATIC-NIGHT-1810-032-day-overhead.jpg
+- ART-CINEMATIC-NIGHT-1810-032-night-overhead.jpg
+- ART-CINEMATIC-NIGHT-1810-032-night-third.jpg
+- ART-CINEMATIC-NIGHT-1810-032-night-reverse-third.jpg
+- ART-CINEMATIC-NIGHT-1810-032-B-rejected-overhead.jpg
+- ART-CINEMATIC-NIGHT-1810-032-report.md
+
+# ART-CINEMATIC-NIGHT-1810-032 — coherent night atmosphere
+Classic 181.0, isolated F030 garden fixture, not production. F030 still pending, no propagation. Existing sun/hemi, horizon layer, hero fill and lanterns only; no added lights, shaders, draws/passes or runtime textures. A = original, B = stronger moon direction and deeper background (rejected as overhead too bright), C = same deeper horizon but balanced direct .55 / hemi .50. No model, terrain, layout, navigation or collision changes. Two separate actual native matched-pair runs A/B (5 views) and A/C (4), ten rigs. Day A/C pixel-identical, transitions tested; dusk A/B pixel delta >12 only 0.059%. Independent QA exact world/bank/layout/palette and 2235 objects both runs, zero reported page/shader errors, all sampled tails stable. No GPU timer, handset FPS, full regression or CI claim.
+| C vs A view | A draw/tris/textures | C |
+|---|---|---|
+| Day overhead |116/304410/134|116/304410/134|
+| Night overhead |150/381322/136|150/381322/136|
+| Night third |289/800727/136|290/802187/136|
+| Night reverse |212/822626/136|211/822222/136|
+Counts vary slightly with direction-dependent shadow visibility, no new pass. Software CPU medians A→C 4.7→4.8,5.7→7.3,8.8→8.5,7.4→6.8ms respectively, not hardware GPU or FPS. Central region luma A→C overhead 54.84→56.70, third 71.36→60.53, reverse 72.19→59.47. Prior B run overhead 69.94, too bright. C foreground retains natural color with darker horizon and moonlit contrast, but blue hero near blue tower remains dark; UI/rings help recognition, visual acceptance independent. C recommended for review only; do not treat as final map quality. 7/7 focused pure tests, 9 native pairs; no new models, texture resources or strategy.
+
+
+[Isolated sources and native invariant evidence](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/31d5b42cbbfac6bad396e43ee6211d0b16ceb818).

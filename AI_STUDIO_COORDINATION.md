@@ -23,3 +23,9 @@ WORLD produced deterministic linked footpaths and four planting beds; Dot integr
 
 
 [Isolated lab source and independent native QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/62633d78534845413ff6ecdc0b735bee5f899c0d).
+
+## CINEMATIC-NIGHT-01 · 06:08 IL
+Read role/review reports; F030/031 pending, no geometry rollout. ENGINE BOT exclusive sampler/tests, Dot existing horizon integration and two native paired captures, QA BOT independent offline invariant/pixel/camera checks. B rejected (daylight-like overhead), C balanced improves visual night; candidate only, pending review. All exclusive paths released. Existing lights, materials, hero fill and layout retained. No production changes. Next substantial area composition only after fresh art feedback or independent approved task; do not keep micro-tuning night.
+
+
+[Isolated sources and native invariant evidence](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/31d5b42cbbfac6bad396e43ee6211d0b16ceb818).
