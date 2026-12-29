@@ -40,3 +40,7 @@ WORLD completed premium court plan, ENGINE baked B and C mosaic, Dot integrated 
 
 
 [Exact isolated implementation and native QA](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/46553179ffbf12eaa00515bbc5a532f6fa83c8a0).
+
+
+## ARCHITECT BOT — activated by owner, 29 Dec 06:57 IL
+Role: Japanese fantasy architecture, houses/ruins, shrines, pagodas, towers/citadels, gates, stairs/walls/trim and modular architectural elements. Reuse project assets and existing materials, exact gameplay bounds and mobile triangle budget; no duplicate Codex models or WORLD landscaping/ENGINE materials. Dot integrates; QA independently validates; GPT art acceptance. Record work in AI_ARCHITECT_REPORT.md. First exclusive ARCHITECT-RUIN-01: second crude ruin at (1322.2254839696195,914.641624241664), one local candidate only, distinct recognizable damaged house built from existing source (not clone of first SmartRuins014), accurate old strategic footprint/height, ≤1572 triangle source budget, existing atlas UVs and outward normals. New isolated architect-ruin-* sources/asset/tests/report only, no edits to world/engine/main. Dot holds integration, no publish. Existing F030 base / C033 candidate intact. Assignment underway by actual specialist.
