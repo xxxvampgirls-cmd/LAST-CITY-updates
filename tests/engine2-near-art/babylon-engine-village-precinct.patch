@@ -1,0 +1,10 @@
+--- babylon-engine-area-ring-lod.mjs	2026-12-29 03:09:48.810992378 +0200
++++ babylon-engine-village-precinct.mjs	2026-12-29 05:18:14.442035423 +0200
+@@ -1018,6 +1018,7 @@
+    fetchJungleRange(headers=>fetch('./LAST_CITY_anatomy_v2.zip',{headers,priority:'low',signal:archive.signal})):null;
+   progress(18,'Карта и текстуры');await tick();if(w.index===0&&!engine.isWebGPU){shaderRetention??=retainPbrEffects(engine,64,{retainPerspectiveFoliage:settings.get('perspectiveRetention')==='1'});}else if(shaderRetention){shaderRetention.dispose();shaderRetention=null;}if(settings.get('thirdperson')!=='0'&&w.index===0&&!thirdHorizon&&B.Layer)thirdHorizon=createThirdHorizon(B,scene);if(worldId!==w.id){if(settings.get('legacyWorld')!=='1'&&w.index===0){await classic.prepare(w);setup(w)}else{if(w.index===0||w.ice||w.index===4)await prepareScenery(w);let asset=await preparedTerrain(w,neoMode(w,settings));terrainSource=asset.source;setup(w,asset.canvas)}}
+   if(w.index===0&&settings.get('nature2')==='1'&&!fortArt){try{fortArtModule=await import('./nature-fortress-art.mjs?v=1');fortArt=await fortArtModule.prepareNatureFortress(B,scene)}catch(e){console.warn('Nature fortress fallback',e)}}
++  if(w.index===0&&settings.get('villagePrecinct')==='C'&&fortArt?.trim)classic.bindVillageRuinTrim?.(fortArt.trim);
+   progress(35,'Модели и кадры анимации');await tick();
+   for(let i=0;i<templates.length;i++){let t=templates[i];if(!poses.has(t.key))addPose(t.key,t.build());if(i%3===0||i===templates.length-1){progress(35+Math.round(48*(i+1)/templates.length),'GPU-модели '+(i+1)+' / '+templates.length);await tick()}}
+   const nativeLord=lordView.prepare();

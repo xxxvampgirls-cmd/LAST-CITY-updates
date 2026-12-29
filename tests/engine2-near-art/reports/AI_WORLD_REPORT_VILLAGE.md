@@ -1,0 +1,9 @@
+# WORLD BOT — VILLAGE-PRECINCT v1
+Status: local isolated planning module ready for native rendering, not published or visually accepted.
+
+- Source: unchanged 181.0 A snapshot of the existing shrine (1090,743), ruins (1230,816 and actual rock center 1322.225,914.642), paired mirrored quadrant. Uses existing terrain/material/vegetation assets.
+- A shared small court (1176,864) is selected by legal space and proximity; a bounded deterministic 8-neighbor shortest path links each existing building shoulder to it. It is visual pavement only. No navigation, rock/bush coordinates, strategic geometry or source model changes.
+- 31 irregular canonical stone marks in actual offline fixture, with shape/radius, angle, moss and seed/tile variation; mirror by 180° through center at paint. Three sparse worn footpaths/one apron instead of major road paving. Each stone's full conservative radius is checked against strategic paths, cross routes, cover, rock, camps, tower/base/boss and river/bridge margins. Existing visible building/tree assets also rejected in planning.
+- Four low foliage complexes (11/12/11/12), 92 relocated mirrored grass/flower instances, exact original species totals and count. Existing route clearances maintained. Original layout and world never mutated.
+- Export: planVillagePrecinct(w,v,layout,old) -> {decor,stones,routes,groups,focus,moved,version}; clearVillageGround(w,v,p,r). Stone: {x,y,r,rx,ry,angle,kind,moss,phase,seed,tile}; route: {asset,anchor,threshold,points,width}; group: {x,y,angle,points,anchor}.
+- Tests: node --test village-precinct.test.mjs: 4/4 pass including actual baseline snapshot with sampled bank distances, immutable input, species budgets, per-footprint safe mirror checks and fail-closed if anchors/ground missing. Actual engine valley/rendered clearance, ground visibility, performance and artistic approval are native integration gates; no device FPS claim.

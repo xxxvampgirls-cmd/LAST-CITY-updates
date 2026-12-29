@@ -1,0 +1,130 @@
+--- classic-world-quarry-lights-wide.mjs	2026-12-28 23:41:30.711033571 +0200
++++ classic-world-village-precinct.mjs	2026-12-29 05:18:23.553715002 +0200
+@@ -537,6 +537,7 @@
+   }
+   async function prepare(w){
+     const focalProfile=new URLSearchParams(location.search).get('focalBridge');
++    if(w.index===0&&new URLSearchParams(location.search).get('villagePrecinct')==='C')KIT['ruin-smart']='Ruins/SmartRuin-strong';
+     if(w.index===0&&focalProfile==='B')KIT['lantern-focal']='Props/SmartLantern-focal';
+     levelsReady??=prepareIndices().catch(e=>console.warn('Original foliage only',e));
+     if(!B.SceneLoader.IsPluginForExtensionAvailable('.glb'))throw Error('Classic requires Babylon glTF loader');
+@@ -578,7 +579,12 @@
+           natureArt={contactProfile:contact.contactProfile,paintMeadow:(g,w,v,halo)=>composition?composition.paintLandscape(g,w,v,halo,patches):edge.paintEdgeBands(g,w,v,halo,patches),paintChannel:composition?.paintNaturalChannel,paintShoreVerge:edge.paintShoreVerge,meadowPatches:0,shorePoints:0};
+         const originalLayout=layoutWorld(w,v,library,params);
+         if(focalProfile==='B'){const bridge=v.bridges[1];for(const a of originalLayout){if(!a.shoreToken||Math.hypot(a.x-bridge.x,a.y-bridge.y)>320)continue;const r=a.r*.8,safe=w.river.blocked(a.x,a.y)&&Array.from({length:8},(_,i)=>i*Math.PI/4).every(t=>w.river.blocked(a.x+Math.cos(t)*r,a.y+Math.sin(t)*r))&&!w.paths.some(l=>pathDist(a,l)<100+a.r*.35)&&!w.cross.some(l=>pathDist(a,l)<45+a.r*.35)&&!v.bridges.some(b=>Math.hypot(a.x-b.x,a.y-b.y)<116+a.r);if(safe&&a.asset==='crag'){a.height=Math.min(a.r*1.35,a.height+4.2);a.focalRole='rock';a.focalSafe=true;}}}
+-        const decor=composition?composition.coherentDecor(w,v,patches):edge.planEdgeDecor(w,v,patches),layout=originalLayout.concat(decor),res=natureGroundRes(v);
++        const baseDecor=composition?composition.coherentDecor(w,v,patches):edge.planEdgeDecor(w,v,patches);
++        let village=null,villageModule=null;
++        if(['B','C'].includes(params.get('villagePrecinct'))){
++          villageModule=await import('./village-precinct.mjs?v=1');village=villageModule.planVillagePrecinct(w,v,originalLayout,baseDecor);
++        }
++        const decor=village?.decor||baseDecor,layout=originalLayout.concat(decor),res=natureGroundRes(v);
+         const worldProfile=params.get('worldArt'),worldArt=composition&&['A','B','C'].includes(worldProfile)?await import('./world-composition-system.mjs?v=1'):null;
+         if(worldArt)natureArt.paintComposition=g=>worldArt.paintWorldComposition(g,w,v,originalLayout,patches,worldProfile);
+         const precinctProfile=params.get('precinctArt');
+@@ -592,7 +598,7 @@
+         const meanLuma=[0.40882, 0.33733, 0.52188, 0.54992, 0.36856, 0.65224];
+         const bake=await ground.prepareNatureGround(canvas,img,{S:w.size,meanLuma,strength:.82,chroma:worldArt?worldArt.VARIANTS[worldProfile].chroma:0});
+         const shoreProfile=riverbedProfile(params.get('naturalRiverbank'));
+-        if(shoreProfile.paint||['B','C'].includes(params.get('quarryKit'))){
++        if(shoreProfile.paint||['B','C'].includes(params.get('quarryKit'))||village?.stones?.length){
+           const atlasImg=new Image();atlasImg.src=new URL('./stone-moss-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await atlasImg.decode();
+           if(shoreProfile.paint){natureArt.naturalRiverbank=paintNaturalRiverbed(canvas,v,atlasImg,w);if(focalProfile==='B')natureArt.focalGround=paintFocalBridgeGround(canvas,v,v.bridges[1],atlasImg);}
+           if(['B','C'].includes(params.get('quarryKit'))&&energyQuarryOn(w,params)){
+@@ -610,6 +616,10 @@
+               if(params.get('quarryLights')==='1'&&focalProfile==='B')natureArt.quarryLightPlans=pairs.flatMap(({actor,anchor})=>quarryLandmarkPlan(actor,anchor,(x,y)=>v.height(x,y)).map(p=>({...p,poolRadius:anchor.r*1.9}))).filter(p=>p.kind==='lamp');
+             }
+           }
++          if(village?.stones?.length){
++            const paintModule=await import('./village-courtyard-paint.mjs?v=1');
++            village.paint=paintModule.paintVillageCourtyard(canvas,w,v,village,atlasImg,villageModule.clearVillageGround);
++          }
+         }
+         if(disposed)throw Error('disposed while preparing nature');
+         const nativeHorizon=await import('./nature-horizon.mjs?v=nature2-1');
+@@ -626,7 +636,7 @@
+         }
+         const [night,ridgeArt]=await Promise.all([import('./nature-night.mjs?v=nature2-4'),import('./nature-ridge.mjs?v=1')]);
+         naturePrepared={id:w.id,art,textures:atlases,valley:v,layout,canvas,bake,night,ridgeArt,quarryLightPlans:natureArt.quarryLightPlans||[]};
+-        natureStatus={enabled:true,prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,naturalRiverbank:natureArt.naturalRiverbank||null,focalGround:natureArt.focalGround||null,quarryApron:natureArt.quarryApron||null,quarryTerrace:natureArt.quarryTerrace||null,quarryLightPlans:natureArt.quarryLightPlans||[],meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length};
++        natureStatus={enabled:true,prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,naturalRiverbank:natureArt.naturalRiverbank||null,focalGround:natureArt.focalGround||null,quarryApron:natureArt.quarryApron||null,quarryTerrace:natureArt.quarryTerrace||null,quarryLightPlans:natureArt.quarryLightPlans||[],meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length,villagePrecinct:village?{version:village.version,focus:village.focus,moved:village.moved,routeCount:village.routes.length,groups:village.groups.map(g=>({x:g.x,y:g.y,points:g.points.length,anchor:g.anchor})),stones:village.stones,paint:village.paint||null}:null};
+       }catch(e){for(const t of made)t.dispose();naturePrepared=null;natureStatus={enabled:false,error:String(e.message||e)};console.warn('Nature preview fallback',e);}
+     }
+   }
+@@ -1036,7 +1046,7 @@
+     if(indices.length<3)return null;
+     d.positions=p;d.normals=n;d.indices=indices;return d;
+   }
+-  let naturePools=null;
++  let naturePools=null,villageRuinMat=null;
+   function populate(layout){
+     const stone=surface('painted basalt'),wood=surface('cedar and lacquer'),leaf=surface('garden foliage');
+     stone.specularColor=rgb(.035,.036,.049);wood.specularColor=rgb(.092,.056,.04);wood.specularPower=36;
+@@ -1053,12 +1063,13 @@
+         natureMats[name]=m;
+       }
+     }
+-    const variantBases={'reed-focal':'grass','lantern-focal':'lantern',limestone:'crag',basalt:'crag',cedar:'bush',vermilion:'bush','sakura-rich':'sakura','maple-rich':'maple','sakura-landmark':'sakura'};
++    const variantBases={'ruin-smart':'ruin','reed-focal':'grass','lantern-focal':'lantern',limestone:'crag',basalt:'crag',cedar:'bush',vermilion:'bush','sakura-rich':'sakura','maple-rich':'maple','sakura-landmark':'sakura'};
+     const variantTints={limestone:[1.16,1.14,.97],basalt:[.84,.76,.91],cedar:[.75,1.06,.86],vermilion:[1.23,.81,.66]};
+     for(const a of layout){
+       if(natureActive?.ridgeArt?.isExteriorRidgePeak(a,valley.S))continue;
+       let key=library.has(a.asset)?a.asset:(a.asset==='bridge'?null:'crag');
+       if(!key||!library.has(key))continue;
++      if(key==='ruin'&&natureActive&&new URLSearchParams(location.search).get('villagePrecinct')==='C'&&library.has('ruin-smart')&&Math.hypot(a.x-1230,a.y-816)<.001)key='ruin-smart';
+       if(natureActive&&new URLSearchParams(location.search).get('focalBridge')==='B'){
+         const b=valley.bridges[1],d=Math.hypot(a.x-b.x,a.y-b.y);
+         if(key==='grass'&&a.shoreToken&&d<320&&natureActive.art['reed-focal'])key='reed-focal';
+@@ -1080,13 +1091,14 @@
+     for(const [key,items] of grouped) {
+       const base=variantBases[key]||key,info=library.get(base),wind=WIND.has(base),tint=variantTints[key];
+       const art=natureActive?.art[key]||(['cedar','vermilion'].includes(key)?natureActive?.art.bush:null);
+-      let data=key==='lantern-focal'?library.get(key).data:art?.data||info.data;
++      let data=['lantern-focal','ruin-smart'].includes(key)?library.get(key).data:art?.data||info.data;
+       if(tint&&data.colors&&!(art&&['limestone','basalt'].includes(key))){
+         const colors=Float32Array.from(data.colors,(v,i)=>i%4===3?v:Math.min(1,v*tint[i%4]));
+         data=Object.assign(new B.VertexData(),data,{colors});
+       }
+       const artMat=art?(['crag','basalt','limestone','peak'].includes(key)?natureMats[key==='limestone'?'limestone':'rock']:['sakura','maple'].includes(base)?natureMats.tree:natureMats.green):null;
+-      const mesh=geometry('classic / '+key,data,artMat||(key.includes('_flow')?spray:wind?leaf:['crag','peak','ruin','guardian','wall','fall'].includes(base)?stone:wood));
++      const chosenMat=key==='ruin-smart'?(villageRuinMat??=surface('Smart Ruin existing neutral trim')):artMat||(key.includes('_flow')?spray:wind?leaf:['crag','peak','ruin','guardian','wall','fall'].includes(base)?stone:wood);
++      const mesh=geometry('classic / '+key,data,chosenMat);
+       mesh.useVertexColors=!!data.colors;
+       const matrices=new Float32Array(items.length*16);
+       const direct=Boolean(art&&key==='sakura-landmark');
+@@ -1110,7 +1122,7 @@
+       }
+       for(const a of items){
+         const scale=Math.min(a.height/info.h,a.r*2.08/info.span);
+-        const sx=a.sx||scale,sy=a.sy||Math.min(a.height/info.h,scale*1.34),sz=a.sz||scale;
++        const sx=a.sx||scale,sy=(a.sy||Math.min(a.height/info.h,scale*1.34))*(a.integratedHeightScale||1),sz=a.sz||scale;
+         const angle=a.angle,co=Math.cos(angle),si=Math.sin(angle);
+         const centerX=info.cx*sx,centerZ=info.cz*sz;
+         const ground=a.base??valley.land(a.x,a.y);
+@@ -1134,7 +1146,7 @@
+   }
+   function clear(){
+     if(typeof window!=='undefined'&&window.worldArtAuditSnapshot)delete window.worldArtAuditSnapshot;
+-    naturePools?.dispose();naturePools=null;natureRidgeMaterial=null;natureEmbeddedPeaks=0;
++    if(villageRuinMat){villageRuinMat.diffuseTexture=null;villageRuinMat=null;}naturePools?.dispose();naturePools=null;natureRidgeMaterial=null;natureEmbeddedPeaks=0;
+     deckBridges=[];bridgeCasters=[];nightLairCasters=[];bridgeState=null;bridgeVisuals=[];bridgeFragments=null;duelGround=null;
+     for(const o of objects)o.dispose();
+     for(const m of materials)m.dispose();
+@@ -1251,7 +1263,7 @@
+         for(let y=0;y<N;y++)for(let x=0;x<N;x++)values.push(valley.bank(x*S/(N-1),y*S/(N-1)));
+         const points=a=>(a||[]).map(q=>({x:q.x,y:q.y,r:q.r||0}));
+         const groups={size:S,paths:(w.paths||[]).map(points),cross:(w.cross||[]).map(points),rocks:points(w.rocks),bush:points(w.bush),bases:points(w.bases),towers:points(w.towers),bosses:points(w.bosses),camps:points(w.camps)};
+-        const items=batches.flatMap(b=>b.items.map(a=>({key:b.key,x:a.x,y:a.y,r:a.renderRadius||a.r,h:a.renderHeight||a.height,angle:a.angle||0,decorative:Boolean(a.decorative),smartShore:Boolean(a.smartShore),shoreMoved:Boolean(a.shoreMoved),shoreToken:a.shoreToken||null,shoreBlocked:a.smartShore?w.river.blocked(a.x,a.y):null,shoreRing:a.shoreMoved?Array.from({length:8},(_,i)=>i*Math.PI/4).every(t=>w.river.blocked(a.x+Math.cos(t)*a.r*.8,a.y+Math.sin(t)*a.r*.8)):null,shorePathClear:a.shoreMoved?!w.paths.some(l=>pathDist(a,l)<100+a.r*.35)&&!w.cross.some(l=>pathDist(a,l)<45+a.r*.35)&&!valley.bridges.some(b=>Math.hypot(a.x-b.x,a.y-b.y)<116+a.r):null,authoredRadius:a.r,focalRole:a.focalRole||null,focalSafe:a.focalSafe||null,clear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:Math.max(a.r,a.renderRadius||0)}):null,actualClear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:a.renderRadius||a.r}):null})));
++        const items=batches.flatMap(b=>b.items.map(a=>({key:b.key,x:a.x,y:a.y,r:a.renderRadius||a.r,h:a.renderHeight||a.height,angle:a.angle||0,decorative:Boolean(a.decorative),village:Boolean(a.village),villageGroup:a.villageGroup??null,smartShore:Boolean(a.smartShore),shoreMoved:Boolean(a.shoreMoved),shoreToken:a.shoreToken||null,shoreBlocked:a.smartShore?w.river.blocked(a.x,a.y):null,shoreRing:a.shoreMoved?Array.from({length:8},(_,i)=>i*Math.PI/4).every(t=>w.river.blocked(a.x+Math.cos(t)*a.r*.8,a.y+Math.sin(t)*a.r*.8)):null,shorePathClear:a.shoreMoved?!w.paths.some(l=>pathDist(a,l)<100+a.r*.35)&&!w.cross.some(l=>pathDist(a,l)<45+a.r*.35)&&!valley.bridges.some(b=>Math.hypot(a.x-b.x,a.y-b.y)<116+a.r):null,authoredRadius:a.r,focalRole:a.focalRole||null,focalSafe:a.focalSafe||null,clear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:Math.max(a.r,a.renderRadius||0)}):null,actualClear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:a.renderRadius||a.r}):null})));
+         const cam=scene.activeCamera,e=scene.getEngine(),perspective=cam.mode===B.Camera.PERSPECTIVE_CAMERA,focal=e.getRenderHeight()/(2*Math.tan(cam.fov*.5));
+         const ortho=e.getRenderWidth()/Math.max(1,(cam.orthoRight-cam.orthoLeft)||1);
+         const batchStats=batches.map(b=>({key:b.key,visible:b.shown.length,triangles:b.mesh.getTotalIndices()/3,level:b.level,small:b.shown.filter(a=>{
+@@ -1376,7 +1388,7 @@
+   }
+   if(typeof window!=='undefined'&&new URLSearchParams(location.search).get('quarryLights')==='1')window.quarryLightsInspect=()=>{const b=batches.find(x=>x.key==='lantern-focal');return {plans:b?.extraLightPlans||[],pool:naturePools?.info(),baseVisible:b?.shown.length||0,lightCount:b?.lightCount||0,enabled:b?.light?.isEnabled()||false,sourceTriangles:b?.light?.getTotalIndices()/3,mat:b?.light?.material?.name,sceneLightCount:scene.lights.length};};
+   if(typeof window!=='undefined')window.naturePreviewInspect=()=>({status:natureStatus,pools:naturePools?.info()||null,embeddedExteriorPeaks:natureEmbeddedPeaks,active:!!natureActive,batches:batches.filter(b=>b.engine2Landmark||b.engine2RockActive||b.engine2OrdinaryAiryActive||['pine','bamboo','grass','flower','bush','cedar','vermilion'].includes(b.key)).map(b=>({key:b.key,items:b.items.length,visible:b.shown.length,ghost:b.ghost?.isEnabled()||false,level:b.level,triangles:b.mesh.getTotalIndices()/3,alphaTest:b.mesh.material.needAlphaTesting()})),total:batches.reduce((n,b)=>n+b.items.length,0)});
+-  return {prepare,setup,update,clear,preflightBridgeFragments,shadowCasters:()=>batches.filter(b=>/^(sakura|maple|sakura-rich|maple-rich|sakura-landmark|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|lantern)$/.test(b.key)).map(b=>b.mesh).concat(bridgeCasters,nightLairCasters),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:bridgeState?.bridges.some(b=>!bridgeState.isPassable(b)&&bridgeState.onDeck(b,{x,y}))?valley.land(x,y):valley?.height(x,y)||0,
++  return {prepare,setup,update,clear,preflightBridgeFragments,bindVillageRuinTrim:tex=>{if(villageRuinMat&&tex)villageRuinMat.diffuseTexture=tex;},shadowCasters:()=>batches.filter(b=>/^(sakura|maple|sakura-rich|maple-rich|sakura-landmark|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|ruin-smart|lantern)$/.test(b.key)).map(b=>b.mesh).concat(bridgeCasters,nightLairCasters),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:bridgeState?.bridges.some(b=>!bridgeState.isPassable(b)&&bridgeState.onDeck(b,{x,y}))?valley.land(x,y):valley?.height(x,y)||0,
+     info:()=>({naturePreview:{...natureStatus,active:!!natureActive},bridgeVisuals:bridgeVisuals.map(q=>({id:q.id,variant:q.variant,wear:q.wear||0,triangles:q.triangles,water:q.variant==='closed'||q.variant==='repairing',debris:q.rubble.isEnabled()})),terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,droneCanopyFocus:lastDroneX,droneCanopyFaded,
+       sceneryGLB:Object.keys(KIT).filter(key=>library.has(key)).length,sceneryPlaced:worldInstances,sceneryErrors:failures.size,
+       nightPanels:batches.reduce((n,b)=>n+(b.light?.isEnabled()?b.light.thinInstanceCount:0),0),foliageLevels:batches.filter(b=>b.lods).map(b=>b.level),sceneryVisible:batches.reduce((n,b)=>n+b.shown.length,0)}),
