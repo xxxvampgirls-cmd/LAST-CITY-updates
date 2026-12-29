@@ -6,15 +6,15 @@ function chunk(tag,data){
   return Buffer.concat([word(data.length),body,word(crc32(body))]);
 }
 function png(texture){
-  const width=64;
-  if(texture.length!==width*width*4)throw Error('grain dimensions');
-  const rows=Array.from({length:width},(_,i)=>Buffer.concat([Buffer.of(0),texture.subarray(i*256,i*256+256)]));
+  const width=Math.sqrt(texture.length/4);
+  if(![64,256,512].includes(width))throw Error('grain dimensions');
+  const rows=Array.from({length:width},(_,i)=>Buffer.concat([Buffer.of(0),texture.subarray(i*width*4,(i+1)*width*4)]));
   return Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),
     chunk('IHDR',Buffer.concat([word(width),word(width),Buffer.of(8,6,0,0,0)])),
     chunk('IDAT',deflateSync(Buffer.concat(rows))),chunk('IEND',Buffer.alloc(0))]);
 }
 const pad=(bytes,value=0)=>Buffer.concat([bytes,Buffer.alloc((4-bytes.length%4)%4,value)]);
-export function reviewGLB({mesh,texture,accepted}){
+export function reviewGLB({mesh,texture,accepted,name="Sakura garden"}){
   const {positions,indices,uvs,colors}=mesh;
   if(!positions.length||positions.length/3>65535)throw Error('empty or oversized');
   const normals=new Float32Array(positions.length);
@@ -52,7 +52,7 @@ export function reviewGLB({mesh,texture,accepted}){
   attr(Uint16Array.from(indices),1,'SCALAR');
   add(png(texture));
   const doc={asset:{version:'2.0',generator:'LAST CITY garden recipes'},scene:0,
-    scenes:[{nodes:[0]}],nodes:[{mesh:0,name:'Sakura garden',extras:{accepted}}],
+    scenes:[{nodes:[0]}],nodes:[{mesh:0,name,extras:{accepted}}],
     meshes:[{primitives:[{attributes:{POSITION:0,NORMAL:1,TEXCOORD_0:2,COLOR_0:3},indices:4,material:0}]}],
     materials:[{pbrMetallicRoughness:{baseColorTexture:{index:0},metallicFactor:0,roughnessFactor:.89}}],
     textures:[{source:0}],images:[{bufferView:5,mimeType:'image/png'}],
