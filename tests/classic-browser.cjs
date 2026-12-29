@@ -2,7 +2,7 @@
 if(process.env.CI){
  const {spawnSync}=require('node:child_process');
  const cases=[
-  ['--test','tests/classic-stall-trace.test.mjs','tests/classic-reset-shader-reuse.test.mjs','tests/classic-third-world-distance.test.mjs','tests/classic-third-distant-landmarks.test.mjs','tests/classic-battleground.cjs','tests/classic-fortress.mjs','tests/classic-lord-sanctuary.mjs','tests/classic-scarab-ruins.mjs','tests/classic-cyberwolf-foundry.mjs','tests/classic-plasma-reactor.mjs','tests/classic-neo-tokyo.mjs','tests/classic-tutorial.cjs','tests/classic-living-camps.mjs','tests/classic-living-respawn.cjs','tests/classic-hunter-drone.cjs','tests/classic-sakura-asset.cjs'],
+  ['--test','tests/classic-stall-trace.test.mjs','tests/classic-render-detail.test.mjs','tests/classic-reset-shader-reuse.test.mjs','tests/classic-third-world-distance.test.mjs','tests/classic-third-distant-landmarks.test.mjs','tests/classic-battleground.cjs','tests/classic-fortress.mjs','tests/classic-lord-sanctuary.mjs','tests/classic-scarab-ruins.mjs','tests/classic-cyberwolf-foundry.mjs','tests/classic-plasma-reactor.mjs','tests/classic-neo-tokyo.mjs','tests/classic-tutorial.cjs','tests/classic-living-camps.mjs','tests/classic-living-respawn.cjs','tests/classic-hunter-drone.cjs','tests/classic-sakura-asset.cjs'],
   ['tests/classic-living-browser-regression.cjs'],
   ['--test','tests/classic-timed-lord.test.cjs'],
   ['tests/classic-lord-battlefield-browser.cjs'],
@@ -115,6 +115,20 @@ const server=require('http').createServer((req,res)=>{
    assert.equal(far.combatFar,1350);assert.ok(far.renderFar>4200);assert.ok(far.shown.length>=1&&far.shown.length<=2,'expected real far citadel anchor');
    await p.evaluate(b=>{setThirdPerson(false);paused=b.paused;cameraZoom=cameraGoal=b.zoom;thirdYaw=b.yaw;thirdYawGoal=b.goal},beforeFar);
    await p.waitForFunction(()=>!modernRenderer.info().farView?.enabled&&modernRenderer.info().farView?.shown.length===0&&modernRenderer.info().farScenery.every(x=>!x.active&&x.count===0));
+   // Actual native camera transition trace; no synthetic timing or hardware FPS assertion.
+   const cameraDetails=await p.evaluate(async()=>{
+    const {summarizeRenderDetail}=await import('./classic-render-detail.mjs?v=0467detail1'),prior={paused,zoom:cameraZoom,goal:cameraGoal,yaw:thirdYaw,yawGoal:thirdYawGoal},rows=[];
+    try{paused=true;cameraZoom=cameraGoal=.78;
+      for(const mode of [false,true,false,true,false]){
+        setThirdPerson(mode);thirdPose=null;const phase={simEnd:performance.now(),renderDetail:{}};drawFrame(phase.renderDetail);phase.drawEnd=performance.now();
+        const stat=modernRenderer.info();rows.push({mode:stat.cameraMode,resolution:stat.resolution,drawMs:phase.drawEnd-phase.simEnd,renderStages:summarizeRenderDetail(phase)});
+      }
+    }finally{setThirdPerson(false);paused=prior.paused;cameraZoom=prior.zoom;cameraGoal=prior.goal;thirdYaw=prior.yaw;thirdYawGoal=prior.yawGoal;thirdPose=null;}
+    return rows;
+   });
+   console.log('[camera-detail]',JSON.stringify(cameraDetails));
+   assert.deepEqual(cameraDetails.map(q=>q.mode),[1,0,1,0,1]); // Babylon ortho=1, perspective=0.
+   for(const row of cameraDetails){const q=row.renderStages;assert.ok(q,'native render detail present');assert.ok(q.sceneRenderMs>=0);const sum=['drawBeforeEngineMs','engineSetupMs','resizeMs','cameraMs','distanceHorizonMs','worldPrepMs','actorPrepMs','sceneRenderMs','engineTailMs','drawAfterEngineMs'].reduce((n,k)=>n+q[k],0);assert.ok(Math.abs(sum-row.drawMs)<.001,'exclusive native stages');}
    const actions=await p.evaluate(()=>{
     player.cd=0;const enemy=heroes.find(h=>h.team!==side);
     enemy.x=player.x+24;enemy.y=player.y;
