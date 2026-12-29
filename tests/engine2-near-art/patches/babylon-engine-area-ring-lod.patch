@@ -1,0 +1,28 @@
+diff --git a/babylon-engine-tower-pavilion.mjs b/babylon-engine-area-ring-lod.mjs
+index 69d1a97..2eb1bce 100644
+--- a/babylon-engine-tower-pavilion.mjs
++++ b/babylon-engine-area-ring-lod.mjs
+@@ -1,3 +1,4 @@
++import {compactRimIndices} from './coin-rim-lod.mjs?v=1';
+ import {pavilionShell,staticPavilionMaterial} from './tower-pavilion-shell.mjs?v=1';
+ import {createNatureLocalContrast} from './nature-local-contrast.mjs?v=1';
+ import {natureNightSample,createNatureMoon} from './nature-night.mjs?v=nature2-4';
+@@ -721,6 +722,18 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
+  const shadowMat=new B.StandardMaterial('contact',scene);shadowMat.disableLighting=true;shadowMat.diffuseTexture=shadowTex;shadowMat.emissiveColor=B.Color3.Black();shadowMat.emissiveTexture=shadowTex;shadowMat.useAlphaFromDiffuseTexture=true;shadowMat.disableDepthWrite=true;shadowMat.backFaceCulling=false;shadowMat.zOffset=-1;
+  const shadow=new B.Mesh('contact-instances',scene),sv=new B.VertexData();sv.positions=[-.5,0,-.5,.5,0,-.5,.5,0,.5,-.5,0,.5];sv.indices=[0,1,2,0,2,3];sv.uvs=[0,0,1,0,1,1,0,1];sv.normals=[0,1,0,0,1,0,0,1,0,0,1,0];sv.applyToMesh(shadow);shadow.material=shadowMat;shadow.isPickable=false;shadow.alwaysSelectAsActiveMesh=true;const shadowMatrices=new Float32Array(512*16);shadow.thinInstanceSetBuffer('matrix',shadowMatrices,16,false);shadow.thinInstanceCount=0;shadow.setEnabled(false);
+  const fxRing=B.MeshBuilder.CreateTorus('area-energy',{diameter:2,thickness:.025,tessellation:32},scene),fxMat=new B.StandardMaterial('area-energy',scene),fxMatrices=new Float32Array(32*16);fxMat.disableLighting=true;fxMat.emissiveColor=new B.Color3(.42,.72,1);fxMat.diffuseColor=B.Color3.Black();fxMat.alpha=.48;fxMat.disableDepthWrite=true;fxRing.material=fxMat;fxRing.isPickable=false;fxRing.alwaysSelectAsActiveMesh=true;fxRing.thinInstanceSetBuffer('matrix',fxMatrices,16,false);fxRing.thinInstanceCount=0;fxRing.setEnabled(false);
++ if(settings.get('areaRing')==='B'||settings.get('areaRingLab')==='1'){
++  const original=Uint16Array.from(fxRing.getIndices()),low=compactRimIndices(fxRing.getTotalVertices(),original,32,8);
++  if(low){
++   const select=on=>{if(fxRing.isDisposed())return false;fxRing.setIndices(on?low:original,null,false);return true;};
++   if(settings.get('areaRing')==='B')select(true);
++   if(settings.get('areaRingLab')==='1'){
++    globalThis.areaRingSelect=select;
++    globalThis.areaRingInspect=()=>({triangles:fxRing.getTotalIndices()/3,vertices:fxRing.getTotalVertices(),a:original.length/3,b:low.length/3,instances:fxRing.thinInstanceCount,geometry:fxRing.geometry?.uniqueId,material:fxRing.material?.uniqueId});
++    scene.onDisposeObservable.addOnce(()=>{if(globalThis.areaRingSelect===select){delete globalThis.areaRingSelect;delete globalThis.areaRingInspect;}});
++   }
++  }
++ }
+  // Actual skinned hero geometry is projected by the ordinary shadow map.
+  // Only shadow-pass world positions are compressed toward the foot plane.
+  // The environment, visible models, skinning and gameplay remain unchanged.

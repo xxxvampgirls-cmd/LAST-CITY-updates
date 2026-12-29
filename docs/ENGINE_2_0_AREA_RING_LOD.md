@@ -1,0 +1,12 @@
+# ART-AREA-RING-1810-027 · EXP024
+Reuse EXP023 verified torus topology reduction on existing area-energy unlit thin ring (combat visual effects only). Original 32×32 tessellation 2178 triangles (including duplicate seams); preserve 32 major circular segments and every original position/normal/UV, select eight minor segments. Exactly512 triangles per ring, −1666 / −76.49%, same 1089 vertices, material, mesh identity, instance transform, alpha, visibility, timing, and effect radius. No combat logic/action/targeting, economy or pet behavior changed. Original mesh is very thin (.025). No new mesh/texture/pass/extra draw. Pure Babylon NullEngine tests3/3 including exact area-ring topology and no degenerate triangles.
+ 
+First search for three simultaneous radius effects within150 world units found none by663s in one sample match: do not claim prevalence. Corrected natural one-ring test at10.8833s (score0:0, 18 minions, 10 real rigs), one active native area-energy instance. Within-scene A/B, same frozen time, eye, score, actual fx records, hero gold and native instance matrices. MOBA camera centered on natural effect, third-person staged frozen camera/player position then restored. Actual screenshots, not concept art.
+ 
+| View | active tris A→B | draws | median instrumented software CPU wall ms | pixels >12 RGB difference |
+|---|---:|---:|---:|---:|
+|MOBA|403147→401481|123→123|8.9→5.7|0.1343%|
+|third|924326→922660|201→201|14.4→14.0|0.1858%|
+
+Whole-frame differences include live animation/UI timing. Visually inspect natural ring around energy golem: shape/color apparent at actual scale unchanged; exact geometry radius preserved. Current evidence one ring only; cannot infer common frequency or device FPS. No GPU timer. Keep as opt-in candidate alongside mint because no draw/texture penalty and no gameplay change, pending combined full native restart/match. No production approval.
+Combined selected B passed actual lobby replay on same renderer, both original model identities retained and lab toggles absent. Full native 5×5 after replay 751.4167s settled24:34, bases0:724.6, ten rigs,3 passable bridges, zero errors. 7484 sampled simulation ticks (approximately every 0.1s), 2470 (33.0%) had at least one global radius FX, max6 global simultaneous radius FX. These are global simulation effects, not all visible/submitted rings; one visible ring actual matched comparison above. Theoretical six visible instances would save9996 triangles but not measured as a frame. Native match/QA, not GPU FPS. Selected optional laboratory B only.

@@ -1,0 +1,63 @@
+{
+  "before": {
+    "triangles": 984,
+    "vertices": 1592,
+    "rigs": 10,
+    "mesh": 78,
+    "material": 80,
+    "ringTriangles": 512,
+    "labToggle": "undefined",
+    "ringToggle": "undefined"
+  },
+  "replay": {
+    "sameRenderer": true,
+    "triangles": 984,
+    "vertices": 1592,
+    "rigs": 10,
+    "mesh": 78,
+    "material": 80,
+    "ringTriangles": 512,
+    "labToggle": "undefined",
+    "ringToggle": "undefined"
+  },
+  "full": {
+    "time": 751.4166666663119,
+    "over": true,
+    "settled": true,
+    "score": [
+      24,
+      34
+    ],
+    "bases": [
+      0,
+      724.6000000000005
+    ],
+    "rigs": 10,
+    "passable": 3,
+    "gold": [
+      669,
+      1392,
+      128,
+      755,
+      658,
+      220,
+      1078,
+      482,
+      736,
+      1265
+    ],
+    "maxLoot": 14,
+    "maxRadiusFx": 2,
+    "fxSamples": 134,
+    "fxPositive": 80,
+    "instances": 0,
+    "triangles": 984,
+    "ringTriangles": 512
+  },
+  "maxLoot": 28,
+  "maxInstances": 14,
+  "maxRadiusFx": 6,
+  "fxSamples": 7484,
+  "fxPositive": 2470,
+  "errors": []
+}

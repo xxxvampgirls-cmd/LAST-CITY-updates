@@ -1,0 +1,101 @@
+{
+  "pairs": [
+    {
+      "label": "moba",
+      "sameTime": true,
+      "sameEye": true,
+      "sameScore": true,
+      "sameFx": true,
+      "sameGold": true,
+      "sameMatrices": true,
+      "A": {
+        "cpuMs": 8.900000000139698,
+        "calls": 123,
+        "indices": 1209471,
+        "engineCalls": 123,
+        "activeIndices": 1209441
+      },
+      "B": {
+        "cpuMs": 5.5,
+        "calls": 123,
+        "indices": 1204473,
+        "engineCalls": 123,
+        "activeIndices": 1204443
+      },
+      "triReduction": 1666,
+      "drawDelta": 0,
+      "meanAbsPixel": 0.04002551972797741,
+      "gt12Pct": 0.1343408393132617,
+      "gt35Pct": 0.04181169942671179,
+      "ringA": {
+        "triangles": 2178,
+        "vertices": 1089,
+        "a": 2178,
+        "b": 512,
+        "instances": 1,
+        "geometry": 95,
+        "material": 96
+      },
+      "ringB": {
+        "triangles": 512,
+        "vertices": 1089,
+        "a": 2178,
+        "b": 512,
+        "instances": 1,
+        "geometry": 95,
+        "material": 96
+      },
+      "medCPU_A": 8.900000000139698,
+      "medCPU_B": 5.7000000001862645
+    },
+    {
+      "label": "third",
+      "sameTime": true,
+      "sameEye": true,
+      "sameScore": true,
+      "sameFx": true,
+      "sameGold": true,
+      "sameMatrices": true,
+      "A": {
+        "cpuMs": 9.5,
+        "calls": 201,
+        "indices": 2773014,
+        "engineCalls": 201,
+        "activeIndices": 2772978
+      },
+      "B": {
+        "cpuMs": 10.800000000046566,
+        "calls": 201,
+        "indices": 2768016,
+        "engineCalls": 201,
+        "activeIndices": 2767980
+      },
+      "triReduction": 1666,
+      "drawDelta": 0,
+      "meanAbsPixel": 0.05957236342266244,
+      "gt12Pct": 0.18581300358946648,
+      "gt35Pct": 0.05901940243987115,
+      "ringA": {
+        "triangles": 2178,
+        "vertices": 1089,
+        "a": 2178,
+        "b": 512,
+        "instances": 1,
+        "geometry": 95,
+        "material": 96
+      },
+      "ringB": {
+        "triangles": 512,
+        "vertices": 1089,
+        "a": 2178,
+        "b": 512,
+        "instances": 1,
+        "geometry": 95,
+        "material": 96
+      },
+      "medCPU_A": 14.400000000139698,
+      "medCPU_B": 14.0
+    }
+  ],
+  "errors": []
+}
