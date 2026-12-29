@@ -1,0 +1,87 @@
+--- classic-world-terrain-integration-candidate.mjs	2026-12-29 07:53:35.595817068 +0200
++++ classic-world-tree-composition-candidate.mjs	2026-12-29 08:04:26.619275488 +0200
+@@ -1,3 +1,6 @@
++import {planTreeRootComposition} from './tree-root-composition.mjs?v=1';
++import {paintTreeCompositionContacts} from './tree-root-composition-paint.mjs?v=1';
++import {auditExteriorSupports} from './architecture-exterior-audit-runtime.mjs?v=1';
+ import {RUIN_REFERENCE,ruinReferencePlan,createRuinReference} from './architecture-terrain-reference.mjs?v=1';
+ import {planTreeGroundIntegration} from './tree-ground-integration.mjs?v=1';
+ import {paintTreeGroundContacts,paintArchitectureContact} from './terrain-ground-contact-paint.mjs?v=1';
+@@ -607,7 +610,17 @@
+         if(params.get('premiumPrecinct')==='1'&&params.get('integratedNature')==='F'&&integrated){
+           villageModule=await import('./village-precinct-premium.mjs?v=1');village=villageModule.planVillagePrecinctPremium(w,v,hierarchyLayout,fDecor);
+         }
+-        const decor=village?.decor||fDecor,layout=hierarchyLayout.concat(decor),res=natureGroundRes(v);
++        let decor=village?.decor||fDecor,treePlan=null,treeComposition=null;
++        if(params.get('treeGroundCandidate')==='1'){
++          treePlan=planTreeGroundIntegration(w,v,hierarchyLayout,decor,art);
++          if(treePlan.sites.length!==4)throw Error('Four native tree sources required '+JSON.stringify(treePlan.failed));
++          if(params.get('treeCompositionCandidate')==='1'){
++            treeComposition=planTreeRootComposition(w,v,treePlan,decor);
++            if(treeComposition.moved<40)throw Error('Root composition unsafe or unavailable '+treeComposition.moved);
++            decor=treeComposition.decor;
++          }
++        }
++        const layout=hierarchyLayout.concat(decor),res=natureGroundRes(v);
+         const worldProfile=params.get('worldArt'),worldArt=composition&&['A','B','C'].includes(worldProfile)?await import('./world-composition-system.mjs?v=1'):null;
+         if(worldArt)natureArt.paintComposition=g=>worldArt.paintWorldComposition(g,w,v,originalLayout,patches,worldProfile);
+         const precinctProfile=params.get('precinctArt');
+@@ -624,7 +637,7 @@
+           const gardenGround=await import('./grove-garden-ground.mjs?v=1');
+           integrated.ground=gardenGround.paintGardenGround(canvas,w,v,integrated,img,{refine:params.get('integratedNature')==='F'});
+         }
+-        let ruinCandidate=null,treePlan=null,treePaint=null,architecturePaint=null;
++        let ruinCandidate=null,treePaint=null,architecturePaint=null,treeCompositionPaint=null;
+         if(params.get('architectureTerrainCandidate')==='1'){
+           const target=layout.find(a=>a.asset==='ruin'&&Math.hypot(a.x-RUIN_REFERENCE.x,a.y-RUIN_REFERENCE.y)<.001);
+           const plan=ruinReferencePlan(v,target,library.get('ruin'));
+@@ -632,11 +645,7 @@
+           if(!ruinCandidate.ok)throw Error('Terrain architecture candidate rejected: '+ruinCandidate.reason);
+           ruinCandidate.target=target;
+         }
+-        if(params.get('treeGroundCandidate')==='1'){
+-          treePlan=planTreeGroundIntegration(w,v,hierarchyLayout,decor,art);
+-          if(treePlan.sites.length!==4)throw Error('Four native tree sources required '+JSON.stringify(treePlan.failed));
+-          treePaint=paintTreeGroundContacts(canvas,w,v,treePlan,img);
+-        }
++        if(treePlan){treePaint=paintTreeGroundContacts(canvas,w,v,treePlan,img);if(treeComposition)treeCompositionPaint=paintTreeCompositionContacts(canvas,w,v,treeComposition,img);}
+         const shoreProfile=riverbedProfile(params.get('naturalRiverbank'));
+         if(shoreProfile.paint||['B','C'].includes(params.get('quarryKit'))||village?.groundPatches?.length){
+           const atlasImg=new Image();atlasImg.src=new URL('./stone-moss-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await atlasImg.decode();
+@@ -676,8 +685,8 @@
+           atlases.detail=detail;
+         }
+         const [night,ridgeArt]=await Promise.all([import(['E','F'].includes(params.get('integratedNature'))?'./nature-night-garden.mjs?v=1':'./nature-night.mjs?v=nature2-4'),import('./nature-ridge.mjs?v=1')]);
+-        naturePrepared={id:w.id,ruinCandidate,treePlan,art,textures:atlases,valley:v,layout,canvas,bake,night,ridgeArt,quarryLightPlans:natureArt.quarryLightPlans||[]};
+-        natureStatus={enabled:true,architectureTerrain:ruinCandidate?.report||null,architecturePaint,treeGround:treePaint,treeRootReports:[],prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,naturalRiverbank:natureArt.naturalRiverbank||null,focalGround:natureArt.focalGround||null,quarryApron:natureArt.quarryApron||null,quarryTerrace:natureArt.quarryTerrace||null,quarryLightPlans:natureArt.quarryLightPlans||[],meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length,villagePrecinct:village?{version:village.version,focus:village.focus,moved:village.moved,routeCount:village.routes.length,groups:village.groups.map(g=>({x:g.x,y:g.y,points:g.points.length,anchor:g.anchor})),stones:village.stones,groundPatches:village.groundPatches,paint:village.paint||null}:null,integratedNature:integrated?{version:integrated.version,moved:integrated.moved,foundationCount:integrated.foundationCount||0,gardenGround:integrated.ground||null,gardenChanges:integrated.changes||null,focus:integrated.focus,hierarchy:hierarchyLayout.filter(a=>a.integratedRole).map(a=>({x:a.x,y:a.y,asset:a.asset,role:a.integratedRole,scale:a.integratedHeightScale})),groups:integrated.groups.map(g=>({id:g.id,x:g.x,y:g.y,anchor:g.anchor,points:g.points.length,flowers:g.points.filter(p=>p.asset==='flower').length}))}:null};
++        naturePrepared={id:w.id,ruinCandidate,treePlan,treeComposition,art,textures:atlases,valley:v,layout,canvas,bake,night,ridgeArt,quarryLightPlans:natureArt.quarryLightPlans||[]};
++        natureStatus={enabled:true,architectureTerrain:ruinCandidate?.report||null,architecturePaint,treeGround:treePaint,treeComposition:treeComposition?{moved:treeComposition.moved,changes:treeComposition.changes,groups:treeComposition.groups.map(q=>({species:q.species,points:q.points.length})),paint:treeCompositionPaint}:null,treeRootReports:[],prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,naturalRiverbank:natureArt.naturalRiverbank||null,focalGround:natureArt.focalGround||null,quarryApron:natureArt.quarryApron||null,quarryTerrace:natureArt.quarryTerrace||null,quarryLightPlans:natureArt.quarryLightPlans||[],meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length,villagePrecinct:village?{version:village.version,focus:village.focus,moved:village.moved,routeCount:village.routes.length,groups:village.groups.map(g=>({x:g.x,y:g.y,points:g.points.length,anchor:g.anchor})),stones:village.stones,groundPatches:village.groundPatches,paint:village.paint||null}:null,integratedNature:integrated?{version:integrated.version,moved:integrated.moved,foundationCount:integrated.foundationCount||0,gardenGround:integrated.ground||null,gardenChanges:integrated.changes||null,focus:integrated.focus,hierarchy:hierarchyLayout.filter(a=>a.integratedRole).map(a=>({x:a.x,y:a.y,asset:a.asset,role:a.integratedRole,scale:a.integratedHeightScale})),groups:integrated.groups.map(g=>({id:g.id,x:g.x,y:g.y,anchor:g.anchor,points:g.points.length,flowers:g.points.filter(p=>p.asset==='flower').length}))}:null};
+       }catch(e){for(const t of made)t.dispose();naturePrepared=null;natureStatus={enabled:false,error:String(e.message||e)};console.warn('Nature preview fallback',e);}
+     }
+   }
+@@ -1144,7 +1153,7 @@
+         const colors=Float32Array.from(data.colors,(v,i)=>i%4===3?v:Math.min(1,v*tint[i%4]));
+         data=Object.assign(new B.VertexData(),data,{colors});
+       }
+-      if(rootSite&&art){const result=fitTreeRootContact(data,rootSite.matrix,valley,rootSite.species);data=Object.assign(new B.VertexData(),result.data);natureStatus.treeRootReports.push({...result.report,x:rootSite.x,y:rootSite.y,rootMatrix:rootSite.matrix});}
++      if(rootSite&&art){const result=fitTreeRootContact(data,rootSite.matrix,valley,rootSite.species,{maxDrop:rootSite.species==='sakura'?7.2:6});data=Object.assign(new B.VertexData(),result.data);natureStatus.treeRootReports.push({...result.report,x:rootSite.x,y:rootSite.y,rootMatrix:rootSite.matrix});}
+       if(ruinCandidate?.ok)data=Object.assign(new B.VertexData(),ruinCandidate.data);
+       const artMat=art?(['crag','basalt','limestone','peak'].includes(key)?natureMats[key==='limestone'?'limestone':'rock']:['sakura','maple'].includes(base)?natureMats.tree:natureMats.green):null;
+       const chosenMat=['ruin-smart','ruin-architect'].includes(key)?(villageRuinMat??=surface('Smart Ruin existing neutral trim')):artMat||(key.includes('_flow')?spray:wind?leaf:['crag','peak','ruin','guardian','wall','fall'].includes(base)?stone:wood);
+@@ -1309,14 +1318,14 @@
+     makeLand(w,layout);makeRidges(layout);makeRiver(w.index===0);makeBattlegroundBridges();
+     if(w.index===0&&w.duelPocket)makeDuelShrine(w.duelPocket,layout);
+     populate(layout);
+-    if(p.get('architectureTerrainAudit')==='1')window.captureArchitectureTerrain=()=>captureArchitectureTerrain(B,scene,w,valley,layout,batches);
++    if(p.get('architectureTerrainAudit')==='1'){window.captureArchitectureTerrain=()=>captureArchitectureTerrain(B,scene,w,valley,layout,batches);window.captureExteriorArchitecture=()=>auditExteriorSupports(B,scene,w,batches);}
+     if(p.get('worldArtAudit')==='1'&&natureActive){
+       window.worldArtAuditSnapshot=async(label='scene')=>{
+         const edge=await import('./nature-edge-band.mjs?v=1'),N=97,S=w.size,values=[];
+         for(let y=0;y<N;y++)for(let x=0;x<N;x++)values.push(valley.bank(x*S/(N-1),y*S/(N-1)));
+         const points=a=>(a||[]).map(q=>({x:q.x,y:q.y,r:q.r||0}));
+         const groups={size:S,paths:(w.paths||[]).map(points),cross:(w.cross||[]).map(points),rocks:points(w.rocks),bush:points(w.bush),bases:points(w.bases),towers:points(w.towers),bosses:points(w.bosses),camps:points(w.camps)};
+-        const items=batches.flatMap(b=>b.items.map(a=>({key:b.key,x:a.x,y:a.y,r:a.renderRadius||a.r,h:a.renderHeight||a.height,angle:a.angle||0,decorative:Boolean(a.decorative),village:Boolean(a.village),villageGroup:a.villageGroup??null,integrated:a.integrated||null,integratedRole:a.integratedRole||null,integratedHeightScale:a.integratedHeightScale||1,gardenRole:a.gardenRole||null,gardenSourceX:a.gardenSourceX??null,gardenSourceY:a.gardenSourceY??null,gardenSourceR:a.gardenSourceR??null,gardenAnchorX:a.gardenAnchorX??null,gardenAnchorY:a.gardenAnchorY??null,gardenAnchorR:a.gardenAnchorR??null,gardenComplex:a.gardenComplex??null,gardenNarrowX:a.gardenNarrowX??null,gardenNarrowZ:a.gardenNarrowZ??null,gardenSink:a.gardenSink??null,gardenTerrainGround:a.gardenTerrainGround??null,gardenVisualGround:a.gardenVisualGround??null,smartShore:Boolean(a.smartShore),shoreMoved:Boolean(a.shoreMoved),shoreToken:a.shoreToken||null,shoreBlocked:a.smartShore?w.river.blocked(a.x,a.y):null,shoreRing:a.shoreMoved?Array.from({length:8},(_,i)=>i*Math.PI/4).every(t=>w.river.blocked(a.x+Math.cos(t)*a.r*.8,a.y+Math.sin(t)*a.r*.8)):null,shorePathClear:a.shoreMoved?!w.paths.some(l=>pathDist(a,l)<100+a.r*.35)&&!w.cross.some(l=>pathDist(a,l)<45+a.r*.35)&&!valley.bridges.some(b=>Math.hypot(a.x-b.x,a.y-b.y)<116+a.r):null,authoredRadius:a.r,focalRole:a.focalRole||null,focalSafe:a.focalSafe||null,clear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:Math.max(a.r,a.renderRadius||0)}):null,actualClear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:a.renderRadius||a.r}):null})));
++        const items=batches.flatMap(b=>b.items.map(a=>({key:b.key,x:a.x,y:a.y,r:a.renderRadius||a.r,h:a.renderHeight||a.height,angle:a.angle||0,decorative:Boolean(a.decorative),village:Boolean(a.village),villageGroup:a.villageGroup??null,treeComposition:Boolean(a.treeComposition),treeCompositionSpecies:a.treeCompositionSpecies??null,treeCompositionLayer:a.treeCompositionLayer??null,treeCompositionRole:a.treeCompositionRole??null,treeCompositionSourceX:a.treeCompositionSourceX??null,treeCompositionSourceY:a.treeCompositionSourceY??null,treeCompositionSourceR:a.treeCompositionSourceR??null,treeCompositionPairId:a.treeCompositionPairId??null,integrated:a.integrated||null,integratedRole:a.integratedRole||null,integratedHeightScale:a.integratedHeightScale||1,gardenRole:a.gardenRole||null,gardenSourceX:a.gardenSourceX??null,gardenSourceY:a.gardenSourceY??null,gardenSourceR:a.gardenSourceR??null,gardenAnchorX:a.gardenAnchorX??null,gardenAnchorY:a.gardenAnchorY??null,gardenAnchorR:a.gardenAnchorR??null,gardenComplex:a.gardenComplex??null,gardenNarrowX:a.gardenNarrowX??null,gardenNarrowZ:a.gardenNarrowZ??null,gardenSink:a.gardenSink??null,gardenTerrainGround:a.gardenTerrainGround??null,gardenVisualGround:a.gardenVisualGround??null,smartShore:Boolean(a.smartShore),shoreMoved:Boolean(a.shoreMoved),shoreToken:a.shoreToken||null,shoreBlocked:a.smartShore?w.river.blocked(a.x,a.y):null,shoreRing:a.shoreMoved?Array.from({length:8},(_,i)=>i*Math.PI/4).every(t=>w.river.blocked(a.x+Math.cos(t)*a.r*.8,a.y+Math.sin(t)*a.r*.8)):null,shorePathClear:a.shoreMoved?!w.paths.some(l=>pathDist(a,l)<100+a.r*.35)&&!w.cross.some(l=>pathDist(a,l)<45+a.r*.35)&&!valley.bridges.some(b=>Math.hypot(a.x-b.x,a.y-b.y)<116+a.r):null,authoredRadius:a.r,focalRole:a.focalRole||null,focalSafe:a.focalSafe||null,clear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:Math.max(a.r,a.renderRadius||0)}):null,actualClear:a.decorative?edge.edgeBandClear(w,valley,{...a,r:a.renderRadius||a.r}):null})));
+         const cam=scene.activeCamera,e=scene.getEngine(),perspective=cam.mode===B.Camera.PERSPECTIVE_CAMERA,focal=e.getRenderHeight()/(2*Math.tan(cam.fov*.5));
+         const ortho=e.getRenderWidth()/Math.max(1,(cam.orthoRight-cam.orthoLeft)||1);
+         const batchStats=batches.map(b=>({key:b.key,visible:b.shown.length,triangles:b.mesh.getTotalIndices()/3,level:b.level,small:b.shown.filter(a=>{
