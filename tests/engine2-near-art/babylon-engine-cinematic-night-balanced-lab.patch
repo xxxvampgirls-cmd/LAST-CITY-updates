@@ -1,0 +1,27 @@
+--- babylon-engine-area-ring-lod.mjs	2026-12-29 03:09:48.810992378 +0200
++++ babylon-engine-cinematic-night-balanced-lab.mjs	2026-12-29 06:05:09.313199056 +0200
+@@ -2,6 +2,7 @@
+ import {pavilionShell,staticPavilionMaterial} from './tower-pavilion-shell.mjs?v=1';
+ import {createNatureLocalContrast} from './nature-local-contrast.mjs?v=1';
+ import {natureNightSample,createNatureMoon} from './nature-night.mjs?v=nature2-4';
++import {cinematicNightBalancedSample as cinematicNightSample} from './nature-night-cinematic.mjs?v=1';
+ import {retainPbrEffects,warmPbrVariants,warmTowerShardVariants} from './classic-shader-retention.mjs?v=1810';
+ import {createThirdHorizon} from './classic-third-horizon.mjs?v=2-nature4';
+ import {iceSnowDriftMesh,iceRenderHeight,iceTreeSnowSites} from './ice-snowdrift-art.mjs?v=8';
+@@ -82,6 +83,7 @@
+  window.engine2NightSwitch=on=>{natureNightEnabled=Boolean(on);lastSkyKey='';};
+  window.engine2NightInfo=()=>natureMoon?.info()||null;
+  let natureHeroFill=settings.get('natureHeroFill')!=='0';window.engine2HeroFillSwitch=on=>{natureHeroFill=Boolean(on)};window.engine2HeroFillInfo=()=>natureContrast.info();
++ let cinematicNight=settings.get('cinematicNight')==='1'; window.engine2CinematicNightSwitch=on=>{cinematicNight=Boolean(on);lastSkyKey='';};
+  let lastSkyKey='',skySample=null,mapLampMaterial=null,mapLampBatch=null,mapWindowMaterial=null,cloudSeaMat=null,cloudSeaTex=null,cloudMistTex=null;
+  function skyFor(w,v){
+   if((w.index!==0&&!ice)||settings.get('legacyWorld')==='1'){lastSkyKey='';skySample=null;return null;}
+@@ -89,7 +91,7 @@
+   const slot=mode!=='dynamic'?0:cycle>=70&&cycle<=220?'day':cycle>=370&&cycle<=430?'night':Math.floor(v.time*12);
+   const key=w.id+':'+mode+':'+slot;
+   if(key!==lastSkyKey){
+-   const q=natureNightSample(dayNightAt(v.time,mode),w.index===0&&natureNightEnabled&&settings.get('nature2')==='1');lastSkyKey=key;skySample=q;
++   const q=(cinematicNight?cinematicNightSample:natureNightSample)(dayNightAt(v.time,mode),w.index===0&&natureNightEnabled&&settings.get('nature2')==='1');lastSkyKey=key;skySample=q;
+    if(w.index!==0){const tint=[[1,1,1],[.84,.95,1],[1,.91,.78],[.94,.98,1],[.95,1,.88]][w.index]||[1,1,1];q.hemiColor=q.hemiColor.map((c,i)=>c*tint[i]);q.sunColor=q.sunColor.map((c,i)=>c*tint[i]);q.hemiIntensity=Math.max(.68,q.hemiIntensity);}
+    if(fortArt)fortArt.emission.level=.06+.70*(q.audioNight||0);
+    hemi.diffuse.set(...q.hemiColor);hemi.groundColor.set(...q.ground);hemi.intensity=q.hemiIntensity;

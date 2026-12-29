@@ -1,0 +1,1058 @@
+{
+  "status": "PASS_NATIVE_CINEMATIC_BALANCED_INVARIANTS_ONLY",
+  "worldExact": true,
+  "bankExact": true,
+  "layoutExact": true,
+  "paletteExact": true,
+  "daytimeLightSkyExact": true,
+  "nightOnlyPrimaryAtmosphereChanged": true,
+  "textureCountsExact": true,
+  "frames": [
+    {
+      "label": "day-overhead",
+      "time": 150,
+      "phase": "day",
+      "cameraMaxDelta": 0.0,
+      "counts": {
+        "A": [
+          116,
+          304410,
+          134
+        ],
+        "C": [
+          116,
+          304410,
+          134
+        ]
+      },
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "countsTailStable": {
+        "A": true,
+        "C": true
+      },
+      "countsTail": {
+        "A": [
+          [
+            116,
+            304410,
+            134
+          ],
+          [
+            116,
+            304410,
+            134
+          ],
+          [
+            116,
+            304410,
+            134
+          ]
+        ],
+        "C": [
+          [
+            116,
+            304410,
+            134
+          ],
+          [
+            116,
+            304410,
+            134
+          ],
+          [
+            116,
+            304410,
+            134
+          ]
+        ]
+      },
+      "cpuMedianMs": [
+        4.7000000000116415,
+        4.800000000046566
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "lightChanged": [],
+      "lighting": {
+        "A": [
+          {
+            "name": "sky",
+            "intensity": 0.74,
+            "direction": [
+              0,
+              1,
+              0
+            ],
+            "diffuse": [
+              0.8588235294117647,
+              0.9333333333333333,
+              1
+            ],
+            "ground": [
+              0.39,
+              0.43,
+              0.46
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.82,
+            "direction": [
+              0.45,
+              -0.9,
+              0.35
+            ],
+            "diffuse": [
+              1,
+              0.924,
+              0.792
+            ]
+          },
+          {
+            "name": "ability-light",
+            "intensity": 0,
+            "diffuse": [
+              0.4,
+              0.7,
+              1
+            ]
+          }
+        ],
+        "C": [
+          {
+            "name": "sky",
+            "intensity": 0.74,
+            "direction": [
+              0,
+              1,
+              0
+            ],
+            "diffuse": [
+              0.8588235294117647,
+              0.9333333333333333,
+              1
+            ],
+            "ground": [
+              0.39,
+              0.43,
+              0.46
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.82,
+            "direction": [
+              0.45,
+              -0.9,
+              0.35
+            ],
+            "diffuse": [
+              1,
+              0.924,
+              0.792
+            ]
+          },
+          {
+            "name": "ability-light",
+            "intensity": 0,
+            "diffuse": [
+              0.4,
+              0.7,
+              1
+            ]
+          }
+        ]
+      },
+      "sky": {
+        "A": [
+          0.24,
+          0.38,
+          0.38,
+          1
+        ],
+        "C": [
+          0.24,
+          0.38,
+          0.38,
+          1
+        ]
+      },
+      "horizon": {
+        "A": {
+          "enabled": false,
+          "width": 1024,
+          "height": 512,
+          "drawLayer": 0,
+          "angle": 0,
+          "vertical": 0,
+          "tint": [
+            1,
+            1,
+            1
+          ]
+        },
+        "C": {
+          "enabled": false,
+          "width": 1024,
+          "height": 512,
+          "drawLayer": 0,
+          "angle": 0,
+          "vertical": 0,
+          "tint": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "moon": {
+        "A": {
+          "visible": false,
+          "strength": 0,
+          "front": 0,
+          "texture": [
+            128,
+            128
+          ],
+          "shadow": false
+        },
+        "C": {
+          "visible": false,
+          "strength": 0,
+          "front": 0,
+          "texture": [
+            128,
+            128
+          ],
+          "shadow": false
+        }
+      },
+      "diffGt12Pct": 0.0,
+      "roi": {
+        "A": {
+          "lumaMean": 101.77717541075513,
+          "lumaP05": 53.069399999999995,
+          "lumaP95": 146.98988999999986,
+          "darkLt20Pct": 0.0,
+          "brightGt235Pct": 0.0
+        },
+        "C": {
+          "lumaMean": 101.77717541075513,
+          "lumaP05": 53.069399999999995,
+          "lumaP95": 146.98988999999986,
+          "darkLt20Pct": 0.0,
+          "brightGt235Pct": 0.0
+        }
+      },
+      "priorRunB_RoiLuma": {
+        "lumaMean": 101.77717541075513,
+        "lumaP05": 53.069399999999995,
+        "lumaP95": 146.98988999999986,
+        "darkLt20Pct": 0.0,
+        "brightGt235Pct": 0.0
+      },
+      "priorRunA_RoiLuma": {
+        "lumaMean": 101.77717541075513,
+        "lumaP05": 53.069399999999995,
+        "lumaP95": 146.98988999999986,
+        "darkLt20Pct": 0.0,
+        "brightGt235Pct": 0.0
+      },
+      "crossRunCMinusPriorB_LumaMean": 0.0
+    },
+    {
+      "label": "night-overhead",
+      "time": 390,
+      "phase": "night",
+      "cameraMaxDelta": 0.0,
+      "counts": {
+        "A": [
+          150,
+          381322,
+          136
+        ],
+        "C": [
+          150,
+          381322,
+          136
+        ]
+      },
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "countsTailStable": {
+        "A": true,
+        "C": true
+      },
+      "countsTail": {
+        "A": [
+          [
+            150,
+            381322,
+            136
+          ],
+          [
+            150,
+            381322,
+            136
+          ],
+          [
+            150,
+            381322,
+            136
+          ]
+        ],
+        "C": [
+          [
+            150,
+            381322,
+            136
+          ],
+          [
+            150,
+            381322,
+            136
+          ],
+          [
+            150,
+            381322,
+            136
+          ]
+        ]
+      },
+      "cpuMedianMs": [
+        5.699999999953434,
+        7.2999999999883585
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "lightChanged": [
+        "sky",
+        "sun"
+      ],
+      "lighting": {
+        "A": [
+          {
+            "name": "sky",
+            "intensity": 0.54,
+            "direction": [
+              0,
+              1,
+              0
+            ],
+            "diffuse": [
+              0.63,
+              0.77,
+              1
+            ],
+            "ground": [
+              0.3,
+              0.35,
+              0.47
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.66,
+            "direction": [
+              0.9114693286561006,
+              -0.24192189559966776,
+              -0.332712277123434
+            ],
+            "diffuse": [
+              0.66,
+              0.82,
+              1
+            ]
+          },
+          {
+            "name": "ability-light",
+            "intensity": 0,
+            "diffuse": [
+              0.4,
+              0.7,
+              1
+            ]
+          }
+        ],
+        "C": [
+          {
+            "name": "sky",
+            "intensity": 0.5,
+            "direction": [
+              0,
+              1,
+              0
+            ],
+            "diffuse": [
+              0.77,
+              0.84,
+              0.97
+            ],
+            "ground": [
+              0.17,
+              0.23,
+              0.33
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.55,
+            "direction": [
+              0.7306793459346834,
+              -0.3420201433256687,
+              -0.5908721646718115
+            ],
+            "diffuse": [
+              0.64,
+              0.8,
+              1
+            ]
+          },
+          {
+            "name": "ability-light",
+            "intensity": 0,
+            "diffuse": [
+              0.4,
+              0.7,
+              1
+            ]
+          }
+        ]
+      },
+      "sky": {
+        "A": [
+          0.085,
+          0.14,
+          0.255,
+          1
+        ],
+        "C": [
+          0.035,
+          0.06,
+          0.13,
+          1
+        ]
+      },
+      "horizon": {
+        "A": {
+          "enabled": false,
+          "width": 1024,
+          "height": 512,
+          "drawLayer": 0,
+          "angle": -0.15893119978382642,
+          "vertical": 0.29262766804170215,
+          "tint": [
+            0.19,
+            0.29,
+            0.48
+          ]
+        },
+        "C": {
+          "enabled": false,
+          "width": 1024,
+          "height": 512,
+          "drawLayer": 0,
+          "angle": -0.15893119978382642,
+          "vertical": 0.29262766804170215,
+          "tint": [
+            0.19,
+            0.29,
+            0.48
+          ]
+        }
+      },
+      "moon": {
+        "A": {
+          "visible": false,
+          "strength": 0,
+          "front": -0.8239135696921143,
+          "texture": [
+            128,
+            128
+          ],
+          "shadow": false
+        },
+        "C": {
+          "visible": false,
+          "strength": 0,
+          "front": -0.8239135696921143,
+          "texture": [
+            128,
+            128
+          ],
+          "shadow": false
+        }
+      },
+      "diffGt12Pct": 26.226350729214154,
+      "roi": {
+        "A": {
+          "lumaMean": 54.83765472311213,
+          "lumaP05": 31.29355,
+          "lumaP95": 84.7474,
+          "darkLt20Pct": 0.2591533180778032,
+          "brightGt235Pct": 0.0
+        },
+        "C": {
+          "lumaMean": 56.70021777917619,
+          "lumaP05": 31.9944,
+          "lumaP95": 85.02544999999998,
+          "darkLt20Pct": 0.4033180778032036,
+          "brightGt235Pct": 0.0
+        }
+      },
+      "priorRunB_RoiLuma": {
+        "lumaMean": 69.93757535240275,
+        "lumaP05": 36.298,
+        "lumaP95": 109.46531999999996,
+        "darkLt20Pct": 0.2625858123569794,
+        "brightGt235Pct": 0.0011441647597254005
+      },
+      "priorRunA_RoiLuma": {
+        "lumaMean": 54.82473046796339,
+        "lumaP05": 31.292399999999997,
+        "lumaP95": 84.7208,
+        "darkLt20Pct": 0.2591533180778032,
+        "brightGt235Pct": 0.0
+      },
+      "crossRunCMinusPriorB_LumaMean": -13.237357573226554
+    },
+    {
+      "label": "night-reverse-third",
+      "time": 390,
+      "phase": "night",
+      "cameraMaxDelta": 0.0,
+      "counts": {
+        "A": [
+          212,
+          822626,
+          136
+        ],
+        "C": [
+          211,
+          822222,
+          136
+        ]
+      },
+      "delta": [
+        -1,
+        -404,
+        0
+      ],
+      "countsTailStable": {
+        "A": true,
+        "C": true
+      },
+      "countsTail": {
+        "A": [
+          [
+            212,
+            822626,
+            136
+          ],
+          [
+            212,
+            822626,
+            136
+          ],
+          [
+            212,
+            822626,
+            136
+          ]
+        ],
+        "C": [
+          [
+            211,
+            822222,
+            136
+          ],
+          [
+            211,
+            822222,
+            136
+          ],
+          [
+            211,
+            822222,
+            136
+          ]
+        ]
+      },
+      "cpuMedianMs": [
+        7.399999999965075,
+        6.7999999999883585
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "lightChanged": [
+        "sky",
+        "sun"
+      ],
+      "lighting": {
+        "A": [
+          {
+            "name": "sky",
+            "intensity": 0.54,
+            "direction": [
+              0,
+              1,
+              0
+            ],
+            "diffuse": [
+              0.63,
+              0.77,
+              1
+            ],
+            "ground": [
+              0.3,
+              0.35,
+              0.47
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.66,
+            "direction": [
+              0.9114693286561006,
+              -0.24192189559966776,
+              -0.332712277123434
+            ],
+            "diffuse": [
+              0.66,
+              0.82,
+              1
+            ]
+          },
+          {
+            "name": "ability-light",
+            "intensity": 0,
+            "diffuse": [
+              0.4,
+              0.7,
+              1
+            ]
+          }
+        ],
+        "C": [
+          {
+            "name": "sky",
+            "intensity": 0.5,
+            "direction": [
+              0,
+              1,
+              0
+            ],
+            "diffuse": [
+              0.77,
+              0.84,
+              0.97
+            ],
+            "ground": [
+              0.17,
+              0.23,
+              0.33
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.55,
+            "direction": [
+              0.7306793459346834,
+              -0.3420201433256687,
+              -0.5908721646718115
+            ],
+            "diffuse": [
+              0.64,
+              0.8,
+              1
+            ]
+          },
+          {
+            "name": "ability-light",
+            "intensity": 0,
+            "diffuse": [
+              0.4,
+              0.7,
+              1
+            ]
+          }
+        ]
+      },
+      "sky": {
+        "A": [
+          0.085,
+          0.14,
+          0.255,
+          1
+        ],
+        "C": [
+          0.035,
+          0.06,
+          0.13,
+          1
+        ]
+      },
+      "horizon": {
+        "A": {
+          "enabled": true,
+          "width": 1024,
+          "height": 512,
+          "drawLayer": 1,
+          "angle": -0.35070414516141135,
+          "vertical": 0.29715536925188735,
+          "tint": [
+            0.39,
+            0.56,
+            0.86
+          ]
+        },
+        "C": {
+          "enabled": true,
+          "width": 1024,
+          "height": 512,
+          "drawLayer": 1,
+          "angle": -0.35070414516141135,
+          "vertical": 0.29715536925188735,
+          "tint": [
+            0.19,
+            0.29,
+            0.48
+          ]
+        }
+      },
+      "moon": {
+        "A": {
+          "visible": false,
+          "strength": 1,
+          "front": -0.5832423632697352,
+          "texture": [
+            128,
+            128
+          ],
+          "shadow": false
+        },
+        "C": {
+          "visible": false,
+          "strength": 1,
+          "front": -0.7952133390697348,
+          "texture": [
+            128,
+            128
+          ],
+          "shadow": false
+        }
+      },
+      "diffGt12Pct": 33.32633955930167,
+      "roi": {
+        "A": {
+          "lumaMean": 72.1885655549199,
+          "lumaP05": 35.661,
+          "lumaP95": 116.3776,
+          "darkLt20Pct": 0.12128146453089246,
+          "brightGt235Pct": 0.16762013729977118
+        },
+        "C": {
+          "lumaMean": 59.46932090846681,
+          "lumaP05": 35.727199999999996,
+          "lumaP95": 83.58399999999999,
+          "darkLt20Pct": 0.2128146453089245,
+          "brightGt235Pct": 0.16704805491990846
+        }
+      },
+      "priorRunB_RoiLuma": {
+        "lumaMean": 68.85811224942792,
+        "lumaP05": 37.285599999999995,
+        "lumaP95": 105.65341999999998,
+        "darkLt20Pct": 0.11556064073226545,
+        "brightGt235Pct": 0.16819221967963388
+      },
+      "priorRunA_RoiLuma": {
+        "lumaMean": 72.39751161556065,
+        "lumaP05": 35.6466,
+        "lumaP95": 116.7226,
+        "darkLt20Pct": 0.12471395881006864,
+        "brightGt235Pct": 0.16762013729977118
+      },
+      "crossRunCMinusPriorB_LumaMean": -9.388791340961106
+    },
+    {
+      "label": "night-third",
+      "time": 390,
+      "phase": "night",
+      "cameraMaxDelta": 0.0,
+      "counts": {
+        "A": [
+          289,
+          800727,
+          136
+        ],
+        "C": [
+          290,
+          802187,
+          136
+        ]
+      },
+      "delta": [
+        1,
+        1460,
+        0
+      ],
+      "countsTailStable": {
+        "A": true,
+        "C": true
+      },
+      "countsTail": {
+        "A": [
+          [
+            289,
+            800727,
+            136
+          ],
+          [
+            289,
+            800727,
+            136
+          ],
+          [
+            289,
+            800727,
+            136
+          ]
+        ],
+        "C": [
+          [
+            290,
+            802187,
+            136
+          ],
+          [
+            290,
+            802187,
+            136
+          ],
+          [
+            290,
+            802187,
+            136
+          ]
+        ]
+      },
+      "cpuMedianMs": [
+        8.799999999988358,
+        8.5
+      ],
+      "gpuTimer": [
+        false,
+        false
+      ],
+      "lightChanged": [
+        "sky",
+        "sun"
+      ],
+      "lighting": {
+        "A": [
+          {
+            "name": "sky",
+            "intensity": 0.54,
+            "direction": [
+              0,
+              1,
+              0
+            ],
+            "diffuse": [
+              0.63,
+              0.77,
+              1
+            ],
+            "ground": [
+              0.3,
+              0.35,
+              0.47
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.66,
+            "direction": [
+              0.9114693286561006,
+              -0.24192189559966776,
+              -0.332712277123434
+            ],
+            "diffuse": [
+              0.66,
+              0.82,
+              1
+            ]
+          },
+          {
+            "name": "ability-light",
+            "intensity": 0,
+            "diffuse": [
+              0.4,
+              0.7,
+              1
+            ]
+          }
+        ],
+        "C": [
+          {
+            "name": "sky",
+            "intensity": 0.5,
+            "direction": [
+              0,
+              1,
+              0
+            ],
+            "diffuse": [
+              0.77,
+              0.84,
+              0.97
+            ],
+            "ground": [
+              0.17,
+              0.23,
+              0.33
+            ]
+          },
+          {
+            "name": "sun",
+            "intensity": 0.55,
+            "direction": [
+              0.7306793459346834,
+              -0.3420201433256687,
+              -0.5908721646718115
+            ],
+            "diffuse": [
+              0.64,
+              0.8,
+              1
+            ]
+          },
+          {
+            "name": "ability-light",
+            "intensity": 0,
+            "diffuse": [
+              0.4,
+              0.7,
+              1
+            ]
+          }
+        ]
+      },
+      "sky": {
+        "A": [
+          0.085,
+          0.14,
+          0.255,
+          1
+        ],
+        "C": [
+          0.035,
+          0.06,
+          0.13,
+          1
+        ]
+      },
+      "horizon": {
+        "A": {
+          "enabled": true,
+          "width": 1024,
+          "height": 512,
+          "drawLayer": 1,
+          "angle": -0.15893119978382642,
+          "vertical": 0.29262766804170215,
+          "tint": [
+            0.39,
+            0.56,
+            0.86
+          ]
+        },
+        "C": {
+          "enabled": true,
+          "width": 1024,
+          "height": 512,
+          "drawLayer": 1,
+          "angle": -0.15893119978382642,
+          "vertical": 0.29262766804170215,
+          "tint": [
+            0.19,
+            0.29,
+            0.48
+          ]
+        }
+      },
+      "moon": {
+        "A": {
+          "visible": false,
+          "strength": 1,
+          "front": -0.9636313799012299,
+          "texture": [
+            128,
+            128
+          ],
+          "shadow": false
+        },
+        "C": {
+          "visible": false,
+          "strength": 1,
+          "front": -0.8239135696921143,
+          "texture": [
+            128,
+            128
+          ],
+          "shadow": false
+        }
+      },
+      "diffGt12Pct": 46.933406189339074,
+      "roi": {
+        "A": {
+          "lumaMean": 71.36446455034326,
+          "lumaP05": 33.02119999999999,
+          "lumaP95": 108.02459999999999,
+          "darkLt20Pct": 0.16762013729977118,
+          "brightGt235Pct": 0.17848970251716248
+        },
+        "C": {
+          "lumaMean": 60.526703477116705,
+          "lumaP05": 30.0172,
+          "lumaP95": 96.87279999999998,
+          "darkLt20Pct": 0.9416475972540046,
+          "brightGt235Pct": 0.17677345537757438
+        }
+      },
+      "priorRunB_RoiLuma": {
+        "lumaMean": 70.81259083981693,
+        "lumaP05": 34.66019,
+        "lumaP95": 122.227,
+        "darkLt20Pct": 0.4731121281464531,
+        "brightGt235Pct": 0.17848970251716248
+      },
+      "priorRunA_RoiLuma": {
+        "lumaMean": 71.32324205148741,
+        "lumaP05": 33.093399999999995,
+        "lumaP95": 108.0326,
+        "darkLt20Pct": 0.16762013729977118,
+        "brightGt235Pct": 0.17620137299771166
+      },
+      "crossRunCMinusPriorB_LumaMean": -10.28588736270023
+    }
+  ],
+  "errors": [],
+  "artApproval": false,
+  "releaseApproval": false,
+  "deviceFPSVerified": false,
+  "fullRegressionVerified": false
+}
