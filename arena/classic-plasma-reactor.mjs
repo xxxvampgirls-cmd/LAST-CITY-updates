@@ -28,7 +28,7 @@ function face(g,pts,hex,light=1,flat=true){
  for(const x of pts){g.positions.push(...x);g.normals.push(...(flat?[0,1,0]:n.map(y=>y/len)));g.colors.push(...clr,1)}
  for(let j=1;j+1<pts.length;j++)g.indices.push(i,i+j+1,i+j);
 }
-export function buildReactor(actor,{height,entryAngle,anchor,outwardNormals=false}){
+export function buildReactor(actor,{height,entryAngle,anchor,outwardNormals=false,stoneBase=false,stoneGround=false,crystalSilhouette=false,crystalPigment=null}){
  const p=home(actor),floor=buffer(),details=buffer();
  const c=Math.cos(entryAngle),s=Math.sin(entryAngle);
  const place=(u,v,h)=>{const x=p.x+c*u-s*v,z=p.y+s*u+c*v;return [x,height(x,z)+h,z]};
@@ -76,12 +76,92 @@ export function buildReactor(actor,{height,entryAngle,anchor,outwardNormals=fals
     high([pt(t,r0,y0),pt(n,r0,y0),pt(n,r1,y1),pt(t,r1,y1)],color,.81+(i%4)*.06);
    }
   }
-  shelf(25,24,-5,4,'514958');shelf(24,20,4,7,'625970');
-  shelf(20,15,7,8,'494452');shelf(15,0,8,8,'373044');
+  // Existing two mirrored plasma gardens only; exact terrain/actor/rock guard.
+  // A stepped weathered stone socket instead of a uniform solid octagon. Its
+  // original bottom octagon and upper socket contact are exact; no enlargement.
+  const approvedStone=stoneBase&&outwardNormals&&anchor.r===42&&anchor.zone==='ruins'&&Number.isFinite(Y)&&
+   ((actor.owner===0&&p.x===830&&p.y===712&&anchor.x===902&&anchor.y===537)||
+    (actor.owner===1&&p.x===2170&&p.y===2288&&anchor.x===2098&&anchor.y===2463));
+  let groundFit=false;
+  if(approvedStone){
+   const rings=[
+    {r:[25,25,25,25,25,25,25,25],y:[-5,-5,-5,-5,-5,-5,-5,-5]},
+    {r:[23.9,23.15,23.75,22.95,23.7,23.2,23.85,23.35],y:[.15,1.5,.55,1.15,.35,1.35,.70,1.7]},
+    {r:[21.1,19.8,21.4,20.3,21.0,19.55,20.6,20.15],y:[4.75,5.45,4.3,5.1,4.65,5.6,5.2,4.45]},
+    {r:[15,15,15,15,15,15,15,15],y:[8,8,8,8,8,8,8,8]}
+   ];
+   // Existing lower vertices only. The source strategic rock was replaced
+   // entirely by the reactor; measured terrain under all eight outer vertices
+   // is 3.8..6.8 world units lower than the old flat bottom. Fit the exposed
+   // course independently to terrain, with a .72-unit buried edge overlap.
+   // Sample every <=2.5 units along all eight old footprint edges, never
+   // move XZ, upper courses, crystal sockets or simulation collision.
+   if(stoneGround){
+    const sample=(i,t=0)=>{
+     const a=i*TAU/8,b=(i+1)*TAU/8,ux=(1-t)*25*Math.cos(a)+t*25*Math.cos(b),uz=(1-t)*25*Math.sin(a)+t*25*Math.sin(b);
+     const [x,,z]=at(ux,0,uz),h=height(x,z);
+     return Number.isFinite(h)?(h-Y-.72)/k:NaN;
+    };
+    const fitted=Array.from({length:8},(_,i)=>Math.min(-5,sample(i))),adjust=Array(8).fill(0),segments=Math.ceil(2*25*k*Math.sin(Math.PI/8)/2.5);
+    if(fitted.every(Number.isFinite)){
+     let valid=true;
+     for(let i=0;i<8;i++)for(let j=0;j<=segments;j++){
+      const t=j/segments,h=sample(i,t),q=i===7?0:i+1;
+      if(!Number.isFinite(h)){valid=false;continue}
+      const delta=fitted[i]*(1-t)+fitted[q]*t-h;
+      adjust[i]=Math.max(adjust[i],delta);adjust[q]=Math.max(adjust[q],delta);
+     }
+     const y=fitted.map((h,i)=>h-adjust[i]);
+     if(valid&&y.every(h=>Number.isFinite(h)&&h>=-13&&h<=-5)){rings[0].y=y;groundFit=true;}
+    }
+   }
+   const tone=[['52565a','555954','505852','565752','515650','575b53','525952','505451'],
+    ['75756e','6b7067','767970','6f736e','72756c','797a70','6d736b','73766e'],
+    ['85847a','777d74','85877c','7c8179','818378','898a7e','7b8177','82847a']];
+   const point=(ring,i)=>{const k=i%8,t=k*TAU/8;return [Math.cos(t)*ring.r[k],ring.y[k],Math.sin(t)*ring.r[k]]};
+   for(let j=0;j<3;j++)for(let i=0;i<8;i++){
+    const A=point(rings[j],i),B=point(rings[j],i+1),C=point(rings[j+1],i+1),D=point(rings[j+1],i);
+    // Explicit triangles: individually correct normals for nonplanar stone
+    // courses. Preserve original outward-normal policy and winding.
+    high([A,B,C],tone[j][i],.96);high([A,C,D],tone[j][i],1.01);
+   }
+   // Remove duplicated centre vertices and eight degenerate cap faces.
+   for(let i=0;i<8;i++)high([point(rings[3],i),point(rings[3],i+1),[0,8,0]],i%2?'585a60':'555960');
+  }else{
+   shelf(25,24,-5,4,'514958');shelf(24,20,4,7,'625970');
+   shelf(20,15,7,8,'494452');shelf(15,0,8,8,'373044');
+  }
   const palette=['397292','4993a7','71bdcc','5199b2','544c78','426682'];
   // Six-sided prisms with offset tips and a layered vein, not repeated cylinders.
-  function shard(u,v,r,top,lean,skew,sider){
+  const pigmentSnapshots=[];let pigmentFailed=false;
+  function shard(u,v,r,top,lean,skew,sider,id){
    const point=(i,y,k,off=0)=>[u+Math.cos(i*TAU/6+skew)*r*k+off*lean,y,v+Math.sin(i*TAU/6+skew)*r*k-off*lean*.32];
+   if(approvedStone&&groundFit&&crystalSilhouette){
+    // Preserve the six original lower attachment points and exact unique tip.
+    // New upper vertices stay within the author's old prism/tip hull. Three
+    // staggered mineral growth ridges are shared by both adjacent faces.
+    const base=Array.from({length:6},(_,i)=>point(i,7,.68));
+    const upper=Array.from({length:6},(_,i)=>{
+     const authored=point(i,top*.69,1,.30),t=[.99,.83,.95,.88,1,.91][(i+id*2)%6];
+     const P=base[i].map((q,k)=>q+(authored[k]-q)*t),center=[u+.30*lean*t,P[1],v-.30*lean*.32*t],shrink=[.93,.78,.96,.86,1,.91][(i+id)%6];
+     return [center[0]+(P[0]-center[0])*shrink,P[1],center[2]+(P[2]-center[2])*shrink];
+    });
+    const mid=new Map();for(let i=id%2;i<6;i+=2){
+     const t=[.46,.61,.52][(Math.floor(i/2)+id)%3],P=base[i].map((q,k)=>q+(upper[i][k]-q)*t),fraction=(P[1]-7)/(top*.69-7),center=[u+.30*lean*fraction,P[1],v-.30*lean*.32*fraction],retract=[.87,.94,.90][(Math.floor(i/2)+id)%3];
+     mid.set(i,[center[0]+(P[0]-center[0])*retract,P[1],center[2]+(P[2]-center[2])*retract]);
+    }
+    const mineral=(pts,role,face,color,light=1)=>{
+     const start=details.positions.length/3;high(pts,color,light);
+     if(typeof crystalPigment==='function'&&!pigmentFailed){const end=details.positions.length/3;const colors=details.colors.slice(start*4,end*4);pigmentSnapshots.push({start,colors});try{const result=crystalPigment(details,{start,end,role,shard:id,face,localY:pts.map(p=>p[1]),base:7,top,hex:color,light,outwardNormals,expectedNormals:details.normals.slice(start*3,end*3)});if(!result?.ok)pigmentFailed=true;}catch{pigmentFailed=true;}}
+    };
+    for(let i=0;i<6;i++){
+     const j=(i+1)%6,B=base[i],D=base[j],E=upper[j],F=upper[i],M=mid.get(i)||mid.get(j),col=palette[(i+sider)%6];
+     const facets=mid.has(i)?[[M,B,D],[M,D,E],[M,E,F]]:[[M,E,F],[M,F,B],[M,B,D]];
+     for(const pts of facets)mineral(pts,'body',i,col);
+     mineral([F,E,point(0,top,0,1)],'tip',i,palette[(i+sider+1)%6],1.07);
+    }
+    return;
+   }
    for(let i=0;i<6;i++){
     const j=i+1,b=point(i,7,.68),d=point(j,7,.68),e=point(j,top*.69,1,.30),f=point(i,top*.69,1,.30);
     high([b,d,e,f],palette[(i+sider)%6]);
@@ -92,8 +172,9 @@ export function buildReactor(actor,{height,entryAngle,anchor,outwardNormals=fals
     }
    }
   }
-  shard(-2,0,6.8,35,-5,.30,0);shard(8,6,4.5,24,4,.14,2);
-  shard(7,-7,3.3,19,5,.6,3);shard(-10,-6,3.7,22,-3,.4,1);
+  shard(-2,0,6.8,35,-5,.30,0,0);shard(8,6,4.5,24,4,.14,2,1);
+  shard(7,-7,3.3,19,5,.6,3,2);shard(-10,-6,3.7,22,-3,.4,1,3);
+  if(pigmentFailed)for(const {start,colors} of pigmentSnapshots)for(let i=0;i<colors.length;i++)details.colors[start*4+i]=colors[i];
  }
  return {floor,details,anchor};
 }

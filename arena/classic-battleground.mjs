@@ -117,7 +117,7 @@ export function stoneVerge(g,path,art,rand){
 
 // Hand-built stone bridge. The deck conforms to Classic's exact walkable elevation;
 // railing occupies only the existing blocked edge (32 < lateral < 50).
-export function battlegroundBridge(valley,p) {
+export function battlegroundBridge(valley,p,{premiumRails=false}={}) {
   const positions=[],indices=[],colors=[];
   const xyz=(l,r,y)=>[p.x+l*p.c+r*p.s,y,p.y+l*p.s-r*p.c];
   const level=(l,r)=>{const [x,,z]=xyz(l,r,0);return valley.height(x,z)};
@@ -126,12 +126,15 @@ export function battlegroundBridge(valley,p) {
     indices.push(n,n+1,n+2,n,n+2,n+3);
     for(let i=0;i<4;i++)colors.push(...rgb,1);
   }
-  function beam(a,b,r0,r1,y0,y1,depth,top,side){
-    const A=xyz(a,r0,y0),B=xyz(b,r0,y1),C=xyz(b,r1,y1),D=xyz(a,r1,y0);
-    const lower=v=>[v[0],v[1]-depth,v[2]];
+  function beam(a,b,r0,r1,y0,y1,depth,top,side,profile=null){
+    // Only rail groups opt in. Ten triangles and face/vertex ordering are unchanged.
+    const sx=profile?.topLength??1,sz=profile?.topWidth??1,mx=(a+b)*.5,mz=(r0+r1)*.5;
+    const ta=profile?mx+(a-mx)*sx:a,tb=profile?mx+(b-mx)*sx:b,tr0=profile?mz+(r0-mz)*sz:r0,tr1=profile?mz+(r1-mz)*sz:r1;
+    const A=xyz(ta,tr0,y0),B=xyz(tb,tr0,y1),C=xyz(tb,tr1,y1),D=xyz(ta,tr1,y0);
+    const LA=xyz(a,r0,y0-depth),LB=xyz(b,r0,y1-depth),LC=xyz(b,r1,y1-depth),LD=xyz(a,r1,y0-depth);
     quad(A,B,C,D,top);
-    quad(lower(B),lower(A),A,B,side);quad(lower(D),lower(C),C,D,side);
-    quad(lower(A),lower(D),D,A,side);quad(lower(C),lower(B),B,C,side);
+    quad(LB,LA,A,B,side);quad(LD,LC,C,D,side);
+    quad(LA,LD,D,A,side);quad(LC,LB,B,C,side);
   }
   const dark=[.31,.35,.36], trim=[.64,.57,.43], base=[.35,.44,.43], lacquer=[.43,.18,.15], red=[.64,.27,.19];
   const stones=[[.69,.70,.64],[.65,.68,.62],[.74,.73,.66],[.71,.69,.63],[.63,.65,.62]];
@@ -157,8 +160,11 @@ export function battlegroundBridge(valley,p) {
     for(let i=0;i<=6;i++){
       const l=-72+i*24,h=level(l,m),end=i===0||i===6;
       beam(l-3.2,l+3.2,m-3.4,m+3.4,h+3,h+3,4,base,dark);
-      beam(l-2.1,l+2.1,m-2.1,m+2.1,h+(end?20:16),h+(end?20:16),16,red,lacquer);
-      beam(l-2.9,l+2.9,m-2.9,m+2.9,h+(end?22:18),h+(end?22:18),2,trim,dark);
+      // Tapered timber shaft; end shaft reaches into the stone foot instead
+      // of floating one unit above it. Same slot/group and outer footprint.
+      beam(l-2.1,l+2.1,m-2.1,m+2.1,h+(end?20:16),h+(end?20:16),premiumRails&&end?17.1:16,red,lacquer,premiumRails?{topLength:.86,topWidth:.86}:null);
+      // Restrained pyramidal bronze/stone cap, not a box or extra finial.
+      beam(l-2.9,l+2.9,m-2.9,m+2.9,h+(end?22:18),h+(end?22:18),2,trim,premiumRails?[.43,.35,.23]:dark,premiumRails?{topLength:.48,topWidth:.48}:null);
       if(i<6){
         const n=level(l+24,m);
         beam(l,l+24,m-1.65,m+1.65,h+14,n+14,3,red,lacquer);

@@ -10,7 +10,7 @@ function byPriority(a,b) { return a.priority-b.priority; }
 
 // One rig per visible pet, reused by ID. Aim the budget at the player pet first.
 export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource=loadCompanionRig, max=10,
-  visibleDistance=450, groundY, onError=console.warn}={}) {
+  visibleDistance=450, groundY, onError=console.warn,onOwnerLife}={}) {
   const cap=Math.min(10,Math.max(1,Math.floor(max)||1));
   const candidates=Array.from({length:cap},()=>({pet:null,priority:Infinity}));
   const slots=[];
@@ -48,6 +48,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
       slots.push({rig,species,id:undefined,active:false,seen:false,nextPose:0,
         phase:0,pose:{},preview:{},socialPose:{},offsetY:0,input:{x:0,y:0,angle:0,scale:1,speed:0,state:'idle',
           attack:false,summon:false,walk:false,gait:0}, animated:Boolean(rig.clips)});
+      if(species==='buran')onOwnerLife?.(rig.root,'registered');
     } catch (err) {
       retryAt=time+5;
       onError?.('Classic companion display unavailable: '+species,err);
@@ -176,6 +177,7 @@ export function createFoxRenderer({B, scene, source=loadAnimatedFox, otherSource
         // Only pose sampling is throttled, not screen movement or floor alignment.
         slot.rig.root.position.set(p.x,h+slot.offsetY,p.y);
       }
+      if(species==='buran'&&fresh)onOwnerLife?.(slot.rig.root,'visible');
     }
     if (missing&&!pending) void grow(missing);
   }

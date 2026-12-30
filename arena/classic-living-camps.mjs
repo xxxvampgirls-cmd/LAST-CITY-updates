@@ -3,6 +3,7 @@ import {getQuarryKit,textureLegacyQuarryFloor,buildQuarryFloor,addQuarryAnchor} 
 import {tintScarabGeometry} from './precinct-composition.mjs?v=1';
 import {energyQuarryAnchors,energyQuarryCamp,buildEnergyQuarry} from './classic-energy-quarry.mjs?v=1';
 import {reactorAnchors,buildReactor} from './classic-plasma-reactor.mjs?v=1';
+import {applyCrystalPigment} from './crystal-pigment.mjs?v=1';
 import {foundryAnchors,buildFoundry} from './classic-cyberwolf-foundry.mjs?v=1';
 import {scarabRuinAnchors,buildScarabRuins} from './classic-scarab-ruins-normal.mjs?v=1';
 import {buildLordSanctuary,lordShrineOpacity} from './classic-lord-sanctuary.mjs?v=sakura-world1';
@@ -279,7 +280,7 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
         const machine=foundries.get(z);
         const foundryArt=machine?buildFoundry(z,{...params,anchor:machine}):null;
         const crystal=reactors.get(z);
-        const reactorArt=style.id==='plasmabeast'&&reactor(w)?buildReactor(z,{...params,anchor:crystal,outwardNormals:reactorNormals(w)}):null;
+        const reactorArt=style.id==='plasmabeast'&&reactor(w)?buildReactor(z,{...params,anchor:crystal,outwardNormals:reactorNormals(w),stoneBase:w.index===0&&lab?.get('plasmaStoneBase')==='1',stoneGround:w.index===0&&lab?.get('plasmaStoneGround')==='1',crystalSilhouette:w.index===0&&lab?.get('plasmaCrystalSilhouette')==='1',crystalPigment:w.index===0&&lab?.get('plasmaCrystalSilhouette')==='1'&&lab?.get('plasmaCrystalPigment')==='1'?applyCrystalPigment:null}):null;
         const quarryRock=quarryRocks.get(z),v=pin(z);
         const quarryArt=quarryActive&&energyQuarryCamp(z)?buildEnergyQuarry(z,{...params,anchor:quarryRock,naturalPalette:quarryPalette(w),clip:(x,y)=>clipToBank(v,x,y,params.river)}):null;
         const special=shrine||scarabArt||foundryArt||reactorArt||quarryArt;

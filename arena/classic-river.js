@@ -2,20 +2,22 @@
 // All state transitions use gameplay seconds and are authoritative for both banks.
 function createBridgeState(crossings){
   const hp=[440,520,400],repairSeconds=25,warningSeconds=2,immuneSeconds=18;
-  const bridges=crossings.map((b,id)=>({...b,id,kind:'bridge',team:2,name:'Мост '+(id+1),max:hp[id],hp:hp[id],phase:'open',repair:0,closeAt:0,immuneUntil:0,serial:0}));
+  const bridges=crossings.map((b,id)=>({...b,id,kind:'bridge',team:2,name:'Мост '+(id+1),max:hp[id],hp:hp[id],phase:'open',repair:0,closeAt:0,immuneUntil:0,serial:0,destroyedByTeam:null}));
   const events=[];
   const local=(b,p)=>{const dx=p.x-b.x,dy=p.y-b.y;return {l:dx*b.c+dy*b.s,r:dx*b.s-dy*b.c}};
   const onDeck=(b,p)=>{const q=local(b,p);return Math.abs(q.l)<84&&Math.abs(q.r)<36};
   const isPassable=b=>b.phase==='open'||b.phase==='immune'||b.phase==='closing';
   const available=b=>b.phase==='open'||b.phase==='immune';
   function transition(b,phase,t){
-    b.phase=phase;b.serial++;events.push({id:b.id,phase,t});
+    b.phase=phase;if(phase==='open'||phase==='immune')b.destroyedByTeam=null;b.serial++;events.push({id:b.id,phase,t});
   }
-  function damage(b,amount,t){
+  const canBuild=(b,team)=>b.destroyedByTeam==null||team===1-b.destroyedByTeam;
+  const shouldWait=(b,u)=>!!b&&b.destroyedByTeam!=null&&u.team===b.destroyedByTeam&&u.lane===b.id&&!available(b);
+  function damage(b,amount,t,team){
     if(!bridges.includes(b)||!Number.isFinite(amount)||amount<=0||!Number.isFinite(t)||t<180||b.phase!=='open'||t<b.immuneUntil)return false;
     if(amount>=b.hp&&bridges.filter(available).length<=1)return false;
     b.hp=Math.max(0,b.hp-amount);
-    if(b.hp===0){b.closeAt=t+warningSeconds;transition(b,'closing',t);}
+    if(b.hp===0){b.destroyedByTeam=team===0||team===1?team:null;b.closeAt=t+warningSeconds;transition(b,'closing',t);}
     return true;
   }
   function canStep(from,to){
@@ -36,7 +38,7 @@ function createBridgeState(crossings){
       // Exceptional hard cap: a contested crossing cannot disappear for the rest of a match.
       if(t>=b.closedAt+100){b.repair=1;b.hp=b.max;b.immuneUntil=t+immuneSeconds;b.emergencyRestoration=true;transition(b,'immune',t);continue;}
       const workers=builders.filter(w=>{
-        if(w.bridge!==b.id||w.alive!==true)return false;
+        if(w.bridge!==b.id||w.alive!==true||!canBuild(b,w.team))return false;
         const q=local(b,w);
         return Math.abs(q.l)>=84&&Math.abs(q.l)<=126&&Math.abs(q.r)<=42;
       });
@@ -46,7 +48,7 @@ function createBridgeState(crossings){
       if(b.repair>=1){b.hp=b.max;b.immuneUntil=t+immuneSeconds;transition(b,'immune',t)}
     }
   }
-  return {bridges,damage,step,canStep,local,onDeck,isPassable,available,drain:()=>events.splice(0)};
+  return {bridges,damage,step,canStep,local,onDeck,isPassable,available,canBuild,shouldWait,drain:()=>events.splice(0)};
 }
 
 function riverLayout(w){
