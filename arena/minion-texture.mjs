@@ -1,7 +1,23 @@
 // Owner-approved isolated Sakura minion texture reference. No pose/geometry/index/color edits.
 import {UV_BASE64,ALBEDO_BASE64,EYE_BASE64,POSE_FINGERPRINTS} from './minion-surface-data.mjs';
 const V=9711,COUNT=110,SIZE=256;
-function bytes(s){return Uint8Array.from(atob(s),x=>x.charCodeAt(0))}
+// Decode directly where supported. Avoid the intermediate per-byte JS array on older phones.
+export function atlasBytes(s){
+ if(typeof Uint8Array.fromBase64==='function')return Uint8Array.fromBase64(s);
+ const raw=atob(s),out=new Uint8Array(raw.length);
+ for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);
+ return out;
+}
+export function teamUVs(u){
+ if(!(u instanceof Float32Array)||u.length!==V*2)throw Error('invalid UV payload');
+ const red=new Float32Array(u.length);
+ for(let i=0;i<u.length;i+=2){
+   const x=u[i],y=u[i+1];
+   if(!(x>=0&&x<=1&&y>=0&&y<.5))throw Error('minion atlas team bounds');
+   red[i]=x;red[i+1]=y+.5;
+ }
+ return [u,red];
+}
 export function minionTextureFingerprint(p){
  if(!(p instanceof Float32Array))return null;
  let h=2166136261,j=0x9e3779b9;for(let v of new Uint32Array(p.buffer,p.byteOffset,p.length)){h=Math.imul(h^v,16777619)>>>0;j=(Math.imul(j^v,2246822519)+3266489917)>>>0}return [h,j]
@@ -32,11 +48,10 @@ export function prepareMinionTexture(B,scene,entries,material){
   keys.add(k)
  }
  try{
-  const u=new Float32Array(bytes(UV_BASE64).buffer);if(u.length!==V*2)throw Error('invalid UV payload');
-  const red=u.slice();for(let i=1;i<red.length;i+=2)red[i]+=.5;
-  for(const a of [u,red])buffers.push(new B.Buffer(engine,a,false,2));
+  const teams=teamUVs(new Float32Array(atlasBytes(UV_BASE64).buffer));
+  for(const a of teams)buffers.push(new B.Buffer(engine,a,false,2));
   function texture(name,payload,gamma){
-   const data=bytes(payload);if(data.length!==SIZE*SIZE*4)throw Error('invalid atlas payload');
+   const data=atlasBytes(payload);if(data.length!==SIZE*SIZE*4)throw Error('invalid atlas payload');
    const t=B.RawTexture.CreateRGBATexture(data,SIZE,SIZE,scene,true,false,B.Texture.TRILINEAR_SAMPLINGMODE);t.name=name;t.gammaSpace=gamma;t.wrapU=t.wrapV=B.Texture.CLAMP_ADDRESSMODE;textures.push(t);return t
   }
   material.albedoTexture=texture('minion-lacquer-atlas',ALBEDO_BASE64,true);

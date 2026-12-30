@@ -55,6 +55,7 @@ import {scarabRuinsOn,scarabRuinAnchors} from './classic-scarab-ruins.mjs?v=1';
 import { battlegroundBridge } from './classic-battleground.mjs?v=1';
 import { makeValley, paintValley, shorelineRiverGeometry } from './classic-terrain.mjs?v=sakura-river-depth1-nature3';
 
+import {codex228HouseGuard} from "./codex228-house-guard.mjs";
 // Only existing Classic asset paths. Reuse the original vertex pigments and static geometry.
 const KIT={
   castle:'Buildings/Temple2',shrine:'Buildings/Temple1',house:'Buildings/House1',merchant:'Buildings/House2',inn:'Buildings/House3',villa:'Buildings/House4',forge:'Buildings/Forge1',
@@ -585,6 +586,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     if(w.index===0&&focalProfile==='B')KIT['lantern-focal']='Props/SmartLantern-focal';
     if(w.index===0&&new URLSearchParams(location.search).get('premiumPrecinct')==='1')KIT['ruin-smart']='Ruins/SmartRuin-strong';
     if(w.index===0&&(new URLSearchParams(location.search).get('architectRuin')==='1'||new URLSearchParams(location.search).get('westPrecinctRuin')==='1'))KIT['ruin-architect']='Ruins/Architect-Ruin-Collapsed-Hall';
+    if(w.index===0&&new URLSearchParams(location.search).get('codex228House')==='1')KIT['house-codex228']='Buildings/House1-Codex228';
     levelsReady??=prepareIndices().catch(e=>console.warn('Original foliage only',e));
     if(!B.SceneLoader.IsPluginForExtensionAvailable('.glb'))throw Error('Classic requires Babylon glTF loader');
     const queue=Object.keys(KIT).filter(k=>!library.has(k));
@@ -1274,6 +1276,8 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         natureMats[name]=m;
       }
     }
+    let codex228Site=null;
+    if(worldIndex===0&&params.get('codex228House')==='1'){const r=codex228HouseGuard(layout,library.get('house'),library.get('house-codex228'),natureActive?.art?.house);natureStatus.codex228House=r.ok?r.report:{requested:true,ok:false,applied:false,reason:r.reason};if(r.ok)codex228Site=r.site;}
     const variantBases={'ruin-architect':'ruin','ruin-smart':'ruin','reed-focal':'grass','lantern-focal':'lantern',limestone:'crag',basalt:'crag',cedar:'bush',vermilion:'bush','sakura-rich':'sakura','maple-rich':'maple','sakura-landmark':'sakura'};
     const variantTints={limestone:[1.16,1.14,.97],basalt:[.84,.76,.91],cedar:[.75,1.06,.86],vermilion:[1.23,.81,.66]};
     for(const a of layout){
@@ -1299,7 +1303,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       }
       const rootSite=natureActive?.treePlan?.sites.find(q=>q.key===key&&Math.hypot(a.x-q.x,a.y-q.y)<.001);
       const westShrine=key==='shrine'&&natureActive&&new URLSearchParams(location.search).get('shrinePrecinctFinal')==='1'&&Math.hypot(a.x-WEST_SHRINE.x,a.y-WEST_SHRINE.z)<.001;
-      const groupKey=key==='ruin'&&precinctRuin?.sites.has(ruinContactSite(a)?.id)?'ruin:precinct-pair':key==='ruin'&&legacyRuins?.has(legacyRuinSite(a)?.id)?'ruin:legacy-contact:'+legacyRuinSite(a).id:key==='shrine'&&ordinaryShrineGround?.sites.has(ordinaryShrineSite(a)?.id)?'shrine:ordinary-ground-pair':westShrine?'shrine:west-precinct':rootSite&&key!=='sakura-landmark'?key+':root-reference':key;
+      const groupKey=key==='house'&&a===codex228Site?'house:codex228-reference':key==='ruin'&&precinctRuin?.sites.has(ruinContactSite(a)?.id)?'ruin:precinct-pair':key==='ruin'&&legacyRuins?.has(legacyRuinSite(a)?.id)?'ruin:legacy-contact:'+legacyRuinSite(a).id:key==='shrine'&&ordinaryShrineGround?.sites.has(ordinaryShrineSite(a)?.id)?'shrine:ordinary-ground-pair':westShrine?'shrine:west-precinct':rootSite&&key!=='sakura-landmark'?key+':root-reference':key;
       if(!grouped.has(groupKey))grouped.set(groupKey,[]);
       grouped.get(groupKey).push(a);
     }
@@ -1309,12 +1313,13 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     for(const [groupKey,items] of grouped) {
       const isLegacy=groupKey.startsWith('ruin:legacy-contact:'),legacy= isLegacy?legacyRuins.get(groupKey.slice('ruin:legacy-contact:'.length)):null;
       const fittedShrine=groupKey==='shrine:ordinary-ground-pair'?ordinaryShrineGround:null;
-      const key=fittedShrine?'shrine':isLegacy?'ruin':groupKey.replace(':root-reference','').replace(':west-precinct','').replace(':precinct-pair',''),pairedRuin=groupKey==='ruin:precinct-pair'?precinctRuin:legacy?{data:legacy.data}:null;
+      const key=fittedShrine?'shrine':isLegacy?'ruin':groupKey.replace(':root-reference','').replace(':west-precinct','').replace(':precinct-pair','').replace(':codex228-reference',''),pairedRuin=groupKey==='ruin:precinct-pair'?precinctRuin:legacy?{data:legacy.data}:null;
       const rootSite=items.length===1?natureActive?.treePlan?.sites.find(q=>q.key===key&&Math.hypot(items[0].x-q.x,items[0].y-q.y)<.001):null;
       const ruinCandidate=key==='ruin-architect'&&items.length===1?natureActive?.ruinCandidate:null;
       const base=variantBases[key]||key,info=library.get(base),wind=WIND.has(base),tint=variantTints[key];
       const art=natureActive?.art[key]||(['cedar','vermilion'].includes(key)?natureActive?.art.bush:null);
       let data=['lantern-focal','ruin-smart','ruin-architect'].includes(key)?library.get(key).data:art?.data||info.data;
+      if(groupKey==='house:codex228-reference')data=library.get('house-codex228').data;
       const lanternTorou=key==='lantern'&&worldIndex===0&&new URLSearchParams(location.search).get('lanternTorou')==='1'?buildLanternTorou(info.data):null;
       if(lanternTorou){natureStatus.lanternTorou={ok:lanternTorou.ok,reason:lanternTorou.reason||null,report:lanternTorou.report||null,instances:items.length};if(lanternTorou.ok)data=Object.assign(new B.VertexData(),lanternTorou.data);}
       if(tint&&data.colors&&!(art&&['limestone','basalt'].includes(key))){
@@ -1417,6 +1422,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         batch.precinctRuin=true;
       }
       for(let i=0;i<items.length;i++)matrices.set(items[i].matrix,16*i);
+      if(groupKey==='house:codex228-reference'){const a=items[0];if(items.length!==1||a!==codex228Site||mesh.getTotalIndices()!==4246*3)throw Error('Codex228 exact one-house batch drift');Object.assign(natureStatus.codex228House,{applied:true,actualMatrix:Array.from(matrices),authoredMatrix:a.matrix.slice(),actualTriangles:mesh.getTotalIndices()/3,batchName:mesh.name,material:mesh.material.name,instances:1});}
       if(outletData&&!sameAuthoredMatrices(matrices,outletPlan.matrices[groupKey]))throw Error('Outlet authored matrices changed after preflight');
       if(direct){if(items.length!==1)throw Error('nature landmark should be unique');mesh.freezeWorldMatrix(B.Matrix.FromArray(matrices));mesh.refreshBoundingInfo(true);if(batch.ghost){batch.ghost.freezeWorldMatrix(B.Matrix.FromArray(matrices));batch.ghost.refreshBoundingInfo(true);} }
       else{mesh.thinInstanceSetBuffer('matrix',matrices,16,false);mesh.thinInstanceRefreshBoundingInfo(true);mesh.freezeWorldMatrix();}
