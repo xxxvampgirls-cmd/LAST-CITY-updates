@@ -78,7 +78,20 @@ try{
      r.scaling.scaleInPlace(f);r.position.set(x,0,z)
    }
    fx.lanterns=lanterns
-   const floor=B.MeshBuilder.CreateGround('flagstone',{width:44,height:44,subdivisions:1},scene)
+   // Temple1's original slats stand proud of the glazing at local Z 1.63.
+   const screens=new B.Mesh('shoji inserts',scene),glass=new B.VertexData()
+   const vertices=[],indices=[]
+   for(const sign of [-1,1])for(const y of [1.31,4.373]){
+     const i=vertices.length/3
+     for(const [u,v] of [[.78,0],[1.59,0],[1.59,.92],[.78,.92]])vertices.push(sign*(y>4?.613+(u-.78)*.855:u),y+v,y>4?1.358:1.637)
+     indices.push(i,i+1,i+2,i,i+2,i+3)
+   }
+   glass.positions=vertices;glass.indices=indices;glass.normals=[]
+   B.VertexData.ComputeNormals(vertices,indices,glass.normals);glass.applyToMesh(screens)
+   screens.parent=items.Temple1.meshes[0]
+   const windows=new B.StandardMaterial('washi behind lattice',scene)
+   windows.disableLighting=true;windows.backFaceCulling=false;screens.material=windows
+   const floor=B.MeshBuilder.CreateGround('flagstone',{width:108,height:108,subdivisions:1},scene)
    const ground=new B.PBRMaterial('rain stone',scene);ground.albedoColor=new B.Color3(.17,.21,.245)
    ground.metallic=.12;ground.roughness=.43;floor.material=ground
    const tex=new B.DynamicTexture('stone joints',512,scene,true)
@@ -89,7 +102,7 @@ try{
      ctx.fillStyle='rgb('+l+','+(l+6)+','+(l+8)+')';ctx.fillRect(x+1,y+1,126,83)
      ctx.fillStyle='#aab3b7';ctx.fillRect(x+2,y+1,124,1)
    }
-   tex.update();tex.uScale=tex.vScale=11;ground.albedoTexture=tex;ground.bumpTexture=kit.stone();ground.albedoColor.set(.42,.47,.52);ground.roughness=.32;ground.bumpTexture.uScale=ground.bumpTexture.vScale=12
+   tex.update();tex.uScale=tex.vScale=27;ground.albedoTexture=tex;ground.bumpTexture=kit.stone();ground.albedoColor.set(.42,.47,.52);ground.roughness=.32;ground.bumpTexture.uScale=ground.bumpTexture.vScale=23;ground.bumpTexture.level=.35
    const shadow=new B.DynamicTexture('foot contact',128,scene,false),sc=shadow.getContext('2d')
    const g=sc.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(0,0,0,.92)');g.addColorStop(1,'rgba(0,0,0,0)')
    sc.fillStyle=g;sc.fillRect(0,0,128,128);shadow.hasAlpha=true;shadow.update()
@@ -99,6 +112,15 @@ try{
      const m=B.MeshBuilder.CreateGround('contact '+id,{width,height:width*.75},scene)
      m.material=shade;m.position.set(root.position.x,.007,root.position.z)
    }
+   const shadowSun=kit.sun
+   shadowSun.shadowMinZ=1;shadowSun.shadowMaxZ=30;shadowSun.shadowFrustumSize=10
+   const generator=new B.ShadowGenerator(1024,shadowSun)
+   generator.usePercentageCloserFiltering=true;generator.bias=.0006;generator.normalBias=.018
+   generator.setDarkness(.24)
+   for(const id of ['Ronin','Retro','Lantern']){
+     for(const mesh of items[id].meshes)if(mesh.getTotalVertices())generator.addShadowCaster(mesh,false)
+   }
+   floor.receiveShadows=true
    const hero=items.Ronin,blade=hero.transformNodes.concat(hero.meshes)
    const anchor=n=>blade.find(x=>x.name===n)
    const tip=anchor('FX_BladeTip'),base=anchor('FX_BladeBase')
@@ -108,8 +130,8 @@ try{
    const robot=items.Retro.animationGroups.find(g=>g.name.endsWith('Idle'))
    robot.start(true);robot.pause()
    scene.animationsEnabled=false
-   const hit=new V()
-   window.pose=(clip,t,clock,attack=false,block=false)=>{
+   const hit=new V(),impact=new V()
+   window.pose=(clip,t,clock,attack=false,block=false,wind=t,age=.105)=>{
      const anim=clips[clip]
      if(!anim)throw Error(clip)
      if(st.current!==anim){st.current?.stop();anim.start(false);anim.pause();st.current=anim}
@@ -121,14 +143,17 @@ try{
        for(const node of [base,tip])node.computeWorldMatrix(true)
        if(attack)fx.sample(base.absolutePosition,tip.absolutePosition,v)
      }
-     robot.goToFrame(robot.from+.3*(robot.to-robot.from))
+     robot.goToFrame(robot.from+(wind%2)/2*(robot.to-robot.from))
      for(let k=0;k<12;k++)face({hp:10,max:10,attacking:attack},t,.016)
      const sky=dayNightAt(clock)
      hit.copyFrom(tip.absolutePosition)
+     if(attack&&age<=0)impact.copyFrom(hit)
+     if(attack&&age>0&&wind!==t)hit.copyFrom(impact)
      kit.magic.position.copyFrom(hit)
-     kit.light(sky,attack?.68:0)
-     paper.emissiveColor.set(.85+sky.lamp*1.25,.21+sky.lamp*.45,.036+sky.lamp*.12)
-     const triangles=fx.draw(t,hit,attack?.105:-1,block?1:0,sky.lamp)
+     kit.light(sky,attack&&age>=0?1.4*Math.exp(-age*7):0)
+     paper.emissiveColor.set(.68+sky.lamp*.75,.16+sky.lamp*.27,.036+sky.lamp*.08)
+     windows.emissiveColor.set(.07+sky.lamp*1.07,.045+sky.lamp*.42,.032+sky.lamp*.13)
+     const triangles=fx.draw(t,hit,attack?age:-1,block?Math.min(1,Math.sin(Math.PI*t)*3):0,sky.lamp,wind)
      scene.render()
      return {clip,t,clock,phase:sky.phase,triangles,blade:hit.asArray(),span:V.Distance(tip.absolutePosition,base.absolutePosition)}
    }
@@ -140,7 +165,7 @@ try{
    await scene.whenReadyAsync()
    return {version:B.Engine.Version,loadMs:performance.now()-st.start,compiles:st.compiles,fxBuffer:fx.bytes,...kit.stats()}
  })
- for(const [name,...opts] of [['day','CombatIdle',.5,110],['sunset','CombatIdle',.5,300],['night','CombatIdle',.5,390],['guard','Block',.5,390,false,true],['slash','Attack01',.62,390,true],['dawn','CombatIdle',.5,470]]){
+ for(const [name,...opts] of [['day','CombatIdle',.5,110],['sunset','CombatIdle',.5,300],['night','CombatIdle',.5,390],['guard','Block',.5,390,false,true],['slash','Attack01',.56,390,true],['dawn','CombatIdle',.5,470]]){
    const record=await page.evaluate(args=>{
      const m=pose(...args)
      const before=st.engine._drawCalls.current
@@ -159,7 +184,70 @@ try{
    }
    return {newCompiles:st.compiles-initial,min:Math.min(...distances),max:Math.max(...distances)}
  })
+ if(process.argv.includes('--movie')){
+   const frames=path.join(out,'movie')
+   fs.mkdirSync(frames,{recursive:true})
+   for(let i=0;i<144;i++){
+     const jpeg=await page.evaluate(i=>{
+       const wind=i/24
+       if(i<72)pose('CombatIdle',i/72,110+280*i/71,false,false,wind)
+       else if(i<102)pose('Block',(i-72)/30,390,false,true,wind)
+       else pose('Attack01',(i-102)/42,390,true,false,wind,(i-126)/24)
+       return document.querySelector('canvas').toDataURL('image/jpeg',.95).split(',')[1]
+     },i)
+     fs.writeFileSync(path.join(frames,String(i).padStart(3,'0')+'.jpg'),Buffer.from(jpeg,'base64'))
+   }
+   report.movieCompiles=await page.evaluate(()=>st.compiles)-report.preflight.compiles
+ }
  fs.writeFileSync(path.join(out,'metrics.json'),JSON.stringify(report,null,2))
  fs.writeFileSync(path.join(out,'frames.json'),JSON.stringify(report.frames,null,2))
  console.log(report.afterWarmup)
+ if(process.argv.includes('--world')){
+   const results=[]
+   await page.evaluate(()=>{
+     st.scene.dispose()
+     const B=BABYLON,scene=new B.Scene(st.engine)
+     const cam=new B.FreeCamera('World QA',new B.Vector3(2.1,1.65,-4),scene)
+     cam.minZ=.04;cam.setTarget(new B.Vector3(0,1,0))
+     const kit=premiumMaterials(B,scene)
+     window.worldQA=async([name,kind,data])=>{
+       const group=await B.SceneLoader.LoadAssetContainerAsync('','data:base64,'+data,scene,null,'.glb')
+       group.addAllToScene()
+       const root=group.meshes[0],bounds=root.getHierarchyBoundingVectors()
+       const scale=2/(bounds.max.y-bounds.min.y)
+       root.scaling.scaleInPlace(scale);root.rotate(B.Axis.Y,Math.PI,B.Space.WORLD)
+       let uvBytes=0,triangles=0
+       const meshes=group.meshes.filter(m=>m.getTotalVertices())
+       for(const m of meshes){
+         const before=m.getTotalIndices()
+         kit.prepare(m,kind)
+         const uv=m.getVerticesData('uv')
+         if(uv.length!==2*m.getTotalVertices()||!uv.every(Number.isFinite)||before!==m.getTotalIndices())throw Error(name)
+         uvBytes+=uv.byteLength;triangles+=before/3
+       }
+       kit.light(dayNightAt(120))
+       await scene.whenReadyAsync()
+       scene.render()
+       const start=st.compiles,draw=st.engine._drawCalls.current
+       kit.light(dayNightAt(390))
+       scene.render()
+       const calls=st.engine._drawCalls.current-draw
+       if(!calls||!scene.getActiveIndices())throw Error('unrendered '+name)
+       const change=st.compiles-start
+       group.removeAllFromScene();group.dispose()
+       return {name,kind,triangles,uvBytes,calls,nightCompiles:change,...kit.stats()}
+     }
+   })
+   const manifest=JSON.parse(fs.readFileSync(path.join(models,'assets.json')))
+   for(const row of manifest.filter(r=>r.kind!=='retro')){
+     if(!/^[A-Za-z0-9_-]+$/.test(row.id))throw Error('invalid model ID')
+     const data=fs.readFileSync(path.join(models,row.id+'.glb'))
+     if(sha(data)!==row.sha256)throw Error('asset drift '+row.id)
+     const kind=({tree:'leaf',rock:'stone',foundation:'wood',pedestal:'stone'})[row.kind]
+     if(!kind)throw Error('recipe '+row.kind)
+     results.push(await page.evaluate(args=>worldQA(args),[row.id,kind,data.toString('base64')]))
+   }
+   fs.writeFileSync(path.join(out,'world.json'),JSON.stringify(results,null,2))
+   console.log('world',results.length)
+ }
 }finally{await browser.close()}

@@ -71,7 +71,7 @@ export function premiumMaterials(B,scene){
      const t=tile(kind),m=new B.PBRMaterial('Studio '+kind,scene)
      m.backFaceCulling=false;m.twoSidedLighting=true
      m.metallic=kind==='wood'?.12:.025;m.roughness=kind==='leaf'?.84:kind==='wood'?.67:.91
-     m.bumpTexture=t.normal;m.metallicTexture=t.orm
+     t.normal.level=kind==='wood'?.37:.57;m.bumpTexture=t.normal;m.metallicTexture=t.orm
      m.useRoughnessFromMetallicTextureAlpha=false;m.useRoughnessFromMetallicTextureGreen=true
      m.useMetallnessFromMetallicTextureBlue=true
      shared.set(kind,m)
@@ -91,11 +91,12 @@ export function premiumMaterials(B,scene){
    hemi.intensity=s.hemiIntensity*.86
    sun.diffuse.copyFromFloats(...s.sunColor);sun.direction.copyFromFloats(...s.sunDirection).normalize()
    sun.intensity=s.sunIntensity*2.2
+   sun.position.copyFrom(sun.direction).scaleInPlace(-12)
    lamp.intensity=s.lamp*13.5;magic.intensity=burst*4.2
    scene.environmentIntensity=1.22-.81*s.lamp
    scene.fogDensity=.038+.022*s.lamp
-   scene.fogColor.copyFromFloats(...s.sky)
+   scene.fogColor.copyFromFloats(...s.sky).scaleInPlace(1-.23*s.lamp)
    scene.clearColor.copyFromFloats(...s.sky,1)
  }
- return {stone:()=>tile('stone').normal.clone(),prepare,light,magic,lamp,stats:()=>({shared:shared.size,generatedBytesWithMips:Math.ceil((tiles.size*2*N*N*4+6*32*32*4)*4/3)})}
+ return {sun,stone:()=>tile('stone').normal.clone(),prepare,light,magic,lamp,stats:()=>({shared:shared.size,generatedBytesWithMips:Math.ceil((tiles.size*2*N*N*4+6*32*32*4)*4/3)})}
 }

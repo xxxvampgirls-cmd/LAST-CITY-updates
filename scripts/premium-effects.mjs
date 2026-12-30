@@ -57,8 +57,8 @@ export function premiumEffects(B,scene){
    const h=history[cursor];h.base.copyFrom(base);h.tip.copyFrom(tip);h.time=time
    cursor=(cursor+1)%20;count=Math.min(20,count+1);prior=time
  }
- const ground=new V(),center=new V()
- function draw(time,hit,age,guard,night){
+ const ground=new V(),center=new V(),petal=new V()
+ function draw(time,hit,age,guard,night,wind=time){
    n=0
    for(let i=1;i<count;i++){
      const x=history[(cursor+20-i)%20],y=history[(cursor+19-i)%20],fade=1-(time-y.time)/.29
@@ -83,17 +83,29 @@ export function premiumEffects(B,scene){
      }
    }
    if(guard>0){
-     center.copyFromFloats(0,1,0)
-     ring(center,1.24,.052,blue,guard,.97)
-     ring(center,1.17,.018,white,guard*.55,.97)
-     for(let j=0;j<6;j++)ring(center,1.30,.025,gold,.78*guard,.97,time*1.25+j*Math.PI/3,.68)
+     center.copyFromFloats(0,1.08,0)
+     ring(center,1.09,.052,blue,guard,.97)
+     ring(center,1.02,.018,white,guard*.55,.97)
+     // Six separate petals on the ward, with a clear centre for the silhouette.
+     for(let j=0;j<6;j++){
+       const t=time*1.25+j*Math.PI/3+.34
+       petal.copyFromFloats(1.08*Math.cos(t),1.08+.891*Math.sin(t),.61*Math.sin(t))
+       sprite(petal.x,petal.y,petal.z,.14,.037,white,.94*guard,t)
+       sprite(petal.x,petal.y,petal.z,.047,.11,blue,guard,t)
+     }
+     for(let j=0;j<6;j++)ring(center,1.15,.025,gold,.78*guard,.97,time*1.25+j*Math.PI/3,.68)
+   }
+   for(let j=0;j<40;j++){
+     const t=wind+j*12.45,y=3.3-((wind*.41+j*.78)%3.3)
+     const x=Math.sin(j*4.36)*4.8+Math.sin(t)*.29
+     sprite(x,y,.24+j%8*.57,.017+.01*Math.cos(t*3),.044,pink,.44+.12*Math.sin(t),t*2)
    }
    for(const [x,z,f] of api.lanterns){
      sprite(x,1.36*f,z-.26*f,.87*f,.93*f,gold,night*.39)
      sprite(x,.021,z,1.55*f,.21*f,gold,night*.23)
    }
    if(night>0)for(let j=0;j<28;j++){
-     const t=j*2.4+time*.25,x=Math.sin(t)*(2.2+j%4*.49),y=.35+(j%6)*.36+.18*Math.sin(j+time)
+     const t=j*2.4+wind*.25,x=Math.sin(t)*(2.2+j%4*.49),y=.35+(j%6)*.36+.18*Math.sin(j+wind)
      sprite(x,y,2+Math.cos(t)*1.4,.052,.052,j%3?pink:gold,night*(.6+.35*Math.sin(t*3)))
    }
    if(n>max)throw Error('FX capacity')

@@ -151,6 +151,23 @@ def inspect(path,state,out):
     review.mkdir(parents=True,exist_ok=True)
     aliases=load(state/'issue-aliases.json') if (state/'issue-aliases.json').exists() else {}
     run=digest(path.read_bytes())
+    local=arena=='offline' and any(f.get('scenario')=='LOCAL_GAMEPLAY' for f in load(path))
+    if local:
+        evidence=load(path.parent/'local-game.json')
+        if (evidence.get('status')!='LOCAL_ONLY' or evidence.get('acceptance') is not False
+                or not evidence.get('sources') or evidence['frames']!=load(path)
+                or evidence.get('displacement',0)<=0):
+            raise ValueError('local gameplay metadata mismatch')
+        for frame in evidence['frames']:
+            if frame.get('scenario')!='LOCAL_GAMEPLAY':
+                raise ValueError('mixed scene classes')
+            for side in ['before','after']:
+                sample=frame[side]
+                if (sample['heroes']!=10 or sample['backend']!='babylon'
+                    or not all(math.isfinite(sample[k]) for k in ['time','x','y'])):
+                    raise ValueError('unverified local game state')
+    elif arena!='offline':
+        evidence=load(path)
     with lock(state/'resource-review.lock'),closing(sqlite3.connect(review/'issues.sqlite')) as db,db:
         db.executescript("""
           CREATE TABLE IF NOT EXISTS issues(id TEXT PRIMARY KEY,status TEXT,latest TEXT);
@@ -189,13 +206,26 @@ def inspect(path,state,out):
                 atomic(target,data)
         result=dict(run=run,build=build,scenario=arena,observations=issues,ids=sorted(ids),
                     frames=stats,verdict='PENDING_GPT',sourceGate='offline' if arena=='offline' else 'response-verified')
+        if local:
+            result.update(scenario='LOCAL_GAMEPLAY',sourceGate='LOCAL_ONLY',acceptance=False,
+                          events=evidence['events'],sourceManifest=evidence['sources'],
+                          originalHTML=evidence['originalHTML'],errors=evidence['errors'])
+        if local or arena!='offline':
+            records=evidence['frames' if local else 'shots']
+            for metrics,f in zip(stats,records):
+                metrics['context']={k:f[k] for k in ('before','after','actor','camera','phase','time','resolution','dayNight','checkpoint','quality') if k in f}
+            if not local:
+                result.update(tree=evidence['tree'],manifest=evidence['digest'],runStatus=evidence['status'])
+        for metrics in stats:
+            metrics['privateFile']=metrics['sha256']+'.png'
         atomic(packet/'review.json',result)
         atomic(out/'review.json',result)
         # Single private Studio inbox, no uploads, game acceptance or duplicate task creation.
         inbox=state/'ART_REVIEW_INBOX.md'
         old=inbox.read_text('utf8') if inbox.exists() else '# Studio review\n'
         if run not in old:
-            line=f'\n- [ ] GPT / {result["sourceGate"]} / {len(stats)} PNG / {len(ids)} candidates / [private evidence](player-spy/review/{run}/review.json)\n'
+            links=' '.join(f'[{i+1}](player-spy/review/{run}/{f["privateFile"]})' for i,f in enumerate(stats[:6]))
+            line=f'\n- [ ] GPT / {result["sourceGate"]} / {len(stats)} PNG / {len(ids)} candidates / [private evidence](player-spy/review/{run}/review.json) / {links}\n'
             atomic(inbox,(old+line).encode())
         print('inspected',len(stats),'frames,',len(ids),'candidates',flush=True)
 
