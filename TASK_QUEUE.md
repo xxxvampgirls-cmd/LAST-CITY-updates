@@ -649,3 +649,6 @@ Actual isolated road layer raw capture after-trails7.860s, after-lanes102.912s e
 
 
 - 2026-12-30 20:34 IL — owner already explicitly authorized personal experimental preview, prior new color actual functional+matched A/B verified; sent corrected immutable LAB046.11.3 full diagnostic link 57ec523b (NOT bare/old .11.2), disclosed CI3/6 pending and not stable; user asked evaluate night and send FPS. This personal test delivery is not acceptance or merge. Remaining CI 52812412869 browser/behavior/lobby watch; send meaningful terminal result only, do not resend link. Existing stable Classic181.1/main and Render unchanged. Exact latest checkpoint2030 includes actual data. 
+
+
+- 2026-12-30 21:00 IL — exact personal draft PR223 head88abe5a262f48c7450b8dc9b4d3037f4b8a9d314, CI run52812412869 terminal 6/6 success (browser, minion-readability, behavior, lobby, frame-pacing, audio). User notified, previously given full immutable57ec523b link20:34, do not resend. Existing actual texture and matched color A/B evidence unchanged; hardware FPS/user feedback/art still pending, no stable release permission. Stable Classic181.1 main and Render untouched. No repeat unchanged source/CI. 
