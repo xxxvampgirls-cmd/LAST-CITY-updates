@@ -882,3 +882,13 @@ Owner explicitly withheld artistic approval of the 102 offline frames. These are
 - LAB046113-CODEX-west-night-third.png — libfile_270550a22d748191935631e6a46000b0
 - LAB046113-CODEX-west-night-overhead.png — libfile_a3cfabedf874819181cd759fc62c3f7d
 Independent GPT receipt/review NOT yet verified. No 102-image claim.
+
+## ART-PLAYERSPY-046114-1230 — actual published runtime
+Exact immutable test build 046.11.4, commit 7e32c9ba1884bdda8642a89d4f2717acda7b449b. PLAYER SPY: native 10/10, six original legal camera shots at exact west cover coordinates and selected exterior House1, menu return, no page/request errors. Actual third-person cover frames had zero night particles/haze: HOLD living-night visibility, not art acceptance. Exterior house single actual site 4246 triangles; no before-after claim. 408 own git-blob matches, 0 mismatch; startup 227.723s software remains HOLD. Inspect screenshots for coherent nighttime light, visibility and natural contact/roof. Original uncomposited PNGs in Library:
+- LAB046114-PLAYERSPY-west-cover-0-day.png — libfile_fbb437d2a0f88191bb0fe5b19c0cdcd4
+- LAB046114-PLAYERSPY-west-cover-0-night.png — libfile_aeb3e8ae72908191a6c820952b096042
+- LAB046114-PLAYERSPY-west-cover-1-day.png — libfile_94f41c82901481919dc1260e4e990e1c
+- LAB046114-PLAYERSPY-west-cover-1-night.png — libfile_4a2f2bbec48c8191ac643b6f18a830f3
+- LAB046114-PLAYERSPY-house-431-3066-day.png — libfile_cf4d85b693d08191b6cef001edda08fe
+- LAB046114-PLAYERSPY-house-431-3066-overhead.png — libfile_1e9401ccdccc81919eb2a0a022be29b3
+Independent reviewer actual receipt and approval not yet confirmed. Preserve stable 181.1.
