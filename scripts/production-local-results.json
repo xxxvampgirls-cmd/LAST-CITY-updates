@@ -1,0 +1,422 @@
+{
+  "status": "LAB_ONLY_PENDING_DOT_GPT",
+  "base": "f354a8e0ffce7db6c7cb163ccc23cbdc942f3134",
+  "platform": "Windows, Node 26.13.1, Python 3.14, Babylon.js 9.40.0 Chrome SwiftShader / NullEngine",
+  "models": [
+    {
+      "id": "Retro",
+      "kind": "retro",
+      "input": "83b5157a17f48b34f91c9ca2ea53315d3bc4efb7f798ac07ce58a828649032ea",
+      "candidate": "72536da52deeac87736e0fdc857af68559e5dad191ae3f169543fcaeb1ffb483",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "Tower1",
+      "kind": "pedestal",
+      "input": "8981186d4de4a263976f0af0f0d7f9425fbf353a2935acdf66020d73d32c142c",
+      "candidate": "c0ec8f36d271569dc43fb4f9476e1ab009cc420093c144874c08e93e6b2ee447",
+      "before": 3226,
+      "after": 5096
+    },
+    {
+      "id": "Tower2",
+      "kind": "pedestal",
+      "input": "b80bfc145f11ad46b0607f35046083f0f29069351d857ed30bc20c51308f2841",
+      "candidate": "327974389ba36351056c84b7ddf36a88fd5973e9a263b0c385156f3f5042fd16",
+      "before": 3226,
+      "after": 5288
+    },
+    {
+      "id": "Tower3",
+      "kind": "pedestal",
+      "input": "3c57e170757311b26d7525ada1923d77c07d5fdbbebfad2b06b1bf7e6500b3c6",
+      "candidate": "cbb5d68076ae8804e87dbbc624eb755fcfd6947187aafd4fde859841a7c4c47a",
+      "before": 3226,
+      "after": 5456
+    },
+    {
+      "id": "Tower4",
+      "kind": "pedestal",
+      "input": "a766b6ed2ce15860d6a64aceb51b692166501e014600334127d396e3a6efbdc8",
+      "candidate": "a3a5851dcbada0612b7dd7708225d45c368e9dc5d366e6caf557bfa49dacb1f1",
+      "before": 3226,
+      "after": 5816
+    },
+    {
+      "id": "Crag1",
+      "kind": "rock",
+      "input": "025284361c224b08eefe298af49334c3fb811b2b58c26f47c795c9f3653ff0a9",
+      "candidate": "e5f940bc641e68d4c4b77d68404c42b5541f004b59b4d0b57a55a2276ff0471a",
+      "before": 104,
+      "after": 632
+    },
+    {
+      "id": "Crag2",
+      "kind": "rock",
+      "input": "8caa7f83e65271b7338bf4cfd763c65e37b14ba83766f71690f84b3dac2c57a5",
+      "candidate": "567c27751727b9d23434d59b91dd037d73cbdca5e15b193e2e769a3c77a395dd",
+      "before": 156,
+      "after": 840
+    },
+    {
+      "id": "Crag3",
+      "kind": "rock",
+      "input": "11c157c2f55d283ca5358a5fa87238509b8ed976f1b3dce865cd5778848d1b48",
+      "candidate": "0238cdf967cb326bd867142eef5afaf06de1f162ee279a8bc9e19837d8adabd2",
+      "before": 208,
+      "after": 1048
+    },
+    {
+      "id": "Crag4",
+      "kind": "rock",
+      "input": "aa338059f10a61e226302aa5d2a58cd3fa2a5a59a7e0c9e3426b5db8ea1d3715",
+      "candidate": "07f67865d4b460fdf263aa18f834dca2519b4f1134135bc276d7924e3ed2e8f0",
+      "before": 260,
+      "after": 1256
+    },
+    {
+      "id": "Crag5",
+      "kind": "rock",
+      "input": "fd1ba868a0d0614e509ce70453170fcc5034d5e6a73a6c8dbb44ef060edd2c2e",
+      "candidate": "128febcef81ecf90c96cd4ca2849e7f78b612e4635141eaeda91d62a94f04ad7",
+      "before": 312,
+      "after": 1464
+    },
+    {
+      "id": "Peak1",
+      "kind": "rock",
+      "input": "27b8614f2f4aaed9e4cbb48ce1da27e44d40d6f4600d86b43edff1786ae56cce",
+      "candidate": "f4b92c59adb81c51ca50a8021b75dc9fb45c3c90d695aa6bd994d464db3ff834",
+      "before": 104,
+      "after": 632
+    },
+    {
+      "id": "Peak2",
+      "kind": "rock",
+      "input": "21cf2237bc20a2ad37b41de723b8944629890f980e5d02761fa7107b9907283d",
+      "candidate": "66f3f8de9acf80692241f7c3046bb684aa8a6b12d1a0df2fe86fad3236023c18",
+      "before": 156,
+      "after": 840
+    },
+    {
+      "id": "Peak3",
+      "kind": "rock",
+      "input": "24bb049009cea9c56047a8342fce2a1c7278bbdfcde303346eeffa45737837f7",
+      "candidate": "eb6dc673211089f923eb68dae31ede6490a1b2a0b25e0c03618923526e3584c0",
+      "before": 208,
+      "after": 1048
+    },
+    {
+      "id": "Peak4",
+      "kind": "rock",
+      "input": "64fbc3ca7f092796a6420921f1a04eda8b9153fc69399c24bc084a0908ea71a5",
+      "candidate": "9e51f8a094e2a83406e35b557dace5e6e34016a80f89a2a6ca8e0b180a2ecfd0",
+      "before": 260,
+      "after": 1256
+    },
+    {
+      "id": "Peak5",
+      "kind": "rock",
+      "input": "3b5bea67a42d6c1c163e3fa1d44cd1e5b000da340712f0e3427bfab25e0a9397",
+      "candidate": "1dbda94033019ca3e4f1cc969dac952e4ca850df05391adc4fb34166f359c879",
+      "before": 312,
+      "after": 1464
+    },
+    {
+      "id": "Sakura1",
+      "kind": "tree",
+      "input": "2f7ac57a6ec05e8f51b084475bab8aefcd57b7abd36d903008cf60cb21417b7d",
+      "candidate": "a07d9833812e49a49b2a38f8d1a58ce04b5e71621c8a76d71a2fada016d7244f",
+      "before": 2376,
+      "after": 2544
+    },
+    {
+      "id": "Sakura2",
+      "kind": "tree",
+      "input": "67f7e2e5d3f83626ea361ca138d4eec10c47d3c15d61973d18f06f551703286c",
+      "candidate": "d9f7a1159523559be7627d14d9ce26527ad99d9a804bc679f984f06f3c4b10a6",
+      "before": 2376,
+      "after": 2544
+    },
+    {
+      "id": "Sakura3",
+      "kind": "tree",
+      "input": "1aa3015041efab62f271b36d8efd47a996d8e206be5b511d0189fe1aa535a9cf",
+      "candidate": "c59615c462a9320a54fe9de862523183579f5c78741af8f066b6945c3f6bf16c",
+      "before": 2376,
+      "after": 2544
+    },
+    {
+      "id": "Sakura4",
+      "kind": "tree",
+      "input": "6695bc78b4b6ca662847c41a20714100fc657fe2333fa859331cef02a9e02519",
+      "candidate": "9f3c1bbeccf16dc232ccecec46dc9019df84ff50e843b23d6337fbdd32482f8f",
+      "before": 2376,
+      "after": 2544
+    },
+    {
+      "id": "Sakura5",
+      "kind": "tree",
+      "input": "a47cf48589482d2cb714ac46f97060932522dd90436f2d7c64309e767474c93c",
+      "candidate": "ee306d1176302e8a784668c67ed87453834a0ff4fba3136871fc0c3b07afd42b",
+      "before": 2376,
+      "after": 2544
+    },
+    {
+      "id": "Maple1",
+      "kind": "tree",
+      "input": "6b64ebd80e44fb0400f97969694fb05c41cb0fb624ca1078803c2f6057cc91b1",
+      "candidate": "940c4db4d8efa48ce7090a8dc135fb7132795e6412ea847414d5c855c597a524",
+      "before": 2376,
+      "after": 2544
+    },
+    {
+      "id": "Maple2",
+      "kind": "tree",
+      "input": "6002245441623e8b9f2e72d956a2bea95859754ef707ef988c42e54a4a1a1f6a",
+      "candidate": "17846567c34f8bdb5cd0dacfa9227a67e5f19fc7af9826e5c2d7702d329479ce",
+      "before": 2376,
+      "after": 2544
+    },
+    {
+      "id": "Maple3",
+      "kind": "tree",
+      "input": "aaddeec7ffba59b24104521ac8e685073acc2520d76ecb32a822b79a1fb0b06a",
+      "candidate": "fe7dc82f9c7402ab9c0dc4f75266e1be4bf064a1330b41c3bac967a76600c64a",
+      "before": 2376,
+      "after": 2544
+    },
+    {
+      "id": "Maple4",
+      "kind": "tree",
+      "input": "14364f7e98dc1a7767bfa403cb3e75c146edf6c59f5243d65b4edb1487b1df20",
+      "candidate": "2bc1834223bbc918ad4710ce31326b28627b4d993c4456d93de5a566e5c9954a",
+      "before": 2376,
+      "after": 2544
+    },
+    {
+      "id": "Maple5",
+      "kind": "tree",
+      "input": "5dacdb0557b185e706a963147799a545c836c322dddacd746596e70812e4902d",
+      "candidate": "050244b608af66f5fd7c6618c766908ee9cc3edbee26366463e217ed2c4858bc",
+      "before": 2376,
+      "after": 2544
+    },
+    {
+      "id": "Pine1",
+      "kind": "tree",
+      "input": "0ec882be63c0a7ac84422b80813f62beb42deeb13e29cbbb4059321dd77c760f",
+      "candidate": "1de6f17d57960f3e07cf44fa575268114fd67c5e896e3bb9cbd5cae25d8d4076",
+      "before": 2376,
+      "after": 2544
+    },
+    {
+      "id": "Pine2",
+      "kind": "tree",
+      "input": "18d88b76beb194538eafb2108d6538ab28740dab2803674f9618c514255471de",
+      "candidate": "65fee897200976eb4b70084804876e78a8fd3a04a6456f05eb2babb354410675",
+      "before": 2376,
+      "after": 2544
+    },
+    {
+      "id": "Pine3",
+      "kind": "tree",
+      "input": "004e9f535f70da05ad2a030931f96c92d153d2ec96d38180047b88d895356ea7",
+      "candidate": "25a33155f4aa73ad2a1474667cf781d65cdc74930aecc9e7842e3eeeae7c193a",
+      "before": 2376,
+      "after": 2544
+    },
+    {
+      "id": "Pine4",
+      "kind": "tree",
+      "input": "5b2f5d5d378b94490ee04bee88dc95b4938c60941f36ff6c55bcd77234ef9aa5",
+      "candidate": "66132152e46273fa790977233311b66b4a2a321703470957433c0ed9fd7c5fec",
+      "before": 2376,
+      "after": 2544
+    },
+    {
+      "id": "Pine5",
+      "kind": "tree",
+      "input": "9473cff570e9c5f69e20764ff0a4a1b070a800998c162301f419307f1e801f9d",
+      "candidate": "6ccf332618dc03b86bfefbc6249025a3ce2e60f82f2a71c8f654fd30165945a7",
+      "before": 2376,
+      "after": 2544
+    },
+    {
+      "id": "House1",
+      "kind": "foundation",
+      "input": "b8159de7a1f435db9ff1594895a9cc010b873724e056e5084edbeaa86f31e9b4",
+      "candidate": "d72059a0650ee8ca5385ad5a8610097c76d230b093d175935fb8278ff1f6341d",
+      "before": 3586,
+      "after": 4246
+    },
+    {
+      "id": "House2",
+      "kind": "foundation",
+      "input": "b291b5bd80bcf1ba68902d33ef148ab6eb0e97aa8a0905a3e55dea9d551bb6ed",
+      "candidate": "51ee19e4f5b7de270633f90c2792cfd4fb3820c5159b256c82b7d73ca09b6eaf",
+      "before": 6700,
+      "after": 7552
+    },
+    {
+      "id": "House3",
+      "kind": "foundation",
+      "input": "ae749bac760953716964a91dbf358ac40938801b527d4287c9424e7ddf97d376",
+      "candidate": "ec7149f65c3b52931f46c026134fea1545567f35f775d83bfb1e5fad5dea91db",
+      "before": 3586,
+      "after": 4438
+    },
+    {
+      "id": "House4",
+      "kind": "foundation",
+      "input": "fd32c63babe512c37c56aa27d65a0e0e081754328fc382fe61539e6a171b5321",
+      "candidate": "669da72fd0b9bb84e2d28858f59303de6e50895c67d1114f1f18af1e8e3829f5",
+      "before": 6700,
+      "after": 7552
+    },
+    {
+      "id": "Temple1",
+      "kind": "foundation",
+      "input": "24f8bf8db690b266922bdc0763abe562458e946f029300fc961089e7c741e75b",
+      "candidate": "e56508f7fe22912205c9084336a3fb4e9aa1e46bcfec701fa725debd2c5f91b0",
+      "before": 6676,
+      "after": 7480
+    },
+    {
+      "id": "Temple2",
+      "kind": "foundation",
+      "input": "89f8f63f6cdaa8a8e8a5fe3c538f8afe18b96d89688cee4a170dda683d6f1676",
+      "candidate": "e1db9b6057b296f03d58df93562b556968a28a7617392eef2e67994cef8d0725",
+      "before": 9790,
+      "after": 10762
+    },
+    {
+      "id": "Temple3",
+      "kind": "foundation",
+      "input": "3dded2071728cca9b9f3afdd235346688284a20e14d4ef21bce924e5a80bba51",
+      "candidate": "9e0343a8264e0edf4508b0c97ca3a07f68638cb83bfdf3b77a97d6ac834ec8c9",
+      "before": 12904,
+      "after": 13852
+    },
+    {
+      "id": "Temple4",
+      "kind": "foundation",
+      "input": "802bfa5dd53dbd01d54b49402fdd24ad9d555b2f59fcc96e9c88c8a98abf37be",
+      "candidate": "c2e6c488ebc14d8c8df5897386a630a68050ff6c109f53d9c9f0b83d89ad03a6",
+      "before": 16018,
+      "after": 17014
+    },
+    {
+      "id": "Forge1",
+      "kind": "foundation",
+      "input": "67da33d4165080bb75442151f2f999e7c3d7bfbff4da41c6558b4a0dd6ebb90f",
+      "candidate": "456d08a7c988352979c1ab907722ec6cf20a3056fbcc2e90af23e08fd80e18c9",
+      "before": 3694,
+      "after": 4498
+    },
+    {
+      "id": "Forge2",
+      "kind": "foundation",
+      "input": "04e75eb17dedf8074c36cadf90f621afa03cb580b39636fda1d63c4856c62e4c",
+      "candidate": "28c3299e837369620e86a1b0200a4dfc217b3f31cc564db1a795ac723a53b629",
+      "before": 6808,
+      "after": 7780
+    },
+    {
+      "id": "Forge3",
+      "kind": "foundation",
+      "input": "bec5d9d221579f2d219c40fd824c6e53938ab3a8af95e4d8b7addde670d67acd",
+      "candidate": "76f03d2bd044cefabd00cf6de917375443d784b13ddcff5938b00e29b13e5d04",
+      "before": 3694,
+      "after": 4642
+    },
+    {
+      "id": "Forge4",
+      "kind": "foundation",
+      "input": "22c551a70ab1d5b62f73d0406f169d2ddf7017562608842cf0496014ba9d3fed",
+      "candidate": "bcce837c6aedb213566a9dde05dccdf10343d51468e07ff4ba5b6284e0e7561b",
+      "before": 6808,
+      "after": 7804
+    },
+    {
+      "id": "Farm1",
+      "kind": "foundation",
+      "input": "9e451cbd06ba82cddf831d3df9cfca20abe1a98974ef395dac508d096b247702",
+      "candidate": "95d9a9c15f0fa87215f0c7ddac6c83aae53b98547ef32dee3390bccae2fe7e51",
+      "before": 6118,
+      "after": 7210
+    },
+    {
+      "id": "Farm2",
+      "kind": "foundation",
+      "input": "0ea7b8baec7cbbad66f3deaa21aeed3651ec747cd8f5a8e0c146caa45555d957",
+      "candidate": "64a0f94b3477e33e4988b6811fe02c8bd45ba062dd23cc483c928c633066f736",
+      "before": 9232,
+      "after": 10516
+    },
+    {
+      "id": "Farm3",
+      "kind": "foundation",
+      "input": "703e284f5daa47790be27d86db71deb937a897131458ae923f87364a5ed529ff",
+      "candidate": "c8fbd9c25d76c0e0c5ffc016b8af8f568a09dbdfcf23c3dcf89fab25626bcac4",
+      "before": 6118,
+      "after": 7402
+    },
+    {
+      "id": "Farm4",
+      "kind": "foundation",
+      "input": "52697e6e966e83563167380e3b4ccbc5d5a3367d9d26ad59fbbe31e45d5f4678",
+      "candidate": "cc43d9d462cf4f4d3e54abbf32848a3d64e952067d416d446ced1b0ae1fce6b7",
+      "before": 9232,
+      "after": 10516
+    },
+    {
+      "id": "Barracks1",
+      "kind": "foundation",
+      "input": "5e4ff0ee790f072711c5ba553471d7a770579f5af45d57da58770d8b679a3852",
+      "candidate": "d376e5e448ffffa62191c58501991a23626378efbbaab9d9229cdccd7b2e5907",
+      "before": 3746,
+      "after": 4454
+    },
+    {
+      "id": "Barracks2",
+      "kind": "foundation",
+      "input": "c2e3e446cc63620e54fcbcd775be43bbdf273ce406b1a23abbcf28e59c0e196c",
+      "candidate": "32246615ac5bafe2b936f233c652fbbe5f2ccabf3641641ddc3697e8a4310a4d",
+      "before": 6860,
+      "after": 7760
+    },
+    {
+      "id": "Barracks3",
+      "kind": "foundation",
+      "input": "64ede59186c692275ae62ca3ff9459713268f1d82689c20e14a8b4f066324db8",
+      "candidate": "49ede48d16381b7546a444141aff31cf70271f4dba4347718423e143e0a6703e",
+      "before": 3746,
+      "after": 4598
+    },
+    {
+      "id": "Barracks4",
+      "kind": "foundation",
+      "input": "59db858ac3440892ea072b26466868175aba7585bf804d15091ac6a5cb21b311",
+      "candidate": "b261f1163537857e8cd71652706621ef67913aa05a8184ee3323ae662a251e8d",
+      "before": 6860,
+      "after": 7760
+    }
+  ],
+  "localFrames": 102,
+  "framesManifestSHA256": "a5b58ede277edf8b5684cb054b919860a5ff43eb1ea858bc3fc51812ec6d6558",
+  "motion": {
+    "clips": 14,
+    "samples": 70,
+    "originalParts": 19,
+    "maxWorldMatrixDelta": 0
+  },
+  "limits": [
+    "Local models only",
+    "Atmospheric integration not tested",
+    "No hardware FPS or production inference",
+    "Offline geometry increases triangle counts",
+    "No acceptance or changes to Classic"
+  ]
+}
