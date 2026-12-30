@@ -1,0 +1,30 @@
+import {EffectFactory} from './effect-factory.mjs';
+import {createEffectVisuals} from './effect-visuals.mjs';
+import {loadActors} from './load-actors.mjs';
+const B=globalThis.BABYLON,canvas=document.querySelector('#stage'),metrics=document.querySelector('#metrics'),eventDisplay=document.querySelector('#event');
+const engine=new B.Engine(canvas,true,{stencil:true,preserveDrawingBuffer:true});const scene=new B.Scene(engine);scene.useRightHandedSystem=true;scene.clearColor=new B.Color4(.16,.22,.25,1);
+const V=(x,y,z)=>new B.Vector3(x,y,z),C=(r,g,b)=>new B.Color3(r,g,b);
+const camera=new B.ArcRotateCamera('arena camera',-1.15,1.1,12.9,V(.2,.75,0),scene);camera.lowerRadiusLimit=6;camera.upperRadiusLimit=22;camera.attachControl(canvas,true);
+const sky=new B.HemisphericLight('moon-soft',V(.2,1,.3),scene);sky.intensity=1.2;sky.groundColor=C(.35,.32,.31);
+const sunlight=new B.DirectionalLight('sunset',V(-.5,-1,.25),scene);sunlight.diffuse=C(1,.84,.70);sunlight.intensity=1.55;sunlight.position=V(5,7,-3);
+const ground=B.MeshBuilder.CreateGround('stone clearing',{width:24,height:24},scene),groundMat=new B.StandardMaterial('mossy earth',scene);groundMat.diffuseColor=C(.12,.17,.13);groundMat.specularColor=C(.03,.03,.03);ground.material=groundMat;
+const mat=new B.StandardMaterial('worn stone',scene);mat.diffuseColor=C(.13,.16,.15);mat.specularColor=C(.02,.02,.02);
+const base=B.MeshBuilder.CreateCylinder('practice clearing',{diameter:9,height:.08,tessellation:72},scene);base.position.y=.04;base.material=mat;
+const border=B.MeshBuilder.CreateTorus('stone rim',{diameter:8.9,thickness:.045,tessellation:96},scene);border.position.y=.09;border.material=mat;
+const markMat=new B.StandardMaterial('floor accents',scene);markMat.diffuseColor=C(.19,.22,.17);markMat.specularColor=C(0,0,0);
+for(let i=0;i<12;i++){let m=B.MeshBuilder.CreateBox('stone detail '+i,{width:.30,height:.035,depth:.08},scene),a=i*Math.PI/6;m.position=V(Math.cos(a)*4.12,.095,Math.sin(a)*4.12);m.rotation.y=-a;m.material=markMat}
+let actors;try{actors=await loadActors(B,scene)}catch(e){metrics.textContent='Не удалось загрузить реальные модели: '+e.message;throw e}
+const fac=new EffectFactory({quality:'high',maxEffects:48,maxParticles:256}),visual=createEffectVisuals(B,scene,{maxEffects:48,maxParticles:256,unitScale:.055});
+const actorRoot=(a)=>a?.root??a,hero=actorRoot(actors.hero),minion=actorRoot(actors.minion),tower=actorRoot(actors.tower);
+let pausedVisual=false,team=0,seed=1,quality='high',scheduled=[],clock=0,last=performance.now(),frame=0,record=false,rows=[],lastEvent='',eventUntil=0;
+const names={impact:'Вспышка попадания',trail:'Энергетический след',zone:'Телеграф зоны',wave:'Ударная волна',shield:'Магический щит',dash:'Импульс рывка',slow:'Поле замедления',respawn:'Смерть / возрождение'};
+function location(kind){if(kind==='impact')return {x:1.2,y:.8,z:.1};if(kind==='trail')return{x:1.1,y:.45,z:0};if(kind==='dash')return{x:-.6,y:.24,z:0};if(kind==='zone'||kind==='slow'||kind==='wave')return{x:0,y:.12,z:0};if(kind==='shield'||kind==='respawn')return{x:-2,y:.1,z:0};return{x:3,y:1,z:-.8}}
+function fire(k,opt={}){const p=location(k),args={...p,team,seed:seed++,rotation:(k==='dash'||k==='trail')?Math.PI/2:0,variant:k==='respawn'?'death':'default',distance:0,...opt};const id=fac.emit(k,args);lastEvent=names[k];eventUntil=clock+1.3;return id}
+function setTeamUI(x){team=x;const b=document.querySelector('#team');b.textContent=team?'Противник':'Союзник';b.classList.toggle('enemy',!!team)}
+function event(k){fire(k);if(k==='respawn')scheduled.push({time:clock+.85,kind:'respawn',opt:{variant:'respawn'}})}
+function reset(){fac.reset();scheduled.length=0;lastEvent='';eventUntil=0;visual.update(fac.snapshot(),camera.position)}
+function demo(){reset();['impact','trail','zone','wave','shield','dash','slow','respawn'].forEach((kind,i)=>scheduled.push({time:clock+.2+i*1.35,kind,opt:{team:i%2}}));scheduled.push({time:clock+10.45,kind:'respawn',opt:{variant:'respawn',team:0}})}
+document.querySelectorAll('button[data-fx]').forEach(b=>b.onclick=()=>event(b.dataset.fx));document.querySelector('#team').onclick=e=>{setTeamUI(1-team)};document.querySelector('#quality').onchange=e=>{quality=e.target.value;if(typeof fac.setQuality==='function')fac.setQuality(quality)};document.querySelector('#towerPulse').onclick=()=>{fire('wave',{x:3,y:.1,z:-.8,team:1});scheduled.push({time:clock+.28,kind:'impact',opt:{x:1.2,y:.65,z:.1,team:1}})};document.querySelector('#demo').onclick=demo;document.querySelector('#reset').onclick=reset;document.addEventListener('keydown',e=>{let k={q:'impact',w:'trail',e:'zone',r:'wave'}[e.key.toLowerCase()];if(k&&!e.repeat)event(k)});
+engine.runRenderLoop(()=>{let now=performance.now(),dt=Math.min(.1,(now-last)/1000);last=now;if(!pausedVisual)clock+=dt;for(let i=scheduled.length-1;i>=0&&!pausedVisual;i--)if(scheduled[i].time<=clock){let x=scheduled.splice(i,1)[0];fire(x.kind,x.opt)}let t0=performance.now();if(!pausedVisual)fac.step(dt);const snap=fac.snapshot();let t1=performance.now();visual.update(snap,camera.position);let t2=performance.now();scene.render();let t3=performance.now();if(record)rows.push([t1-t0,t2-t1,t3-t2,dt*1000]);if(frame++%8===0){metrics.textContent='Оригинальные модели: '+(actors.report?.loadedCount??3)+'/3\nЭффектов: '+snap.effects.length+' / 48\nЧастицы: '+snap.effects.reduce((n,p)=>n+(p.particleBudget||0),0)+' / 256\n'+Math.round(engine.getFps())+' FPS • WebGL '+quality;eventDisplay.textContent=clock<eventUntil?lastEvent:''}});
+window.addEventListener('resize',()=>engine.resize());
+window.EffectsLab={ready:true,demoInfo:()=>visual.info(),report:actors.report,fire,event,demo,reset,pauseVisual(v){pausedVisual=!!v},captureAt(kind,elapsed,side=0,variant='default'){pausedVisual=true;reset();setTeamUI(side);const id=fire(kind,{variant});fac.step(elapsed);const snap=fac.snapshot();visual.update(snap,camera.position);scene.render();return {id,snapshot:snap}}, snapshot:()=>fac.snapshot(),setTeam:setTeamUI,setQuality:q=>{quality=q;fac.setQuality?.(q)},start(){record=true;rows=[]},stop(){record=false;return {rows,stats:fac.snapshot().stats,renderer:engine.getGlInfo()}}};

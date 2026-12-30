@@ -572,8 +572,12 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       indicesByKind.set(name,{vertices,indices,levels});
     }
   }
+  let denseGrassModule=null;
   let localContactModule=null,localContactLoadError=null,lairArtModules=null,lairArtLoadError=null;
   async function prepare(w){
+    if(w.index===0&&new URLSearchParams(location.search).get('denseGrassCells')==='1'&&!denseGrassModule){
+      try{denseGrassModule=await import('./visibility-cells.mjs');}catch(e){denseGrassModule=null;}
+    }
     // Recovered opt-in exact source; never in ordinary play.
     if(w.index===0&&mobile&&window.classicHUD?.quality==='Ultra'&&new URLSearchParams(location.search).get('localContact')==='1'&&!localContactModule){
       try{localContactModule=await import('./local-contact-production/local-contact.mjs');localContactLoadError=null;}catch(e){localContactLoadError=String(e.message||e);}
@@ -1440,6 +1444,10 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         }
       }
       if(useArch222&&items.length===1&&natureStatus.arch222?.[key]&&natureStatus.arch222[key].ok){batch.arch222={expected:data,matrix:items[0].matrix.slice(),sourceMaterial:chosenMat};}
+      // Opt-in only; grass layout is finalized and never subsequently moved.
+      if(worldIndex===0&&batch.key==='grass'&&groupKey==='grass'&&params.get('denseGrassCells')==='1'&&denseGrassModule&&items.length>=512){
+        try{const idx=denseGrassModule.makeVisibilityCells(items,{cellSize:360,minItems:512});if(idx&&idx.cells>0&&items.length/idx.cells>=8){batch.denseGrassIndex=idx;natureStatus.denseGrassCells={enabled:true,items:items.length,cells:idx.cells,updates:0,coarseChecks:0,exactChecks:0};}}catch(e){/* original path remains authoritative */}
+      }
       batches.push(batch);worldInstances+=items.length;
     }
     return outletPlan;
@@ -1701,7 +1709,12 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       if(!visible&&(!wind||!b.wind))continue;
       if(visible){
         b.shown.length=0;let ghosts=0;const ghostGeometryReady=!b.ghostLink||syncSeparatedThinGeometry(b.ghostLink,b.mesh,b.ghost);const near=b.far&&farPose?new Set():null;
-        for(const a of b.items){
+        let grassCandidates=null;
+        if(b.denseGrassIndex&&b.items.length===b.denseGrassIndex.count&&width<valley.S){
+          grassCandidates=b.denseGrassIndex.candidates({cx,cy,width,height,ca:v.ca,sa:v.sa,s,c});
+          if(grassCandidates){const q=natureStatus.denseGrassCells;q.updates++;q.coarseChecks+=grassCandidates.tested;q.exactChecks+=grassCandidates.items.length;}
+        }
+        for(const a of grassCandidates?.items??b.items){
           const x=a.x-cx,y=a.y-cy,margin=Math.max(a.r*1.6,62)+58;
           if(Math.abs(x*v.ca+y*v.sa)>width*.5+margin)continue;
           if(Math.abs((x*v.sa-y*v.ca)*s)>height*.57+margin+a.height*c)continue;

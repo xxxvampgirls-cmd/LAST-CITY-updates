@@ -1,0 +1,61 @@
+{
+  "status": "SOURCE_OFFLINE_WITNESS_PASS",
+  "sourceSHA256": "83b5157a17f48b34f91c9ca2ea53315d3bc4efb7f798ac07ce58a828649032ea",
+  "loaderSHA256": "4b70809de2d3f71a47ecbccbe0892f57c9e5497d6046fa653050c36a9d7bd994",
+  "actualClipSamples": 55,
+  "actualTriangles": 3237,
+  "namedFeet": [
+    {
+      "id": "Foot.L",
+      "soleCorners": 76,
+      "restMin": 1.169758560848333e-11
+    },
+    {
+      "id": "Foot.R",
+      "soleCorners": 79,
+      "restMin": 5.3964845925236204e-9
+    }
+  ],
+  "clips": {
+    "idle": {
+      "worstRawPenetration": 0,
+      "worstNamedSoleGap": 0,
+      "nonFootLowestFrames": 0,
+      "soleGapFrames": 0,
+      "rawPenetrationFrames": 0,
+      "explicitStanceDrift": null,
+      "note": "Raw local pose measurements; not a foot skating verdict unless explicit stance/root trajectory supplied. No gameplay or pose changed."
+    },
+    "walk": {
+      "worstRawPenetration": 0.03000723011791706,
+      "worstNamedSoleGap": 0.011498196749016643,
+      "nonFootLowestFrames": 5,
+      "soleGapFrames": 0,
+      "rawPenetrationFrames": 0,
+      "explicitStanceDrift": null,
+      "note": "Raw local pose measurements; not a foot skating verdict unless explicit stance/root trajectory supplied. No gameplay or pose changed."
+    },
+    "run": {
+      "worstRawPenetration": 0.04351489245891571,
+      "worstNamedSoleGap": 0.044664991553872824,
+      "nonFootLowestFrames": 8,
+      "soleGapFrames": 0,
+      "rawPenetrationFrames": 2,
+      "explicitStanceDrift": null,
+      "note": "Raw local pose measurements; not a foot skating verdict unless explicit stance/root trajectory supplied. No gameplay or pose changed."
+    },
+    "attack": {
+      "worstRawPenetration": 0.00924952793866396,
+      "worstNamedSoleGap": 0,
+      "nonFootLowestFrames": 0,
+      "soleGapFrames": 0,
+      "rawPenetrationFrames": 0,
+      "explicitStanceDrift": null,
+      "note": "Raw local pose measurements; not a foot skating verdict unless explicit stance/root trajectory supplied. No gameplay or pose changed."
+    }
+  },
+  "contractTests": 6,
+  "sourceGeometryUnchanged": true,
+  "noActualStanceInput": true,
+  "gameplayRootUnchanged": true
+}
