@@ -631,3 +631,30 @@ Actual report local native/perimeter-ruins-r6-canvas-046102/report.json. No new 
 - LAB046102-LAIR-CONTACT-edge-mirror-owner-night-r6.png
 - LAB046102-LAIR-CONTACT-edge-mirror-owner-night-lair.png
 Actual report native/perimeter-lair-contact-046102/report.json; code evidence saved privately. Source experimental, stable 181.1 and .10.2 owner test unchanged. Independent visual approval, device and release gates outstanding.
+
+## ART-PLAYTEST-1811-1229-LAIR-ART — 2026-12-30 04:13 IL
+**Independent review requested, local art candidate only.** Review from 03:14 accepted prior local defect correction, not final art. New single combined ARCHITECT+WORLD package changes existing lair silhouette (shorter crown, layered irregular warmer stone, original opening retained/enlarged) and actual atlas/terrain seam, no new props. Existing R6+LAIR accepted-local geometry was the baseline for this run, no repeated original test. Actual 6 fixed pairs (12 renderer PNGs, 1310×604, camera/target exactly same, legal poses no adjustment, day/night owner/front/oblique/overhead) plus six actual checkpoint PNGs of two approaches. 
+- Root cause of shoulder streaks and seam: 378/site degenerate UVs due constant U; actual geometric boundary gap 31.5268 world Y. New same atlas projection and shared seam, actual guard gap 7.1e−15 and degenerate UV 0, 2903/16301 native contacts within sampled changed domain, 0 blockers, no new geometry count for terrain. Architecture 218→326 triangles (+108, both sites combined), exact mirrored geometry, crown67→27, opening projected area6971.8→7382, original opening contained; actual native source guards pass. 3/3 arch (1457 old-clear CPU rays still clear), 3/3 world, 5/5 QA fixtures. Actual nav unchanged, all10 rigs, no page errors.
+- Actual visual comparison: no T-shaped long rectangular overhang; shoulder streaks disappear, natural-color and ground contact improved. Front and oblique shape readable; arch still obviously faceted and artificial from above, flat material/no natural irregular rock integration; some shelf beyond current targeted patch visible in overhead. Do not accept actual high-quality cave merely from correct geometry.
+- All 12 draw-attribution captures reconcile exact counter totals. Lair itself +324 submitted indices camera and +324 shadow each fixed view, zero extra draws on lair/terrain. Scene draws 5/6 views unchanged; east-owner 167→168 due existing limestone mesh camera pass (+312 indices draw), other actor/LOD indices vary; reason additional existing limestone became active not proved. East-front 60→60 and total indices −64890, east-owner indices −18432 (other scene changes, not attributed to arch); remaining four +648. Texture wrappers/internal refs east127/115→130/118 during existing lazy warmup; all west views130/118 stable. Strict total scene draw/texture gate HOLD; no hardware FPS/VRAM claim.
+- Candidate-only native fixed-clock approach: both mirror paths 20 consecutive rendered frames, 19 native collision-aware 8-unit steps, 152 units advance, all legal, hero visible in three checkpoints each, no reset/teleport, same resolution. Offline strict approach gate fails original 18s wall bound (23.76/24.87s software-rendered probe), although movement/continuity checks pass; no LOD transitions observed, no temporal LOD acceptance, no wall-clock gameplay FPS or matched baseline approach. No duplicate boot just to satisfy timeout. 
+Exact real Library originals:
+- LAB046102-LAIR-ART-east-owner-day-lair.png
+- LAB046102-LAIR-ART-east-owner-day-art.png
+- LAB046102-LAIR-ART-east-front-day-lair.png
+- LAB046102-LAIR-ART-east-front-day-art.png
+- LAB046102-LAIR-ART-east-overhead-day-lair.png
+- LAB046102-LAIR-ART-east-overhead-day-art.png
+- LAB046102-LAIR-ART-west-owner-night-lair.png
+- LAB046102-LAIR-ART-west-owner-night-art.png
+- LAB046102-LAIR-ART-west-oblique-night-lair.png
+- LAB046102-LAIR-ART-west-oblique-night-art.png
+- LAB046102-LAIR-ART-west-overhead-night-lair.png
+- LAB046102-LAIR-ART-west-overhead-night-art.png
+- LAB046102-LAIR-ART-east-approach-start.png
+- LAB046102-LAIR-ART-east-approach-middle.png
+- LAB046102-LAIR-ART-east-approach-end.png
+- LAB046102-LAIR-ART-west-approach-start.png
+- LAB046102-LAIR-ART-west-approach-middle.png
+- LAB046102-LAIR-ART-west-approach-end.png
+Actual native report native/lair-art-046102/report.json, attribution-summary.json and approach-gate.json. Private code evidence saved. Art-review ask: assess actual entrance, upper silhouette, terrain transition and visual character, not FPS. Preserve stable181.1 and owner .10.2; no publication or acceptance inferred. 
