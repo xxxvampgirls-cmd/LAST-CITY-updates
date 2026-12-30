@@ -892,3 +892,19 @@ Exact immutable test build 046.11.4, commit 7e32c9ba1884bdda8642a89d4f2717acda7b
 - LAB046114-PLAYERSPY-house-431-3066-day.png — libfile_cf4d85b693d08191b6cef001edda08fe
 - LAB046114-PLAYERSPY-house-431-3066-overhead.png — libfile_1e9401ccdccc81919eb2a0a022be29b3
 Independent reviewer actual receipt and approval not yet confirmed. Preserve stable 181.1.
+
+## ART-PR229-COMBAT-AND-WEST-2304 — private actual 046.11.4 game
+Native WebGL real 10/10, natural style8 projectile event at 19.033s, natural respawn at 40.783s, exact same frozen game state for each A/B/A; no page errors, all seven route pins exact. Projectile draw medians185/185/185 and 5 instances retained, respawn126/127/126 and exact three new instances. No measured shader compiles. Projectile first render scale differs; timing wildly nonstationary; no FPS improvement claim. Both actual western night legal sites 0→8 dust, 0→1 haze, day0/0; image delta subtle. House material switch real, no new geometry/draw/light, +1 material clone; resolutions1060x490 vs998x460, no strict pixel comparison. Native attached Sakura sockets ready but strike not seen. Do not accept beauty based on technical tests. Review comparison original snapshots, particularly readable weapon effect, respawn effect, night cover subtlety, and still artificial House foreground. 239.437s software readiness HOLD, full match/mobile/source approval pending. Original PNGs and comparison sheet in Library:
+- LAB046114-PR229-native-comparison.jpg — libfile_8e67e39efaf48191b146d1a68a465332
+- LAB046114-PR229-A-legacy.png — libfile_63476be68d148191bc9f71e084a15b74
+- LAB046114-PR229-B-pilot.png — libfile_f6973de1f5888191bd5ba059dd20c86b
+- LAB046114-PR229-respawn-A.png — libfile_4c2bd297fafc81918d1f73882a9fc44c
+- LAB046114-PR229-respawn-B.png — libfile_61e338e7469c8191952750be5e01e34e
+- LAB046114-PR229-west-0-night-A.png — libfile_dc00b423638c819187bcf682121ccbc4
+- LAB046114-PR229-west-0-night-B.png — libfile_a77e10fe23ac8191b85af51412ad4079
+- LAB046114-PR229-west-1-night-A.png — libfile_fa64ea98d6088191bd3a0f1115e9c667
+- LAB046114-PR229-west-1-night-B.png — libfile_5e8f96e649688191a711d23aa28007db
+- LAB046114-PR229-west-day-B.png — libfile_5decfc9dda4481918f734546dacb964d
+- LAB046114-PR229-house-A.png — libfile_e7e1f63d64848191b2c3a91350eafc4d
+- LAB046114-PR229-house-B.png — libfile_bd81daceff388191a07bfb4df3bf606b
+Independent GPT receipt/approval still unconfirmed. Existing stable181.1 unchanged.
