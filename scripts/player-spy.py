@@ -47,6 +47,14 @@ def check_receipt(dest):
             path = (dest / name).resolve(strict=True)
             if path.parent != dest.resolve() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
                 raise SystemExit('HOLD: image proof mismatch')
+    # Preserve the original verdict. Only a validated packet goes to the private inbox.
+    if evidence.get('shots') and evidence.get('sources'):
+        packet = state/'player-spy'/'review'/hashlib.sha256(receipt.read_bytes()).hexdigest()
+        if not (packet/'review.json').exists():
+            try:
+                runpy.run_path(str(here/'spy-review.py'))['inspect'](receipt,state,dest)
+            except Exception as exc:
+                raise SystemExit('HOLD: private review transfer failed '+str(exc))
     print(receipt,evidence['status'])
     raise SystemExit(0 if evidence['status']=='OBSERVED' else 2)
 
