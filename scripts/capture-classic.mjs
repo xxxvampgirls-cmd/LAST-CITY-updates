@@ -7,7 +7,15 @@ export async function captureClassic(page,dir,label,checkpoint,commit){
   if(!/^[a-zA-Z0-9_-]+$/.test(label)||!(/^[a-f0-9]{40}$/.test(commit))||!checkpoint)
     throw Error('label, checkpoint and commit required');
   const {image,...meta}=await page.evaluate(async()=>{
-    const B=window.BABYLON,scene=B?.EngineStore?.LastCreatedScene;
+    const B=window.BABYLON, stats=window.LAST_CITY_TEST?.performance()?.stats;
+    const target=document.getElementById('artScene');
+    const scenes=(B?.Engine?.Instances||B?.EngineStore?.Instances||[]).flatMap(e=>e.scenes).filter(s=>{
+      const c=s.activeCamera,p=stats?.cameraPosition;
+      return target&&!target.hidden&&!s.isDisposed&&s.getEngine().getRenderingCanvas()===target&&
+        c&&p&&c.mode===stats.cameraMode&&['x','y','z'].every(k=>Math.abs(c.position[k]-p[k])<.01);
+    });
+    if(scenes.length!==1)throw Error('missing or ambiguous match scene');
+    const scene=scenes[0];
     if(!scene||scene.isDisposed||!scene.activeCamera||!scene.isReady())throw Error('scene not ready');
     const engine=scene.getEngine(),canvas=engine.getRenderingCanvas();
     return new Promise((resolve,reject)=>{
@@ -15,12 +23,15 @@ export async function captureClassic(page,dir,label,checkpoint,commit){
       const observer=scene.onAfterRenderObservable.addOnce(()=>{
         clearTimeout(timer);
         try{
-          const cam=scene.activeCamera;
+          const cam=scene.activeCamera, actual=window.LAST_CITY_TEST.performance().stats;
+          if(!scene.isReady()||canvas.hidden||!actual.dayNight?.phase||cam.mode!==stats.cameraMode)
+            throw Error('unstable frame');
           const lights=scene.lights.map(l=>[l.name,l.isEnabled(),l.intensity,l.diffuse?.asArray(),
             l.specular?.asArray(),l.direction?.asArray(),l.position?.asArray(),l.range,l.radius]);
           if(!lights.length||!canvas.width||!canvas.height)throw Error('missing lighting or canvas');
           resolve({image:canvas.toDataURL('image/png').split(',')[1],native:true,
-            camera:{mode:cam.mode,view:Array.from(cam.getViewMatrix().m),projection:Array.from(cam.getProjectionMatrix().m)},
+            phase:actual.dayNight.phase,dayNight:actual.dayNight,dpr:devicePixelRatio,quality:actual.quality,
+            time:window.LAST_CITY_TEST.state().time,camera:{position:cam.position.asArray(),mode:cam.mode,view:Array.from(cam.getViewMatrix().m),projection:Array.from(cam.getProjectionMatrix().m)},
             light:{lights,environment:scene.environmentIntensity,fog:[scene.fogMode,scene.fogDensity,scene.fogColor.asArray()],
               exposure:scene.imageProcessingConfiguration.exposure},
             backend:engine.isWebGPU?'WebGPU':'WebGL',resolution:[canvas.width,canvas.height],
