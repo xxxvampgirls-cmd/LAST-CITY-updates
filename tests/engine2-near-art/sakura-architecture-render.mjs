@@ -37,11 +37,15 @@ function load(file){
   }));
   const model={meshes,low,high};cache.set(file,model);return model;
 }
-const W=1800,H=1120,S=2048;
-for(const item of JSON.parse(read(join(out,'manifest.json')))){
+const crossing=process.argv[6]==='--crossings';
+const W=crossing?1920:1800,H=1120,S=2048;
+const models=crossing?JSON.parse(read(join(out,'result.json'))).rows.flatMap((r,i)=>
+  r.levels.map(level=>({...level,x:level.bridge.x,z:level.bridge.y,kind:'bridge-'+i+'-L'+level.lod}))):
+  JSON.parse(read(join(out,'manifest.json')));
+for(const item of models){
   const {x,z,bay,bays,rows,kind}=item,temple=kind==='temple';
-  const width=temple?525:390,D=rows*bay/2,entry=bays%2?0:-bay/2;
-  const center=[0,temple?111:65,0],view=unit([kind==='ruin'?-.46:.48,.34,1]),sun=unit([-.61,1,.65]);
+  const width=crossing?590:temple?525:390,D=rows*bay/2,entry=bays%2?0:-bay/2;
+  const center=crossing?[0,44,0]:[0,temple?111:65,0],view=crossing?unit([.42,.72,1]):unit([kind==='ruin'?-.46:.48,.34,1]),sun=unit([-.61,1,.65]);
   const ground=(a,b)=>valley.height(a+x,b+z);
   let seed=4242;
   const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
@@ -53,6 +57,19 @@ for(const item of JSON.parse(read(join(out,'manifest.json')))){
       [px+k*(a*cs-b*sn),y+t*k,pz+k*(b*cs+a*sn)]:[a-x,t,b-z])});
   }
   place(join(out,item.file));
+  if(crossing){
+  place(hero,0,0,48,Math.PI+.6);
+
+  const terrain={points:[],rgb:[],ix:[]};
+  for(let j=0;j<=80;j++)for(let i=0;i<=80;i++){
+    const a=(i-40)*10,b=(j-40)*10,h=valley.land(x+a,z+b);
+    terrain.points.push([a,Math.max(-.6,h),b]);
+    terrain.rgb.push((h<-.6?[72,152,167]:[147,163,99]).map(c=>c*(.96+.05*rand())));
+    const n=i+j*81;if(i&&j)terrain.ix.push(n-82,n-1,n-81,n,n-81,n-1);
+  }
+  groups.push(terrain);
+
+  }else{
   place(hero,entry+45,D+52,48,Math.PI+.44);
   const prop=(name,...args)=>place(join(world,name+'.glb'),...args);
   for(let i=0;i<21;i++){
@@ -78,6 +95,7 @@ for(const item of JSON.parse(read(join(out,'manifest.json')))){
     if(i&&j)terrain.ix.push(n-142,n-1,n-141,n,n-141,n-1);
   }
   groups.push(terrain);
+  }
   const shadow=new Float32Array(S*S).fill(-1e6),depth=new Float32Array(W*H).fill(-1e6);
   const pixels=Buffer.alloc((3*W+1)*H);
   for(let j=0;j<H;j++)for(let i=0;i<W;i++)pixels.set([157+68*j/H,192+42*j/H,209+12*j/H],j*(3*W+1)+1+i*3);

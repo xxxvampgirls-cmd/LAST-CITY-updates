@@ -50,7 +50,10 @@ if(role==='ENGINE'){
     const {precinct,approach}=await lab('sakura-recipes.mjs');
     const {WEST_GARDEN_DOORS}=await lab('western-precinct-garden.mjs');
     const sites=approach(WEST_GARDEN_DOORS.map(d=>d.landing),48);
-    for(const seed of task.seeds){
+    const {crossingKit}=await lab('sakura-crossing-kit.mjs');
+    const {materials}=await lab('sakura-architecture.mjs');
+    const atlas=materials(721,.42);
+    for(const [i,seed] of task.seeds.entries()){
       const m=precinct({seed,sites,height:valley.height,budget:task.budget,
         allow:(x,y,r)=>Math.abs(valley.bank(x,y))>95+r&&WEST_GARDEN_DOORS.every(d=>
           Math.hypot(d.anchor.x-x,d.anchor.y-y)>d.radius+r)});
@@ -58,7 +61,21 @@ if(role==='ENGINE'){
       assert(triangles>0&&triangles<=task.budget&&m.accepted.length>0);
       const file='garden-'+seed+'.glb';
       save(file,reviewGLB(m));
-      rows.push({file,seed,triangles,accepted:m.accepted.length,rejected:m.rejected});
+      const bridge=valley.bridges[i],levels=[];
+      const allow=(x,z,r,kind)=>x>r&&z>r&&x<valley.S-r&&z<valley.S-r&&
+        (kind==='bridge'||!valley.bridges.some(b=>Math.abs((x-b.x)*b.c+(z-b.y)*b.s)<86+r&&
+         Math.abs((x-b.x)*b.s-(z-b.y)*b.c)<32+r));
+      for(const lod of [0,1]){
+        const model=crossingKit(valley,bridge,seed,{allow,lod,budget:task.budget});
+        const meta=model.accepted[0],name='crossing-'+seed+'-L'+lod+'.glb';
+        assert(meta.roots.length>=3);
+        if(lod)assert.deepEqual(meta.roots,levels[0].roots);
+        const bytes=reviewGLB({...model,name,texture:atlas});
+        save(name,bytes);
+        levels.push({...meta,file:name,bytes:bytes.length});
+      }
+      assert(levels[1].triangles<levels[0].triangles);
+      rows.push({file,seed,triangles,accepted:m.accepted.length,rejected:m.rejected,levels});
     }
   }else if(role==='ARCHITECT'){
     const {build}=await lab('sakura-architecture-build.mjs');

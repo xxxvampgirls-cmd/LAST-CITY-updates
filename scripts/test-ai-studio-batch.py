@@ -62,7 +62,7 @@ def exercise(tmp, rounds):
                 baseline = artifacts(data)
             assert baseline == artifacts(data)
             times[slots].append(seconds)
-            print(i, slots, seconds, {k:v['seconds'] for k,v in data['jobs'].items()}, flush=True)
+            print(i, slots, seconds, data['integration_seconds'],data['package']['sha256'][:12], flush=True)
     print("medians", *(statistics.median(v) for v in times.values()))
     seconds, d = run(state, 4)
     assert cached(d) == roles
@@ -109,18 +109,55 @@ def exercise(tmp, rounds):
     run(state,4,'--queue',QUEUE,'--timeout',0,'--state',tmp/'timeout',code=1)
     assert runner.load(tmp/'timeout'/ID/'manifest.json')['status']=='HOLD'
     print("timeout HOLD passed")
+    queue=runner.load(QUEUE)
+    world,arch,engine,qa=queue["tasks"]
+    world.update(priority=10,locks=["renderer"])
+    arch.update(priority=90,locks=["renderer"])
+    qa.update(needs=["WORLD","ARCHITECT"])
+    runner.atomic(local,queue)
+    _,chain=run(tmp/'chain',4,'--queue',local)
+    assert chain["order"][0]=='ARCHITECT'
+    jobs=chain["jobs"]
+    assert jobs["ARCHITECT"]["finished_ns"]<=jobs["WORLD"]["started_ns"]
+    assert jobs["WORLD"]["finished_ns"]<=jobs["QA"]["started_ns"]
+    queue["tasks"][0]["needs"]=["QA"]
+    runner.atomic(local,queue)
+    run(tmp/'chain',4,'--queue',local,code=2)
+    del world['needs']
+    engine["retries"]=1
+    runner.atomic(local,queue)
+    run(tmp/'failed',4,'--queue',local,'--timeout',0,code=1)
+    failed=runner.load(tmp/'failed'/ID/'manifest.json')['jobs']
+    assert failed['ENGINE']['tries']==2 and failed['QA']['status']=='blocked' and 'pid' not in failed['QA']
+    print('priority, exclusion, prerequisites, cycle and retries passed')
     # Synthetic evidence exercises the inbox adapter in temporary directories only.
-    from base64 import b64decode
-    pic=b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=')
-    (tmp/'test.png').write_bytes(pic)
-    ev={'ticket':d['ticket'],'commit':BATCH['source'],'version':'TEST','prior':'TEST',
+    import struct,zlib
+    def chunk(tag,content):
+        return struct.pack('>I',len(content))+tag+content+struct.pack('>I',zlib.crc32(tag+content))
+    pic=(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',2,1,8,2,0,0,0))
+         +chunk(b'IDAT',zlib.compress(bytes(range(7))))+chunk(b'IEND',b''))
+    frames=[]
+    for name in ['test.png','after.png']:
+        (tmp/name).write_bytes(pic)
+        frames.append(dict(name=name,native=True,backend='TEST',checkpoint='test',resolution=[2,1],
+                           camera=dict(view=list(range(16)),projection=list(range(16))),
+                           light=dict(lights=['test']),sha256=hashlib.sha256(pic).hexdigest(),
+                           commit=BATCH['source'],draws=2,indices=6))
+    ev={'ticket':d['ticket'],'commit':BATCH['source'],'version':'TEST','prior':'TEST','scope':'performance',
         'performance':'not measured','limits':'adapter fixture','selected':{'WORLD':'garden-721.glb'},
-        'frames':[{'camera':'test','name':'test.png','sha256':hashlib.sha256(pic).hexdigest()}]}
+        'frames':frames}
     inbox=tmp/'ART_REVIEW_INBOX.md'
     inbox.write_bytes(b'')
     path=tmp/'evidence.json'
     runner.atomic(path,ev)
     assert run(state,4,'--evidence',path)[1]['art']=='DRAFT_FOR_DOT'
+    for k, bad in [('light',{}),('camera',{}),('draws',3)]:
+        original=frames[1][k]
+        frames[1][k]=bad
+        runner.atomic(path,ev)
+        run(state,4,'--evidence',path,code=2)
+        frames[1][k]=original
+    runner.atomic(path,ev)
     inbox.write_text(d['ticket'])
     assert run(state,4,'--evidence',path)[1]['art']=='ALREADY_QUEUED'
     (tmp/'test.png').write_bytes(b'bad')
