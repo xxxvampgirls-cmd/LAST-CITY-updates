@@ -618,3 +618,16 @@ Dot visual observation: clear original dark shelf replaced by green textured slo
 - LAB046102-R6-CANVAS-ruin-east-day-before.png / LAB046102-R6-CANVAS-ruin-east-day-after.png
 - LAB046102-R6-CANVAS-ruin-mirror-day-before.png / LAB046102-R6-CANVAS-ruin-mirror-day-after.png
 Actual report local native/perimeter-ruins-r6-canvas-046102/report.json. No new scene objects, no stable game edits. Owner test remains LAB046.10.2 CI6/6, physical and independent art review pending.
+
+## ART-PLAYTEST-1811-1229-LAIR-CONTACT — 2026-12-30 03:11 IL
+**Independent artistic review requested.** Continuation of R6, not a new scene/lab. Actual six engine rendering-canvas PNGs (1372×634), exact same legal third-person owner-aligned view and mirrored night at three stages: published .10.2 geometry original / R6 perimeter+ruins / R6+targeted lair contact. The remaining black rectangular panel was the cave's oversized rear quad (actual source), while the black triangular notch was visible slate below the unclosed shoulder edge. Archived static source ray projection matched four dark panel pixels and four shelf pixels; validated with actual native visuals below. No additional objects/lights/materials/textures, preserved navigation, 10 rigs, no page errors. 
+- Existing arch retains 192 body triangles, fitted recessed inner cap removes two large rear rectangles, 196→218 triangles total (both lairs). Targeted two existing shoulder wings connect to R6 terrain at owner-facing ends (+36 tris); the unnecessary opposite-end wing rejected due to 15 actual tree contacts. Source/terrain/contact guards passed actual runtime; no archived contacts within targeted wing footprints. 4/4 new code tests. Actual camera delta ≤7.2e−15, fixed render resolution. 
+- R6 original→R6 now 167→167 draws east, 256→256 mirror, **+4,560 submitted active indices** each, exact scoped counter reconciliation (camera sector+3,264, shelf+24, ruin+636 camera and +636 shadow); prior +5 draw result not reproduced in this run, prior cause unknown. R6→lair draws unchanged both, +186 submitted indices (shoulder +54 camera, arch +66 camera/+66 shadow); actual texture wrappers/internal references stable 130/118 after initial lazy-load 127/115. Six actual one-shot WebGL render instrumentation reports reconcile exact draw and index totals, 6 unscoped draw calls per frame stable. No physical FPS or VRAM claim, no CI for this private overlay, no final release approval. 
+- Visible dark panel and notch removed on east; mirror night improved terrain connection and rear opening. Remaining gray faceted arch and sharp material/land transition still need holistic artistic assessment, not final world art. Do not accept architecture merely because obvious defects gone. Review all six exact real originals:
+- LAB046102-LAIR-CONTACT-edge-east-owner-day-original.png
+- LAB046102-LAIR-CONTACT-edge-east-owner-day-r6.png
+- LAB046102-LAIR-CONTACT-edge-east-owner-day-lair.png
+- LAB046102-LAIR-CONTACT-edge-mirror-owner-night-original.png
+- LAB046102-LAIR-CONTACT-edge-mirror-owner-night-r6.png
+- LAB046102-LAIR-CONTACT-edge-mirror-owner-night-lair.png
+Actual report native/perimeter-lair-contact-046102/report.json; code evidence saved privately. Source experimental, stable 181.1 and .10.2 owner test unchanged. Independent visual approval, device and release gates outstanding.
