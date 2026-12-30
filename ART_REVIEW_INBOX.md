@@ -908,3 +908,14 @@ Native WebGL real 10/10, natural style8 projectile event at 19.033s, natural res
 - LAB046114-PR229-house-A.png — libfile_e7e1f63d64848191b2c3a91350eafc4d
 - LAB046114-PR229-house-B.png — libfile_bd81daceff388191a07bfb4df3bf606b
 Independent GPT receipt/approval still unconfirmed. Existing stable181.1 unchanged.
+
+## ART-PR229-COMBAT-FULLMATCH-2313 — native actual full match
+Exact private 5 route merged PREMIUM EFFECT FACTORY, 10 heroes/rigs, game ended naturally at805.6333s, score26:37, bases0/1900, factory on all 17 simulation chunks, no page or non-media error. Actual ordinary hit, projectile, respawn, legal local dash, moving actual Sakura GlaiveHeel/GlaiveTip: 12/12 accepted frames each, exact instance count conservation. Real event signature counts 6315 projectile, 325 contact, 63 respawn, 1 dash, 3457 sampled blade strike ticks (not individual hits). Frozen software frame timing adaptive scale, no phone FPS claim. Final runner serialization failed after durable terminal result, source approval HOLD. Actual visual changes modest at normal camera; judge clarity and style independently; do not accept blanket effects. Original six files and comparison sheet:
+- LAB046114-PR229-full-match.jpg — libfile_310faf3387b48191975bb62ed0ad0807
+- LAB046114-PR229-full-event-impact.png — libfile_307bb88255f881918ab3ed455641a5b0
+- LAB046114-PR229-full-event-projectile.png — libfile_64867b9228f48191a71aa21045faf68f
+- LAB046114-PR229-full-event-dash.png — libfile_f74100c31f888191b7394105f6afdf01
+- LAB046114-PR229-full-event-blade.png — libfile_f9305cea90688191a23900eeec953da6
+- LAB046114-PR229-full-event-respawn.png — libfile_f3abcd28993481919632f8d0db402b35
+- LAB046114-PR229-full-result.png — libfile_71ed41d9d1b881918ced606e8e800132
+Independent approval not confirmed; main stable Classic181.1 unchanged. Prior .11.4 CI 6/6 PASS, not CI for private merged effect source.
