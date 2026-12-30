@@ -1,4 +1,4 @@
-name: Classic PR229 targeted (CI only)
+name: Classic PR229 terrain readback (CI only)
 on:
   pull_request:
     paths:
@@ -20,15 +20,24 @@ jobs:
         with:
           node-version: '22'
       - run: git fetch --no-tags --depth=1 origin 7e32c9ba1884bdda8642a89d4f2717acda7b449b
-      - name: Exact source closure (prior pure tests preserved)
-        run: node tests/pr229-ci/run.cjs --preflight-only --shield-only
+      - name: Scoped CPU context source contract
+        run: node --test tests/pr229-ci/terrain-readback/loader-readback.test.mjs
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Targeted native shield only
-        run: node tests/pr229-ci/run.cjs --shield-only
+      - name: Authored terrain preparation A, unchanged default
+        run: TERRAIN_READBACK_LANE=A PR229_QA_OUT=readback-A node tests/pr229-ci/run-readback.cjs
+      - name: Authored terrain preparation B, CPU readback hint
+        run: TERRAIN_READBACK_LANE=B PR229_QA_OUT=readback-B node tests/pr229-ci/run-readback.cjs
+      - name: Exact input and final full RGBA parity
+        run: |
+          set -o pipefail
+          node tests/pr229-ci/compare-readback.cjs readback-A/receipt.json readback-B/receipt.json | tee readback-parity.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pr229-targeted-native-evidence
-          path: pr229-ci-evidence/
+          name: pr229-terrain-readback-evidence
+          path: |
+            readback-A/
+            readback-B/
+            readback-parity.json
           if-no-files-found: warn
