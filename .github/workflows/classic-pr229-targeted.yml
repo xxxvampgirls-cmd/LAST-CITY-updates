@@ -1,8 +1,8 @@
-name: Classic PR229 terrain readback (CI only)
+name: Classic Native Restart and Reload (CI only)
 on:
   pull_request:
     paths:
-      - 'tests/pr229-ci/**'
+      - 'tests/qa-lab046-ui-restart*'
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
@@ -10,7 +10,7 @@ jobs:
   targeted:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,24 +20,14 @@ jobs:
         with:
           node-version: '22'
       - run: git fetch --no-tags --depth=1 origin 7e32c9ba1884bdda8642a89d4f2717acda7b449b
-      - name: Scoped CPU context source contract
-        run: node --test tests/pr229-ci/terrain-readback/loader-readback.test.mjs
+      - run: node --check tests/qa-lab046-ui-restart.cjs
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Authored terrain preparation A, unchanged default
-        run: TERRAIN_READBACK_LANE=A PR229_QA_OUT=readback-A node tests/pr229-ci/run-readback.cjs
-      - name: Authored terrain preparation B, CPU readback hint
-        run: TERRAIN_READBACK_LANE=B PR229_QA_OUT=readback-B node tests/pr229-ci/run-readback.cjs
-      - name: Exact input and final full RGBA parity
-        run: |
-          set -o pipefail
-          node tests/pr229-ci/compare-readback.cjs readback-A/receipt.json readback-B/receipt.json | tee readback-parity.json
+      - name: Native ready, quick-menu restart, result retry and reload
+        run: node tests/qa-lab046-ui-restart.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pr229-terrain-readback-evidence
-          path: |
-            readback-A/
-            readback-B/
-            readback-parity.json
+          name: qa-lab046-restart-evidence
+          path: qa-lab046-restart-evidence/
           if-no-files-found: warn
