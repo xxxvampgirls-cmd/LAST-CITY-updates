@@ -191,7 +191,7 @@ function create(canvas,providedEngine=null){
  let terrainSource='generated',waterTex=null,waterCount=0,worldBatches=0,worldInstances=0;let materialsByColor=new Map(),objects=[],mats=[],textures=[],worldId=null,frame=0,last=0,avg=mobile?22:16.7,scale=fast?.68:mobile?.78:1,lastChange=0,cpu=0,samples=[],p95=0,p99=0,fps1low=0;
  const paint=painted?createPaintKit(B,scene):null;
  const dynamic=new B.Mesh('battle-batch',scene);dynamic.alwaysSelectAsActiveMesh=true;dynamic.isPickable=false;dynamic.material=paint?paint.material('painted-battle'):material('battle-colors','#ffffff');dynamic.useVertexColors=true;dynamic.setEnabled(false);
- const minionLighting=settings.get('minionLit')==='1'?createMinionLighting(B,scene,camera,dynamic.material):null;
+ const minionLighting=settings.get('minionLit')==='1'?createMinionLighting(B,scene,camera,dynamic.material,{neutralPigment:settings.get('minionNeutralPigment')==='1',textureRequested:settings.get('minionTexture')==='1'}):null;
  const lampPilotRequested=settings.get('westBridgeLampPilot')==='1';let lampPilot=null,lampPilotStatus={active:false,reason:'disabled'};
  const heroLampRequested=settings.get('heroLampPilot')==='1';let heroLampStatus={active:false,reason:'disabled'};
  if(settings.get('lightingAudit')==='1'){const capture=()=>inspectLightingOwners(scene);window.captureLightingOwners=capture;scene.onDisposeObservable.addOnce(()=>{if(window.captureLightingOwners===capture)delete window.captureLightingOwners;});}
