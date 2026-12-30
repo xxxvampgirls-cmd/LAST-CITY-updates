@@ -41,7 +41,7 @@
       "type": "object",
       "minProperties": 1,
       "propertyNames": {
-        "pattern": "^/[^#]*$"
+        "pattern": "^(/|https://)[^#]*$"
       },
       "additionalProperties": {
         "type": "object",

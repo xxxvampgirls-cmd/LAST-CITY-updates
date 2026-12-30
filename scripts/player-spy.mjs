@@ -11,17 +11,18 @@ export function pin(c,commit,tree){
   assert(Object.hasOwn(c.sources,u.pathname+u.search),'entry missing')
   for(const [path,row] of Object.entries(c.sources)){
     const v=new URL(path,u)
-    assert(v.origin===u.origin&&v.pathname+v.search===path&&hex(row.sha256,64)&&Number.isSafeInteger(row.bytes)&&row.bytes>0)
+    const scoped=v.origin===u.origin?v.pathname+v.search===path:v.protocol==='https:'&&!v.username&&!v.password&&!v.hash&&v.href===path
+    assert(scoped&&hex(row.sha256,64)&&Number.isSafeInteger(row.bytes)&&row.bytes>0)
   }
 }
-export function verify(c,rows){
+export function verify(c,rows,final=true){
   const missing=new Set(Object.keys(c.sources))
   for(const {path,bytes,sha256} of rows){
     const expected=c.sources[path]
     assert(expected&&expected.bytes===bytes&&expected.sha256===sha256,'unexpected or changed source '+path)
     missing.delete(path)
   }
-  assert(!missing.size,'missing responses '+[...missing].join(','))
+  if(final)assert(!missing.size,'missing responses '+[...missing].join(','))
 }
 export function issue({map,site,subject,rule}){
   const fields=[map,site,subject,rule]

@@ -31,7 +31,10 @@ export async function captureClassic(page,dir,label,checkpoint,commit){
           if(!lights.length||!canvas.width||!canvas.height)throw Error('missing lighting or canvas');
           resolve({image:canvas.toDataURL('image/png').split(',')[1],native:true,
             phase:actual.dayNight.phase,dayNight:actual.dayNight,dpr:devicePixelRatio,quality:actual.quality,
-            time:window.LAST_CITY_TEST.state().time,camera:{position:cam.position.asArray(),mode:cam.mode,view:Array.from(cam.getViewMatrix().m),projection:Array.from(cam.getProjectionMatrix().m)},
+            time:window.LAST_CITY_TEST.state().time,
+            actor:typeof player==='undefined'?null:{x:player.x,y:player.y,team:player.team},
+            zoom:typeof cameraZoom==='undefined'?null:cameraZoom,
+            viewport:[innerWidth,innerHeight],camera:{position:cam.position.asArray(),mode:cam.mode,view:Array.from(cam.getViewMatrix().m),projection:Array.from(cam.getProjectionMatrix().m)},
             light:{lights,environment:scene.environmentIntensity,fog:[scene.fogMode,scene.fogDensity,scene.fogColor.asArray()],
               exposure:scene.imageProcessingConfiguration.exposure},
             backend:engine.isWebGPU?'WebGPU':'WebGL',resolution:[canvas.width,canvas.height],

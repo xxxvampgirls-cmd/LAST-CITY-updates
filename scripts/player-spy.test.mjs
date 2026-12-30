@@ -38,3 +38,13 @@ test('a legal endpoint with an illegal segment stays missed',()=>{
   const rows=plan(api,player,14,300,[{id:'wall',x:299,y:50}])
   assert.deepEqual(rows.map(r=>r.status).sort(),['missed','missed','reachable','reachable','unreachable'])
 })
+test('entry preflight permits deferred assets, final gate requires exact CDN bytes',()=>{
+  const cdn='https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js'
+  const manifest={...config,sources:{...config.sources,[cdn]:{bytes:2,sha256:sha('js')}}}
+  pin(manifest,config.commit,config.tree)
+  const rows=[{path:'/',...config.sources['/']}]
+  verify(manifest,rows,false)
+  assert.throws(()=>verify(manifest,rows))
+  verify(manifest,[...rows,{path:cdn,...manifest.sources[cdn]}])
+  assert.throws(()=>verify(manifest,[...rows,{path:cdn,bytes:2,sha256:sha('xx')}],false))
+})
