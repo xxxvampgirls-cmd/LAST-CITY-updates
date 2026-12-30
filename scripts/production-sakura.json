@@ -1,0 +1,256 @@
+{
+  "review": true,
+  "packages": [
+    {
+      "id": "Retro",
+      "kind": "retro",
+      "input": "../arena/apk-minion.js",
+      "priority": 20
+    },
+    {
+      "id": "Tower1",
+      "kind": "pedestal",
+      "input": "../arena/assets/world/Defense/Tower1.glb"
+    },
+    {
+      "id": "Tower2",
+      "kind": "pedestal",
+      "input": "../arena/assets/world/Defense/Tower2.glb"
+    },
+    {
+      "id": "Tower3",
+      "kind": "pedestal",
+      "input": "../arena/assets/world/Defense/Tower3.glb"
+    },
+    {
+      "id": "Tower4",
+      "kind": "pedestal",
+      "input": "../arena/assets/world/Defense/Tower4.glb"
+    },
+    {
+      "id": "Crag1",
+      "kind": "rock",
+      "input": "../arena/assets/world/Stone/Crag1.glb"
+    },
+    {
+      "id": "Crag2",
+      "kind": "rock",
+      "input": "../arena/assets/world/Stone/Crag2.glb"
+    },
+    {
+      "id": "Crag3",
+      "kind": "rock",
+      "input": "../arena/assets/world/Stone/Crag3.glb"
+    },
+    {
+      "id": "Crag4",
+      "kind": "rock",
+      "input": "../arena/assets/world/Stone/Crag4.glb"
+    },
+    {
+      "id": "Crag5",
+      "kind": "rock",
+      "input": "../arena/assets/world/Stone/Crag5.glb"
+    },
+    {
+      "id": "Peak1",
+      "kind": "rock",
+      "input": "../arena/assets/world/Stone/Peak1.glb"
+    },
+    {
+      "id": "Peak2",
+      "kind": "rock",
+      "input": "../arena/assets/world/Stone/Peak2.glb"
+    },
+    {
+      "id": "Peak3",
+      "kind": "rock",
+      "input": "../arena/assets/world/Stone/Peak3.glb"
+    },
+    {
+      "id": "Peak4",
+      "kind": "rock",
+      "input": "../arena/assets/world/Stone/Peak4.glb"
+    },
+    {
+      "id": "Peak5",
+      "kind": "rock",
+      "input": "../arena/assets/world/Stone/Peak5.glb"
+    },
+    {
+      "id": "Sakura1",
+      "kind": "tree",
+      "input": "../arena/assets/world/Trees/Sakura1.glb"
+    },
+    {
+      "id": "Sakura2",
+      "kind": "tree",
+      "input": "../arena/assets/world/Trees/Sakura2.glb"
+    },
+    {
+      "id": "Sakura3",
+      "kind": "tree",
+      "input": "../arena/assets/world/Trees/Sakura3.glb"
+    },
+    {
+      "id": "Sakura4",
+      "kind": "tree",
+      "input": "../arena/assets/world/Trees/Sakura4.glb"
+    },
+    {
+      "id": "Sakura5",
+      "kind": "tree",
+      "input": "../arena/assets/world/Trees/Sakura5.glb"
+    },
+    {
+      "id": "Maple1",
+      "kind": "tree",
+      "input": "../arena/assets/world/Trees/Maple1.glb"
+    },
+    {
+      "id": "Maple2",
+      "kind": "tree",
+      "input": "../arena/assets/world/Trees/Maple2.glb"
+    },
+    {
+      "id": "Maple3",
+      "kind": "tree",
+      "input": "../arena/assets/world/Trees/Maple3.glb"
+    },
+    {
+      "id": "Maple4",
+      "kind": "tree",
+      "input": "../arena/assets/world/Trees/Maple4.glb"
+    },
+    {
+      "id": "Maple5",
+      "kind": "tree",
+      "input": "../arena/assets/world/Trees/Maple5.glb"
+    },
+    {
+      "id": "Pine1",
+      "kind": "tree",
+      "input": "../arena/assets/world/Trees/Pine1.glb"
+    },
+    {
+      "id": "Pine2",
+      "kind": "tree",
+      "input": "../arena/assets/world/Trees/Pine2.glb"
+    },
+    {
+      "id": "Pine3",
+      "kind": "tree",
+      "input": "../arena/assets/world/Trees/Pine3.glb"
+    },
+    {
+      "id": "Pine4",
+      "kind": "tree",
+      "input": "../arena/assets/world/Trees/Pine4.glb"
+    },
+    {
+      "id": "Pine5",
+      "kind": "tree",
+      "input": "../arena/assets/world/Trees/Pine5.glb"
+    },
+    {
+      "id": "House1",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/House1.glb"
+    },
+    {
+      "id": "House2",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/House2.glb"
+    },
+    {
+      "id": "House3",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/House3.glb"
+    },
+    {
+      "id": "House4",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/House4.glb"
+    },
+    {
+      "id": "Temple1",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/Temple1.glb"
+    },
+    {
+      "id": "Temple2",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/Temple2.glb"
+    },
+    {
+      "id": "Temple3",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/Temple3.glb"
+    },
+    {
+      "id": "Temple4",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/Temple4.glb"
+    },
+    {
+      "id": "Forge1",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/Forge1.glb"
+    },
+    {
+      "id": "Forge2",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/Forge2.glb"
+    },
+    {
+      "id": "Forge3",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/Forge3.glb"
+    },
+    {
+      "id": "Forge4",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/Forge4.glb"
+    },
+    {
+      "id": "Farm1",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/Farm1.glb"
+    },
+    {
+      "id": "Farm2",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/Farm2.glb"
+    },
+    {
+      "id": "Farm3",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/Farm3.glb"
+    },
+    {
+      "id": "Farm4",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/Farm4.glb"
+    },
+    {
+      "id": "Barracks1",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/Barracks1.glb"
+    },
+    {
+      "id": "Barracks2",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/Barracks2.glb"
+    },
+    {
+      "id": "Barracks3",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/Barracks3.glb"
+    },
+    {
+      "id": "Barracks4",
+      "kind": "foundation",
+      "input": "../arena/assets/world/Buildings/Barracks4.glb"
+    }
+  ]
+}
