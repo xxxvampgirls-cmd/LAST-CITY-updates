@@ -5,8 +5,10 @@ try{const p=await browser.newPage({viewport:{width:844,height:390}}),issues=[];p
 await p.route('**/*',r=>{const u=new URL(r.request().url()),n=u.pathname==='/'?'index.html':u.pathname.slice(1),f=path.join(root,n);if(u.hostname==='last-city-classic.pages.dev'&&f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f,contentType:n.endsWith('.html')?'text/html; charset=utf-8':n.endsWith('.js')||n.endsWith('.mjs')?'text/javascript':'application/octet-stream'});return r.fulfill({status:404,body:''})});
 await p.goto('https://last-city-classic.pages.dev/?bridges=1&gpu=0',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>!!window.LAST_CITY_TEST);
 {
-const row=await p.evaluate(()=>{
- mode='classic';mapPick=0;selected=0;inMatch=true;want3D=false;paused=false;over=false;menuOpen=false;exitOpen=false;rotateBlocked=false;reset(0);while(kickoffActive())update(1/60);
+const rows=await p.evaluate(()=>{
+ const priorSide=$('side').value,rows=[];
+ for(const team of [0,1]){
+ mode='classic';mapPick=0;selected=0;inMatch=true;want3D=false;paused=false;over=false;menuOpen=false;exitOpen=false;rotateBlocked=false;$('side').value=String(team);reset(0);while(kickoffActive())update(1/60);
  if(!river.bridgeState)return {enabled:false};
  const state=river.bridgeState,[a,b,c]=state.bridges,loc=(z,l)=>({x:z.x+z.c*l,y:z.y+z.s*l});
  const before={gold:player.gold,xp:player.xp,score:score.slice()};time=179;hit(player,a,99999);const early=a.hp===a.max;
@@ -16,13 +18,22 @@ const row=await p.evaluate(()=>{
  for(let i=0;i<240;i++){time+=1/60;advanceBridges(1/60);}
  const closed=a.phase,walkable=free(a.x,a.y),playerSafe=free(player.x,player.y,heroRadius(player));
  const p0=loc(a,-105),p1=loc(a,105);const alt=findRoute(p0,p1);let prev=p0;const legal=alt.every(q=>{let ok=direct(prev,q);prev=q;return ok;});
- const unit=obj(loc(a,-130),'minion',river.bank(loc(a,-130).x,loc(a,-130).y)*river.bank(bases[0].x,bases[0].y)>0?0:1,72,{lane:0,f:.4,speed:86});
- minions=[unit];let builderBefore=!!unit.bridgeJob;let progress=0;
- for(let i=0;i<1800;i++){time+=1/60;advanceBridges(1/60);if(unit.bridgeJob)bridgeBuilderStep(unit,1/60);progress=Math.max(progress,a.repair||0);}
- const repaired=a.phase==='immune'||a.phase==='open';
- return {enabled:true,early,closing,closed,walkable,safe,playerSafe,legal,alt:alt.length,assigned:!!unit.bridgeJob||progress>0,progress,repaired,gold:player.gold===before.gold,xp:player.xp===before.xp,score:JSON.stringify(score)===JSON.stringify(before.score)};
+ const owner=a.destroyedByTeam;
+ // Isolate bridge assignment and waiting from nearby hero combat after testing actual evacuation.
+ for(const h of heroes)Object.assign(h,nearestFree(along(paths[0],h.team?.95:.05),heroRadius(h)));
+ const own=obj(bridgeNearBank(a,team,130),'minion',team,72,{lane:a.id,f:.4,speed:86});
+ const enemy=obj(bridgeNearBank(a,1-team,130),'minion',1-team,72,{lane:a.id,f:.4,speed:86});
+ minions=[own];let waitFrames=0,ownAssigned=false,ownProgress=0,ownLegal=true,ownDetour=false;
+ for(let i=0;i<60;i++){time+=1/60;advanceBridges(1/60);ownAssigned||=!!own.bridgeJob;ownProgress=Math.max(ownProgress,a.repair||0);if(bridgeWaitStep(own,1/60))waitFrames++;ownDetour||=!!bridgeDetour(own,paths[a.id]);ownLegal&&=free(own.x,own.y,10)&&!state.onDeck(a,own);}
+ const waited=waitFrames===60&&ownLegal&&!ownDetour&&own.bridgeAlternate==null&&D(own,bridgeNearBank(a,team,140))<=13&&river.bank(own.x,own.y)*river.bank(bases[team].x,bases[team].y)>0;
+ minions=[own,enemy];let progress=0,opponentAssigned=false;
+ for(let i=0;i<1800;i++){time+=1/60;advanceBridges(1/60);ownAssigned||=!!own.bridgeJob;opponentAssigned||=enemy.bridgeJob?.id===a.id;if(own.bridgeJob)bridgeBuilderStep(own,1/60);if(enemy.bridgeJob)bridgeBuilderStep(enemy,1/60);progress=Math.max(progress,a.repair||0);}
+ const repaired=a.phase==='immune'||a.phase==='open',released=!state.shouldWait(a,own)&&a.destroyedByTeam===null;
+ rows.push({team,playerTeam:player.team,owner,enabled:true,early,closing,closed,walkable,safe,playerSafe,legal,alt:alt.length,ownAssigned,ownProgress,waited,assigned:opponentAssigned,progress,repaired,released,gold:player.gold===before.gold,xp:player.xp===before.xp,score:JSON.stringify(score)===JSON.stringify(before.score)});
+ }
+ $('side').value=priorSide;return rows;
 });
-console.log(JSON.stringify({row,issues}));assert.equal(row.enabled,true,'flag creates battle bridge state');assert.equal(row.early,true);assert.equal(row.closing,'closing');assert.equal(row.closed,'closed');assert.equal(row.walkable,false);assert.equal(row.safe,true);assert.equal(row.playerSafe,true);assert.ok(row.alt>0&&row.legal,'alternate path is nonempty and every direct segment legal');assert.ok(row.assigned&&row.progress>=.99&&row.repaired,'actual builder approaches then restores span');assert.ok(row.gold&&row.xp&&row.score,'bridge damage must not award hero or economy stats');assert.deepEqual(issues,[]);
+console.log(JSON.stringify({rows,issues}));assert.equal(rows.length,2,'both teams exercise actual bridge ownership');for(const row of rows){assert.equal(row.enabled,true,'flag creates battle bridge state');assert.equal(row.early,true);assert.equal(row.closing,'closing');assert.equal(row.closed,'closed');assert.equal(row.walkable,false);assert.equal(row.safe,true);assert.equal(row.playerSafe,true);assert.ok(row.alt>0&&row.legal,'alternate path is nonempty and every direct segment legal');assert.equal(row.playerTeam,row.team);assert.equal(row.owner,row.team,'final hit owns closed bridge');assert.equal(row.ownAssigned,false,'destroyer minion never receives repair assignment');assert.equal(row.ownProgress,0,'destroyer alone cannot repair');assert.equal(row.waited,true,'destroyer lane minion waits legally on own bank without detour');assert.ok(row.assigned&&row.progress>=.99&&row.repaired&&row.released,'actual opposing builder approaches then restores span and releases waiting ownership');assert.ok(row.gold&&row.xp&&row.score,'bridge damage must not award hero or economy stats');}assert.deepEqual(issues,[]);
 
 }
 
