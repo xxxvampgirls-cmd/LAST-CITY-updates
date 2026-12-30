@@ -675,7 +675,7 @@ body.inmatch .skills #petBattleUltimate:before,body.inmatch .skills #petBattleUl
 'use strict';
 const $=id=>document.getElementById(id),C=$('game'),g=C.getContext('2d'),colors=['#55cbfa','#ff6667'];let CW=1280,CH=720,uiSafe={left:0,right:0,top:0,bottom:0},menuOpen=false,exitOpen=false,rotateBlocked=false,portraitAllowed=false;
 const CLASSIC_RELEASE='181.1';
-const CLASSIC_LAB_BUILD='046.11';
+const CLASSIC_LAB_BUILD='046.11.1';
 document.title='LAST CITY Classic '+CLASSIC_RELEASE+' — Sakura Citadel';for(const label of document.querySelectorAll('[data-classic-version]'))label.textContent=CLASSIC_RELEASE;
 const MAPS=[
  {name:'Сад сакуры',size:3000,ground:'#9db482',road:'#f5eee0',edge:'#bbc1a1',rock:'#6e8075',leaf:'#477447',accent:'#e3a2bf',bend:0,camps:6,desc:'Расширенная арена: просторные фланги и отдельные площадки штабов.'},
@@ -1370,7 +1370,7 @@ heroes=[];const names=[ROSTER.slice(0,5).map(h=>h.name),ROSTER.slice(5,10).map(h
 const placedHeroes=[];for(let h of heroes){let spec=ROSTER[h.team*5+h.i];h.spec=spec;h.companionSpecies=companionFor(h.team*5+h.i).id;h.max=spec.hp;h.hp=h.max;h.lane=[0,1,2,2,1][h.i];if(h.team&&h.lane!==1)h.lane=2-h.lane;Object.assign(h,heroSpawnAt(h,along(paths[h.lane],h.team?.92:.08),placedHeroes));placedHeroes.push(h);}player=heroes[side*5+(selected%5)];inventory=[];extraAtk=0;extraHp=0;spellCd=0;deaths=0;settled=false; $('result').hidden=true;closeShop(false);if(mode==='challenge'){ClassicLivingRespawn.arm(bosses[0],0,20);bosses[0].max=750+challengeTier*180;ClassicLivingRespawn.arm(bosses[1],0,10);}pet={x:player.x-24,y:player.y+25,summoned:false};cam={x:player.x,y:player.y};valid=validate();$('validstat').textContent=valid?'Симметрия ✓':'Ошибка';$('maptitle').textContent=M.name+' · '+S+' × '+S;$('mapdesc').textContent=M.desc+'  18 башен · '+camps.length+' лагерей · 2 общие цели.';$('maps').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===n));$('pause').textContent='⏸ Пауза';$('zoom').textContent='Масштаб';updateZoomLabel();updateCameraMode();setView(false);say('Матч начался: 5 героев против 5.');}
 function validate(){let a=towers.filter(t=>t.team===0),b=towers.filter(t=>t.team===1);return a.length===9&&b.length===9&&camps.length===M.camps*2&&heroes.length===10&&a.every(t=>b.some(q=>D(mirror(t),q)<.01&&t.max===q.max))&&camps.every(t=>camps.some(q=>q.owner!==t.owner&&q.type===t.type&&D(mirror(t.home||t),q.home||q)<.01))&&rocks.every(t=>rocks.some(q=>D(mirror(t),q)<.01&&q.r===t.r))&&bush.every(t=>bush.some(q=>D(mirror(t),q)<.01))}
 function obstacleRadius(z){return z.kind==='tower'?(alive(z)?34:18):z.kind==='base'?(alive(z)?96:38):z.r}
-let navIndex=null,navSearches=0,navExpanded=0;
+let navIndex=null,navSearches=0,navExpanded=0,simPacingProbe=null;
 const NAV_CELL=128;
 function lampObstacles(){
  if(idx===0)return legacyLampObstacles();
@@ -2438,11 +2438,11 @@ function iceWindStep(dt){if(!iceWindOn()){iceWeather=null;stopIceWindAudio();ret
  for(const q of hits){const h=q.hero;h.windPush={...q.dir,left:q.distance,until:time+.42};h.iceMotion=null;h.navPath=null;h.navUntil=0;ClassicHeroDrive.reset(h);if(recallEngine.progress(h,time)!==null)cancelRecall(h);}
  for(const h of heroes){const q=h.windPush;if(!q)continue;if(!alive(h)||time>=q.until||q.left<=.01||D(h,bases[h.team])<135){h.windPush=null;continue;}const radius=heroRadius(h),pass=(x,y)=>free(x,y,radius)&&iceHighlands&&!iceHighlands.blocked(x,y,radius)&&D({x,y},bases[h.team])>=135&&heroes.every(z=>z===h||!alive(z)||outsideBody(h,x,y,z,radius+heroRadius(z),true))&&camps.every(z=>!alive(z)||outsideBody(h,x,y,z,30,true))&&bosses.every(z=>!alive(z)||outsideBody(h,x,y,z,72,true));const wanted=Math.min(q.left,395*dt),m=ClassicIceWind.safePush(h,q,wanted,pass);q.left-=m;if(m>.01){h.angle=Math.atan2(q.y,q.x);h.travel=(h.travel||0)+m;h.walk=time+.12;}if(m+0.1<wanted||q.left<=.01)h.windPush=null;}
 }
-function update(dt){if(document.hidden||paused||over||!inMatch||menuOpen||exitOpen||rotateBlocked)return;if(kickoffActive()){advanceKickoff(dt);return}time+=dt;resolveHits();iceWindStep(dt);if(river?.bridgeState)advanceBridges(dt);advanceDuel();advanceRecall();updateLoot();advanceBattlefieldPhase();nightHuntStep(dt);if(mode==='challenge'&&(deaths>=3||time>=300)){over=true;finish(false);return;}if(time>=nextWave){wave();if(stressTest){wave();if(time<1)wave()}nextWave=time+(stressTest?6:13)}for(let z of camps.concat(bosses)){if(battlefieldCampEnabled()&&z.kind==='lord'&&alive(lordSiege))continue;if(ClassicLivingRespawn.shouldWarn(z,time))neutralSpawnCue(z,'warning');if(ClassicLivingRespawn.isDue(z,time)){z.hp=z.max;z.agg=0;z.attacker=null;z.patrol=null;z.returning=false;z.nextPatrol=time+2;z.cd=time+.5;if(z.home){z.x=z.home.x;z.y=z.home.y;}ClassicLivingRespawn.arrive(z,time);neutralSpawnCue(z,'respawn');if(z.kind==='lord')say('Лорд пробудился!');}}
+function update(dt){if(document.hidden||paused||over||!inMatch||menuOpen||exitOpen||rotateBlocked){simPacingProbe?.mark("unclassified");return;}if(kickoffActive()){advanceKickoff(dt);simPacingProbe?.mark("kickoff");return}time+=dt;resolveHits();iceWindStep(dt);if(river?.bridgeState)advanceBridges(dt);advanceDuel();advanceRecall();updateLoot();advanceBattlefieldPhase();nightHuntStep(dt);if(mode==='challenge'&&(deaths>=3||time>=300)){over=true;finish(false);simPacingProbe?.mark('services');return;}if(time>=nextWave){wave();if(stressTest){wave();if(time<1)wave()}nextWave=time+(stressTest?6:13)}for(let z of camps.concat(bosses)){if(battlefieldCampEnabled()&&z.kind==='lord'&&alive(lordSiege))continue;if(ClassicLivingRespawn.shouldWarn(z,time))neutralSpawnCue(z,'warning');if(ClassicLivingRespawn.isDue(z,time)){z.hp=z.max;z.agg=0;z.attacker=null;z.patrol=null;z.returning=false;z.nextPatrol=time+2;z.cd=time+.5;if(z.home){z.x=z.home.x;z.y=z.home.y;}ClassicLivingRespawn.arrive(z,time);neutralSpawnCue(z,'respawn');if(z.kind==='lord')say('Лорд пробудился!');}}
 if(mode==='classic')botSiegeDefense?.update(time,lordSiege,duelSession?heroes.filter(h=>!duelIn(h)):heroes,towers,bases,player,siegeDefenderBusy);
-sampleTeamOrder();sampleTacticPressure();
+sampleTeamOrder();sampleTacticPressure();simPacingProbe?.mark("services");
 for(let h of heroes){if(battlefieldCampEnabled()&&alive(h))ClassicCampBoons.step(h,time,dt);if(!alive(h)){if(time>=h.resp){const spawn=spawnPoint(h);if(!spawn){h.resp=time+.25;continue}burstAt(spawn,heroStyle(h),'rise',38,.86);motion(h,'Respawn',1);h.spawnEnd=time+1;Object.assign(h,spawn,{hp:h.max,navPath:null,botRoute:null,walk:0,avoidUntil:0,petSlowUntil:0,petFrostUntil:0,petStunUntil:0,petHuntUntil:0,petWeakenUntil:0});if(h===player){route=[];target=null;clearAttack();returnCamera();Object.assign(pet,nearestFree({x:h.x-30,y:h.y+30}));pet.state="return";pet.think=0;pet.check=null;pet.stuck=0;pet.goal=null;pet.enemy=null;pet.commandUntil=0;pet.follow=null;pet.nextDecision=0;pet.navPath=null;fx.push({a:{x:h.x,y:h.y},radius:55,col:'#83efff',life:.7,max:.7})}}continue}if(D(h,bases[h.team])<115){h.hp=Math.min(h.max,h.hp+95*dt);if(recallEnabled()&&Number.isFinite(h.mana)&&Number.isFinite(h.maxMana)&&h.maxMana>0)h.mana=Math.min(h.maxMana,h.mana+h.maxMana*dt*.35)}if(h!==player&&!devBots)bot(h,dt)}
-if(alive(player)&&(!river?.bridgeState||player.bridgeEvacAt!==time)){
+simPacingProbe?.mark("heroBots");if(alive(player)&&(!river?.bridgeState||player.bridgeEvacAt!==time)){
  const vx=joy.x+(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0);
  const vy=joy.y+(keys.s||keys.ArrowDown?1:0)-(keys.w||keys.ArrowUp?1:0);
  const manual=Math.hypot(vx,vy)>.10,dashing=player.dashMotion?.end>time;
@@ -2475,7 +2475,7 @@ if(alive(player)&&(!river?.bridgeState||player.bridgeEvacAt!==time)){
  if(!(player.dashMotion?.end>time))combatStep(dt,manual);
  if(player.spec.name===window.classicLead)updateStance(player,manual);
 }else ClassicHeroDrive.reset(player);
-if(pet.summoned){if(petBattlePilotFor(player))player.petBattleLevel=ClassicPetBattleProgress.level(player);const panic=nightPetReact(player,pet);if(panic){pet.pounceTarget=null;pet.bite=null;pet.enemy=null;pet.attackUntil=0;}if(pet.pounceTarget){
+simPacingProbe?.mark("player");if(pet.summoned){if(petBattlePilotFor(player))player.petBattleLevel=ClassicPetBattleProgress.level(player);const panic=nightPetReact(player,pet);if(panic){pet.pounceTarget=null;pet.bite=null;pet.enemy=null;pet.attackUntil=0;}if(pet.pounceTarget){
  const z=ClassicPetBattleProgress.pounce(player,pet,time,visibleTarget,petUltTrace);
  if(z){const kit=ClassicPetBattleProgress.profile('tigritsa');hit(player,z,kit.damage,pet,null,null,true);ray(pet,z,kit.color,4,false);burstAt(z,5,'hit',26,.35,pet.angle||0);}
  }
@@ -2485,8 +2485,8 @@ if(petBattlePilotFor(player)&&(player.petBattleLevel>=6||pet.scoutUntil>0))
 stepPartyFox(dt);
 
 
-for(let u of minions){if(!alive(u))continue;if(river?.bridgeState&&(u.bridgeEvacAt===time||bridgeBuilderStep(u,dt)))continue;if(u.siegeLord){siegeLordStep(u,dt);continue;}let q=near(u,combatLists().legal[1-u.team],u.kind==='siege'?175:115,z=>lineClear(u,z)&&(z.kind!=='hero'||!hidden(z)||D(u,z)<55));if(q)attack(u,q,u.kind==='siege'?80:12);else{if(bridgeWaitStep(u,dt))continue;let path=paths[u.lane],detour=bridgeDetour(u,path),ahead=detour||along(path,clamp(u.f+(u.team?-.035:.035),0,1));navigate(u,ahead,u.speed*dt);if(detour)continue;let progress=closestF(u,path);u.f=u.team?Math.min(u.f,progress):Math.max(u.f,progress);if(D(u,nearestFree(ahead))<15)u.f=clamp(u.f+(u.team?-1:1)*.015,0,1)}}
-for(let z of towers){if(!alive(z))continue;let q=near(z,combatLists().m[1-z.team],190,u=>lineClear(z,u))||near(z,combatLists().h[1-z.team],190,h=>lineClear(z,h)&&(!hidden(h)||D(z,h)<70));if(q){const aim=Math.atan2(q.y-z.y,q.x-z.x);
+simPacingProbe?.mark("pets");for(let u of minions){if(!alive(u))continue;if(river?.bridgeState&&(u.bridgeEvacAt===time||bridgeBuilderStep(u,dt)))continue;if(u.siegeLord){siegeLordStep(u,dt);continue;}let q=near(u,combatLists().legal[1-u.team],u.kind==='siege'?175:115,z=>lineClear(u,z)&&(z.kind!=='hero'||!hidden(z)||D(u,z)<55));if(q)attack(u,q,u.kind==='siege'?80:12);else{if(bridgeWaitStep(u,dt))continue;let path=paths[u.lane],detour=bridgeDetour(u,path),ahead=detour||along(path,clamp(u.f+(u.team?-.035:.035),0,1));navigate(u,ahead,u.speed*dt);if(detour)continue;let progress=closestF(u,path);u.f=u.team?Math.min(u.f,progress):Math.max(u.f,progress);if(D(u,nearestFree(ahead))<15)u.f=clamp(u.f+(u.team?-1:1)*.015,0,1)}}
+simPacingProbe?.mark("minions");for(let z of towers){if(!alive(z))continue;let q=near(z,combatLists().m[1-z.team],190,u=>lineClear(z,u))||near(z,combatLists().h[1-z.team],190,h=>lineClear(z,h)&&(!hidden(h)||D(z,h)<70));if(q){const aim=Math.atan2(q.y-z.y,q.x-z.x);
  if(z.lock!==q){z.lock=q;z.acquired=time}
  z.angle??=z.team?Math.PI:0;
  const turn=Math.atan2(Math.sin(aim-z.angle),Math.cos(aim-z.angle));
@@ -2499,7 +2499,7 @@ for(let z of towers){if(!alive(z))continue;let q=near(z,combatLists().m[1-z.team
    for(const h of heroes)if(alive(h)&&D(z,h)<w.radius&&lineClear(z,h))hit(z,h,w.damage)
  }
 }
-for(const z of camps.concat(bosses)){
+simPacingProbe?.mark("towers");for(const z of camps.concat(bosses)){
  if(z.species==='lord'&&window.ClassicMechanicalLord){
   if(!alive(z))z.fallen??=time;else z.fallen=undefined;
   ClassicMechanicalLord.step(z,time,dt,heroes,lordApi);continue;
@@ -2597,7 +2597,7 @@ for(let z of bosses){if(z.species==='lord'&&window.ClassicMechanicalLord)continu
  z.phaseCd=time+(enraged?5:8);z.warning={at:time+(enraged?.87:1.24),radius:lord?115:87,damage:(lord?32:20)+(enraged?14:0)};
  if(!(z.kind==='guardian'&&neutralFoley?.play('guardian','warning',z,{local:z.attacker===player}))){quietAudio?.cue(0,12,z);playTone(lord?72:113,.38,z);}
  }}}
-separateHeroes(dt);separateWave(dt);let m=0;for(const u of minions)if(alive(u))minions[m++]=u;minions.length=m;
+simPacingProbe?.mark("neutral");separateHeroes(dt);separateWave(dt);let m=0;for(const u of minions)if(alive(u))minions[m++]=u;minions.length=m;
  let e=0;for(const f of fx)if((f.life-=dt)>0)fx[e++]=f;fx.length=e;cameraZoom+=(cameraGoal-cameraZoom)*Math.min(1,dt*11);let focus=cameraFree?cameraFocus:player,cx=focus.x,cy=focus.y;cam.x+=(cx-cam.x)*Math.min(1,dt*12);cam.y+=(cy-cam.y)*Math.min(1,dt*12);if(!cameraFree&&!overview){let maxLag=35,d=Math.hypot(player.x-cam.x,player.y-cam.y);if(d>maxLag){cam.x=player.x+(cam.x-player.x)*maxLag/d;cam.y=player.y+(cam.y-player.y)*maxLag/d}}}
 function circle(x,y,r,fill,stroke,w=1){g.beginPath();g.arc(x,y,r,0,Math.PI*2);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke()}}
 function text(s,x,y,size=13,col='#fff',align='center'){g.font='600 '+size+'px system-ui';g.fillStyle=col;g.textAlign=align;g.fillText(window.classicLocale?.text(s)??s,x,y)}
@@ -2916,7 +2916,7 @@ async function prepareMatch(){let serial=modernSerial,token=++loadingToken;loadi
  let owner=null;
  const paint=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
  try{await paint();if(token!==loadingToken||!inMatch)return;
- if(idx===0&&CLASSIC_LAB_BUILD==='046.11'&&new URLSearchParams(location.search).get('nature2')==='1'){
+ if(idx===0&&CLASSIC_LAB_BUILD==='046.11.1'&&new URLSearchParams(location.search).get('nature2')==='1'){
   const fade=await finishMenuFadeBeforeArt({playing:()=>!document.hidden&&soundOn&&audioCtx?.state==='running'&&!!quietAudio?.menuPlaying(),valid:()=>token===loadingToken&&inMatch,paint});
   if(!fade.valid)return;
  }
@@ -4410,6 +4410,7 @@ const pacingTraceEnabled=new URLSearchParams(location.search).get('pacingTrace')
 const frameBenchReady=()=>inMatch&&!assetLoading&&!paused&&!over&&!menuOpen&&!exitOpen&&!rotateBlocked&&!overview&&$('shop').hidden&&modernBackend==='babylon'&&!$('artScene').hidden;
 if(new URLSearchParams(location.search).get('framebench')==='1')import('./classic-frame-bench.mjs?v=stalltrace2detail1').then(async ({installFrameBench})=>{
  if(pacingTraceEnabled)try{pacingProbe=(await import('./pacing-trace.mjs?v=1')).createPacingTrace()}catch(e){console.warn('Pacing trace unavailable',e);}
+ if(new URLSearchParams(location.search).get("simulationPacing")==="1")try{simPacingProbe=(await import("./simulation-pacing.mjs?v=1")).createSimulationPacing()}catch(e){console.warn("Simulation pacing unavailable",e);}
  classicFrameBench=installFrameBench({
   inMatch:()=>inMatch,
   ready:frameBenchReady,
@@ -4417,7 +4418,7 @@ if(new URLSearchParams(location.search).get('framebench')==='1')import('./classi
   stallTrace:!!pacingProbe||new URLSearchParams(location.search).get('stallTrace')==='1',
   renderDetail:!!pacingProbe||new URLSearchParams(location.search).get('stallDetail')==='1',
   categoryReport:new URLSearchParams(location.search).get('renderCategories')==='1'?(from,to)=>modernRenderer?.renderCategories?.(from,to):undefined,
-  snapshot:()=>{const stat=modernRenderer?.info()||{};return{...(pacingProbe?{pacingTrace:pacingProbe.report()}:{}),release:CLASSIC_RELEASE,labBuild:CLASSIC_LAB_BUILD,map:M.name,api:stat.api,riggedHeroes:stat.riggedHeroes,
+  snapshot:()=>{const stat=modernRenderer?.info()||{};return{...(pacingProbe?{pacingTrace:pacingProbe.report()}:{}),...(simPacingProbe?{simulationPacing:simPacingProbe.report()}:{}),release:CLASSIC_RELEASE,labBuild:CLASSIC_LAB_BUILD,map:M.name,api:stat.api,riggedHeroes:stat.riggedHeroes,
    resolution:stat.resolution,viewport:innerWidth+'×'+innerHeight,dpr:devicePixelRatio,
    quality:window.classicHUD?.quality,frameCap:window.classicHUD?.limit,shadows:stat.shadows,
    drawCalls:stat.drawCalls,triangles:Math.round((stat.activeIndices||0)/3),matchSeconds:Math.round(time),
@@ -4444,6 +4445,7 @@ function loop(now){
  const phase=classicFrameBench?.tracing?.()?{begin:performance.now()}:null;
  frameDue=cap?Math.max(now-1000/cap+.5,frameDue||now)+1000/cap:0;
  let dt=Math.min(.10,(now-last)/1000||0);last=now;turnView(dt);if(inMatch&&want3D&&!forceThree&&!babylonFailed&&preparedSerial!==modernSerial&&!assetLoading){prepareMatch()}if(assetLoading){requestAnimationFrame(loop);return}let simStart=performance.now();if(phase)phase.preEnd=simStart;let speed=+$('speed').value,remaining=now<freezeUntil?0:dt*speed*devMotionSpeed;
+ if(phase&&frameBenchReady())simPacingProbe?.begin(modernSerial,{speed,motionSpeed:devMotionSpeed,dt,accumulatorBefore:accumulator,remaining,matchSeconds:time,minions:minions.length,heroes:heroes.length,navSearches,navExpanded});else simPacingProbe?.cancel();
  accumulator+=remaining;
  while(accumulator>=tickDuration){
    if(inMatch){
@@ -4453,8 +4455,8 @@ function loop(now){
      if(pet.summoned)rememberPose(pet);
      rememberPose(cam)
    }
-   update(tickDuration);accumulator-=tickDuration
- }const simEnd=performance.now();simMs=simMs*.9+(simEnd-simStart)*.1;if(phase)phase.simEnd=simEnd;if(inMatch){syncGuide();if(!rotateBlocked){drawFrame(phase&&classicFrameBench?.tracingDetail?.()?(phase.renderDetail={}):null);if(lairPreviewRequested)applyRequestedLairPreview();}if(phase)phase.drawEnd=performance.now();
+   simPacingProbe?.mark("pose");simPacingProbe?.tick();update(tickDuration);simPacingProbe?.mark("tail");accumulator-=tickDuration
+ }simPacingProbe?.end({navSearches,navExpanded,accumulatorAfter:accumulator});const simEnd=performance.now();simMs=simMs*.9+(simEnd-simStart)*.1;if(phase)phase.simEnd=simEnd;if(inMatch){syncGuide();if(!rotateBlocked){drawFrame(phase&&classicFrameBench?.tracingDetail?.()?(phase.renderDetail={}):null);if(lairPreviewRequested)applyRequestedLairPreview();}if(phase)phase.drawEnd=performance.now();
  const kick=Math.max(0,shakeUntil-time);
  if(kick||window.lastClassicKick){
   const shift=kick&&!paused?'translate('+Math.sin(kick*123)*kick*18+'px,'+Math.sin(kick*89)*kick*13+'px)':'';

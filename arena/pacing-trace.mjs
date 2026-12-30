@@ -5,12 +5,21 @@ const engineLabels=['setup','resize','camera','distanceHorizon','worldPrep','act
 const valid=(n,lo,hi)=>Number.isFinite(n)&&n>=lo&&n<=hi;
 export function createPacingTrace({threshold=50,maxRows=12}={}){
  let prevEnd=null,match=null,stalls=0,invalid=0,samples=0,active=false;const rows=[];
+ let shaderOwners=null;
+ function captureOwners(d,interval,context){
+  if(!d)return;
+  shaderOwners??={supported:d.supported===true,frames:0,before:0,after:0,overflow:0,reportOverflow:0,orphans:0,pending:0,errors:0,observerMismatch:0,incompleteFrames:0,rows:[]};
+  const a=shaderOwners;a.frames++;if(d.supported!==true){a.supported=false;a.reason=d.reason||'unsupported';return;}
+  for(const k of ['before','after','overflow','orphans','pending','errors'])a[k]+=Number.isInteger(d[k])?d[k]:0;if(d.matchedObserver!==true)a.observerMismatch++;if(d.complete!==true)a.incompleteFrames++;
+  for(const r of d.rows||[]){if(a.rows.length>=48){a.reportOverflow++;continue}a.rows.push({...r,owner:r.owner?{...r.owner}:null,intervalMs:Number.isFinite(interval)?interval:null,context:context?{...context}:null})}
+ }
+
  function observe(p,end,id,ready){
-  if(match!==id){match=id;prevEnd=null;active=false;rows.length=0;stalls=invalid=samples=0;}
+  if(match!==id){match=id;prevEnd=null;active=false;rows.length=0;stalls=invalid=samples=0;shaderOwners=null;}
   if(!p){prevEnd=null;active=false;return;}
   if(!ready||!Number.isFinite(end)||!Number.isFinite(p.begin)){prevEnd=null;return;}
-  if(!active){active=true;prevEnd=null;rows.length=0;stalls=invalid=samples=0;}
-  const prev=prevEnd;prevEnd=end;if(prev===null)return;
+  if(!active){active=true;prevEnd=null;rows.length=0;stalls=invalid=samples=0;shaderOwners=null;}
+  const prev=prevEnd;prevEnd=end;captureOwners(p.renderDetail?.phoneShaderOwners,prev===null?null:end-prev,p.context);if(prev===null)return;
   const interval=end-prev;if(interval<0){invalid++;return;}samples++;
   if(interval<threshold)return;stalls++;
   if(!valid(p.begin,prev,end)||!valid(p.preEnd,p.begin,end)||!valid(p.simEnd,p.preEnd,end)||!valid(p.drawEnd,p.simEnd,end)){invalid++;return;}
@@ -26,5 +35,5 @@ export function createPacingTrace({threshold=50,maxRows=12}={}){
   if(rows.length<maxRows)rows.push(row);else if(interval>rows[rows.length-1].intervalMs)rows[rows.length-1]=row;else return;
   rows.sort((a,b)=>b.intervalMs-a.intervalMs);
  }
- return{observe,report:()=>({metric:'completion-to-completion CPU wall time; outsideLoop includes cap/scheduling/browser/other work; sceneRender includes driver waits, not GPU execution',thresholdMs:threshold,samples,stalls,invalid,rows:rows.map(r=>({...r,parts:{...r.parts},context:r.context?{...r.context}:null}))})};
+ return{observe,report:()=>({metric:'completion-to-completion CPU wall time; outsideLoop includes cap/scheduling/browser/other work; sceneRender includes driver waits, not GPU execution',thresholdMs:threshold,samples,stalls,invalid,...(shaderOwners?{shaderOwners:{...shaderOwners,rows:shaderOwners.rows.map(r=>({...r,owner:r.owner?{...r.owner}:null,context:r.context?{...r.context}:null}))}}:{}),rows:rows.map(r=>({...r,parts:{...r.parts},context:r.context?{...r.context}:null}))})};
 }
