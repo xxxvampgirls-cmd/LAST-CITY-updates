@@ -1,0 +1,232 @@
+{
+  "scene": {
+    "scenario": "STUDIO_OFFLINE",
+    "sources": {
+      "Ronin": {
+        "hash": "c94b17f765b523fa7f811446201c17343e791752ab7fa0840ca4528121237384",
+        "bytes": 5603848,
+        "height": 1.8397946195111103,
+        "scale": 1.087077861186191,
+        "materials": 25
+      },
+      "Retro": {
+        "hash": "72536da52deeac87736e0fdc857af68559e5dad191ae3f169543fcaeb1ffb483",
+        "bytes": 397792,
+        "height": 4.634349459736721,
+        "scale": 0.20714881524159767,
+        "materials": 24
+      },
+      "Lantern": {
+        "hash": "cd86c0692fc9a275e1ead96d4a04af96ce942479336e73c8e1a9a52f4ad547df",
+        "bytes": 19976,
+        "height": 2.4700000286102295,
+        "scale": 0.757085011473532,
+        "materials": 2
+      },
+      "Temple1": {
+        "hash": "e56508f7fe22912205c9084336a3fb4e9aa1e46bcfec701fa725debd2c5f91b0",
+        "bytes": 1431860,
+        "height": 7.629186630249023,
+        "scale": 0.5505174015991936,
+        "materials": 2
+      },
+      "Tower1": {
+        "hash": "c0ec8f36d271569dc43fb4f9476e1ab009cc420093c144874c08e93e6b2ee447",
+        "bytes": 880000,
+        "height": 7.681656837463379,
+        "scale": 0.5337390209888487,
+        "materials": 3
+      },
+      "Sakura1": {
+        "hash": "a07d9833812e49a49b2a38f8d1a58ce04b5e71621c8a76d71a2fada016d7244f",
+        "bytes": 560036,
+        "height": 4.206175327301025,
+        "scale": 1.3551503578566984,
+        "materials": 2
+      },
+      "Sakura4": {
+        "hash": "9f3c1bbeccf16dc232ccecec46dc9019df84ff50e843b23d6337fbdd32482f8f",
+        "bytes": 560036,
+        "height": 5.886348724365234,
+        "scale": 0.9003883813512146,
+        "materials": 2
+      },
+      "Crag1": {
+        "hash": "e5f940bc641e68d4c4b77d68404c42b5541f004b59b4d0b57a55a2276ff0471a",
+        "bytes": 85556,
+        "height": 2.2760517597198486,
+        "scale": 0.5272287832978385,
+        "materials": 2
+      },
+      "Peak2": {
+        "hash": "66f3f8de9acf80692241f7c3046bb684aa8a6b12d1a0df2fe86fad3236023c18",
+        "bytes": 114360,
+        "height": 6.176730632781982,
+        "scale": 0.2671316102474821,
+        "materials": 2
+      }
+    },
+    "frames": [
+      {
+        "name": "day.png",
+        "sha256": "c69b1c1ba4a3f0c4e64a7230118eaaf919e688adec894a22ad083090e6483b1f",
+        "clip": "CombatIdle",
+        "t": 0.5,
+        "clock": 110,
+        "phase": "day",
+        "triangles": 96,
+        "blade": [
+          0.2588299810886383,
+          1.9205467700958252,
+          -1.114478588104248
+        ],
+        "span": 0.8706326929861115,
+        "drawCalls": 119,
+        "activeIndices": 213678,
+        "compiled": 22
+      },
+      {
+        "name": "sunset.png",
+        "sha256": "6c6a76f7fafa8ce43ec9db37c3ee99a6e00985f916e96d9bd05ebd9bd501f6da",
+        "clip": "CombatIdle",
+        "t": 0.5,
+        "clock": 300,
+        "phase": "sunset",
+        "triangles": 152,
+        "blade": [
+          0.2588299810886383,
+          1.9205467700958252,
+          -1.114478588104248
+        ],
+        "span": 0.8706326929861115,
+        "drawCalls": 119,
+        "activeIndices": 213846,
+        "compiled": 22
+      },
+      {
+        "name": "night.png",
+        "sha256": "fcddbdb0404002add81b9a80fd859078220a2eea40df7ee05b35c7c490645b17",
+        "clip": "CombatIdle",
+        "t": 0.5,
+        "clock": 390,
+        "phase": "night",
+        "triangles": 152,
+        "blade": [
+          0.2588299810886383,
+          1.9205467700958252,
+          -1.114478588104248
+        ],
+        "span": 0.8706326929861115,
+        "drawCalls": 119,
+        "activeIndices": 213846,
+        "compiled": 22
+      },
+      {
+        "name": "guard.png",
+        "sha256": "f9b12d013f4414d287ba091cde539db9d545fa19b749d49a43522ecc98382650",
+        "clip": "Block",
+        "t": 0.5,
+        "clock": 390,
+        "phase": "night",
+        "triangles": 1200,
+        "blade": [
+          -0.4953612685203552,
+          2.152981758117676,
+          -0.9548242688179016
+        ],
+        "span": 0.8706324578713431,
+        "drawCalls": 119,
+        "activeIndices": 216990,
+        "compiled": 22
+      },
+      {
+        "name": "slash.png",
+        "sha256": "c1acd4d23853087683e52bcf095cd2e4280ffb06d823b303302162bf91242f9d",
+        "clip": "Attack01",
+        "t": 0.56,
+        "clock": 390,
+        "phase": "night",
+        "triangles": 586,
+        "blade": [
+          0.40443673729896545,
+          1.0070858001708984,
+          -1.5594068765640259
+        ],
+        "span": 0.8706325815772906,
+        "drawCalls": 119,
+        "activeIndices": 215148,
+        "compiled": 22
+      },
+      {
+        "name": "dawn.png",
+        "sha256": "89197bcf916561d8ba5b68536c961aa8c439b2802b194d7a0e5499756fef861f",
+        "clip": "CombatIdle",
+        "t": 0.5,
+        "clock": 470,
+        "phase": "dawn",
+        "triangles": 152,
+        "blade": [
+          0.2588299810886383,
+          1.9205467700958252,
+          -1.114478588104248
+        ],
+        "span": 0.8706326929861115,
+        "drawCalls": 119,
+        "activeIndices": 213846,
+        "compiled": 22
+      }
+    ],
+    "preflight": {
+      "version": "9.40.0",
+      "loadMs": 1359.1000000238419,
+      "compiles": 22,
+      "fxBuffer": 159744,
+      "shared": 3,
+      "generatedBytesWithMips": 557056
+    },
+    "afterWarmup": {
+      "newCompiles": 0,
+      "min": 0.8706325989662537,
+      "max": 0.8706327469095929
+    },
+    "movieCompiles": 0
+  },
+  "studioReview": "98953a8936b046759bd764f57a60c0d3597df85fefafc9d3005c555d862e922a",
+  "movieSHA256": "28e03b098d910d329d8e4a15c763e08af67b1346a8678db5c3e1dabfa8344349",
+  "world": {
+    "count": 49,
+    "dayToNightCompiles": 0,
+    "uvBytes": 5482848,
+    "triangleSum": 228452,
+    "sha256": "484ff3b12dfb433c77b544f1b835956d079bf2683aa2c7f1f72b6598b1181522"
+  },
+  "localGameplay": {
+    "label": "LOCAL_GAMEPLAY",
+    "acceptance": false,
+    "version": "172-dev",
+    "backend": "9.40.0",
+    "review": "242bb163ba1b43a2b71ee487a8ceb4f53976c050acbc0ac381ba28cb2bd834fa",
+    "heroes": 10,
+    "displacement": 468.19084364301926,
+    "frames": [
+      [
+        "spawn.png",
+        "6b5affb37c273e1edd35214334bcc76ec28dc36fed963d5740c6ea866ee09d2d"
+      ],
+      [
+        "move.png",
+        "7be63beda9ed807e15812d8b75e83299e486f69fd4a90c638661dcb6cb39fac4"
+      ],
+      [
+        "combat-ui.png",
+        "b4b880d5e9d770270bd0f3c28465de40584b1a22e1aa402de0ebf458d9bd68ec"
+      ]
+    ],
+    "events": [
+      "stick NE",
+      "attack tap"
+    ],
+    "sourceCount": 94,
+    "errors": []
+  }
+}
