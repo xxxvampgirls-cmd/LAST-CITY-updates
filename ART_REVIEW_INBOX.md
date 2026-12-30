@@ -919,3 +919,12 @@ Exact private 5 route merged PREMIUM EFFECT FACTORY, 10 heroes/rigs, game ended 
 - LAB046114-PR229-full-event-respawn.png — libfile_f3abcd28993481919632f8d0db402b35
 - LAB046114-PR229-full-result.png — libfile_71ed41d9d1b881918ced606e8e800132
 Independent approval not confirmed; main stable Classic181.1 unchanged. Prior .11.4 CI 6/6 PASS, not CI for private merged effect source.
+
+## ART-PR229-CI-TERRACE-SELF-SHIELD — 2026-12-31 00:00 IL — actual native CI candidate
+Exact GitHub CI run52843566469 / artifact18280105765 / receipt SHA100c307d049ac801f847201d185df42ff2c97331fe4b0081c4a1dee6289ad557; Chromium140 software; route/source/no-page-error/pair applied true, shield strict QA HOLD. Natural ally owner2 at25.800, shield end29.800, frozen same936x432. Factory shows additive 0→1→0 shield, 2 petal instances,16 triangles,1 batch; original timer/raw FX/readability unchanged; strict native mesh check and stock evidence failed due test selector mismatch, not relaxed. B vs A2 only12 px changed >16, subtle, do not accept art. Both ruins paired geometry exact 1681t, no added draws/objects/materials/textures/triangles. Day candidate-only west/mirror photos; prior night photos differ, cannot claim matched visual gain. West piers remain chunky, mirror white strips resemble stale frozen ultimate (runner advanced time without normal FX updates; not definitive terrain defect). Judge whether meaningful art improvement and provide specific disposition; no blanket approval. Original five PNGs in Library:
+- LAB046114-PR229-CI-shield-A.png — libfile_b3d8fd695d18819185769fb045f630c9
+- LAB046114-PR229-CI-shield-B.png — libfile_181910e32f948191a7c895b990f469ff
+- LAB046114-PR229-CI-shield-A2.png — libfile_f6264256ff748191b72a5f3986c9ebad
+- LAB046114-PR229-CI-terrace-west.png — libfile_65afa2f04ee0819185efb431b51af9d4
+- LAB046114-PR229-CI-terrace-mirror.png — libfile_888a45808c2081918cb1290c8897bc9c
+No production release, no physical FPS. Art reviewer receipt/decision not yet verified.
