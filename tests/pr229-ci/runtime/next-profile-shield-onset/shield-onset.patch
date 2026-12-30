@@ -1,0 +1,22 @@
+--- a/arena/index.html
++++ b/arena/index.html
+@@ -1939,8 +1939,8 @@
+ function heroUltimate(h,es){if(h.petStunUntil>time||!alive(h)||h.ult>time)return false;const index=h.team*5+h.i,a=ULTIMATES[index],ultimateCast={index:index===1&&!window.axeNinja?10:index},p=heroEvolutionPreview(h,h===player&&tacticsEnabled()?h.heroEvolution:'normal'),reach=p.reach;
+  const delay=h.spec.name===window.classicLead?(window.axeNinja?.68:.32):.18;
+  const length=delay+.57;
+- fx.push({a:{x:h.x,y:h.y},mode:'ultimate',style:heroStyle(h),angle:h.angle,cone:a.cone,reach:reach,windup:delay,life:length,max:length});
+- if(!ultimateAudio?.cast(ultimateCast,h,{local:h===player})){quietAudio?.cue(0,12,h);playTone(265+heroStyle(h)*37,delay,h);}motion(h,'SpinAttack',.85);if(h.spec.name===window.classicLead)h.cd=Math.max(h.cd||0,time+.85);h.ult=time+p.cooldown;h.swing=time+.34;h.castUntil=time+.5;h.revealUntil=time+2;let ang=h.angle||0;if(a.shield)h.shield=Math.max(h.shield??0,time+p.shield);if(a.team)for(let ally of heroes)if(duelSameSpace(h,ally)&&ally!==h&&ally.team===h.team&&alive(ally)&&D(h,ally)<200)ally.shield=Math.max(ally.shield??0,time+p.teamShield);
++ const ultimateFx={a:{x:h.x,y:h.y},mode:'ultimate',style:heroStyle(h),angle:h.angle,cone:a.cone,reach:reach,windup:delay,life:length,max:length};fx.push(ultimateFx);
++ if(!ultimateAudio?.cast(ultimateCast,h,{local:h===player})){quietAudio?.cue(0,12,h);playTone(265+heroStyle(h)*37,delay,h);}motion(h,'SpinAttack',.85);if(h.spec.name===window.classicLead)h.cd=Math.max(h.cd||0,time+.85);h.ult=time+p.cooldown;h.swing=time+.34;h.castUntil=time+.5;h.revealUntil=time+2;let ang=h.angle||0;if(a.shield){const previousShieldEnd=h.shield??0;h.shield=Math.max(previousShieldEnd,time+p.shield);if(idx===0&&artParams.get('premiumEffectFactory')==='1'&&Number.isFinite(previousShieldEnd)&&Number.isFinite(h.shield)&&h.shield>previousShieldEnd&&h.shield>time){ultimateFx.visualMeta={selfShield:{kind:'shield-status-start-or-extend',source:'heroUltimate',ownerId:index,team:h.team,born:time,previousEnd:previousShieldEnd,end:h.shield}};}}if(a.team)for(let ally of heroes)if(duelSameSpace(h,ally)&&ally!==h&&ally.team===h.team&&alive(ally)&&D(h,ally)<200)ally.shield=Math.max(ally.shield??0,time+p.teamShield);
+  if(sakuraReadability()){fx.push({a:{x:h.x,y:h.y},readability:{x:h.x,y:h.y,reach:reach,angle:ang,cone:!!a.cone,team:h.team,casterId:index,born:time,impact:time+delay,end:time+.75,duel:!!duelIn(h)},life:.75,max:.75});}else fx.push({a:{x:h.x,y:h.y},radius:reach,col:h.spec.color,life:.75,max:.75});
+  for(let z of es){if(!duelSameSpace(h,z)||!alive(z)||D(h,z)>=reach||!lineClear(h,z)||towerProtected(z))continue;if(a.cone){let dx=z.x-h.x,dy=z.y-h.y,L=Math.hypot(dx,dy)||1;if((dx*Math.cos(ang)+dy*Math.sin(ang))/L<.2)continue}pendingHits.push({a:h,b:z,range:reach,at:time+delay,amount:p.damage,ultimateCast});if(a.cone)fx.push({a:{x:h.x,y:h.y},b:{x:z.x,y:z.y},col:h.spec.color,team:h.team,projectile:true,life:.4,max:.4,w:4})}return true}
+ const waveCells=new Map();
+@@ -3020,7 +3020,7 @@
+   if(f.towerDust){if(towerDust.length<4&&nearScreen(f.a))towerDust.push(f);continue}
+   const combat=!f.float&&!f.readability&&combatFx.length<48;
+   if((combat||f.radius)&&nearScreen(f.a)){
+-   if(combat)combatFx.push({...f,life:f.life/f.max});
++   if(combat){const q={...f,life:f.life/f.max},m=f.visualMeta?.selfShield;if(idx===0&&artParams.get('premiumEffectFactory')==='1'&&m?.source==='heroUltimate'&&Number.isInteger(m.ownerId)){const h=heroes.find(h=>h.team*5+h.i===m.ownerId);if(h&&alive(h)&&nearScreen(h)&&!hidden(h)&&duelSameSpace(player,h)&&(h.team===side||visibleTarget(h))&&h.team===m.team&&Number.isFinite(h.shield)&&h.shield===m.end&&h.shield>time)q.selfShieldView={id:m.ownerId,team:h.team,x:h.x,y:h.y,now:time,end:h.shield};}combatFx.push(q);}
+    if(f.radius)effects.push({x:f.a.x,y:f.a.y,r:f.radius*(1.05-f.life/f.max*.3),life:f.life/f.max});
+   }
+  }
