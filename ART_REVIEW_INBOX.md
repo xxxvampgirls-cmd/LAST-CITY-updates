@@ -849,3 +849,12 @@ Existing .11.3 index already injects turboPrecinct044=1 default; first test conf
 - LAB046113-CANOPY-standalone-tree-2-broad.png — libfile_c6ec063d41fc81919a2b80e6cb649b13
 - LAB046113-CANOPY-standalone-tree-2-exact.png — libfile_2333f42d7fc081918e5726c0fe01edfc
 No new art/lab or public preview mutation. Preserve actor/collision/stealth and physical performance gates. No repeat unchanged cases.
+
+
+## ART-DESTRUCTION-HOUSE3-RD02.1 — 2026-12-30 22:03 IL
+Owner asked wall-box destruction after first prototype. Actual isolated Babylon WebGL stand (NOT in-game map frames), same existing House3 geometry source, new 16 thickness wall panels plus floor and dependent ceiling, 158 total parts +204 triangles. V2.1 1734 source exterior/pigment rays, 48/48 internal shared seam opposing triangles, actual local 6 total pieces incl one upper wall section with 15 others fixed, actual full149 detach (54 settled/95 capped), reset0 errors0, 48 active cap. Exact branch 45f1562fc0a0dfab489c1266296aa4f6c76d96c2. Review visible opening, rubble silhouette and quality of the intact house; do not mistake prototype for artistry 9/10. Roof still single original large shell, settle approximated, no arbitrarily sliced geometry, full-match v1 sidecar CPU proof only; strict existing readiness hold, no phone FPS. User received previous v2 real video and current local wall frame. Preserve gameplay and current stable/Render. Real original standalone frames:
+- LAST-CITY-RD02.1-House3-intact.png — libfile_7386dd609fb4819183ba36aa89172d14
+- LAST-CITY-RD02.1-House3-wall-opening.png — libfile_19cc35295624819188470fd3c2c0a963
+- LAST-CITY-RD02.1-House3-collapse.png — libfile_bde97f10e6a48191be214002f9537194
+- LAST-CITY-RD02.1-House3-restored.png — libfile_874878bdf400819195156f563544be91
+- LAST-CITY-House3-Wall-Collapse-RD02.mp4 (previous v2 recorded frames, not v2.1) — libfile_f61a2d2ed3288191ab2bfad0513c70aa
