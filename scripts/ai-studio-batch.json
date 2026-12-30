@@ -1,0 +1,10 @@
+{
+  "id": "Sakura-222-factory-01",
+  "source": "a09e073ff36f5eeaffa7cee15db92b08d267626c",
+  "tasks": [
+    {"role":"WORLD", "seeds":[721,722,723], "budget":2000},
+    {"role":"ARCHITECT", "seeds":[811,812,813]},
+    {"role":"ENGINE"},
+    {"role":"QA", "seeds":[901,902,903]}
+  ]
+}
