@@ -358,3 +358,6 @@ PR #115, #112, #106, #105, #102, #93: head уже входит в историю
 - #207 merged `048c969a44adf38fce3633bf5bc0992dbf1143ab`; exact head 3271f6de44664ebb35cb7dd83f3ab565d562d682; CI 51805161946 6/6, 14 Cloudflare blobs confirmed. Neo-Tokyo separate test candidate.
 
 - `classic/ice-world-frost8-dec26`: изолированный зимний кандидат Classic 180.0 от main 3bf64cd903e37cdcc83f87e73c91883ffd7b92dc; одобрение владельца 26.12 08:41 IL, только после CI.
+
+
+- 30.12 21:52 — `dot/lab-dynamic-destruction` base88abe5a262f48c7450b8dc9b4d3037f4b8a9d314, head fe3ffc008a2f46541369888d585823449d858e4c: new files only arena/destruction-lab, original asset reused via exact source hash. No publication/merge, actual 5×5 and visual/device gates. `dot/lab-starglade-audit` same base, isolated original source/QA candidate modules/docs only, no Codex/edit overlap. No stable181.1 or Render changes.
