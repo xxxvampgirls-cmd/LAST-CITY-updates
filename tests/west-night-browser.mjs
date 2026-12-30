@@ -48,7 +48,10 @@ try{
    const atmosphere=createAtmosphere(B,scene,true,false)
    await atmosphere.prepare(true)
    const cam={x:525.83496,y:455.33203},w={index:0,size:3000,groves:[],
-     bush:[{x:590,y:514,r:46},{x:1900,y:1900,r:52}],
+     // West approach coordinates from the existing Classic citadelPlan fixture.
+     bush:[{x:516.443729017135,y:834.432249502499,r:49,zone:'cover'},
+       {x:639.1768708114333,y:838.730995071065,r:45,zone:'cover'},
+       {x:955,y:638,r:45,zone:'cover'},{x:590,y:514,r:46,zone:'decoration'}],
      river:{bridges:[cam],stream:q=>({x:q+35,y:q-35})}}
    const height=()=>0
    function draw(time,mode,occupied=false){
@@ -71,7 +74,11 @@ try{
    let compiled=0
    engine.onBeforeShaderCompilationObservable.add(()=>compiled++)
    const cycle=[100,300,390,470,580].map((t,i)=>draw(t,i%2))
-   const fingerprint=()=>JSON.stringify(Array.from(scene.getMeshByName('tower dust sprites')._thinInstanceDataStorage.matrixData))
+   const fingerprint=()=>{
+     const mesh=scene.getMeshByName('tower dust sprites')
+     return JSON.stringify([Array.from(mesh._thinInstanceDataStorage.matrixData),
+       Array.from(Object.values(mesh._userThinInstanceBuffersStorage.data)[0])])
+   }
    draw(390,0);const empty=fingerprint();draw(390,0,true)
    if(empty!==fingerprint())throw Error('occupancy leak')
    for(let i=0;i<48;i++)draw(i*10,i%2)
@@ -83,7 +90,7 @@ try{
 
  assert.equal(result.compiled,0)
  assert.deepEqual(result.cycle.map(r=>r[0]),['day','sunset','night','dawn','day'])
- assert.deepEqual(result.cycle.map(r=>r[1]),[0,4,4,4,0])
+ assert.deepEqual(result.cycle.map(r=>r[1]),[0,8,8,8,0])
  assert(result.cycle[2][2]>0)
  if(!process.argv.includes('--atmosphere-only')){
    assert.equal(result.targets,8)

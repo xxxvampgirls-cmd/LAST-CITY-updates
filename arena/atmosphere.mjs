@@ -53,7 +53,7 @@ export function createAtmosphere(B,scene,mobile,fast){
      Math.hypot(b.x-525.83496,b.y-455.33203)<.02);
    westWorld=w;
    // Static cover only. Never sample visibility, occupants or stealth state.
-   westCover=westBridge&&(w.bush||[]).filter(p=>p.r>0&&Math.hypot(p.x-westBridge.x,p.y-westBridge.y)<325)
+   westCover=westBridge&&(w.bush||[]).filter(p=>p.zone==='cover'&&p.r>0&&Math.hypot(p.x-westBridge.x,p.y-westBridge.y)<425)
      .map(({x,y,r})=>({x,y,r,h:height(x,y),seed:x*.17+y*.37}));
  }
  const west=westBridge;
@@ -103,7 +103,7 @@ export function createAtmosphere(B,scene,mobile,fast){
  // Do not place haze on bridge decks or into the riverbed. The dedicated
  // texture and material are both cool and feathered; alpha stays low globally.
  const haze=Math.max(sky?.mist||0,glow*.54);
- if(mist&&w.index===0&&haze>.05&&w.river?.stream&&!fast&&v.cw/v.scale<1550){
+ if(mist&&w.index===0&&haze>(glow>0?0:.05)&&w.river?.stream&&!fast&&v.cw/v.scale<1550){
   const pitch=-Math.atan2(v.sin||.65,v.cos||.76),yaw=Math.atan2(-(v.sa||0),v.ca??1);
   const base=(cam.x+cam.y)*.5,limit=mobile?4:8;
   mist.mat.alpha=Math.min(.16,haze*.16);
