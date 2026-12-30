@@ -858,3 +858,17 @@ Owner asked wall-box destruction after first prototype. Actual isolated Babylon 
 - LAST-CITY-RD02.1-House3-collapse.png — libfile_bde97f10e6a48191be214002f9537194
 - LAST-CITY-RD02.1-House3-restored.png — libfile_874878bdf400819195156f563544be91
 - LAST-CITY-House3-Wall-Collapse-RD02.mp4 (previous v2 recorded frames, not v2.1) — libfile_f61a2d2ed3288191ab2bfad0513c70aa
+
+
+## ART-EFFECT-FACTORY-RD01 — 2026-12-30 22:20 IL
+Owner original effects recreation R&D. Actual independent Babylon WebGL2 stand (not full match/map) loaded exact own Final04 Mayk+Sword_Idle 31,212 visible triangles incl weapon, existing current minion3237, existing Q tower8444. First material black ART REJECT, targeted original unlit shader exact2ed8ac84... corrected native color. Native 10 frozen phase captures, baseline-subtracted ROI ally zone10365 teal/134 red, enemy8356 red/283 teal; impact1708 teal/2 changed dark. Source 11/11, cap stress first core unchanged 864 requests peak48/256, native192/6 batches; corrected 12 callbacks native182/6, reset0, no errors. Source branch 451bbcab66cbe037093e8f540fa7d13bab640edc, draft PR227 against personal test branch only; no gameplay integration, no hardware FPS, no art acceptance. First eight preview effects subtle; trail/dash/shield need art judgment, distinguish clear telegraphs vs rest, avoid blanket bloom and copying Starglade. Actual source radius is preview only; game must respect authored ability timing and shape. Critique actual original frames, compare ally/enemy and meaningful opacity, give actionable specific improvements. No fake art score. Files:
+- LAST-CITY-FX-RD01-impact.png — libfile_60e28f8ad2208191be5f987d1c7171bc
+- LAST-CITY-FX-RD01-trail.png — libfile_309b90094030819188f1c51e2c105d0e
+- LAST-CITY-FX-RD01-zone.png — libfile_ea7de769ba848191b66c3cd5af561f8c
+- LAST-CITY-FX-RD01-wave.png — libfile_f3e501ebd47481918b9030dbd0c1e603
+- LAST-CITY-FX-RD01-shield.png — libfile_7c450acb621c8191a83199c0df898e35
+- LAST-CITY-FX-RD01-dash.png — libfile_93803e8340488191b1729a2d6dd24907
+- LAST-CITY-FX-RD01-slow.png — libfile_94fc9901e11c81919d38b1c93974603c
+- LAST-CITY-FX-RD01-respawn.png — libfile_b05216ccedf081919801d135b31715f4
+- LAST-CITY-FX-RD01-respawn-phase.png — libfile_57c05b775468819193998bbdb688c735
+- LAST-CITY-FX-RD01-zone-enemy.png — libfile_5766b7da19e88191be776f883ff98201
