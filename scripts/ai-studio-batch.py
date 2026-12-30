@@ -428,21 +428,16 @@ def dispatch(data, manifest, root, node, version, timeout):
         role = task["role"]
         payload = {k: v for k, v in task.items() if k not in ("priority", "needs", "locks", "retries")}
         payload["prerequisites"] = deps
-        for i in range(task.get("retries", 0)+1):
-            try:
-                with contextlib.ExitStack() as stack:
-                    for name in sorted(task.get("locks", [])):
-                        stack.enter_context(lock(root / ("resource-" + name.lower() + ".lock")))
-                    result = execute(payload, root / "cache", node, version, timeout)
-            except OSError as err:
-                result = dict(role=role, status="blocked", reason=str(err), seconds=0)
-            result["tries"] = i+1
-            if result["status"] != "blocked" or STOP.is_set():
-                return result
-            if i < task.get("retries", 0):
-                STOP.wait(.25 * (i+1))
+        try:
+            with contextlib.ExitStack() as stack:
+                for name in sorted(task.get("locks", [])):
+                    stack.enter_context(lock(root / ("resource-" + name.lower() + ".lock")))
+                result = execute(payload, root / "cache", node, version, timeout)
+        except OSError as err:
+            result = dict(role=role, status="blocked", reason=str(err), seconds=0)
         return result
 
+    attempts, retry_at = {}, {}
     with futures.ThreadPoolExecutor(max_workers=slots) as pool:
         while waiting or running:
             for task in waiting[:]:
@@ -453,21 +448,38 @@ def dispatch(data, manifest, root, node, version, timeout):
                 locks = {n.lower() for n in task.get("locks", [])}
                 if STOP.is_set() or any(jobs[d]["status"] in ("blocked","rejected") for d in needs):
                     waiting.remove(task)
+                    retry_at.pop(role, None)
                     jobs[role] = dict(status="blocked", reason="cancelled or failed prerequisite", seconds=0)
                     continue
-                if busy & locks or any(jobs[d]["status"] != "validated" for d in needs):
+                if retry_at.get(role, 0) > time.monotonic() or busy & locks or any(jobs[d]["status"] != "validated" for d in needs):
                     continue
                 deps = {d: jobs[d]["key"] for d in needs}
                 waiting.remove(task)
                 busy.update(locks)
                 data["order"].append(role)
                 jobs[role] = dict(status="running")
-                running[pool.submit(launch, task, deps)] = (role, locks)
+                running[pool.submit(launch, task, deps)] = (task, locks)
+                retry_at.pop(role, None)
             atomic(manifest, data)
+            # A delayed retry consumes neither a slot nor a resource.
+            delay = None
+            if retry_at and len(running) < slots:
+                delay = max(0, min(retry_at.values()) - time.monotonic())
+                if not running and delay:
+                    STOP.wait(delay)
             if running:
-                for future in futures.wait(running, return_when=futures.FIRST_COMPLETED).done:
-                    role, resources = running.pop(future)
-                    jobs[role] = future.result()
+                for future in futures.wait(running, timeout=delay or None, return_when=futures.FIRST_COMPLETED).done:
+                    task, resources = running.pop(future)
+                    role = task["role"]
+                    result = future.result()
+                    attempts[role] = result["tries"] = attempts.get(role, 0) + 1
+                    if (result["status"] == "blocked" and not STOP.is_set()
+                            and attempts[role] <= task.get("retries", 0)):
+                        retry_at[role] = time.monotonic() + .25 * attempts[role]
+                        result["status"] = "retrying"
+                        waiting.append(task)
+                        waiting.sort(key=lambda t: -t.get("priority", 0))
+                    jobs[role] = result
                     busy.difference_update(resources)
                     atomic(manifest, data)
 
