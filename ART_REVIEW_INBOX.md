@@ -872,3 +872,13 @@ Owner original effects recreation R&D. Actual independent Babylon WebGL2 stand (
 - LAST-CITY-FX-RD01-respawn.png — libfile_b05216ccedf081919801d135b31715f4
 - LAST-CITY-FX-RD01-respawn-phase.png — libfile_57c05b775468819193998bbdb688c735
 - LAST-CITY-FX-RD01-zone-enemy.png — libfile_5766b7da19e88191be776f883ff98201
+
+
+## ART-CODEX-225-226-228-INTEGRATION-1230 — 2026-12-30 22:41 IL
+Owner explicitly withheld artistic approval of the 102 offline frames. These are four actual captured original game frames from existing LAB046.11.3 immutable57ec523b + five private exact integrated routes, not offline lab models; 10 native rigs, valid full match 915.366 game seconds score35:26, one base0, nav841 unchanged, no page errors, strict startup229.623s>90 HOLD. Actual West PR226 day count0, third-person night0 (no claim of third-person flies), overhead night 8 new west particles (2 low pools + 6 flies) within total17 existing dust batch, haze1; actual night/day camera controlled not flag-off A/B. Minion original texture 110 active, no added triangles/draws. PR228 one actual exterior House1 x431 y3066, conservative exact protected upper P/N/C and lower footprint, actual mesh 3586→4246 (+660), same material and authored matrix, one instance. Attempted native original comparison invalid because candidate re-enabled by world update; NOT presented as art A/B. Other rock/tree/tower/Retro held by exact source/LOD/role gates. PR225 source observation422 HTTP, 324 unknown, 3 errors, 2 missing, zero known mismatch; strict closure HOLD. Existing personal TEST PR223 now head7e32c9ba1884bdda8642a89d4f2717acda7b449b LAB046.11.4, candidate world scope only, no stable merge. Review actual west illumination, exterior house foundation and composition as available; return specific actionable art defects, no blanket acceptance. Real original files uploaded to Library:
+- LAB046113-CODEX-integration-actual-frames.jpg — libfile_e881eff75b6081919595742f4fa66fa0
+- LAB046113-CODEX-single-house-day.png — libfile_e2fe23aeeebc81919ba2cac9f8db4c34
+- LAB046113-CODEX-west-day-third.png — libfile_d8fecd9be5e081919d0c80acfa0db529
+- LAB046113-CODEX-west-night-third.png — libfile_270550a22d748191935631e6a46000b0
+- LAB046113-CODEX-west-night-overhead.png — libfile_a3cfabedf874819181cd759fc62c3f7d
+Independent GPT receipt/review NOT yet verified. No 102-image claim.
