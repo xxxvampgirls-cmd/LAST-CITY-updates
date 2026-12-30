@@ -19,14 +19,50 @@ digest = hashlib.sha256(raw).hexdigest()
 key = hashlib.sha256(studio['encode']([json.loads(raw),args.commit,args.tree])).hexdigest()
 folder = state / 'player-spy' / key
 folder.mkdir(parents=True,exist_ok=True)
+def check_receipt(dest):
+    receipt = dest / 'receipt.json'
+    evidence = json.loads(receipt.read_bytes())
+    if evidence['commit'] != args.commit or evidence['tree'] != args.tree:
+        raise SystemExit('HOLD: cached identity mismatch')
+    manifest = (dest / 'manifest.json').read_bytes()
+    if hashlib.sha256(manifest).hexdigest() != evidence['digest'] or json.loads(manifest) != json.loads(raw):
+        raise SystemExit('HOLD: cached manifest drift')
+    if evidence['status'] == 'OBSERVED':
+        if (not evidence.get('strictReady') or evidence['errors'] or evidence['candidates']
+                or len(evidence['shots']) < 2 or not evidence['match'][-1]['over']
+                or evidence['match'][-1]['winner'] not in (0, 1)):
+            raise SystemExit('HOLD: incomplete cached observation')
+        sources = json.loads(manifest)['sources']
+        if {row['path'] for row in evidence['sources']} != set(sources):
+            raise SystemExit('HOLD: incomplete source records')
+        for row in evidence['sources']:
+            if any(row[k] != sources[row['path']][k] for k in ('bytes','sha256')):
+                raise SystemExit('HOLD: cached source mismatch')
+        images = [('lobby.png', evidence['ui'])]
+        for shot in evidence['shots']:
+            if not shot['native'] or shot['commit'] != args.commit or not shot['phase']:
+                raise SystemExit('HOLD: cached capture invalid')
+            images.append((shot['name'],shot['sha256']))
+        for name, expected in images:
+            path = (dest / name).resolve(strict=True)
+            if path.parent != dest.resolve() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                raise SystemExit('HOLD: image proof mismatch')
+    print(receipt,evidence['status'])
+    raise SystemExit(0 if evidence['status']=='OBSERVED' else 2)
+
+
+# Unchanged polls read completed receipts without contending with another renderer.
+for attempt in range(2):
+    dest = folder / str(attempt)
+    if (dest / 'receipt.json').exists():
+        check_receipt(dest)
+
 with studio['lock'](state / 'resource-renderer.lock'):
     for attempt in range(2):
         dest = folder / str(attempt)
         receipt = dest / 'receipt.json'
         if receipt.exists():
-            status = json.loads(receipt.read_bytes())['status']
-            print(receipt,status)
-            raise SystemExit(0 if status=='OBSERVED' else 2)
+            check_receipt(dest)
         if dest.exists():
             continue
         dest.mkdir()
@@ -39,6 +75,5 @@ with studio['lock'](state / 'resource-renderer.lock'):
             print('HOLD timeout',dest)
             raise SystemExit(2)
         if receipt.exists():
-            print(receipt)
-            raise SystemExit(result.returncode)
+            check_receipt(dest)
     raise SystemExit('HOLD: crash budget exhausted')
