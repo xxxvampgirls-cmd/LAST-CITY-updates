@@ -11,52 +11,53 @@ jobs:
   targeted:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         include:
-          - package: duel-arrival
-            pass: A
-            path: tests/factory-real-production-duel-arrival
-    outputs:
-      run_fixture: ${{ steps.fixture_scope.outputs.run }}
+          - package: hot-pine
+            path: tests/factory-real-production-fastqa-hot-pine
+            base: a71a22d0096f517f996798521b1166415fde208f
+            entry: benchmark.cjs
+          - package: fast-pace
+            path: tests/factory-real-production-fastqa-pace
+            base: 387d76f9cfcb6a3515c846b1d7a986a56808faf8
+            entry: run-pace-benchmark.cjs
     env:
-      FACTORY_PASS: ${{ matrix.pass }}
       QA_REPO_ROOT: ${{ github.workspace }}
-      QA_ECONOMY_OUT: qa-sync-evidence
-      QA_DIRECTIONAL_OUT: qa-sync-evidence
       QA_MASS_OUT: qa-sync-evidence
+      QA_PACE_OUT: qa-sync-evidence
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only new coordinated fixtures
+      - name: Only approved FAST QA measurement
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Duel-Arrival-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[FAST-QA-Benchmark]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
           node-version: '22'
       - if: steps.fixture_scope.outputs.run == 'true'
-        run: git fetch --no-tags --depth=1 origin a71a22d0096f517f996798521b1166415fde208f
-      - if: steps.fixture_scope.outputs.run == 'true'
-        run: git checkout a71a22d0096f517f996798521b1166415fde208f -- arena
-      - name: Exact source preflight
-        if: steps.fixture_scope.outputs.run == 'true'
+        run: |
+          git fetch --no-tags --depth=1 origin ${{ matrix.base }}
+          git checkout ${{ matrix.base }} -- arena
+      - name: Exact hot source preflight
+        if: steps.fixture_scope.outputs.run == 'true' && matrix.package == 'hot-pine'
         run: node ${{ matrix.path }}/run.cjs --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npx playwright-core install --with-deps chromium
-      - name: Actual new game scenario
+      - name: Actual comparable workload
         if: steps.fixture_scope.outputs.run == 'true'
-        run: node ${{ matrix.path }}/run.cjs
+        run: node ${{ matrix.path }}/${{ matrix.entry }}
       - uses: actions/upload-artifact@v4
         if: always() && steps.fixture_scope.outputs.run == 'true'
         with:
-          name: qa-${{ matrix.package }}-${{ matrix.pass }}
+          name: qa-${{ matrix.package }}
           path: qa-sync-evidence/
           if-no-files-found: warn

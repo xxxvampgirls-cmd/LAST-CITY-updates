@@ -90,7 +90,32 @@ on:
 permissions:
   contents: read
 jobs:
+  qa-scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run_full: ${{ steps.scope.outputs.run_full }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exact generic CI scope (fail closed to full)
+        id: scope
+        env:
+          QA_EVENT_PATH: ${{ github.event_path }}
+          QA_EVENT_NAME: ${{ github.event_name }}
+          QA_MERGE_SHA: ${{ github.sha }}
+        run: |
+          git cat-file -e 1d053c68431cbe978305767bbcbf58ea2fc68cea^{commit} 2>/dev/null || git fetch --no-tags --depth=1 origin 1d053c68431cbe978305767bbcbf58ea2fc68cea || true
+          git cat-file -e a71a22d0096f517f996798521b1166415fde208f^{commit} 2>/dev/null || git fetch --no-tags --depth=1 origin a71a22d0096f517f996798521b1166415fde208f || true
+          node --test tests/classic-ci-scope.test.cjs
+          node scripts/classic-ci-scope.cjs
   browser:
+    needs: qa-scope
+    if: ${{ always() && needs.qa-scope.outputs.run_full != 'false' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -123,6 +148,8 @@ jobs:
           path: '*.jpg'
 
   classic-stage:
+    needs: qa-scope
+    if: ${{ always() && needs.qa-scope.outputs.run_full != 'false' }}
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ matrix.suite == 'behavior' && 40 || 20 }}
     strategy:
