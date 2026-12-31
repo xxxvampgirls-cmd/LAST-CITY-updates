@@ -1,8 +1,8 @@
-name: Classic Authentic Recall Arrival FX (CI only)
+name: Classic Living Night West Motion (CI only)
 on:
   pull_request:
     paths:
-      - 'tests/recall-arrival/**'
+      - 'tests/west-night-motion/**'
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
@@ -22,20 +22,18 @@ jobs:
       - run: git fetch --no-tags --depth=1 origin 7e32c9ba1884bdda8642a89d4f2717acda7b449b
       - name: Verify exact already-tested candidate files and syntax
         run: |
-          node --check tests/recall-arrival/run.cjs
-          cd tests/recall-arrival
-          echo '60f0da3faeb7061d21c150dfc9cb7ffad2dea520622d75f2940f7ec145e17078  premium-effect-factory.mjs' | sha256sum -c -
-          echo '6915b137c980510388d343f5e1d351cec0f13353453d5422a0270284c242d1a8  effect-visuals-catalog.mjs' | sha256sum -c -
-          echo 'bbd9fe77f01e75941334c75472619ae052be8beb42f9d22d9d5cbabfdbca38ce  atmosphere.candidate.mjs' | sha256sum -c -
-          echo 'f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b  projectile-adapter.mjs' | sha256sum -c -
-          echo '4845cec14a4892225a18560f302efd4e93e97bbbfe150a7ad9a627318381dd48  classic-weapon-kit-premium-factory.candidate.mjs' | sha256sum -c -
+          node --check tests/west-night-motion/run.cjs
+          cd tests/west-night-motion
+          echo 'bb117a7f7968e5ebc232736b2365ed349a2568a1b500e380d14a43b997fbc26b  run.cjs' | sha256sum -c -
+          echo '57919622b5e3d6dccc8a5fc09c3f7a7648f843d7d63fb6e5983d351ab8d3582d  pins.json' | sha256sum -c -
+          echo 'fcbf807b608d39b09f078b4199baae2a2798fbaade6ac9b93d9774cbef6dd219  atmosphere.motion.candidate.mjs' | sha256sum -c -
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Actual existing home-button recall, one native renderer, matched visual evidence
-        run: node tests/recall-arrival/run.cjs
+      - name: Existing west night composition, one actual renderer and temporal witnesses
+        run: node tests/west-night-motion/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-recall-arrival-evidence
-          path: qa-recall-arrival-evidence/
+          name: qa-west-night-motion-evidence
+          path: qa-west-night-motion-evidence/
           if-no-files-found: warn
