@@ -2,7 +2,14 @@ import {treasury,combat} from './classic-combat.mjs?v=1810';
 // Original reusable GPU batches for combat and atmosphere. No mesh creation during combat.
 export function createAtmosphere(B,scene,mobile,fast){
  const livingNight=new URLSearchParams(globalThis.location?.search).get('livingNightWest')==='1';
+ const westThirdEnabled=livingNight&&new URLSearchParams(globalThis.location?.search).get('livingNightWestThird')==='1';
  let westBridge=null,westCover=null,westWorld=null,westCount=0;
+ const premiumRequested=new URLSearchParams(globalThis.location?.search).get('premiumEffectFactory')==='1';
+ let premiumFactory=null,premiumFrameStats=null;const emptyPremium={projectiles:new Set(),respawns:new Set(),impacts:new Set(),dashes:new Set(),recalls:new Set(),guards:new Set(),heavies:new Set(),blooms:new Set(),duelArrivals:new Set(),oniWaves:new Set()};
+ async function preparePremiumFactory(){if(!premiumRequested||premiumFactory)return;let f=null;try{const m=await import('./premium-effect-factory.mjs');f=m.createPremiumEffectFactory(B,scene);if(!await f.prepare()||!f.setEnabled(true)){f.dispose();return;}premiumFactory=f;
+  if(typeof window!=='undefined'){window.setPremiumEffectFactory=on=>premiumFactory?.setEnabled(on)??false;window.premiumEffectFactoryInspect=()=>({...premiumFactory?.info(),legacy:premiumFrameStats});}
+ }catch{f?.dispose();premiumFactory=null;}}
+ function releasePremiumFactory(){premiumFactory?.dispose();premiumFactory=null;premiumFrameStats=null;if(premiumRequested&&typeof window!=='undefined'){delete window.setPremiumEffectFactory;delete window.premiumEffectFactoryInspect;}}
  const limit=mobile?120:240,groups=[],matrix=B.Matrix.Identity(),sc=new B.Vector3(),pos=new B.Vector3(),rot=new B.Quaternion();
  function batch(name,geometry,hex,count,alpha=1){const mat=new B.StandardMaterial(name,scene);mat.disableLighting=true;mat.emissiveColor=B.Color3.FromHexString(hex);mat.diffuseColor=B.Color3.Black();mat.alpha=alpha;mat.backFaceCulling=false;mat.disableDepthWrite=alpha<1;geometry.material=mat;geometry.isPickable=false;geometry.alwaysSelectAsActiveMesh=true;const data=new Float32Array(count*16);geometry.thinInstanceSetBuffer('matrix',data,16,false);geometry.thinInstanceCount=0;geometry.setEnabled(false);let b={mesh:geometry,mat,data,n:0,max:count};groups.push(b);return b}
  const sparks=batch('impact-sparks',B.MeshBuilder.CreatePolyhedron('sparks',{type:1,size:1},scene),'#ffcb7d',160,.88);
@@ -46,7 +53,8 @@ export function createAtmosphere(B,scene,mobile,fast){
  const money=treasury(B,scene,batch,put,mobile);
  function makeWindMist(){if(windMist)return windMist;windMist=batch('night blizzard ribbons',B.MeshBuilder.CreatePlane('wind ribbons',{size:1},scene),'#dceef6',mobile?28:44,.75);windTexture=new B.DynamicTexture('wind-ribbon-alpha',{width:128,height:48},scene,false);const c=windTexture.getContext();c.clearRect(0,0,128,48);for(let i=0;i<5;i++){const x=20+i*22,y=24+Math.sin(i*1.8)*6;c.save();c.translate(x,y);c.scale(1,.37);const g=c.createRadialGradient(0,0,0,0,0,27);g.addColorStop(0,'rgba(230,247,255,.55)');g.addColorStop(.45,'rgba(212,237,248,.26)');g.addColorStop(1,'rgba(212,237,248,0)');c.fillStyle=g;c.fillRect(-27,-27,54,54);c.restore()}windTexture.hasAlpha=true;windTexture.update(false);windMist.mat.diffuseTexture=windTexture;windMist.mat.emissiveTexture=windTexture;windMist.mat.emissiveColor=B.Color3.White();windMist.mat.useAlphaFromDiffuseTexture=true;return windMist;}
  function update(v,w,height,sky=null){towerDustCount=0;mistCount=0;if(w.index!==0){releaseDust();releaseMist()}else {if(v.towerDust?.length&&!dust)makeDust();if((sky?.mist>.05||v.nightLairs?.length&&v.time%480>=330&&v.time%480<466)&&!mist&&!fast)makeMist()}for(let b of groups)b.n=0;let t=v.time||0,cam=v.cam;
- money(v,height);battle(v,height);
+ const premiumFrame=premiumFactory?.frame(v,w,height)??emptyPremium;
+ money(v,height);battle(premiumFrame.respawns.size||premiumFrame.impacts.size||premiumFrame.dashes.size||premiumFrame.recalls.size||premiumFrame.guards.size||premiumFrame.heavies.size||premiumFrame.blooms.size||premiumFrame.duelArrivals.size||premiumFrame.oniWaves.size?{...v,premiumRecallAccents:premiumFrame.recalls,premiumGuardAccents:premiumFrame.guards,premiumHeavyAccents:premiumFrame.heavies,premiumSakuraBlooms:premiumFrame.blooms,premiumDuelArrivals:premiumFrame.duelArrivals,premiumOniWaves:premiumFrame.oniWaves,combatFx:v.combatFx.filter(f=>!premiumFrame.respawns.has(f)&&!premiumFrame.impacts.has(f)&&!premiumFrame.dashes.has(f))}:v,height);
  westCount=0;
  if(livingNight&&westWorld!==w){
    westBridge=w.index===0&&w.size===3000&&w.river?.bridges?.find(b=>
@@ -59,8 +67,15 @@ export function createAtmosphere(B,scene,mobile,fast){
  const west=westBridge;
  const westFade=west?Math.max(0,Math.min(1,(650-Math.hypot(cam.x-west.x,cam.y-west.y))/200)):0;
  const glow=westFade*(sky?.firefly||0);
- if(dust&&w.index===0&&v.cw/v.scale<1550){
+ // Perspective projection uses a pseudo-scale; never compare it against ortho width.
+ const normalRange=v.cw/v.scale<1550,forward=v.thirdPerson?.forward;
+ const validForward=forward&&[forward.x,forward.y,forward.z].every(Number.isFinite)&&Math.hypot(forward.x,forward.y)>.001;
+ const westThird=!!(westThirdEnabled&&validForward&&west&&glow>0&&v.zoom>=.04&&!v.cameraFree);
+ const coverPitch=westThird?-Math.atan2(forward.z,Math.hypot(forward.x,forward.y)): -Math.atan2(v.sin||.65,v.cos||.76);
+ const coverYaw=westThird?Math.atan2(forward.x,forward.y):Math.atan2(-(v.sa||0),v.ca??1);
+ if(dust&&w.index===0&&(normalRange||westThird)){
   const pitch=-Math.atan2(v.sin||.65,v.cos||.76),yaw=Math.atan2(-(v.sa||0),v.ca??1);
+  if(normalRange){
   for(const f of v.towerDust||[]){
    const elapsed=1-f.life/f.max,number=fast?6:mobile?10:16,scale=f.large?1.55:1;
    for(let j=0;j<number&&dust.n<dust.max;j++){
@@ -83,6 +98,7 @@ export function createAtmosphere(B,scene,mobile,fast){
     put(dust,lamp.x,lamp.y,lamp.z,lamp.size*1.4,lamp.size*1.4,1,pitch,yaw,0);halos++;
    }
   }
+  } // Original combat-dust/lamp range remains unchanged.
   if(glow>0){
    const start=dust.n,cap=Math.min(dust.max,start+(mobile?12:24));
    // Round robin across cover. Combat dust and existing lamp halos take priority.
@@ -94,7 +110,7 @@ export function createAtmosphere(B,scene,mobile,fast){
     const k=dust.n*4;
     dustColors[k]=j ? .89 : .21;dustColors[k+1]=1;dustColors[k+2]=j ? .39 : .92;
     dustColors[k+3]=glow*(j ? .88*pulse : .29);
-    put(dust,x,j?p.h+17+6*Math.sin(f+t*.84):height(x,z)+5,z,size,size,1,pitch,yaw);
+    put(dust,x,j?p.h+17+6*Math.sin(f+t*.84):height(x,z)+5,z,size,size,1,coverPitch,coverYaw);
    }
    westCount=dust.n-start;
   }
@@ -103,13 +119,13 @@ export function createAtmosphere(B,scene,mobile,fast){
  // Do not place haze on bridge decks or into the riverbed. The dedicated
  // texture and material are both cool and feathered; alpha stays low globally.
  const haze=Math.max(sky?.mist||0,glow*.54);
- if(mist&&w.index===0&&haze>(glow>0?0:.05)&&w.river?.stream&&!fast&&v.cw/v.scale<1550){
-  const pitch=-Math.atan2(v.sin||.65,v.cos||.76),yaw=Math.atan2(-(v.sa||0),v.ca??1);
+ if(mist&&w.index===0&&haze>(glow>0?0:.05)&&w.river?.stream&&!fast&&(normalRange||westThird)){
+  const pitch=coverPitch,yaw=coverYaw;
   const base=(cam.x+cam.y)*.5,limit=mobile?4:8;
   mist.mat.alpha=Math.min(.16,haze*.16);
   for(let j=0;j<limit;j++){
    const q=base+(j-(limit-1)*.5)*94+11*Math.sin(t*.07+j*2.1),point=w.river.stream(q);
-   if(glow>0&&!(sky?.mist>.05)&&Math.hypot(point.x-west.x,point.y-west.y)>330)continue;
+   if(glow>0&&(westThird&&!normalRange||!(sky?.mist>.05))&&Math.hypot(point.x-west.x,point.y-west.y)>330)continue;
    if((w.river.bridges||[]).some(b=>Math.hypot(b.x-point.x,b.y-point.y)<108))continue;
    put(mist,point.x,13+2*Math.sin(j*2.4+t*.11),point.y,75+13*Math.sin(j*1.7),13+2*Math.cos(j*2.4),1,pitch,yaw,.04*Math.sin(j));
    mistCount++;
@@ -124,7 +140,7 @@ export function createAtmosphere(B,scene,mobile,fast){
   }
  }
  for(let f of v.combatFx||[]){let life=Math.max(0,Math.min(1,f.life)),p=1-life,a=f.a,b=f.b;
- if(f.projectile&&b){let k=Math.min(1,f.windup?p*f.max/f.windup:p*1.7),pool=f.team===1?red:blue,dx=b.x-a.x,dz=b.y-a.y;for(let j=0;j<5&&pool.n<pool.max;j++){let u=Math.max(0,k-j*.035);put(pool,a.x+dx*u,height(a.x+dx*u,a.y+dz*u)+22+Math.sin(u*Math.PI)*8,a.y+dz*u,3.1-j*.48,3.1-j*.48,3.1-j*.48)}}
+ if(f.projectile&&b&&!premiumFrame.projectiles.has(f)){let k=Math.min(1,f.windup?p*f.max/f.windup:p*1.7),pool=f.team===1?red:blue,dx=b.x-a.x,dz=b.y-a.y;for(let j=0;j<5&&pool.n<pool.max;j++){let u=Math.max(0,k-j*.035);put(pool,a.x+dx*u,height(a.x+dx*u,a.y+dz*u)+22+Math.sin(u*Math.PI)*8,a.y+dz*u,3.1-j*.48,3.1-j*.48,3.1-j*.48)}}
  if(f.radius&&sparks.n<sparks.max){let r=f.radius,number=fast?5:10,lift=3+Math.sin(p*Math.PI)*16;for(let j=0;j<number&&sparks.n<sparks.max;j++){let angle=j*Math.PI*2/number+r*.01,dist=r*p*.73;put(sparks,a.x+Math.cos(angle)*dist,lift,a.y+Math.sin(angle)*dist,1.2+life*1.8,3+life*4,1.2+life*1.8,p*3,angle,p*4)}}
  if(f.destruction&&debris.n<debris.max){let lift=Math.max(1,Math.sin(p*Math.PI)*35);for(let j=0;j<14&&debris.n<debris.max;j++){let angle=j*2.39996,dist=p*(15+j*3);put(debris,a.x+Math.cos(angle)*dist,lift,a.y+Math.sin(angle)*dist,3+j%3,4+j%4,3+j%2,p*7,angle,p*4)}}
  }
@@ -161,7 +177,8 @@ export function createAtmosphere(B,scene,mobile,fast){
  if(w.ice&&v.iceSkids?.length&&v.cw/v.scale<1250){let n=0;for(const h of v.iceSkids){if(n>=(mobile?4:7)||Math.hypot(h.x-cam.x,h.y-cam.y)>400)continue;n++;for(let j=0;j<3&&blue.n<blue.max-24;j++){const u=((t*4.2+j*.31+h.id*.17)%1),d=4+u*15,dx=-Math.cos(h.heading)*d+Math.sin(h.heading)*(j-1)*3,dy=-Math.sin(h.heading)*d-Math.cos(h.heading)*(j-1)*3;put(blue,h.x+dx,height(h.x+dx,h.y+dy)+1.3+u*4,h.y+dy,.55+u*.5,.65,.55)}}}
  // Small intermittent glints only on real frozen surfaces; preserve the combat pool.
  if(w.ice&&!fast&&v.fxBudget!=='Low'&&v.cw/v.scale<1250){for(const p of w.ice.icePatches){if(blue.n>=blue.max-24||Math.hypot(p.x-cam.x,p.y-cam.y)>400)continue;let u=(t*.55+p.id*.27)%1;if(u>.17)continue;const x=p.x+Math.cos(p.angle)*p.rx*.24,z=p.y+Math.sin(p.angle)*p.rx*.24;put(blue,x,height(x,z)+.9,z,.65,.65,.65)}}
+ if(premiumFactory)premiumFrameStats={projectileInstances:blue.n+red.n,projectileBatches:Number(blue.n>0)+Number(red.n>0),totalProjectileRecords:(v.combatFx||[]).filter(f=>f.projectile&&f.b).length,acceptedProjectileRecords:premiumFrame.projectiles.size,acceptedRespawnRecords:premiumFrame.respawns.size,acceptedImpactRecords:premiumFrame.impacts.size,acceptedDashRecords:premiumFrame.dashes.size,acceptedRecallRecords:premiumFrame.recalls.size,acceptedGuardRecords:premiumFrame.guards.size,acceptedHeavyRecords:premiumFrame.heavies.size,acceptedBloomRecords:premiumFrame.blooms.size,acceptedDuelArrivalRecords:premiumFrame.duelArrivals.size,acceptedOniWaveRecords:premiumFrame.oniWaves.size};
  for(let b of groups){b.mesh.setEnabled(b.n>0);b.mesh.thinInstanceCount=b.n;if(b.n)b.mesh.thinInstanceBufferUpdated('matrix')}}
- return {update,westCount:()=>westCount,dustCount:()=>towerDustCount,mistCount:()=>mistCount,count:()=>groups.reduce((n,b)=>n+b.n,0),async prepare(sakura=false){if(sakura){makeDust();if(!fast)makeMist();battle.prepare()}else {releaseDust();releaseMist()}for(let b of groups){b.mesh.setEnabled(true);b.mesh.thinInstanceCount=1;await b.mat.forceCompilationAsync(b.mesh,{useInstances:true});if(b===sparks||b===blue||b===red||b===debris||b===petals||b===dust)b.mat.freeze();b.mesh.thinInstanceCount=0;b.mesh.setEnabled(false)}},dispose(){releaseDust();releaseMist();windTexture?.dispose();for(let b of groups){b.mesh.dispose();b.mat.dispose()}}}
+ return {update,westCount:()=>westCount,dustCount:()=>towerDustCount,mistCount:()=>mistCount,count:()=>groups.reduce((n,b)=>n+b.n,0),async prepare(sakura=false){if(sakura){makeDust();if(!fast)makeMist();battle.prepare()}else {releaseDust();releaseMist();releasePremiumFactory()}for(let b of groups){b.mesh.setEnabled(true);b.mesh.thinInstanceCount=1;await b.mat.forceCompilationAsync(b.mesh,{useInstances:true});if(b===sparks||b===blue||b===red||b===debris||b===petals||b===dust)b.mat.freeze();b.mesh.thinInstanceCount=0;b.mesh.setEnabled(false)}if(sakura&&premiumRequested)await preparePremiumFactory()},dispose(){releasePremiumFactory();releaseDust();releaseMist();windTexture?.dispose();for(let b of groups){b.mesh.dispose();b.mat.dispose()}}}
 }
 

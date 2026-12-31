@@ -1,3 +1,5 @@
+import {planArchitectureUV,createArchitectureSurface,applyArchitectureUV} from './premium-architecture.mjs';
+import {copyStaticVertexData} from './vertex-data-safe.mjs';
 import {captureMirrorRuinContact} from './mirror-contact-audit.mjs';
 import {ordinaryShrineSite,ordinaryShrineMatrix,buildOrdinaryShrinePair,captureOrdinaryShrineGround} from './ordinary-shrine-ground.mjs';
 import {prepareBridgeAssembly,bridgeAssemblyFrame} from './bridge-assembly.mjs';
@@ -483,6 +485,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
   let lastHX=NaN,lastHY=NaN,lastThirdEye=null,lastFarPose=null;const farFlora=new URLSearchParams(location.search).get('farview')==='1'&&new URLSearchParams(location.search).get('farflora')==='1',farFloraAudit=new URLSearchParams(location.search).has('farfloraAudit');const turboTreeFade=new URLSearchParams(location.search).get('turboPrecinct044')==='1';const useArch222=new URLSearchParams(location.search).get('artArchPr222')==='1';
   let droneCanopies=new Map(),lastDroneX=null,lastDroneY=null,droneCanopyFaded=0;
   let naturePrepared=null,natureActive=null,natureStatus={enabled:false};
+  let premiumArchitecture=null;
   let source='painted',worldInstances=0,lastX=NaN,lastY=NaN,lastWidth=NaN,lastHeight=NaN,lastCa=NaN,lastSa=NaN,lastPitch=NaN,lastWind=-1;
   const color=h=>B.Color3.FromHexString(h);
   const rgb=(r,g,b)=>new B.Color3(r,g,b);
@@ -614,7 +617,8 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
           art[key]={data:info.data,lods:item.levels};
         }
         if(focalProfile==='B'&&art.grass){
-          const src=library.get('grass');art['reed-focal']={data:Object.assign(new B.VertexData(),reedSilhouette(art.grass.data,src.cx,src.cz)),lods:art.grass.lods};
+          const src=library.get('grass');const desired=reedSilhouette(art.grass.data,src.cx,src.cz);
+          art['reed-focal']={data:params.get('natureVertexUpload')==='1'?copyStaticVertexData(B,art.grass.data,desired):Object.assign(new B.VertexData(),desired),lods:art.grass.lods};
         }
         const atlasNames={tree:'rounded-foliage-atlas.webp',green:'green-foliage-atlas.webp',rock:'stone-moss-albedo-atlas.jpg'};
         const atlases={};
@@ -1340,11 +1344,14 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       if(groupKey==='house:codex228-reference')data=library.get('house-codex228').data;
       const lanternTorou=key==='lantern'&&worldIndex===0&&new URLSearchParams(location.search).get('lanternTorou')==='1'?buildLanternTorou(info.data):null;
       if(lanternTorou){natureStatus.lanternTorou={ok:lanternTorou.ok,reason:lanternTorou.reason||null,report:lanternTorou.report||null,instances:items.length};if(lanternTorou.ok)data=Object.assign(new B.VertexData(),lanternTorou.data);}
-      if(tint&&data.colors&&!(art&&['limestone','basalt'].includes(key))){
+      const uploadEnabled=params.get('natureVertexUpload')==='1'&&worldIndex===0;
+       let uploadSource=uploadEnabled&&key==='reed-focal'?natureActive?.art?.grass?.data:null,uploadKind=uploadSource?'reed':null;
+       if(tint&&data.colors&&!(art&&['limestone','basalt'].includes(key))){
         const colors=Float32Array.from(data.colors,(v,i)=>i%4===3?v:Math.min(1,v*tint[i%4]));
-        data=Object.assign(new B.VertexData(),data,{colors});
+        if(uploadEnabled){uploadSource=data;uploadKind='pigment';data=copyStaticVertexData(B,data,{colors});}
+         else data=Object.assign(new B.VertexData(),data,{colors});
       }
-      if(rootSite&&art){const result=fitTreeRootContact(data,rootSite.matrix,valley,rootSite.species);data=Object.assign(new B.VertexData(),result.data);natureStatus.treeRootReports.push({...result.report,x:rootSite.x,y:rootSite.y,rootMatrix:rootSite.matrix});}
+      if(rootSite&&art){const result=fitTreeRootContact(data,rootSite.matrix,valley,rootSite.species);if(uploadEnabled){uploadSource=data;uploadKind='root';data=copyStaticVertexData(B,data,result.data);}else data=Object.assign(new B.VertexData(),result.data);natureStatus.treeRootReports.push({...result.report,x:rootSite.x,y:rootSite.y,rootMatrix:rootSite.matrix});}
       let westernRuinCandidate=null;
       if(turboTreeFade&&items.length===1&&['ruin-smart','ruin-architect'].includes(key)&&[WEST_ARCHITECTURE.ruinWest,WEST_ARCHITECTURE.ruinEast].some(p=>Math.hypot(items[0].x-p.x,items[0].y-p.y)<.001)){
         const a=items[0],nativeTerrain=createNativeTerrainHeight(B,scene,{x:a.x,z:a.y,radius:130}),nativeValley={...valley,land:(x,z)=>nativeTerrain.height(x,z)??NaN};
@@ -1356,12 +1363,28 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       else if(ruinCandidate?.ok)data=Object.assign(new B.VertexData(),ruinCandidate.data);
       let westShrineCandidate=null;if(groupKey==='shrine:west-precinct'){const nativeTerrain=createNativeTerrainHeight(B,scene,{x:WEST_SHRINE.x,z:WEST_SHRINE.z,radius:130});const nativeValley={...valley,land:(x,z)=>nativeTerrain.height(x,z)??NaN};westShrineCandidate=turboTreeFade?createWesternShrine(nativeValley,items[0],info,data):createShrinePrecinct(nativeValley,items[0],info,data);if(turboTreeFade&&!westShrineCandidate.ok){natureStatus.westernPrecinct??={};natureStatus.westernPrecinct.shrineFailed={ok:false,reason:westShrineCandidate.reason};westShrineCandidate=createShrinePrecinct(nativeValley,items[0],info,data);}if(!westShrineCandidate.ok)throw Error('West shrine candidate rejected '+westShrineCandidate.reason);westShrineCandidate=refineArch222Candidate(westShrineCandidate,info.data,'shrine',items[0],nativeTerrain);data=Object.assign(new B.VertexData(),westShrineCandidate.data);natureStatus.westShrineReport={...westShrineCandidate.report,terrainMeshes:nativeTerrain.terrainMeshes};}
       const artMat=art?(['crag','basalt','limestone','peak'].includes(key)?natureMats[key==='limestone'?'limestone':'rock']:['sakura','maple'].includes(base)?natureMats.tree:natureMats.green):null;
-      const chosenMat=(pairedRuin||westShrineCandidate?.ok||['ruin-smart','ruin-architect'].includes(key))?(villageRuinMat??=surface('Smart Ruin existing neutral trim')):artMat||(key.includes('_flow')?spray:wind?leaf:['crag','peak','ruin','guardian','wall','fall'].includes(base)?stone:wood);
+      let chosenMat=(pairedRuin||westShrineCandidate?.ok||['ruin-smart','ruin-architect'].includes(key))?(villageRuinMat??=surface('Smart Ruin existing neutral trim')):artMat||(key.includes('_flow')?spray:wind?leaf:['crag','peak','ruin','guardian','wall','fall'].includes(base)?stone:wood);
       if(pairedRuin)data=Object.assign(new B.VertexData(),pairedRuin.data);
       if(fittedShrine)data=Object.assign(new B.VertexData(),fittedShrine.data);
       const outletData=outletPlan?.ok&&Object.hasOwn(outletPlan.data,groupKey)?outletPlan.data[groupKey]:null;
       if(outletData)data=createOutletVertexData(B,outletData);
-      const mesh=geometry('classic / '+groupKey,data,chosenMat);
+      let archPlan=null;
+       if(worldIndex===0&&params.get('premiumArchitecture')==='1'&&['house','inn','shrine','forge'].includes(groupKey)&&chosenMat===wood&&!chosenMat.diffuseTexture&&!outletData&&!pairedRuin&&!fittedShrine){
+         const plan=planArchitectureUV(data);if(plan.ok){if(!premiumArchitecture){premiumArchitecture=createArchitectureSurface(B,scene,wood);materials.push(premiumArchitecture.material);textures.push(...premiumArchitecture.textures);}
+           archPlan=plan;chosenMat=premiumArchitecture.material;
+         }
+       }
+       const mesh=geometry('classic / '+groupKey,data,chosenMat);
+       if(archPlan)applyArchitectureUV(B,mesh,archPlan);
+       let uploadWitness=null;
+       if(uploadSource&&uploadKind){const channels=uploadKind==='pigment'?['colors']:['positions','normals'];
+         const keys={positions:B.VertexBuffer.PositionKind,normals:B.VertexBuffer.NormalKind,colors:B.VertexBuffer.ColorKind};
+         const rows=channels.map(k=>{const original=uploadSource[k],desired=data[k],actual=mesh.getVerticesData(keys[k]);if(!actual||actual.length!==desired.length||original.length!==desired.length||actual.some((v,i)=>Math.fround(v)!==Math.fround(desired[i])))throw Error('native vertex upload mismatch '+groupKey+':'+k);
+           return {channel:k,length:actual.length,changed:actual.reduce((n,v,i)=>n+(Math.fround(v)!==Math.fround(original[i])),0)};
+         });
+         const ix=mesh.getIndices();if(!ix||ix.length!==uploadSource.indices.length||ix.some((v,i)=>v!==uploadSource.indices[i]))throw Error('native vertex upload index drift '+groupKey);
+         uploadWitness={kind:uploadKind,rows,sourceVertices:uploadSource.positions.length/3,sourceIndices:uploadSource.indices.length};
+       }
       if(outletData){
         const checked=ensureOutletMesh(B,scene,mesh,groupKey,outletData,library.get(groupKey).data);
         natureStatus.outletGeometryValidation??={};natureStatus.outletGeometryValidation[groupKey]=checked;
@@ -1375,7 +1398,8 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         const ghost=new B.Mesh('canopy fade '+key,scene);
         if(direct)mesh.geometry.applyToMesh(ghost);else{batch.ghostLink=createSeparatedThinGeometry(B,mesh,ghost);if(!batch.ghostLink){mesh.geometry.applyToMesh(ghost);ghost.makeGeometryUnique();}}
         ghost.isPickable=false;ghost.alwaysSelectAsActiveMesh=true;
-        const translucent=art?surface('screened '+key):mesh.material.clone('screened '+key);
+        const translucent=art?surface('screened '+key):archPlan?wood.clone('screened '+key):mesh.material.clone('screened '+key);
+         if(archPlan){translucent.diffuseTexture=premiumArchitecture.textures[0];translucent.bumpTexture=premiumArchitecture.textures[1];}
         if(art){translucent.diffuseTexture=mesh.material.diffuseTexture;translucent.diffuseColor=mesh.material.diffuseColor.clone();translucent.emissiveColor=mesh.material.emissiveColor.clone();translucent.specularColor=mesh.material.specularColor.clone();if(artMat===natureMats.tree||artMat===natureMats.green){translucent.useAlphaFromDiffuseTexture=true;translucent.alphaCutOff=.44;translucent.transparencyMode=B.Material.MATERIAL_ALPHATESTANDBLEND;}else translucent.transparencyMode=B.Material.MATERIAL_ALPHABLEND;}
         else{translucent.transparencyMode=B.Material.MATERIAL_ALPHABLEND;materials.push(translucent);}
         translucent.alpha=.24;objects.push(ghost);ghost.material=translucent;
@@ -1464,7 +1488,9 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         }
       }
       if(useArch222&&items.length===1&&natureStatus.arch222?.[key]&&natureStatus.arch222[key].ok){batch.arch222={expected:data,matrix:items[0].matrix.slice(),sourceMaterial:chosenMat};}
-      batches.push(batch);worldInstances+=items.length;
+      if(archPlan)batch.premiumArchitecture={counts:archPlan.counts,uvLength:archPlan.uvs.length};
+      if(uploadWitness)batch.natureVertexUpload=uploadWitness;
+       batches.push(batch);worldInstances+=items.length;
     }
     return outletPlan;
   }
@@ -1478,6 +1504,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     if(villageRuinMat){villageRuinMat.diffuseTexture=null;villageRuinMat=null;}naturePools?.dispose();naturePools=null;livingNightCoverActive=false;natureRidgeMaterial=null;natureEmbeddedPeaks=0;
     deckBridges=[];bridgeCasters=[];nightLairCasters=[];bridgeState=null;bridgeVisuals=[];bridgeFragments=null;duelGround=null;
     for(const o of objects)o.dispose();
+    premiumArchitecture=null;
     for(const m of materials)m.dispose();
     for(const t of textures)t.dispose();
     objects=[];materials=[];textures=[];batches=[];water=null;foam=null;riverMat=null;lastSky=null;nightGlowMat=null;
@@ -1804,11 +1831,16 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
   }
   if(typeof window!=='undefined'&&new URLSearchParams(location.search).get('quarryLights')==='1')window.quarryLightsInspect=()=>{const b=batches.find(x=>x.key==='lantern-focal');return {plans:b?.extraLightPlans||[],pool:naturePools?.info(),baseVisible:b?.shown.length||0,lightCount:b?.lightCount||0,enabled:b?.light?.isEnabled()||false,sourceTriangles:b?.light?.getTotalIndices()/3,mat:b?.light?.material?.name,sceneLightCount:scene.lights.length};};
   if(typeof window!=='undefined')window.naturePreviewInspect=()=>({status:natureStatus,pools:naturePools?.info()||null,embeddedExteriorPeaks:natureEmbeddedPeaks,active:!!natureActive,batches:batches.filter(b=>b.engine2Landmark||b.engine2RockActive||b.engine2OrdinaryAiryActive||['pine','bamboo','grass','flower','bush','cedar','vermilion'].includes(b.key)).map(b=>({key:b.key,items:b.items.length,visible:b.shown.length,ghost:b.ghost?.isEnabled()||false,level:b.level,triangles:b.mesh.getTotalIndices()/3,alphaTest:b.mesh.material.needAlphaTesting()})),total:batches.reduce((n,b)=>n+b.items.length,0)});
-  return {prepare,setup,update,clear,preflightBridgeFragments,westBridgeLampAnchor:()=>valley&&natureActive?selectWestBridgeLamp(valley.bridges[0],batches,B.VertexBuffer.PositionKind):null,bindVillageRuinTrim:tex=>{if(villageRuinMat&&tex){villageRuinMat.diffuseTexture=tex;for(const b of batches)if(b.precinctRuin&&b.ghost)b.ghost.material.diffuseTexture=tex;}},shadowCasters:()=>batches.filter(b=>/^(sakura|maple|sakura-rich|maple-rich|sakura-landmark|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|ruin-smart|ruin-architect|lantern)$/.test(b.key)).map(b=>b.mesh).concat(bridgeCasters,nightLairCasters),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:bridgeState?.bridges.some(b=>!bridgeState.isPassable(b)&&bridgeState.onDeck(b,{x,y}))?valley.land(x,y):valley?.height(x,y)||0,
+  if(typeof window!=='undefined'&&new URLSearchParams(location.search).get('natureVertexUploadQA')==='1')window.natureVertexUploadInspect=()=>({reedAnchor:natureStatus.wetReedAnchor??null,groups:batches.filter(b=>b.natureVertexUpload).map(b=>({key:b.key,witness:b.natureVertexUpload,vertices:b.mesh.getTotalVertices(),indices:b.mesh.getTotalIndices(),visible:b.shown.length,items:b.items.map(a=>({x:a.x,y:a.y,r:a.r,height:a.height,token:a.shoreToken,matrix:a.matrix}))}))});
+  if(typeof window!=='undefined'&&new URLSearchParams(location.search).get('premiumArchitectureQA')==='1'){
+    window.setPremiumArchitecture=on=>premiumArchitecture?.toggle(on);
+    window.premiumArchitectureInspect=()=>({surface:premiumArchitecture?.inspect()??null,groups:batches.filter(b=>b.premiumArchitecture).map(b=>({key:b.key,counts:b.premiumArchitecture.counts,vertices:b.mesh.getTotalVertices(),indices:b.mesh.getTotalIndices(),material:b.mesh.material.name,expectedUVLength:b.premiumArchitecture.uvLength,actualUVLength:b.mesh.getVerticesData(B.VertexBuffer.UVKind)?.length??0,ghostUVLength:b.ghost?.getVerticesData(B.VertexBuffer.UVKind)?.length??0,items:b.items.map(a=>({x:a.x,y:a.y,r:a.r,height:a.height,matrix:a.matrix})),visible:b.shown.length,ghost:!!b.ghost}))});
+  }
+  async function preflightPremiumArchitecture(){if(!premiumArchitecture)return;for(const b of batches)if(b.premiumArchitecture)for(const mesh of [b.mesh,b.ghost].filter(Boolean)){await mesh.material.forceCompilationAsync(mesh,{useInstances:true});}}
+  return {prepare,setup,update,clear,preflightBridgeFragments,preflightPremiumArchitecture,westBridgeLampAnchor:()=>valley&&natureActive?selectWestBridgeLamp(valley.bridges[0],batches,B.VertexBuffer.PositionKind):null,bindVillageRuinTrim:tex=>{if(villageRuinMat&&tex){villageRuinMat.diffuseTexture=tex;for(const b of batches)if(b.precinctRuin&&b.ghost)b.ghost.material.diffuseTexture=tex;}},shadowCasters:()=>batches.filter(b=>/^(sakura|maple|sakura-rich|maple-rich|sakura-landmark|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|ruin-smart|ruin-architect|lantern)$/.test(b.key)).map(b=>b.mesh).concat(bridgeCasters,nightLairCasters),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:bridgeState?.bridges.some(b=>!bridgeState.isPassable(b)&&bridgeState.onDeck(b,{x,y}))?valley.land(x,y):valley?.height(x,y)||0,
     info:()=>({naturePreview:{...natureStatus,active:!!natureActive},bridgeVisuals:bridgeVisuals.map(q=>({id:q.id,variant:q.variant,wear:q.wear||0,triangles:q.triangles,assemblyRequested:!!q.assemblyRequested,assemblyActive:!!q.assembly,assemblyPieces:q.assembly?.cache?.shownPieces??null,water:q.variant==='closed'||q.variant==='repairing',debris:q.rubble.isEnabled()})),terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,farScenery:batches.filter(b=>b.far).map(b=>({key:b.key,count:b.far.count,triangles:b.far.count*b.far.triangles,active:b.far.mesh.isEnabled()})),droneCanopyFocus:lastDroneX,droneCanopyFaded,
       sceneryGLB:Object.keys(KIT).filter(key=>library.has(key)).length,sceneryPlaced:worldInstances,sceneryErrors:failures.size,
       nightPanels:batches.reduce((n,b)=>n+(b.light?.isEnabled()?b.light.thinInstanceCount:0),0),foliageLevels:batches.filter(b=>b.lods).map(b=>b.level),sceneryVisible:batches.reduce((n,b)=>n+b.shown.length,0)}),
     dispose(){disposed=true;clear();library.clear();failures.clear()}
   };
 }
-

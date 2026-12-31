@@ -17,10 +17,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: fast-qa-kickoff
+          - package: committed-arena-smoke
             path: tests/smart-combat-ui/character-combat-package
             base: a71a22d0096f517f996798521b1166415fde208f
-            entry: run-fast-qa-kickoff.cjs
+            entry: run-committed-arena.cjs
     env:
       QA_REPO_ROOT: ${{ github.workspace }}
       QA_ECONOMY_OUT: qa-sync-evidence
@@ -31,10 +31,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only new FAST QA kickoff
+      - name: Only committed arena smoke
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Fast-QA-Kickoff-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Committed-Arena-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -42,14 +42,13 @@ jobs:
       - if: steps.fixture_scope.outputs.run == 'true'
         run: |
           git fetch --no-tags --depth=1 origin ${{ matrix.base }}
-          git checkout ${{ matrix.base }} -- arena
       - name: Exact integrated source preflight
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
           node --check ${{ matrix.path }}/classic-world.coherent.candidate.mjs
           node --check ${{ matrix.path }}/babylon-engine.premium-architecture.candidate.mjs
-          node --check ${{ matrix.path }}/run-fast-qa-kickoff.cjs
-          node ${{ matrix.path }}/run-fast-qa-kickoff.cjs --verify-routes
+          node --check ${{ matrix.path }}/run-committed-arena.cjs
+          node ${{ matrix.path }}/run-committed-arena.cjs --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'

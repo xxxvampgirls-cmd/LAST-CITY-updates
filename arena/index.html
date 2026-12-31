@@ -653,6 +653,27 @@ body.inmatch .skills #petBattleUltimate:before,body.inmatch .skills #petBattleUl
 }
 
 .lcSmartReplay{margin:8px 0;border:1px solid #bda16c77;border-radius:6px;padding:8px;background:#17282c99;color:#efdcb4;text-align:left}.lcSmartReplay summary{cursor:pointer;font-weight:700;padding:3px 0}.lcSmartReplay select{display:block;width:100%;margin:8px 0}#result .lcSmartReplay canvas,#lobby .lcSmartReplay canvas{position:static;inset:auto;display:block;width:min(100%,336px);height:auto;max-width:100%;max-height:none;aspect-ratio:336/236;object-fit:contain;pointer-events:none;z-index:auto;margin:auto;border-radius:5px;border:1px solid #9f8b5d66}.lcReplayControls{display:flex;gap:8px;align-items:center;margin:5px 0}.lcReplayControls input{flex:1;min-width:50px}.lcReplayControls button{min-width:82px;padding:6px!important}.lcReplayControls span{font-variant-numeric:tabular-nums}.lcSmartReplay small{display:block;color:#dbd6c1;font-size:11px}
+</style><style id="lc-original-shop-item-art">
+/* Purchase cards only; existing ultimate choice cards and touch handling stay untouched. */
+#shop .lc-shop-item[data-buy]{grid-template-columns:34px minmax(0,1fr) minmax(60px,auto)!important;grid-template-rows:auto auto!important;grid-auto-rows:auto;column-gap:6px;row-gap:3px;align-items:start;block-size:auto!important;min-height:46px!important;padding:5px 6px!important;overflow:visible}
+#shop .lc-shop-item[data-buy]>.lc-shop-item-icon{grid-column:1;grid-row:1/span 2;width:34px;height:34px;align-self:center;display:block;pointer-events:none;flex:none}
+#shop .lc-shop-item[data-buy]>.lc-shop-item-name{grid-column:2;grid-row:1;font:750 12px/1.12 system-ui;color:#fff1d8}
+#shop .lc-shop-item[data-buy]>.lc-shop-price{grid-column:3;grid-row:1;align-self:start;font-variant-numeric:tabular-nums}
+#shop .lc-shop-item[data-buy]>.lc-shop-item-stats{grid-column:2;grid-row:2;color:#d2e8da;font:650 11px/1.16 system-ui}
+#shop .lc-shop-item[data-buy]>.lc-shop-gap{grid-column:3;grid-row:2;align-self:start;font:650 11px/1.16 system-ui}
+#shop .lc-shop-item[data-buy]>.lc-counter-detail{grid-column:2/-1;grid-row:3;color:#d5e9e4;font:600 10px/1.18 system-ui}
+#shop .lc-shop-item[data-buy]>:is(b,span,small){min-width:0!important;max-block-size:none!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+#shop:has([data-buy]) .lc-shop-safety{max-block-size:none!important;overflow:visible!important}
+@media(orientation:landscape) and (max-height:520px){
+ body.inmatch #shop:has([data-buy]){width:min(320px,calc(100% - 16px));max-height:min(64%,265px)}
+}
+@media(orientation:landscape) and (max-height:450px){
+ body.inmatch #stage #shop:has([data-buy]){width:min(320px,calc(100% - var(--lc-shop-combat-gutter) - 8px))}
+}
+@media(orientation:portrait) and (max-width:360px){
+ #shop .lc-shop-item[data-buy]{grid-template-columns:30px minmax(0,1fr) minmax(48px,auto)!important;column-gap:4px}
+ #shop .lc-shop-item[data-buy]>.lc-shop-item-icon{width:30px;height:30px}
+}
 </style><style>#soundToggle[data-audio-pending="true"]::before{content:"▶ ";color:#f3c872}#soundToggle[data-audio-pending="true"]{border-color:#f3c872}/* An available free ultimate path is indicated on the existing shop controls only. */
 #quickShop,#shopBtn,#shop [data-action=evolutionTab]{position:relative}
 #classicShopLoadout{font:600 11px/1.2 system-ui;color:#d6e7ec;min-width:0;max-width:100%;margin:0}
@@ -668,9 +689,24 @@ body.inmatch .skills #petBattleUltimate:before,body.inmatch .skills #petBattleUl
 #classicShopLoadout .lc-owned-list{display:flex;gap:3px;flex-wrap:wrap;padding:3px 0}
 #classicShopLoadout [data-owned-item]{font-size:10px;background:#193446;border:1px solid #436071;border-radius:4px;padding:3px 4px;color:#eef7fa}
 [data-evolution-ready="true"]::after{content:"";position:absolute;right:2px;top:2px;width:7px;height:7px;border-radius:50%;background:#ffd875;box-shadow:0 0 0 1px #39230e,0 0 5px #ffd875a0;pointer-events:none}
-</style><style id="lc-third-camera-style">body.inmatch #stage #combatUtility #thirdPersonCamera[hidden]{display:none!important}body.inmatch #stage #combatUtility #thirdPersonCamera.active{--medal-edge:#ffdc93;--medal-bg:#304e56b0}body.inmatch #stage #combatUtility #thirdPersonCamera.active::before{box-shadow:0 0 8px #ffdb8b88}@media(orientation:landscape) and (max-width:685px){body.inmatch #stage:has(#thirdPersonCamera:not([hidden])) #combatUtility{left:42%;bottom:calc(var(--bottom) + 2px);gap:1px}body.inmatch #stage:has(#thirdPersonCamera:not([hidden])) #combatUtility button{width:44px;min-width:44px!important;height:44px;min-height:44px}}</style><script>(()=>{const u=new URL(location.href),features={"gpu":"0","nature2":"1","natureDetail":"1","natureComposition":"1","worldArt":"B","riverArt":"C","shoreArt":"1","smartShore":"1","smartRiver":"B","precinctArt":"C","bridgeNormals":"1","naturalRiverbank":"B","focalBridge":"B","quarryKit":"C","quarryLights":"off","perspectiveRetention":"1","groundDetail":"B","shrineArt":"C","cinematicNight":"1","integratedNature":"F","towerPavilion":"Q","premiumPrecinct":"1","architectRuin":"1","architectureTerrainCandidate":"1","treeGroundCandidate":"1","shrinePrecinctFinal":"1","turboPrecinct044":"1","artArchPr222":"1"};for(const [k,v] of Object.entries(features))if(!u.searchParams.has(k))u.searchParams.set(k,v);history.replaceState(history.state,'',u);})();</script></head><body><div id="ftmCredit" hidden><a href="https://sketchfab.com/3d-models/ftm-0970f30574d047b1976ba0aa6f2ef855" target="_blank" rel="noopener">FTM · luyssport</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · изменено: масштаб и положение · <a href="ftm-lab.html">Лаборатория</a></div><section id="assetLoading" hidden aria-label="Загрузка арены"><div class="loadcard"><div class="load-kicker">CLASSIC · АРЕНА 5×5</div><h2><img class="classic-brand-mark" src="last-city-sakura-logo.svg?v=2" alt="LAST CITY" width="640" height="220"></h2><div id="assetMap">Подготовка арены</div><div class="load-meta"><div id="assetStep" role="status">Подключение графического движка</div><div id="assetPct" aria-hidden="true">0%</div></div><div class="loadbar" id="assetBar" role="progressbar" aria-label="Этапы подготовки арены" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="assetFill"></div></div><button type="button" class="load-exit" id="assetExit">Вернуться в лобби</button></div></section><section id="splash" hidden><div id="introCity"></div><div id="introFigure" class="introfigure"></div><button class="introSkip" id="skipIntro">Пропустить ›</button><div class="introcopy"><div class="chapter">ВЕРСИЯ <span data-classic-version>CLASSIC</span> · NEO JAPAN · 2189</div><h1><img class="classic-brand-mark" src="last-city-sakura-logo.svg?v=2" alt="LAST CITY" width="640" height="220"></h1><p>ПОСЛЕДНИЙ ГОРОД. ПЕРВАЯ БИТВА.</p><div class="introline"><i></i></div><button class="primary" id="enterGame">ВОЙТИ В ИГРУ　›</button></div></section><div id="rewardFX" hidden><div id="rewardBody"></div></div><section id="lobby"><div id="lobbyCity"></div><header><div><div class="tag">ВЕРСИЯ <span data-classic-version>CLASSIC</span> · SAKURA CITADEL</div><h1><img class="classic-brand-mark" src="last-city-sakura-logo.svg?v=2" alt="LAST CITY" width="640" height="220"></h1><small>Киберсамураи · Арена 5×5 · Эволюция спутников</small></div><div><div id="wallet"></div><button id="replayIntro" hidden style="display:none">Заставка</button> <button id="soundToggle" data-audio-pending="true" aria-pressed="true" aria-label="Звук: вкл" title="Звук: вкл" style="font-size:10px;padding:4px 7px">Звук: вкл</button> <button id="lobbyFull" title="Полный экран" aria-label="Полный экран">⛶</button><span class="classic-language-pick" role="group" aria-label="Язык"><button type="button" data-classic-language="ru" aria-label="Русский" lang="ru" aria-pressed="true" data-i18n-skip>RU</button><button type="button" data-classic-language="en" aria-label="English" lang="en" aria-pressed="false" data-i18n-skip>EN</button></span></div></header><nav id="nav"></nav><div id="hub"></div></section><div id="toast" hidden></div><main><header><div><div class="tag">ВЕРСИЯ <span data-classic-version>CLASSIC</span> · SAKURA CITADEL</div><h1>LAST <b>CITY</b> — ARENA LAB</h1><small>Пять арен · 5 на 5 · сухопутная MOBA</small></div><button id="full">⛶ Экран</button></header><div class="maps" id="maps"></div><div class="toolbar"><div id="menuTitle">НАСТРОЙКИ МАТЧА</div><button id="resumeMenu">Продолжить игру</button><button id="renderMode">Графика: 3D</button><button id="cameraAngle">Камера: 38°</button><button id="exitMatch">В лобби</button><button id="shopBtn" aria-controls="shop" aria-expanded="false">▣ Предметы</button><button id="matchFull">⛶</button><button id="start">↻ Новый матч</button><button id="pause">⏸ Пауза</button><button id="view">Вся карта</button><button id="home">На базу</button><button id="zoom">Камера: далеко</button><select id="speed" aria-label="Скорость симуляции"><option value="1">Скорость ×1</option><option value="2">Скорость ×2</option><option value="4">Скорость ×4</option></select><select id="side" aria-label="Сторона"><option value="0">Синие</option><option value="1">Красные</option></select></div><div class="stage" id="stage"><aside id="classicKickoff" hidden aria-label="Подготовка к матчу"><div class="lc-kickoff-mast"><span class="lc-kickoff-overline">◇ САД САКУРЫ ◇</span><strong class="lc-kickoff-count">10</strong><span class="lc-kickoff-tip">Подготовка · магазин открыт</span><i class="lc-kickoff-line"></i></div></aside><div id="lcGuideTarget" hidden aria-hidden="true"><i></i><small></small></div><aside id="lcGuide" hidden aria-label="Подсказки первого матча"><header><span id="lcGuideStep"></span><h3 id="lcGuideTitle"></h3></header><p id="lcGuideText" role="status"></p><button id="lcGuideDismiss" type="button" aria-label="Скрыть обучение" title="Скрыть обучение">×</button><button id="lcGuideShop" type="button" hidden>Магазин матча</button><div id="lcGuidePath" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></aside><canvas id="artScene" hidden aria-hidden="true"></canvas><canvas id="threeScene" hidden aria-hidden="true"></canvas><canvas id="glScene" hidden aria-hidden="true"></canvas><canvas id="game" width="1280" height="720" aria-label="Игровое поле"></canvas><div id="edgeControls"><button class="edgeButton" id="quickShop" title="Магазин: золото матча" aria-label="Магазин: золото матча" aria-controls="shop" aria-expanded="false">▣</button><button class="edgeButton" id="quickMenu" title="Настройки" aria-label="Настройки">⚙</button><button class="edgeButton" id="matchClose" title="Вернуться в лобби" aria-label="Вернуться в лобби">×</button></div><span id="heroEvolutionHint" hidden></span><div id="battleNotice"></div><div id="campBoonHud" hidden aria-live="off"></div><div id="stealthTag" hidden>УКРЫТИЕ · ВНЕ ОБЗОРА ВРАГА</div><div id="cameraControls" aria-label="Масштаб карты"><button id="zoomOut" aria-label="Отдалить">−</button><button id="zoomValue" aria-label="Вся карта">78%</button><button id="zoomIn" aria-label="Приблизить">+</button><button id="cameraFollow" aria-label="Вернуться к герою">◎ Герой</button></div><div id="combatUtility"></div><div id="pcHelp">WASD / ↑↓←→ · ЛКМ: идти · SPACE: атака · C: камера · F: модуль</div><pre id="perfDetails" hidden></pre><div class="renderTag" id="renderTag"></div><div id="rotatePrompt" hidden><div><div class="rotatePhone"></div><h2>Поверни телефон</h2><p>Для полноценной игры используй горизонтальный экран. Матч поставлен на паузу.</p><button id="rotateFull" class="primary">⛶ Полный экран</button> <button id="portraitPlay">Играть вертикально</button><p><button id="rotateExit">В лобби</button></p></div></div><div id="confirmExit" hidden><div><h2>Выйти из матча?</h2><p>Текущий бой будет завершён без награды. Прогресс коллекции сохранится.</p><button id="confirmLeave">В лобби</button><button id="cancelLeave" class="primary">Продолжить бой</button></div></div><div class="stick" id="stick"><div class="knob" id="knob"></div></div><div class="skills"><aside id="petBattleHud" hidden aria-label="Навыки питомца"><details><summary><span id="petBattleLabel">Кицунэ · ур. 1</span><span id="petBattleTicks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></summary>
+</style><style id="lc-quick-progress-style">
+#classicQuickOffer[hidden],#classicQuickEvolution[hidden]{display:none!important}
+body.inmatch #stage #edgeControls #classicQuickOffer{position:absolute;right:calc(100% + 6px);top:0;width:clamp(94px,14vw,120px);min-height:44px;padding:4px;display:grid;grid-template-columns:29px minmax(0,1fr);gap:4px;align-items:center;text-align:left;background:#1a383dec;border:1px solid #d8bd7e;border-radius:9px;color:#ffe6a9;pointer-events:auto;touch-action:manipulation;font:700 10px/1.1 system-ui}
+#classicQuickOffer .lc-shop-item-icon{display:block;width:29px;height:29px;pointer-events:none}
+#classicQuickOffer .lc-quick-offer-copy{display:grid;gap:2px;min-width:0;pointer-events:none}
+#classicQuickOffer .lc-quick-offer-copy b{white-space:normal;overflow-wrap:anywhere}
+#classicQuickOffer .lc-quick-offer-copy span{color:#bdf0c9;font:800 11px/1.1 system-ui}
+body.inmatch #stage .skills #classicQuickEvolution{position:absolute;right:calc(100% + 5px);bottom:calc(2.3 * var(--diam));width:48px;height:44px;min-width:48px;min-height:44px;display:grid;place-items:center;border:1px solid #f6d48c;border-radius:8px;background:#342746ec;color:#ffdf8a;font:750 11px/1.1 system-ui;padding:3px;pointer-events:auto;touch-action:manipulation;aspect-ratio:auto}
+body.inmatch #stage .skills #classicQuickEvolution::before,body.inmatch #stage .skills #classicQuickEvolution::after{display:none!important}
+#classicQuickOffer:focus-visible,#classicQuickEvolution:focus-visible{outline:2px solid #ffdf8a;outline-offset:1px}
+</style><style id="lc-ultimate-readiness-style">
+/* Visual-only status, inside the existing ultimate control. No additional hit target. */
+body.inmatch #stage .skills [data-skill="ult"][data-ult-state="ready"]{border-color:#ffe0a0!important;box-shadow:inset 0 0 0 3px #764d48,inset 0 0 13px #ffe1a644,0 0 7px #ecca8377!important;color:#fff4c8!important}
+body.inmatch #stage .skills [data-skill="ult"][data-ult-state="ready"]::before{color:#fff0a7;text-shadow:0 0 7px #ffcf8c99}
+body.inmatch #stage .skills [data-skill="ult"]:is([data-ult-state="blocked"],[data-ult-state="stunned"]){border-color:#89949a!important;color:#e1e6e9!important}
+</style><style id="lc-third-camera-style">body.inmatch #stage #combatUtility #thirdPersonCamera[hidden]{display:none!important}body.inmatch #stage #combatUtility #thirdPersonCamera.active{--medal-edge:#ffdc93;--medal-bg:#304e56b0}body.inmatch #stage #combatUtility #thirdPersonCamera.active::before{box-shadow:0 0 8px #ffdb8b88}@media(orientation:landscape) and (max-width:685px){body.inmatch #stage:has(#thirdPersonCamera:not([hidden])) #combatUtility{left:42%;bottom:calc(var(--bottom) + 2px);gap:1px}body.inmatch #stage:has(#thirdPersonCamera:not([hidden])) #combatUtility button{width:44px;min-width:44px!important;height:44px;min-height:44px}}</style><script>(()=>{const u=new URL(location.href),features={"gpu":"0","nature2":"1","natureDetail":"1","natureComposition":"1","worldArt":"B","riverArt":"C","shoreArt":"1","smartShore":"1","smartRiver":"B","precinctArt":"C","bridgeNormals":"1","naturalRiverbank":"B","focalBridge":"B","quarryKit":"C","quarryLights":"off","perspectiveRetention":"1","groundDetail":"B","shrineArt":"C","cinematicNight":"1","integratedNature":"F","towerPavilion":"Q","premiumPrecinct":"1","architectRuin":"1","architectureTerrainCandidate":"1","treeGroundCandidate":"1","shrinePrecinctFinal":"1","turboPrecinct044":"1","artArchPr222":"1"};for(const [k,v] of Object.entries(features))if(!u.searchParams.has(k))u.searchParams.set(k,v);history.replaceState(history.state,'',u);})();</script></head><body><div id="ftmCredit" hidden><a href="https://sketchfab.com/3d-models/ftm-0970f30574d047b1976ba0aa6f2ef855" target="_blank" rel="noopener">FTM · luyssport</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · изменено: масштаб и положение · <a href="ftm-lab.html">Лаборатория</a></div><section id="assetLoading" hidden aria-label="Загрузка арены"><div class="loadcard"><div class="load-kicker">CLASSIC · АРЕНА 5×5</div><h2><img class="classic-brand-mark" src="last-city-sakura-logo.svg?v=2" alt="LAST CITY" width="640" height="220"></h2><div id="assetMap">Подготовка арены</div><div class="load-meta"><div id="assetStep" role="status">Подключение графического движка</div><div id="assetPct" aria-hidden="true">0%</div></div><div class="loadbar" id="assetBar" role="progressbar" aria-label="Этапы подготовки арены" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="assetFill"></div></div><button type="button" class="load-exit" id="assetExit">Вернуться в лобби</button></div></section><section id="splash" hidden><div id="introCity"></div><div id="introFigure" class="introfigure"></div><button class="introSkip" id="skipIntro">Пропустить ›</button><div class="introcopy"><div class="chapter">ВЕРСИЯ <span data-classic-version>CLASSIC</span> · NEO JAPAN · 2189</div><h1><img class="classic-brand-mark" src="last-city-sakura-logo.svg?v=2" alt="LAST CITY" width="640" height="220"></h1><p>ПОСЛЕДНИЙ ГОРОД. ПЕРВАЯ БИТВА.</p><div class="introline"><i></i></div><button class="primary" id="enterGame">ВОЙТИ В ИГРУ　›</button></div></section><div id="rewardFX" hidden><div id="rewardBody"></div></div><section id="lobby"><div id="lobbyCity"></div><header><div><div class="tag">ВЕРСИЯ <span data-classic-version>CLASSIC</span> · SAKURA CITADEL</div><h1><img class="classic-brand-mark" src="last-city-sakura-logo.svg?v=2" alt="LAST CITY" width="640" height="220"></h1><small>Киберсамураи · Арена 5×5 · Эволюция спутников</small></div><div><div id="wallet"></div><button id="replayIntro" hidden style="display:none">Заставка</button> <button id="soundToggle" data-audio-pending="true" aria-pressed="true" aria-label="Звук: вкл" title="Звук: вкл" style="font-size:10px;padding:4px 7px">Звук: вкл</button> <button id="lobbyFull" title="Полный экран" aria-label="Полный экран">⛶</button><span class="classic-language-pick" role="group" aria-label="Язык"><button type="button" data-classic-language="ru" aria-label="Русский" lang="ru" aria-pressed="true" data-i18n-skip>RU</button><button type="button" data-classic-language="en" aria-label="English" lang="en" aria-pressed="false" data-i18n-skip>EN</button></span></div></header><nav id="nav"></nav><div id="hub"></div></section><div id="toast" hidden></div><main><header><div><div class="tag">ВЕРСИЯ <span data-classic-version>CLASSIC</span> · SAKURA CITADEL</div><h1>LAST <b>CITY</b> — ARENA LAB</h1><small>Пять арен · 5 на 5 · сухопутная MOBA</small></div><button id="full">⛶ Экран</button></header><div class="maps" id="maps"></div><div class="toolbar"><div id="menuTitle">НАСТРОЙКИ МАТЧА</div><button id="resumeMenu">Продолжить игру</button><button id="renderMode">Графика: 3D</button><button id="cameraAngle">Камера: 38°</button><button id="exitMatch">В лобби</button><button id="shopBtn" aria-controls="shop" aria-expanded="false">▣ Предметы</button><button id="matchFull">⛶</button><button id="start">↻ Новый матч</button><button id="pause">⏸ Пауза</button><button id="view">Вся карта</button><button id="home">На базу</button><button id="zoom">Камера: далеко</button><select id="speed" aria-label="Скорость симуляции"><option value="1">Скорость ×1</option><option value="2">Скорость ×2</option><option value="4">Скорость ×4</option></select><select id="side" aria-label="Сторона"><option value="0">Синие</option><option value="1">Красные</option></select></div><div class="stage" id="stage"><aside id="classicKickoff" hidden aria-label="Подготовка к матчу"><div class="lc-kickoff-mast"><span class="lc-kickoff-overline">◇ САД САКУРЫ ◇</span><strong class="lc-kickoff-count">10</strong><span class="lc-kickoff-tip">Подготовка · магазин открыт</span><i class="lc-kickoff-line"></i></div></aside><div id="lcGuideTarget" hidden aria-hidden="true"><i></i><small></small></div><aside id="lcGuide" hidden aria-label="Подсказки первого матча"><header><span id="lcGuideStep"></span><h3 id="lcGuideTitle"></h3></header><p id="lcGuideText" role="status"></p><button id="lcGuideDismiss" type="button" aria-label="Скрыть обучение" title="Скрыть обучение">×</button><button id="lcGuideShop" type="button" hidden>Магазин матча</button><div id="lcGuidePath" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></aside><canvas id="artScene" hidden aria-hidden="true"></canvas><canvas id="threeScene" hidden aria-hidden="true"></canvas><canvas id="glScene" hidden aria-hidden="true"></canvas><canvas id="game" width="1280" height="720" aria-label="Игровое поле"></canvas><div id="edgeControls"><button id="classicQuickOffer" type="button" hidden></button><button class="edgeButton" id="quickShop" title="Магазин: золото матча" aria-label="Магазин: золото матча" aria-controls="shop" aria-expanded="false">▣</button><button class="edgeButton" id="quickMenu" title="Настройки" aria-label="Настройки">⚙</button><button class="edgeButton" id="matchClose" title="Вернуться в лобби" aria-label="Вернуться в лобби">×</button></div><span id="heroEvolutionHint" hidden></span><div id="battleNotice"></div><div id="campBoonHud" hidden aria-live="off"></div><div id="stealthTag" hidden>УКРЫТИЕ · ВНЕ ОБЗОРА ВРАГА</div><div id="cameraControls" aria-label="Масштаб карты"><button id="zoomOut" aria-label="Отдалить">−</button><button id="zoomValue" aria-label="Вся карта">78%</button><button id="zoomIn" aria-label="Приблизить">+</button><button id="cameraFollow" aria-label="Вернуться к герою">◎ Герой</button></div><div id="combatUtility"></div><div id="pcHelp">WASD / ↑↓←→ · ЛКМ: идти · SPACE: атака · C: камера · F: модуль</div><pre id="perfDetails" hidden></pre><div class="renderTag" id="renderTag"></div><div id="rotatePrompt" hidden><div><div class="rotatePhone"></div><h2>Поверни телефон</h2><p>Для полноценной игры используй горизонтальный экран. Матч поставлен на паузу.</p><button id="rotateFull" class="primary">⛶ Полный экран</button> <button id="portraitPlay">Играть вертикально</button><p><button id="rotateExit">В лобби</button></p></div></div><div id="confirmExit" hidden><div><h2>Выйти из матча?</h2><p>Текущий бой будет завершён без награды. Прогресс коллекции сохранится.</p><button id="confirmLeave">В лобби</button><button id="cancelLeave" class="primary">Продолжить бой</button></div></div><div class="stick" id="stick"><div class="knob" id="knob"></div></div><div class="skills"><aside id="petBattleHud" hidden aria-label="Навыки питомца"><details><summary><span id="petBattleLabel">Кицунэ · ур. 1</span><span id="petBattleTicks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></summary>
 <ol id="petBattleStages"><li>Сбор монет</li><li>Атака миньонов</li><li>Помощь в лесу</li><li>Замедление</li><li>Щит хозяина</li><li>Разведка кустов</li><li>Лисьи огни</li></ol></details>
-<button id="petBattleUltimate" type="button" hidden disabled>Лисьи огни</button></aside><button data-skill="dash">Рывок</button><button class="pet" data-skill="pet">Спутник</button><button class="ult" data-skill="ult">Ульта</button><button class="attack" data-skill="hit">Атака</button></div><section id="shop" aria-labelledby="classicShopTitle" hidden></section><section id="result" hidden></section></div><div class="stats"><div class="stat"><small>Башни · синие / красные</small><b id="towerstat">9 / 9</b></div><div class="stat"><small>Герой · уровень / золото</small><b id="herostat">1 / 0</b></div><div class="stat"><small>Лорд</small><b id="lordstat">—</b></div><div class="stat"><small>Проверка структуры</small><b id="validstat">—</b></div></div><div class="note"><h2 id="maptitle"></h2><div id="mapdesc"></div><p id="log" style="color:#f7d38a;margin:7px 0"></p><div class="legend"><span><i class="dot" style="background:#52c9fa"></i>Синие</span><span><i class="dot" style="background:#f66c6c"></i>Красные</span><span><i class="dot" style="background:#e6c270"></i>Нейтральные</span><span><i class="dot" style="background:#83b871"></i>Укрытия</span><span><i class="dot" style="background:#b592f7"></i>Лорд</span></div></div><div class="foot">Управление: касание земли или джойстик / WASD · пробел — атака · Q — рывок · E — спутник · R — ульта. Мини-карта открывает обзор. В обзоре нажмите точку, чтобы дать приказ на движение. Боты управляют остальными 9 героями. Локальный 2D-полигон, без сетевого режима.</div></main>
+<button id="petBattleUltimate" type="button" hidden disabled>Лисьи огни</button></aside><button data-skill="dash">Рывок</button><button class="pet" data-skill="pet">Спутник</button><button class="ult" data-skill="ult">Ульта</button><button id="classicQuickEvolution" type="button" hidden aria-label="Выбрать бесплатное развитие ульты">+ Ульта</button><button class="attack" data-skill="hit">Атака</button></div><section id="shop" aria-labelledby="classicShopTitle" hidden></section><section id="result" hidden></section></div><div class="stats"><div class="stat"><small>Башни · синие / красные</small><b id="towerstat">9 / 9</b></div><div class="stat"><small>Герой · уровень / золото</small><b id="herostat">1 / 0</b></div><div class="stat"><small>Лорд</small><b id="lordstat">—</b></div><div class="stat"><small>Проверка структуры</small><b id="validstat">—</b></div></div><div class="note"><h2 id="maptitle"></h2><div id="mapdesc"></div><p id="log" style="color:#f7d38a;margin:7px 0"></p><div class="legend"><span><i class="dot" style="background:#52c9fa"></i>Синие</span><span><i class="dot" style="background:#f66c6c"></i>Красные</span><span><i class="dot" style="background:#e6c270"></i>Нейтральные</span><span><i class="dot" style="background:#83b871"></i>Укрытия</span><span><i class="dot" style="background:#b592f7"></i>Лорд</span></div></div><div class="foot">Управление: касание земли или джойстик / WASD · пробел — атака · Q — рывок · E — спутник · R — ульта. Мини-карта открывает обзор. В обзоре нажмите точку, чтобы дать приказ на движение. Боты управляют остальными 9 героями. Локальный 2D-полигон, без сетевого режима.</div></main>
 <script src="classic-mastery.js?v=weekly1773"></script><script src="classic-pet-bond.js?v=night1794"></script><script src="classic-pet-collection.js?v=1"></script><script src="classic-pet-emotions.js?v=night1794"></script><script type="module" src="classic-hero-death.mjs?v=1"></script><script src="classic-night-hunt.js?v=night-hunt-threat"></script><script src="classic-night-hunt-audio.js?v=1"></script><script src="classic-premium-mixer.js?v=1"></script><script src="classic-recorded-contacts.js?v=1"></script><script src="classic-frontline-audio.js?v=1"></script><script src="classic-minion-readability.js?v=2"></script><script src="classic-ranged-audio.js?v=1"></script><script src="classic-ultimate-audio.js?v=1"></script><script src="classic-economy-audio.js?v=1"></script><script src="classic-neutral-foley.js?v=1"></script><script src="classic-footsteps.js?v=1"></script><script src="classic-nature-recordings.js?v=nature1789"></script><script src="classic-quiet-audio.js?v=nature1789"></script><script src="classic-fox-audio.js?v=smile1"></script><script src="classic-companion-species.js?v=night1794"></script><link rel="stylesheet" href="classic-companion-cards.css?v=picker1"><script src="classic-fox-pose.js?v=night-hunt-threat"></script><script src="classic-pet-loot.js?v=fetch2"></script><script src="classic-camp-boons.js?v=1"></script><script src="classic-bot-siege-defense.js?v=tactical2"></script><script src="classic-companion-social.js?v=night1794"></script><script src="classic-fox-party.js?v=night-hunt-threat"></script><link rel="stylesheet" href="classic-character-dev.css?v=living1"><script src="classic-character-dev.js?v=living1"></script><script src="classic-hero-drive.js?v=cast1"></script><script src="concept-art.js"></script><script src="apk-minion.js"></script><script src="mesh-loader.js?v=172"></script><script defer src="https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js"></script><script defer src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js"></script><script src="classic-cyberwolf.js?v=1"></script><script src="classic-scarab.js?v=1"></script><script src="classic-mechanical-lord.js?v=clock1"></script><script src="classic-plasma-beast.js?v=1"></script><script src="classic-hunter-drone.js?v=1"></script><link rel="stylesheet" href="classic-monster-dev.css?v=1"><script src="classic-monster-dev.js?v=1"></script><script src="classic-living-respawn.js?v=locale2"></script><script src="classic-tutorial.js?v=3"></script><script src="classic-monster-spawn-audio.js?v=mix1-1"></script><script type="module" src="babylon-engine.mjs?v=preview1811lab046114codex"></script><script type="module" src="visual-engine.mjs?v=23"></script><script src="classic-ice-highlands.js?v=ice1799"></script><script src="classic-ice-wind.js?v=ice1799"></script><script src="classic-third-camera.js?v=2"></script><script>
 'use strict';
 const $=id=>document.getElementById(id),C=$('game'),g=C.getContext('2d'),colors=['#55cbfa','#ff6667'];let CW=1280,CH=720,uiSafe={left:0,right:0,top:0,bottom:0},menuOpen=false,exitOpen=false,rotateBlocked=false,portraitAllowed=false;
@@ -766,6 +802,9 @@ function masteryResult(info,id){
  if(!info)return '';const h=masteryCore.hero(info.state,id);return '<div class="lc-mastery-result"><strong>◆ Мастерство '+h.level+'/10'+(info.gain?' · +'+info.gain+' XP':'')+'</strong>'+(info.medals?'<span> · +'+info.medals+' мед.'+'</span>':'')+(info.weeklyAward?'<small data-weekly-result>Неделя завершена</small>':'')+(info.talisman?'<span data-talisman-result> · +1 талисман</span>':'')+(h.titleName?'<small>'+h.titleName+'</small>':'')+(info.newTitles.length?'<small>Открыто: '+info.newTitles.join(' · ')+'</small>':'')+(info.bond?'<small data-bond-result>♡ Дружба '+info.bond.name+' '+info.bond.level+'/10 · +'+info.bond.gain+' XP'+(info.bond.newEmotes.length?' · '+info.bond.newEmotes.join(' · '):'')+'</small>':'')+'</div>';
 }
 let lockedTarget=null,chaseUntil=0,nextChase=0,pendingHits=[],targetPref='auto',attackHeld=false,attackPointer=null,attackKeyHeld=false,noticeUntil=0;
+const smartCombatUI=new URLSearchParams(location.search).get('smartCombatUI')==='1';
+let ultimateAimGesture=null,ultimateAimSuppressClick=false,ultimateAimCancelTarget=null;
+const smartCombatAim=smartCombatUI&&new URLSearchParams(location.search).get('smartCombatAim')==='1';
 let lordSiege=null,lordCaptures=[0,0];
 let smartReplay=null,smartReplayUnits=new WeakMap(),smartReplayUnitSerial=0,smartVideo=null,smartVideoWanted=false,smartVideoCanvas=null,smartVideoSaving=null;
 function startSmartReplay(guided){
@@ -1886,7 +1925,7 @@ function visibleTarget(z){return z.kind!=='hero'||!hidden(z)||D(player,z)<75||
  (classicPetBattlePilot&&(pet.scoutUntil>time||pet.reconUntil>time)&&ClassicPetBattleProgress.sees(player,pet,z,time,side,lineClear))||
  heroes.some(h=>h.team===side&&alive(h)&&D(h,z)<75)}
 const petUltTrace=(a,b)=>lineClear(a,b)&&(!petBattlePilotFor(player)||player.companionSpecies!=='tigritsa'||direct(a,b,12));
-function act(s){if(kickoffActive()||assetLoading||!inMatch||over||paused||menuOpen||exitOpen||rotateBlocked||!alive(player))return;cancelRecall(player);
+function act(s,ultimateDirection=null){if(kickoffActive()||assetLoading||!inMatch||over||paused||menuOpen||exitOpen||rotateBlocked||!alive(player))return;cancelRecall(player);
  if(s==='petUlt'){
   if(!petBattlePilotFor(player))return;
   const units=player.companionSpecies==='volchok'?(duelSession?[]:camps):duelSession?heroes.filter(h=>duelSameSpace(player,h)):heroes;
@@ -1913,7 +1952,7 @@ function act(s){if(kickoffActive()||assetLoading||!inMatch||over||paused||menuOp
  burstAt(player,heroStyle(player),'dash',42,.26,player.angle);motion(player,'Roll',.24);player.cd=Math.max(player.cd||0,time+.24);player.dash=time+campCooldown(player,5);guideSignal('ability');let p=target||{x:player.x+Math.cos(player.angle)*180,y:player.y+Math.sin(player.angle)*180};let d=Math.max(1,D(player,p));player.dashMotion={x:(p.x-player.x)/d,y:(p.y-player.y)/d,end:time+.24};route=[];target=null;clearAttack()}if(s==='pet'&&!pet.summoned){burstAt(player,10,'rise',44,.69);pet.summoned=true;pet.think=0;pet.summonTime=time;const companion=classicFoxParty.foxes[player.team*5+player.i];
  pet.x=companion?.visible?companion.x:player.x-24;pet.y=companion?.visible?companion.y:player.y+25;pet.navPath=null;pet.goal=null;fx.push({a:{x:pet.x,y:pet.y},radius:65,col:'#ffe7a3',life:.85,max:.85});foxAudio?.play('summon',pet,{local:true,species:player.companionSpecies});guideSignal('ability');say('Спутник призван!');return}if(s==='pet'&&player.petCd<=time){player.petCd=time+campCooldown(player,8);if(pet.summoned){pet.commandUntil=time+5;pet.enemy=null;pet.biteAt=0;foxAudio?.play('alert',pet,{local:true,species:player.companionSpecies});guideSignal('ability');say(companionFor(player.team*5+player.i).name+': охота!');return}player.castUntil=time+.42;player.revealUntil=time+1.7;let role=player.spec.role,power=1+Math.floor(player.lv/5)*.3;
 if(role==='Танк'||role==='Боец'){player.shield=time+3;player.hp=Math.min(player.max,player.hp+55*power);let z=near(pet,es,160);if(z){hit(player,z,55*power,pet);ray(pet,z,player.spec.color,5,false)}}else if(role==='Маг'){fx.push({a:{x:pet.x,y:pet.y},radius:125,col:player.spec.color,life:.55,max:.55});es.filter(z=>D(pet,z)<145).forEach(z=>hit(player,z,70*power,pet))}else{let z=near(pet,es,role==='Стрелок'?280:180);if(z){hit(player,z,95*power,pet);ray(pet,z,player.spec.color,5,false)}}
-say(player.spec.pet+': '+({Танк:'защитный барьер',Боец:'защитный импульс',Маг:'энергетическая волна',Стрелок:'дальний выстрел',Убийца:'охотничий удар'}[role]))}if(s==='ult'&&player.ult<=time){if(heroUltimate(player,es))guideSignal('ability');say(ULTIMATES[player.team*5+player.i].name)}}
+say(player.spec.pet+': '+({Танк:'защитный барьер',Боец:'защитный импульс',Маг:'энергетическая волна',Стрелок:'дальний выстрел',Убийца:'охотничий удар'}[role]))}if(s==='ult'&&player.ult<=time){if(heroUltimate(player,es,ultimateDirection))guideSignal('ability');say(ULTIMATES[player.team*5+player.i].name)}}
 const ULTIMATES=[
  {name:'Цветение клинка',r:148,damage:126,shield:2},
  {name:window.axeNinja?'Лунная буря':'Багровое затмение',r:130,damage:178,cone:!window.axeNinja},
@@ -1951,7 +1990,10 @@ function heroEvolutionPreview(h,choice){
  const a=ULTIMATES[h.team*5+h.i],f=heroEvolutionScales(h,choice);
  return {damage:(a.damage+(h.lv-1)*3)*f.damage,cooldown:campCooldown(h,16*f.cooldown),shield:(a.shield||0)*f.shield,teamShield:a.team?2.5*f.teamShield:0,reach:a.r*f.reach};
 }
-function heroUltimate(h,es){if(h.petStunUntil>time||!alive(h)||h.ult>time)return false;const index=h.team*5+h.i,a=ULTIMATES[index],ultimateCast={index:index===1&&!window.axeNinja?10:index},p=heroEvolutionPreview(h,h===player&&tacticsEnabled()?h.heroEvolution:'normal'),reach=p.reach;
+function heroUltimate(h,es,ultimateDirection=null){if(h.petStunUntil>time||!alive(h)||h.ult>time)return false;const index=h.team*5+h.i,a=ULTIMATES[index],ultimateCast={index:index===1&&!window.axeNinja?10:index},p=heroEvolutionPreview(h,h===player&&tacticsEnabled()?h.heroEvolution:'normal'),reach=p.reach;
+ // Local directional preview commits facing only at the original legal cast.
+ // This does not change the stock cone, target list, range, damage or cooldown.
+ if(smartCombatAim&&h===player&&h.team===0&&h.i===3&&a.cone&&Number.isFinite(ultimateDirection))h.angle=ultimateDirection;
  const delay=h.spec.name===window.classicLead?(window.axeNinja?.68:.32):.18;
  const length=delay+.57;
  fx.push({a:{x:h.x,y:h.y},mode:'ultimate',style:heroStyle(h),angle:h.angle,cone:a.cone,reach:reach,windup:delay,life:length,max:length});
@@ -2633,7 +2675,8 @@ function setCameraGoal(value){if(thirdPerson&&value<.04)setThirdPerson(false);ca
 
 /* Real WebGL geometry, shared simulation; z is vertical world height. */
 let preparedSerial=-1,loadingSerial=-1,loadingToken=0,assetLoading=false;
-const mobileTerrainDiagnostic=new URLSearchParams(location.search).get('terrainPrebakeCapture')==='1'||new URLSearchParams(location.search).get('terrainPrebake')==='1';let mobileTerrainTiming=null;
+const startupDetailDiagnostic=new URLSearchParams(location.search).get('startupDetail')==='1';
+const mobileTerrainDiagnostic=startupDetailDiagnostic||new URLSearchParams(location.search).get('terrainPrebakeCapture')==='1'||new URLSearchParams(location.search).get('terrainPrebake')==='1';let mobileTerrainTiming=null;
 // Explicit owner test-preview only. Attempt existing transactional art hook
 // once per prepared match, after baseline actual draw and initial kickoff.
 const lairPreviewRequested=new URLSearchParams(location.search).get('lairArtPreview')==='1'&&new URLSearchParams(location.search).get('lairArtReview')==='1';let lairPreviewSerial=-1;
@@ -2932,27 +2975,31 @@ async function finishMenuFadeBeforeArt({playing,valid,paint,now=()=>performance.
  await paint();
  return {valid:valid(),waited:true,settled:!playing()};
 }
-async function prepareMatch(){let serial=modernSerial,token=++loadingToken;if(mobileTerrainDiagnostic){mobileTerrainTiming={serial,startedAt:performance.now(),status:'preparing'};window.__lcMobileTerrainTiming=mobileTerrainTiming;}loadingSerial=serial;assetLoading=true;assetProgress=0;$('assetLoading').dataset.arena=String(idx);$('assetMap').textContent=M.name;loadProgress(3,'Подключение графического движка');$('assetLoading').hidden=false;
+async function prepareMatch(){let serial=modernSerial,token=++loadingToken;if(mobileTerrainDiagnostic){mobileTerrainTiming={serial,startedAt:performance.now(),status:'preparing',...(startupDetailDiagnostic?{indexStages:[],engineStages:[],prepareOutcome:'pending'}:{} )};window.__lcMobileTerrainTiming=mobileTerrainTiming;}loadingSerial=serial;assetLoading=true;assetProgress=0;$('assetLoading').dataset.arena=String(idx);$('assetMap').textContent=M.name;loadProgress(3,'Подключение графического движка');$('assetLoading').hidden=false;
  let owner=null;
+ const timing=startupDetailDiagnostic&&mobileTerrainTiming?.serial===serial?mobileTerrainTiming:null;
+ let phaseAt=timing?timing.startedAt:0;
+ const phase=timing?(name)=>{const at=performance.now();timing.indexStages.push({name,ms:at-phaseAt});phaseAt=at}:()=>{};
  const paint=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
- try{await paint();if(token!==loadingToken||!inMatch)return;
+ try{await paint();phase('loading-ui-yield');if(token!==loadingToken||!inMatch)return;
  if(idx===0&&CLASSIC_LAB_BUILD==='046.11.6'&&new URLSearchParams(location.search).get('nature2')==='1'){
   const fade=await finishMenuFadeBeforeArt({playing:()=>!document.hidden&&soundOn&&audioCtx?.state==='running'&&!!quietAudio?.menuPlaying(),valid:()=>token===loadingToken&&inMatch,paint});
   if(!fade.valid)return;
  }
+ phase('menu-fade-wait');
  if(!window.BABYLON||!window.LCBabylon){let until=performance.now()+12000;while((!window.BABYLON||!window.LCBabylon)&&performance.now()<until&&token===loadingToken)await new Promise(r=>setTimeout(r,100))}
  if(token!==loadingToken||!inMatch)return;
  if(!window.BABYLON||!window.LCBabylon)throw Error('Babylon.js не загрузился');
- loadProgress(9,'Чтение игровых моделей');await paint();if(token!==loadingToken||!inMatch)return;loadAPKModels();
+ phase('babylon-availability');loadProgress(9,'Чтение игровых моделей');await paint();if(token!==loadingToken||!inMatch)return;loadAPKModels();phase('model-import-bootstrap');
  const final04Scope=idx===0&&new URLSearchParams(location.search).get('final04')!=='0';
  if(modernRenderer&&(modernBackend!=='babylon'||modernRenderer.final04Scope!==final04Scope)){modernRenderer.dispose();modernRenderer=null;const old=$('artScene'),fresh=old.cloneNode(false);fresh.hidden=true;old.replaceWith(fresh)}
  owner=loadingOwner={canvas:$('artScene'),engine:modernRenderer};
  if(!owner.engine){modernBackend='babylon';owner.engine=await window.LCBabylon.createAsync(owner.canvas,!webgpuFailed);if(token!==loadingToken||!inMatch)return;modernRenderer=owner.engine;modernRenderer.final04Scope=final04Scope}
- let world=worldForRender(),templates=poseTemplates();await owner.engine.prepare(world,templates,(p,msg)=>{if(token===loadingToken)loadProgress(p,msg)},ROSTER);
+ phase('renderer-create-or-reuse');let world=worldForRender(),templates=poseTemplates();phase('world-and-template-payload');await owner.engine.prepare(world,templates,(p,msg)=>{if(token===loadingToken)loadProgress(p,msg)},ROSTER,timing);phase('renderer-prepare');
  if(token!==loadingToken||!inMatch)return;
- loadProgress(100,'Арена готова');await paint();if(token===loadingToken)preparedSerial=serial;
- }catch(e){if(token===loadingToken){console.error('Asset preparation:',e);say('3D не загрузилось. Арена открыта в резервном режиме.');try{owner?.engine?.dispose()}catch{}modernRenderer=null;babylonFailed=true;preparedSerial=serial}}
- finally{if(loadingOwner===owner)loadingOwner=null;if(token===loadingToken){if(mobileTerrainTiming?.serial===serial){mobileTerrainTiming.preparedAt=performance.now();mobileTerrainTiming.prepareMs=mobileTerrainTiming.preparedAt-mobileTerrainTiming.startedAt;mobileTerrainTiming.status='prepared';}assetLoading=false;loadingSerial=-1;$('assetLoading').hidden=true;last=performance.now()}else if(owner?.engine){try{owner.engine.dispose()}catch{}}}
+ loadProgress(100,'Арена готова');await paint();if(token===loadingToken){preparedSerial=serial;if(timing)timing.prepareOutcome='ready'}phase('ready-ui-yield');
+ }catch(e){if(timing)timing.prepareOutcome='fallback';if(token===loadingToken){console.error('Asset preparation:',e);say('3D не загрузилось. Арена открыта в резервном режиме.');try{owner?.engine?.dispose()}catch{}modernRenderer=null;babylonFailed=true;preparedSerial=serial}}
+ finally{if(timing&&timing.prepareOutcome==='pending')timing.prepareOutcome='canceled';if(loadingOwner===owner)loadingOwner=null;if(token===loadingToken){if(mobileTerrainTiming?.serial===serial){mobileTerrainTiming.preparedAt=performance.now();mobileTerrainTiming.prepareMs=mobileTerrainTiming.preparedAt-mobileTerrainTiming.startedAt;mobileTerrainTiming.status='prepared';if(timing)phase('index-finalize');}assetLoading=false;loadingSerial=-1;$('assetLoading').hidden=true;last=performance.now()}else if(owner?.engine){try{owner.engine.dispose()}catch{}}}
 }
 function renderCastContext(h){
  const api=window.ClassicCastContext;if(!api)return {};
@@ -3151,7 +3198,24 @@ function drawReadabilityTarget(project,scale){
  for(let i=0;i<4;i++){const a=i*Math.PI/2,co=Math.cos(a),si=Math.sin(a),q=project(z.x+co*r,z.y+si*r,2),v=project(z.x+co*(r+Math.max(5,r*.11)),z.y+si*(r+Math.max(5,r*.11)),2);if(thirdPose&&(!ClassicThirdCamera.lineVisible(q)||!ClassicThirdCamera.lineVisible(v)))continue;g.beginPath();g.moveTo(q.x,q.y);g.lineTo(v.x,v.y);g.stroke();}
  g.restore();
 }
+function drawUltimateAimPreview(){
+ if(!ultimateAimGesture)return;
+ if(ultimateAimGesture.owner!==player||!ultimateAimReady()){clearUltimateAim();return}
+ if(ultimateAimGesture.cancelled)return;
+ const a=ULTIMATES[player.team*5+player.i],p=heroEvolutionPreview(player,tacticsEnabled()?player.heroEvolution:'normal'),api=window.ClassicCombatReadability;
+ if(!a||!Number.isFinite(p.reach)||p.reach<=0||!Number.isFinite(player.angle))return;
+ // Preview exactly the local cast direction, current camera and live reach.
+ // No actor facing mutation until the existing legal authority commits.
+ const angle=ultimateAimGesture.directional?ultimateAimDirection(ultimateAimGesture):player.angle;
+ if(!Number.isFinite(angle))return;
+ const points=api.sectorPoints({x:player.x,y:player.y,angle,reach:p.reach,cone:!!a.cone},a.cone?24:32);
+ const q=thirdPose?ClassicThirdCamera.clipPolygon(thirdPose,points.map(z=>({x:z.x,y:z.y,z:(modernRenderer?.height?.(z.x,z.y)||0)+1})),CW,CH):points.map(readabilityGroundPoint);
+ if(q.length<3||q.some(z=>!Number.isFinite(z.x)||!Number.isFinite(z.y)))return;
+ g.save();g.beginPath();q.forEach((z,i)=>i?g.lineTo(z.x,z.y):g.moveTo(z.x,z.y));g.closePath();
+ g.fillStyle='rgba(82,224,220,.075)';g.fill();g.lineJoin='round';g.setLineDash([7,5]);g.strokeStyle='#172f35';g.lineWidth=4;g.stroke();g.strokeStyle='#8ce8df';g.lineWidth=2;g.stroke();g.restore();
+}
 function draw3DOverlay(){
+ if(smartCombatUI)drawUltimateAimPreview();
  if(sakuraReadability())drawReadabilityWarnings(project3,pv.scale);
  drawNeutralRespawns(project3,pv.scale,CW<960);
  const m=jungleList()[devCreatureCollision];
@@ -3186,11 +3250,28 @@ function drawComboMarks(use3D){
  }
 }
 function drawHeroDeathFX(use3D){const api=window.ClassicHeroDeath;if(idx!==0||!api||!inMatch)return;const quiet=window.classicHUD?.quietLight;for(const h of heroes){if(alive(h)||!(h.fallEnd>time)||h.team!==side&&!visibleTarget(h))continue;const age=Math.max(0,1.5+time-h.fallEnd),v=api.deathVisual(age);if(v.particleAlpha<=0)continue;const project=use3D?project3:(x,y,z=0)=>({x:x*proj.s+proj.ox,y:y*proj.s+proj.oy-z*proj.s*.65});const c=project(h.x,h.y),scale=use3D?pv.scale:proj.s;if(c.x<-80||c.x>CW+80||c.y<-80||c.y>CH+80)continue;g.save();g.globalAlpha=v.particleAlpha*(quiet?.42:.7);g.fillStyle=h.team===side?'#b5f4e7':'#efb4d0';g.strokeStyle=h.team===side?'#86dacf':'#f0a0b5';g.lineWidth=1;g.beginPath();g.ellipse(c.x,c.y,Math.max(5,30*scale),Math.max(2,12*scale),0,0,Math.PI*2);g.stroke();for(let i=0;i<(quiet?6:12);i++){const d=api.deathMote(h.team*5+h.i,i,age),p=project(h.x+d.x,h.y+d.z,d.y),r=Math.max(.9,d.size*scale);g.globalAlpha=v.particleAlpha*(i%3===0?.78:.48);g.fillStyle=i%3===0?'#ffe5aa':h.team===side?'#b5f4e7':'#efb4d0';g.beginPath();g.moveTo(p.x,p.y-r);g.lineTo(p.x+r*.65,p.y);g.lineTo(p.x,p.y+r);g.lineTo(p.x-r*.65,p.y);g.closePath();g.fill()}g.restore()}}
-const perfDebug=new URLSearchParams(location.search).get('debug')==='1';const stressTest=new URLSearchParams(location.search).get('stress')==='1';let simMs=0,nextHudUpdate=0;function draw(detail){if(over&&document.querySelector('#smartReplayResult details[open]'))return;smartReplayFrame();g.clearRect(0,0,CW,CH);let use3D=renderWorld3D(detail);updateThirdButton();smartReplayVideoFrame(use3D);if(use3D){draw3DOverlay()}else{g.fillStyle='#b7d0d2';g.fillRect(0,0,CW,CH);let s=overview?Math.min((CW-80)/S,(CH-64)/S):cameraScale(1),ox=overview?(CW-S*s)/2:CW/2-cam.x*s,oy=overview?(CH-S*s)/2:CH/2-cam.y*s;proj={s,ox,oy};g.save();g.translate(ox,oy);g.scale(s,s);terrain();if(target){circle(target.x,target.y,12,null,'#fff5b9',2);if(route.length){g.setLineDash([8,8]);trace([player,...route],'#f2e4a888',2);g.setLineDash([])}}for(let u of minions)if(alive(u))drawUnit(u);for(let h of heroes){if(!alive(h))continue;if(h.team!==side&&hidden(h)&&!heroes.some(a=>a.team===side&&alive(a)&&D(a,h)<85))continue;g.globalAlpha=sakuraReadability()?stealthVisual(h).alpha:hidden(h)?.6:1;drawUnit(h);g.globalAlpha=1}if(alive(player)){circle(player.x,player.y,25,null,'#ffefb4',2);if(pet.summoned)drawCompanion(player,pet,true);if(player.shield>time)circle(player.x,player.y,33,null,'#88eaff',3)}for(let f of fx){if(f.mode||f.towerDust||f.readability)continue;g.globalAlpha=f.life/f.max;if(f.float){text(String(f.float),f.a.x-(f.guardBlock?28:0),f.a.y-34-(1-f.life/f.max)*25+(f.guardBlock?9:0)-(f.comboLabel?22:0),15,f.col)}else if(f.radius){let rr=f.radius*(1.05-f.life/f.max*.3);circle(f.a.x,f.a.y,rr,null,f.col,7);circle(f.a.x,f.a.y,rr*.82,null,'#f8eaff99',2);for(let k=0;k<12;k++){let a=k*Math.PI/6;circle(f.a.x+Math.cos(a)*rr,f.a.y+Math.sin(a)*rr,4,f.col)}}else{let teamColor=sakuraReadability()&&f.projectile?window.ClassicCombatReadability.projectileColor(f.team,side):null;trace([f.a,f.b],teamColor||f.col,f.w*3);g.globalAlpha=f.life/f.max*.9;trace([f.a,f.b],'#edf8ff',Math.max(1,f.w*.65));circle(f.b.x,f.b.y,5+4*(1-f.life/f.max),teamColor||f.col);for(let k=0;k<5;k++){let a=k*2.4;circle(f.b.x+Math.cos(a)*(1-f.life/f.max)*23,f.b.y+Math.sin(a)*(1-f.life/f.max)*23,2,f.col)}}g.globalAlpha=1}g.restore();if(sakuraReadability()){const project=(x,y)=>({x:x*s+ox,y:y*s+oy});drawReadabilityWarnings(project,s);drawReadabilityTarget(project,s)}drawNeutralRespawns((x,y)=>({x:x*s+ox,y:y*s+oy}),s,CW<960);}
+const perfDebug=new URLSearchParams(location.search).get('debug')==='1';const stressTest=new URLSearchParams(location.search).get('stress')==='1';let simMs=0,nextHudUpdate=0;// HUD status only; the existing act and heroUltimate checks remain authoritative.
+function ultimateHudStatus(blocked,stunned,remaining,en){
+ const state=blocked?'blocked':stunned?'stunned':remaining>0?'cooldown':'ready';
+ const skill=en?'Ultimate':'Ульта';
+ const label=state==='ready'?(en?'Ready':'Готова'):state==='stunned'?(en?'Stun':'Оглуш.'):state==='blocked'?(en?'Locked':'Недост.'):(en?'Cooldown':'Перезарядка');
+ const text=remaining>0?remaining+(en?' s':' с'):label;
+ const aria=skill+' — '+label+(remaining>0?', '+remaining+(en?' seconds':' с'):'');
+ return {state,text,aria};
+}
+function syncUltimateHudStatus(button,remaining){
+ const blocked=kickoffActive()||assetLoading||!inMatch||over||paused||menuOpen||exitOpen||rotateBlocked||!alive(player);
+ const stunned=player.petStunUntil>time;
+ const hud=ultimateHudStatus(blocked,stunned,remaining,document.documentElement.lang==='en');
+ if(button.dataset.ultState!==hud.state)button.dataset.ultState=hud.state;
+ if(button.textContent!==hud.text)button.textContent=hud.text;
+ if(button.getAttribute('aria-label')!==hud.aria)button.setAttribute('aria-label',hud.aria);
+}
+function draw(detail){if(over&&document.querySelector('#smartReplayResult details[open]'))return;smartReplayFrame();g.clearRect(0,0,CW,CH);let use3D=renderWorld3D(detail);updateThirdButton();smartReplayVideoFrame(use3D);if(use3D){draw3DOverlay()}else{g.fillStyle='#b7d0d2';g.fillRect(0,0,CW,CH);let s=overview?Math.min((CW-80)/S,(CH-64)/S):cameraScale(1),ox=overview?(CW-S*s)/2:CW/2-cam.x*s,oy=overview?(CH-S*s)/2:CH/2-cam.y*s;proj={s,ox,oy};g.save();g.translate(ox,oy);g.scale(s,s);terrain();if(target){circle(target.x,target.y,12,null,'#fff5b9',2);if(route.length){g.setLineDash([8,8]);trace([player,...route],'#f2e4a888',2);g.setLineDash([])}}for(let u of minions)if(alive(u))drawUnit(u);for(let h of heroes){if(!alive(h))continue;if(h.team!==side&&hidden(h)&&!heroes.some(a=>a.team===side&&alive(a)&&D(a,h)<85))continue;g.globalAlpha=sakuraReadability()?stealthVisual(h).alpha:hidden(h)?.6:1;drawUnit(h);g.globalAlpha=1}if(alive(player)){circle(player.x,player.y,25,null,'#ffefb4',2);if(pet.summoned)drawCompanion(player,pet,true);if(player.shield>time)circle(player.x,player.y,33,null,'#88eaff',3)}for(let f of fx){if(f.mode||f.towerDust||f.readability)continue;g.globalAlpha=f.life/f.max;if(f.float){text(String(f.float),f.a.x-(f.guardBlock?28:0),f.a.y-34-(1-f.life/f.max)*25+(f.guardBlock?9:0)-(f.comboLabel?22:0),15,f.col)}else if(f.radius){let rr=f.radius*(1.05-f.life/f.max*.3);circle(f.a.x,f.a.y,rr,null,f.col,7);circle(f.a.x,f.a.y,rr*.82,null,'#f8eaff99',2);for(let k=0;k<12;k++){let a=k*Math.PI/6;circle(f.a.x+Math.cos(a)*rr,f.a.y+Math.sin(a)*rr,4,f.col)}}else{let teamColor=sakuraReadability()&&f.projectile?window.ClassicCombatReadability.projectileColor(f.team,side):null;trace([f.a,f.b],teamColor||f.col,f.w*3);g.globalAlpha=f.life/f.max*.9;trace([f.a,f.b],'#edf8ff',Math.max(1,f.w*.65));circle(f.b.x,f.b.y,5+4*(1-f.life/f.max),teamColor||f.col);for(let k=0;k<5;k++){let a=k*2.4;circle(f.b.x+Math.cos(a)*(1-f.life/f.max)*23,f.b.y+Math.sin(a)*(1-f.life/f.max)*23,2,f.col)}}g.globalAlpha=1}g.restore();if(sakuraReadability()){const project=(x,y)=>({x:x*s+ox,y:y*s+oy});drawReadabilityWarnings(project,s);drawReadabilityTarget(project,s)}drawNeutralRespawns((x,y)=>({x:x*s+ox,y:y*s+oy}),s,CW<960);}
 drawHeroDeathFX(use3D);drawIceWind(use3D);drawNightHunt(use3D);drawDuelSymbol(use3D);drawBridgeStatus(use3D);drawKickoffBarrier(use3D);drawRecall(use3D);drawComboMarks(use3D);drawLoot();placeGuideTarget(use3D);window.classicHUD?.tick();let lord=bosses[0];if(over||paused){g.fillStyle='#101923b9';g.fillRect(0,CH*.4,CW,CH*.2);text(over?msg:'ПАУЗА',CW/2,CH*.5+8,34,'#ffe0a0')}
 if(performance.now()<nextHudUpdate)return;nextHudUpdate=performance.now()+100;syncPetBattleHud();syncCampBoonHud();syncHeroEvolutionHint();if(perfDebug){let q=modernRenderer?.info()||{},p=$('perfDetails');p.hidden=false;p.textContent=['LAST CITY '+CLASSIC_RELEASE+' / '+(q.api||modernBackend),'FPS '+(q.fps??'—')+' | 1% low '+(q.fps1low??'—')+' | p95 '+(q.p95??'—')+' ms','avg '+q.meanFPS+' · p99 '+q.p99+' ms · '+q.resolution,
  'Draw '+q.drawCalls+' · tris '+Math.round(q.activeIndices/3)+' · anim '+q.animations+' · JS '+(performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576)+' MiB':'—'),
- 'CPU sim '+simMs.toFixed(1)+' ms | render '+(q.cpu??'—')+' ms | GPU '+(q.gpuMs??'—')+' ms','Rig '+(q.riggedHeroes??0)+' | visible instances '+(q.instanceCount??0)+' | meshes '+(q.activeMeshes??0),'Geometry cache '+(q.cachedGeometryMiB??'—')+' MiB | terrain '+(q.terrainSource??'—')+' | scenery '+(q.worldInstances??0)+' | VFX '+(q.particles??0),'GLB scenery '+(q.sceneryGLB??0)+' | placed '+(q.sceneryPlaced??0)+' | errors '+(q.sceneryErrors??0),'Minions '+minions.length+' | A* '+navSearches+' | nodes '+navExpanded,'Zoom '+Math.round(cameraZoom*100)+'% | render '+(q.scale??'—')+'% | shadows '+(q.shadows?'ON':'OFF')+(stressTest?' | STRESS':'')].join('\n')}$('towerstat').textContent=towers.filter(t=>t.team===0&&alive(t)).length+' / '+towers.filter(t=>t.team===1&&alive(t)).length;goldReadout();$('lordstat').textContent=alive(lord)?'Доступен':Math.ceil(Math.max(0,lord.resp-time))+' с';document.querySelectorAll('[data-skill]').forEach(b=>{let a=b.dataset.skill,rem=Math.ceil((a==='dash'?player.dash:a==='ult'?player.ult:a==='pet'?player.petCd:0)-time);b.disabled=rem>0;b.textContent=rem>0?rem+' с':({hit:'Атака',dash:'Рывок',ult:'Ульта',pet:pet.summoned?player.spec.pet:'Призыв'}[a]);b.classList.toggle('recharging',rem>0);if(a==='pet'){b.classList.toggle('egg-ready',!pet.summoned);b.dataset.icon=pet.summoned?'◇':'🥚';}b.style.setProperty('--ready',rem>0?'0':'1')})}
+ 'CPU sim '+simMs.toFixed(1)+' ms | render '+(q.cpu??'—')+' ms | GPU '+(q.gpuMs??'—')+' ms','Rig '+(q.riggedHeroes??0)+' | visible instances '+(q.instanceCount??0)+' | meshes '+(q.activeMeshes??0),'Geometry cache '+(q.cachedGeometryMiB??'—')+' MiB | terrain '+(q.terrainSource??'—')+' | scenery '+(q.worldInstances??0)+' | VFX '+(q.particles??0),'GLB scenery '+(q.sceneryGLB??0)+' | placed '+(q.sceneryPlaced??0)+' | errors '+(q.sceneryErrors??0),'Minions '+minions.length+' | A* '+navSearches+' | nodes '+navExpanded,'Zoom '+Math.round(cameraZoom*100)+'% | render '+(q.scale??'—')+'% | shadows '+(q.shadows?'ON':'OFF')+(stressTest?' | STRESS':'')].join('\n')}$('towerstat').textContent=towers.filter(t=>t.team===0&&alive(t)).length+' / '+towers.filter(t=>t.team===1&&alive(t)).length;goldReadout();$('lordstat').textContent=alive(lord)?'Доступен':Math.ceil(Math.max(0,lord.resp-time))+' с';document.querySelectorAll('[data-skill]').forEach(b=>{let a=b.dataset.skill,rem=Math.ceil((a==='dash'?player.dash:a==='ult'?player.ult:a==='pet'?player.petCd:0)-time);b.disabled=rem>0;if(a==='ult'&&smartCombatUI)syncUltimateHudStatus(b,rem);else b.textContent=rem>0?rem+' с':({hit:'Атака',dash:'Рывок',ult:'Ульта',pet:pet.summoned?player.spec.pet:'Призыв'}[a]);b.classList.toggle('recharging',rem>0);if(a==='pet'){b.classList.toggle('egg-ready',!pet.summoned);b.dataset.icon=pet.summoned?'◇':'🥚';}b.style.setProperty('--ready',rem>0?'0':'1')})}
 classicMapOrder.forEach((i,order)=>{const m=MAPS[i];let b=document.createElement('button');b.dataset.map=String(i);b.innerHTML='<strong>'+String(order+1).padStart(2,'0')+' · '+m.name+'</strong><small>'+m.size+' × '+m.size+'</small>';b.onclick=()=>reset(i);$('maps').append(b)});
 $('start').onclick=()=>{toggleMenu(false);reset();resizeGame();syncOrientation()};$('side').onchange=()=>reset();$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'▶ Продолжить':'⏸ Пауза'};$('view').onclick=()=>setView(!overview);$('zoom').onclick=()=>{setCameraGoal(cameraGoal>.5?.18:.86);$('zoom').textContent='Масштаб: '+Math.round(cameraGoal*100)+'%'};$('home').onclick=()=>{if(kickoffActive()||!alive(player)||paused||over)return;if(recallEnabled()){if(recallEngine.progress(player,time)!==null)cancelRecall(player);else enterRecall(player);return;}target=spawnPoint(player);if(!target){say('Нет свободного места у базы');return;}route=findRoute(player,target);say('Движение к базе')};$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('stage').requestFullscreen()}catch(e){say('Полноэкранный режим не поддерживается браузером.')}};document.querySelectorAll('[data-skill]').forEach(b=>b.onclick=()=>act(b.dataset.skill));
 function minimapPoint(cx,cy){if(window.classicHUD)return null;let r=C.getBoundingClientRect(),x=(cx-r.left)*CW/r.width,y=(cy-r.top)*CH/r.height;return !overview&&x>=uiSafe.left+14&&x<=uiSafe.left+164&&y>=uiSafe.top+46&&y<=uiSafe.top+196?{x:(x-uiSafe.left-14)/150*S,y:(y-uiSafe.top-46)/150*S}:null}function focusMinimap(cx,cy){setThirdPerson(false);let r=C.getBoundingClientRect();cameraFree=true;cameraFocus={x:clamp(((cx-r.left)*CW/r.width-uiSafe.left-14)/150*S,0,S),y:clamp(((cy-r.top)*CH/r.height-uiSafe.top-46)/150*S,0,S)};updateCameraMode();setCameraGoal(.78)}function cameraInputAllowed(){return !kickoffActive()&&inMatch&&!assetLoading&&!paused&&!over&&!menuOpen&&!exitOpen&&!rotateBlocked}
@@ -3929,7 +4010,7 @@ function markEvolutionReady(button,ready){
 function syncHeroEvolutionHint(){
  const ready=evolutionReady(),hint=$('heroEvolutionHint');
  if(ready){const label=document.documentElement.lang==='en'?'Free ultimate specialization available':'Доступно бесплатное усиление ульты';if(hint.textContent!==label)hint.textContent=label}
- markEvolutionReady($('quickShop'),ready);markEvolutionReady($('shopBtn'),ready);
+ markEvolutionReady($('quickShop'),ready);markEvolutionReady($('shopBtn'),ready);syncQuickProgress();
 }
 function syncEvolutionShop(panel){
  const lock=player.heroEvolution;
@@ -3961,35 +4042,153 @@ function syncShopLoadout(){
  for(const item of inventory){const el=document.createElement('span');el.dataset.ownedItem=String(ITEMS.indexOf(item));el.textContent=item.name;list.appendChild(el)}
  if(!inventory.length){const empty=document.createElement('span');empty.textContent=en?'No items yet':'Пока нет предметов';list.appendChild(empty)}
 }
-function syncShop(){
+// The advice describes the existing selected item; it never authorizes a purchase.
+function shopRecommendationText(planning,recommended,gold,owned,en){
+ if(planning)return en?'Preparation: choose your first item. ':'Подготовка. Выбери первый предмет. ';
+ if(owned.length>=6)return en?'All 6 slots equipped. ':'Все 6 ячеек заняты. ';
+ const item=ITEMS[recommended];if(!item)return en?'Battle in progress. ':'Бой идёт. ';
+ const name=en?['Plasma Katana','Shogun Armor','Clan Reactor','Kitsune Ward','Sunder Blade'][recommended]:item.name;
+ const gap=Math.max(0,item.price-gold),duplicate=!strategyPurchaseAllowed(owned,item);
+ const status=duplicate?(en?'Equipped':'Уже экипирован'):gap?(en?'Need '+gap+' ◈':'Не хватает '+gap+' ◈'):(en?'Ready to buy':'Можно купить');
+ return '◇ '+name+' · '+item.price+' ◈ · '+status+'. ';
+}
+// Original local item art: five static SVG tiles, no fetched assets or animation.
+const SHOP_ITEM_ART=Object.freeze([
+ ['katana','<path d="M10 38l9-10 12-15 8-6-4 10-14 15-10 7z" fill="#b2f4ef" stroke="#edfdf4" stroke-width="1.1"/><path d="M20 29L36 11" stroke="#2caeac" stroke-width="2.5"/><path d="M12 27l10 9-3 3-10-9z" fill="#edbd66" stroke="#6d432c"/><path d="M15 34l-7 8-3-3 7-8z" fill="#454b61" stroke="#c9ad79"/><path d="M8 38l4-1m0-4l4-1" stroke="#cd8b5d" stroke-width="1.5"/><path d="M28 10l3-4M39 23l4-2" stroke="#78d8d3" stroke-width="1.4" stroke-linecap="round"/>'],
+ ['armor','<path d="M12 11l10-5 4 0 10 5 7 9-8 6-2-5v20H15V21l-2 5-8-6z" fill="#744642" stroke="#e6bc71" stroke-width="1.7"/><path d="M17 12l7 5 7-5-2 9H19z" fill="#bbc0bb" stroke="#e0d0a7"/><path d="M16 24h16v5H16zm0 7h16v5H16z" fill="#bd7458" stroke="#edbe80" stroke-width="1.1"/><path d="M16 38h16M12 13l-5 7m29-7l5 7" stroke="#d3b274" stroke-width="1.7"/><path d="M21 22l3 2 3-2-3-3z" fill="#b8e8d7"/>'],
+ ['reactor','<path d="M24 5l16 9v20l-16 9-16-9V14z" fill="#315659" stroke="#dcc48b" stroke-width="1.8"/><path d="M24 9l12 7v16l-12 7-12-7V16z" fill="#173b43" stroke="#58b7b8"/><path d="M24 13l10 11-10 11-10-11z" fill="#43bcbc" stroke="#94ede0" stroke-width="1.3"/><path d="M24 17l6 7-6 7-6-7z" fill="#d9ffee"/><path d="M24 5v7m16 2l-6 4m6 16l-6-4m-10 13v-7M8 34l6-4M8 14l6 4" stroke="#e5b66c" stroke-width="2"/><circle cx="24" cy="24" r="2.5" fill="#fff9cb"/>'],
+ ['ward','<path d="M24 4l6 7 10 3 2 10-7 13-11 7-11-7-7-13 2-10 10-3z" fill="#37645f" stroke="#e1bf7b" stroke-width="1.6"/><path d="M12 13l10 7 2-6 2 6 10-7-2 16-10 10-10-10z" fill="#ebd9a5" stroke="#f4ebd1" stroke-width="1.1"/><path d="M15 18l5 6-5 2zm18 0l-5 6 5 2z" fill="#d07b60"/><path d="M17 27l5 2m9-2l-5 2" stroke="#28544c" stroke-width="2" stroke-linecap="round"/><path d="M22 32l2-2 2 2-2 3z" fill="#3f5353"/><path d="M24 4v5m0 35v-5" stroke="#f5d68c" stroke-width="2"/>'],
+ ['pierce','<path d="M11 39l5-8 16-22 8-4-2 10-17 20-8 6z" fill="#9ca8d6" stroke="#eadff8" stroke-width="1.2"/><path d="M21 31L36 10" stroke="#735bb1" stroke-width="3"/><path d="M9 27l13 9-3 4-13-9z" fill="#ddac69" stroke="#805833"/><path d="M12 35l-6 8-3-3 6-8z" fill="#475071" stroke="#c4aacb"/><path d="M31 7l-4 8 5 6-7 7m15-12l-5 9 3 4-7 7" fill="none" stroke="#e6a0f2" stroke-width="1.7" stroke-linecap="round"/><path d="M11 17l4-3m21 23l-3 4" stroke="#b9a4e7" stroke-width="1.5" stroke-linecap="round"/>']
+]);
+function shopItemName(item,en){return en?['Plasma Katana','Shogun Armor','Clan Reactor','Kitsune Ward','Sunder Blade'][ITEMS.indexOf(item)]:item.name}
+function shopItemStats(item,en){return [item.atk?(en?'Attack +':'Атака +')+item.atk:'',item.hp?(en?'Health +':'Здоровье +')+item.hp:''].filter(Boolean).join(' · ')}
+function shopItemPassive(item,en){
+ if(item.counter==='ward')return en?'Enemy ultimate damage −20%. Unique.':item.detail;
+ if(item.counter==='pierce')return en?'Against active hero shields: 50% damage instead of 38%. Unique.':'По активному щиту героя: 50% вместо 38% урона. Уникальный.';
+ return '';
+}
+function shopItemIcon(i){const art=SHOP_ITEM_ART[i];return '<svg class="lc-shop-item-icon" data-item-art="'+art[0]+'" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1" y="1" width="46" height="46" rx="9" fill="#172936" stroke="#b7a174" stroke-width="1.5"/><path d="M5 15V6h9m20 0h9v9m0 18v9h-9m-20 0H5v-9" fill="none" stroke="#6b8c8b" stroke-width="1"/>'+art[1]+'</svg>'}
+function renderShopItemCard(item){
+ const i=ITEMS.indexOf(item),en=document.documentElement.lang==='en',passive=shopItemPassive(item,en);
+ return '<button type="button" class="lc-shop-item" data-buy="'+i+'">'+shopItemIcon(i)+'<b class="lc-shop-item-name">'+shopItemName(item,en)+'</b><span class="lc-shop-price">'+item.price+' ◈</span><span class="lc-shop-item-stats">'+shopItemStats(item,en)+'</span><span class="lc-shop-gap"></span>'+(passive?'<small class="lc-counter-detail">'+passive+'</small>':'')+'</button>';
+}
+// One purchased item authority shared by the existing tray and an explicit HUD offer.
+function purchaseMatchItem(item){
+ if(over||!inMatch||kickoffActive()||!availableStrategyItems().includes(item))return {ok:false,message:''};
+ if(inventory.length>=6)return {ok:false,message:'Все шесть ячеек заняты.'};
+ if(!strategyPurchaseAllowed(inventory,item))return {ok:false,message:'Этот уникальный предмет уже экипирован.'};
+ if(player.gold<item.price)return {ok:false,message:'Не хватает '+(item.price-player.gold)+' ◈'};
+ player.gold-=item.price;inventory.push(item);extraAtk+=item.atk;extraHp+=item.hp;player.max+=item.hp;if(alive(player))player.hp+=item.hp;
+ return {ok:true,item,message:'Куплено: '+item.name+' · '+inventory.length+'/6'};
+}
+function finishMatchPurchase(result,status=null){
+ if(!result.ok){if(status&&result.message)status.textContent=result.message;return false}
+ syncShop();economyAudio?.play('buy');if(status)status.textContent=result.message;say('Куплено: '+result.item.name);
+ return true;
+}
+// Passive recommendation is calculated on a small view, never mutating live hero strategy.
+function quickProgressAllowed(){return !!(inMatch&&!over&&!assetLoading&&!kickoffActive()&&!paused&&!menuOpen&&!exitOpen&&!rotateBlocked&&player&&tacticsEnabled()&&$('shop').hidden)}
+// The affordable HUD alternative follows the same remaining role/build slots; it never changes the tray's recommendation.
+function quickOfferDecision(){
+ if(!quickProgressAllowed())return null;
+ const view={spec:player.spec,strategyGuardUntil:player.strategyGuardUntil,strategyWardUntil:player.strategyWardUntil,strategyPierceUntil:player.strategyPierceUntil};
+ const preferred=strategyPick(view,inventory,ITEMS,time,shopBuildMode),item=ITEMS[preferred];
+ if(!item||inventory.length>=6)return null;
+ const affordable=x=>!!x&&strategyPurchaseAllowed(inventory,x)&&player.gold>=x.price;
+ if(affordable(item))return {id:preferred,preferred,fallback:false};
+ // Keep original ITEMS indices and remaining quantities. Never recommend a different counter.
+ const counts=ITEMS.map(x=>inventory.filter(y=>y===x).length),seen=[0,0,0];
+ for(const id of strategyBuildOrder(view,shopBuildMode,time)){
+  seen[id]++;if(seen[id]<=counts[id])continue;
+  const alt=ITEMS[id];if(alt&&!alt.counter&&(alt.atk>0||alt.hp>0)&&affordable(alt))return {id,preferred,fallback:true};
+ }
+ return null;
+}
+function quickOfferCandidate(){return quickOfferDecision()?.id??null}
+let quickOfferCacheKey='',quickOfferCache=null,quickOfferShown=null,quickOfferEpoch=0,quickOfferPointer=null;
+function quickOfferKey(){
+ if(!quickProgressAllowed())return '';
+ return [modernSerial,player.gold,inventory.map(x=>ITEMS.indexOf(x)).join(','),player.spec.role,shopBuildMode,(player.strategyGuardUntil??-1)>time,(player.strategyWardUntil??-1)>time,(player.strategyPierceUntil??-1)>time,document.documentElement.lang==='en'].join('|');
+}
+function syncQuickProgress(){
+ const button=$('classicQuickOffer'),upgrade=$('classicQuickEvolution');if(!button||!upgrade)return;
+ const key=quickOfferKey(),en=document.documentElement.lang==='en';
+ if(key!==quickOfferCacheKey){quickOfferCacheKey=key;quickOfferCache=key?quickOfferDecision():null}
+ const next=key&&quickOfferCache!==null?{...quickOfferCache,serial:modernSerial,en}:null;
+ if(next?.id!==quickOfferShown?.id||next?.preferred!==quickOfferShown?.preferred||next?.fallback!==quickOfferShown?.fallback||next?.serial!==quickOfferShown?.serial||next?.en!==quickOfferShown?.en){
+  quickOfferShown=next;quickOfferEpoch++;quickOfferPointer=null;
+  button.hidden=!next;
+  if(next){const item=ITEMS[next.id],name=shopItemName(item,en),availability=next.fallback?(en?'Available · ':'Доступно · '):'',label=(next.fallback?(en?'Available: buy ':'Доступно: купить '):(en?'Buy ':'Купить '))+name+' · '+item.price+' ◈ · '+shopItemStats(item,en);button.dataset.offer=String(next.id);button.dataset.offerKind=next.fallback?'available':'recommended';button.dataset.preferred=String(next.preferred);button.innerHTML=shopItemIcon(next.id)+'<span class="lc-quick-offer-copy"><b>'+name+'</b><span>'+availability+item.price+' ◈</span></span>';button.setAttribute('aria-label',label);button.title=label}
+  else{delete button.dataset.offer;delete button.dataset.offerKind;delete button.dataset.preferred;button.replaceChildren();button.removeAttribute('aria-label');button.removeAttribute('title')}
+ }
+ const ready=quickProgressAllowed()&&evolutionReady();
+ if(upgrade.hidden===ready)upgrade.hidden=!ready;
+ const label=en?'Choose free ultimate specialization':'Выбрать бесплатное развитие ульты';
+ if(upgrade.getAttribute('aria-label')!==label){upgrade.setAttribute('aria-label',label);upgrade.title=label;upgrade.textContent=en?'+ ULT':'+ Ульта'}
+}
+function quickOfferDown(event){
+ event.stopPropagation();if(!quickOfferShown||!quickProgressAllowed())return;
+ if(quickOfferPointer&&quickOfferPointer.pointerId!==event.pointerId){quickOfferPointer=null;return}
+ quickOfferPointer={pointerId:event.pointerId,id:quickOfferShown.id,epoch:quickOfferEpoch,serial:quickOfferShown.serial,released:false};
+}
+function quickOfferUp(event){
+ event.stopPropagation();if(quickOfferPointer?.pointerId===event.pointerId)quickOfferPointer.released=true;
+}
+function quickOfferCancel(event){event.stopPropagation();if(quickOfferPointer?.pointerId===event.pointerId)quickOfferPointer=null}
+function quickOfferClicked(event){
+ event.stopPropagation();const pointer=quickOfferPointer;quickOfferPointer=null;
+ const keyboard=event.detail===0;
+ if(!quickOfferShown||!quickProgressAllowed())return false;
+ if(!keyboard&&(!pointer?.released||pointer.id!==quickOfferShown.id||pointer.epoch!==quickOfferEpoch||pointer.serial!==modernSerial||(typeof event.pointerId==='number'&&pointer.pointerId!==event.pointerId)))return false;
+ const id=quickOfferShown.id;
+ const decision=quickOfferDecision();if(!decision||decision.id!==id||decision.preferred!==quickOfferShown.preferred||decision.fallback!==quickOfferShown.fallback){quickOfferCacheKey='';syncQuickProgress();return false}
+ const result=purchaseMatchItem(ITEMS[id]),ok=finishMatchPurchase(result);
+ quickOfferCacheKey='';syncQuickProgress();return ok;
+}
+function quickEvolutionClicked(event){
+ event.stopPropagation();if(!quickProgressAllowed()||!evolutionReady())return false;
+ openShop(event.currentTarget,'evolution');return true;
+}
+function installQuickProgressControls(){
+ const offer=$('classicQuickOffer'),upgrade=$('classicQuickEvolution');if(!offer||!upgrade)return;
+ offer.addEventListener('pointerdown',quickOfferDown);offer.addEventListener('pointerup',quickOfferUp);offer.addEventListener('pointercancel',quickOfferCancel);offer.addEventListener('click',quickOfferClicked);
+ upgrade.addEventListener('click',quickEvolutionClicked);
+ for(const name of ['pointerdown','pointerup','pointercancel'])upgrade.addEventListener(name,e=>e.stopPropagation());
+ for(const button of [offer,upgrade])for(const name of ['keydown','keyup'])button.addEventListener(name,e=>{if(e.key===' '||e.key==='Enter')e.stopPropagation()});
+}
+function syncShop(openingRecommendation=undefined){
  const panel=$('shop');if(panel.hidden)return;
  if(tacticsEnabled()){syncEvolutionShop(panel);syncShopLoadout()}
  const hp=String(Math.max(0,Math.ceil(player.hp)))+'/'+Math.ceil(player.max);
  const live=$('classicShopHealth');if(live.textContent!==hp)live.textContent=hp;
  if(shopEvolutionTab){const gold=$('classicShopGold');if(gold.dataset.amount!==String(player.gold)){gold.dataset.amount=String(player.gold);gold.textContent='Золото матча: '+player.gold+' ◈';}return;}
- const planning=kickoffActive(),recommended=tacticsEnabled()?strategyPick(player,inventory,ITEMS,time,shopBuildMode):null;const state=player.gold+':'+inventory.length+':'+planning+':'+plannedKickoffItem+':'+recommended+':'+!!player.strategyGuard+':'+shopBuildMode;if(state===shopState)return;shopState=state;
+ const planning=kickoffActive(),recommended=tacticsEnabled()?(openingRecommendation===undefined?strategyPick(player,inventory,ITEMS,time,shopBuildMode):openingRecommendation):null,en=document.documentElement.lang==='en';const state=player.gold+':'+inventory.length+':'+planning+':'+plannedKickoffItem+':'+recommended+':'+!!player.strategyGuard+':'+shopBuildMode+':'+en;if(state===shopState)return;shopState=state;
  $('classicShopGold').textContent='Золото матча: '+player.gold+' ◈';
- panel.querySelector('.lc-shop-phase').textContent=planning?'Подготовка. Выбери первый предмет. ':recommended!==null?(ITEMS[recommended]?.counter==='ward'?'◇ Совет: против ультимейтов. ':ITEMS[recommended]?.counter==='pierce'?'◇ Совет: против щитов. ':player.strategyGuard?'◇ Совет: защита. ':'◇ Совет по сборке. '):'Бой идёт. ';
+ panel.querySelector('.lc-shop-phase').textContent=shopRecommendationText(planning,recommended,player.gold,inventory,en);
  const tab=panel.querySelector('[data-action="counterTab"]');if(tab){tab.textContent=(shopCounterTab?'Основные':'Контр')+(!shopCounterTab&&ITEMS[recommended]?.counter?' ◇':'');tab.setAttribute('aria-pressed',String(shopCounterTab));}
  panel.querySelectorAll('[data-buy]').forEach((button)=>{const i=Number(button.dataset.buy);
   const item=ITEMS[i],gap=Math.max(0,item.price-player.gold),full=inventory.length>=6,duplicate=!!item.counter&&inventory.some(x=>x.counter===item.counter);
   const marked=plannedKickoffItem===i;
-  button.classList.toggle('lc-planned-item',marked);button.classList.toggle('lc-shop-recommended',recommended===i);button.querySelector('b').textContent=item.name+(recommended===i?' ◇':'');
+  button.classList.toggle('lc-planned-item',marked);button.classList.toggle('lc-shop-recommended',recommended===i);button.querySelector('b').textContent=shopItemName(item,en)+(recommended===i?' ◇':'');const stats=button.querySelector('.lc-shop-item-stats'),statText=shopItemStats(item,en);if(stats.textContent!==statText)stats.textContent=statText;const passive=button.querySelector('.lc-counter-detail');if(passive){const detail=shopItemPassive(item,en);if(passive.textContent!==detail)passive.textContent=detail;}
   button.setAttribute('aria-disabled',String(!planning&&(!!gap||full||duplicate)));if(recommended===i)button.title='Рекомендуется для текущей сборки';else button.removeAttribute('title');
   if(planning)button.setAttribute('aria-pressed',String(marked));else button.removeAttribute('aria-pressed');
   if(planning){button.querySelector('.lc-shop-gap').textContent=marked?'Запланировано':'Запланировать';return;}
   button.querySelector('.lc-shop-gap').textContent=full?'Занято 6 из 6':duplicate?'Уже экипирован':gap?'Не хватает '+gap+' ◈':'Купить';
  });
 }
-function renderShop(){
+function renderShop(openingRecommendation=undefined){
  const panel=$('shop'),evolutionPage=tacticsEnabled()&&shopEvolutionTab&&player.lv>=5,counterPage=tacticsEnabled()&&shopCounterTab&&!evolutionPage,stock=counterPage?availableStrategyItems().slice(3):availableStrategyItems().slice(0,3);
- panel.innerHTML='<div class="lc-shop-header"><div class="lc-shop-header-actions"><button type="button" class="lc-shop-close" data-action="closeShop">Закрыть</button>'+(tacticsEnabled()?'<button type="button" class="lc-shop-close lc-counter-tab" data-action="counterTab" aria-label="Контрпредметы" aria-pressed="'+counterPage+'">Контр</button><button type="button" class="lc-shop-close lc-evolution-tab" data-action="evolutionTab" aria-label="Развитие ульты" aria-pressed="'+evolutionPage+'"'+(player.lv<5?' hidden':'')+'>Ульта</button>':'')+'</div><div class="lc-shop-heading">'+ (tacticsEnabled()&&!evolutionPage?'<details id="classicShopLoadout"><summary><h2 id="classicShopTitle">Предметы</h2><span class="lc-owned-count"></span></summary><div class="lc-owned-stats"></div><div class="lc-owned-list"></div></details>':'<h2 id="classicShopTitle">'+(evolutionPage?'Ульта':'Снаряжение')+'</h2>')+'<div class="lc-shop-balances"><strong id="classicShopGold" class="lc-shop-gold"></strong><span class="lc-shop-health">HP <b id="classicShopHealth"></b></span></div></div></div>'+(evolutionPage?'<p class="lc-shop-safety">Один выбор до конца матча, бесплатно.</p><div class="lc-shop-list">'+evolutionItems()+'</div>':'<div class="lc-shop-guidance"><p class="lc-shop-safety"><span class="lc-shop-phase">Бой идёт. </span><small role="status" aria-atomic="true">Монеты лобби не тратятся.</small></p>'+shopBuildSelector()+'</div><div class="lc-shop-list">'+stock.map((x)=>'<button type="button" class="lc-shop-item" data-buy="'+ITEMS.indexOf(x)+'"><b>'+x.name+'</b><span class="lc-shop-price">'+x.price+' ◈</span><span>'+[x.atk?'+'+x.atk+' атаки':'',x.hp?'+'+x.hp+' здоровья':''].filter(Boolean).join(' · ')+'</span><span class="lc-shop-gap"></span>'+(x.detail?'<small class="lc-counter-detail">'+x.detail+'</small>':'')+'</button>').join('')+'</div>');
- shopState='';syncShop();
+ panel.innerHTML='<div class="lc-shop-header"><div class="lc-shop-header-actions"><button type="button" class="lc-shop-close" data-action="closeShop">Закрыть</button>'+(tacticsEnabled()?'<button type="button" class="lc-shop-close lc-counter-tab" data-action="counterTab" aria-label="Контрпредметы" aria-pressed="'+counterPage+'">Контр</button><button type="button" class="lc-shop-close lc-evolution-tab" data-action="evolutionTab" aria-label="Развитие ульты" aria-pressed="'+evolutionPage+'"'+(player.lv<5?' hidden':'')+'>Ульта</button>':'')+'</div><div class="lc-shop-heading">'+ (tacticsEnabled()&&!evolutionPage?'<details id="classicShopLoadout"><summary><h2 id="classicShopTitle">Предметы</h2><span class="lc-owned-count"></span></summary><div class="lc-owned-stats"></div><div class="lc-owned-list"></div></details>':'<h2 id="classicShopTitle">'+(evolutionPage?'Ульта':'Снаряжение')+'</h2>')+'<div class="lc-shop-balances"><strong id="classicShopGold" class="lc-shop-gold"></strong><span class="lc-shop-health">HP <b id="classicShopHealth"></b></span></div></div></div>'+(evolutionPage?'<p class="lc-shop-safety">Один выбор до конца матча, бесплатно.</p><div class="lc-shop-list">'+evolutionItems()+'</div>':'<div class="lc-shop-guidance"><p class="lc-shop-safety"><span class="lc-shop-phase">Бой идёт. </span><small role="status" aria-atomic="true">Монеты лобби не тратятся.</small></p>'+shopBuildSelector()+'</div><div class="lc-shop-list">'+stock.map(renderShopItemCard).join('')+'</div>');
+ shopState='';syncShop(openingRecommendation);
 }
-function openShop(opener){
+function openShop(opener,initialTab='auto'){
  if(over||!inMatch||rotateBlocked||menuOpen||exitOpen)return;
  const panel=$('shop');shopOpener=opener;
- panel.hidden=false;shopCounterTab=false;shopEvolutionTab=false;document.body.classList.add('lc-shop-open');renderShop();clearInterval(shopRefresh);shopRefresh=setInterval(syncShop,180);
+ panel.hidden=false;shopCounterTab=false;shopEvolutionTab=initialTab==='evolution'&&evolutionReady();document.body.classList.add('lc-shop-open');
+ // On entry only, expose the actual recommended category; never switch a tab while the user reads it.
+ const openingRecommendation=!shopEvolutionTab&&tacticsEnabled()&&!kickoffActive()?strategyPick(player,inventory,ITEMS,time,shopBuildMode):undefined;
+ shopCounterTab=!!ITEMS[openingRecommendation]?.counter;
+ renderShop(openingRecommendation);syncQuickProgress();clearInterval(shopRefresh);shopRefresh=setInterval(syncShop,180);
  $('quickShop').setAttribute('aria-expanded','true');$('shopBtn').setAttribute('aria-expanded','true');
  panel.querySelector('[data-action="closeShop"]').focus({preventScroll:true});syncGuide();
 }
@@ -3997,7 +4196,7 @@ function closeShop(restore=true){
  document.body.classList.remove('lc-shop-open');
  const panel=$('shop');if(panel.hidden)return;
  panel.hidden=true;clearInterval(shopRefresh);shopRefresh=0;
- $('quickShop').setAttribute('aria-expanded','false');$('shopBtn').setAttribute('aria-expanded','false');
+ $('quickShop').setAttribute('aria-expanded','false');$('shopBtn').setAttribute('aria-expanded','false');syncQuickProgress();
  const opener=shopOpener;shopOpener=null;
  if(restore){
   syncGuide();
@@ -4029,12 +4228,9 @@ $('shop').addEventListener('click',e=>{
   status.textContent=plannedKickoffItem<0?'План покупки снят.':'Запланировано: '+x.name+'. Золото не потрачено.';
   return;
  }
- if(inventory.length>=6){status.textContent='Все шесть ячеек заняты.';return}
- if(!strategyPurchaseAllowed(inventory,x)){status.textContent='Этот уникальный предмет уже экипирован.';return}
- if(player.gold<x.price){status.textContent='Не хватает '+(x.price-player.gold)+' ◈';return}
- player.gold-=x.price;inventory.push(x);extraAtk+=x.atk;extraHp+=x.hp;player.max+=x.hp;if(alive(player))player.hp+=x.hp;
- syncShop();economyAudio?.play('buy');status.textContent='Куплено: '+x.name+' · '+inventory.length+'/6';say('Куплено: '+x.name);
+ finishMatchPurchase(purchaseMatchItem(x),status);
 });
+installQuickProgressControls();
 $('shop').addEventListener('focusout',e=>{
  if(e.relatedTarget&&!$('shop').contains(e.relatedTarget)&&e.relatedTarget!==shopOpener&&e.relatedTarget!==$('quickShop'))closeShop(false);
 });
@@ -4189,7 +4385,7 @@ async function enterFull(lockLandscape=false){try{if(!isFull()){let root=documen
 async function exitFull(){try{if(typeof screen!=='undefined')screen.orientation?.unlock?.();let fn=document.exitFullscreen||document.webkitExitFullscreen;if(isFull()&&fn)await fn.call(document)}catch(e){}syncFull();resizeGame();syncOrientation()}
 function syncFull(){let b=$('lobbyFull');b.textContent=isFull()?'×':'⛶';b.title=isFull()?'Выйти из полного экрана':'Полный экран';b.setAttribute?.('aria-label',b.title);$('matchFull').textContent=isFull()?'Оконный режим':'⛶ Полный экран'}
 function resizeGame(){if(!inMatch)return;let stage=$('stage'),r=stage.getBoundingClientRect(),w=r.width,h=r.height;if(!(w>0&&h>0))return;let aspect=w/h;CH=aspect>=1?720:Math.round(720/aspect);CW=aspect>=1?Math.round(720*aspect):720;let ratio=Math.min(1.4,Math.max(1,(typeof devicePixelRatio==='number'?devicePixelRatio:1)*w/CW),2000/Math.max(CW,CH));let bw=Math.round(CW*ratio),bh=Math.round(CH*ratio);if(C.width!==bw||C.height!==bh){C.width=bw;C.height=bh}let gc=$('glScene');if(gc.width!==bw||gc.height!==bh){gc.width=bw;gc.height=bh}g.setTransform(C.width/CW,0,0,C.height/CH,0,0);if(typeof getComputedStyle==='function'){let css=getComputedStyle(stage),sx=CW/w,sy=CH/h;uiSafe={left:(parseFloat(css.paddingLeft)||0)*sx,right:(parseFloat(css.paddingRight)||0)*sx,top:(parseFloat(css.paddingTop)||0)*sy,bottom:(parseFloat(css.paddingBottom)||0)*sy}}}
-function releaseControls(){if(player)ClassicHeroDrive.reset(player);resetStick();keys={};resetAttackHold();fieldPointers.clear();pinchStart=null;gesturePinched=false}
+function releaseControls(){if(player)ClassicHeroDrive.reset(player);resetStick();keys={};resetAttackHold();clearUltimateAim();fieldPointers.clear();pinchStart=null;gesturePinched=false}
 function syncOrientation(){if(!inMatch){rotateBlocked=false;$('rotatePrompt').hidden=true;return}let r=$('stage').getBoundingClientRect(),portrait=r.height>r.width&&r.width>0;let block=portrait&&!portraitAllowed&&!over;if(block&&!rotateBlocked)releaseControls();rotateBlocked=block;$('rotatePrompt').hidden=!block}
 function toggleMenu(open){menuOpen=!!open;document.body.classList.toggle('matchmenu',menuOpen);if(open){closeShop(false);releaseControls()}}
 function openExit(){if(over){leave();return}closeShop(false);exitOpen=true;$('confirmExit').hidden=false;releaseControls()}
@@ -4290,6 +4486,71 @@ tacticStyles.textContent+='#duelChallengeButton{grid-column:1/-1;color:#ffdda0!i
  tacticStyles.textContent+='#bridgeDirectControl{position:absolute;z-index:9;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 79px);transform:translateX(-50%);display:grid;gap:2px;min-width:128px;max-width:min(45vw,190px);min-height:40px;background:#223541f2;border:1px solid #9c927b;border-radius:12px;padding:5px 10px;color:#f7e6c5;touch-action:manipulation;text-align:center;box-shadow:0 2px 7px #0006}#bridgeDirectControl[hidden]{display:none}#bridgeDirectControl strong{font-size:12px;line-height:1.1}#bridgeDirectControl small{font-size:10px;color:#dee4d4;line-height:1.15}#bridgeDirectControl:disabled{opacity:.65;cursor:default}#bridgeDirectControl.ready{background:#785123f2;border-color:#f4d19a;box-shadow:0 0 9px #e6b65c66}#bridgeDirectControl.active{background:#6b3a30f2;border-color:#ffca9a}#bridgeDirectControl:focus-visible{outline:2px solid #ffe1a4}@media(orientation:portrait){#bridgeDirectControl{bottom:calc(env(safe-area-inset-bottom,0px) + 132px);min-width:112px;max-width:40vw}}@media(orientation:portrait) and (max-width:360px){#bridgeDirectControl{bottom:calc(env(safe-area-inset-bottom,0px) + 210px);min-width:112px;max-width:45vw}}';
  document.head.append(tacticStyles);
 let targetMode=document.createElement('button');targetMode.id='targetMode';targetMode.textContent='Цель: авто';targetMode.title='Цель: авто';targetMode.dataset.targetPref='auto';targetMode.onclick=()=>{targetPref=targetPref==='auto'?'hero':targetPref==='hero'?'tower':'auto';targetMode.textContent='Цель: '+({auto:'авто',hero:'герой',tower:'башня'}[targetPref]);targetMode.classList.toggle('active',targetPref!=='auto');targetMode.dataset.targetPref=targetPref;targetMode.title=targetMode.textContent;targetMode.setAttribute('aria-label',targetMode.textContent);lockedTarget=null;nextChase=0};$('combatUtility').append(targetMode);
+// Smart combat UI pilot: one ultimate touch owner; separate from existing
+// joystick, field gestures and attack hold. Default and other maps stay stock.
+function ultimateAimScope(){return smartCombatUI&&idx===0&&active3D&&modernBackend==='babylon'&&!overview&&sakuraReadability()}
+function ultimateAimReady(){return ultimateAimScope()&&cameraInputAllowed()&&alive(player)&&player.ult<=time&&!(player.petStunUntil>time)&&$('shop').hidden}
+function clearUltimateAim(){if(ultimateAimGesture){ultimateAimGesture=null;ultimateAimSuppressClick=true}if(ultimateAimCancelTarget)ultimateAimCancelTarget.hidden=true}
+function ultimateAimDirectional(){return smartCombatAim&&player?.team===0&&player.i===3&&ULTIMATES[3]?.cone===true}
+function ultimateAimDirection(q){
+ if(!q.directional||!q.dragged)return player.angle;
+ const dx=q.x-q.sx,dy=q.y-q.sy;
+ if(![dx,dy].every(Number.isFinite)||Math.hypot(dx,dy)<10)return null;
+ // Match the existing camera-relative movement stick, including overhead
+ // pitch/yaw and the live third-person yaw. Never raycast the HUD itself.
+ try{const v=moveVector(dx,dy);return [v?.x,v?.y].every(Number.isFinite)&&Math.hypot(v.x,v.y)>1e-6?Math.atan2(v.y,v.x):null}catch{return null}
+}
+function ultimateAimShowCancel(b){
+ if(!ultimateAimCancelTarget)return false;
+ const r=b.getBoundingClientRect(),w=48;
+ const x=r.right+w+20<=window.innerWidth?r.right+12:Math.max(8,r.left-w-12),y=Math.max(8,r.top-w-18);
+ if(![x,y].every(Number.isFinite)||y+w>=r.top||window.innerWidth<w+16)return false;
+ const t=ultimateAimCancelTarget;t.style.left=x+'px';t.style.top=y+'px';t.hidden=false;t.classList.remove('cancelled');return true;
+}
+function ultimateAimCancelAt(e){
+ const t=ultimateAimCancelTarget;if(!t||t.hidden)return false;const r=t.getBoundingClientRect();
+ return Number.isFinite(e.clientX)&&Number.isFinite(e.clientY)&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+}
+function ultimateAimUpdate(b,q,e){
+ if(!ultimateAimReady()||q.owner!==player){q.cancelled=true;return}
+ if(!q.directional){if(!ultimateAimInside(b,e))q.cancelled=true;return}
+ if(![e.clientX,e.clientY].every(Number.isFinite)){q.cancelled=true;return}
+ q.x=e.clientX;q.y=e.clientY;q.dragged=q.dragged||Math.hypot(q.x-q.sx,q.y-q.sy)>=10;
+ if(ultimateAimCancelAt(e)){q.cancelled=true;ultimateAimCancelTarget?.classList.add('cancelled')}
+}
+function ultimateAimInside(b,e){const r=b.getBoundingClientRect(),slack=12;return Number.isFinite(e.clientX)&&Number.isFinite(e.clientY)&&e.clientX>=r.left-slack&&e.clientX<=r.right+slack&&e.clientY>=r.top-slack&&e.clientY<=r.bottom+slack}
+function bindUltimateAim(b){
+ b.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  if(ultimateAimGesture){e.preventDefault();return;}
+  if(!ultimateAimScope()){ultimateAimSuppressClick=false;return;}
+  e.preventDefault();ultimateAimSuppressClick=true;
+  const ready=ultimateAimReady(),directional=ready&&ultimateAimDirectional()&&ultimateAimShowCancel(b);
+  ultimateAimGesture={id:e.pointerId,owner:player,cancelled:!ready,directional,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,dragged:false};
+  try{b.setPointerCapture(e.pointerId)}catch{clearUltimateAim()}
+ });
+ b.addEventListener('pointermove',e=>{
+  const q=ultimateAimGesture;if(!q||q.id!==e.pointerId)return;
+  ultimateAimUpdate(b,q,e);
+ });
+ b.addEventListener('pointerup',e=>{
+  const q=ultimateAimGesture;if(!q||q.id!==e.pointerId)return;
+  ultimateAimUpdate(b,q,e);
+  const angle=q.directional&&q.dragged?ultimateAimDirection(q):null;
+  const cast=!q.cancelled&&q.owner===player&&ultimateAimReady()&&(q.directional&&q.dragged?Number.isFinite(angle):ultimateAimInside(b,e));
+  clearUltimateAim();e.preventDefault();if(cast){if(Number.isFinite(angle))act('ult',angle);else act('ult')}
+ });
+ for(const type of ['pointercancel','lostpointercapture'])b.addEventListener(type,e=>{if(ultimateAimGesture?.id===e.pointerId)clearUltimateAim()});
+ // Physical captured pointer already handled; a subsequent browser click is
+ // ignored. Keyboard/assistive/programmatic activation still calls stock act.
+ b.onclick=e=>{if(ultimateAimGesture||ultimateAimSuppressClick&&(e.detail>0||e.pointerType))return;act('ult')};
+}
+if(smartCombatUI){const b=document.querySelector('[data-skill="ult"]');if(b){
+ if(smartCombatAim){const t=document.createElement('div');t.id='ultimateAimCancel';t.hidden=true;t.setAttribute('aria-hidden','true');t.textContent='×';document.body.append(t);ultimateAimCancelTarget=t;
+  const css=document.createElement('style');css.textContent='#ultimateAimCancel{position:fixed;z-index:115;box-sizing:border-box;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:2px solid #ff9b92;background:#601d29ec;color:#fff4ef;font:700 33px/1 system-ui;box-shadow:0 2px 12px #350e19a0;pointer-events:none}#ultimateAimCancel[hidden]{display:none}#ultimateAimCancel.cancelled{background:#bd3b45;border-color:#fff2dd}';document.head.append(css);
+ }
+ bindUltimateAim(b)
+}}
 let attackButton=document.querySelector('[data-skill="hit"]');if(attackButton){
  attackButton.addEventListener('pointerdown',e=>{
   if(kickoffActive()||attackPointer!==null)return;
