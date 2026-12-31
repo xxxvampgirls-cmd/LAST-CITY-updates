@@ -15,21 +15,27 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pass: [A,B]
+        include:
+          - package: startup-entry
+            pass: A
+            path: tests/smart-combat-ui/startup-entry-diagnosis
     outputs:
       run_fixture: ${{ steps.fixture_scope.outputs.run }}
     env:
       FACTORY_PASS: ${{ matrix.pass }}
-      QA_MASS_OUT: qa-north-cap
+      QA_REPO_ROOT: ${{ github.workspace }}
+      QA_ECONOMY_OUT: qa-sync-evidence
+      QA_DIRECTIONAL_OUT: qa-sync-evidence
+      QA_MASS_OUT: qa-sync-evidence
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only new North cap candidate
+      - name: Only new coordinated fixtures
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[North-Cap-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Startup-Entry-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -40,43 +46,17 @@ jobs:
         run: git checkout a71a22d0096f517f996798521b1166415fde208f -- arena
       - name: Exact source preflight
         if: steps.fixture_scope.outputs.run == 'true'
-        run: node tests/factory-real-production-north/run.cjs --verify-routes
+        run: node ${{ matrix.path }}/run.cjs --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npx playwright-core install --with-deps chromium
-      - name: Actual matched north cap scene
+      - name: Actual new game scenario
         if: steps.fixture_scope.outputs.run == 'true'
-        run: node tests/factory-real-production-north/run.cjs
+        run: node ${{ matrix.path }}/run.cjs
       - uses: actions/upload-artifact@v4
         if: always() && steps.fixture_scope.outputs.run == 'true'
         with:
-          name: qa-north-cap-${{ matrix.pass }}
-          path: qa-north-cap/
-          if-no-files-found: warn
-  compare-north:
-    if: always() && needs.targeted.outputs.run_fixture == 'true'
-    needs: targeted
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          pattern: qa-north-cap-*
-          path: comparison-input
-      - run: |
-          mkdir -p qa-north-comparison
-          node tests/factory-real-production-north/compare-north.mjs comparison-input/qa-north-cap-A/receipt.json comparison-input/qa-north-cap-B/receipt.json qa-north-comparison/receipt.json
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: qa-north-cap-comparison
-          path: qa-north-comparison/receipt.json
+          name: qa-${{ matrix.package }}-${{ matrix.pass }}
+          path: qa-sync-evidence/
           if-no-files-found: warn
