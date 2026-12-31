@@ -16,8 +16,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: character-combat-package
-            path: tests/smart-combat-ui/character-combat-package
+          - package: rooted-mineral-package
+            path: tests/smart-combat-ui/mineral-combat-package
             base: a71a22d0096f517f996798521b1166415fde208f
             entry: run.cjs
     env:
@@ -30,10 +30,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only new actual integrated character package
+      - name: Only new actual integrated rooted mineral package
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Character-Combat-Package-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Rooted-Mineral-Package-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -45,8 +45,8 @@ jobs:
       - name: Exact integrated source preflight
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          node --test ${{ matrix.path }}/minion-ivory.test.mjs
-          node --check ${{ matrix.path }}/capture-character.mjs
+          node --test ${{ matrix.path }}/rooted-mineral.test.mjs
+          node --check ${{ matrix.path }}/capture-mineral.mjs
           node ${{ matrix.path }}/run.cjs --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1

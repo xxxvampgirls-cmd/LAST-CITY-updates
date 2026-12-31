@@ -2,7 +2,7 @@
   "base": "a71a22d0096f517f996798521b1166415fde208f",
   "tree": "ae41a0953105f08d86cc7a9931feea603cbb687a",
   "indexSha256": "dff5ce6d89974f243a779599d1d5fba415a0450f4895d85bdd100bdda683e180",
-  "query": "farview=1&farflora=1&resetCampLifecycle=1&stableFog=1&quality=Ultra&gpu=0&bridges=1&premiumRails=1&lanternTorou=1&lanternDedup=1&garden1100=0&bridgeAssembly=1&shaderOwnerWarmup=1&kickoffOwnerWarmup=1&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&nature2=1&minionLit=1&lightingAudit=0&westBridgeLampPilot=1&livingNightCover=2&shrineRoofGlow=1&startupDetail=1&integratedNature=F&localContact=1&outletFlowPreview=1&outletNativeAudit=0&westPrecinctRuin=1&westPrecinctPaint=1&heroLampAudit=0&heroCameraBinding=1&wetShoreContact=1&focalBridge=B&horizonCapIntegration=1&wetShoreNativeAudit=0&mirrorRuinContactAudit=0&wetReedAnchor=1&legacyRuinContact=1&legacyRuinNativeAudit=0&heroLampPilot=1&audioLifecycle=0&lairArtReview=1&outletPoolLip=1&plasmaStoneBase=1&reactorEnsemble=1&plasmaStoneGround=1&heroCoverAlpha=1&plasmaCrystalSilhouette=1&plasmaCrystalPigment=1&flowerRootAudit=0&flowerRootFit=1&ordinaryShrineNativeAudit=0&lairArtPreview=1&ordinaryShrineGround=1&terrainBoxCulling=1&minionTexture=1&minionNeutralPigment=1&livingNightWest=1&codex228House=1&native=1&renderCategories=1&premiumEffectFactory=1&premiumDuelArrival=1&premiumContactAccent=0&premiumSakuraBloom=0&livingNightWestThird=0&premiumOniWave=1&premiumOniWaveQA=1&smartCombatUI=1&smartCombatAim=1&hero=3&mineralPrecinct=1&mineralPrecinctQA=1",
+  "query": "farview=1&farflora=1&resetCampLifecycle=1&stableFog=1&quality=Ultra&gpu=0&bridges=1&premiumRails=1&lanternTorou=1&lanternDedup=1&garden1100=0&bridgeAssembly=1&shaderOwnerWarmup=1&kickoffOwnerWarmup=1&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&nature2=1&minionLit=1&lightingAudit=0&westBridgeLampPilot=1&livingNightCover=2&shrineRoofGlow=1&startupDetail=1&integratedNature=F&localContact=1&outletFlowPreview=1&outletNativeAudit=0&westPrecinctRuin=1&westPrecinctPaint=1&heroLampAudit=0&heroCameraBinding=1&wetShoreContact=1&focalBridge=B&horizonCapIntegration=1&wetShoreNativeAudit=0&mirrorRuinContactAudit=0&wetReedAnchor=1&legacyRuinContact=1&legacyRuinNativeAudit=0&heroLampPilot=1&audioLifecycle=0&lairArtReview=1&outletPoolLip=1&plasmaStoneBase=1&reactorEnsemble=1&plasmaStoneGround=1&heroCoverAlpha=1&plasmaCrystalSilhouette=1&plasmaCrystalPigment=1&flowerRootAudit=0&flowerRootFit=1&ordinaryShrineNativeAudit=0&lairArtPreview=1&ordinaryShrineGround=1&terrainBoxCulling=1&minionTexture=1&minionNeutralPigment=1&livingNightWest=1&codex228House=1&native=1&renderCategories=1&premiumEffectFactory=1&premiumDuelArrival=1&premiumContactAccent=0&premiumSakuraBloom=0&livingNightWestThird=0&premiumOniWave=1&premiumOniWaveQA=1&smartCombatUI=1&smartCombatAim=1&hero=3&mineralPrecinct=1&mineralPrecinctQA=1&rootedMineral=1&rootedMineralQA=1",
   "external": {
     "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
       "bytes": 901729,
@@ -15,13 +15,14 @@
   },
   "files": {
     "run.cjs": "56b960aee3bed4a4fb02dfce9c012404a2e1de47234de3f04a777dafb3e7a628",
-    "capture-mineral.mjs": "6e59944a6a37653177240f24279be023a065fa3c6ec0e5651c9ff97fbc8c55bf",
+    "capture-mineral.mjs": "e6e0a178df0a5ae9aae3b03c26fdad00da7a4d9641fa87ff91f24f48ad268c59",
     "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551",
-    "capture-west-checkpoints.mjs": "ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68"
+    "capture-west-checkpoints.mjs": "ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68",
+    "rooted-mineral.test.mjs": "701b911e0e004b9a2b05acd1b34bdb8e29ead44dd26a91cef2ae695279575786"
   },
   "indexBlob": "83397b461b8577d65e9062e89f90149a3b590367",
   "provenance": {
-    "scope": "Existing exact actual Oni plus duel adapter and UI runtime; new linked organic plasma bedrock and terrain only, one scene; original review camera stations; no repeated combat test"
+    "scope": "coherent same actual plasma precinct terrain+bedrock+three actual rooted primitive Amethyst decorations per owner, all existing instances, prior combat stack enabled, no other source changed; old rim/pedestal path not repeated"
   },
   "priorNative": {
     "archiveSHA256": "00d50cd9163e37e9da417c7ea7e222b47a58eac97a1d9f18ee375d7921e2aa28",
@@ -83,10 +84,10 @@
       "originalBlob": "83397b461b8577d65e9062e89f90149a3b590367"
     },
     "classic-world.mjs": {
-      "file": "classic-world.mineral-precinct.candidate.mjs",
-      "sha256": "9fa77fbea2aacbe35302cf2e4ad61e9a757790a3f673fbff43a7aea4b4bc357f",
-      "blob": "4dcad48fe6026a43afcb67e5b32312312cbaef13",
-      "bytes": 153398,
+      "file": "classic-world.rooted-mineral.candidate.mjs",
+      "sha256": "451e3a78988bb9a047b543d0aae41459f36c5ef528b069e757da210bc500d4c9",
+      "blob": "b5cb4c8cf630ead63201b998a62d5c1c828fe14d",
+      "bytes": 155310,
       "originalBlob": "5cf1be424bd0af2ded1f645cb74bfce7cf6aaf30"
     },
     "classic-living-camps.mjs": {
@@ -108,6 +109,13 @@
       "sha256": "bac9458963a7e706072f6a97c5d9e9ac5ef6732dce8587af936514d0f9cc9b65",
       "blob": "a21f9ee4e14779e41458a514dc53f16eaa7cf0d3",
       "bytes": 4848,
+      "originalBlob": null
+    },
+    "rooted-mineral.mjs": {
+      "file": "rooted-mineral.mjs",
+      "sha256": "fb3145fa4b238e2d57bbe260ed1bbf25f50ab6e4063af4ac3bb965fa1ecc8673",
+      "blob": "8493f58104146366b4cf44edec82f0e2bec618ce",
+      "bytes": 3314,
       "originalBlob": null
     }
   }
