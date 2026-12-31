@@ -55,6 +55,31 @@ if __name__=='__main__':
         subprocess.run(cmd,timeout=900,check=True)
         check(root,args.world)
         review['inspect'](root/'frames.json',state,root)
+        actors={}
+        if os.environ.get('LC_CHARACTER_MANIFEST'):
+            actors=load(root/'characters.json')['results']
+            if set(actors)!={'ninja','sakura','ronin','fox','retro','ninja-relaxed'}:
+                raise ValueError('incomplete character batch')
+            for name,row in actors.items():
+                if (row['bad'] or row['profile']['id']!=name.split('-')[0] or
+                    any(not a['peak'] or not a['stretch'] for a in row['actions'])):
+                    raise ValueError('rig, weights or motion '+name)
+            for a,b in zip(actors['ninja']['actions'],actors['ninja-relaxed']['actions'],strict=True):
+                if a['action']!=b['action'] or b['stretch']>=a['stretch'] or b['gap']>a['gap']+.0001:
+                    raise ValueError('weight candidate regression')
+            if not actors['fox']['transferred']:
+                raise ValueError('missing transfer')
+            packet=root/'character-review'
+            packet.mkdir()
+            frames=[]
+            for name,row in actors.items():
+                data=(root/(name+'.png')).read_bytes()
+                if hashlib.sha256(data).hexdigest()!=row['image']:
+                    raise ValueError('character image drift')
+                (packet/(name+'.png')).write_bytes(data)
+                frames.append(dict(name=name+'.png',sha256=row['image'],scenario='STUDIO_OFFLINE'))
+            studio['atomic'](packet/'frames.json',frames)
+            review['inspect'](packet/'frames.json',state,packet)
         if args.movie:
             subprocess.run(['ffmpeg','-loglevel','error','-framerate','24','-i',root/'movie'/'%03d.jpg',
               '-c:v','libx264','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',root/'Preview.mp4'],
@@ -85,7 +110,11 @@ if __name__=='__main__':
             if args.world:
                 files.append('world.json')
             scripts=['studio-premium.py','studio-premium.mjs','spy-local-game.mjs','premium-effects.mjs','premium-materials.mjs']
+            if actors:
+                files.append('characters.json')
+                scripts.extend(['premium-weights.mjs','premium-characters.mjs','../arena/character-rig.mjs','../arena/forge/recipe.mjs'])
+                images.update({k+'.png':v['image'] for k,v in actors.items()})
             receipt=dict(status='LOCAL_ONLY',art='HOLD',acceptance=False,images=images,
                          files={n:sha(root/n) for n in files},scripts={n:sha(here/n) for n in scripts},
-                         roles=['WORLD','ARCHITECT','ENGINE','QA','PLAYER SPY'])
+                         roles=['WORLD','ARCHITECT','ENGINE','QA','PLAYER SPY']+(['CHARACTER'] if actors else []))
             studio['atomic'](root/'watchdog-evidence.json',receipt)
