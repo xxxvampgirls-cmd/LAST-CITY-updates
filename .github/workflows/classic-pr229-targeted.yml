@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: quick-natural-1x
+          - package: quarry-decor
             path: tests/smart-combat-ui/quick-purchase-natural-1x
             base: a71a22d0096f517f996798521b1166415fde208f
             entry: run.cjs
@@ -30,10 +30,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only new actual shop measurement
+      - name: Only new actual WORLD package
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Quick-Natural-1x]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Quarry-Decor-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -42,9 +42,9 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin ${{ matrix.base }}
           git checkout ${{ matrix.base }} -- arena
-      - name: Exact unchanged candidate input preflight
+      - name: Exact quarry source preflight
         if: steps.fixture_scope.outputs.run == 'true'
-        run: node ${{ matrix.path }}/run.cjs --verify-inputs
+        run: node ${{ matrix.path }}/run.cjs --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'
