@@ -4,50 +4,42 @@
 // No game source edits, no media requests, no physical FPS claim.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
 const cfg=require('./pins.json');
-const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||'qa-real-production-prebake-match-evidence');
+const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||'qa-mobile-terrain-preview-evidence');
 const git=(...a)=>execFileSync('git',a,{cwd:repo,maxBuffer:32*1024*1024}).toString();
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),blob=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const media=/\.(?:mp3|ogg|wav|m4a|aac|flac|opus|mp4|webm)(?:\?|$)/i;
 const mime={html:'text/html;charset=utf-8',js:'text/javascript',mjs:'text/javascript',css:'text/css',json:'application/json',glb:'model/gltf-binary',gltf:'model/gltf+json',png:'image/png',webp:'image/webp',svg:'image/svg+xml',jpg:'image/jpeg',jpeg:'image/jpeg',wasm:'application/wasm',woff2:'font/woff2',ktx2:'image/ktx2'};
 const routes={
-  "terrain-prebake.mjs": ["terrain-prebake.mjs","4a52e42feabb24e5a17b07d687f4e325b8313730969f672e1c59681e3ba5685e"],
-  "nature-ground-loader.mjs": ["nature-ground-loader.candidate.mjs","930c590ff1e074e68cc430d9d9e34224ef0d23d2943aae17d5e504f078f888e1"],
-  "east-lantern-approach.mjs": ["east-lantern-approach.mjs","f6110c2fc02ea13ac034d5fc3e06791ac0fd9acd8f68316eba6ca94130698084"],
-  "east-switch.mjs": ["east-switch.mjs","20768b84b110b000a4e7b3866214b9b0879ded9dcf9393b42adc9a100c3c6526"],
-  "nature-night-garden-east.mjs": ["nature-night-garden-east.mjs","81a6a518e2a90973f0c00514367587a2b0551117cc3ec5ccf737d0a6f57b5cf5"],
-  "pine-switch.mjs": ["pine-switch.mjs","e1f0675234261526f03f96c151d1e8151fa9ce48bad713a0ce62551e406a2c9b"],
-  "pine-material.mjs": ["pine-material.mjs","1e936903d91e746055d0ff1cee9dcd38eaf5049b80297c10a0f17c68f81a7a29"],
-  "villa-roof-glow.mjs": ["villa-roof-glow.mjs","405acb6bbef369f751d2866e2c07e3472fe414fa44b1c21911f15214d60b334d"],
-  "index.html": ["index.combined.html","fd3fa73a165cc100b235ec78f11095820914b56b9e6d3a168138a7250e69f258"],
-  "babylon-engine.mjs": ["engine.combined.mjs","32d4f62bda819ccaa23c1e5fb6841adc3388b28db9cde7683a6e0840a58a798f"],
-  "startup-trace.mjs": ["startup-trace.mjs","1a3d4db4abb94f07bc0888f91e6596af99a52648583ef18f48d8e0286f5a814a"],
-  "classic-world.mjs": ["classic-world.combined.mjs","bb056618f81b2f9a340ac1df74d77811798a9e1d1cb91d0cc9701a971a147336"],
-  "reactor-approach.mjs": ["reactor-approach.mjs","3ced7c70836abb8d61979fb10372d4b838a29dd6391abef378f5a9dd22821d18"],
-  "merchant-finish.mjs": ["merchant-finish.mjs","6e9dfe7ae5cbe568b7746f277c5c9562fbb7b5495056c5d59450ecfe34edba55"],
-  "classic-frame-bench.mjs": ["frame-bench.candidate.mjs","7d0f5b9dd5bb1d53d78f67769f623b0ff097572254a5397e92d790b90f0fc25c"],
-  "render-category-probe.mjs": ["render-category-probe.candidate.mjs","99edd25d02867528f67d2ddb27c0e5f2afb21a0babf20d3ac867000e1bb3c2ac"],
-  "atmosphere.mjs": ["atmosphere.candidate.mjs","5abb5607ded5a11c9bf714a97a576d330f233d4fc7d4393af6c0217b5fe5297f"],
-  "premium-effect-factory.mjs": ["premium-effect-factory.qa.mjs","8014473df9918d08d780092280f29a922ddb1217e49274b9b1a5cecefb0de5fa"],
-  "effect-visuals-catalog.mjs": ["effect-visuals-catalog.mjs","0f2025efde408377e6b3daa51385ec2891c2403c0cad7448ac4e8f73f5ebd690"],
-  "projectile-adapter.mjs": ["projectile-adapter.mjs","f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b"],
-  "classic-weapon-kit.mjs": ["classic-weapon-kit-premium-factory.candidate.mjs","4845cec14a4892225a18560f302efd4e93e97bbbfe150a7ad9a627318381dd48"],
-  "classic-combat.mjs": ["classic-combat.mjs","561074554197ed2b3a2a0bec34638855d7978e1568979846b684126da6c156e6"],
-  "minion-texture.mjs": ["minion-texture.candidate.mjs","709719968003d153c09b1edfb62f7c80e4258bf372e1b2daf9cfd70d8c350c9b"],
-  "minion-ceramic-palette.mjs": ["minion-ceramic-palette.mjs","b164b90759f2351114cf56c740793b8bb5b7d861b936709d5e769208931c3963"]
+  "index.html": [
+    "index.candidate.html",
+    "beeae776fd27061d819fbc41ed6fea9ef2dd744d9cef875ee85f65e85cfef930"
+  ],
+  "classic-world.mjs": [
+    "classic-world.candidate.mjs",
+    "fc6a6a5ec834a3bf0bd9b061f084d89c70ab9da2651476cca6bd7ae194052715"
+  ],
+  "classic-frame-bench.mjs": [
+    "frame-bench.candidate.mjs",
+    "97933fce6ec6af783a4864241d81521f2dac2cc635d251f15dae237b1548f352"
+  ],
+  "nature-ground-loader.mjs": [
+    "nature-ground-loader.capture.mjs",
+    "930c590ff1e074e68cc430d9d9e34224ef0d23d2943aae17d5e504f078f888e1"
+  ],
+  "terrain-prebake.mjs": [
+    "terrain-prebake.mjs",
+    "4a52e42feabb24e5a17b07d687f4e325b8313730969f672e1c59681e3ba5685e"
+  ],
+  "terrain-device-export.mjs": [
+    "terrain-device-export.mjs",
+    "f47cd597b371d5b1468409b3a605ef023bef8c4dd4b47287e731fffd605b232d"
+  ]
 };
 for(const [route,[file,digest]] of Object.entries(routes)){assert.equal(sha(fs.readFileSync(path.join(__dirname,file))),digest,'exact local override pin '+route);}
 if(process.argv.includes('--verify-routes')){console.log('All exact override route hashes verified: '+Object.keys(routes).length);process.exit(0);}
-const prepDir=path.resolve(process.env.QA_TERRAIN_ARTIFACT||'qa-terrain-canonical-compiled');
-const prepManifest=JSON.parse(fs.readFileSync(path.join(prepDir,'sakura-ultra2048.json'),'utf8'));
-assert.equal(prepManifest.identitySHA,'70d5e5eb7cac1c69a918eac270daf45be748f1f6efaf05251bc7c6cbed21ad74');
-assert.equal(prepManifest.rgbaSHA,'9bef4f75fa8f5f285b27b43c9ad5f9994082daa4fecd6dce816aef1844fa1d11');
-assert.equal(prepManifest.fixtureOnly,false);
-const preparedFiles=new Map(['sakura-ultra2048.json','sakura-ultra2048.png'].map(name=>['terrain-prebake/'+name,fs.readFileSync(path.join(prepDir,name))]));
-assert.equal(sha(preparedFiles.get('terrain-prebake/sakura-ultra2048.png')),prepManifest.pngSHA);
-assert.equal(preparedFiles.get('terrain-prebake/sakura-ultra2048.png').length,prepManifest.pngBytes);
 const {chromium}=require('playwright-core');
 fs.mkdirSync(output,{recursive:true});
-const report={scope:'existing .11.4 canonical terrain consumer full natural gameplay regression; no deployment or physical FPS claim',status:'HOLD',base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
+const report={scope:'personal .11.5 mobile terrain capture and explicit download UI validation; no deployment or physical FPS claim',status:'HOLD',base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
 const save=()=>{fs.writeFileSync(path.join(output,'receipt.json.tmp'),JSON.stringify(report,null,2));fs.renameSync(path.join(output,'receipt.json.tmp'),path.join(output,'receipt.json'))};
 let browser,server,p;
 (async()=>{try{
@@ -60,7 +52,6 @@ let browser,server,p;
   const u=new URL(req.url,'http://localhost'),name=decodeURIComponent(u.pathname).replace(/^\/$/,'/index.html');
   if(media.test(name)){report.blockedMedia.push(name);res.writeHead(403).end();return}
   const rel=path.posix.normalize(name).replace(/^\/+/,''),f=path.resolve(root,rel);
-  if(preparedFiles.has(rel)){const body=preparedFiles.get(rel),key=name+u.search;report.sourceRows[key]={compiledCanonical:true,sha256:sha(body),bytes:body.length,served:(report.sourceRows[key]?.served||0)+1};res.writeHead(200,{'Content-Type':rel.endsWith('.png')?'image/png':'application/json','Content-Length':body.length,'Cache-Control':'no-store'});res.end(body);return;}
   if(Object.hasOwn(routes,rel)){const [file,digest]=routes[rel],b=fs.readFileSync(path.join(__dirname,file));assert.equal(sha(b),digest);const k=name+u.search;report.sourceRows[k]={override:true,sha256:digest,bytes:b.length,served:(report.sourceRows[k]?.served||0)+1};res.writeHead(200,{'Content-Type':rel==='index.html'?'text/html;charset=utf-8':'text/javascript','Content-Length':b.length,'Cache-Control':'no-store'});res.end(b);return;}
   if(!f.startsWith(root+path.sep)||!tree.has('arena/'+rel)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404).end();return}
   const baseline=fs.readFileSync(f),observed=blob(baseline);assert.equal(observed,tree.get('arena/'+rel),'base blob mismatch '+rel);const b=baseline;
@@ -86,26 +77,23 @@ let browser,server,p;
  report.status='LOADING';report.captures=[];save();
  await p.goto(url,{waitUntil:'domcontentloaded',timeout:90000});await p.waitForFunction(()=>window.BABYLON&&window.LAST_CITY_TEST&&document.querySelector('#lobby [data-action=play]'),null,{timeout:90000});if(await p.locator('#skipIntro').isVisible())await p.locator('#skipIntro').click();
  const start=Date.now();await play().click({timeout:45000});await p.waitForFunction(()=>inMatch&&active3D&&!assetLoading&&time>.25&&modernRenderer?.info().riggedHeroes===10&&!$('artScene').hidden,null,{timeout:300000});
- report.readyMs=Date.now()-start;report.ready=await p.evaluate(()=>({valid,lab:CLASSIC_LAB_BUILD,hero:player.i,side,rigs:modernRenderer.info().riggedHeroes,factory:window.premiumEffectFactoryInspect?.()}));assert.ok(report.ready.valid&&report.ready.lab==='046.11.4'&&report.ready.hero===0&&report.ready.side===0&&report.ready.rigs===10&&report.ready.factory?.ready&&!report.ready.factory.enabled);save();
- // P0: preserve genuine wall timings before any camera or QA toggles.
- report.startup=await p.evaluate(()=>{
-  const match=window.__lcStartupMatch,engine=window.__lcStartupEngine,ns=window.naturePreviewInspect?.()?.status,world=ns?.startupDetail,worker=ns?.worker;
-  const resources=performance.getEntriesByType('resource').filter(r=>match&&r.responseEnd>=match.start&&r.startTime<=match.end&&!/\.(?:mp3|ogg|wav|m4a|aac|flac|opus|mp4|webm)(?:\?|$)/i.test(r.name)).map(r=>{let name='unknown';try{const u=new URL(r.name);name=u.protocol==='blob:'?'[blob]':u.pathname.slice(-180)}catch{}return {name,start:r.startTime,end:r.responseEnd,responseStart:r.responseStart,transferSize:r.transferSize,encodedBodySize:r.encodedBodySize,decodedBodySize:r.decodedBodySize}});
-  return {match,engine,world,worker,resources:resources.slice(0,2048),resourceCount:resources.length,now:performance.now()};
- });report.startup.serverRouteTiming={clock:'Node monotonic request receipt to response finish; not browser transfer/decode nor GPU time',rows:report.routeTiming.slice(),external:report.externalTiming.slice()};save();
- report.prebakeConsumer={identitySHA:prepManifest.identitySHA,rgbaSHA:prepManifest.rgbaSHA,pngSHA:prepManifest.pngSHA,pngBytes:prepManifest.pngBytes,native:report.startup?.world?.groundBake,baselineReadyMs:187057,baselineNatureMs:69198.3,baselineGroundBakeMs:55244.9};
+ report.readyMs=Date.now()-start;report.ready=await p.evaluate(()=>({valid,lab:CLASSIC_LAB_BUILD,hero:player.i,side,rigs:modernRenderer.info().riggedHeroes,factory:window.premiumEffectFactoryInspect?.()}));assert.ok(report.ready.valid&&report.ready.lab==='046.11.5'&&report.ready.hero===0&&report.ready.side===0&&report.ready.rigs===10);save();
+ report.terrainMeta=await p.evaluate(()=>window.__lcTerrainPrebakeCapture?.meta?.()??null);
+ report.mobileTiming=await p.evaluate(()=>window.__lcMobileTerrainTiming??null);
+ report.nature=await p.evaluate(()=>window.naturePreviewInspect?.()?.status?.startupDetail??null);save();
+ if(!report.terrainMeta)throw Error('actual canonical metadata unavailable '+JSON.stringify(report.nature));
+ assert.equal(report.terrainMeta.W,2048);assert.equal(report.terrainMeta.H,2048);assert.equal(sha(Buffer.from(report.terrainMeta.identityCanonical)),report.terrainMeta.identitySHA);
+ const metaButton=p.getByRole('button',{name:'Текстура: метаданные'});await metaButton.waitFor({state:'visible',timeout:20000});
+ const [download]=await Promise.all([p.waitForEvent('download',{timeout:20000}),metaButton.click()]);const mp=path.join(output,'mobile-terrain-metadata.json');await download.saveAs(mp);const meta=JSON.parse(fs.readFileSync(mp,'utf8'));assert.deepEqual(meta,report.terrainMeta);
+ report.metadataDownload={name:download.suggestedFilename(),bytes:fs.statSync(mp).size,sha256:sha(fs.readFileSync(mp))};
+ await p.getByText('При необходимости: RGBA (4 части)',{exact:true}).click();const [part]=await Promise.all([p.waitForEvent('download',{timeout:20000}),p.getByRole('button',{name:'Часть 1',exact:true}).click()]);const pp=path.join(output,'mobile-terrain-part1.bin');await part.saveAs(pp);const bytes=fs.readFileSync(pp);assert.equal(bytes.length,4*1024*1024);
+ const verifyPart=await p.evaluate(async()=>{const raw=new Uint8Array(4*1024*1024);for(let p=0;p<raw.length;p+=196608){const s=atob(window.__lcTerrainPrebakeCapture.chunk(p,Math.min(196608,raw.length-p)));for(let i=0;i<s.length;i++)raw[p+i]=s.charCodeAt(i)}return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),b=>b.toString(16).padStart(2,'0')).join('')});
+ assert.equal(sha(bytes),verifyPart);
+ report.rawPartDownload={name:part.suggestedFilename(),bytes:bytes.length,sha256:verifyPart};
  const {captureClassic}=await import('./capture-classic.mjs');
- // Native rendered current player/camera; no teleport or synthetic screenshot.
- try{report.realFrames=[await captureClassic(p,output,'prebake-native-overhead',{scenario:'PREBAKE_NATIVE_REAL_READY',source:'canonical'},cfg.base)];}catch(e){report.frameError=e.message}
- // The new texture consumer already passed strict startup; this distinct run proves full gameplay with the consumer active.
- report.navigation=await p.evaluate(()=>{const nav=[];for(let x=100;x<=2900;x+=100)for(let y=100;y<=2900;y+=100)nav.push([free(x,y,heroRadius(player)),inCover({x,y})]);return {radius:heroRadius(player),count:nav.length,nav};});
- if(report.startup?.world?.groundBake?.staticPrebake===true){
-   await p.evaluate(()=>{if(!setPremiumEffectFactory(true))throw Error('factory disabled');window.setPremiumRecallAccentPreview?.(false);window.setPremiumContactAccentPreview?.(false);window.setPremiumSakuraBloomPreview?.(false);});
-   const {captureNaturalMatch}=await import('./capture-natural-match.mjs');
-   report.match=await captureNaturalMatch(p,output,cfg.base,captureClassic,{maxCombatShots:8,observeContacts:false,observePriorFx:false,onProgress:async ({rows,shots})=>{report.match={rows,shots,complete:false};save()}});
- }else report.match={complete:false,reason:'prebake exact identity not accepted; no redundant match'};
- report.gates={fullMatch:report.match?.complete===true,navProbe:report.navigation?.count===841,startupTrace:report.startup?.engine?.status==='complete'&&report.startup?.match?.status==='complete',prebakeUsed:report.startup?.world?.groundBake?.staticPrebake===true&&report.startup?.world?.groundBake?.identitySHA===prepManifest.identitySHA&&report.startup?.world?.groundBake?.rgbaSHA===prepManifest.rgbaSHA&&report.startup?.world?.groundBake?.pngSHA===prepManifest.pngSHA,exactRoutes:Object.keys(routes).every(n=>Object.entries(report.sourceRows).some(([k,v])=>k.startsWith('/'+n)&&v.override&&v.served>0)),actualFrame:report.realFrames?.length===1,strictReady:report.readyMs<=90000,noErrors:!report.errors.length};
- report.status=Object.values(report.gates).every(Boolean)?'NATIVE_PASS_PENDING_ART_DEVICE':'HOLD';save();console.log(JSON.stringify(report.gates));if(report.status==='HOLD')process.exitCode=1;
+ report.realFrames=[await captureClassic(p,output,'mobile-preview-native-overhead',{scenario:'MOBILE_CAPTURE_UI_NATIVE',source:'original terrain'},cfg.base)];save();
+ report.gates={actualGame:report.ready?.valid===true&&report.ready?.rigs===10,canonicalCapture:!!report.terrainMeta?.rgbaSHA&&report.nature?.prebakeCaptureReady===true,actualMetadataDownload:!!report.metadataDownload,actualPartDownload:report.rawPartDownload?.bytes===4194304,actualFrame:report.realFrames?.length===1,exactRoutes:Object.keys(routes).every(n=>Object.entries(report.sourceRows).some(([k,v])=>k.startsWith('/'+n)&&v.override&&v.served>0)),strictReady:report.readyMs<=90000,noErrors:!report.errors.length};
+ report.status=Object.values(report.gates).every(Boolean)?'MOBILE_DIAGNOSTIC_NATIVE_PASS':'HOLD';save();console.log(JSON.stringify(report.gates));if(report.status==='HOLD')process.exitCode=1;
  }catch(e){report.status='HOLD';report.error=e.stack;save();console.error(e.stack);process.exitCode=1}
  finally{await browser?.close();if(server)await new Promise(r=>server.close(r))}
 })()

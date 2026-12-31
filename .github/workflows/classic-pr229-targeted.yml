@@ -6,7 +6,6 @@ on:
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
-  actions: read
 jobs:
   targeted:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
@@ -25,68 +24,24 @@ jobs:
         run: |
           node --check tests/factory-real-production/run.cjs
           cd tests/factory-real-production
-          echo '5abb5607ded5a11c9bf714a97a576d330f233d4fc7d4393af6c0217b5fe5297f  atmosphere.candidate.mjs' | sha256sum -c -
-          echo '01f071d81bb355c09d92e7a9c7f4cb5cc42a31fb1cba7dcb4a3eadea267ff023  capture-bloom.mjs' | sha256sum -c -
-          echo '7101d35db5fd5756489168211731a07efce93f248a6a6221986cf659d8fc0c55  capture-classic.bloom.mjs' | sha256sum -c -
-          echo 'd68c8112dd8ae8cc867fc9a79a787876da0f56a89cb15d292a22ca30d1d7986c  capture-classic.contact.mjs' | sha256sum -c -
+          echo '79da7f49a8b851c6f04ddb3018a5ed4a8d11bd6a903df21e2c08d80326a9b24f  run.cjs' | sha256sum -c -
+          echo '62936e9f7c09495f3e9897f1c7f8320cc307657c40b6bd66a9ef1291e4705e67  pins.json' | sha256sum -c -
           echo '44f13d2ba08f2dc84570dc5542b3872fd4773663e31717fd8982ed19f643e6f0  capture-classic.mjs' | sha256sum -c -
-          echo '82661a33f1c06495450c34da47ff721c629932f8a0965d8d0c66e2b44e4173b1  capture-contact.mjs' | sha256sum -c -
-          echo 'e170ccd969ae69d1caccb34f38c2388d595478f9043cac632007eb443cab7783  capture-natural-match.mjs' | sha256sum -c -
-          echo 'ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68  capture-west-checkpoints.mjs' | sha256sum -c -
-          echo '561074554197ed2b3a2a0bec34638855d7978e1568979846b684126da6c156e6  classic-combat.mjs' | sha256sum -c -
-          echo '4845cec14a4892225a18560f302efd4e93e97bbbfe150a7ad9a627318381dd48  classic-weapon-kit-premium-factory.candidate.mjs' | sha256sum -c -
-          echo 'bb056618f81b2f9a340ac1df74d77811798a9e1d1cb91d0cc9701a971a147336  classic-world.combined.mjs' | sha256sum -c -
-          echo 'f6110c2fc02ea13ac034d5fc3e06791ac0fd9acd8f68316eba6ca94130698084  east-lantern-approach.mjs' | sha256sum -c -
-          echo '20768b84b110b000a4e7b3866214b9b0879ded9dcf9393b42adc9a100c3c6526  east-switch.mjs' | sha256sum -c -
-          echo '0f2025efde408377e6b3daa51385ec2891c2403c0cad7448ac4e8f73f5ebd690  effect-visuals-catalog.mjs' | sha256sum -c -
-          echo '32d4f62bda819ccaa23c1e5fb6841adc3388b28db9cde7683a6e0840a58a798f  engine.combined.mjs' | sha256sum -c -
-          echo '7d0f5b9dd5bb1d53d78f67769f623b0ff097572254a5397e92d790b90f0fc25c  frame-bench.candidate.mjs' | sha256sum -c -
-          echo 'fd3fa73a165cc100b235ec78f11095820914b56b9e6d3a168138a7250e69f258  index.combined.html' | sha256sum -c -
-          echo '6e9dfe7ae5cbe568b7746f277c5c9562fbb7b5495056c5d59450ecfe34edba55  merchant-finish.mjs' | sha256sum -c -
-          echo 'b164b90759f2351114cf56c740793b8bb5b7d861b936709d5e769208931c3963  minion-ceramic-palette.mjs' | sha256sum -c -
-          echo '709719968003d153c09b1edfb62f7c80e4258bf372e1b2daf9cfd70d8c350c9b  minion-texture.candidate.mjs' | sha256sum -c -
-          echo '930c590ff1e074e68cc430d9d9e34224ef0d23d2943aae17d5e504f078f888e1  nature-ground-loader.candidate.mjs' | sha256sum -c -
-          echo '81a6a518e2a90973f0c00514367587a2b0551117cc3ec5ccf737d0a6f57b5cf5  nature-night-garden-east.mjs' | sha256sum -c -
-          echo '1e936903d91e746055d0ff1cee9dcd38eaf5049b80297c10a0f17c68f81a7a29  pine-material.mjs' | sha256sum -c -
-          echo 'e1f0675234261526f03f96c151d1e8151fa9ce48bad713a0ce62551e406a2c9b  pine-switch.mjs' | sha256sum -c -
-          echo 'd780eb75e62c84fba8329d36ba7e60b88129e1383c4a4c09088db52418e1021c  pins.json' | sha256sum -c -
-          echo '8014473df9918d08d780092280f29a922ddb1217e49274b9b1a5cecefb0de5fa  premium-effect-factory.qa.mjs' | sha256sum -c -
-          echo 'f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b  projectile-adapter.mjs' | sha256sum -c -
-          echo '3ced7c70836abb8d61979fb10372d4b838a29dd6391abef378f5a9dd22821d18  reactor-approach.mjs' | sha256sum -c -
-          echo '99edd25d02867528f67d2ddb27c0e5f2afb21a0babf20d3ac867000e1bb3c2ac  render-category-probe.candidate.mjs' | sha256sum -c -
-          echo '781b236a37196ee02e99e1959bc9f82ab185bb0135b59e10effbd11eed0230c7  run.cjs' | sha256sum -c -
-          echo '1a3d4db4abb94f07bc0888f91e6596af99a52648583ef18f48d8e0286f5a814a  startup-trace.mjs' | sha256sum -c -
+          echo 'beeae776fd27061d819fbc41ed6fea9ef2dd744d9cef875ee85f65e85cfef930  index.candidate.html' | sha256sum -c -
+          echo 'fc6a6a5ec834a3bf0bd9b061f084d89c70ab9da2651476cca6bd7ae194052715  classic-world.candidate.mjs' | sha256sum -c -
+          echo '97933fce6ec6af783a4864241d81521f2dac2cc635d251f15dae237b1548f352  frame-bench.candidate.mjs' | sha256sum -c -
+          echo '930c590ff1e074e68cc430d9d9e34224ef0d23d2943aae17d5e504f078f888e1  nature-ground-loader.capture.mjs' | sha256sum -c -
           echo '4a52e42feabb24e5a17b07d687f4e325b8313730969f672e1c59681e3ba5685e  terrain-prebake.mjs' | sha256sum -c -
-          echo '405acb6bbef369f751d2866e2c07e3472fe414fa44b1c21911f15214d60b334d  villa-roof-glow.mjs' | sha256sum -c -
+          echo 'f47cd597b371d5b1468409b3a605ef023bef8c4dd4b47287e731fffd605b232d  terrain-device-export.mjs' | sha256sum -c -
           for f in *.mjs; do node --check "$f"; done
-          echo '488a58177f57bbf398eb79d079febafd34828b6c1fce732b39f785a18ad79ea2  compile-artifact.mjs' | sha256sum -c -
           node run.cjs --verify-routes
-      - uses: actions/download-artifact@v4
-        with:
-          name: qa-real-production-prebake-evidence
-          run-id: 52918679309
-          github-token: ${{ github.token }}
-          path: qa-terrain-canonical-input
-      - name: Validate canonical native worker capture and build lossless PNG
-        run: |
-          cd qa-terrain-canonical-input
-          echo '8baef6e01a22edb4061e2915fddfb3100fd9e5d660c9b40e68bd7f9f9e251fc7  receipt.json' | sha256sum -c -
-          echo 'e55772b7019d1463d973948cebc7e0473ef1303de38f3eac8ec8f16e5ad9dee3  terrain-prebake-capture.json' | sha256sum -c -
-          echo '9bef4f75fa8f5f285b27b43c9ad5f9994082daa4fecd6dce816aef1844fa1d11  canonical.rgba' | sha256sum -c -
-          cd ..
-          if ! python -c 'from PIL import Image'; then
-            python3 -m venv /tmp/lc-terrain-png
-            . /tmp/lc-terrain-png/bin/activate
-            python -m pip install --disable-pip-version-check Pillow==13.0.0
-          fi
-          node tests/factory-real-production/compile-artifact.mjs qa-terrain-canonical-input/terrain-prebake-capture.json qa-terrain-canonical-input/canonical.rgba qa-terrain-canonical-compiled qa-terrain-canonical-input/receipt.json
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Full natural match on exact canonical texture consumer
+      - name: Actual mobile preview canonical capture and explicit export UI
         run: node tests/factory-real-production/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-real-production-prebake-match-evidence
-          path: qa-real-production-prebake-match-evidence/
+          name: qa-mobile-terrain-preview-evidence
+          path: qa-mobile-terrain-preview-evidence/
           if-no-files-found: warn
