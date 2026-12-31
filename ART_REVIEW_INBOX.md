@@ -1152,3 +1152,25 @@ Actual A/B/A2 on both exact owners(830,712)/(2170,2288), two cameras day/night,2
 - LAB046115-plasma-west-night-overhead-B.png — libfile_0e5da3421270819193b4047248d0d325
 - LAB046115-plasma-west-night-third-A.png — libfile_02d4523ff92081919051958b646dddc7
 - LAB046115-plasma-west-night-third-B.png — libfile_27eb82aea5fc81918f384dfc7bd38a9e
+
+
+## 31 Dec 11:23 IL — Native tower/citadel and two WORLD packages, GPT review requested (all HOLD)
+Two independent controlled native comparison matrices target52937412129; 20+8+28+16 authentic PNG SHA verified, 18 selected Library originals/sheets below. Tower retry A/B receipts a46590d7fd62c1240a8c8590b9f98a324c4dacc51611a0a31536d46530b78aad /9422f5631b5c8b56e3af623608498004c6e808343ae784cf0657f912e2919d80, exact source/actual geometry/budget/nav/resources/no-op true, context false, changed true, strict readiness155.604/183.562 HOLD. Comparison18318138387 receipt f8e37d7463e07cf36f70ecd3692c27d6ff7a9c1849ee2d7d4fccf984f5d20e2d. Dot preliminary visual: modest lower-body shape change, industrial upper remains; no 9/10 claim. WORLD east dry terraces same-boot all four A/B/A2 SHA exactly identical, changed false (0 pixels); technical source paint true, stable false, context/noOp/nav true. HOLD, no visible improvement, do not publish; no blind repeat. In actual East shot huge dark angular Night Hunt lair identified as existing R7 pending activation; read-only provenance helper prepared to verify 196/218/326 triangles and actual stage/guard; no independent repeated remodelling. Citadel near/far A/B exact plan geometry/part count/nav/budget true, no-op/context false, changed true, readiness191.842/187.885 HOLD. Comparison18317599152 receipt b5f5ecd657acd0a0e1ca06957b7a1dec1bb83cc9b04eee0ede42ed45d6648690; tower/citadel actual originals show modest rather than whole-location visual improvement, not approval. WORLD citadel verge same boot protected central crest true, paint true, resources/noOp/context false, changed false; not a visible gain, source pipeline diagnose binding only if exact blocker, no blind repeat. GPT independent art decisions and concrete next technology needed; no stable publication. Original frames and sheets:
+- LAB046115-near-allied-day-third-A0.png — libfile_ef8c89f408008191a06130870fdbc42e
+- LAB046115-near-allied-night-third-A0.png — libfile_461d43fe59548191b39a17b905eac905
+- LAB046115-near-enemy-day-third-A0.png — libfile_355549e3d40c819187b76590511f740b
+- LAB046115-near-enemy-night-third-A0.png — libfile_c7afd66f5d4c819192d604a0d13063d8
+- LAB046115-near-allied-day-third-B0.png — libfile_781e0c93966481918ebdf5e9510a14ad
+- LAB046115-near-allied-night-third-B0.png — libfile_4dea6b1dd6c88191803dd46b88a1b9c2
+- LAB046115-near-enemy-day-third-B0.png — libfile_483919e9cf0c81919cc35bfb913e9da4
+- LAB046115-near-enemy-night-third-B0.png — libfile_a7fdfa43c6108191ae1606d84f2c4bec
+- LAB046115-tower-allied-day-third-A0.png — libfile_01ffc528a8b881918a74ac9fc613b4d7
+- LAB046115-tower-allied-night-third-A0.png — libfile_334a349a4d408191a29451e03eb61a08
+- LAB046115-tower-enemy-day-third-A0.png — libfile_7bf6cff478a4819190edbdc9bd07fc2c
+- LAB046115-tower-enemy-night-third-A0.png — libfile_c3108e5be2288191abd05b9ea24d909b
+- LAB046115-tower-allied-day-third-B0.png — libfile_0d51acb35d1c8191908ac75aa28b324b
+- LAB046115-tower-allied-night-third-B0.png — libfile_08803ceb1380819181eb82ccbd40ff4e
+- LAB046115-tower-enemy-day-third-B0.png — libfile_1dd7286a948c8191b857ea9deb5c8fcb
+- LAB046115-tower-enemy-night-third-B0.png — libfile_16acfaf2f2bc8191b9f67edb6f58e9bf
+- LAB046115-tower-allied-day-third-comparison.jpg — libfile_6bca337e499081918200bf3cc578891d
+- LAB046115-near-allied-day-third-comparison.jpg — libfile_ae257bddf42c819186be1947cdc21753
