@@ -8,7 +8,7 @@ const BASE={head:'a71a22d0096f517f996798521b1166415fde208f',merge:'1d053c68431cb
 const EVENT_BASE_WITNESS={ancestor:'408470f55b718a719e9db4dd7512177d6461bf32',anchor:'b047563453c6781f074c0f52d8d42bf9f29a8990',behind:417};
 const WORKFLOW='.github/workflows/classic-browser.yml';
 const guardFiles=new Set(['scripts/classic-ci-scope.cjs','tests/classic-ci-scope.test.cjs']);
-const docs=new Set(['AI_STUDIO_COORDINATION.md','AI_QA_REPORT.md','AI_ENGINE_REPORT.md','AI_WORLD_REPORT.md','AI_ARCHITECT_REPORT.md','ART_DIRECTOR_REVIEW.md','ART_REVIEW_INBOX.md','BRANCH_REGISTRY.md','LAST_CITY_TECH_KNOWLEDGE.md','PROJECT_MEMORY.md','TASK_QUEUE.md','STARGLADE_FX_INDEX.csv','FACTORY_CI_72H_20261231.csv','FACTORY_REAL_PERFORMANCE_AUDIT_72H_20261231.md']);
+const docs=new Set(['AI_STUDIO_COORDINATION.md','AI_QA_REPORT.md','AI_ENGINE_REPORT.md','AI_WORLD_REPORT.md','AI_ARCHITECT_REPORT.md','ART_DIRECTOR_REVIEW.md','ART_REVIEW_INBOX.md','BRANCH_REGISTRY.md','LAST_CITY_TECH_KNOWLEDGE.md','PROJECT_MEMORY.md','TASK_QUEUE.md','STARGLADE_FX_INDEX.csv','FACTORY_CI_72H_20261231.csv','FACTORY_REAL_PERFORMANCE_AUDIT_72H_20261231.md','PLAYER_SPY_CODEX_TASK.md','RESEARCH_REGISTRY.md']);
 // Docs are not whitelisted in the PR head delta. Only named coordination docs
 // independently changed on the base side may differ from the old merge.
 const targeted=p=>p==='.github/workflows/classic-pr229-targeted.yml'||/^tests\/(?:factory-real-production-[A-Za-z0-9_-]+|smart-combat-ui)\/.+/.test(p);

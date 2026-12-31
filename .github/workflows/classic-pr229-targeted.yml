@@ -16,8 +16,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: quarry-decor
-            path: tests/factory-real-production-quarry-decor
+          - package: oni-ready-wave
+            path: tests/smart-combat-ui/oni-ready-wave
             base: a71a22d0096f517f996798521b1166415fde208f
             entry: run.cjs
     env:
@@ -30,10 +30,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only new actual WORLD package
+      - name: Only new actual combined combat package
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Quarry-Decor-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Oni-Ready-Wave-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -42,7 +42,7 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin ${{ matrix.base }}
           git checkout ${{ matrix.base }} -- arena
-      - name: Exact quarry source preflight
+      - name: Exact combined source preflight
         if: steps.fixture_scope.outputs.run == 'true'
         run: node ${{ matrix.path }}/run.cjs --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'

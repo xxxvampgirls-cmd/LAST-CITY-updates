@@ -69,3 +69,10 @@ test('forged unrelated base, forged merge head, unverified current main or remot
  for(const x of [{eventBase:'9'.repeat(40)},{eventBase:EVENT_BASE_WITNESS.ancestor},{mergedParents:[B,P]},{actualMain:P},{actualMain:P,ancestorPairs:[[B,P]],fetchHead:H},{remote:'https://github.com/other/repo'}])assert.equal(decide(fixture(x)).run_full,true,JSON.stringify(x));
  const ok=decide(fixture({actualMain:P,ancestorPairs:[[B,P]]}));assert.equal(ok.run_full,false,JSON.stringify(ok));assert.equal(ok.identity.mainRelation,'verified-ancestor');
 });
+
+test('exact newly verified base-side PLAYER SPY and research notes only; unknown docs, head docs and generic references still full',()=>{
+ const notes='M\0PLAYER_SPY_CODEX_TASK.md\0A\0RESEARCH_REGISTRY.md\0';
+ const known='M\0tests/factory-real-production/old-fixture.cjs\0';
+ const r=decide(fixture({baselineChanges:known,mergedChanges:known+notes,mainChanges:notes}));assert.equal(r.run_full,false,JSON.stringify(r));
+ for(const x of [{baselineChanges:known,mergedChanges:known+notes,mainChanges:notes,refs:M+':tests/classic-browser.cjs\0'},{headChanges:'M\0PLAYER_SPY_CODEX_TASK.md\0'},{headChanges:'M\0RESEARCH_REGISTRY.md\0'},{baselineChanges:known,mergedChanges:known+'M\0UNREVIEWED.md\0',mainChanges:'M\0UNREVIEWED.md\0'},{baselineChanges:known,mergedChanges:known+'M\0docs/RESEARCH_REGISTRY.md\0',mainChanges:'M\0docs/RESEARCH_REGISTRY.md\0'}])assert.equal(decide(fixture(x)).run_full,true,JSON.stringify(x));
+});
