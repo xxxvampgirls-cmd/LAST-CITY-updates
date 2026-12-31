@@ -1,0 +1,111 @@
+{
+  "schema": "LAST_CITY_LIVING_COMBAT_COMBINED_1",
+  "scope": "private native test only; no production deployment",
+  "baseRepoCommit": "a71a22d0096f517f996798521b1166415fde208f",
+  "baseStagedIndexSha256": "dff5ce6d89974f243a779599d1d5fba415a0450f4895d85bdd100bdda683e180",
+  "authoritySourceSha256": "23085615739eb1b62e9f039967e52c58363eae1f477ec1fb85d0777017577b4b",
+  "originSourceSha256": "8f8b475ef0426c6388cf79cc0b09eb2006b664b0194b592cdc957ca49ff46eea",
+  "baseWorldSha256": "fc6a6a5ec834a3bf0bd9b061f084d89c70ab9da2651476cca6bd7ae194052715",
+  "baseWorldGitBlob": "5cf1be424bd0af2ded1f645cb74bfce7cf6aaf30",
+  "priorFactoryCommit": "c6db635545f7c656692dab5470ce0adee91885e0",
+  "priorAtmosphereGitBlob": "b42c15eda4fc71e94c8b285b7cdbfe1a34416ed8",
+  "requiredFlags": "livingShrinePilot=1&livingShrineVisual=1&ordinaryShrineGround=1&premiumEffectFactory=1&premiumSolarGround=1&nature2=1",
+  "optionalOldArtFlagsOff": "premiumContactAccent=0&premiumSakuraBloom=0&livingNightWestThird=0",
+  "routePins": {
+    "/atmosphere.mjs": {
+      "path": "routes/atmosphere.mjs",
+      "sha256": "5abb5607ded5a11c9bf714a97a576d330f233d4fc7d4393af6c0217b5fe5297f",
+      "bytes": 18919
+    },
+    "/classic-combat.mjs": {
+      "path": "routes/classic-combat.mjs",
+      "sha256": "a22df35b894febd21f64f0ed0aeba14e25c31345f4daa5a5f892f978d667d6b4",
+      "bytes": 8480
+    },
+    "/classic-world.mjs": {
+      "path": "routes/classic-world.mjs",
+      "sha256": "38a59a11535533f979856f72d736b8116c2d7cc45a2a2572462f6fdcfcda7dcd",
+      "bytes": 154948
+    },
+    "/effect-visuals-catalog.mjs": {
+      "path": "routes/effect-visuals-catalog.mjs",
+      "sha256": "b7c3408c8b6c17fe84e1a9b51f879b3244ea6c445028c45fbbce265848a3d073",
+      "bytes": 13754
+    },
+    "/": {
+      "path": "routes/index.html",
+      "sha256": "47a446c0404178a8d77d37b8d4636f7d1e18cd1b5b36333405877d95e2d29a74",
+      "bytes": 576779
+    },
+    "/living-shrine-fx-receipt.mjs": {
+      "path": "routes/living-shrine-fx-receipt.mjs",
+      "sha256": "51b74063ac95daac6b19c1a4a6a7522111db21861c64891362aaf36222ea00ec",
+      "bytes": 3565
+    },
+    "/living-shrine-pilot/destruction-core.mjs": {
+      "path": "routes/living-shrine-pilot/destruction-core.mjs",
+      "sha256": "ab13d5ead70dd0f72fca063b5d978795d1a87e2527cf45062f970213b3a9bd8f",
+      "bytes": 7002
+    },
+    "/living-shrine-pilot/shrine-authority-visual.mjs": {
+      "path": "routes/living-shrine-pilot/shrine-authority-visual.mjs",
+      "sha256": "a1972ed7f999557c5ac138f15c8b51627b9bc449f3465bcbc6840559571d8948",
+      "bytes": 4118
+    },
+    "/living-shrine-pilot/shrine-combat-pilot.mjs": {
+      "path": "routes/living-shrine-pilot/shrine-combat-pilot.mjs",
+      "sha256": "e94a0137f43ee9e71f4c3f7183033f184a3ca9c609b1c921f8f3e3d566dd8c50",
+      "bytes": 10032
+    },
+    "/living-shrine-pilot/shrine-render-binding.mjs": {
+      "path": "routes/living-shrine-pilot/shrine-render-binding.mjs",
+      "sha256": "8d9ded9b43b865209e5f4ddbbf13772e69d389b15ff429f2d24cc74855e9e745",
+      "bytes": 6369
+    },
+    "/living-shrine-pilot/shrine-segment-loader.mjs": {
+      "path": "routes/living-shrine-pilot/shrine-segment-loader.mjs",
+      "sha256": "4325d1bc0a06e9a348f988e0fe18cbf7b3580a8f21204afb714d5a639d9f690f",
+      "bytes": 5565
+    },
+    "/living-shrine-pilot/shrine-segment-manifest.json": {
+      "path": "routes/living-shrine-pilot/shrine-segment-manifest.json",
+      "sha256": "3ca8e33f6e0e9b26b5b115a4a2f2ff4a35f28fba29e66b1119c9c29708c6435a",
+      "bytes": 64784
+    },
+    "/living-shrine-pilot/shrine-wall-fracture.mjs": {
+      "path": "routes/living-shrine-pilot/shrine-wall-fracture.mjs",
+      "sha256": "64800c4fd2beb139d5ff19ac70f4b5dc2341c772eb549658cc4964c924dbae58",
+      "bytes": 8353
+    },
+    "/premium-effect-factory.mjs": {
+      "path": "routes/premium-effect-factory.mjs",
+      "sha256": "dbd0ce12894b151a7548da71c91b2aa99d2cc29ef29f5738b3a13eeaaef29816",
+      "bytes": 13964
+    },
+    "/projectile-adapter.mjs": {
+      "path": "routes/projectile-adapter.mjs",
+      "sha256": "f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b",
+      "bytes": 2675
+    },
+    "/solar-ground-trace.mjs": {
+      "path": "routes/solar-ground-trace.mjs",
+      "sha256": "4ef9b8428de3bd6b17a304f6aead9aa8c8e5ed3b22f5b37024f86e7e16d41b16",
+      "bytes": 3211
+    }
+  },
+  "indexAlias": "/index.html mirrors /; paths relative arena web root (repo prefix arena/)",
+  "requiredExistingAssets": {
+    "/assets/world/Buildings/Temple1.glb": {
+      "gitBlob": "184ef8bcf2a68681d7a572e5861d47f786a9f2a1",
+      "sha256": "24f8bf8db690b266922bdc0763abe562458e946f029300fc961089e7c741e75b",
+      "repoPath": "arena/assets/world/Buildings/Temple1.glb"
+    }
+  },
+  "sourceTestPins": {
+    "index.origin.html": "8f8b475ef0426c6388cf79cc0b09eb2006b664b0194b592cdc957ca49ff46eea",
+    "build-combined.py": "924067c9df76f03e1ebb67844fe73a8514a2a2bc92c1f3dceb6494e0f7e19082",
+    "test-combined.mjs": "b24acc518a116a9ece8372945087cd7191c8f7927d5f4beb95e5d6e0ce2ce5c8",
+    "source-fixture.cjs": "8c1937ccbc3278a8196e6a4f6311edf1af094383527f0abb87a627d7062dbc9e"
+  },
+  "testReadiness": "actual Babylon on rendered west opaque shrine and accepted0/no pending. await window.prepareLivingShrineVisualFromAuthority(); check ok. Existing factory ready, then setPremiumEffectFactory(true)."
+}

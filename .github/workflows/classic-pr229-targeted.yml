@@ -48,3 +48,44 @@ jobs:
           name: qa-smart-shop-icons-economy
           path: qa-smart-ui-icons-economy/
           if-no-files-found: warn
+
+  living-shrine:
+    if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      QA_SHRINE_OUT: qa-living-shrine
+      QA_REPO_ROOT: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+      - name: Only new targeted fixture
+        id: fixture_scope
+        run: |
+          if git log -1 --format=%s | grep -Fq '[Living-Shrine]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.fixture_scope.outputs.run == 'true'
+        with:
+          node-version: '22'
+      - if: steps.fixture_scope.outputs.run == 'true'
+        run: git fetch --no-tags --depth=1 origin a71a22d0096f517f996798521b1166415fde208f
+      - if: steps.fixture_scope.outputs.run == 'true'
+        run: git checkout a71a22d0096f517f996798521b1166415fde208f -- arena
+      - name: Exact route source preflight
+        if: steps.fixture_scope.outputs.run == 'true'
+        run: node tests/factory-real-production-living-shrine/run-native.cjs --verify-routes
+      - if: steps.fixture_scope.outputs.run == 'true'
+        run: npm install --no-save playwright-core@1.55.1
+      - if: steps.fixture_scope.outputs.run == 'true'
+        run: npx playwright-core install --with-deps chromium
+      - name: Controlled actual Tanuki Solar Flash, live shrine and residual damage
+        if: steps.fixture_scope.outputs.run == 'true'
+        run: node tests/factory-real-production-living-shrine/run-native.cjs
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.fixture_scope.outputs.run == 'true'
+        with:
+          name: qa-living-shrine-controlled
+          path: qa-living-shrine/
+          if-no-files-found: warn
