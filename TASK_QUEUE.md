@@ -979,3 +979,7 @@ Monument second exact Float32 fixture-only retry previously pushed d5922af44c9d1
 
 ## 31 Dec 19:11 IL — coherent package checkpoint
 Sakura native blade actual14/15 functional, unchanged164 draw calls and stock damage126; too subtle, context/readiness HOLD. Do not repeat narrow refinement or enable as accepted. Architecture20 and nature152 technically recovered, exterior shelf/shoulder artistic/technical HOLD. [Combined exact test candidate](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/b3e7313c80c6e272af39a45d62cf7022b2e80b72) combines architecture/nature and existing combat UI/factory, one real natural match with both native world witnesses. Pending actual result; no new release. Full details in ART_REVIEW_INBOX.md. Classic181.1/Render unchanged. Next dashboard21:06 IL.
+
+
+## 31 Dec 19:32 IL — unified native package
+[Actual combined match](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/actions/runs/53005949835), 11:14 natural game, score27:25, 6837 hits, zero protected damage, 13/13 functional (9 match +4 integration), 11 original frames, active20 architecture/152 nature throughout. Outer9/10 HOLD ready142.162>90, wet anchor/art/device unresolved, no public release. Next P0 uses existing canonical exact terrain pre-bake on same package, source capture/replay in fresh CI contexts and exact RGBA identity; source-only head59382cd2427477c1cbc66667081d6e3fdf4e7a00; no changed runtime or repeated full match, no device claim. See ART_REVIEW_INBOX. Stable181.1/Render untouched.
