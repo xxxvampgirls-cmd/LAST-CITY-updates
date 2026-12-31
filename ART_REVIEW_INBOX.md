@@ -1237,3 +1237,14 @@ SMART UI: 16/16 actual observed input checks passed; earned purchase/lv5 not obs
 - LAB-two-fingers-moving-attack.png — libfile_6e29a13c4c9c8191b390fe52279da96f
 - LAB-ultimate-cooldown.png — libfile_c289e77c9eb88191b1334e336ef4b271
 - LAB-ultimate-preview.png — libfile_b843a8b057888191af5eabb8e106b3a2
+
+
+## 31 Dec 13:08 IL — SMART SHOP actual original icons and genuine purchase
+Actual five full item cards/true numerical stats/unique passive confirmed, natural real touches gold193→73 for 120 katana and +15ATK, lv5 free evolution, true browser 9/10; software load188.703>90 HOLD. Artifact18322917270 receiptbd19c31e308c21780a61d1bc80641d6f8be48bd066a1c69aa1a49a69967d2a1d. Original selected PNGs, not draft/art mockups. User sent basic/counter/purchase. GPT independent review pending, external delivery unconfirmed; no release/stable change.
+- shop-basic-all.png — libfile_eeae510e156881918826e04739d13126
+- shop-counter-all.png — libfile_18bdeae75a308191aeced06c61e4d364
+- shop-counter-item-4.png — libfile_f515efe489848191b6dbde517f9f7ee9
+- earned-gold-before-purchase.png — libfile_fb54828208f08191bec4b4b44423d16e
+- earned-gold-purchased.png — libfile_3f5996ae881881919de2f0314a4c278e
+- level5-specialization-ready.png — libfile_0ea680d2beb48191a50d3d09c87f2702
+- level5-specialization-chosen.png — libfile_d75c90ec737c81919779d7f583c55639
