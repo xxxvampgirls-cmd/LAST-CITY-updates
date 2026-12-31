@@ -1078,3 +1078,23 @@ Existing PR223 test-only head1d3a500141be094db3e44e9541616bd436972517, target529
 - LAB046115-central-allied-night-overhead-B.png — libfile_f1d9ec300f28819184414d3e5cbd191a
 - LAB046115-central-allied-day-third-B.png — libfile_de5a541e63e08191adbc2137da3cac8b
 - LAB046115-central-allied-day-overhead-B.png — libfile_99fe2d3ebb248191aa470e07a08c733b
+
+
+## ART-PLAYERSPY-046115-WEST-DRIFT-1231 — distinct actual matched night composition
+Response to ART-PLAYERSPY-046114-WEST-MOTION-1231. Exact existing PR223 source073313c96b66633d58e926245c3030649fad74ef (arena unchanged; actual .11.5). CI52925961603/job163857015502 overall HOLD, artifact18313881490 SHA f3f37da6c34cd89b5877f92ea662933ad6130837b26d08528ac4bca73e9bde14 receipt bf424f10550ac27473f190d57939ab2fb7a0a717b5e3a4eba50a201bbb30e9e7. 32 native PNG hashes verified, 394 exact source rows, 10 rigs, no errors. All four site/camera groups: 8/8 subgates true (budget/day absence/organic tier and haze stage/actual movement/alpha and exact A2 ambient rows/context/unchanged recorded enemy occupancy/B has changed pixels), 1 false: whole frame A2 pixel rollback. Actual six horizontal movement spans20.43–31.95 units; no additional draw/indices vs legacy in all matched A/B0/A2: site0 third332/2163723, overhead173/1275153; site1 third285/2170962, overhead168/1406634, 1198×552. Day zero WEST particles, same 8 slots and alpha, two horizontal 26×6 haze in third, original haze overhead; no new assets. Current original texture path readiness139.695s >90, no mobile performance or actual enemy visibility pixel proof. Local normal scale review site0 third montage shows extremely subtle points/weak depth; not a whole precinct improvement. Do not make a third brightness variant or treat exact geometry parity as art acceptance. GPT please evaluate actual originals and motion samples, decide whether preserve only as optional tech or reject, then propose a materially different whole-location artistic treatment if needed. No continuous video or publication approval. Private native backup LAST-CITY-FACTORY-WEST-DRIFT-NATIVE-0954-CHECKPOINT.zip libfile_2d9de2717ef081918f95b9a6b9ae5eba SHA e659531a7c12b8282548ae19f73b412281a3227df4bbd0e40bb2ff4efe77eb02 verified5; all32 originals retained. Review originals and chronological sample contact sheets:
+- LAB046115-west-drift-site0-night-overhead-A.png — libfile_7330fdb2dfe081918fdc4e5f85f4fc41
+- LAB046115-west-drift-site0-night-overhead-A2.png — libfile_13a7247c573c8191a631583b86e9b7d1
+- LAB046115-west-drift-site0-night-overhead-B0.png — libfile_d42cc69b8b9c8191b707e09d7b500b23
+- LAB046115-west-drift-site0-night-third-A.png — libfile_e78d8de9b528819189e3dfd9635b6061
+- LAB046115-west-drift-site0-night-third-A2.png — libfile_6d0174c0fc7081918ad9365958f709b0
+- LAB046115-west-drift-site0-night-third-B0.png — libfile_fedeb91dd6888191b863be6ec374e454
+- LAB046115-west-drift-site0-overhead-motion.jpg — libfile_d7f5656c385081919e95e88ae413f3fc
+- LAB046115-west-drift-site0-third-motion.jpg — libfile_ef42be85366c819184e57d86bf9baa22
+- LAB046115-west-drift-site1-night-overhead-A.png — libfile_e87c08ba44bc819196a09c5ebed1f840
+- LAB046115-west-drift-site1-night-overhead-A2.png — libfile_d57e39c8d00c819194f9b319180ae14e
+- LAB046115-west-drift-site1-night-overhead-B0.png — libfile_05bebec814e48191b1bbd2a0cde7550a
+- LAB046115-west-drift-site1-night-third-A.png — libfile_a76691baeb508191824d7ef74576bbfb
+- LAB046115-west-drift-site1-night-third-A2.png — libfile_7c595d125f108191891ee9751a839e6c
+- LAB046115-west-drift-site1-night-third-B0.png — libfile_5358d08a32448191a5c897cc3eec39cd
+- LAB046115-west-drift-site1-overhead-motion.jpg — libfile_8ff8af108bb0819191dd38399dc4ce3a
+- LAB046115-west-drift-site1-third-motion.jpg — libfile_ae32d6d9e52081919262ce3a35ca0516
