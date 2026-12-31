@@ -27,7 +27,8 @@ export const PREMIUM_CATALOG=Object.freeze({
  meleeCritical:old('critical','contactCue crush reach38/.48 is hard (damage>=90 OR third combo OR tower kill), not exclusive critical marker'),
  blockedHit:candidate('critical','unique hero contactCue guard19/.26, single existing parry ribbon; not a persistent shield'),
  rangedHero:old('normal','attack/emberShotOrigin/overlay, specialized projectiles excluded'),
- ultimate:old('critical','mode ultimate and separate authoritative readability warning'),
+ ultimate:old('critical','other heroes keep legacy mode and independent readability warning'),
+ sakuraBladeBloom:candidate('critical','Sakura style0 exact R reach148/.18/.75; same stock ring, post-impact petals and ink ribbons only'),
  shield:old('critical','legacy guard and authoritative hero.shield time'),
  dash:candidate('critical','exact local player burstAt dash 42/.26; legacy visual samples only, actual dashMotion unchanged'),
  slow:old('critical','legacy pet/frost/boon state'),
@@ -44,9 +45,9 @@ export const PREMIUM_CATALOG=Object.freeze({
  pet:old('critical','pet contact/skills/recall/heal/slow existing source'),
  environment:old('normal','PR226 west bridge lantern/haze/dust; no replacement'),
 });
-export function planPremiumFrame(v,w,height,{contactAccents=false}={}){
- const projectiles=new Set(),respawns=new Set(),impacts=new Set(),dashes=new Set(),recalls=new Set(),guards=new Set(),heavies=new Set(),effects=[];
- if(w?.index!==0||v?.quietLight===true||!Array.isArray(v?.combatFx)||![0,1].includes(v?.player?.team)||typeof height!=='function')return {projectiles,respawns,impacts,dashes,recalls,guards,heavies,effects,expected:0};
+export function planPremiumFrame(v,w,height,{contactAccents=false,sakuraBloom=false}={}){
+ const projectiles=new Set(),respawns=new Set(),impacts=new Set(),dashes=new Set(),recalls=new Set(),guards=new Set(),heavies=new Set(),blooms=new Set(),effects=[];
+ if(w?.index!==0||v?.quietLight===true||!Array.isArray(v?.combatFx)||![0,1].includes(v?.player?.team)||typeof height!=='function')return {projectiles,respawns,impacts,dashes,recalls,guards,heavies,blooms,effects,expected:0};
  const p=planClassicProjectiles(v,w,height,{maxEvents:8});for(const f of p.handled)projectiles.add(f);effects.push(...p.effects);
  for(const f of v.combatFx){
   if(respawns.size>=4)break;
@@ -110,19 +111,33 @@ export function planPremiumFrame(v,w,height,{contactAccents=false}={}){
   let y;try{y=height(f.a.x,f.a.y)}catch{continue}if(!finite(y))continue;
   (guard?guards:heavies).add(f);
  }
- return {projectiles,respawns,impacts,dashes,recalls,guards,heavies,effects,expected:projectiles.size*5+respawns.size*3+impacts.size*3+dashes.size*3};
+ // One actual base-reach Sakura R. The original outer warning ring and
+ // independent readability/authority stay stock. No extra factory geometry.
+ if(sakuraBloom)for(const f of v.combatFx){
+  if(blooms.size>=1)break;
+  if(f?.mode!=='ultimate'||f.style!==0||f.cone!==undefined||f.reach!==148||f.windup!==.18||f.max!==.75||
+   f.radius||f.projectile||f.slash||f.destruction||f.readability||f.emberBorn!==undefined||
+   ![f.life,f.angle,f.a?.x,f.a?.y].every(finite)||f.life<=0||f.life>1||(1-f.life)*f.max<f.windup)continue;
+  let y;try{y=height(f.a.x,f.a.y)}catch{continue}if(!finite(y))continue;
+  blooms.add(f);
+ }
+ return {projectiles,respawns,impacts,dashes,recalls,guards,heavies,blooms,effects,expected:projectiles.size*5+respawns.size*3+impacts.size*3+dashes.size*3};
 }
 export function createPremiumEffectFactory(B,scene){
  const art=createEffectVisuals(B,scene,{maxEffects:16,maxParticles:0});
  let recallAccentPreview=true;
  const contactRequested=typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('premiumContactAccent')==='1';
  let contactAccentPreview=contactRequested;
+ const bloomRequested=typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('premiumSakuraBloom')==='1';
+ let bloomPreview=bloomRequested;
+ const bloomQA=bloomRequested&&new URLSearchParams(window.location?.search).get('premiumSakuraBloomQA')==='1';
+ if(bloomQA)window.setPremiumSakuraBloomPreview=on=>{bloomPreview=on===true;return bloomPreview};
  const contactQA=contactRequested&&new URLSearchParams(window.location?.search).get('premiumContactAccentQA')==='1';
  if(contactQA)window.setPremiumContactAccentPreview=on=>{contactAccentPreview=on===true;return contactAccentPreview};
  if(typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('recallAccentQA')==='1')window.setPremiumRecallAccentPreview=on=>{recallAccentPreview=on===true;return recallAccentPreview;};
- let ready=false,enabled=false,disposed=false,state={projectiles:0,respawns:0,impacts:0,dashes:0,recalls:0,guards:0,heavies:0,expectedInstances:0};
- const empty=()=>({projectiles:new Set(),respawns:new Set(),impacts:new Set(),dashes:new Set(),recalls:new Set(),guards:new Set(),heavies:new Set(),effects:[],expected:0});
- function clear(){art.update({effects:[]});state={projectiles:0,respawns:0,impacts:0,dashes:0,recalls:0,guards:0,heavies:0,expectedInstances:0}}
+ let ready=false,enabled=false,disposed=false,state={projectiles:0,respawns:0,impacts:0,dashes:0,recalls:0,guards:0,heavies:0,blooms:0,expectedInstances:0};
+ const empty=()=>({projectiles:new Set(),respawns:new Set(),impacts:new Set(),dashes:new Set(),recalls:new Set(),guards:new Set(),heavies:new Set(),blooms:new Set(),effects:[],expected:0});
+ function clear(){art.update({effects:[]});state={projectiles:0,respawns:0,impacts:0,dashes:0,recalls:0,guards:0,heavies:0,blooms:0,expectedInstances:0}}
  async function prepare(){if(disposed)return false;ready=await art.prepareCatalog();return ready}
  function setEnabled(on){
   enabled=on===true&&ready&&!disposed;
@@ -136,12 +151,12 @@ export function createPremiumEffectFactory(B,scene){
   // If actor assets finished later than the atmosphere compile, attach the
   // same control lazily. Never creates another history or material owner.
   if(typeof window!=='undefined'){const blade=window.sakuraPremiumBladeInspect?.(),on=w?.index===0&&v?.quietLight!==true;if(blade?.ready&&blade.enabled!==on)window.setSakuraPremiumBlade?.(on);}
-  const p=planPremiumFrame(v,w,height,{contactAccents:contactAccentPreview});if(!recallAccentPreview)p.recalls.clear();
+  const p=planPremiumFrame(v,w,height,{contactAccents:contactAccentPreview,sakuraBloom:bloomPreview});if(!recallAccentPreview)p.recalls.clear();
   try{
    if(art.update({effects:p.effects})!==true||art.info().instances!==p.expected)throw Error('exact replacement count guard');
-   state={projectiles:p.projectiles.size,respawns:p.respawns.size,impacts:p.impacts.size,dashes:p.dashes.size,recalls:p.recalls.size,guards:p.guards.size,heavies:p.heavies.size,expectedInstances:p.expected};return p;
+   state={projectiles:p.projectiles.size,respawns:p.respawns.size,impacts:p.impacts.size,dashes:p.dashes.size,recalls:p.recalls.size,guards:p.guards.size,heavies:p.heavies.size,blooms:p.blooms.size,expectedInstances:p.expected};return p;
   }catch{try{clear()}catch{art.dispose();disposed=true;ready=enabled=false}return empty();}
  }
- function dispose(){if(contactQA)delete window.setPremiumContactAccentPreview;if(disposed)return;setEnabled(false);disposed=true;ready=false;art.dispose()}
- return {prepare,setEnabled,frame,dispose,info:()=>({ready,enabled,disposed,contactRequested,contactAccentPreview,...state,visuals:art.info(),blade:typeof window!=='undefined'?window.sakuraPremiumBladeInspect?.()??null:null})};
+ function dispose(){if(bloomQA)delete window.setPremiumSakuraBloomPreview;if(contactQA)delete window.setPremiumContactAccentPreview;if(disposed)return;setEnabled(false);disposed=true;ready=false;art.dispose()}
+ return {prepare,setEnabled,frame,dispose,info:()=>({ready,enabled,disposed,contactRequested,contactAccentPreview,bloomRequested,bloomPreview,...state,visuals:art.info(),blade:typeof window!=='undefined'?window.sakuraPremiumBladeInspect?.()??null:null})};
 }

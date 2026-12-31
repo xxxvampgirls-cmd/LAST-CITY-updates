@@ -24,15 +24,17 @@ jobs:
         run: |
           node --check tests/factory-real-production/run.cjs
           cd tests/factory-real-production
-          echo '979a8a8d6f340752b2515b1a93765adcb3aeba8c4858ea314e8c080753c6abb2  atmosphere.candidate.mjs' | sha256sum -c -
+          echo '5abb5607ded5a11c9bf714a97a576d330f233d4fc7d4393af6c0217b5fe5297f  atmosphere.candidate.mjs' | sha256sum -c -
+          echo '01f071d81bb355c09d92e7a9c7f4cb5cc42a31fb1cba7dcb4a3eadea267ff023  capture-bloom.mjs' | sha256sum -c -
+          echo '7101d35db5fd5756489168211731a07efce93f248a6a6221986cf659d8fc0c55  capture-classic.bloom.mjs' | sha256sum -c -
           echo 'd68c8112dd8ae8cc867fc9a79a787876da0f56a89cb15d292a22ca30d1d7986c  capture-classic.contact.mjs' | sha256sum -c -
           echo '44f13d2ba08f2dc84570dc5542b3872fd4773663e31717fd8982ed19f643e6f0  capture-classic.mjs' | sha256sum -c -
           echo '82661a33f1c06495450c34da47ff721c629932f8a0965d8d0c66e2b44e4173b1  capture-contact.mjs' | sha256sum -c -
           echo '308d1989d93583a30a7ace5fc595f11d19e6cf3e9b26c74c45e95b246ecfeaf5  capture-natural-match.mjs' | sha256sum -c -
           echo 'ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68  capture-west-checkpoints.mjs' | sha256sum -c -
-          echo '2c41dd0042344e3084b9e313665f1f338765a08097c5f642e2a51b7a9858519b  classic-combat.mjs' | sha256sum -c -
+          echo '561074554197ed2b3a2a0bec34638855d7978e1568979846b684126da6c156e6  classic-combat.mjs' | sha256sum -c -
           echo '4845cec14a4892225a18560f302efd4e93e97bbbfe150a7ad9a627318381dd48  classic-weapon-kit-premium-factory.candidate.mjs' | sha256sum -c -
-          echo 'd04015936ccb233d57ce4316d7f60393746bc900235a1fda941044daefae79f7  classic-world.combined.mjs' | sha256sum -c -
+          echo 'bb056618f81b2f9a340ac1df74d77811798a9e1d1cb91d0cc9701a971a147336  classic-world.combined.mjs' | sha256sum -c -
           echo 'f6110c2fc02ea13ac034d5fc3e06791ac0fd9acd8f68316eba6ca94130698084  east-lantern-approach.mjs' | sha256sum -c -
           echo '20768b84b110b000a4e7b3866214b9b0879ded9dcf9393b42adc9a100c3c6526  east-switch.mjs' | sha256sum -c -
           echo '0f2025efde408377e6b3daa51385ec2891c2403c0cad7448ac4e8f73f5ebd690  effect-visuals-catalog.mjs' | sha256sum -c -
@@ -42,26 +44,27 @@ jobs:
           echo '6e9dfe7ae5cbe568b7746f277c5c9562fbb7b5495056c5d59450ecfe34edba55  merchant-finish.mjs' | sha256sum -c -
           echo 'b164b90759f2351114cf56c740793b8bb5b7d861b936709d5e769208931c3963  minion-ceramic-palette.mjs' | sha256sum -c -
           echo '709719968003d153c09b1edfb62f7c80e4258bf372e1b2daf9cfd70d8c350c9b  minion-texture.candidate.mjs' | sha256sum -c -
-          echo '422f06a83dde07f9326a79e129cab78949e19186dd8b3d599bb2d743b5fc1642  nature-ground-loader.candidate.mjs' | sha256sum -c -
+          echo '930c590ff1e074e68cc430d9d9e34224ef0d23d2943aae17d5e504f078f888e1  nature-ground-loader.candidate.mjs' | sha256sum -c -
           echo '81a6a518e2a90973f0c00514367587a2b0551117cc3ec5ccf737d0a6f57b5cf5  nature-night-garden-east.mjs' | sha256sum -c -
           echo '1e936903d91e746055d0ff1cee9dcd38eaf5049b80297c10a0f17c68f81a7a29  pine-material.mjs' | sha256sum -c -
           echo 'e1f0675234261526f03f96c151d1e8151fa9ce48bad713a0ce62551e406a2c9b  pine-switch.mjs' | sha256sum -c -
-          echo '2dd210aa13feeae2272fb04da0c4f46a5bce82301227785a4bb34df232a2e066  pins.json' | sha256sum -c -
-          echo '32d8929da170b168578983957da2d48c36a1154361ea7dcec355ce6206d352c7  premium-effect-factory.qa.mjs' | sha256sum -c -
+          echo 'd690cea2e512d05d7ce0be307261360c0d6713dfda871e3d83e205b53ea8d797  pins.json' | sha256sum -c -
+          echo '8014473df9918d08d780092280f29a922ddb1217e49274b9b1a5cecefb0de5fa  premium-effect-factory.qa.mjs' | sha256sum -c -
           echo 'f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b  projectile-adapter.mjs' | sha256sum -c -
           echo '3ced7c70836abb8d61979fb10372d4b838a29dd6391abef378f5a9dd22821d18  reactor-approach.mjs' | sha256sum -c -
           echo '99edd25d02867528f67d2ddb27c0e5f2afb21a0babf20d3ac867000e1bb3c2ac  render-category-probe.candidate.mjs' | sha256sum -c -
-          echo 'cd3fca6c98535c8716a2cb5da10c8474721b150cf1dd9f1cbbfccc64e9bd54bf  run.cjs' | sha256sum -c -
+          echo '63cbf8619b1c297553d6e66a034c84aeeb6759a3abe45f108d3dab12d5aee47a  run.cjs' | sha256sum -c -
           echo '1a3d4db4abb94f07bc0888f91e6596af99a52648583ef18f48d8e0286f5a814a  startup-trace.mjs' | sha256sum -c -
+          echo '4a52e42feabb24e5a17b07d687f4e325b8313730969f672e1c59681e3ba5685e  terrain-prebake.mjs' | sha256sum -c -
           echo '405acb6bbef369f751d2866e2c07e3472fe414fa44b1c21911f15214d60b334d  villa-roof-glow.mjs' | sha256sum -c -
           for f in *.mjs; do node --check "$f"; done
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Actual ground sample relocation, east night and natural combat contact accents
+      - name: Canonical native terrain capture and real Sakura R authority
         run: node tests/factory-real-production/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-real-production-contact-evidence
-          path: qa-real-production-contact-evidence/
+          name: qa-real-production-prebake-evidence
+          path: qa-real-production-prebake-evidence/
           if-no-files-found: warn

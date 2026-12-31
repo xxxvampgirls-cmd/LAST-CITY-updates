@@ -121,6 +121,7 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
    if(mode==='ultimate'){
     const charging=age<f.windup,k=charging?age/f.windup:(age-f.windup)/.57;
     const width=f.cone?Math.acos(.2)*2:tau;
+    const bloom=!charging&&v.premiumSakuraBlooms?.has(f);
     const n=Math.ceil(22+density*19);
     for(let j=0;j<=n;j++){
      const t=angle+width*(j/n-.5),dx=Math.cos(t),dz=Math.sin(t);
@@ -128,12 +129,24 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
      put(b,x+R*dx,height(x+R*dx,z+R*dz)+3,z+R*dz,1.1,charging?1+k:3.5*(1-k),R*width/n*.34,0,-t);
      if(j%3===0){
       const d=r*(charging?.22+.68*(1-k):Math.sqrt(k));
-      put(b,x+d*dx,y+4+(charging?k*17:Math.sin(k*Math.PI)*30),z+d*dz,2,(charging?6:16*light)*(1-.6*k),2,0,-t,k);
+      // After the original exact windup, the same inner shard instances
+      // form a five-petal wave. Outer range ring and charging phase untouched.
+      if(bloom){
+       const turn=t+k*.78,petal=(1+Math.cos(5*(turn-angle)))*.5;
+       const rr=r*(.22+.53*Math.sqrt(k))*(.62+.38*petal);
+       const pulse=Math.sin(k*Math.PI);
+       put(b,x+rr*Math.cos(turn),y+5+pulse*(20+20*petal),z+rr*Math.sin(turn),2+petal*1.5,(11+12*petal)*light*(1-.65*k),2+petal*1.5,.35,-turn,.5*pulse);
+      }else put(b,x+d*dx,y+4+(charging?k*17:Math.sin(k*Math.PI)*30),z+d*dz,2,(charging?6:16*light)*(1-.6*k),2,0,-t,k);
      }
     }
     if(!charging)for(let i=0;i<(f.cone?1:3);i++){
      const d=r*(.24+.74*Math.sqrt(k));
-     put(pool(style,true),x,y+16,z,d,(1-k)*48*light,d,0,f.cone?-angle:i*tau/3+k*3,0);
+     if(bloom){
+      // Three existing blade ribbons become successive rose-colored brush
+      // strokes, held inside the authored attack reach. No additional draw.
+      const size=d*(i===0?1:i===1?.87:.73);
+      put(pool(style,true),x,y+16+i*3,z,size,(1-k)*48*light*(i===0?1.17:1),size,.12*(i-1),-angle+i*tau/3+k*2.55,.18*Math.sin(k*Math.PI));
+     }else put(pool(style,true),x,y+16,z,d,(1-k)*48*light,d,0,f.cone?-angle:i*tau/3+k*3,0);
     }
    }else if(mode==='guard'){
     // Exact blocked-contact preview: turn the existing single feathered ribbon
