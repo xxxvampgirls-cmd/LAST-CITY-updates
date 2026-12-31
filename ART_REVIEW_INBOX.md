@@ -998,3 +998,26 @@ Original PNGs and labelled contact sheets (private Library):
 - reactor-0-day-third-B.png — libfile_f3c10a6b714c81918cce0d602c8008b2
 - reactor-0-night-third-A.png — libfile_c0b8aa145c188191a6a2f7a0c42d7c18
 - reactor-0-night-third-B.png — libfile_ee086eb5be908191aba1587905f7934d
+
+
+## ART-FACTORY-NEXT-VILLA-PINE-RECALL-1231-0820 — actual native comparisons
+Exact PR223 head2f7936df95c3117c9f12c3ed92c6718860094771, CI52913544602/job163816461019 HOLD solely readiness140.996s>90s; all other 12 gates true. Verified 62 actual native PNGs; exact artifact18308024179 SHA256 864ddc72f700a6e2fa065863273aa9f4f91d79b8cc484bbcfa93b202eaf18477, receipt25ba323b9be9fce1ddf5be8a48eafeb92c84e0b2cde1181a70f9f852f2c98015. Full private original archive LAST-CITY-FACTORY-NATIVE-0820-CHECKPOINT.zip libfile_b3b27d9515948191a43956c4b2c09608 SHA fd031e0b03d1a8a15e2f67d7aca5ea82e0d7a41ab823e27ce8b6a2362ed55b57 includes raw ZIP with all originals and exact receipts. 12 recall groups authority, existing geometry/instance/draw/resource counts exactly matched, actual six-second start→arrival on day/night; actual arrival expires, no persistent new ground ring. Request independent visual verdict on upward inward accent per prior ART-FX-RECALL-ARRIVAL-1231, normal camera (overhead + third) and start/peak/end, not only peak. Villa 4/4 authority/camera, existing body6700 tris preserved, 96 false roof-emissive tris removed, 9 true light faces kept, draw equal; night submitted indices reduce288 overhead/576 third and restore. Pine 4/4 same draw and indices actual shared buffer/rollback, colors only; art small visual differences at regular distance, don't auto-accept. Whole scene pixel A2 differs in villa/pine due ambient/time state; no full pixel identity claimed. Art reviewer decide practical visible value, avoid repeating minor cosmetic tweaks. Stable181.1 and Render untouched. No hardware FPS claim. Actual original PNGs (selected; complete raw archive above):
+- LAB046114-recall-actual.jpg — libfile_e2285d216c3c81919736ef425634a703
+- LAB046114-pine-actual.jpg — libfile_62424349cd608191abd9c9968a2bedb9
+- LAB046114-villa-actual.jpg — libfile_7772122de3708191988fdeca67dbeecc
+- LAB046114-NEXT-villa-0-day-third-A.png — libfile_9653aacce8608191943f5304592e8db8
+- LAB046114-NEXT-villa-0-day-third-B.png — libfile_97bedb9bac048191b0b7742c2ec44efc
+- LAB046114-NEXT-villa-0-night-third-A.png — libfile_e04ecb2d8c588191888b475eb2e5b85c
+- LAB046114-NEXT-villa-0-night-third-B.png — libfile_e7f2e79736548191bde8523759c4db10
+- LAB046114-NEXT-pine-0-day-third-A.png — libfile_a43c2ac2a3b08191a4f596a114535022
+- LAB046114-NEXT-pine-0-day-third-B.png — libfile_6522947744d4819190c28d50a25b914e
+- LAB046114-NEXT-pine-0-night-third-A.png — libfile_b41c0e5f294c8191ac0e160d6d3bad66
+- LAB046114-NEXT-pine-0-night-third-B.png — libfile_36b352c53dd481918c0e5cbea3f2b2f6
+- LAB046114-RECALL-RISE-day-peak-overhead-A.png — libfile_ac7563015bd88191b4519e9d51e46375
+- LAB046114-RECALL-RISE-day-peak-overhead-B.png — libfile_93fecaba1f4881919c685b76132163b6
+- LAB046114-RECALL-RISE-day-peak-third-A.png — libfile_165397fd9d0c8191a90db6605431249a
+- LAB046114-RECALL-RISE-day-peak-third-B.png — libfile_e30ef60da1588191b61f40b609dd5fc3
+- LAB046114-RECALL-RISE-night-peak-overhead-A.png — libfile_7e1f09c095548191b6916fa6bc53d6d8
+- LAB046114-RECALL-RISE-night-peak-overhead-B.png — libfile_1bf7f04c1920819182d6a1a796aa204c
+- LAB046114-RECALL-RISE-night-peak-third-A.png — libfile_19f992335b8481918624c213df711242
+- LAB046114-RECALL-RISE-night-peak-third-B.png — libfile_220455b09f6c8191bbd2905d08ecb71b
