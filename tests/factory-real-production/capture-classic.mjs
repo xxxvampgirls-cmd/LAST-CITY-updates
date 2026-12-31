@@ -18,7 +18,6 @@ export async function captureClassic(page,dir,label,checkpoint,commit){
     const scene=scenes[0];
     if(!scene||scene.isDisposed||!scene.activeCamera||!scene.isReady())throw Error('scene not ready');
     const engine=scene.getEngine(),canvas=engine.getRenderingCanvas();
-    const poseWitness=()=>scene.meshes.filter(m=>m.skeleton&&m.isEnabled()&&m.isVisible&&m.getTotalVertices()>0).map(m=>[m.uniqueId,m.name,Array.from(m.getWorldMatrix().m),Array.from(m.skeleton.getTransformMatrices(m))]).sort((a,b)=>a[0]-b[0]);
     return new Promise((resolve,reject)=>{
       const timer=setTimeout(()=>{scene.onAfterRenderObservable.remove(observer);reject(Error('no rendered frame'))},10000);
       const observer=scene.onAfterRenderObservable.addOnce(()=>{
@@ -39,13 +38,13 @@ export async function captureClassic(page,dir,label,checkpoint,commit){
             light:{lights,environment:scene.environmentIntensity,fog:[scene.fogMode,scene.fogDensity,scene.fogColor.asArray()],
               exposure:scene.imageProcessingConfiguration.exposure},
             backend:engine.isWebGPU?'WebGPU':'WebGL',resolution:[canvas.width,canvas.height],
-            draws:engine._drawCalls?.current??null,indices:scene.getActiveIndices(), poseRows:poseWitness(),animationsEnabled:scene.animationsEnabled,animatables:scene.animatables.map(a=>[a.masterFrame,a.paused??null])});
+            draws:engine._drawCalls?.current??null,indices:scene.getActiveIndices()});
         }catch(error){reject(error)}
       });
     });
   });
   const raw=Buffer.from(image,'base64'),name=label+'.png';
-  const {poseRows,...witness}=meta;const entry={...witness,poseMeshCount:poseRows.length,poseSha256:createHash('sha256').update(JSON.stringify(poseRows)).digest('hex'),name,checkpoint,commit,sha256:createHash('sha256').update(raw).digest('hex')};
+  const entry={...meta,name,checkpoint,commit,sha256:createHash('sha256').update(raw).digest('hex')};
   writeFileSync(join(dir,name),raw,{flag:'wx'});
   writeFileSync(join(dir,label+'.json'),JSON.stringify(entry,null,2),{flag:'wx'});
   return entry;

@@ -3,27 +3,35 @@
 // one ordinary fixed-step 5x5 terminal, actual result retry, active-page reload.
 // No game source edits, no media requests, no physical FPS claim.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
-const cfg=require('./pins.json');
-const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||'qa-animation-clock-evidence');
+const cfg=require('./pins.json');const pass=process.env.PHONE_WARM_PASS||'A';assert.ok(['A','B'].includes(pass));
+const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||'qa-phone-warm-evidence');
 const git=(...a)=>execFileSync('git',a,{cwd:repo,maxBuffer:32*1024*1024}).toString();
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),blob=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const media=/\.(?:mp3|ogg|wav|m4a|aac|flac|opus|mp4|webm)(?:\?|$)/i;
 const mime={html:'text/html;charset=utf-8',js:'text/javascript',mjs:'text/javascript',css:'text/css',json:'application/json',glb:'model/gltf-binary',gltf:'model/gltf+json',png:'image/png',webp:'image/webp',svg:'image/svg+xml',jpg:'image/jpeg',jpeg:'image/jpeg',wasm:'application/wasm',woff2:'font/woff2',ktx2:'image/ktx2'};
 const routes={
-  "classic-world.mjs": [
-    "classic-world.culling.audit.candidate.mjs",
-    "9fdb1306e1fd70e1ea40b26d64b8ae19f9c34daf6d3e7d51f2ae3e0affeddd98"
+  "babylon-engine.mjs": [
+    "babylon-engine.native-qa.mjs",
+    "9246c04dd9ec928988a9b03adc9e115235b95211c804cf75d296637a5586bffe"
   ],
-  "visibility-cells.mjs": [
-    "visibility-cells.mjs",
-    "9a929159fcddedb5742202d10cf38970cb893113ccd22fe3a69eb2e951176e3d"
+  "shader-owner-warmup.mjs": [
+    "shader-owner-warmup.mjs",
+    "ec4dac872945574c2f08180d62aacfb664584603b249a2b0df2ed5dbd2787948"
+  ],
+  "classic-shader-retention.mjs": [
+    "classic-shader-retention.mjs",
+    "f9e9036de0869deb63e65eb74b795d2b87bc75ef5a11b4145b6ae9a439ef0b5e"
+  ],
+  "phone-observed-owners.mjs": [
+    "phone-observed-owners.mjs",
+    "6005905f2f9dcb357626238a4026cc93663e759e30a735914d425b6e756ad9da"
   ]
 };
 for(const [route,[file,digest]] of Object.entries(routes)){assert.equal(sha(fs.readFileSync(path.join(__dirname,file))),digest,'exact local override pin '+route);}
 if(process.argv.includes('--verify-routes')){console.log('All exact override route hashes verified: '+Object.keys(routes).length);process.exit(0);}
 const {chromium}=require('playwright-core');
 fs.mkdirSync(output,{recursive:true});
-const report={scope:'existing .11.5 QA animation clock calibration and exact grass culling pixel witness; no deployment or physical FPS claim',status:'HOLD',base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
+const report={scope:'existing .11.5 exact static device observed owner preflight and local actual A/B; no deployment or physical FPS claim',status:'HOLD',base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
 const save=()=>{fs.writeFileSync(path.join(output,'receipt.json.tmp'),JSON.stringify(report,null,2));fs.renameSync(path.join(output,'receipt.json.tmp'),path.join(output,'receipt.json'))};
 let browser,server,p;
 (async()=>{try{
@@ -44,7 +52,7 @@ let browser,server,p;
   if(range){const start=+range[1],end=range[2]?Math.min(+range[2],b.length-1):b.length-1;if(start>end||start>=b.length){res.writeHead(416).end();return}const data=b.subarray(start,end+1);res.writeHead(206,{'Content-Type':type,'Content-Length':data.length,'Content-Range':`bytes ${start}-${end}/${b.length}`,'Accept-Ranges':'bytes'});res.end(data);return}
   res.writeHead(200,{'Content-Type':type,'Content-Length':b.length,'Cache-Control':'no-store'});res.end(b)
  }catch(e){report.errors.push('source:'+e.message);save();res.writeHead(409).end()}});
- await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/?'+cfg.query;report.url=url;
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/?'+cfg.query+(pass==='B'?'&observedPhoneWarmup=1&observedPhoneWarmupNativeQA=1':'&observedPhoneWarmup=0');report.url=url;
  browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});report.browser=browser.version();
  p=await browser.newPage({viewport:{width:832,height:384},deviceScaleFactor:1.44,hasTouch:true,isMobile:true,serviceWorkers:'block'});
  const pending=new Set(),blocked=new Set();
@@ -62,12 +70,10 @@ let browser,server,p;
  await p.goto(url,{waitUntil:'domcontentloaded',timeout:90000});await p.waitForFunction(()=>window.BABYLON&&window.LAST_CITY_TEST&&document.querySelector('#lobby [data-action=play]'),null,{timeout:90000});if(await p.locator('#skipIntro').isVisible())await p.locator('#skipIntro').click();
  const start=Date.now();await play().click({timeout:45000});await p.waitForFunction(()=>inMatch&&active3D&&!assetLoading&&time>.25&&modernRenderer?.info().riggedHeroes===10&&!$('artScene').hidden,null,{timeout:300000});
  report.readyMs=Date.now()-start;report.ready=await p.evaluate(()=>({valid,lab:CLASSIC_LAB_BUILD,hero:player.i,side,rigs:modernRenderer.info().riggedHeroes,factory:window.premiumEffectFactoryInspect?.()}));assert.ok(report.ready.valid&&report.ready.lab==='046.11.5'&&report.ready.hero===0&&report.ready.side===0&&report.ready.rigs===10);save();
- const {captureAnimationClock}=await import('./capture-animation-clock.mjs'),{captureClassic}=await import('./capture-classic.mjs'),{captureWestCheckpoints}=await import('./capture-west-checkpoints.mjs');
- const prior=await p.evaluate(()=>{const s={paused,freezeUntil,accumulator};paused=true;freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;return s;});
- try{report.animationClock=await captureAnimationClock(p,output,cfg.base,captureClassic,captureWestCheckpoints,groups=>{report.animationGroups=groups;save()});}
- finally{await p.evaluate(s=>{paused=s.paused;freezeUntil=s.freezeUntil;accumulator=s.accumulator},prior);}
- save();
- report.gates={actualGame:report.ready?.valid===true&&report.ready?.rigs===10,actualFrames:report.animationClock?.groups?.length===2&&report.animationClock.groups.every(g=>g.frames.length===5),frozenPixels:report.animationClock?.restored===true&&report.animationClock?.groups?.every(g=>Object.values(g.gates).every(Boolean)),exactRoutes:Object.keys(routes).every(n=>Object.entries(report.sourceRows).some(([k,v])=>k.startsWith('/'+n)&&v.override&&v.served>0)),strictReady:report.readyMs<=90000,noErrors:!report.errors.length};
+ const {capturePhoneWarm}=await import('./capture-phone-warm.mjs'),{captureClassic}=await import('./capture-classic.mjs');
+ report.pass=pass;report.capture=await capturePhoneWarm(p,output,cfg.base,captureClassic,(frames,trace)=>{report.partial={frames,trace};save()});save();
+ const own=report.capture?.trace?.shaderOwners;
+ report.gates={actualGame:report.ready?.valid===true&&report.ready?.rigs===10,actualFrames:report.capture?.frames?.length===6,trace:own?.supported===true&&own?.before===own?.after&&['overflow','reportOverflow','orphans','pending','errors','observerMismatch','incompleteFrames'].every(k=>own[k]===0),warmScope:pass==='B'?report.capture?.warm?.active===true&&report.capture?.warm?.rows?.length===16&&report.capture?.warm?.nativeQA?.active===true:report.capture?.warm===null,exactRoutes:Object.keys(routes).every(n=>Object.entries(report.sourceRows).some(([k,v])=>k.startsWith('/'+n)&&v.override&&v.served>0)),strictReady:report.readyMs<=90000,noErrors:!report.errors.length};
  report.status=Object.values(report.gates).every(Boolean)?'NATIVE_PASS_PENDING_ART':'HOLD';save();console.log(JSON.stringify(report.gates));if(report.status==='HOLD')process.exitCode=1;
  }catch(e){report.status='HOLD';report.error=e.stack;save();console.error(e.stack);process.exitCode=1}
  finally{await browser?.close();if(server)await new Promise(r=>server.close(r))}
