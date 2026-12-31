@@ -1,0 +1,440 @@
+{
+  "candidateIndexSHA": "2cbb583dce285d85e04591eddd9053f1282f583bb16ad68e35f230ca01b5f31f",
+  "lang": "ru",
+  "selectors": {
+    "icon": ".lc-shop-item-icon",
+    "iconKey": "data-item-art",
+    "text": {
+      "title": ".lc-shop-item-name",
+      "stats": ".lc-shop-item-stats",
+      "price": ".lc-shop-price",
+      "passive": ".lc-counter-detail"
+    }
+  },
+  "expected": [
+    {
+      "id": 0,
+      "text": {
+        "title": "Плазменная катана",
+        "stats": "Атака +15",
+        "price": "120 ◈"
+      },
+      "icon": {
+        "key": "katana",
+        "viewBox": "0 0 48 48",
+        "primitives": [
+          [
+            "rect",
+            {
+              "fill": "#172936",
+              "height": "46",
+              "rx": "9",
+              "stroke": "#b7a174",
+              "stroke-width": "1.5",
+              "width": "46",
+              "x": "1",
+              "y": "1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M5 15V6h9m20 0h9v9m0 18v9h-9m-20 0H5v-9",
+              "fill": "none",
+              "stroke": "#6b8c8b",
+              "stroke-width": "1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M10 38l9-10 12-15 8-6-4 10-14 15-10 7z",
+              "fill": "#b2f4ef",
+              "stroke": "#edfdf4",
+              "stroke-width": "1.1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M20 29L36 11",
+              "stroke": "#2caeac",
+              "stroke-width": "2.5"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M12 27l10 9-3 3-10-9z",
+              "fill": "#edbd66",
+              "stroke": "#6d432c"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M15 34l-7 8-3-3 7-8z",
+              "fill": "#454b61",
+              "stroke": "#c9ad79"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M8 38l4-1m0-4l4-1",
+              "stroke": "#cd8b5d",
+              "stroke-width": "1.5"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M28 10l3-4M39 23l4-2",
+              "stroke": "#78d8d3",
+              "stroke-linecap": "round",
+              "stroke-width": "1.4"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": 1,
+      "text": {
+        "title": "Броня Сёгуна",
+        "stats": "Здоровье +100",
+        "price": "150 ◈"
+      },
+      "icon": {
+        "key": "armor",
+        "viewBox": "0 0 48 48",
+        "primitives": [
+          [
+            "rect",
+            {
+              "fill": "#172936",
+              "height": "46",
+              "rx": "9",
+              "stroke": "#b7a174",
+              "stroke-width": "1.5",
+              "width": "46",
+              "x": "1",
+              "y": "1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M5 15V6h9m20 0h9v9m0 18v9h-9m-20 0H5v-9",
+              "fill": "none",
+              "stroke": "#6b8c8b",
+              "stroke-width": "1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M12 11l10-5 4 0 10 5 7 9-8 6-2-5v20H15V21l-2 5-8-6z",
+              "fill": "#744642",
+              "stroke": "#e6bc71",
+              "stroke-width": "1.7"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M17 12l7 5 7-5-2 9H19z",
+              "fill": "#bbc0bb",
+              "stroke": "#e0d0a7"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M16 24h16v5H16zm0 7h16v5H16z",
+              "fill": "#bd7458",
+              "stroke": "#edbe80",
+              "stroke-width": "1.1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M16 38h16M12 13l-5 7m29-7l5 7",
+              "stroke": "#d3b274",
+              "stroke-width": "1.7"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M21 22l3 2 3-2-3-3z",
+              "fill": "#b8e8d7"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "text": {
+        "title": "Реактор клана",
+        "stats": "Атака +22 · Здоровье +45",
+        "price": "200 ◈"
+      },
+      "icon": {
+        "key": "reactor",
+        "viewBox": "0 0 48 48",
+        "primitives": [
+          [
+            "rect",
+            {
+              "fill": "#172936",
+              "height": "46",
+              "rx": "9",
+              "stroke": "#b7a174",
+              "stroke-width": "1.5",
+              "width": "46",
+              "x": "1",
+              "y": "1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M5 15V6h9m20 0h9v9m0 18v9h-9m-20 0H5v-9",
+              "fill": "none",
+              "stroke": "#6b8c8b",
+              "stroke-width": "1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M24 5l16 9v20l-16 9-16-9V14z",
+              "fill": "#315659",
+              "stroke": "#dcc48b",
+              "stroke-width": "1.8"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M24 9l12 7v16l-12 7-12-7V16z",
+              "fill": "#173b43",
+              "stroke": "#58b7b8"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M24 13l10 11-10 11-10-11z",
+              "fill": "#43bcbc",
+              "stroke": "#94ede0",
+              "stroke-width": "1.3"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M24 17l6 7-6 7-6-7z",
+              "fill": "#d9ffee"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M24 5v7m16 2l-6 4m6 16l-6-4m-10 13v-7M8 34l6-4M8 14l6 4",
+              "stroke": "#e5b66c",
+              "stroke-width": "2"
+            }
+          ],
+          [
+            "circle",
+            {
+              "cx": "24",
+              "cy": "24",
+              "fill": "#fff9cb",
+              "r": "2.5"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "text": {
+        "title": "Оберег Кицунэ",
+        "stats": "Здоровье +60",
+        "price": "200 ◈",
+        "passive": "Ультимейты врагов: −20% урона. Уникальный."
+      },
+      "icon": {
+        "key": "ward",
+        "viewBox": "0 0 48 48",
+        "primitives": [
+          [
+            "rect",
+            {
+              "fill": "#172936",
+              "height": "46",
+              "rx": "9",
+              "stroke": "#b7a174",
+              "stroke-width": "1.5",
+              "width": "46",
+              "x": "1",
+              "y": "1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M5 15V6h9m20 0h9v9m0 18v9h-9m-20 0H5v-9",
+              "fill": "none",
+              "stroke": "#6b8c8b",
+              "stroke-width": "1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M24 4l6 7 10 3 2 10-7 13-11 7-11-7-7-13 2-10 10-3z",
+              "fill": "#37645f",
+              "stroke": "#e1bf7b",
+              "stroke-width": "1.6"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M12 13l10 7 2-6 2 6 10-7-2 16-10 10-10-10z",
+              "fill": "#ebd9a5",
+              "stroke": "#f4ebd1",
+              "stroke-width": "1.1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M15 18l5 6-5 2zm18 0l-5 6 5 2z",
+              "fill": "#d07b60"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M17 27l5 2m9-2l-5 2",
+              "stroke": "#28544c",
+              "stroke-linecap": "round",
+              "stroke-width": "2"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M22 32l2-2 2 2-2 3z",
+              "fill": "#3f5353"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M24 4v5m0 35v-5",
+              "stroke": "#f5d68c",
+              "stroke-width": "2"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "text": {
+        "title": "Клинок рассечения",
+        "stats": "Атака +18",
+        "price": "165 ◈",
+        "passive": "По активному щиту героя: 50% вместо 38% урона. Уникальный."
+      },
+      "icon": {
+        "key": "pierce",
+        "viewBox": "0 0 48 48",
+        "primitives": [
+          [
+            "rect",
+            {
+              "fill": "#172936",
+              "height": "46",
+              "rx": "9",
+              "stroke": "#b7a174",
+              "stroke-width": "1.5",
+              "width": "46",
+              "x": "1",
+              "y": "1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M5 15V6h9m20 0h9v9m0 18v9h-9m-20 0H5v-9",
+              "fill": "none",
+              "stroke": "#6b8c8b",
+              "stroke-width": "1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M11 39l5-8 16-22 8-4-2 10-17 20-8 6z",
+              "fill": "#9ca8d6",
+              "stroke": "#eadff8",
+              "stroke-width": "1.2"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M21 31L36 10",
+              "stroke": "#735bb1",
+              "stroke-width": "3"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M9 27l13 9-3 4-13-9z",
+              "fill": "#ddac69",
+              "stroke": "#805833"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M12 35l-6 8-3-3 6-8z",
+              "fill": "#475071",
+              "stroke": "#c4aacb"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M31 7l-4 8 5 6-7 7m15-12l-5 9 3 4-7 7",
+              "fill": "none",
+              "stroke": "#e6a0f2",
+              "stroke-linecap": "round",
+              "stroke-width": "1.7"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M11 17l4-3m21 23l-3 4",
+              "stroke": "#b9a4e7",
+              "stroke-linecap": "round",
+              "stroke-width": "1.5"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

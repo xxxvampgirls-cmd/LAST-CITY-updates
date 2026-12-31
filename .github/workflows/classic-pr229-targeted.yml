@@ -8,107 +8,43 @@ on:
 permissions:
   contents: read
 jobs:
-  targeted:
+  smart-shop-icons:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 25
-    outputs:
-      run_fixture: ${{ steps.fixture_scope.outputs.run }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - package: lair-measured
-            pass: A
-            base: 99845dc9666a31d954f2be2e3f982bb8c36d181b
-          - package: lair-measured
-            pass: B
-            base: 99845dc9666a31d954f2be2e3f982bb8c36d181b
-          - package: smart-ui
-            pass: A
-            base: a71a22d0096f517f996798521b1166415fde208f
     env:
-      FACTORY_PASS: ${{ matrix.pass }}
-      QA_MASS_OUT: qa-lair-measured-evidence
-      QA_SMART_UI_OUT: qa-smart-ui-shop
+      QA_ECONOMY_OUT: qa-smart-ui-icons-economy
       QA_REPO_ROOT: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Do not repeat unchanged native fixtures on preview-only publication
+      - name: Only new targeted fixture
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Preview-Only]'; then
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          fi
+          if git log -1 --format=%s | grep -Fq '[Smart-Shop-Icons]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
           node-version: '22'
       - if: steps.fixture_scope.outputs.run == 'true'
-        run: git fetch --no-tags --depth=1 origin ${{ matrix.base }}
+        run: git fetch --no-tags --depth=1 origin a71a22d0096f517f996798521b1166415fde208f
       - if: steps.fixture_scope.outputs.run == 'true'
-        run: git checkout ${{ matrix.base }} -- arena
+        run: git checkout a71a22d0096f517f996798521b1166415fde208f -- arena
       - name: Exact source preflight
         if: steps.fixture_scope.outputs.run == 'true'
-        run: |
-          if [ "${{ matrix.package }}" = smart-ui ]; then
-            node tests/smart-combat-ui/run.cjs --verify-routes
-          else
-            cd tests/factory-real-production-lair-measured
-            sha256sum -c source-sha256.txt
-            node --check run.cjs
-            for f in *.mjs; do node --check "$f"; done
-            node --test compare.test.mjs
-            node run.cjs --verify-routes
-          fi
+        run: node tests/smart-combat-ui/economy-icons-followup/run.cjs --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npx playwright-core install --with-deps chromium
-      - name: Actual native lair or trusted touch UI
+      - name: Real item icons and missing natural gold and level
         if: steps.fixture_scope.outputs.run == 'true'
-        run: |
-          if [ "${{ matrix.package }}" = smart-ui ]; then
-            node tests/smart-combat-ui/run.cjs
-          else
-            node tests/factory-real-production-lair-measured/run.cjs
-          fi
+        run: node tests/smart-combat-ui/economy-icons-followup/run.cjs
       - uses: actions/upload-artifact@v4
         if: always() && steps.fixture_scope.outputs.run == 'true'
         with:
-          name: qa-${{ matrix.package }}-${{ matrix.pass }}
-          path: |
-            qa-lair-measured-evidence/
-            qa-smart-ui-shop/
-          if-no-files-found: warn
-  compare-lair:
-    if: always() && needs.targeted.outputs.run_fixture == 'true'
-    needs: targeted
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          pattern: qa-lair-measured-*
-          path: comparison-input
-      - run: |
-          mkdir -p qa-lair-measured-comparison
-          node tests/factory-real-production-lair-measured/compare-combined.mjs comparison-input/qa-lair-measured-A/receipt.json comparison-input/qa-lair-measured-B/receipt.json qa-lair-measured-comparison/receipt.json
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: qa-lair-measured-comparison
-          path: qa-lair-measured-comparison/receipt.json
+          name: qa-smart-shop-icons-economy
+          path: qa-smart-ui-icons-economy/
           if-no-files-found: warn
