@@ -1,8 +1,8 @@
-name: Classic Owner Cover Material Contrast (CI only)
+name: Classic Authentic Recall Arrival FX (CI only)
 on:
   pull_request:
     paths:
-      - 'tests/owner-cover-contrast/**'
+      - 'tests/recall-arrival/**'
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
@@ -20,19 +20,22 @@ jobs:
         with:
           node-version: '22'
       - run: git fetch --no-tags --depth=1 origin 7e32c9ba1884bdda8642a89d4f2717acda7b449b
-      - name: Exact source and original behavior checks
+      - name: Verify exact already-tested candidate files and syntax
         run: |
-          node --check tests/owner-cover-contrast/run.cjs
-          node -e "const fs=require('fs');fs.writeFileSync('/tmp/owner-cover-engine.mjs',require('./tests/owner-cover-contrast/transform-engine.cjs')(fs.readFileSync('arena/babylon-engine.mjs')))"
-          node --check /tmp/owner-cover-engine.mjs
-          node --test tests/owner-cover-contrast/contrast.test.mjs
+          node --check tests/recall-arrival/run.cjs
+          cd tests/recall-arrival
+          echo '60f0da3faeb7061d21c150dfc9cb7ffad2dea520622d75f2940f7ec145e17078  premium-effect-factory.mjs' | sha256sum -c -
+          echo '6915b137c980510388d343f5e1d351cec0f13353453d5422a0270284c242d1a8  effect-visuals-catalog.mjs' | sha256sum -c -
+          echo 'bbd9fe77f01e75941334c75472619ae052be8beb42f9d22d9d5cbabfdbca38ce  atmosphere.candidate.mjs' | sha256sum -c -
+          echo 'f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b  projectile-adapter.mjs' | sha256sum -c -
+          echo '4845cec14a4892225a18560f302efd4e93e97bbbfe150a7ad9a627318381dd48  classic-weapon-kit-premium-factory.candidate.mjs' | sha256sum -c -
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: One browser, two real cover sites, fixed day/night overhead/third and legal entry/exit
-        run: node tests/owner-cover-contrast/run.cjs
+      - name: Actual existing home-button recall, one native renderer, matched visual evidence
+        run: node tests/recall-arrival/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-owner-cover-contrast-evidence
-          path: qa-owner-cover-contrast-evidence/
+          name: qa-recall-arrival-evidence
+          path: qa-recall-arrival-evidence/
           if-no-files-found: warn
