@@ -30,7 +30,8 @@ export async function captureClassic(page,dir,label,checkpoint,commit){
           const lights=scene.lights.map(l=>[l.name,l.isEnabled(),l.intensity,l.diffuse?.asArray(),
             l.specular?.asArray(),l.direction?.asArray(),l.position?.asArray(),l.range,l.radius]);
           if(!lights.length||!canvas.width||!canvas.height)throw Error('missing lighting or canvas');
-          resolve({image:canvas.toDataURL('image/png').split(',')[1],native:true,
+          const shaderRows=[];const active=scene.getActiveMeshes();for(let i=0;i<active.length;i++){const m=active.data[i];for(const sub of m.subMeshes||[]){const e=sub.effect||sub._drawWrapper?.effect;if(!e||typeof e.defines!=='string')continue;const d=e.defines;shaderRows.push([m.material?.getClassName()||null,e.name||null,d]);}}const shaderSet=[...new Set(shaderRows.map(r=>JSON.stringify(r)))].sort();
+          resolve({image:canvas.toDataURL('image/png').split(',')[1],native:true,shaderCount:shaderRows.length,shaderSet,
             phase:actual.dayNight.phase,dayNight:actual.dayNight,dpr:devicePixelRatio,quality:actual.quality,
             time:window.LAST_CITY_TEST.state().time,
             actor:typeof player==='undefined'?null:{x:player.x,y:player.y,team:player.team},
@@ -45,7 +46,7 @@ export async function captureClassic(page,dir,label,checkpoint,commit){
     });
   });
   const raw=Buffer.from(image,'base64'),name=label+'.png';
-  const {poseRows,...witness}=meta;const entry={...witness,poseMeshCount:poseRows.length,poseSha256:createHash('sha256').update(JSON.stringify(poseRows)).digest('hex'),name,checkpoint,commit,sha256:createHash('sha256').update(raw).digest('hex')};
+  const {poseRows,shaderSet,...witness}=meta;const entry={...witness,shaderVariants:shaderSet.length,shaderKeysSha256:createHash('sha256').update(JSON.stringify(shaderSet)).digest('hex'),poseMeshCount:poseRows.length,poseSha256:createHash('sha256').update(JSON.stringify(poseRows)).digest('hex'),poseSemanticSha256:createHash('sha256').update(JSON.stringify(poseRows.map(r=>r.slice(1)).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))))).digest('hex'),name,checkpoint,commit,sha256:createHash('sha256').update(raw).digest('hex')};
   writeFileSync(join(dir,name),raw,{flag:'wx'});
   writeFileSync(join(dir,label+'.json'),JSON.stringify(entry,null,2),{flag:'wx'});
   return entry;

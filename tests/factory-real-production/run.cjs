@@ -4,36 +4,17 @@
 // No game source edits, no media requests, no physical FPS claim.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
 const cfg=require('./pins.json');const pass=process.env.FACTORY_PASS||'A';assert.ok(['A','B'].includes(pass));
-const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||('qa-house3-ore-'+pass));
+const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||('qa-tower-terraces-'+pass));
 const git=(...a)=>execFileSync('git',a,{cwd:repo,maxBuffer:32*1024*1024}).toString();
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),blob=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const media=/\.(?:mp3|ogg|wav|m4a|aac|flac|opus|mp4|webm)(?:\?|$)/i;
 const mime={html:'text/html;charset=utf-8',js:'text/javascript',mjs:'text/javascript',css:'text/css',json:'application/json',glb:'model/gltf-binary',gltf:'model/gltf+json',png:'image/png',webp:'image/webp',svg:'image/svg+xml',jpg:'image/jpeg',jpeg:'image/jpeg',wasm:'application/wasm',woff2:'font/woff2',ktx2:'image/ktx2'};
-// PUBLIC repository: only original transformation source is checked in. Generate
-// candidate from already-in-game exact source; keep binary in private temp.
-const sourcePath=process.argv.includes('--verify-routes')&&process.env.HOUSE3_SOURCE?path.resolve(process.env.HOUSE3_SOURCE):path.join(root,'assets/world/Buildings/House3.glb');
-assert.equal(sha(fs.readFileSync(sourcePath)),'ae749bac760953716964a91dbf358ac40938801b527d4287c9424e7ddf97d376','exact original in-game source');
-const tmp=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'last-city-house3-'));
-process.on('exit',()=>{try{fs.rmSync(tmp,{recursive:true,force:true})}catch{}});
-const candidatePath=path.join(tmp,'candidate.glb'),expectedCandidate='54e379ecfaefa012e64a52c4a46188b2453445f283000ddadd4bb637f5a97703';
-const generation=JSON.parse(execFileSync(process.execPath,[path.join(__dirname,'generate-house3.mjs'),sourcePath,candidatePath],{encoding:'utf8'}));
-assert.equal(generation.candidateSHA,expectedCandidate);assert.equal(sha(fs.readFileSync(candidatePath)),expectedCandidate);
-const orePins=require('./ore-native-pins.json');
-assert.equal(cfg.base.slice(0,7),orePins.base,'both source packages same exact base');
-const oreFiles=['classic-living-camps.qa.candidate.mjs','classic-world.ore-apron.qa.candidate.mjs','ore-camp-apron.mjs','capture-ore-classic.mjs','capture-ore-camp.mjs','ore-native-compare.test.mjs'];
-for(const file of oreFiles){const pinned=orePins.files[file],raw=fs.readFileSync(path.join(__dirname,file));assert.equal(raw.length,pinned.bytes,file);assert.equal(sha(raw),pinned.sha256,file);}
-const routeCandidate=[candidatePath,expectedCandidate],routes={
- 'classic-living-camps.mjs':['classic-living-camps.qa.candidate.mjs',orePins.files['classic-living-camps.qa.candidate.mjs'].sha256],
- 'classic-world.mjs':['classic-world.ore-apron.qa.candidate.mjs',orePins.files['classic-world.ore-apron.qa.candidate.mjs'].sha256],
- 'ore-camp-apron.mjs':['ore-camp-apron.mjs',orePins.files['ore-camp-apron.mjs'].sha256],
- ...(pass==='B'?{'assets/world/Buildings/House3.glb':routeCandidate}:{})
-};
-for(const [route,[file,digest]] of Object.entries(routes)){assert.equal(sha(fs.readFileSync(path.resolve(__dirname,file))),digest,'exact route '+route);}
-const query=cfg.query+'&'+orePins[pass].join('&');
-if(process.argv.includes('--verify-routes')){console.log(JSON.stringify({pass,sourceSHA:sha(fs.readFileSync(sourcePath)),generatedSHA:expectedCandidate,bytes:fs.statSync(candidatePath).size,routeOverrides:Object.keys(routes),flags:orePins[pass],generation}));process.exit(0);}
+const routes=cfg.routes, query=cfg.query+'&towerStonePlinth='+(pass==='B'?1:0);
+for(const [route,[file,digest]] of Object.entries(routes))assert.equal(sha(fs.readFileSync(path.resolve(__dirname,file))),digest,'exact route '+route);
+if(process.argv.includes('--verify-routes')){console.log(JSON.stringify({pass,routes,query}));process.exit(0);}
 const {chromium}=require('playwright-core');
 fs.mkdirSync(output,{recursive:true});
-const report={scope:'existing .11.5 combined House3 and WORLD ore two-boot comparison; no deployment or physical FPS claim',status:'HOLD',pass,generation,base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
+const report={scope:'existing .11.5 tower + WORLD east terrace native proof; no deployment or physical FPS claim',status:'HOLD',pass,base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
 const save=()=>{fs.writeFileSync(path.join(output,'receipt.json.tmp'),JSON.stringify(report,null,2));fs.renameSync(path.join(output,'receipt.json.tmp'),path.join(output,'receipt.json'))};
 let browser,server,p;
 (async()=>{try{
@@ -41,7 +22,7 @@ let browser,server,p;
  assert.equal(git('diff','--name-only',cfg.base,'--','arena').trim(),'','arena must match exact base');
  assert.equal(git('ls-files','--others','--exclude-standard','--','arena').trim(),'','untracked arena files');
  assert.equal(sha(fs.readFileSync(path.join(root,'index.html'))),cfg.indexSha256);
- for(const [name,expected] of Object.entries(orePins.sourceBlobs)){const b=fs.readFileSync(path.join(repo,name));assert.equal(blob(b),expected,'ore exact base source '+name);}
+ for(const [name,expected] of Object.entries(cfg.sources))assert.equal(sha(fs.readFileSync(path.join(root,name))),expected,'exact base source '+name);
  const tree=new Map(git('ls-tree','-r','-z',cfg.base,'arena').split('\0').filter(Boolean).map(x=>{const [meta,name]=x.split('\t');return [name,meta.split(' ')[2]]}));
  server=http.createServer((req,res)=>{const started=performance.now();res.once('finish',()=>{if(report.routeTiming.length<2048)report.routeTiming.push({path:req.url,status:res.statusCode,start:started,end:performance.now(),duration:performance.now()-started,bytes:Number(res.getHeader('Content-Length'))||null})});try{
   const u=new URL(req.url,'http://localhost'),name=decodeURIComponent(u.pathname).replace(/^\/$/,'/index.html');
@@ -73,21 +54,12 @@ let browser,server,p;
  await p.goto(url,{waitUntil:'domcontentloaded',timeout:90000});await p.waitForFunction(()=>window.BABYLON&&window.LAST_CITY_TEST&&document.querySelector('#lobby [data-action=play]'),null,{timeout:90000});if(await p.locator('#skipIntro').isVisible())await p.locator('#skipIntro').click();
  const start=Date.now();await play().click({timeout:45000});await p.waitForFunction(()=>inMatch&&active3D&&!assetLoading&&time>.25&&modernRenderer?.info().riggedHeroes===10&&!$('artScene').hidden,null,{timeout:300000});
  report.readyMs=Date.now()-start;report.ready=await p.evaluate(()=>({valid,lab:CLASSIC_LAB_BUILD,hero:player.i,side,rigs:modernRenderer.info().riggedHeroes,factory:window.premiumEffectFactoryInspect?.()}));assert.ok(report.ready.valid&&report.ready.lab==='046.11.5'&&report.ready.hero===0&&report.ready.side===0&&report.ready.rigs===10);save();
- const {captureHouse3Pass}=await import('./capture-house3.mjs'),{captureClassic}=await import('./capture-classic.mjs'),{captureWestCheckpoints}=await import('./capture-west-checkpoints.mjs');
- const {captureOrePass}=await import('./capture-ore-camp.mjs'),{captureClassic:captureOreClassic}=await import('./capture-ore-classic.mjs');
- // Freeze simulation across both independent captures; each source fixture
- // separately restores the actual animation clock and records its own gate.
+ const {capturePackages}=await import('./capture-packages.mjs'),{captureClassic}=await import('./capture-classic.mjs'),{captureWestCheckpoints}=await import('./capture-west-checkpoints.mjs');
  const prior=await p.evaluate(()=>{const s={paused,freezeUntil,accumulator};paused=true;freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;return s;});
- report.captureErrors={};save();
- try{
-  try{report.house3=await captureHouse3Pass(p,output,cfg.base,captureClassic,captureWestCheckpoints,{pass});}catch(e){report.captureErrors.house3=String(e.stack||e);}finally{save();}
-  try{report.ore=await captureOrePass(p,output,cfg.base,captureOreClassic,captureWestCheckpoints,{pass,readyMs:report.readyMs});}catch(e){report.captureErrors.ore=String(e.stack||e);}finally{save();}
- }finally{await p.evaluate(s=>{paused=s.paused;freezeUntil=s.freezeUntil;accumulator=s.accumulator},prior);}
- const sourceRows=Object.entries(report.sourceRows).filter(([k,v])=>k.startsWith('/assets/world/Buildings/House3.glb'));
- const exactHouseRoute=sourceRows.length>0&&sourceRows.every(([k,v])=>pass==='A'?!v.override&&v.blob==='239454eeee70ed38be17ba461865b8048238aa92'&&v.sha256==='ae749bac760953716964a91dbf358ac40938801b527d4287c9424e7ddf97d376':v.override&&v.sha256===routeCandidate[1]);
- const exactOreRoutes=['classic-living-camps.mjs','classic-world.mjs','ore-camp-apron.mjs'].every(n=>Object.entries(report.sourceRows).some(([k,v])=>k.split('?')[0]==='/'+n&&v.override&&v.sha256===routes[n][1]&&v.served>0));
- report.gates={actualGame:report.ready?.valid===true&&report.ready?.rigs===10,exactHouseRoute,exactOreRoutes,strictReady:report.readyMs<=90000,noErrors:!report.errors.length,house3Captured:report.house3?.frames?.length===4&&report.house3?.source?.ok===true&&report.house3?.restored===true&&report.house3?.noop===true,oreCaptured:report.ore?.groups?.length===4&&report.ore.groups.every(q=>q.frames.length===2)&&report.ore?.restored===true};
- report.status=Object.values(report.gates).every(Boolean)?'NATIVE_BOTH_PACKAGES_PENDING_MATCHED_AB':'HOLD';save();console.log(JSON.stringify(report.gates));if(report.status==='HOLD')process.exitCode=1;
+ try{await capturePackages(p,output,cfg.base,captureClassic,captureWestCheckpoints,pass,report,save);}finally{await p.evaluate(s=>{paused=s.paused;freezeUntil=s.freezeUntil;accumulator=s.accumulator},prior);}
+ const exactRoutes=Object.entries(routes).every(([n,[file,digest]])=>Object.entries(report.sourceRows).some(([k,v])=>k.split('?')[0]==='/'+n&&v.override&&v.sha256===digest&&v.served>0));
+ report.gates={actualGame:report.ready?.valid===true&&report.ready?.rigs===10,exactRoutes,strictReady:report.readyMs<=90000,noErrors:!report.errors.length,towerCaptured:report.tower?.groups?.length===4&&report.tower.restored,worldCaptured:pass==='B'||report.world?.groups?.length===4&&report.world.restored};
+ report.status=Object.values(report.gates).every(Boolean)?'NATIVE_PACKAGES_PENDING_COMPARE':'HOLD';save();console.log(JSON.stringify(report.gates));if(report.status==='HOLD')process.exitCode=1;
  }catch(e){report.status='HOLD';report.error=e.stack;save();console.error(e.stack);process.exitCode=1}
  finally{await browser?.close();if(server)await new Promise(r=>server.close(r))}
 })()
