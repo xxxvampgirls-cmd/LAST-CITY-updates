@@ -4,22 +4,26 @@
 // No game source edits, no media requests, no physical FPS claim.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
 const cfg=require('./pins.json');
-const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||'qa-west-drift-evidence');
+const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||'qa-grass-cull-evidence');
 const git=(...a)=>execFileSync('git',a,{cwd:repo,maxBuffer:32*1024*1024}).toString();
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),blob=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const media=/\.(?:mp3|ogg|wav|m4a|aac|flac|opus|mp4|webm)(?:\?|$)/i;
 const mime={html:'text/html;charset=utf-8',js:'text/javascript',mjs:'text/javascript',css:'text/css',json:'application/json',glb:'model/gltf-binary',gltf:'model/gltf+json',png:'image/png',webp:'image/webp',svg:'image/svg+xml',jpg:'image/jpeg',jpeg:'image/jpeg',wasm:'application/wasm',woff2:'font/woff2',ktx2:'image/ktx2'};
 const routes={
-  "atmosphere.mjs": [
-    "atmosphere.west-drift.candidate.mjs",
-    "a1aba3a655ceb7dfabaa9fe15ac346d3c66b7baa007547d438736180e27c2da7"
+  "classic-world.mjs": [
+    "classic-world.culling.audit.candidate.mjs",
+    "9fdb1306e1fd70e1ea40b26d64b8ae19f9c34daf6d3e7d51f2ae3e0affeddd98"
+  ],
+  "visibility-cells.mjs": [
+    "visibility-cells.mjs",
+    "9a929159fcddedb5742202d10cf38970cb893113ccd22fe3a69eb2e951176e3d"
   ]
 };
 for(const [route,[file,digest]] of Object.entries(routes)){assert.equal(sha(fs.readFileSync(path.join(__dirname,file))),digest,'exact local override pin '+route);}
 if(process.argv.includes('--verify-routes')){console.log('All exact override route hashes verified: '+Object.keys(routes).length);process.exit(0);}
 const {chromium}=require('playwright-core');
 fs.mkdirSync(output,{recursive:true});
-const report={scope:'existing .11.5 original published base plus only WEST existing particle drift; no deployment or physical FPS claim',status:'HOLD',base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
+const report={scope:'existing .11.5 exact grass culling same-boot native parity; no deployment or physical FPS claim',status:'HOLD',base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
 const save=()=>{fs.writeFileSync(path.join(output,'receipt.json.tmp'),JSON.stringify(report,null,2));fs.renameSync(path.join(output,'receipt.json.tmp'),path.join(output,'receipt.json'))};
 let browser,server,p;
 (async()=>{try{
@@ -58,13 +62,12 @@ let browser,server,p;
  await p.goto(url,{waitUntil:'domcontentloaded',timeout:90000});await p.waitForFunction(()=>window.BABYLON&&window.LAST_CITY_TEST&&document.querySelector('#lobby [data-action=play]'),null,{timeout:90000});if(await p.locator('#skipIntro').isVisible())await p.locator('#skipIntro').click();
  const start=Date.now();await play().click({timeout:45000});await p.waitForFunction(()=>inMatch&&active3D&&!assetLoading&&time>.25&&modernRenderer?.info().riggedHeroes===10&&!$('artScene').hidden,null,{timeout:300000});
  report.readyMs=Date.now()-start;report.ready=await p.evaluate(()=>({valid,lab:CLASSIC_LAB_BUILD,hero:player.i,side,rigs:modernRenderer.info().riggedHeroes,factory:window.premiumEffectFactoryInspect?.()}));assert.ok(report.ready.valid&&report.ready.lab==='046.11.5'&&report.ready.hero===0&&report.ready.side===0&&report.ready.rigs===10);save();
- const {captureWestDrift}=await import('./capture-west-drift.mjs'),{captureClassic}=await import('./capture-classic.mjs'),{captureWestCheckpoints}=await import('./capture-west-checkpoints.mjs');
- // One frozen actual match across every case. Inner camera helper restores to frozen state.
+ const {captureGrassNative}=await import('./capture-grass-native.mjs'),{captureClassic}=await import('./capture-classic.mjs'),{captureWestCheckpoints}=await import('./capture-west-checkpoints.mjs');
  const prior=await p.evaluate(()=>{const s={paused,freezeUntil,accumulator};paused=true;freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;return s;});
- try { report.west=await captureWestDrift(p,output,cfg.base,captureClassic,captureWestCheckpoints,{onGroup:groups=>{report.west=groups;save();}}); }
- finally {await p.evaluate(s=>{paused=s.paused;freezeUntil=s.freezeUntil;accumulator=s.accumulator},prior);}
+ try{report.grass=await captureGrassNative(p,output,cfg.base,captureClassic,captureWestCheckpoints,groups=>{report.grassGroups=groups;save()});}
+ finally{await p.evaluate(s=>{paused=s.paused;freezeUntil=s.freezeUntil;accumulator=s.accumulator},prior);}
  save();
- report.gates={actualGame:report.ready?.valid===true&&report.ready?.rigs===10,actualFrames:report.west?.length===4&&report.west.every(g=>g.rows.length===8&&g.verdict.status==='TECHNICAL_PASS_ART_PENDING'),exactRoutes:Object.keys(routes).every(n=>Object.entries(report.sourceRows).some(([k,v])=>k.startsWith('/'+n)&&v.override&&v.served>0)),strictReady:report.readyMs<=90000,noErrors:!report.errors.length};
+ report.gates={actualGame:report.ready?.valid===true&&report.ready?.rigs===10,actualFrames:report.grass?.groups?.length===6&&report.grass.groups.every(g=>g.frames.length===3),exactVisibility:report.grass?.allParity===true&&report.grass?.inputUnchanged===true,exactRoutes:Object.keys(routes).every(n=>Object.entries(report.sourceRows).some(([k,v])=>k.startsWith('/'+n)&&v.override&&v.served>0)),strictReady:report.readyMs<=90000,noErrors:!report.errors.length};
  report.status=Object.values(report.gates).every(Boolean)?'NATIVE_PASS_PENDING_ART':'HOLD';save();console.log(JSON.stringify(report.gates));if(report.status==='HOLD')process.exitCode=1;
  }catch(e){report.status='HOLD';report.error=e.stack;save();console.error(e.stack);process.exitCode=1}
  finally{await browser?.close();if(server)await new Promise(r=>server.close(r))}
