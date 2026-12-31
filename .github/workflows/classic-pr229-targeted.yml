@@ -16,9 +16,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: quick-affordable
+          - package: duel-arrival
             pass: A
-            path: tests/smart-combat-ui/quick-purchase-event
+            path: tests/factory-real-production-duel-arrival
     outputs:
       run_fixture: ${{ steps.fixture_scope.outputs.run }}
     env:
@@ -35,7 +35,7 @@ jobs:
       - name: Only new coordinated fixtures
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Quick-Affordable-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Duel-Arrival-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:

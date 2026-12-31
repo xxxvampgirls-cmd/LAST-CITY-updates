@@ -1,0 +1,184 @@
+import {treasury,combat} from './classic-combat.mjs?v=1810';
+// Original reusable GPU batches for combat and atmosphere. No mesh creation during combat.
+export function createAtmosphere(B,scene,mobile,fast){
+ const livingNight=new URLSearchParams(globalThis.location?.search).get('livingNightWest')==='1';
+ const westThirdEnabled=livingNight&&new URLSearchParams(globalThis.location?.search).get('livingNightWestThird')==='1';
+ let westBridge=null,westCover=null,westWorld=null,westCount=0;
+ const premiumRequested=new URLSearchParams(globalThis.location?.search).get('premiumEffectFactory')==='1';
+ let premiumFactory=null,premiumFrameStats=null;const emptyPremium={projectiles:new Set(),respawns:new Set(),impacts:new Set(),dashes:new Set(),recalls:new Set(),guards:new Set(),heavies:new Set(),blooms:new Set(),duelArrivals:new Set()};
+ async function preparePremiumFactory(){if(!premiumRequested||premiumFactory)return;let f=null;try{const m=await import('./premium-effect-factory.mjs');f=m.createPremiumEffectFactory(B,scene);if(!await f.prepare()){f.dispose();return;}premiumFactory=f;
+  if(typeof window!=='undefined'){window.setPremiumEffectFactory=on=>premiumFactory?.setEnabled(on)??false;window.premiumEffectFactoryInspect=()=>({...premiumFactory?.info(),legacy:premiumFrameStats});}
+ }catch{f?.dispose();premiumFactory=null;}}
+ function releasePremiumFactory(){premiumFactory?.dispose();premiumFactory=null;premiumFrameStats=null;if(premiumRequested&&typeof window!=='undefined'){delete window.setPremiumEffectFactory;delete window.premiumEffectFactoryInspect;}}
+ const limit=mobile?120:240,groups=[],matrix=B.Matrix.Identity(),sc=new B.Vector3(),pos=new B.Vector3(),rot=new B.Quaternion();
+ function batch(name,geometry,hex,count,alpha=1){const mat=new B.StandardMaterial(name,scene);mat.disableLighting=true;mat.emissiveColor=B.Color3.FromHexString(hex);mat.diffuseColor=B.Color3.Black();mat.alpha=alpha;mat.backFaceCulling=false;mat.disableDepthWrite=alpha<1;geometry.material=mat;geometry.isPickable=false;geometry.alwaysSelectAsActiveMesh=true;const data=new Float32Array(count*16);geometry.thinInstanceSetBuffer('matrix',data,16,false);geometry.thinInstanceCount=0;geometry.setEnabled(false);let b={mesh:geometry,mat,data,n:0,max:count};groups.push(b);return b}
+ const sparks=batch('impact-sparks',B.MeshBuilder.CreatePolyhedron('sparks',{type:1,size:1},scene),'#ffcb7d',160,.88);
+ const blue=batch('blue-bolts',B.MeshBuilder.CreateSphere('bolt',{diameter:2,segments:5},scene),'#8fe6ff',64,.9);
+ const red=batch('red-bolts',B.MeshBuilder.CreateSphere('red-bolt',{diameter:2,segments:5},scene),'#ff8676',64,.9);
+ const debris=batch('destruction-fragments',B.MeshBuilder.CreateBox('fragments',{size:1},scene),'#a79b86',96,1);
+ const petals=batch('sakura drift',B.MeshBuilder.CreatePlane('sakura flakes',{size:1},scene),'#ffc0d9',mobile?18:42,.83);
+ // One shared soft smoke texture and one bounded, depth-tested billboard batch.
+ // Texture creation is deterministic, once per renderer; all motion follows actual simulation life.
+ let dust=null,dustTexture=null,dustColors=null,mist=null,mistTexture=null,snow=null,wind=null,windMist=null,windTexture=null,towerDustCount=0,mistCount=0;
+ function makeDust(){if(dust)return dust;dust=batch('tower stone dust',B.MeshBuilder.CreatePlane('tower dust sprites',{size:1},scene),'#b59d80',mobile?32:64,.86);
+ dustTexture=new B.DynamicTexture('tower-dust-alpha',128,scene,false);
+ const dc=dustTexture.getContext();dc.clearRect(0,0,128,128);
+ for(let i=0;i<9;i++){const a=i*2.39996,r=i===0?0:12+(i%3)*7,x=64+r*Math.cos(a),y=64+r*Math.sin(a),size=25+(i%4)*5;
+  const cloud=dc.createRadialGradient(x,y,2,x,y,size);cloud.addColorStop(0,'rgba(210,192,164,.6)');cloud.addColorStop(.48,'rgba(183,165,142,.26)');cloud.addColorStop(1,'rgba(150,134,119,0)');dc.fillStyle=cloud;dc.fillRect(x-size,y-size,size*2,size*2);
+ }
+ dustTexture.hasAlpha=true;dustTexture.update(false);
+ dust.mat.diffuseTexture=dustTexture;dust.mat.useAlphaFromDiffuseTexture=true;dust.mat.emissiveTexture=dustTexture;dust.mat.emissiveColor=B.Color3.White();
+ dust.mesh.hasVertexAlpha=true;dustColors=new Float32Array(dust.max*4);dust.mesh.thinInstanceSetBuffer('color',dustColors,4,false);return dust}
+ function releaseDust(){if(!dust)return;const i=groups.indexOf(dust);if(i>=0)groups.splice(i,1);dust.mesh.dispose();dust.mat.dispose();dustTexture.dispose();dust=dustTexture=dustColors=null}
+
+ // River mist is cool, transparent and independent of warm destruction dust.
+ // Depth-test above the water, never use the submerged bed height for billboards.
+ function makeMist(){if(mist)return mist;
+  mist=batch('river dawn haze',B.MeshBuilder.CreatePlane('river dawn haze sprites',{size:1},scene),'#d8eef4',mobile?4:8,.12);
+  mistTexture=new B.DynamicTexture('river-haze-alpha',{width:128,height:64},scene,false);
+  const c=mistTexture.getContext();c.clearRect(0,0,128,64);
+  for(let i=0;i<5;i++){const x=24+i*20,y=32+Math.sin(i*2.4)*5,r=21+(i%2)*5;
+   c.save();c.translate(x,y);c.scale(1,.49);const g=c.createRadialGradient(0,0,0,0,0,r);
+   g.addColorStop(0,'rgba(217,240,245,.44)');g.addColorStop(.35,'rgba(217,240,245,.27)');g.addColorStop(1,'rgba(217,240,245,0)');
+   c.fillStyle=g;c.fillRect(-r,-r,r*2,r*2);c.restore();
+  }
+  mistTexture.hasAlpha=true;mistTexture.update(false);
+  mist.mat.diffuseTexture=mistTexture;mist.mat.useAlphaFromDiffuseTexture=true;mist.mat.emissiveTexture=mistTexture;mist.mat.emissiveColor=B.Color3.White();
+  return mist;
+ }
+ function releaseMist(){if(!mist)return;const i=groups.indexOf(mist);if(i>=0)groups.splice(i,1);mist.mesh.dispose();mist.mat.dispose();mistTexture.dispose();mist=mistTexture=null}
+
+ function put(b,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0){if(b.n>=b.max)return;sc.set(sx,sy,sz);pos.set(x,y,z);B.Quaternion.RotationYawPitchRollToRef(ry,rx,rz,rot);B.Matrix.ComposeToRef(sc,rot,pos,matrix);matrix.copyToArray(b.data,b.n++*16)}
+ const battle=combat(B,scene,batch,put,sparks,debris,mobile);
+ const money=treasury(B,scene,batch,put,mobile);
+ function makeWindMist(){if(windMist)return windMist;windMist=batch('night blizzard ribbons',B.MeshBuilder.CreatePlane('wind ribbons',{size:1},scene),'#dceef6',mobile?28:44,.75);windTexture=new B.DynamicTexture('wind-ribbon-alpha',{width:128,height:48},scene,false);const c=windTexture.getContext();c.clearRect(0,0,128,48);for(let i=0;i<5;i++){const x=20+i*22,y=24+Math.sin(i*1.8)*6;c.save();c.translate(x,y);c.scale(1,.37);const g=c.createRadialGradient(0,0,0,0,0,27);g.addColorStop(0,'rgba(230,247,255,.55)');g.addColorStop(.45,'rgba(212,237,248,.26)');g.addColorStop(1,'rgba(212,237,248,0)');c.fillStyle=g;c.fillRect(-27,-27,54,54);c.restore()}windTexture.hasAlpha=true;windTexture.update(false);windMist.mat.diffuseTexture=windTexture;windMist.mat.emissiveTexture=windTexture;windMist.mat.emissiveColor=B.Color3.White();windMist.mat.useAlphaFromDiffuseTexture=true;return windMist;}
+ function update(v,w,height,sky=null){towerDustCount=0;mistCount=0;if(w.index!==0){releaseDust();releaseMist()}else {if(v.towerDust?.length&&!dust)makeDust();if((sky?.mist>.05||v.nightLairs?.length&&v.time%480>=330&&v.time%480<466)&&!mist&&!fast)makeMist()}for(let b of groups)b.n=0;let t=v.time||0,cam=v.cam;
+ const premiumFrame=premiumFactory?.frame(v,w,height)??emptyPremium;
+ money(v,height);battle(premiumFrame.respawns.size||premiumFrame.impacts.size||premiumFrame.dashes.size||premiumFrame.recalls.size||premiumFrame.guards.size||premiumFrame.heavies.size||premiumFrame.blooms.size||premiumFrame.duelArrivals.size?{...v,premiumRecallAccents:premiumFrame.recalls,premiumGuardAccents:premiumFrame.guards,premiumHeavyAccents:premiumFrame.heavies,premiumSakuraBlooms:premiumFrame.blooms,premiumDuelArrivals:premiumFrame.duelArrivals,combatFx:v.combatFx.filter(f=>!premiumFrame.respawns.has(f)&&!premiumFrame.impacts.has(f)&&!premiumFrame.dashes.has(f))}:v,height);
+ westCount=0;
+ if(livingNight&&westWorld!==w){
+   westBridge=w.index===0&&w.size===3000&&w.river?.bridges?.find(b=>
+     Math.hypot(b.x-525.83496,b.y-455.33203)<.02);
+   westWorld=w;
+   // Static cover only. Never sample visibility, occupants or stealth state.
+   westCover=westBridge&&(w.bush||[]).filter(p=>p.zone==='cover'&&p.r>0&&Math.hypot(p.x-westBridge.x,p.y-westBridge.y)<425)
+     .map(({x,y,r})=>({x,y,r,h:height(x,y),seed:x*.17+y*.37}));
+ }
+ const west=westBridge;
+ const westFade=west?Math.max(0,Math.min(1,(650-Math.hypot(cam.x-west.x,cam.y-west.y))/200)):0;
+ const glow=westFade*(sky?.firefly||0);
+ // Perspective projection uses a pseudo-scale; never compare it against ortho width.
+ const normalRange=v.cw/v.scale<1550,forward=v.thirdPerson?.forward;
+ const validForward=forward&&[forward.x,forward.y,forward.z].every(Number.isFinite)&&Math.hypot(forward.x,forward.y)>.001;
+ const westThird=!!(westThirdEnabled&&validForward&&west&&glow>0&&v.zoom>=.04&&!v.cameraFree);
+ const coverPitch=westThird?-Math.atan2(forward.z,Math.hypot(forward.x,forward.y)): -Math.atan2(v.sin||.65,v.cos||.76);
+ const coverYaw=westThird?Math.atan2(forward.x,forward.y):Math.atan2(-(v.sa||0),v.ca??1);
+ if(dust&&w.index===0&&(normalRange||westThird)){
+  const pitch=-Math.atan2(v.sin||.65,v.cos||.76),yaw=Math.atan2(-(v.sa||0),v.ca??1);
+  if(normalRange){
+  for(const f of v.towerDust||[]){
+   const elapsed=1-f.life/f.max,number=fast?6:mobile?10:16,scale=f.large?1.55:1;
+   for(let j=0;j<number&&dust.n<dust.max;j++){
+    const q=elapsed*1.25-(j%4)*.075;if(q<=0||q>=1)continue;
+    const a=j*2.39996+f.a.x*.013,d=(6+q*(14+j%5*4))*scale;
+    const x=f.a.x+Math.cos(a)*d+q*q*5,z=f.a.y+Math.sin(a)*d;
+    const y=height(x,z)+scale*(8+q*(j%2?42:20)),size=scale*(16+q*38+(j%3)*4);
+    const alpha=Math.min(1,q*9)*Math.pow(1-q,1.65)*.81,k=dust.n*4;
+    dustColors[k]=dustColors[k+1]=dustColors[k+2]=1;dustColors[k+3]=alpha;
+    put(dust,x,y,z,size,size,1,pitch,yaw,(j%3-1)*.24+q*.2);
+   }
+  }
+  towerDustCount=dust.n;
+  if(sky?.lamp>.05&&w.nightLamps){
+   const radius=Math.min(540,v.cw/v.scale*.62);let halos=0;
+   for(const lamp of w.nightLamps){
+    if(halos>=(mobile?9:16)||dust.n>=dust.max)break;
+    if(Math.abs(lamp.x-cam.x)>radius||Math.abs(lamp.z-cam.y)>radius)continue;
+    const k=dust.n*4;dustColors[k]=1;dustColors[k+1]=.72;dustColors[k+2]=.30;dustColors[k+3]=sky.lamp*.21;
+    put(dust,lamp.x,lamp.y,lamp.z,lamp.size*1.4,lamp.size*1.4,1,pitch,yaw,0);halos++;
+   }
+  }
+  } // Original combat-dust/lamp range remains unchanged.
+  if(glow>0){
+   const start=dust.n,cap=Math.min(dust.max,start+(mobile?12:24));
+   // Round robin across cover. Combat dust and existing lamp halos take priority.
+   for(let j=0;j<4&&dust.n<cap;j++)for(const p of westCover){
+    if(dust.n>=cap)break;
+    const f=p.seed+j*2.4,angle=f+(j?t*.32:0),r=p.r*(.38+.1*j);
+    const x=p.x+Math.cos(angle)*r,z=p.y+Math.sin(angle)*r;
+    const pulse=.68+.32*Math.sin(t*1.7+f),size=j?3+2*pulse:13;
+    const k=dust.n*4;
+    dustColors[k]=j ? .89 : .21;dustColors[k+1]=1;dustColors[k+2]=j ? .39 : .92;
+    dustColors[k+3]=glow*(j ? .88*pulse : .29);
+    put(dust,x,j?p.h+17+6*Math.sin(f+t*.84):height(x,z)+5,z,size,size,1,coverPitch,coverYaw);
+   }
+   westCount=dust.n-start;
+  }
+  if(dust.n)dust.mesh.thinInstanceBufferUpdated('color');
+ }
+ // Do not place haze on bridge decks or into the riverbed. The dedicated
+ // texture and material are both cool and feathered; alpha stays low globally.
+ const haze=Math.max(sky?.mist||0,glow*.54);
+ if(mist&&w.index===0&&haze>(glow>0?0:.05)&&w.river?.stream&&!fast&&(normalRange||westThird)){
+  const pitch=coverPitch,yaw=coverYaw;
+  const base=(cam.x+cam.y)*.5,limit=mobile?4:8;
+  mist.mat.alpha=Math.min(.16,haze*.16);
+  for(let j=0;j<limit;j++){
+   const q=base+(j-(limit-1)*.5)*94+11*Math.sin(t*.07+j*2.1),point=w.river.stream(q);
+   if(glow>0&&(westThird&&!normalRange||!(sky?.mist>.05))&&Math.hypot(point.x-west.x,point.y-west.y)>330)continue;
+   if((w.river.bridges||[]).some(b=>Math.hypot(b.x-point.x,b.y-point.y)<108))continue;
+   put(mist,point.x,13+2*Math.sin(j*2.4+t*.11),point.y,75+13*Math.sin(j*1.7),13+2*Math.cos(j*2.4),1,pitch,yaw,.04*Math.sin(j));
+   mistCount++;
+  }
+ }
+ // Reuse the same feathered alpha batch for subtle mountain fog; no new lights or mesh.
+ if(mist&&w.index===0&&v.nightLairs?.length&&t%480>=330&&t%480<466&&!fast&&v.cw/v.scale<1500){
+  const pitch=-Math.atan2(v.sin||.65,v.cos||.76),yaw=Math.atan2(-(v.sa||0),v.ca??1);
+  mist.mat.alpha=Math.max(sky?.mist>.05?Math.min(.16,sky.mist*.16):0,.105);
+  for(const l of v.nightLairs){if(Math.hypot(cam.x-l.home.x,cam.y-l.home.y)>470)continue;const x=l.home.x,y=l.home.y,dir=x>w.size/2?-1:1;
+   for(let j=0;j<(mobile?2:3)&&mist.n<mist.max;j++){const px=x+dir*(13+j*32+7*Math.sin(t*.17+j)),py=y+(j-1)*34+6*Math.cos(t*.12+j);put(mist,px,height(px,py)+8,py,55+j*7,12+j*2,1,pitch,yaw);mistCount++;}
+  }
+ }
+ for(let f of v.combatFx||[]){let life=Math.max(0,Math.min(1,f.life)),p=1-life,a=f.a,b=f.b;
+ if(f.projectile&&b&&!premiumFrame.projectiles.has(f)){let k=Math.min(1,f.windup?p*f.max/f.windup:p*1.7),pool=f.team===1?red:blue,dx=b.x-a.x,dz=b.y-a.y;for(let j=0;j<5&&pool.n<pool.max;j++){let u=Math.max(0,k-j*.035);put(pool,a.x+dx*u,height(a.x+dx*u,a.y+dz*u)+22+Math.sin(u*Math.PI)*8,a.y+dz*u,3.1-j*.48,3.1-j*.48,3.1-j*.48)}}
+ if(f.radius&&sparks.n<sparks.max){let r=f.radius,number=fast?5:10,lift=3+Math.sin(p*Math.PI)*16;for(let j=0;j<number&&sparks.n<sparks.max;j++){let angle=j*Math.PI*2/number+r*.01,dist=r*p*.73;put(sparks,a.x+Math.cos(angle)*dist,lift,a.y+Math.sin(angle)*dist,1.2+life*1.8,3+life*4,1.2+life*1.8,p*3,angle,p*4)}}
+ if(f.destruction&&debris.n<debris.max){let lift=Math.max(1,Math.sin(p*Math.PI)*35);for(let j=0;j<14&&debris.n<debris.max;j++){let angle=j*2.39996,dist=p*(15+j*3);put(debris,a.x+Math.cos(angle)*dist,lift,a.y+Math.sin(angle)*dist,3+j%3,4+j%4,3+j%2,p*7,angle,p*4)}}
+ }
+ // Keep room for combat effects. No world particles on the tactical overview.
+ if(!fast&&w.groves&&v.cw/v.scale<1250){
+  const radius=Math.min(560,v.cw/v.scale*.64);
+  let lights=0;
+  for(const a of w.groves){
+   if(Math.abs(a.x-cam.x)>radius||Math.abs(a.z-cam.y)>radius)continue;
+   if(a.pink){
+    for(let k=0;k<4&&petals.n<petals.max;k++){
+     const phase=t*.23+a.seed+k*.25,u=phase-Math.floor(phase);
+     const x=a.x+u*26+12*Math.cos(phase*5+k),z=a.z+18*Math.sin(a.seed+k+u*3);
+     put(petals,x,a.y+2+a.height*.73*(1-u),z,2.4,1.4,1,phase*4,k+u*5,phase*2);
+    }
+    if(sky?.firefly>.25&&lights<20&&sparks.n<sparks.max){
+     const g=t*.75+a.seed,size=(.65+.30*Math.sin(g*2))*sky.firefly;
+     put(sparks,a.x+17*Math.cos(g*.7),a.y+8+4*Math.sin(g),a.z+15*Math.sin(g*.58),size,size,size);lights++;
+    }
+   }else if(lights<12+Math.round((sky?.firefly||0)*10)&&sparks.n<sparks.max){
+    const g=t+a.seed,size=(.49+.27*Math.sin(g*2))*(1+(sky?.firefly||0)*.8);
+    put(sparks,a.x+13*Math.cos(g*.7),a.y+11+4*Math.sin(g),a.z+11*Math.sin(g*.58),size,size,size);
+    lights++;
+   }
+  }
+ }
+ // Broad soft ribbons reveal the actual moving funnel rather than only isolated snow dots.
+
+ // Local tornado funnels: transparent flakes circle the real warning zone, one bounded batch.
+ if(w.ice&&v.iceWind?.vortices?.length){if(!wind)wind=batch('night blizzard',B.MeshBuilder.CreatePlane('wind flakes',{size:1},scene),'#e2f1f7',mobile?56:96,.68);const pitch=-Math.atan2(v.sin||.65,v.cos||.76),yaw=Math.atan2(-(v.sa||0),v.ca??1);for(const p of v.iceWind.vortices){if(Math.hypot(p.x-cam.x,p.y-cam.y)>Math.min(620,v.cw/v.scale*.7+120))continue;if(v.fxBudget!=='Low'){const b=makeWindMist(),m=mobile?6:10;for(let j=0;j<m;j++){const u=(j/m+t*.36)%1,a=j*2.39996+t*2.8,r=p.r*(.15+.44*u),sz=(p.active?68:36)*(.72+.38*u);put(b,p.x+Math.cos(a)*r,height(p.x,p.y)+8+u*(p.active?105:50),p.y+Math.sin(a)*r,sz,sz*.44,1,pitch,yaw,Math.sin(a)*.32)}}let n=mobile?(p.active?14:7):(p.active?24:11);if(v.fxBudget==='Low')n=6;for(let j=0;j<n&&wind.n<wind.max;j++){const u=(j/n+t*.52)%1,a=j*2.39996+t*(p.active?3.5:1.8),r=p.r*(.16+.44*u),x=p.x+Math.cos(a)*r,z=p.y+Math.sin(a)*r,y=height(p.x,p.y)+6+u*(p.active?86:42),sz=(p.active?4.2:2.4)*(1-u*.45);put(wind,x,y,z,sz,sz*.6,1,pitch,yaw,a)}}}
+ // A restrained alpine drift (one instanced plane mesh; no costly screen overlay or lights).
+ if(w.ice&&!fast&&v.fxBudget!=='Low'&&v.cw/v.scale<1450){if(!snow)snow=batch('alpine flakes',B.MeshBuilder.CreatePlane('alpine flakes',{size:1},scene),'#e4f0f4',mobile?18:36,.60);const radius=Math.min(430,v.cw/v.scale*.54+70),pitch=-Math.atan2(v.sin||.65,v.cos||.76),yaw=Math.atan2(-(v.sa||0),v.ca??1);for(let j=0;j<snow.max;j++){let a=j*2.39996,d=radius*Math.sqrt((j+.5)/snow.max),p=((t*.21+j*.137)%1+1)%1,x=cam.x+Math.cos(a)*d+p*26,z=cam.y+Math.sin(a)*d+p*12,y=height(x,z)+20+(1-p)*85,sz=.65+(j%4)*.20;put(snow,x,y,z,sz,sz,1,pitch,yaw,a+p)}}
+ // Snow crystals trail the skidding foot on actual marked ice, using the shared cheap batch.
+ if(w.ice&&v.iceSkids?.length&&v.cw/v.scale<1250){let n=0;for(const h of v.iceSkids){if(n>=(mobile?4:7)||Math.hypot(h.x-cam.x,h.y-cam.y)>400)continue;n++;for(let j=0;j<3&&blue.n<blue.max-24;j++){const u=((t*4.2+j*.31+h.id*.17)%1),d=4+u*15,dx=-Math.cos(h.heading)*d+Math.sin(h.heading)*(j-1)*3,dy=-Math.sin(h.heading)*d-Math.cos(h.heading)*(j-1)*3;put(blue,h.x+dx,height(h.x+dx,h.y+dy)+1.3+u*4,h.y+dy,.55+u*.5,.65,.55)}}}
+ // Small intermittent glints only on real frozen surfaces; preserve the combat pool.
+ if(w.ice&&!fast&&v.fxBudget!=='Low'&&v.cw/v.scale<1250){for(const p of w.ice.icePatches){if(blue.n>=blue.max-24||Math.hypot(p.x-cam.x,p.y-cam.y)>400)continue;let u=(t*.55+p.id*.27)%1;if(u>.17)continue;const x=p.x+Math.cos(p.angle)*p.rx*.24,z=p.y+Math.sin(p.angle)*p.rx*.24;put(blue,x,height(x,z)+.9,z,.65,.65,.65)}}
+ if(premiumFactory)premiumFrameStats={projectileInstances:blue.n+red.n,projectileBatches:Number(blue.n>0)+Number(red.n>0),totalProjectileRecords:(v.combatFx||[]).filter(f=>f.projectile&&f.b).length,acceptedProjectileRecords:premiumFrame.projectiles.size,acceptedRespawnRecords:premiumFrame.respawns.size,acceptedImpactRecords:premiumFrame.impacts.size,acceptedDashRecords:premiumFrame.dashes.size,acceptedRecallRecords:premiumFrame.recalls.size,acceptedGuardRecords:premiumFrame.guards.size,acceptedHeavyRecords:premiumFrame.heavies.size,acceptedBloomRecords:premiumFrame.blooms.size,acceptedDuelArrivalRecords:premiumFrame.duelArrivals.size};
+ for(let b of groups){b.mesh.setEnabled(b.n>0);b.mesh.thinInstanceCount=b.n;if(b.n)b.mesh.thinInstanceBufferUpdated('matrix')}}
+ return {update,westCount:()=>westCount,dustCount:()=>towerDustCount,mistCount:()=>mistCount,count:()=>groups.reduce((n,b)=>n+b.n,0),async prepare(sakura=false){if(sakura){makeDust();if(!fast)makeMist();battle.prepare()}else {releaseDust();releaseMist();releasePremiumFactory()}for(let b of groups){b.mesh.setEnabled(true);b.mesh.thinInstanceCount=1;await b.mat.forceCompilationAsync(b.mesh,{useInstances:true});if(b===sparks||b===blue||b===red||b===debris||b===petals||b===dust)b.mat.freeze();b.mesh.thinInstanceCount=0;b.mesh.setEnabled(false)}if(sakura&&premiumRequested)await preparePremiumFactory()},dispose(){releasePremiumFactory();releaseDust();releaseMist();windTexture?.dispose();for(let b of groups){b.mesh.dispose();b.mat.dispose()}}}
+}
+
