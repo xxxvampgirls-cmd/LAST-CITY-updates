@@ -24,35 +24,37 @@ jobs:
         run: |
           node --check tests/factory-real-production/run.cjs
           cd tests/factory-real-production
-          echo '22694dce7389692be47463bf545f959a6bd6e0da86ec155b42ea0535cdc47f84  run.cjs' | sha256sum -c -
-          echo 'ffb0a0066788d0c58e8fdab7c1c4b7cd8666aa39db3e42126d3a1eb9ec704f43  pins.json' | sha256sum -c -
-          echo '316cc1d6ced33d4244d657475cbab542aee16928ee97287db63aa2e2647d0f78  index.combined.html' | sha256sum -c -
-          echo 'fa2e0753ef68b06402f3417c21d34fbf7fb63985c891ae43bc98664439ce642b  engine.combined.mjs' | sha256sum -c -
-          echo '2e59fc12561a28a12d4d9e918925901e16a686d340a9cfcb71dbbe86d0dbeec3  startup-trace.mjs' | sha256sum -c -
-          echo '9626c497bee6739398157f68a40207ba9a3fc036a78ed917e0599af006a11ee3  classic-world.combined.mjs' | sha256sum -c -
-          echo '3ced7c70836abb8d61979fb10372d4b838a29dd6391abef378f5a9dd22821d18  reactor-approach.mjs' | sha256sum -c -
-          echo '6e9dfe7ae5cbe568b7746f277c5c9562fbb7b5495056c5d59450ecfe34edba55  merchant-finish.mjs' | sha256sum -c -
-          echo '7d0f5b9dd5bb1d53d78f67769f623b0ff097572254a5397e92d790b90f0fc25c  frame-bench.candidate.mjs' | sha256sum -c -
-          echo '99edd25d02867528f67d2ddb27c0e5f2afb21a0babf20d3ac867000e1bb3c2ac  render-category-probe.candidate.mjs' | sha256sum -c -
           echo '1a42a856bb13517478c6e041a63963b06689b7aba9f8bee34cd96e5131c98245  atmosphere.candidate.mjs' | sha256sum -c -
-          echo 'a08ed1d2ced82dff93144123b7702b00be7176f253e9e16d9f0b662d34f257fb  premium-effect-factory.qa.mjs' | sha256sum -c -
-          echo '0f2025efde408377e6b3daa51385ec2891c2403c0cad7448ac4e8f73f5ebd690  effect-visuals-catalog.mjs' | sha256sum -c -
-          echo 'f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b  projectile-adapter.mjs' | sha256sum -c -
-          echo '4845cec14a4892225a18560f302efd4e93e97bbbfe150a7ad9a627318381dd48  classic-weapon-kit-premium-factory.candidate.mjs' | sha256sum -c -
-          echo '4d4dc02494c3637aa8e3afe2650fc31f2ae73a5885b1a414765792879f319f60  classic-combat.mjs' | sha256sum -c -
           echo '44f13d2ba08f2dc84570dc5542b3872fd4773663e31717fd8982ed19f643e6f0  capture-classic.mjs' | sha256sum -c -
-          echo 'a267fb57c43a3f0afada28b48af50a8c41e7982479609e6f6360a802bcfc3f1e  capture-natural-match.mjs' | sha256sum -c -
           echo 'ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68  capture-west-checkpoints.mjs' | sha256sum -c -
-          echo '709719968003d153c09b1edfb62f7c80e4258bf372e1b2daf9cfd70d8c350c9b  minion-texture.candidate.mjs' | sha256sum -c -
+          echo '4d4dc02494c3637aa8e3afe2650fc31f2ae73a5885b1a414765792879f319f60  classic-combat.mjs' | sha256sum -c -
+          echo '4845cec14a4892225a18560f302efd4e93e97bbbfe150a7ad9a627318381dd48  classic-weapon-kit-premium-factory.candidate.mjs' | sha256sum -c -
+          echo '7ae188f4d2481d287720646fc0b785bc2f0b1c47d8a36909acbf8936f106571b  classic-world.combined.mjs' | sha256sum -c -
+          echo '0f2025efde408377e6b3daa51385ec2891c2403c0cad7448ac4e8f73f5ebd690  effect-visuals-catalog.mjs' | sha256sum -c -
+          echo 'fa2e0753ef68b06402f3417c21d34fbf7fb63985c891ae43bc98664439ce642b  engine.combined.mjs' | sha256sum -c -
+          echo '7d0f5b9dd5bb1d53d78f67769f623b0ff097572254a5397e92d790b90f0fc25c  frame-bench.candidate.mjs' | sha256sum -c -
+          echo 'fd3fa73a165cc100b235ec78f11095820914b56b9e6d3a168138a7250e69f258  index.combined.html' | sha256sum -c -
+          echo '6e9dfe7ae5cbe568b7746f277c5c9562fbb7b5495056c5d59450ecfe34edba55  merchant-finish.mjs' | sha256sum -c -
           echo 'b164b90759f2351114cf56c740793b8bb5b7d861b936709d5e769208931c3963  minion-ceramic-palette.mjs' | sha256sum -c -
+          echo '709719968003d153c09b1edfb62f7c80e4258bf372e1b2daf9cfd70d8c350c9b  minion-texture.candidate.mjs' | sha256sum -c -
+          echo '1e936903d91e746055d0ff1cee9dcd38eaf5049b80297c10a0f17c68f81a7a29  pine-material.mjs' | sha256sum -c -
+          echo 'e1f0675234261526f03f96c151d1e8151fa9ce48bad713a0ce62551e406a2c9b  pine-switch.mjs' | sha256sum -c -
+          echo '7844c7674dffd204f4835c1f756fc2e3ce878a39f2e2f2280bdf27cf585c284a  pins.json' | sha256sum -c -
+          echo 'a08ed1d2ced82dff93144123b7702b00be7176f253e9e16d9f0b662d34f257fb  premium-effect-factory.qa.mjs' | sha256sum -c -
+          echo 'f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b  projectile-adapter.mjs' | sha256sum -c -
+          echo '3ced7c70836abb8d61979fb10372d4b838a29dd6391abef378f5a9dd22821d18  reactor-approach.mjs' | sha256sum -c -
+          echo '99edd25d02867528f67d2ddb27c0e5f2afb21a0babf20d3ac867000e1bb3c2ac  render-category-probe.candidate.mjs' | sha256sum -c -
+          echo '7caaeb02fac3abb4da8e7ccd318105a70c713c93623afbcd65711e3bdff6b222  run.cjs' | sha256sum -c -
+          echo '1a3d4db4abb94f07bc0888f91e6596af99a52648583ef18f48d8e0286f5a814a  startup-trace.mjs' | sha256sum -c -
+          echo '405acb6bbef369f751d2866e2c07e3472fe414fa44b1c21911f15214d60b334d  villa-roof-glow.mjs' | sha256sum -c -
           for f in *.mjs; do node --check "$f"; done
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Actual startup stages, art sites, and virtual-player full match
+      - name: Actual startup attribution, changed art sites and authentic recall
         run: node tests/factory-real-production/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-real-production-evidence
-          path: qa-real-production-evidence/
+          name: qa-real-production-next-evidence
+          path: qa-real-production-next-evidence/
           if-no-files-found: warn

@@ -5,6 +5,7 @@ import {selectWestBridgeLamp} from './west-bridge-lamp.mjs?v=1';
 import {createOutletVertexData,ensureOutletMesh} from './outlet-body-fix.mjs?v=2';
 import {auditOutletNative} from './outlet-native-consistency.mjs?v=1';
 import {prepareShrineRoofGlow} from './shrine-roof-glow.mjs';
+import {prepareVillaRoofGlow,bindVillaRoofGlow} from './villa-roof-glow.mjs';
 import {prepareOutletAtCreation,sameAuthoredMatrices} from './outlet-production.mjs?v=1';
 import {buildPrecinctRuin} from './precinct-ruin.mjs';
 import {buildLegacyRuin,captureLegacyRuin} from './mirror-legacy-ruin.mjs';
@@ -496,8 +497,8 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     const tex=new B.DynamicTexture(name,{width,height},scene,true,B.Texture.TRILINEAR_SAMPLINGMODE);
     textures.push(tex);return tex;
   }
-  function geometry(name,data,mat){
-    const mesh=new B.Mesh(name,scene);data.applyToMesh(mesh);
+  function geometry(name,data,mat,pineQA=false){
+    const mesh=new B.Mesh(name,scene);if(pineQA){const d=Object.assign(new B.VertexData(),data,{colors:null});d.applyToMesh(mesh);mesh.setVerticesData(B.VertexBuffer.ColorKind,data.colors,true,4);}else data.applyToMesh(mesh);
     mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=true;
     objects.push(mesh);return mesh;
   }
@@ -578,6 +579,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
   }
   let localContactModule=null,localContactLoadError=null,lairArtModules=null,lairArtLoadError=null;
   async function prepare(w){
+    const worldStartup=new URLSearchParams(location.search).get('startupDetail')==='1'?{start:performance.now(),stages:[]}:null;const wMark=name=>{if(worldStartup)worldStartup.stages.push({name,t:performance.now()})};
     // Recovered opt-in exact source; never in ordinary play.
     if(w.index===0&&mobile&&window.classicHUD?.quality==='Ultra'&&new URLSearchParams(location.search).get('localContact')==='1'&&!localContactModule){
       try{localContactModule=await import('./local-contact-production/local-contact.mjs');localContactLoadError=null;}catch(e){localContactLoadError=String(e.message||e);}
@@ -590,30 +592,40 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     if(w.index===0&&new URLSearchParams(location.search).get('premiumPrecinct')==='1')KIT['ruin-smart']='Ruins/SmartRuin-strong';
     if(w.index===0&&(new URLSearchParams(location.search).get('architectRuin')==='1'||new URLSearchParams(location.search).get('westPrecinctRuin')==='1'))KIT['ruin-architect']='Ruins/Architect-Ruin-Collapsed-Hall';
     if(w.index===0&&new URLSearchParams(location.search).get('codex228House')==='1')KIT['house-codex228']='Buildings/House1-Codex228';
-    levelsReady??=prepareIndices().catch(e=>console.warn('Original foliage only',e));
+    wMark('local modules');levelsReady??=prepareIndices().catch(e=>console.warn('Original foliage only',e));
     if(!B.SceneLoader.IsPluginForExtensionAvailable('.glb'))throw Error('Classic requires Babylon glTF loader');
     const queue=Object.keys(KIT).filter(k=>!library.has(k));
     // Limit simultaneous GLB decodes during startup on phones.
     async function worker(){while(queue.length&&!disposed)await loadAsset(queue.shift());}
     if(turboTreeFade)window.__turboPrep={phase:"world-load",queue:queue.slice(),loaded:()=>Array.from(library.keys()),pending:()=>Array.from(pending.keys())};
-    await levelsReady;if(turboTreeFade)window.__turboPrep.phase="world-assets";await Promise.all(Array.from({length:mobile?4:6},()=>worker()));if(turboTreeFade)window.__turboPrep.phase="nature-art";
+    await levelsReady;wMark('foliage indices ready');if(turboTreeFade)window.__turboPrep.phase="world-assets";await Promise.all(Array.from({length:mobile?4:6},()=>worker()));wMark('GLB world library ready');if(turboTreeFade)window.__turboPrep.phase="nature-art";
     if(!library.has('guardian'))library.set('guardian',pigment(guardianData(B),'guardian'));
     if(naturePrepared){for(const t of Object.values(naturePrepared.textures))t.dispose();naturePrepared=null;}
     natureStatus={enabled:false};
     const params=new URLSearchParams(location.search);
     if(w.index===0&&params.get('nature2')==='1'){
-      const start=performance.now(),made=[];
+      const start=performance.now(),made=[];const startupDetail=worldStartup?{natureStart:start,worldStartup}:null;wMark('nature start');
       try {
         if(turboTreeFade)window.__turboPrep.phase="nature-pack";const [loader,ground]=await Promise.all([import('./nature-pack.mjs?v=nature2-1'),import('./nature-ground-loader.mjs?v=nature2-1')]);
-        const raw=await loader.fetchNaturePack(new URL('./classic-nature-hybrid-pack.bin.gz?v=nature2-5',import.meta.url));
-        const art={};
+        wMark('nature modules ready');const raw=await loader.fetchNaturePack(new URL('./classic-nature-hybrid-pack.bin.gz?v=nature2-5',import.meta.url));
+        wMark('nature pack ready');const art={};
         for(const [key,item] of Object.entries(raw)){
           const base=key==='sakura-landmark'?'sakura':key.replace('-rich',''),src=library.get(['limestone','basalt'].includes(base)?'crag':base);
           if(!src)throw Error('nature source missing '+key);
-          const d=new B.VertexData();d.positions=item.positions;d.normals=item.normals;d.colors=item.colors.slice();d.uvs=item.uvs;d.indices=item.levels[0];
+          let natureItem=item,pineQA=null;
+          if(key==='pine'&&params.get('pineMaterial')==='1'){
+            const {pineMaterial}=await import('./pine-material.mjs?v=1');
+            const result=pineMaterial(item,{enabled:true});natureItem=result.item;
+            if(result.applied&&params.get('pineMaterialQA')==='1'){
+              const d0=new B.VertexData();d0.positions=item.positions;d0.colors=item.colors.slice();
+              pineQA={before:pigment(d0,key).data.colors,create:(await import('./pine-switch.mjs?v=1')).createPineColorSwitch};
+            }
+            if(typeof window!=='undefined')window.pineMaterialInspect=()=>({ok:result.ok,applied:result.applied,report:result.report||null,reason:result.reason||null});
+          }
+          const d=new B.VertexData();d.positions=natureItem.positions;d.normals=natureItem.normals;d.colors=natureItem.colors.slice();d.uvs=natureItem.uvs;d.indices=natureItem.levels[0];
           const info=pigment(d,base);
           if(['h','span','cx','cz','minY'].some(k=>Math.abs(info[k]-src[k])>1e-4))throw Error('nature art footprint drift '+key);
-          art[key]={data:info.data,lods:item.levels};
+          art[key]={data:info.data,lods:item.levels,...(pineQA?{pineQA:{...pineQA,after:info.data.colors.slice()}}:{})};
         }
         if(focalProfile==='B'&&art.grass){
           const src=library.get('grass');art['reed-focal']={data:Object.assign(new B.VertexData(),reedSilhouette(art.grass.data,src.cx,src.cz)),lods:art.grass.lods};
@@ -665,9 +677,9 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         }
         const riverProfile=params.get('riverArt');if(worldArt&&['A','B','C'].includes(riverProfile))natureArt.paintChannel=(g,v)=>paintRiverbed(g,v,riverProfile);
         if(turboTreeFade)window.__turboPrep.phase="terrain-atlas";
-        const startupDetail=params.get('startupDetail')==='1'?{prePaintMs:performance.now()-start}:null,paintStart=startupDetail?performance.now():0;
+        const paintStart=startupDetail?performance.now():0;if(startupDetail)startupDetail.prePaintMs=paintStart-start;wMark('before paint');
         const canvas=paintGroundCanvas(w,v,layout,res,natureArt),img=new Image();
-        if(startupDetail)startupDetail.paintCanvasCallMs=performance.now()-paintStart;
+        if(startupDetail)startupDetail.paintCanvasCallMs=performance.now()-paintStart;wMark('paint call returned');
         const atlasStart=startupDetail?performance.now():0;
         img.src=new URL('./terrain-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await img.decode();
         if(startupDetail){startupDetail.atlasDecodeAwaitMs=performance.now()-atlasStart;
@@ -675,8 +687,8 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
           startupDetail.atlasResource=entry?{startTime:entry.startTime,duration:entry.duration,responseStart:entry.responseStart,responseEnd:entry.responseEnd,transferSize:entry.transferSize,encodedBodySize:entry.encodedBodySize}:null;
         }
         const meanLuma=[0.40882, 0.33733, 0.52188, 0.54992, 0.36856, 0.65224];
-        const bake=await ground.prepareNatureGround(canvas,img,{S:w.size,meanLuma,strength:.82,chroma:worldArt?worldArt.VARIANTS[worldProfile].chroma:0,trace:!!startupDetail});
-        const postBakeStart=startupDetail?performance.now():0;
+        const groundBakeStart=startupDetail?performance.now():0;wMark('ground bake start');const bake=await ground.prepareNatureGround(canvas,img,{S:w.size,meanLuma,strength:.82,chroma:worldArt?worldArt.VARIANTS[worldProfile].chroma:0,trace:!!startupDetail});
+        const postBakeStart=startupDetail?performance.now():0;if(startupDetail){startupDetail.groundBakeAwaitMs=postBakeStart-groundBakeStart;startupDetail.groundBake=bake;}wMark('ground bake complete');
         if(['E','F'].includes(params.get('integratedNature'))&&integrated?.groups?.length){
           const gardenGround=await import('./grove-garden-ground.mjs?v=1');
           integrated.ground=gardenGround.paintGardenGround(canvas,w,v,integrated,img,{refine:params.get('integratedNature')==='F'});
@@ -740,7 +752,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
           if(verifiedStoneBlob==='9538dd0fd469e6ee408d8cc4add91acef366cd79'&&params.get('reactorApproach')==='1'&&params.get('reactorEnsemble')==='1'&&params.get('plasmaStoneBase')==='1'&&params.get('plasmaStoneGround')==='1'&&params.get('garden1100')!=='1'&&reactorOn(w,params)){const scarab=scarabRuinAnchors(w),foundries=foundryAnchors(w,new Set(scarab.values())),marks=reactorAnchors(w,new Set([...scarab.values(),...foundries.values()]));const {paintReactorApproach}=await import('./reactor-approach.mjs?v=1');natureArt.reactorApproach=paintReactorApproach(canvas,{w,v,marks,atlas:precinctStoneAtlas,enabled:true,captureQA:params.get('reactorApproachQA')==='1'});}
         }
         if(startupDetail)startupDetail.postBakePaintAndAwaitMs=performance.now()-postBakeStart;
-        const horizonStart=startupDetail?performance.now():0;
+        const horizonStart=startupDetail?performance.now():0;wMark('post bake art complete');
         if(disposed)throw Error('disposed while preparing nature');
         const nativeHorizon=await import('./nature-horizon.mjs?v=nature2-1');
         const horizon=await nativeHorizon.prepareNatureHorizon(scene,new URL('./sakura-horizon-painted.jpg?v=nature2-1',import.meta.url).href);
@@ -755,7 +767,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
           atlases.detail=detail;
         }
         const [night,ridgeArt]=await Promise.all([import(['E','F'].includes(params.get('integratedNature'))?(w.index===0&&params.get('livingNightCover')==='2'?'./nature-night-garden-cover-v2.mjs?v=2':w.index===0&&params.get('livingNightCover')==='1'?'./nature-night-garden-cover.mjs?v=1':'./nature-night-garden.mjs?v=1'):'./nature-night.mjs?v=nature2-4'),import('./nature-ridge.mjs?v=1')]);
-        if(startupDetail)startupDetail.horizonAndDetailAwaitMs=performance.now()-horizonStart;
+        if(startupDetail)startupDetail.horizonAndDetailAwaitMs=performance.now()-horizonStart;const tailStart=startupDetail?performance.now():0;wMark('horizon/detail ready');
         let wetShoreContact=null;
         if(params.get('wetShoreContact')==='1'&&focalProfile==='B'&&art['reed-focal']&&params.get('garden1100')!=='1'){
           try{const mod=await import('./shore-contact.mjs?v=1');wetShoreContact=mod.planWetShoreContact({layout,valley:v,world:w},raw,{enabled:true});}catch(e){wetShoreContact={ok:false,applied:false,reason:String(e.message||e)};}
@@ -792,12 +804,13 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         if(w.index===0&&params.get('outletFlowPreview')==='1'&&params.get('outletPoolLip')==='1'){
           try{outletLipApply=(await import('./outlet-pool-lip.mjs?v=1')).applyPoolLipAfterOutlet;}catch(e){console.warn('Outlet pool lip unavailable',e);}
         }
-        if(turboTreeFade)window.__turboPrep.phase="prepared";naturePrepared={...(natureArt.reactorApproach?.qa?{reactorApproachQA:natureArt.reactorApproach.qa}:{}),...(terrainBoxCull?{terrainBoxCull}:{}),...(flowerRootFit?{flowerRootFit}:{}),...(flowerRootAudit?{flowerRootAudit}:{}),...(reactorEnsemble?{reactorEnsemble}:{}),...(outletLipApply?{outletLipApply}:{}),...(wetReedAnchor?{wetReedAnchor}:{}),...(wetShoreNativeAudit?{wetShoreNativeAudit}:{}),...(horizonCapSource?{horizonCapSource}:{}),wetShoreContact,id:w.id,ruinCandidate,treePlan,art,textures:atlases,valley:v,layout,garden1100,canvas,bake,night,ridgeArt,quarryLightPlans:natureArt.quarryLightPlans||[]};
+        if(startupDetail)startupDetail.tailAfterHorizonMs=performance.now()-tailStart;wMark('nature late plans ready');if(turboTreeFade)window.__turboPrep.phase="prepared";naturePrepared={...(natureArt.reactorApproach?.qa?{reactorApproachQA:natureArt.reactorApproach.qa}:{}),...(terrainBoxCull?{terrainBoxCull}:{}),...(flowerRootFit?{flowerRootFit}:{}),...(flowerRootAudit?{flowerRootAudit}:{}),...(reactorEnsemble?{reactorEnsemble}:{}),...(outletLipApply?{outletLipApply}:{}),...(wetReedAnchor?{wetReedAnchor}:{}),...(wetShoreNativeAudit?{wetShoreNativeAudit}:{}),...(horizonCapSource?{horizonCapSource}:{}),wetShoreContact,id:w.id,ruinCandidate,treePlan,art,textures:atlases,valley:v,layout,garden1100,canvas,bake,night,ridgeArt,quarryLightPlans:natureArt.quarryLightPlans||[]};
         natureStatus={enabled:true,...(startupDetail?{startupDetail}:{}),westGarden:westGarden?{version:westGarden.version,bounds:westGarden.bounds,doors:westGarden.doors,routes:westGarden.routes,counts:westGarden.counts,moved:westGarden.moved,changes:westGarden.changes,groups:westGarden.groups.map(g=>({recipe:g.recipe,points:g.points.length})),planMs:westGarden.planMs,added:westGarden.added,donorCount:westGarden.donorCount,paint:village.paint}:null,architectureTerrain:ruinCandidate?.report||null,architecturePaint,treeGround:treePaint,treeRootReports:[],prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,naturalRiverbank:natureArt.naturalRiverbank||null,focalGround:natureArt.focalGround||null,quarryApron:natureArt.quarryApron||null,quarryTerrace:natureArt.quarryTerrace||null,quarryLightPlans:natureArt.quarryLightPlans||[],meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length,villagePrecinct:village?{version:village.version,focus:village.focus,moved:village.moved,routeCount:village.routes.length,groups:village.groups.map(g=>({x:g.x,y:g.y,points:g.points.length,anchor:g.anchor})),stones:village.stones,groundPatches:village.groundPatches,paint:village.paint||null}:null,integratedNature:integrated?{version:integrated.version,moved:integrated.moved,foundationCount:integrated.foundationCount||0,gardenGround:integrated.ground||null,gardenChanges:integrated.changes||null,focus:integrated.focus,hierarchy:hierarchyLayout.filter(a=>a.integratedRole).map(a=>({x:a.x,y:a.y,asset:a.asset,role:a.integratedRole,scale:a.integratedHeightScale})),groups:integrated.groups.map(g=>({id:g.id,x:g.x,y:g.y,anchor:g.anchor,points:g.points.length,flowers:g.points.filter(p=>p.asset==='flower').length}))}:null};
         if(precinctPaintResult)natureStatus.westPrecinctPaint=precinctPaintResult;
-        if(natureArt.reactorApproach)natureStatus.reactorApproach=natureArt.reactorApproach;
-      }catch(e){for(const t of made)t.dispose();naturePrepared=null;natureStatus={enabled:false,error:String(e.message||e)};console.warn('Nature preview fallback',e);}
+        if(natureArt.reactorApproach)natureStatus.reactorApproach=natureArt.reactorApproach;if(startupDetail){startupDetail.totalNatureMs=performance.now()-start;startupDetail.status='complete';}
+      }catch(e){for(const t of made)t.dispose();naturePrepared=null;if(startupDetail){startupDetail.status='error';startupDetail.totalNatureMs=performance.now()-start;}natureStatus={enabled:false,error:String(e.message||e),...(startupDetail?{startupDetail}:{})};console.warn('Nature preview fallback',e);}
     }
+    if(worldStartup){wMark('world preparation return');worldStartup.end=performance.now();natureStatus.startupDetail??={worldStartup,status:'nature unavailable'};}
   }
   function natureGroundRes(valley){
     const tier=window.classicHUD?.quality;
@@ -1183,7 +1196,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       if(bridgeState){const id=valley.bridges.indexOf(b),extras=bridgeExtras(b,mat),assemblyRequested=worldIndex===0&&new URLSearchParams(location.search).get('bridgeAssembly')==='1',assembly=assemblyRequested?prepareBridgeAssembly(d,b):null;bridgeVisuals.push({id,mesh,data:{positions:d.positions,indices:d.indices,colors:d.colors},variant:'intact',key:assembly?'intact:0:0:wear:0':'intact:0:0',triangles:d.indices.length/3,assemblyRequested,assembly,...extras});}
     }
   }
-  function lightPanels(info,kind,excludeShrineRoof=false){
+  function lightPanels(info,kind,excludeShrineRoof=false,villaPreview=false){
     const lantern=kind==='lantern',building=['castle','shrine','house','merchant','inn','villa','forge'].includes(kind);
     const source=info.data;if(!lantern&&!building||!source.colors||!source.normals)return null;
     // Extract only existing warm side-facing panels. No edits to source asset; no glowing roofs or walls.
@@ -1197,6 +1210,8 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     };
     const roofGuard=excludeShrineRoof&&kind==='shrine'?prepareShrineRoofGlow(info,isPanel):null;
     if(roofGuard)natureStatus.shrineRoofGlow={ok:roofGuard.ok,reason:roofGuard.reason||null,report:roofGuard.report||null};
+    const villaGuard=villaPreview&&kind==='villa'?prepareVillaRoofGlow(info,isPanel):null;
+    if(villaGuard)natureStatus.villaRoofGlow={ok:villaGuard.ok,reason:villaGuard.reason||null,report:villaGuard.report||null};
     const d=new B.VertexData(),p=[],n=[],indices=[],lookup=new Map();
     for(let j=0;j<I.length;j+=3){
       const face=[I[j],I[j+1],I[j+2]];
@@ -1210,9 +1225,9 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       }
     }
     if(indices.length<3)return null;
-    d.positions=p;d.normals=n;d.indices=indices;return d;
+    d.positions=p;d.normals=n;d.indices=indices;if(villaGuard?.ok)d.villaRoofGuard=villaGuard;return d;
   }
-  let naturePools=null,villageRuinMat=null,livingNightCoverActive=false;
+  let naturePools=null,villageRuinMat=null,livingNightCoverActive=false;const pineQASwitches=[];
   function refineArch222Candidate(candidate,source,key,a,terrain){
     if(!useArch222||!candidate?.ok)return candidate;
     const before=candidate,site={x:a.x,z:a.y},original=before.data,M=before.matrix;
@@ -1349,7 +1364,8 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       if(fittedShrine)data=Object.assign(new B.VertexData(),fittedShrine.data);
       const outletData=outletPlan?.ok&&Object.hasOwn(outletPlan.data,groupKey)?outletPlan.data[groupKey]:null;
       if(outletData)data=createOutletVertexData(B,outletData);
-      const mesh=geometry('classic / '+groupKey,data,chosenMat);
+      const pineQA=key==='pine'&&art?.pineQA;
+      const mesh=geometry('classic / '+groupKey,data,chosenMat,!!pineQA);
       if(outletData){
         const checked=ensureOutletMesh(B,scene,mesh,groupKey,outletData,library.get(groupKey).data);
         natureStatus.outletGeometryValidation??={};natureStatus.outletGeometryValidation[groupKey]=checked;
@@ -1370,6 +1386,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         batch.faded=new Float32Array(items.length*16);
         if(!direct)ghost.thinInstanceSetBuffer('matrix',batch.faded,16,false);
         ghost.setEnabled(false);batch.ghost=ghost
+        if(pineQA&&typeof window!=='undefined'){const qa=pineQA.create(B,mesh,ghost,{before:pineQA.before,after:pineQA.after,scene});pineQASwitches.push(qa);window.pineMaterialSwitch=pineQASwitches.every(q=>q.ok)?on=>{const prior=pineQASwitches.map(q=>q.state().enabled);try{return pineQASwitches.map(q=>q.switch(on));}catch(e){for(let i=0;i<pineQASwitches.length;i++)try{pineQASwitches[i].switch(prior[i]);}catch{}throw e;}}:undefined;window.pineMaterialSwitchInspect=()=>pineQASwitches.map(q=>q.ok?q.state():{ok:false,reason:q.reason});}
       }
       const asset=indicesByKind.get(base);
       if(!outletData&&!pairedRuin&&!fittedShrine&&art){batch.lods=art.lods;batch.diameter=Math.max(...items.concat(grouped.get(key)||[],grouped.get(key+':root-reference')||[]).map(a=>Math.max(a.r*2,a.height)));}else if(!outletData&&!pairedRuin&&!fittedShrine&&asset&&asset.vertices===mesh.getTotalVertices()&&asset.indices===mesh.getTotalIndices()){
@@ -1432,13 +1449,14 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       if(outletData&&!sameAuthoredMatrices(matrices,outletPlan.matrices[groupKey]))throw Error('Outlet authored matrices changed after preflight');
       if(direct){if(items.length!==1)throw Error('nature landmark should be unique');mesh.freezeWorldMatrix(B.Matrix.FromArray(matrices));mesh.refreshBoundingInfo(true);if(batch.ghost){batch.ghost.freezeWorldMatrix(B.Matrix.FromArray(matrices));batch.ghost.refreshBoundingInfo(true);} }
       else{mesh.thinInstanceSetBuffer('matrix',matrices,16,false);mesh.thinInstanceRefreshBoundingInfo(true);mesh.freezeWorldMatrix();}
-      const panels=lightPanels(key==='lantern-focal'||lanternTorou?.ok?{...info,data}:info,base,key==='shrine'&&(groupKey==='shrine'||!!fittedShrine)&&new URLSearchParams(location.search).get('shrineRoofGlow')==='1');
+      const panels=lightPanels(key==='lantern-focal'||lanternTorou?.ok?{...info,data}:info,base,key==='shrine'&&(groupKey==='shrine'||!!fittedShrine)&&new URLSearchParams(location.search).get('shrineRoofGlow')==='1',worldIndex===0&&groupKey==='villa'&&params.get('villaRoofGlow')==='1');
       if(panels){
         if(!nightGlowMat){nightGlowMat=surface('sakura warm lamp and window panels',true);nightGlowMat.diffuseColor=rgb(0,0,0);nightGlowMat.emissiveColor=rgb(1,.62,.24);nightGlowMat.alpha=0;nightGlowMat.disableDepthWrite=true;nightGlowMat.zOffset=-1;}
         const lit=geometry('night panels / '+key,panels,nightGlowMat);lit.receiveShadows=false;lit.alwaysSelectAsActiveMesh=true;
         const extra=key==='lantern-focal'?(natureActive?.quarryLightPlans||[]).map(a=>({...a,matrix:lampPanelMatrix(library.get(key),a)})):[];
         if(extra.length){batch.extraLightPlans=extra;batch.lightMatrices=new Float32Array((items.length+extra.length)*16);batch.lightMatrices.set(matrices);batch.lightCount=0;}
         lit.thinInstanceSetBuffer('matrix',batch.lightMatrices||matrices,16,false);lit.thinInstanceCount=0;lit.freezeWorldMatrix();lit.setEnabled(false);batch.light=lit;
+        if(panels.villaRoofGuard){const control=bindVillaRoofGlow(lit,panels.villaRoofGuard,mesh,items);if(control){window.setVillaRoofGlowPreview=control.set;window.villaRoofGlowInspect=control.report;}else natureStatus.villaRoofGlow={ok:false,reason:'actual overlay/body layout mismatch'};}
       }
       // Opt-in, separate coarse thin-instance batch; no new texture, material, shadow or game object.
       if(farFlora&&['sakura','pine','crag'].includes(key)&&groupKey===key&&items.length>1&&batch.lods?.length>=2){
@@ -1461,6 +1479,8 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     return outletPlan;
   }
   function clear(){
+    if(typeof window!=='undefined'){delete window.pineMaterialSwitch;delete window.pineMaterialSwitchInspect;}pineQASwitches.length=0;
+    if(typeof window!=='undefined'){delete window.setVillaRoofGlowPreview;delete window.villaRoofGlowInspect;}
     if(typeof window!=='undefined'){delete window.setMerchantFinishPreview;delete window.merchantFinishInspect;}
     if(typeof window!=='undefined')delete window.reactorApproachSwitch;
     if(typeof window!=='undefined'&&window.captureOutletLifecycle)delete window.captureOutletLifecycle;
