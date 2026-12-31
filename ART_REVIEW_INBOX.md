@@ -1248,3 +1248,14 @@ Actual five full item cards/true numerical stats/unique passive confirmed, natur
 - earned-gold-purchased.png — libfile_3f5996ae881881919de2f0314a4c278e
 - level5-specialization-ready.png — libfile_0ea680d2beb48191a50d3d09c87f2702
 - level5-specialization-chosen.png — libfile_d75c90ec737c81919779d7f583c55639
+
+
+## 31 Dec 13:20 IL — LIVING COMBAT authentic staged shrine destruction, partial technical gate
+Second distinct native test actual target52953986929, job163950244970 artifact18325885640 SHAa160960158f393f4f9ffd0173502f4dda7978a5b4a24b5ad62455beb17edd53e receipt1d94c476c474b93ad8041ee9969cf9fe60b658137485655c605146bb0248c7a5. Exact native 7/7 frames 1198×552, 10 heroes, same original western actual fitted instance (not exterior), 145 incoming→145 absorb, HP430 unchanged, second145→95 absorb/50 residual exact HP430→380. Actual staged geometry6→281 detached, cap48 active, west renderer original suppressed, east unchanged, strategic/841nav/footprints/receipts/visual/resource six gates true, ground false (zero dedicated pooled solar strokes in actual rendered frames); software ready197.194>90. Controlled test time/camera/positions, actual stock heroUltimate/resolveHits; not natural full match, not device FPS nor art release. Day intact and first damage are matched; collapse night not same lighting, compare geometry only. Actual third view 02 and06 show visible roof loss, fragments subtle, and distinct floating dark rock and another small piece left horizon in both frames. GPT independent technical decision required after two native attempts; do not rerun identical, retain confirmed destruction mechanics source, investigate ground trace fail, do not misattribute existing yellow stock ult telegraph. User received 02/04/06 originals. Selected real originals for review:
+- SHRINE-01-intact-day-overhead.png — libfile_0711e456f1d881918627aedf74e97dba
+- SHRINE-02-intact-day-third.png — libfile_dca873698e5c8191a1453b89d5622122
+- SHRINE-03-first-damage-day-overhead.png — libfile_2ad27cfdaab88191841561ef993bad30
+- SHRINE-04-first-damage-day-third.png — libfile_67889eca894c8191ad8f7af441006cdf
+- SHRINE-05-collapse-night-overhead.png — libfile_c18d991735048191b3cc8922ee0bb1d6
+- SHRINE-06-collapse-night-third.png — libfile_de603ddd185c8191987e92e3521e5b45
+- SHRINE-07-east-mirror-unchanged-night-overhead.png — libfile_2884344cf1588191822387ca028774f6
