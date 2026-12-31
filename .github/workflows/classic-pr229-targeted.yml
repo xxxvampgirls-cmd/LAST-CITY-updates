@@ -11,6 +11,10 @@ jobs:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        pass: [A, B]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,29 +23,56 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: git fetch --no-tags --depth=1 origin 7e32c9ba1884bdda8642a89d4f2717acda7b449b
-      - name: Verify exact already-tested candidate files and syntax
+      - run: git fetch --no-tags --depth=1 origin 99845dc9666a31d954f2be2e3f982bb8c36d181b
+      - name: Exact source preflight
         run: |
-          node --check tests/factory-real-production/run.cjs
           cd tests/factory-real-production
-          echo 'b0c872be57c0e1f3c7d7d07844b76b378e8ab967ee1a31c69c9cf4f685cb0c95  run.cjs' | sha256sum -c -
-          echo '62936e9f7c09495f3e9897f1c7f8320cc307657c40b6bd66a9ef1291e4705e67  pins.json' | sha256sum -c -
+          echo 'dd1e01faf11e063300ebbd8438e60fd5d94c19b85f370aa967dcf83100cd0c1f  run.cjs' | sha256sum -c -
+          echo '2dd1574dfe7608306904496ce882eeb7677c6d36c7c70439da6d6989ed6a0217  pins.json' | sha256sum -c -
           echo '44f13d2ba08f2dc84570dc5542b3872fd4773663e31717fd8982ed19f643e6f0  capture-classic.mjs' | sha256sum -c -
-          echo 'beeae776fd27061d819fbc41ed6fea9ef2dd744d9cef875ee85f65e85cfef930  index.candidate.html' | sha256sum -c -
-          echo 'fc6a6a5ec834a3bf0bd9b061f084d89c70ab9da2651476cca6bd7ae194052715  classic-world.candidate.mjs' | sha256sum -c -
-          echo '97933fce6ec6af783a4864241d81521f2dac2cc635d251f15dae237b1548f352  frame-bench.candidate.mjs' | sha256sum -c -
-          echo '930c590ff1e074e68cc430d9d9e34224ef0d23d2943aae17d5e504f078f888e1  nature-ground-loader.capture.mjs' | sha256sum -c -
-          echo '4a52e42feabb24e5a17b07d687f4e325b8313730969f672e1c59681e3ba5685e  terrain-prebake.mjs' | sha256sum -c -
-          echo 'f47cd597b371d5b1468409b3a605ef023bef8c4dd4b47287e731fffd605b232d  terrain-device-export.mjs' | sha256sum -c -
+          echo 'ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68  capture-west-checkpoints.mjs' | sha256sum -c -
+          echo 'b8dc3584e77cb049fb7371b8299582eef4ba55e60614408efc65746aaa7107d2  capture-central-garden.mjs' | sha256sum -c -
+          echo 'ea3062ed71443a5131cfe5a4daf0ac52b49745ab47548ee7add15982d142e041  compare-central-garden.mjs' | sha256sum -c -
+          echo '4dc4591e828bb30e244e0507fd4c0798474dca5041fac91cec7769025a8041f8  classic-world.candidate.mjs' | sha256sum -c -
+          echo 'fc304963722c18cd18fd1d40d3fb3403257c83d86882a1255998a8421e5ae045  central-tower-garden.mjs' | sha256sum -c -
+          node --check run.cjs
           for f in *.mjs; do node --check "$f"; done
           node run.cjs --verify-routes
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Immutable published mobile preview original runtime smoke
+      - name: Actual same-source garden boot
+        env:
+          GARDEN_PASS: ${{ matrix.pass }}
         run: node tests/factory-real-production/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-mobile-terrain-published-evidence
-          path: qa-mobile-terrain-published-evidence/
+          name: qa-central-garden-${{ matrix.pass }}
+          path: qa-central-garden-evidence/
+          if-no-files-found: warn
+  compare:
+    if: always()
+    needs: targeted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: qa-central-garden-*
+          path: comparison-input
+      - name: Compare native exact rows, navigation, view and resources
+        run: |
+          mkdir -p qa-central-garden-comparison
+          node tests/factory-real-production/compare-central-garden.mjs comparison-input/qa-central-garden-A/receipt.json comparison-input/qa-central-garden-B/receipt.json qa-central-garden-comparison/receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-central-garden-comparison
+          path: qa-central-garden-comparison/
           if-no-files-found: warn

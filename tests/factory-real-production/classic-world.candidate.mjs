@@ -653,6 +653,25 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         if(turboTreeFade)window.__turboPrep.phase="west-garden-plan";const westGarden=params.get('turboPrecinct044')==='1'&&village?planWesternPrecinctGarden(w,v,hierarchyLayout,village):null;
         if(westGarden&&!westGarden.routes.length)throw Error('Western garden route plan missing');
         const decor=westGarden?.decor||village?.decor||fDecor,layout=hierarchyLayout.concat(decor),res=natureGroundRes(v);
+        if(w.index===0&&(params.get('centralTowerGarden')==='1'||params.get('centralTowerGardenQA')==='1')&&params.get('garden1100')!=='1'){
+          const {planCentralTowerGarden,paintCentralTowerGarden}=await import('./central-tower-garden.mjs?v=1');
+          const plan=planCentralTowerGarden(w,v,layout,{enabled:true}),active=plan.applied&&params.get('centralTowerGarden')==='1';
+          if(active){layout.splice(0,layout.length,...plan.layout);const prior=natureArt.paintMeadow;natureArt.paintMeadow=(g,w,v,halo)=>{const n=prior(g,w,v,halo);paintCentralTowerGarden(g,plan);return n;};}
+          if(typeof window!=='undefined')window.centralTowerGardenInspect=()=>({ok:plan.ok,applied:active,reason:plan.reason||null,report:plan.report||null});
+          if(params.get('centralTowerGardenQA')==='1'&&typeof window!=='undefined')window.centralTowerGardenNativeWitness=()=>{
+            if(!plan.ok||!plan.report||!batches.length)return {ok:false,reason:'plan/actual batches unavailable'};
+            const expected=plan.report.rowKeys,chosen=new Set(),targets=[];
+            for(const row of expected){const p=active?row.after:row.before,found=batches.flatMap(b=>b.items.filter(a=>a.asset===row.asset&&Math.hypot(a.x-p[0],a.y-p[1])<.001).map(a=>({a,b})));
+              if(found.length!==1)return {ok:false,reason:'actual target absent/duplicate '+JSON.stringify(row)};
+              const {a,b}=found[0];chosen.add(a);targets.push({asset:a.asset,key:b.key,x:a.x,y:a.y,r:a.r,height:a.height,angle:a.angle,seed:a.seed,renderGround:a.renderGround,renderRadius:a.renderRadius,renderHeight:a.renderHeight,matrix:Array.from(a.matrix||[]),lods:b.lods?.map(i=>i.length/3)||[b.mesh.getTotalIndices()/3],vertices:b.mesh.getTotalVertices()});
+            }
+            if(chosen.size!==16||targets.some(r=>r.matrix.length!==16||!r.matrix.every(Number.isFinite)))return {ok:false,reason:'native matrix/row mismatch'};
+            const stable=batches.flatMap(b=>b.items.filter(a=>!chosen.has(a)).map(a=>[b.key,a.asset,a.x,a.y,a.r,a.height,a.angle,a.seed,a.renderGround,a.matrix]));
+            const sortRows=a=>a.map(x=>JSON.stringify(x)).sort().join('\n');let h=2166136261;const encoded=new TextEncoder().encode(sortRows(stable));for(const x of encoded)h=Math.imul(h^x,16777619)>>>0;
+            const geometry=batches.map(b=>[b.key,b.mesh.getTotalVertices(),b.lods?.map(i=>i.length/3)||[b.mesh.getTotalIndices()/3],b.items.length]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
+            return {ok:true,active,targets,expected,otherRows:{count:stable.length,fnv:h.toString(16)},geometry,resources:{meshes:scene.meshes.length,materials:scene.materials.length,textures:scene.textures.length,lights:scene.lights.length},sourceLayoutCount:layout.length};
+          };
+        }
         const garden1100=params.get('garden1100')==='1'&&w.index===0?applyGarden1100({layout,valley:v,world:w},{enabled:true}):null;
         const worldProfile=params.get('worldArt'),worldArt=composition&&['A','B','C'].includes(worldProfile)?await import('./world-composition-system.mjs?v=1'):null;
         if(worldArt)natureArt.paintComposition=g=>worldArt.paintWorldComposition(g,w,v,originalLayout,patches,worldProfile);
