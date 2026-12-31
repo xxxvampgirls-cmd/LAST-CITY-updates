@@ -7,10 +7,10 @@ on:
 permissions:
   contents: read
 jobs:
-  triple-parity:
+  triple-native:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,15 +20,18 @@ jobs:
         with:
           node-version: '22'
       - run: git fetch --no-tags --depth=1 origin 99845dc9666a31d954f2be2e3f982bb8c36d181b
-      - run: npm install --no-save playwright-core@1.55.1
-      - run: npx playwright-core install --with-deps chromium
-      - name: Actual dual versus triple authority and natural hero-defense witness
+      - run: node tests/los-shelter-hero-defense/run-native-fullmatch.cjs --verify-routes
         env:
           QA_REPO_ROOT: ${{ github.workspace }}
-        run: node tests/los-shelter-hero-defense/run-parity.cjs
+      - run: npm install --no-save playwright-core@1.55.1
+      - run: npx playwright-core install --with-deps chromium
+      - name: Actual triple full native Sakura match at phone-like browser resolution
+        env:
+          QA_REPO_ROOT: ${{ github.workspace }}
+        run: node tests/los-shelter-hero-defense/run-native-fullmatch.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: los-shelter-hero-defense-parity-evidence
-          path: los-shelter-hero-defense-parity-evidence/
+          name: los-shelter-hero-defense-native-evidence
+          path: los-shelter-hero-defense-native-evidence/
           if-no-files-found: warn
