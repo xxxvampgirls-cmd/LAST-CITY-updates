@@ -2,8 +2,8 @@
 // shared unlit blend material and bounded thin-instance buffers. No textures,
 // dynamic lights, postprocess, timers, collision, game state or asset fetch.
 const TAU=2*Math.PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),finite=Number.isFinite;
-const KINDS=new Set(['impact','trail','zone','wave','shield','dash','slow','respawn']);
-const PALETTE=[[.22,.92,.86],[1,.28,.22],[.94,.69,.37]];
+const KINDS=new Set(['impact','trail','zone','wave','shield','dash','slow','heal','respawn']);
+const PALETTE=[[.22,.92,.86],[1,.28,.22],[.94,.69,.37],[.46,.98,.29]];
 const hash=(seed,i)=>{let a=Math.imul((seed|0)^Math.imul(i+1,1597334677),2246822519);a=Math.imul(a^(a>>>13),3266489917);return ((a^(a>>>16))>>>0)/4294967296};
 function geometry(build){
  const positions=[],colors=[],indices=[],normals=[];
@@ -85,7 +85,7 @@ void main(){
   x*=unitScale;y*=unitScale;z*=unitScale;sx*=unitScale;sy*=unitScale;sz*=unitScale;
   // Column-major Y-axis rotation & positive scale. No Matrix/Vector allocation.
   m[o]=c*sx;m[o+1]=0;m[o+2]=-s*sx;m[o+3]=0;m[o+4]=0;m[o+5]=sy;m[o+6]=0;m[o+7]=0;m[o+8]=s*sz;m[o+9]=0;m[o+10]=c*sz;m[o+11]=0;m[o+12]=x;m[o+13]=y;m[o+14]=z;m[o+15]=1;
-  const col=PALETTE[team===allyTeam?0:team===0||team===1?1:2],j=q.count*4;
+  const col=PALETTE[team===3?3:team===allyTeam?0:team===0||team===1?1:2],j=q.count*4;
   for(let k=0;k<3;k++)q.colors[j+k]=col[k]+(1-col[k])*highlight;
   q.colors[j+3]=clamp(alpha,0,1);q.count++;return true;
  }
@@ -158,6 +158,15 @@ void main(){
       }
       put('streak',x-Math.sin(a)*17*p,y+9,z-Math.cos(a)*17*p,16*t+5,1,42*t+9,a,team,.83*fade,.48);
       put('arc',x,ground,z,18+16*p,1,18+16*p,a+Math.PI,team,.6*fade,.2);break;
+    case 'heal':
+      // Spring-green restoring rings rising from the actual healing position;
+      // one ring and two existing arcs, no emitter, light or new geometry.
+      if(e.variant==='classic-live-heal'){
+       const r=22+15*p,opacity=.10+.67*t;
+       put('ring',x,ground,z,r,1,r,a,team,opacity,.35);
+       put('arc',x,y+9+47*p,z,24-7*p,1,24-7*p,a+p*TAU,team,.12+.67*t,.46);
+       put('arc',x,y+16+42*p,z,24-7*p,1,24-7*p,a+p*TAU+Math.PI,team,.10+.55*t,.30);
+      }break;
     case 'slow':
       telegraphs++;put('zone',x,ground,z,25,1,25,a,team,.46+.12*flicker,.16);
       put('arc',x,ground+.4,z,32,1,32,a-p*TAU,team,.62,.31);

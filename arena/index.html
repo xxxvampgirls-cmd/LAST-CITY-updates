@@ -828,6 +828,7 @@ function masteryResult(info,id){
 }
 let lockedTarget=null,chaseUntil=0,nextChase=0,pendingHits=[],targetPref='auto',attackHeld=false,attackPointer=null,attackKeyHeld=false,noticeUntil=0;
 const smartCombatUI=new URLSearchParams(location.search).get('smartCombatUI')==='1';
+const premiumLiveHeal=new URLSearchParams(location.search).get('premiumEffectFactory')==='1'&&new URLSearchParams(location.search).get('premiumLiveHeal')==='1';
 let ultimateAimGesture=null,ultimateAimSuppressClick=false,ultimateAimCancelTarget=null;
 const smartCombatAim=smartCombatUI&&new URLSearchParams(location.search).get('smartCombatAim')==='1';
 let lordSiege=null,lordCaptures=[0,0];
@@ -3110,7 +3111,7 @@ function renderModern3D(detail){
  for(let i=fx.length-1;i>=0;i--){
   const f=fx[i];
   if(f.towerDust){if(towerDust.length<4&&nearScreen(f.a))towerDust.push(f);continue}
-  const combat=!f.float&&!f.readability&&combatFx.length<48;
+  const combat=(!f.float||f.healCue)&&!f.readability&&combatFx.length<48;
   if((combat||f.radius)&&nearScreen(f.a)){
    if(combat)combatFx.push({...f,life:f.life/f.max});
    if(f.radius)effects.push({x:f.a.x,y:f.a.y,r:f.radius*(1.05-f.life/f.max*.3),life:f.life/f.max});
@@ -4229,7 +4230,7 @@ function closeShop(restore=true){
  }
 }
 function toggleShop(opener){if($('shop').hidden)openShop(opener);else closeShop()}
-function spell(){if(kickoffActive()||!inMatch||over||paused||menuOpen||exitOpen||rotateBlocked||!alive(player)||spellCd>time)return;cancelRecall(player);let type=profile.spell;if(type==='hunt'){let z=near(player,camps.concat(bosses,nightTargets()),180);if(!z){say('Нет нейтральной цели рядом');return}hit(player,z,180);ray(player,z,'#f9d47b',6,false)}else if(type==='shield')player.shield=time+4;else player.hp=Math.min(player.max,player.hp+90);spellCd=time+22;say('Боевой модуль активирован')}
+function spell(){if(kickoffActive()||!inMatch||over||paused||menuOpen||exitOpen||rotateBlocked||!alive(player)||spellCd>time)return;cancelRecall(player);let type=profile.spell;if(type==='hunt'){let z=near(player,camps.concat(bosses,nightTargets()),180);if(!z){say('Нет нейтральной цели рядом');return}hit(player,z,180);ray(player,z,'#f9d47b',6,false)}else if(type==='shield')player.shield=time+4;else {const oldHP=player.hp;player.hp=Math.min(player.max,player.hp+90);const gain=player.hp-oldHP;if(premiumLiveHeal&&idx===0&&gain>0)fx.push({a:{x:player.x,y:player.y},float:'+'+Math.max(1,Math.round(gain)),col:'#9be89b',life:1,max:1,healCue:{owner:player.team*5+player.i,amount:gain}});}spellCd=time+22;say('Боевой модуль активирован')}
 $('lobby').addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.disabled)return;let d=b.dataset;quietAudio?.cue(1,d.hero!==undefined?1:d.map!==undefined?3:5);if(d.page){const startPets=b.matches('.lc-v2-companion'),finishPets=page==='pets'&&d.page==='home';go(d.page);if(startPets)$('hub').querySelector('[data-companion][aria-pressed="true"]')?.focus({preventScroll:true});if(finishPets)$('hub').querySelector('.lc-v2-companion')?.focus({preventScroll:true});return}if(d.talismanEquip){equipTalisman(d.talismanEquip);return}if(d.action==='openTalisman'){openTalisman();return}if(d.action==='clearTalisman'){clearTalisman();return}if(d.petEmote!==undefined){choosePetEmote(d.petEmote);return}if(d.masteryTitle!==undefined&&masteryCore){const chosen=masteryCore.equip(profile.mastery,selected,d.masteryTitle);if(chosen.ok){profile.mastery=chosen.state;save();renderHub();$('hub').querySelector('[data-mastery-title="'+chosen.state.heroes[selected]?.title+'"]')?.focus({preventScroll:true});}return}if(d.companion){profile.companions=classicCompanionRoster.equip(profile.companions,selected,d.companion,companionDefault());save();renderHub();document.querySelector('[data-companion="'+companionFor(selected).id+'"]')?.focus({preventScroll:true});return}if(d.hero!==undefined){if(selected===+d.hero)return;selected=+d.hero;profile.hero=selected;save();renderHub();return}if(d.map!==undefined){mapPick=+d.map;profile.map=mapPick;save();if(page==='home')syncLobbyMap();else renderHub();return}if(d.spell){profile.spell=d.spell;save();renderHub();return}if(d.tier){begin('challenge',+d.tier);return}
 if(d.action==='evolution'){location.href='./evolution.html';return}if(d.action==='play')begin();if(d.action==='guide')begin('classic',1,true);if(d.action==='heroUpgrade'){let l=heroLevel(selected);if(profile.coins<l*100){toast('Недостаточно монет');return}if(l<10){profile.coins-=l*100;profile.levels[selected]=l+1;save();renderHub();economyAudio?.play('buy')}}
 if(d.action==='petUpgrade'){let l=petLevel(selected);if(l&&l<10&&profile.coins>=l*80){profile.coins-=l*80;profile.pets[selected]=l+1;save();renderHub();economyAudio?.play('buy')}else toast('Недостаточно монет или спутник закрыт')}
