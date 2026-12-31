@@ -2,15 +2,28 @@ name: Classic Real Factory Production (CI only)
 on:
   pull_request:
     paths:
-      - 'tests/los-shelter-hero-defense/**'
+      - 'tests/factory-real-production*/**'
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
 jobs:
-  triple-native:
+  targeted:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: south-horizon
+            pass: A
+          - package: south-horizon
+            pass: B
+          - package: ground-coordinate
+            pass: A
+    env:
+      FACTORY_PASS: ${{ matrix.pass }}
+      QA_MASS_OUT: qa-${{ matrix.package }}-evidence
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,18 +33,47 @@ jobs:
         with:
           node-version: '22'
       - run: git fetch --no-tags --depth=1 origin 99845dc9666a31d954f2be2e3f982bb8c36d181b
-      - run: node tests/los-shelter-hero-defense/run-native-fullmatch.cjs --verify-routes
-        env:
-          QA_REPO_ROOT: ${{ github.workspace }}
+      - name: Exact source preflight
+        run: |
+          cd tests/factory-real-production-${{ matrix.package }}
+          sha256sum -c source-sha256.txt
+          node --check run.cjs
+          for f in *.mjs; do node --check "$f"; done
+          node --test compare.test.mjs
+          node run.cjs --verify-routes
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Actual triple full native Sakura match at phone-like browser resolution
-        env:
-          QA_REPO_ROOT: ${{ github.workspace }}
-        run: node tests/los-shelter-hero-defense/run-native-fullmatch.cjs
+      - name: Actual south horizon or corrected ground capture
+        run: node tests/factory-real-production-${{ matrix.package }}/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: los-shelter-hero-defense-native-evidence
-          path: los-shelter-hero-defense-native-evidence/
+          name: qa-${{ matrix.package }}-${{ matrix.pass }}
+          path: qa-${{ matrix.package }}-evidence/
+          if-no-files-found: warn
+  compare-south:
+    if: always()
+    needs: targeted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: qa-south-horizon-*
+          path: comparison-input
+      - run: |
+          mkdir -p comparison-result
+          node tests/factory-real-production-south-horizon/compare-combined.mjs comparison-input/qa-south-horizon-A/receipt.json comparison-input/qa-south-horizon-B/receipt.json comparison-result/receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-south-horizon-comparison
+          path: comparison-result/receipt.json
           if-no-files-found: warn

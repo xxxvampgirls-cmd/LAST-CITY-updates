@@ -1,0 +1,5 @@
+import fs from 'node:fs';import {compareHorizon,compareLair} from './capture-packages.mjs';
+const [pa,pb,out]=process.argv.slice(2),read=p=>{try{return JSON.parse(fs.readFileSync(p,'utf8'));}catch{return null;}},A=read(pa),B=read(pb);
+const ready=z=>z?.gates?.actualGame===true&&z.gates.exactRoutes===true&&z.gates.strictReady===true&&z.gates.noErrors===true;
+const shared=()=>{if(!A||!B||A.base!==B.base||A.tree!==B.tree)return false;const rows=z=>Object.entries(z.sourceRows||{}).map(([k,v])=>[k.split('?')[0],v.sha256,v.bytes]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));return JSON.stringify(rows(A))===JSON.stringify(rows(B))&&JSON.stringify(A.externalRows)===JSON.stringify(B.externalRows);};
+const scope=shared(),horizon=compareHorizon(A?.horizon,B?.horizon,ready(A)&&ready(B)&&scope),lair=compareLair(A?.lair,B?.lair),r={status:horizon.status,sharedRoutes:scope,horizon,lair,limits:'One changed test only, actual native day/night source and camera, no art acceptance or phone FPS; lair diagnosis separate read-only verdict.'};fs.writeFileSync(out,JSON.stringify(r,null,2));console.log(JSON.stringify(r));if(r.status==='HOLD')process.exitCode=1;

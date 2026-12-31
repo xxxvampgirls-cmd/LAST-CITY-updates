@@ -1,0 +1,44 @@
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const specs={
+ east:{count:2,sites:[{id:'east-dry-minus',x:2439.0465047367693,y:2887.9534952632307,yaw:0,pitch:8,zoom:.78},{id:'east-dry-plus',x:2666.464609173824,y:2622.2150202166285,yaw:Math.PI/8,pitch:8,zoom:.78}],modes:[true,false]},
+ verge:{count:4,sites:[{id:'verge-allied',x:300,y:2700,yaw:Math.atan2(2835-2684.0914984880005,165-231.42156883196705),pitch:8,zoom:.78},{id:'verge-enemy',x:2700,y:300,yaw:Math.atan2(2835-2684.0914984880005,165-231.42156883196705)-Math.PI,pitch:8,zoom:.78}],modes:[false,false]}
+};
+const sceneToggle=(p,on)=>p.evaluate(on=>{const B=window.BABYLON,canvas=document.getElementById('artScene'),ss=(B.Engine.Instances||B.EngineStore.Instances).flatMap(e=>e.scenes).filter(s=>!s.isDisposed&&s.activeCamera&&s.getEngine().getRenderingCanvas()===canvas);if(ss.length!==1||typeof ss[0].animationsEnabled!=='boolean')throw Error('actual animation scene not unique');const s=ss[0],before=s.animationsEnabled;if(on!==null)s.animationsEnabled=on;return before},on);
+async function collect(p){return p.evaluate(()=>{
+ if(!inMatch||over||assetLoading||!alive(player))throw Error('live match required');
+ const B=window.BABYLON,canvas=document.getElementById('artScene'),ss=(B.Engine.Instances||B.EngineStore.Instances).flatMap(e=>e.scenes).filter(s=>!s.isDisposed&&s.activeCamera&&s.getEngine().getRenderingCanvas()===canvas);if(ss.length!==1)throw Error('actual scene ambiguity');
+ const scene=ss[0],e=window.eastDryTerracesInspect?.(),v=window.citadelVergeInspect?.(),ep=window.eastDryTerracesPreviewInspect?.(),vp=window.citadelVergePreviewInspect?.();
+ const ts=scene.textures.filter(t=>t.name===ep?.texture&&typeof t.getContext==='function'),ms=scene.materials.filter(m=>m.name==='moss / limestone'&&m.diffuseTexture===ts[0]);if(ts.length!==1||ms.length!==1||ep.texture!==vp?.texture)throw Error('actual garden atlas/material binding not unique');
+ const meshes=scene.meshes.filter(m=>m.material===ms[0]&&m.getTotalIndices()>0).map(m=>[m.name,m.getTotalIndices(),m.getTotalVertices()]);
+ const nav=[];for(let x=100;x<=2900;x+=100)for(let y=100;y<=2900;y+=100)nav.push([free(x,y,heroRadius(player)),!!inCover({x,y})]);
+ return {east:e,verge:v,ep,vp,nav,heroRadius:heroRadius(player),footprints:window.classicFootprints,bases:bases.map(b=>({x:b.x,y:b.y,team:b.team})),binding:{texture:ts[0].name,material:ms[0].name,size:ts[0].getSize(),meshes},resources:{materials:scene.materials.length,textures:scene.textures.length,lights:scene.lights.length}};
+ })}
+const switchBoth=(p,k,on)=>p.evaluate(({k,on})=>{const f=k==='east'?window.setEastDryTerracesPreview:window.setCitadelVergePreview;if(typeof f!=='function')throw Error('preview unavailable '+k);const r=f(on);if(r.enabled!==on||r.texture!=='garden atlas')throw Error('preview toggle drift');return r},{k,on});
+// Bounded independent QA canvas; never read back the full atlas. Crops copied in device-pixel coordinates.
+async function cropHashes(p){return p.evaluate(async()=>{
+ const e=window.eastDryTerracesInspect(),ep=window.eastDryTerracesPreviewInspect(),vp=window.citadelVergePreviewInspect(),B=window.BABYLON,canvas=document.getElementById('artScene'),ss=(B.Engine.Instances||B.EngineStore.Instances).flatMap(z=>z.scenes).filter(s=>!s.isDisposed&&s.activeCamera&&s.getEngine().getRenderingCanvas()===canvas);if(ss.length!==1)throw Error('actual crop scene');
+ const t=ss[0].textures.filter(t=>t.name===ep.texture&&typeof t.getContext==='function');if(t.length!==1||ep.texture!==vp.texture)throw Error('actual crop atlas');const src=t[0].getContext().canvas,W=src.width,H=src.height,sc=W/3000;
+ const east=e.paint.stats.map(({region:[x,y,x1,y1]})=>[x,y,x1-x,y1-y]),verge=vp.regions,all=[...east,...verge];
+ if(east.length!==2||verge.length!==4||all.some(([x,y,w,h])=>![x,y,w,h].every(Number.isInteger)||w*h>65000||w<=0||h<=0||x<0||y<0||x+w>W||y+h>H))throw Error('bounded crop scope');
+ for(let i=0;i<all.length;i++)for(let j=0;j<i;j++){const [x,y,w,h]=all[i],[a,b,c,d]=all[j];if(x<a+c&&a<x+w&&y<b+d&&b<y+h)throw Error('crop overlap');}
+ const digest=async (bytes)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('');
+ const read=(x,y,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(src,x,y,w,h,0,0,w,h);return g.getImageData(0,0,w,h).data};
+ const rects=async rs=>Promise.all(rs.map(async r=>({rect:r,hash:await digest(read(...r))})));
+ const crest=[];for(const [x,y] of [[300,2700],[2700,300]]){const r=124*sc,x0=Math.floor(x*sc-r),y0=Math.floor(y*sc-r),n=Math.ceil(2*r)+2,img=read(x0,y0,n,n),out=[];for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(Math.hypot(x0+i+.5-x*sc,y0+j+.5-y*sc)<r){const k=(j*n+i)*4;for(let a=0;a<4;a++)out.push(img[k+a]);}crest.push({x,y,bytes:out.length,hash:await digest(Uint8Array.from(out))});}
+ return {east:await rects(east),verge:await rects(verge),crest};
+ })}
+async function captureRegion(p,dir,commit,capture,checkpoints,key){const other=key==='east'?'verge':'east',s=specs[key],initial=await collect(p);if(!initial[key]?.ok||!initial[key]?.applied||initial[key].paint.painted!==s.count||!initial.binding.meshes.length)throw Error('actual ground provider missing '+key);
+ const groups=[],errors=[];const old=await sceneToggle(p,null);if(old!==true)throw Error('animation baseline drift');
+ try{await switchBoth(p,other,false);for(const site of s.sites)for(const [phase,clock,third] of [['day',150,s.modes[0]],['night',390,s.modes[1]]]){const previews=[],crops=[];try{
+  const lanes=[['A',false],['B',true],['A2',false]].map(([id,on])=>({id,apply:async()=>{await sceneToggle(p,false);previews.push(await switchBoth(p,key,on));if(groups.length===0)crops.push(await cropHashes(p));}}));
+  const frames=await checkpoints(p,dir,commit,capture,{sites:[site],modes:[third],phases:[[phase,clock]],lanes});groups.push({site:site.id,phase,frames,previews,crops});
+ }catch(e){errors.push({site:site.id,phase,error:String(e.stack||e)});}finally{await sceneToggle(p,old);}}
+ }finally{await switchBoth(p,key,true);await switchBoth(p,other,true);await sceneToggle(p,old);}
+ const after=await collect(p);return {initial,after,groups,errors,restored:after.ep.enabled&&after.vp.enabled&&(await sceneToggle(p,null))===old};}
+export async function capturePackages(p,d,c,capture,checkpoints,pass,report,save){report.captureErrors={};for(const k of Object.keys(specs)){try{report[k]=await captureRegion(p,d,c,capture,checkpoints,k);}catch(e){report.captureErrors[k]=String(e.stack||e);}finally{save();}}}
+const context=(a,b)=>a?.native&&b?.native&&a.commit===b.commit&&['time','phase','backend','quality','dpr','zoom','poseMeshCount','poseSemanticSha256'].every(k=>a[k]===b[k])&&a.poseMeshCount>0&&a.animationsEnabled===false&&b.animationsEnabled===false&&['actor','camera','light','resolution','viewport'].every(k=>same(a[k],b[k]));
+const budget=(a,b)=>Number.isFinite(a?.draws)&&a.draws===b?.draws&&Number.isFinite(a?.indices)&&a.indices===b.indices&&a.shaderVariants>0&&a.shaderVariants===b.shaderVariants&&a.shaderKeysSha256===b.shaderKeysSha256&&a.shaderCount===b.shaderCount;
+export function compareWorld(W,k){if(!W?.initial)return {pass:false,reason:'missing native receipt'};const a=W.initial,b=W.after,other=k==='east'?'verge':'east',count=specs[k].count,coverage=W.groups.length===4&&!W.errors.length&&W.groups.every(g=>g.frames.length===3&&g.previews.length===3),crop=W.groups[0]?.crops;
+ const gates={paint:a[k]?.ok&&a[k]?.applied&&a[k]?.paint.painted===count&&a[k]?.paint.readbacks===0&&['addedGeometry','addedDraws','addedTextures'].every(x=>a[k]?.report[x]===0),binding:a.binding.meshes.length>0&&same(a.binding,b.binding),resources:same(a.resources,b.resources),nav:a.nav.length===841&&same(a.nav,b.nav)&&same(a.footprints,b.footprints)&&same(a.bases,b.bases)&&a.heroRadius===b.heroRadius,restored:W.restored&&same(a.east,b.east)&&same(a.verge,b.verge),coverage,cropChanged:crop?.length===3&&crop.every(x=>x[k].length===count)&&crop[0][k].every((x,i)=>x.hash!==crop[1][k][i].hash)&&same(crop[0][k],crop[2][k]),otherCrops:crop?.length===3&&same(crop[0][other],crop[1][other])&&same(crop[0][other],crop[2][other]),protectedCrest:crop?.length===3&&crop.every(x=>x.crest.length===2&&x.crest.every(y=>y.bytes>0))&&same(crop[0].crest,crop[1].crest)&&same(crop[0].crest,crop[2].crest),noOp:coverage&&W.groups.every(g=>context(g.frames[0],g.frames[2])&&budget(g.frames[0],g.frames[2])&&g.frames[0].sha256===g.frames[2].sha256&&g.frames[0].poseSha256===g.frames[2].poseSha256),context:coverage&&W.groups.every(g=>context(g.frames[0],g.frames[1])),budget:coverage&&W.groups.every(g=>budget(g.frames[0],g.frames[1])),changed:coverage&&W.groups.every(g=>g.frames[0].sha256!==g.frames[1].sha256)};
+ return {pass:Object.values(gates).every(x=>x===true),gates};
+}
