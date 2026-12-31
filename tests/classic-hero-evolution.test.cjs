@@ -1,9 +1,16 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const html=fs.readFileSync(require('node:path').resolve(__dirname,'../arena/index.html'),'utf8');
-function setup(){
- const ctx=vm.createContext({window:{axeNinja:true,classicLead:'Ниндзя'},mode:'classic',idx:0,inMatch:true,over:false,time:10,alive:h=>h.hp>0,campCooldown:(h,s)=>s*(h.boon||1),duelSameSpace:()=>true,D:()=>80,lineClear:()=>true,towerProtected:()=>false,sakuraReadability:()=>true,duelIn:()=>false,fx:[],pendingHits:[],motion:()=>{},heroStyle:()=>0,ultimateAudio:null,quietAudio:null,playTone:()=>{},heroes:[]});
+function setup(search=""){
+ const ctx=vm.createContext({URLSearchParams,location:{search},window:{axeNinja:true,classicLead:'Ниндзя'},mode:'classic',idx:0,inMatch:true,over:false,time:10,alive:h=>h.hp>0,campCooldown:(h,s)=>s*(h.boon||1),duelSameSpace:()=>true,D:()=>80,lineClear:()=>true,towerProtected:()=>false,sakuraReadability:()=>true,duelIn:()=>false,fx:[],pendingHits:[],motion:()=>{},heroStyle:()=>0,ultimateAudio:null,quietAudio:null,playTone:()=>{},heroes:[]});
  const start=html.indexOf('const ULTIMATES=['),end=html.indexOf('const waveCells=',start);
  vm.runInContext(html.match(/const tacticsEnabled=.*?;/)?.[0],ctx);
+ // The isolated VM must evaluate the same opt-in declarations as the browser,
+ // not assume a different default or skip the actual heroUltimate branch.
+ for(const flag of ['smartCombatUI','smartCombatAim']){
+  const declaration=html.match(new RegExp('^const '+flag+'=.*?;','m'))?.[0];
+  assert.ok(declaration,'missing arena declaration '+flag);
+  vm.runInContext(declaration,ctx);
+ }
  vm.runInContext(html.slice(start,end),ctx);
  return ctx;
 }
@@ -38,3 +45,24 @@ test('unselected player and bots have unchanged cooldown, damage and timers',()=
  const c=setup(),h=hero(2),b=hero(7),enemy=hero(3);c.player=h;c.heroes=[h,b,enemy];assert.equal(c.heroUltimate(h,[enemy]),true);assert.equal(h.ult,26);assert.equal(c.pendingHits[0].amount,108);assert.equal(h.shield,14);assert.equal(c.heroUltimate(b,[enemy]),true);assert.equal(b.ult,26);assert.equal(c.pendingHits[1].amount,104);
 });
 
+
+test('directional Oni is explicit opt-in, preserves the original cone, damage and cooldown, and never turns bots',()=>{
+ for(const search of ['', '?smartCombatAim=1', '?smartCombatUI=1', '?smartCombatUI=1&smartCombatAim=1']){
+  const c=setup(search),h=hero(3),east=hero(8),west=hero(9);
+  east.x=80;west.x=-80;c.player=h;c.heroes=[h,east,west];
+  const enabled=search.includes('smartCombatUI=1')&&search.includes('smartCombatAim=1');
+  const preview=c.heroEvolutionPreview(h,'normal');
+  assert.equal(c.heroUltimate(h,[east,west],Math.PI),true);
+  close(h.angle,enabled?Math.PI:0);
+  assert.equal(c.pendingHits.length,1);
+  assert.equal(c.pendingHits[0].b,enabled?west:east);
+  close(c.pendingHits[0].amount,preview.damage);close(h.ult-c.time,preview.cooldown);
+ }
+ const c=setup('?smartCombatUI=1&smartCombatAim=1'),player=hero(0),bot=hero(8),east=hero(3),west=hero(4);
+ east.x=80;west.x=-80;c.player=player;c.heroes=[player,bot,east,west];
+ assert.equal(c.heroUltimate(bot,[east,west],Math.PI),true);
+ close(bot.angle,0);assert.equal(c.pendingHits.length,1);assert.equal(c.pendingHits[0].b,east);
+ const other=hero(6);c.heroes=[other,east,west];c.player=other;
+ assert.equal(c.heroUltimate(other,[east,west],Math.PI),true);close(other.angle,0);
+ assert.equal(c.pendingHits[1].b,east);
+});
