@@ -3,27 +3,23 @@
 // one ordinary fixed-step 5x5 terminal, actual result retry, active-page reload.
 // No game source edits, no media requests, no physical FPS claim.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
-const cfg=require('./pins.json');const pass=process.env.GARDEN_PASS||'A';assert.ok(['A','B'].includes(pass));
-const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||'qa-central-garden-evidence');
+const cfg=require('./pins.json');
+const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||'qa-west-drift-evidence');
 const git=(...a)=>execFileSync('git',a,{cwd:repo,maxBuffer:32*1024*1024}).toString();
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),blob=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const media=/\.(?:mp3|ogg|wav|m4a|aac|flac|opus|mp4|webm)(?:\?|$)/i;
 const mime={html:'text/html;charset=utf-8',js:'text/javascript',mjs:'text/javascript',css:'text/css',json:'application/json',glb:'model/gltf-binary',gltf:'model/gltf+json',png:'image/png',webp:'image/webp',svg:'image/svg+xml',jpg:'image/jpeg',jpeg:'image/jpeg',wasm:'application/wasm',woff2:'font/woff2',ktx2:'image/ktx2'};
 const routes={
-  "classic-world.mjs": [
-    "classic-world.candidate.mjs",
-    "4dc4591e828bb30e244e0507fd4c0798474dca5041fac91cec7769025a8041f8"
-  ],
-  "central-tower-garden.mjs": [
-    "central-tower-garden.mjs",
-    "fc304963722c18cd18fd1d40d3fb3403257c83d86882a1255998a8421e5ae045"
+  "atmosphere.mjs": [
+    "atmosphere.west-drift.candidate.mjs",
+    "a1aba3a655ceb7dfabaa9fe15ac346d3c66b7baa007547d438736180e27c2da7"
   ]
 };
 for(const [route,[file,digest]] of Object.entries(routes)){assert.equal(sha(fs.readFileSync(path.join(__dirname,file))),digest,'exact local override pin '+route);}
 if(process.argv.includes('--verify-routes')){console.log('All exact override route hashes verified: '+Object.keys(routes).length);process.exit(0);}
 const {chromium}=require('playwright-core');
 fs.mkdirSync(output,{recursive:true});
-const report={scope:'existing .11.5 original published base plus exact central tower garden two boot comparison; no deployment or physical FPS claim',status:'HOLD',base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
+const report={scope:'existing .11.5 original published base plus only WEST existing particle drift; no deployment or physical FPS claim',status:'HOLD',base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
 const save=()=>{fs.writeFileSync(path.join(output,'receipt.json.tmp'),JSON.stringify(report,null,2));fs.renameSync(path.join(output,'receipt.json.tmp'),path.join(output,'receipt.json'))};
 let browser,server,p;
 (async()=>{try{
@@ -44,7 +40,7 @@ let browser,server,p;
   if(range){const start=+range[1],end=range[2]?Math.min(+range[2],b.length-1):b.length-1;if(start>end||start>=b.length){res.writeHead(416).end();return}const data=b.subarray(start,end+1);res.writeHead(206,{'Content-Type':type,'Content-Length':data.length,'Content-Range':`bytes ${start}-${end}/${b.length}`,'Accept-Ranges':'bytes'});res.end(data);return}
   res.writeHead(200,{'Content-Type':type,'Content-Length':b.length,'Cache-Control':'no-store'});res.end(b)
  }catch(e){report.errors.push('source:'+e.message);save();res.writeHead(409).end()}});
- await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/?'+cfg.query+'&centralTowerGarden='+(pass==='B'?'1':'0');report.url=url;
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/?'+cfg.query;report.url=url;
  browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});report.browser=browser.version();
  p=await browser.newPage({viewport:{width:832,height:384},deviceScaleFactor:1.44,hasTouch:true,isMobile:true,serviceWorkers:'block'});
  const pending=new Set(),blocked=new Set();
@@ -62,9 +58,13 @@ let browser,server,p;
  await p.goto(url,{waitUntil:'domcontentloaded',timeout:90000});await p.waitForFunction(()=>window.BABYLON&&window.LAST_CITY_TEST&&document.querySelector('#lobby [data-action=play]'),null,{timeout:90000});if(await p.locator('#skipIntro').isVisible())await p.locator('#skipIntro').click();
  const start=Date.now();await play().click({timeout:45000});await p.waitForFunction(()=>inMatch&&active3D&&!assetLoading&&time>.25&&modernRenderer?.info().riggedHeroes===10&&!$('artScene').hidden,null,{timeout:300000});
  report.readyMs=Date.now()-start;report.ready=await p.evaluate(()=>({valid,lab:CLASSIC_LAB_BUILD,hero:player.i,side,rigs:modernRenderer.info().riggedHeroes,factory:window.premiumEffectFactoryInspect?.()}));assert.ok(report.ready.valid&&report.ready.lab==='046.11.5'&&report.ready.hero===0&&report.ready.side===0&&report.ready.rigs===10);save();
- const {captureGardenPass}=await import('./capture-central-garden.mjs'),{captureClassic}=await import('./capture-classic.mjs'),{captureWestCheckpoints}=await import('./capture-west-checkpoints.mjs');
- report.garden=await captureGardenPass(p,output,cfg.base,captureClassic,captureWestCheckpoints,{pass});save();
- report.gates={actualGame:report.ready?.valid===true&&report.ready?.rigs===10,gardenWitness:report.garden?.witness?.ok===true&&report.garden?.witness?.targets?.length===16&&report.garden?.nav?.length===841,actualFrames:report.garden?.frames?.length===4,exactRoutes:Object.keys(routes).every(n=>Object.entries(report.sourceRows).some(([k,v])=>k.startsWith('/'+n)&&v.override&&v.served>0)),strictReady:report.readyMs<=90000,noErrors:!report.errors.length};
+ const {captureWestDrift}=await import('./capture-west-drift.mjs'),{captureClassic}=await import('./capture-classic.mjs'),{captureWestCheckpoints}=await import('./capture-west-checkpoints.mjs');
+ // One frozen actual match across every case. Inner camera helper restores to frozen state.
+ const prior=await p.evaluate(()=>{const s={paused,freezeUntil,accumulator};paused=true;freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;return s;});
+ try { report.west=await captureWestDrift(p,output,cfg.base,captureClassic,captureWestCheckpoints,{onGroup:groups=>{report.west=groups;save();}}); }
+ finally {await p.evaluate(s=>{paused=s.paused;freezeUntil=s.freezeUntil;accumulator=s.accumulator},prior);}
+ save();
+ report.gates={actualGame:report.ready?.valid===true&&report.ready?.rigs===10,actualFrames:report.west?.length===4&&report.west.every(g=>g.rows.length===8&&g.verdict.status==='TECHNICAL_PASS_ART_PENDING'),exactRoutes:Object.keys(routes).every(n=>Object.entries(report.sourceRows).some(([k,v])=>k.startsWith('/'+n)&&v.override&&v.served>0)),strictReady:report.readyMs<=90000,noErrors:!report.errors.length};
  report.status=Object.values(report.gates).every(Boolean)?'NATIVE_PASS_PENDING_ART':'HOLD';save();console.log(JSON.stringify(report.gates));if(report.status==='HOLD')process.exitCode=1;
  }catch(e){report.status='HOLD';report.error=e.stack;save();console.error(e.stack);process.exitCode=1}
  finally{await browser?.close();if(server)await new Promise(r=>server.close(r))}

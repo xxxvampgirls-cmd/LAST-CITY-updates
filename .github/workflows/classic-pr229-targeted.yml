@@ -11,10 +11,6 @@ jobs:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        pass: [A, B]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,52 +23,22 @@ jobs:
       - name: Exact source preflight
         run: |
           cd tests/factory-real-production
-          echo 'dd1e01faf11e063300ebbd8438e60fd5d94c19b85f370aa967dcf83100cd0c1f  run.cjs' | sha256sum -c -
-          echo '2dd1574dfe7608306904496ce882eeb7677c6d36c7c70439da6d6989ed6a0217  pins.json' | sha256sum -c -
+          echo '004c96fb30d13093da2f00dcd14d7b4a7b78c8d8a795795190089680ecb6f9bb  run.cjs' | sha256sum -c -
+          echo '185a636729e9102e6d2e28ae88dd3d057896078ce65ea4d7e8050b3f58e218f1  pins.json' | sha256sum -c -
           echo '44f13d2ba08f2dc84570dc5542b3872fd4773663e31717fd8982ed19f643e6f0  capture-classic.mjs' | sha256sum -c -
           echo 'ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68  capture-west-checkpoints.mjs' | sha256sum -c -
-          echo 'b8dc3584e77cb049fb7371b8299582eef4ba55e60614408efc65746aaa7107d2  capture-central-garden.mjs' | sha256sum -c -
-          echo 'ea3062ed71443a5131cfe5a4daf0ac52b49745ab47548ee7add15982d142e041  compare-central-garden.mjs' | sha256sum -c -
-          echo '4dc4591e828bb30e244e0507fd4c0798474dca5041fac91cec7769025a8041f8  classic-world.candidate.mjs' | sha256sum -c -
-          echo 'fc304963722c18cd18fd1d40d3fb3403257c83d86882a1255998a8421e5ae045  central-tower-garden.mjs' | sha256sum -c -
+          echo '3ae444faaa31430798562ac29662fff92bf6d212dee440abf6d16f916ec19e8a  capture-west-drift.mjs' | sha256sum -c -
+          echo 'a1aba3a655ceb7dfabaa9fe15ac346d3c66b7baa007547d438736180e27c2da7  atmosphere.west-drift.candidate.mjs' | sha256sum -c -
           node --check run.cjs
           for f in *.mjs; do node --check "$f"; done
           node run.cjs --verify-routes
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Actual same-source garden boot
-        env:
-          GARDEN_PASS: ${{ matrix.pass }}
+      - name: Actual WEST night drift, matched A/B/A2 and day
         run: node tests/factory-real-production/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-central-garden-${{ matrix.pass }}
-          path: qa-central-garden-evidence/
-          if-no-files-found: warn
-  compare:
-    if: always()
-    needs: targeted
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: qa-central-garden-*
-          path: comparison-input
-      - name: Compare native exact rows, navigation, view and resources
-        run: |
-          mkdir -p qa-central-garden-comparison
-          node tests/factory-real-production/compare-central-garden.mjs comparison-input/qa-central-garden-A/receipt.json comparison-input/qa-central-garden-B/receipt.json qa-central-garden-comparison/receipt.json
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: qa-central-garden-comparison
-          path: qa-central-garden-comparison/
+          name: qa-west-drift-native
+          path: qa-west-drift-evidence/
           if-no-files-found: warn
