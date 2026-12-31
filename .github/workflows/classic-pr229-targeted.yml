@@ -16,12 +16,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: scarab-monument
+          - package: directional
             pass: A
-            path: tests/factory-real-production-monument
-          - package: scarab-monument
-            pass: B
-            path: tests/factory-real-production-monument
+            path: tests/smart-combat-ui/directional-mouse-retry
     outputs:
       run_fixture: ${{ steps.fixture_scope.outputs.run }}
     env:
@@ -38,7 +35,7 @@ jobs:
       - name: Only new coordinated fixtures
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Monument-Float32-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Directional-Mouse-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -49,9 +46,7 @@ jobs:
         run: git checkout a71a22d0096f517f996798521b1166415fde208f -- arena
       - name: Exact source preflight
         if: steps.fixture_scope.outputs.run == 'true'
-        run: |
-          node --test ${{ matrix.path }}/compare.test.mjs
-          node ${{ matrix.path }}/run.cjs --verify-routes
+        run: node ${{ matrix.path }}/run.cjs --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'
@@ -64,30 +59,4 @@ jobs:
         with:
           name: qa-${{ matrix.package }}-${{ matrix.pass }}
           path: qa-sync-evidence/
-          if-no-files-found: warn
-  compare-monument:
-    if: always() && needs.targeted.outputs.run_fixture == 'true'
-    needs: targeted
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          pattern: qa-scarab-monument-*
-          path: comparison-input
-      - run: |
-          mkdir -p qa-monument-comparison
-          node tests/factory-real-production-monument/compare-combined.mjs comparison-input/qa-scarab-monument-A/receipt.json comparison-input/qa-scarab-monument-B/receipt.json qa-monument-comparison
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: qa-scarab-monument-comparison
-          path: qa-monument-comparison/receipt.json
           if-no-files-found: warn
