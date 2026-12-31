@@ -7,14 +7,10 @@ on:
 permissions:
   contents: read
 jobs:
-  targeted:
+  minion-authority:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        pass: [A, B]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,61 +20,22 @@ jobs:
         with:
           node-version: '22'
       - run: git fetch --no-tags --depth=1 origin 99845dc9666a31d954f2be2e3f982bb8c36d181b
-      - name: Exact source preflight
+      - name: Exact source and syntax
         run: |
-          cd tests/factory-real-production
-          echo '2cf067e32460acb642d811c63d9c92d89fe18c77e4ad5021fec857c10cd54605  run.cjs' | sha256sum -c -
-          echo '0d5e62748ab15c54e5bb133535b20c7ded59a54fb484961672336da7d9b7b280  pins.json' | sha256sum -c -
-          echo '44f13d2ba08f2dc84570dc5542b3872fd4773663e31717fd8982ed19f643e6f0  capture-classic.mjs' | sha256sum -c -
-          echo '055349e59e976a7b41de51f2401be71ea4fea0dee3905e4db308bf6ca83cb10e  capture-phone-warm.mjs' | sha256sum -c -
-          echo 'b66bd5f8de3ac8f708b7b78b312b5cbaa3857aed721b4102a9c47b842db9a21f  compare-phone-warm.mjs' | sha256sum -c -
-          echo '9246c04dd9ec928988a9b03adc9e115235b95211c804cf75d296637a5586bffe  babylon-engine.native-qa.mjs' | sha256sum -c -
-          echo 'ec4dac872945574c2f08180d62aacfb664584603b249a2b0df2ed5dbd2787948  shader-owner-warmup.mjs' | sha256sum -c -
-          echo 'f9e9036de0869deb63e65eb74b795d2b87bc75ef5a11b4145b6ae9a439ef0b5e  classic-shader-retention.mjs' | sha256sum -c -
-          echo '6005905f2f9dcb357626238a4026cc93663e759e30a735914d425b6e756ad9da  phone-observed-owners.mjs' | sha256sum -c -
-          echo 'ae5ff5d9044503fe42563ddb23f40a8773fb8c14161aa91a5ea24a91af4b0e10  test-observed-warmup.mjs' | sha256sum -c -
-          echo '5c65ece89864b80d0bd19625339436350cbc52d02b6f0d227eae14d7b8b7685f  test-observed-retention.mjs' | sha256sum -c -
-          echo '87b399eb0cc9f553c84ce60529a731b222276bc0449fe62d31609a7ae2fae8c2  shader-owner-manifest.mjs' | sha256sum -c -
-          node --check run.cjs
-          for f in *.mjs; do node --check "$f"; done
-          node run.cjs --verify-routes
-          echo 'b9ab46a9487ceb64cb2c5d0705bddd9073d79144642018f16021de8d4253f032  test-compare-phone-warm.mjs' | sha256sum -c -
-          node --test test-observed-warmup.mjs test-observed-retention.mjs test-compare-phone-warm.mjs
+          cd tests/factory-real-production/minion-behavior
+          node --check classic-fast-auto-qa-parity.cjs
+          node --check run-parity.cjs
+          node --check transform.cjs
+          node -e 'const fs=require("node:fs"),c=require("node:crypto"),assert=require("node:assert/strict"),p=require("./pins.json");for(const [n,h] of Object.entries(p.files))assert.equal(c.createHash("sha256").update(fs.readFileSync(n)).digest("hex"),h,n);console.log("exact file pins",Object.keys(p.files).length)'
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Actual same-source observed shader owner boot
+      - name: Actual 5x5 baseline and candidate authority
         env:
-          PHONE_WARM_PASS: ${{ matrix.pass }}
-        run: node tests/factory-real-production/run.cjs
+          QA_REPO_ROOT: ${{ github.workspace }}
+        run: node tests/factory-real-production/minion-behavior/run-parity.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-phone-warm-${{ matrix.pass }}
-          path: qa-phone-warm-evidence/
-          if-no-files-found: warn
-  compare:
-    if: always()
-    needs: targeted
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: qa-phone-warm-*
-          path: comparison-input
-      - name: Compare actual direct shader owner keys and matched view counters
-        run: |
-          mkdir -p qa-phone-warm-comparison
-          node tests/factory-real-production/compare-phone-warm.mjs comparison-input/qa-phone-warm-A/receipt.json comparison-input/qa-phone-warm-B/receipt.json qa-phone-warm-comparison/receipt.json
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: qa-phone-warm-comparison
-          path: qa-phone-warm-comparison/
+          name: qa-minion-los-behavior
+          path: minion-los-parity-evidence/
           if-no-files-found: warn

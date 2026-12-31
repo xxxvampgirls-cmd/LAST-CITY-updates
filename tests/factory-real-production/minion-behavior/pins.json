@@ -1,0 +1,47 @@
+{
+  "base": "99845dc9666a31d954f2be2e3f982bb8c36d181b",
+  "baseIndex": {
+    "sha256": "beeae776fd27061d819fbc41ed6fea9ef2dd744d9cef875ee85f65e85cfef930",
+    "blob": "7ec21a7948733755956706f438a710865cec6042",
+    "bytes": 566210
+  },
+  "candidateIndex": {
+    "sha256": "aac6a52ff6423569ef3ea9146ec51e9906d20d812c8ad5058d9a83c6a39ba57a",
+    "blob": "377926cc365a637050e1f1202855073fb0200a80",
+    "bytes": 566816
+  },
+  "originalFast": {
+    "blob": "b5904e0c31cce12a3e59477112d586141fb4ddf0",
+    "sha256": "5863e602dd1a3a99d14a1434409bcb154e6b09c99c64acf3cd5f71f59cf6c374"
+  },
+  "external": {
+    "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
+      "bytes": 901729,
+      "sha256": "e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c"
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js": {
+      "bytes": 9083440,
+      "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea"
+    }
+  },
+  "workload": {
+    "args": "0:0:813",
+    "QA_SPEEDS": "30",
+    "QA_NIGHT_HUNT": "1",
+    "QA_FINAL04": "1",
+    "QA_TEAM_COMBO": "1",
+    "QA_SECONDS": "2400",
+    "QA_HERO_SLOT": "0",
+    "PET": "fox",
+    "QA_SCENARIO": "start",
+    "queryExtra": "bridges=1"
+  },
+  "files": {
+    "transform.cjs": "f1bf0b81ac99b2400ae3a66d693f7484b0051ed6661157696d240a87ace93688",
+    "README.md": "17d0b698ab7952e6fad22f8023cb7e69bceaa7968d78cd006489bfbb097d0cff",
+    "run-parity.cjs": "39364c5dc64e2d2d24f007c4471201c0f623e7ae1034dc716f4db58ca2972159",
+    "classic-fast-auto-qa-parity.cjs": "36c074437dc8499128ac9971ecaaa404ac8caf446c6529bff9b412a4f81fe181",
+    "classic-fast-auto-qa.original.cjs": "5863e602dd1a3a99d14a1434409bcb154e6b09c99c64acf3cd5f71f59cf6c374",
+    "qa-adapter.patch": "dcabb811e67889f323ccec97eeac58e066ff2527813f943263f02047dbffeed4"
+  }
+}
