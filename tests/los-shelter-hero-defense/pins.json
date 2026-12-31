@@ -1,0 +1,56 @@
+{
+  "base": "99845dc9666a31d954f2be2e3f982bb8c36d181b",
+  "baseIndex": {
+    "sha256": "beeae776fd27061d819fbc41ed6fea9ef2dd744d9cef875ee85f65e85cfef930",
+    "blob": "7ec21a7948733755956706f438a710865cec6042",
+    "bytes": 566210
+  },
+  "candidateIndex": {
+    "sha256": "7ba49a164afa54dbc97127f9287cb8ec6919291b326ef07adeabfc14efa2a59a",
+    "blob": "d89dfaa987624468a6cf14c1dbcedee7766a1aa8",
+    "bytes": 567665
+  },
+  "originalFast": {
+    "blob": "b5904e0c31cce12a3e59477112d586141fb4ddf0",
+    "sha256": "5863e602dd1a3a99d14a1434409bcb154e6b09c99c64acf3cd5f71f59cf6c374"
+  },
+  "external": {
+    "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
+      "bytes": 901729,
+      "sha256": "e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c"
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js": {
+      "bytes": 9083440,
+      "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea"
+    }
+  },
+  "workload": {
+    "args": "0:0:813",
+    "QA_SPEEDS": "30",
+    "QA_NIGHT_HUNT": "1",
+    "QA_FINAL04": "1",
+    "QA_TEAM_COMBO": "1",
+    "QA_SECONDS": "2400",
+    "QA_HERO_SLOT": "0",
+    "PET": "fox",
+    "QA_SCENARIO": "start",
+    "queryExtra": "bridges=1"
+  },
+  "files": {
+    "run-parity.cjs": "e0de267b886cbcf36025378154a4f728b02a46e17494aacc6e7ae42cf2dadf62",
+    "classic-fast-auto-qa.original.cjs": "5863e602dd1a3a99d14a1434409bcb154e6b09c99c64acf3cd5f71f59cf6c374",
+    "classic-fast-auto-qa-parity.cjs": "86adbf810147051b55b6bad0ef4058e7ac7b8514b513c2db6ec58f69846245e4",
+    "transform.cjs": "6778248be30821e6c4b419c4011be064adbd710b9d66797951cae0ec2ce98dea",
+    "dual-transform.cjs": "6d4fc1b2c47939d08ce224d2aa09898ed70d1952976ade4c0d639760f069d51f",
+    "minion-transform.cjs": "bc2efa96f3c4e449be086787a42785ab7c3bcb202e28bd370cc88a53a6b3b576",
+    "shelter-transform.cjs": "1cd9090fe2a3a85311d96788cc88407e528ab0a2dc466fc4a919d06e3f14be98",
+    "hero-transform.cjs": "473a91afa59de2ae7e08a94095c0aec59c4799da49cadaf231cdc5c8d7589e86",
+    "shelter-witness.cjs": "6116b20363b54c9ee43a092e194c791af07cd19296834e0bf2135be18609327c"
+  },
+  "tree": "6f1754b3071616a60504b0009c693941f2bbc715",
+  "dualIndex": {
+    "sha256": "40960551a2904636eafd84c290fe06997a635b9180ead449ce04135057f9f0ee",
+    "blob": "f9709e308a351d67d7477dc89eee83bb48f06447",
+    "bytes": 567318
+  }
+}
