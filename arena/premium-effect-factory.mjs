@@ -30,7 +30,7 @@ export const PREMIUM_CATALOG=Object.freeze({
  ultimate:old('critical','other heroes keep legacy mode and independent readability warning'),
  oniCrowWave:candidate('critical','exact local Oni cone R style3 reach290/signature319; Codex wave phase, same original stock interior shards and ribbon, outer warning unchanged'),
  sakuraBladeBloom:candidate('critical','Sakura style0 exact R reach148/.18/.75; same stock ring, post-impact petals and ink ribbons only'),
- shield:old('critical','legacy guard and authoritative hero.shield time'),
+ shield:candidate('critical','visible alive hero personality.blocked, opt-in shared shield geometry; legacy gameplay remains authoritative'),
  dash:candidate('critical','exact local player burstAt dash 42/.26; legacy visual samples only, actual dashMotion unchanged'),
  slow:old('critical','legacy pet/frost/boon state'),
  heal:old('critical','pet heal float and existing boon/ally cue'),
@@ -46,9 +46,9 @@ export const PREMIUM_CATALOG=Object.freeze({
  pet:old('critical','pet contact/skills/recall/heal/slow existing source'),
  environment:old('normal','PR226 west bridge lantern/haze/dust; no replacement'),
 });
-export function planPremiumFrame(v,w,height,{contactAccents=false,sakuraBloom=false,duelArrival=false,oniWave=false}={}){
- const projectiles=new Set(),respawns=new Set(),impacts=new Set(),dashes=new Set(),recalls=new Set(),guards=new Set(),heavies=new Set(),blooms=new Set(),duelArrivals=new Set(),oniWaves=new Set(),effects=[];
- if(w?.index!==0||v?.quietLight===true||!Array.isArray(v?.combatFx)||![0,1].includes(v?.player?.team)||typeof height!=='function')return {projectiles,respawns,impacts,dashes,recalls,guards,heavies,blooms,duelArrivals,oniWaves,effects,expected:0};
+export function planPremiumFrame(v,w,height,{contactAccents=false,sakuraBloom=false,duelArrival=false,oniWave=false,liveShield=false}={}){
+ const projectiles=new Set(),respawns=new Set(),impacts=new Set(),dashes=new Set(),recalls=new Set(),guards=new Set(),heavies=new Set(),blooms=new Set(),duelArrivals=new Set(),oniWaves=new Set(),shields=new Set(),effects=[];
+ if(w?.index!==0||v?.quietLight===true||!Array.isArray(v?.combatFx)||![0,1].includes(v?.player?.team)||typeof height!=='function')return {projectiles,respawns,impacts,dashes,recalls,guards,heavies,blooms,duelArrivals,oniWaves,shields,effects,expected:0};
  const p=planClassicProjectiles(v,w,height,{maxEvents:8});for(const f of p.handled)projectiles.add(f);effects.push(...p.effects);
  for(const f of v.combatFx){
   if(respawns.size>=4)break;
@@ -99,6 +99,22 @@ export function planPremiumFrame(v,w,height,{contactAccents=false,sakuraBloom=fa
   let y;try{y=height(f.a.x,f.a.y)}catch{continue}if(!finite(y))continue;
   duelArrivals.add(f);
  }
+ // Shield status already comes from the visibility-filtered, actual rig snapshot.
+ // Never infer damage, see through concealment, read hidden heroes, or add a timer.
+ // Prioritize the player's existing shield, then at most two other visible owners.
+ if(liveShield&&finite(v.time)&&Array.isArray(v.heroes)){
+  const owner=v.player.team*5+v.player.i,near=h=>finite(v.cam?.x)&&finite(v.cam?.y)?(h.x-v.cam.x)**2+(h.y-v.cam.y)**2:0;
+  const eligible=v.heroes.filter(h=>Number.isInteger(h?.id)&&h.id>=0&&h.id<10&&h.stealthAlpha===1&&h.personality?.blocked===true&&finite(h.personality.hpRatio)&&h.personality.hpRatio>0&&h.personality.intent!=='death'&&finite(h.x)&&finite(h.y)&&finite(h.angle));
+  eligible.sort((a,b)=>Number(b.id===owner)-Number(a.id===owner)||near(a)-near(b)||a.id-b.id);
+  const phase=((v.time%1.6)+1.6)%1.6/1.6;
+  for(const h of eligible){
+   if(shields.size>=3||effects.length>=16)break;
+   if(shields.has(h.id))continue;
+   let y;try{y=height(h.x,h.y)}catch{continue}if(!finite(y))continue;
+   effects.push({kind:'shield',variant:'classic-live-shield',position:[h.x,y,h.y],team:Math.floor(h.id/5)===v.player.team?0:1,age:phase*1.6,duration:1.6,progress:phase,rotation:h.angle,seed:h.id,particleBudget:0});
+   shields.add(h.id);
+  }
+ }
  // Shared effect capacity is 16. Critical exact dash retains a slot
  // before normal contacts; any remainder stays on the original renderer.
  // contactCue normal unblocked branch, exact unique hero style only.
@@ -143,11 +159,12 @@ export function planPremiumFrame(v,w,height,{contactAccents=false,sakuraBloom=fa
   let y;try{y=height(f.a.x,f.a.y)}catch{continue}if(!finite(y))continue;
   oniWaves.add(f);
  }
- return {projectiles,respawns,impacts,dashes,recalls,guards,heavies,blooms,duelArrivals,oniWaves,effects,expected:projectiles.size*5+respawns.size*3+impacts.size*3+dashes.size*3};
+ return {projectiles,respawns,impacts,dashes,recalls,guards,heavies,blooms,duelArrivals,oniWaves,shields,effects,expected:projectiles.size*5+respawns.size*3+impacts.size*3+dashes.size*3+shields.size*3};
 }
 export function createPremiumEffectFactory(B,scene){
  const art=createEffectVisuals(B,scene,{maxEffects:16,maxParticles:0});
  let recallAccentPreview=true;
+ const shieldRequested=typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('premiumLiveShield')==='1';
  const contactRequested=typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('premiumContactAccent')==='1';
  let contactAccentPreview=contactRequested;
  const duelArrivalRequested=typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('premiumDuelArrival')==='1';
@@ -162,9 +179,9 @@ export function createPremiumEffectFactory(B,scene){
  const contactQA=contactRequested&&new URLSearchParams(window.location?.search).get('premiumContactAccentQA')==='1';
  if(contactQA)window.setPremiumContactAccentPreview=on=>{contactAccentPreview=on===true;return contactAccentPreview};
  if(typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('recallAccentQA')==='1')window.setPremiumRecallAccentPreview=on=>{recallAccentPreview=on===true;return recallAccentPreview;};
- let ready=false,enabled=false,disposed=false,state={projectiles:0,respawns:0,impacts:0,dashes:0,recalls:0,guards:0,heavies:0,blooms:0,duelArrivals:0,oniWaves:0,expectedInstances:0};
- const empty=()=>({projectiles:new Set(),respawns:new Set(),impacts:new Set(),dashes:new Set(),recalls:new Set(),guards:new Set(),heavies:new Set(),blooms:new Set(),duelArrivals:new Set(),oniWaves:new Set(),effects:[],expected:0});
- function clear(){art.update({effects:[]});state={projectiles:0,respawns:0,impacts:0,dashes:0,recalls:0,guards:0,heavies:0,blooms:0,duelArrivals:0,oniWaves:0,expectedInstances:0}}
+ let ready=false,enabled=false,disposed=false,state={projectiles:0,respawns:0,impacts:0,dashes:0,recalls:0,guards:0,heavies:0,blooms:0,duelArrivals:0,oniWaves:0,shields:0,shieldOwners:[],expectedInstances:0};
+ const empty=()=>({projectiles:new Set(),respawns:new Set(),impacts:new Set(),dashes:new Set(),recalls:new Set(),guards:new Set(),heavies:new Set(),blooms:new Set(),duelArrivals:new Set(),oniWaves:new Set(),shields:new Set(),effects:[],expected:0});
+ function clear(){art.update({effects:[]});state={projectiles:0,respawns:0,impacts:0,dashes:0,recalls:0,guards:0,heavies:0,blooms:0,duelArrivals:0,oniWaves:0,shields:0,shieldOwners:[],expectedInstances:0}}
  async function prepare(){if(disposed)return false;ready=await art.prepareCatalog();return ready}
  function setEnabled(on){
   enabled=on===true&&ready&&!disposed;
@@ -178,12 +195,12 @@ export function createPremiumEffectFactory(B,scene){
   // If actor assets finished later than the atmosphere compile, attach the
   // same control lazily. Never creates another history or material owner.
   if(typeof window!=='undefined'){const blade=window.sakuraPremiumBladeInspect?.(),on=w?.index===0&&v?.quietLight!==true;if(blade?.ready&&blade.enabled!==on)window.setSakuraPremiumBlade?.(on);}
-  const p=planPremiumFrame(v,w,height,{contactAccents:contactAccentPreview,sakuraBloom:bloomPreview,duelArrival:duelArrivalRequested,oniWave:oniWavePreview});if(!recallAccentPreview)p.recalls.clear();
+  const p=planPremiumFrame(v,w,height,{contactAccents:contactAccentPreview,sakuraBloom:bloomPreview,duelArrival:duelArrivalRequested,oniWave:oniWavePreview,liveShield:shieldRequested});if(!recallAccentPreview)p.recalls.clear();
   try{
    if(art.update({effects:p.effects})!==true||art.info().instances!==p.expected)throw Error('exact replacement count guard');
-   state={projectiles:p.projectiles.size,respawns:p.respawns.size,impacts:p.impacts.size,dashes:p.dashes.size,recalls:p.recalls.size,guards:p.guards.size,heavies:p.heavies.size,blooms:p.blooms.size,duelArrivals:p.duelArrivals.size,oniWaves:p.oniWaves.size,expectedInstances:p.expected};return p;
+   state={projectiles:p.projectiles.size,respawns:p.respawns.size,impacts:p.impacts.size,dashes:p.dashes.size,recalls:p.recalls.size,guards:p.guards.size,heavies:p.heavies.size,blooms:p.blooms.size,duelArrivals:p.duelArrivals.size,oniWaves:p.oniWaves.size,shields:p.shields.size,shieldOwners:[...p.shields],expectedInstances:p.expected};return p;
   }catch{try{clear()}catch{art.dispose();disposed=true;ready=enabled=false}return empty();}
  }
  function dispose(){if(oniWaveQA)delete window.setPremiumOniWavePreview;if(bloomQA)delete window.setPremiumSakuraBloomPreview;if(contactQA)delete window.setPremiumContactAccentPreview;if(disposed)return;setEnabled(false);disposed=true;ready=false;art.dispose()}
- return {prepare,setEnabled,frame,dispose,info:()=>({ready,enabled,disposed,contactRequested,contactAccentPreview,bloomRequested,bloomPreview,duelArrivalRequested,oniWaveRequested,oniWavePreview,...state,visuals:art.info(),blade:typeof window!=='undefined'?window.sakuraPremiumBladeInspect?.()??null:null})};
+ return {prepare,setEnabled,frame,dispose,info:()=>({ready,enabled,disposed,contactRequested,contactAccentPreview,bloomRequested,bloomPreview,duelArrivalRequested,oniWaveRequested,oniWavePreview,shieldRequested,...state,visuals:art.info(),blade:typeof window!=='undefined'?window.sakuraPremiumBladeInspect?.()??null:null})};
 }

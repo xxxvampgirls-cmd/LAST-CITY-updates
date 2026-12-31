@@ -135,6 +135,13 @@ void main(){
       telegraphs++;put('arc',x,ground,z,15+48*p,1,15+48*p,a,team,.22+.58*fade,.33);
       put('arc',x,ground+1.1,z,13+43*p,1,13+43*p,a,team,.12+.26*fade,.58);break;
     case 'shield':
+      if(e.variant==='classic-live-shield'){
+       // Existing dome/ring/arc batches: clear rim with a restrained moving
+       // band, through real shield lifetime, no separate emitter or pass.
+       telegraphs++;put('dome',x,y+1,z,27,58,27,a,team,.62+.20*flicker,.34);
+       put('ring',x,ground,z,29,1,29,a,team,.74,.43);
+       put('arc',x,y+24+3*Math.sin(p*TAU),z,25,1,25,a+p*TAU,team,.62,.48);break;
+      }
       telegraphs++;put('dome',x,y+1,z,26,45,26,a,team,(.55+.22*flicker),.18);
       put('ring',x,ground,z,28,1,28,a,team,.67,.22);
       put('arc',x,y+19+3*Math.sin(p*TAU),z,24,1,24,a+p*TAU,team,.48,.3);break;
