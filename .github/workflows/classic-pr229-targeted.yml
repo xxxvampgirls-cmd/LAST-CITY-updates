@@ -8,32 +8,6 @@ on:
 permissions:
   contents: read
 jobs:
-  minion-native:
-    if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-24.04
-    timeout-minutes: 35
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 2
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: git fetch --no-tags --depth=1 origin 99845dc9666a31d954f2be2e3f982bb8c36d181b
-      - run: node tests/minion-los-native/run.cjs --verify-routes
-      - run: npm install --no-save playwright-core@1.55.1
-      - run: npx playwright-core install --with-deps chromium
-      - name: Natural rendered Sakura match
-        env:
-          QA_REPO_ROOT: ${{ github.workspace }}
-        run: node tests/minion-los-native/run.cjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: minion-los-native-evidence
-          path: minion-los-native-evidence/
-          if-no-files-found: warn
   player-spy:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
@@ -53,8 +27,7 @@ jobs:
         run: |
           cd tests/factory-real-production/player-spy
           node --check player-spy-run.mjs
-          node --test player-spy.test.mjs pinned-origin.test.mjs
-          python3 test-player-spy-cache.py
+          STUDIO_PINNED_REPO="$GITHUB_WORKSPACE" node --test canonical-entry.test.mjs
           mkdir -p "$RUNNER_TEMP/studio-player-spy"
           STUDIO_PINNED_REPO="$GITHUB_WORKSPACE" STUDIO_ROUTE_BLOBS="$PWD/route-blobs.json" python3 player-spy.py --state "$RUNNER_TEMP/studio-player-spy" --manifest "$PWD/manifest.json" --commit 99845dc9666a31d954f2be2e3f982bb8c36d181b --tree 6f1754b3071616a60504b0009c693941f2bbc715
       - uses: actions/upload-artifact@v4

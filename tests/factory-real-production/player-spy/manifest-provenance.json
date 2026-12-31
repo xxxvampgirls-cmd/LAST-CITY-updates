@@ -1,0 +1,127 @@
+{
+  "commit": "99845dc9666a31d954f2be2e3f982bb8c36d181b",
+  "tree": "6f1754b3071616a60504b0009c693941f2bbc715",
+  "sourceCount": 396,
+  "localRoutes": 394,
+  "externalRoutes": 2,
+  "sources": [
+    {
+      "file": "integration-phone-warm/receipt-A.json",
+      "sha256": "fb29e3522f568acfe4e514786f193af68484ea06ea4fe73ac9f5266fec223496",
+      "rows": 395,
+      "overridesRemoved": 5
+    },
+    {
+      "file": "integration-central-garden/A/receipt.json",
+      "sha256": "7cdd4e9eaa1d5288547618438a429c3487b47f2482c01a9c8b617f696789ca37",
+      "rows": 395,
+      "overridesRemoved": 2
+    }
+  ],
+  "entryProof": {
+    "path": "index.html",
+    "status": 200,
+    "sha256": "beeae776fd27061d819fbc41ed6fea9ef2dd744d9cef875ee85f65e85cfef930",
+    "bytes": 566210,
+    "contentType": "text/html; charset=utf-8"
+  },
+  "canonicalDefaultsAdded": [
+    [
+      "natureDetail",
+      "1"
+    ],
+    [
+      "natureComposition",
+      "1"
+    ],
+    [
+      "worldArt",
+      "B"
+    ],
+    [
+      "riverArt",
+      "C"
+    ],
+    [
+      "shoreArt",
+      "1"
+    ],
+    [
+      "smartShore",
+      "1"
+    ],
+    [
+      "smartRiver",
+      "B"
+    ],
+    [
+      "precinctArt",
+      "C"
+    ],
+    [
+      "bridgeNormals",
+      "1"
+    ],
+    [
+      "naturalRiverbank",
+      "B"
+    ],
+    [
+      "quarryKit",
+      "C"
+    ],
+    [
+      "quarryLights",
+      "off"
+    ],
+    [
+      "perspectiveRetention",
+      "1"
+    ],
+    [
+      "groundDetail",
+      "B"
+    ],
+    [
+      "shrineArt",
+      "C"
+    ],
+    [
+      "cinematicNight",
+      "1"
+    ],
+    [
+      "towerPavilion",
+      "Q"
+    ],
+    [
+      "premiumPrecinct",
+      "1"
+    ],
+    [
+      "architectRuin",
+      "1"
+    ],
+    [
+      "architectureTerrainCandidate",
+      "1"
+    ],
+    [
+      "treeGroundCandidate",
+      "1"
+    ],
+    [
+      "shrinePrecinctFinal",
+      "1"
+    ],
+    [
+      "turboPrecinct044",
+      "1"
+    ],
+    [
+      "artArchPr222",
+      "1"
+    ]
+  ],
+  "note": "Exact logical immutable URL served by pinned local checkout, not a deployed smoke test. New or missing routes remain HOLD."
+}
