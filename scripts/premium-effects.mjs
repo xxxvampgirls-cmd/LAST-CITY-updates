@@ -21,6 +21,10 @@ export function premiumEffects(B,scene){
  },{attributes:['position','color','uv'],uniforms:['worldViewProjection'],needAlphaBlending:true})
  mat.alphaMode=B.Engine.ALPHA_ONEONE;mat.disableDepthWrite=true;mat.backFaceCulling=false
  mesh.material=mat
+ // Keep Babylon vertex buffers at full capacity. Reuse prefix views by quad count.
+ const streams=['position','uv','color'].map((key,i)=>({
+   buffer:mesh.getVertexBuffer(key),data:[P,U,C][i],stride:[3,2,4][i],views:[]
+ }))
  const history=Array.from({length:20},()=>({base:new V(),tip:new V(),time:0}))
  const blue=[.09,.74,1],gold=[1,.45,.09],pink=[1,.19,.43],white=[.92,1,1]
  let count=0,cursor=0,n=0,prior=-Infinity
@@ -108,12 +112,86 @@ export function premiumEffects(B,scene){
      const t=j*2.4+wind*.25,x=Math.sin(t)*(2.2+j%4*.49),y=.35+(j%6)*.36+.18*Math.sin(j+wind)
      sprite(x,y,2+Math.cos(t)*1.4,.052,.052,j%3?pink:gold,night*(.6+.35*Math.sin(t*3)))
    }
+   return flush()
+ }
+ const sockets=new WeakMap(),origin=new V()
+ // Use only already visible simulation packets. No targeting, damage or clock mutation.
+ function live(v,rigs,height){
+   n=0
+   const flags=new Set(),time=v.time
+   for(const e of v.combatFx||[]){
+     if(e.mode!=='ultimate'||!e.a||!Number.isFinite(e.a.x+e.a.y+e.life+e.max+e.reach+e.windup)||e.life<=0||e.life>1||e.reach<=0||e.max<=e.windup||n+320>max)continue
+     const age=(1-e.life)*e.max,warm=age<e.windup
+     const t=warm?age/e.windup:(age-e.windup)/(e.max-e.windup)
+     const x=e.a.x,z=e.a.y,angle=Number.isFinite(e.angle)?e.angle:0,r=Math.min(225,e.reach)*(warm?.16+.18*t:.34+.66*t*(2-t))
+     origin.set(x,height(x,z)+3,z)
+     const arc=e.cone?Math.PI*.62:2*Math.PI
+     ring(origin,r,1.2+2*t,warm?gold:pink,warm?.36+t*.35:1-t,0,angle-arc/2,arc)
+     for(let i=0;i<16;i++){
+       const u=angle+arc*((i+.5)/16-.5),d=r*(.68+.3*Math.sin(i*7+time*4))
+       sprite(x+d*Math.cos(u),origin.y+6+Math.sin(t*Math.PI)*(9+i%5*3),z+d*Math.sin(u),1.5,5,gold,1-t*.85,u+t)
+     }
+     flags.add(warm?'windup':'ultimate')
+   }
+   // Secondary accents follow the real ray endpoints and terrain, never predict a hit.
+   for(const e of v.combatFx||[]){
+     if(!e.a||!e.b||e.mode||!(e.w>0&&e.life>0&&e.life<=1)||n+24>max)continue
+     const {x,y:z}=e.a,dx=e.b.x-x,dz=e.b.y-z
+     if(!Number.isFinite(x+z+dx+dz)||dx*dx+dz*dz>900*900)continue
+     const y0=height(x,z)+15,y1=height(e.b.x,e.b.y)+15
+     for(let j=0;j<6;j++){
+       const u=Math.max(0,1-e.life-j*.055),size=(6-j)*.72
+       sprite(x+u*dx,y0+(y1-y0)*u+6*Math.sin(Math.PI*u),z+u*dz,size,size,j?blue:white,.85*e.life)
+     }
+     flags.add('ray')
+   }
+   for(const h of v.heroes||[]){
+     if(h.stealthAlpha<1||h.dead||!Number.isFinite(h.x+h.y+h.angle)||n+320>max)continue
+     const x=h.x,z=h.y,y=height(x,z),t=h.cast||0
+     origin.set(x,y+3,z)
+     if(t>0){
+       ring(origin,13+13*(1-t),1.4,blue,t*.8,.18,time*4,4.9)
+       flags.add('cast')
+     }
+     if(h.dash){
+       for(let i=1;i<=7;i++)sprite(x-Math.cos(h.angle)*i*4,y+11,z-Math.sin(h.angle)*i*4,4,9,blue,.55-i*.065,h.angle)
+       flags.add('dash')
+     }
+     if(h.hit>0){sprite(x,y+19,z,7,12,pink,.75*h.hit);flags.add('hit')}
+     if(h.attack>0){
+       const root=rigs.get(h.id)?.root
+       if(root&&!sockets.has(root)){
+         const nodes=root.getDescendants()
+         sockets.set(root,['FX_BladeBase','FX_BladeTip'].map(name=>nodes.find(o=>o.name===name)))
+       }
+       const pair=root&&sockets.get(root)
+       if(pair?.every(node=>node?.absolutePosition)){
+         for(const node of pair)node.computeWorldMatrix(true)
+         V.LerpToRef(pair[0].absolutePosition,pair[1].absolutePosition,.72,center)
+         sprite(center.x,center.y,center.z,3,6,white,h.attack,h.angle)
+         const tip=pair[1].absolutePosition
+         sprite(tip.x,tip.y,tip.z,5,5,blue,h.attack)
+         flags.add('blade')
+       }else{
+         sprite(x+Math.cos(h.angle)*18,y+16,z+Math.sin(h.angle)*18,3,7,gold,h.attack,h.angle)
+         flags.add('strike')
+       }
+     }
+   }
+   return {time,triangles:flush(),bytes:api.uploadBytes,flags:[...flags]}
+ }
+ function flush(){
    if(n>max)throw Error('FX capacity')
    mesh.subMeshes[0].indexCount=n/4*6
    mesh.setEnabled(n>0)
-   if(n)for(const key of ['position','uv','color'])mesh.getVertexBuffer(key).updateDirectly(key==='position'?P:key==='uv'?U:C,0)
+   api.uploadBytes=0
+   if(n)for(const stream of streams){
+     const view=stream.views[n/4]??=stream.data.subarray(0,n*stream.stride)
+     stream.buffer.updateDirectly(view,0)
+     api.uploadBytes+=view.byteLength
+   }
    return n/2
  }
- const api={lanterns:[],draw,sample,mesh,bytes:P.byteLength+C.byteLength+U.byteLength+I.byteLength,reset(){count=0;prior=-Infinity}}
+ const api={lanterns:[],live,draw,sample,mesh,bytes:P.byteLength+C.byteLength+U.byteLength+I.byteLength,reset(){count=0;prior=-Infinity}}
  return api
 }
