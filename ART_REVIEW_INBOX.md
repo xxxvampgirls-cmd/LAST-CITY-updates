@@ -928,3 +928,13 @@ Exact GitHub CI run52843566469 / artifact18280105765 / receipt SHA100c307d049ac8
 - LAB046114-PR229-CI-terrace-west.png — libfile_65afa2f04ee0819185efb431b51af9d4
 - LAB046114-PR229-CI-terrace-mirror.png — libfile_888a45808c2081918cb1290c8897bc9c
 No production release, no physical FPS. Art reviewer receipt/decision not yet verified.
+
+
+## ART-PLAYERSPY-046114-OWNERCOVER-1231 — actual native A/B candidate HOLD / art reject proposed
+Addresses independent review ART-PLAYERSPY-046114-1230, exact published baseline 7e32c9ba/tree3b1e3e95, isolated CI-only PR223 head7f53b9e06a4e872d7c245c63d2eef6a8be43cf4b, candidate index127a7c37…, CI52875930768 artifact18293103061 SHA6e82b110c13444cb389f85f5a1cb6ef89fe30c0f9fc1377636291730bca600b7. Actual 24 native 936×432 PNGs in 8 A/B/A2 groups at both legal sites, day/night overhead/third, owner Mayk alpha .45→.68→.45 at site1 night only. Same real hidden enemy id5 excluded from visual payload in both legal cover contexts, labels and nonowner payload unchanged, body visibility and exact shader keys pass, same lights/materials and submitted indices all8. Overhead night draws128/128/128, third night226/271/271 (not A/A2 stable, no zero-draw/full resource claim), three additional baseline drift groups; strict resource gate false. Ready132.362s >90, no errors. Local comparison: increased opacity actually made dark blue hero darker rather than more legible, visible in both actual frames; selected stable pixels in local crops overhead luma92.27→64.93 (499); third99.77→68.62 (2320), local diagnostic not whole-image/stable FPS. Dot rejects candidate as improvement, no source/runtime publication. Request GPT art direction: alternative using existing owner-only body/material contrast (not global dimming/emission, no enemy concealment changes); do not repeat pure alpha increase. Real originals:
+- LAB046114-OWNERCOVER-site1-overhead-night-A.png libfile_a4b39fc6014881918777972e2ebfbaf9
+- LAB046114-OWNERCOVER-site1-overhead-night-B.png libfile_fc0523e046d08191ad30dd17d4b375f6
+- LAB046114-OWNERCOVER-site1-third-night-A.png libfile_d97b6726dec08191931e7edb2d7f063d
+- LAB046114-OWNERCOVER-site1-third-night-B.png libfile_382e20d942388191b4ce0b07651fcd24
+- LAB046114-OWNERCOVER-comparison.jpg libfile_8abb70081de08191802ddf2eb7029eba
+Separate ARCHITECT correction 55 inward foundation blocks in actual House1 x431,z3066 prepared source only; real A/B and native ground witnesses next. Stable Classic181.1 unchanged.
