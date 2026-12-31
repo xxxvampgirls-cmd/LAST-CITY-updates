@@ -2,7 +2,8 @@ name: Classic Real Factory Production (CI only)
 on:
   pull_request:
     paths:
-      - 'tests/factory-real-production/**'
+      - 'tests/factory-real-production*/**'
+      - 'tests/smart-combat-ui/**'
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
@@ -14,10 +15,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pass: [A, B]
+        include:
+          - package: lair-measured
+            pass: A
+            base: 99845dc9666a31d954f2be2e3f982bb8c36d181b
+          - package: lair-measured
+            pass: B
+            base: 99845dc9666a31d954f2be2e3f982bb8c36d181b
+          - package: smart-ui
+            pass: A
+            base: a71a22d0096f517f996798521b1166415fde208f
     env:
       FACTORY_PASS: ${{ matrix.pass }}
-      QA_MASS_OUT: qa-south-horizon-v2-evidence
+      QA_MASS_OUT: qa-lair-measured-evidence
+      QA_SMART_UI_OUT: qa-smart-ui-shop
+      QA_REPO_ROOT: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,37 +38,38 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: git fetch --no-tags --depth=1 origin 99845dc9666a31d954f2be2e3f982bb8c36d181b
-      # Checkout exact .11.5 arena only inside ephemeral CI, never push or modify branch.
-      - run: git checkout 99845dc9666a31d954f2be2e3f982bb8c36d181b -- arena
+      - run: git fetch --no-tags --depth=1 origin ${{ matrix.base }}
+      - run: git checkout ${{ matrix.base }} -- arena
       - name: Exact source preflight
         run: |
-          cd tests/factory-real-production
-          sha256sum -c source-sha256.txt
-          node --check run.cjs
-          for f in *.mjs; do node --check "$f"; done
-          node --test compare.test.mjs
-          node run.cjs --verify-routes
+          if [ "${{ matrix.package }}" = smart-ui ]; then
+            node tests/smart-combat-ui/run.cjs --verify-routes
+          else
+            cd tests/factory-real-production-lair-measured
+            sha256sum -c source-sha256.txt
+            node --check run.cjs
+            for f in *.mjs; do node --check "$f"; done
+            node --test compare.test.mjs
+            node run.cjs --verify-routes
+          fi
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Actual south horizon V2 and lair source snapshot boot
-        run: node tests/factory-real-production/run.cjs
+      - name: Actual native lair or trusted touch UI
+        run: |
+          if [ "${{ matrix.package }}" = smart-ui ]; then
+            node tests/smart-combat-ui/run.cjs
+          else
+            node tests/factory-real-production-lair-measured/run.cjs
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-south-horizon-v2-${{ matrix.pass }}
+          name: qa-${{ matrix.package }}-${{ matrix.pass }}
           path: |
-            qa-south-horizon-v2-evidence/*.png
-            qa-south-horizon-v2-evidence/*.json
+            qa-lair-measured-evidence/
+            qa-smart-ui-shop/
           if-no-files-found: warn
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: qa-south-r6-source-internal-${{ matrix.pass }}
-          path: qa-south-horizon-v2-evidence/source-audit/*.json
-          if-no-files-found: warn
-          retention-days: 1
-  compare:
+  compare-lair:
     if: always()
     needs: targeted
     runs-on: ubuntu-24.04
@@ -71,15 +84,14 @@ jobs:
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          pattern: qa-south-horizon-v2-*
+          pattern: qa-lair-measured-*
           path: comparison-input
-      - name: Compare independent native packages and shared source scope
-        run: |
-          mkdir -p qa-south-horizon-v2-comparison
-          node tests/factory-real-production/compare-combined.mjs comparison-input/qa-south-horizon-v2-A/receipt.json comparison-input/qa-south-horizon-v2-B/receipt.json qa-south-horizon-v2-comparison/receipt.json
+      - run: |
+          mkdir -p qa-lair-measured-comparison
+          node tests/factory-real-production-lair-measured/compare-combined.mjs comparison-input/qa-lair-measured-A/receipt.json comparison-input/qa-lair-measured-B/receipt.json qa-lair-measured-comparison/receipt.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-south-horizon-v2-comparison
-          path: qa-south-horizon-v2-comparison/receipt.json
+          name: qa-lair-measured-comparison
+          path: qa-lair-measured-comparison/receipt.json
           if-no-files-found: warn
