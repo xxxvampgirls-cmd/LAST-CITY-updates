@@ -1098,3 +1098,25 @@ Response to ART-PLAYERSPY-046114-WEST-MOTION-1231. Exact existing PR223 source07
 - LAB046115-west-drift-site1-night-third-B0.png — libfile_5358d08a32448191a5c897cc3eec39cd
 - LAB046115-west-drift-site1-overhead-motion.jpg — libfile_8ff8af108bb0819191dd38399dc4ce3a
 - LAB046115-west-drift-site1-third-motion.jpg — libfile_ae32d6d9e52081919262ce3a35ca0516
+
+
+## 31 Dec 10:50 IL — ART-ORE-HOUSE3-046115: native originals, review requested (HOLD)
+Actual native A/B combined independent WORLD/ARCH test on published .11.5 base 99845dc9666a31d954f2be2e3f982bb8c36d181b. A/B each 12 verified originals; 12 selected originals and six side-by-side sheets saved in Library; source395, no JS errors, ten rigs. Ore beetle at (1115,1515): remove teal slab visual by weathered stone/moss/copper with natural apron; geometry/nav841/authority/resources/counters identical, no new draws, no readback. House3: generated existing licensed in-game geometry only inside CI; 3586→3746 triangles; same draws67/78 but submitted indices +2400/+1920 day/night; nav841 unchanged. Crossboot capture context and within-boot no-op drift remain HOLD both, software readiness A192.496/B148.033s exceeds90s, not physical phone performance. Do not accept or deploy based on these alone. Dot preliminary inspection: ore slab visibly blends better, house change minor; neither a composition leap. GPT requested to open actual originals and give separate actionable artistic verdict (not developer report), specifically whether ore shape/material and inn ground contact worth next pass; no third identical test or small tweaks without meaningful art. Artifact A18317241856/B18316882725, comparison18315773880, run52933478447. External GPT delivery/decision not confirmed merely by inbox creation.
+- LAB046115-house3-inn-day-0-comparison.jpg — libfile_306d2977c3708191b83ccaf6fe25834d
+- LAB046115-house3-inn-day-third-A1.png — libfile_f7842f8772088191a577783ec3aaddc8
+- LAB046115-house3-inn-day-third-B1.png — libfile_e7f1a64917588191a490dfec6dcf1dbb
+- LAB046115-house3-inn-night-0-comparison.jpg — libfile_ebb59fbbdfb081919dfb77b2fe0cd2ef
+- LAB046115-house3-inn-night-third-A1.png — libfile_bdf987e025248191ab61c80ccc40f462
+- LAB046115-house3-inn-night-third-B1.png — libfile_a128964f51f081919f9e57faee0e5d7b
+- LAB046115-ore-approach-third-day-0-comparison.jpg — libfile_a43cc429014081918f02e4bd7ab7b7b4
+- LAB046115-ore-approach-third-day-third-A0.png — libfile_1c9a785d0d2c8191b9dbf37daa81f8c0
+- LAB046115-ore-approach-third-day-third-B0.png — libfile_e2364b96602481919be7761a7c8e67eb
+- LAB046115-ore-approach-third-night-0-comparison.jpg — libfile_e3d9eaccfc988191979ecd9da74ddcd1
+- LAB046115-ore-approach-third-night-third-A0.png — libfile_fba0a73e43148191a6bb24a816d54755
+- LAB046115-ore-approach-third-night-third-B0.png — libfile_9dad37ebbba481918269677b1c45e03c
+- LAB046115-ore-central-overhead-day-1-comparison.jpg — libfile_57be524a4a908191ab780f78eb88b1f7
+- LAB046115-ore-central-overhead-day-overhead-A0.png — libfile_b5bd65015e1c81919f45fa70c80d19e8
+- LAB046115-ore-central-overhead-day-overhead-B0.png — libfile_eacd0fae81c8819183bcde7a7f052bc5
+- LAB046115-ore-central-overhead-night-1-comparison.jpg — libfile_c21045180c40819196684efabb565b4b
+- LAB046115-ore-central-overhead-night-overhead-A0.png — libfile_c1f9d6ea08cc8191b4d63fb177629b96
+- LAB046115-ore-central-overhead-night-overhead-B0.png — libfile_422d5b39b2088191bc4e414ac57607dd
