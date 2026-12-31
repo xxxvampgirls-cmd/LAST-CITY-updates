@@ -1259,3 +1259,16 @@ Second distinct native test actual target52953986929, job163950244970 artifact18
 - SHRINE-05-collapse-night-overhead.png — libfile_c18d991735048191b3cc8922ee0bb1d6
 - SHRINE-06-collapse-night-third.png — libfile_de603ddd185c8191987e92e3521e5b45
 - SHRINE-07-east-mirror-unchanged-night-overhead.png — libfile_2884344cf1588191822387ca028774f6
+
+
+## 31 Dec 13:43 IL — NORTH actual visual improvement and quick level5 actual screenshots
+NORTH controlled native A/B: actual 8 frames hashes verified, same day/night camera x700/y600. Large contrast boulder becomes ridge-colored silhouette, small isolated chip no longer visible. B actual R6 stage validated,3 cap replacements312/312 tris, same draws169/202 and −936 submitted indices each, nav/resources/budget/geometry/changed true; strict ready193.765/117.496>90 HOLD. Both source exactRoutes failed due unused R7-disabled lair-blend candidate not fetched, actual shared392 rows exact after two expected B stock horizon/cap modules; no evidence source deviation, preserve original gate. Pose semantic/raw hashes differ despite four exact within-arm no-op PNG pairs, camera/light/context otherwise same; no visual accepted or new release. Real A/B originals:
+- shrine-north-day-third-A0.png — libfile_b93a8a3734a88191b16396f123f2a662
+- shrine-north-day-third-B0.png — libfile_06fa9dd7631481918de00b444ed3d9a1
+- shrine-north-night-third-A0.png — libfile_f809c8f7eabc81919012019d5968f819
+- shrine-north-night-third-B0.png — libfile_230c894f9cd48191a626b28d8bae849c
+Actual P0 startup-entry candidate ready138.247s cloud, 10 rigs no JS errors, actual +Ульта near skills at naturally reached lvl5, one real touch opened existing specialization choices, signature free at gold48 unchanged/lobby800 unchanged. Actual quick offer available only final gold217/id3 after wall budget, not purchase verified, concurrent touch HOLD. Exact 4 real image hashes from receipt, source UI only test. Selected originals:
+- quick-level5-ready.png — libfile_473135042fcc81918c6b270dec3043aa
+- quick-level5-direct-selection.png — libfile_49ce4444b01c81919c135e0a26da64e7
+- quick-level5-chosen.png — libfile_580641b4b614819182d41e6fa35dd6c5
+- startup-ready-native.png — libfile_314fd35b65b881918d25b62652651e11
