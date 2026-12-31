@@ -1,8 +1,8 @@
-name: Classic Native Restart and Reload (CI only)
+name: Classic Owner Cover Readability (CI only)
 on:
   pull_request:
     paths:
-      - 'tests/qa-lab046-ui-restart*'
+      - 'tests/owner-cover-night/**'
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
@@ -20,14 +20,18 @@ jobs:
         with:
           node-version: '22'
       - run: git fetch --no-tags --depth=1 origin 7e32c9ba1884bdda8642a89d4f2717acda7b449b
-      - run: node --check tests/qa-lab046-ui-restart.cjs
+      - name: Exact source and original behavior checks
+        run: |
+          node --check tests/owner-cover-night/run.cjs
+          node -e "const fs=require('fs');fs.writeFileSync('/tmp/owner-cover-candidate.html',require('./tests/owner-cover-night/transform.cjs')(fs.readFileSync('arena/index.html')))"
+          node tests/owner-cover-night/cover.test.cjs /tmp/owner-cover-candidate.html
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Native ready, quick-menu restart, result retry and reload
-        run: node tests/qa-lab046-ui-restart.cjs
+      - name: One browser, two real cover sites, fixed day/night overhead/third
+        run: node tests/owner-cover-night/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-lab046-restart-evidence
-          path: qa-lab046-restart-evidence/
+          name: qa-owner-cover-evidence
+          path: qa-owner-cover-evidence/
           if-no-files-found: warn
