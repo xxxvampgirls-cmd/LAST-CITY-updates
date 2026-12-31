@@ -2,20 +2,23 @@ name: Classic Real Factory Production (CI only)
 on:
   pull_request:
     paths:
-      - 'tests/factory-real-production/**'
-      - 'tests/los-shelter-combined/**'
+      - 'tests/factory-real-production*/**'
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
 jobs:
-  production:
+  targeted:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        pass: [parity, native, plasma]
+        package: [tower-retry, citadel-verge]
+        pass: [A, B]
+    env:
+      FACTORY_PASS: ${{ matrix.pass }}
+      QA_MASS_OUT: qa-${{ matrix.package }}-evidence
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,33 +29,52 @@ jobs:
           node-version: '22'
       - run: git fetch --no-tags --depth=1 origin 99845dc9666a31d954f2be2e3f982bb8c36d181b
       - name: Exact source preflight
-        env:
-          QA_REPO_ROOT: ${{ github.workspace }}
         run: |
-          if [ "${{ matrix.pass }}" = plasma ]; then
-            cd tests/factory-real-production/plasma-native
-            node --test plasma-qa.test.mjs
-            node run.cjs --verify-routes
-          else
-            node tests/los-shelter-combined/run-native-witness.cjs --verify-routes
-          fi
+          cd tests/factory-real-production-${{ matrix.package }}
+          sha256sum -c source-sha256.txt
+          node --check run.cjs
+          for f in *.mjs; do node --check "$f"; done
+          node --test geometry-witness.test.mjs
+          node run.cjs --verify-routes
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Existing factory native or FAST QA
-        env:
-          QA_REPO_ROOT: ${{ github.workspace }}
-        run: |
-          case "${{ matrix.pass }}" in
-            parity) node tests/los-shelter-combined/run-parity.cjs ;;
-            native) node tests/los-shelter-combined/run-native-witness.cjs ;;
-            plasma) node tests/factory-real-production/plasma-native/run.cjs ;;
-          esac
+      - name: Existing native artistic capture
+        run: node tests/factory-real-production-${{ matrix.package }}/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: factory-los-shelter-plasma-${{ matrix.pass }}
+          name: qa-${{ matrix.package }}-${{ matrix.pass }}
           path: |
-            los-shelter-combined-parity-evidence/
-            los-shelter-combined-native-evidence/
-            qa-plasma-native-evidence/
+            qa-${{ matrix.package }}-evidence/*.png
+            qa-${{ matrix.package }}-evidence/*.json
+          if-no-files-found: warn
+  compare:
+    if: always()
+    needs: targeted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [tower-retry, citadel-verge]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: qa-${{ matrix.package }}-*
+          path: comparison-input
+      - run: |
+          mkdir -p comparison-result
+          node tests/factory-real-production-${{ matrix.package }}/compare-combined.mjs comparison-input/qa-${{ matrix.package }}-A/receipt.json comparison-input/qa-${{ matrix.package }}-B/receipt.json comparison-result/receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-${{ matrix.package }}-comparison
+          path: comparison-result/receipt.json
           if-no-files-found: warn
