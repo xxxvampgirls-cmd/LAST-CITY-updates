@@ -16,9 +16,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: directional
+          - package: quick-affordable
             pass: A
-            path: tests/smart-combat-ui/directional-mouse-retry
+            path: tests/smart-combat-ui/quick-purchase-event
     outputs:
       run_fixture: ${{ steps.fixture_scope.outputs.run }}
     env:
@@ -35,7 +35,7 @@ jobs:
       - name: Only new coordinated fixtures
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Directional-Mouse-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Quick-Affordable-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
