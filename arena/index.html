@@ -680,9 +680,24 @@ body.inmatch #shop:has([data-buy]){max-height:min(56%,318px)}
 @media(orientation:landscape) and (max-height:450px){
  body.inmatch #stage #shop:has([data-buy]){width:min(320px,calc(100% - var(--lc-shop-combat-gutter) - 8px))}
 }
-@media(orientation:portrait) and (max-width:360px){
- #shop .lc-shop-item[data-buy]{grid-template-columns:30px minmax(0,1fr) minmax(48px,auto)!important;column-gap:4px}
- #shop .lc-shop-item[data-buy]>.lc-shop-item-icon{width:30px;height:30px}
+/* Portrait is a separate card layout, not a squeezed landscape row:
+   the name gets the entire text width, stats and price/status each get
+   their own line. The feedback band scrolls independently of purchases. */
+@media(orientation:portrait) and (max-width:480px){
+ #shop:has([data-buy]) .lc-shop-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 4px}
+ #shop:has([data-buy]) .lc-shop-header>.lc-shop-heading{display:contents}
+ #shop:has([data-buy]) .lc-shop-header :is(h2,#classicShopLoadout){grid-row:1;grid-column:1;min-width:0}
+ #shop:has([data-buy]) .lc-shop-header-actions{grid-row:1;grid-column:2}
+ #shop:has([data-buy]) .lc-shop-balances{grid-row:2;grid-column:1/-1;flex-wrap:wrap;gap:2px 6px}
+ #shop:has([data-buy]) .lc-shop-gold{white-space:nowrap;margin:0;font-size:11px}
+ #shop:has([data-buy]) .lc-shop-safety{margin:0!important;max-block-size:44px!important;overflow:auto!important;overscroll-behavior:contain}
+ #shop .lc-shop-item[data-buy]{grid-template-columns:30px minmax(0,auto) minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;column-gap:4px;row-gap:1px;min-height:46px!important;padding:4px 5px!important}
+ #shop .lc-shop-item[data-buy]>.lc-shop-item-icon{grid-row:1/span 3;width:30px;height:30px}
+ #shop .lc-shop-item[data-buy]>.lc-shop-item-name{grid-row:1;grid-column:2/-1;overflow-wrap:normal}
+ #shop .lc-shop-item[data-buy]>.lc-shop-item-stats{grid-row:2;grid-column:2/-1;overflow-wrap:normal}
+ #shop .lc-shop-item[data-buy]>.lc-shop-price{grid-row:3;grid-column:2;text-align:left;white-space:nowrap!important}
+ #shop .lc-shop-item[data-buy]>.lc-shop-gap{grid-row:3;grid-column:3;text-align:right}
+ #shop .lc-shop-item[data-buy]>.lc-counter-detail{grid-row:4;grid-column:2/-1}
 }
 </style><style>#soundToggle[data-audio-pending="true"]::before{content:"▶ ";color:#f3c872}#soundToggle[data-audio-pending="true"]{border-color:#f3c872}/* An available free ultimate path is indicated on the existing shop controls only. */
 #quickShop,#shopBtn,#shop [data-action=evolutionTab]{position:relative}
