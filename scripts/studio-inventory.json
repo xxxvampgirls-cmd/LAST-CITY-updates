@@ -1,0 +1,1468 @@
+{
+  "date": "2026-12-31",
+  "main": "5832c263398b7a56389d8f43e6d8ad7ec707fe3e",
+  "scope": "Initial branch and PR index before #232. Index only, not evidence of execution.",
+  "repositories": {
+    "LAST-CITY": [
+      "art/painted-shadows",
+      "cloud-studio",
+      "combat-graphics-0.7",
+      "main",
+      "next-gen-0.6",
+      "unity-urp"
+    ],
+    "LAST-CITY-updates": [
+      "character-forge",
+      "chatgpt/classic-immersive-audio",
+      "check/classic-audio-dec20b",
+      "check/classic-footstep-mix-dec20",
+      "check/classic-hud-dec20b",
+      "check/classic-motion-dec20b",
+      "check/classic-routes-dec20b",
+      "classic/ai-readable-dodge",
+      "classic/animation-lab-rig-inspection",
+      "classic/axe-combat-motion",
+      "classic/character-overhaul",
+      "classic/cinematic-lobby-loader",
+      "classic/cinematic-lobby-touch",
+      "classic/cinematic-lobby-verified",
+      "classic/clear-first-match-responsive-shop",
+      "classic/clear-first-match-team-companions",
+      "classic/compact-companion-picker",
+      "classic/companion-lobby-minion-readability",
+      "classic/cyberwolf-foundry",
+      "classic/cyberwolf-foundry-current",
+      "classic/dance-menu-track",
+      "classic/dec19-playable",
+      "classic/dec19-ults-neo",
+      "classic/early-visibility-reject",
+      "classic/energy-golem-graphics-choice",
+      "classic/energy-golem-strike-motion",
+      "classic/energy-runes",
+      "classic/first-match-forward-guide",
+      "classic/first-match-gold-route",
+      "classic/first-match-shop-lord-brand",
+      "classic/first-match-shop-lord-clarity",
+      "classic/first-match-shop-lord-verified",
+      "classic/first-match-tower-target",
+      "classic/forest-golem-strike-motion",
+      "classic/forest-guardian-jade",
+      "classic/forest-oath-mobile",
+      "classic/fortress-silhouettes",
+      "classic/fox-archive-range",
+      "classic/full-hero-short-landscape-lobby",
+      "classic/gameplay-quality-172-1",
+      "classic/golem-and-guardian-foley",
+      "classic/guardian-shop-first-fight",
+      "classic/guardian-strike-motion",
+      "classic/heal-ring-return",
+      "classic/hunter-drone",
+      "classic/ice-world-frost8-dec26",
+      "classic/in-game-development-status",
+      "classic/iskra-motion-touch",
+      "classic/kitsune-hammer-grip",
+      "classic/kitsune-hit-motion",
+      "classic/kitsune-prism",
+      "classic/lava-ember-release",
+      "classic/lava-ember-seal",
+      "classic/lava-golem-hot-fissures",
+      "classic/lava-ultimate-motion",
+      "classic/living-arenas",
+      "classic/living-cast",
+      "classic/living-monsters",
+      "classic/lobby-map-rail",
+      "classic/lord-escort-release",
+      "classic/lord-sanctuary",
+      "classic/lossless-jungle-loading",
+      "classic/master-onboarding",
+      "classic/match-kickoff-172-6",
+      "classic/match-recap",
+      "classic/match-retry-context",
+      "classic/mechanical-lord",
+      "classic/minion-ground-contact",
+      "classic/mobile-hero-loading",
+      "classic/mobile-shop-touch",
+      "classic/neo-tokyo-crossing",
+      "classic/ninja-forged-crescent",
+      "classic/oni-resonator-motion",
+      "classic/oni-showcase",
+      "classic/optional-archive-budget",
+      "classic/ore-beetle-ninja-movement",
+      "classic/perf-navigation-scratch",
+      "classic/performance-172-2",
+      "classic/pet-coin-fetch-fix",
+      "classic/pet-evolution-172-4",
+      "classic/pet-fixed-size",
+      "classic/pet-single-summon-mesh",
+      "classic/pet-world-coins-greetings",
+      "classic/plasma-beast",
+      "classic/polosatik-companion",
+      "classic/ponchik-panda",
+      "classic/premium-mixer",
+      "classic/profile-recovery-energy",
+      "classic/quiet-foxes-and-pose-uploads",
+      "classic/quieter-distinct-footsteps",
+      "classic/recall-172-7",
+      "classic/recorded-contact-sound",
+      "classic/render-performance-172-3",
+      "classic/retire-owl",
+      "classic/roster-strong-hit-motion",
+      "classic/sakura-battleground",
+      "classic/sakura-drone-canopy",
+      "classic/sakura-energy-quarry",
+      "classic/sakura-mobile-172-5",
+      "classic/sakura-native-recoil",
+      "classic/sakura-petal-guard-rebuild",
+      "classic/sakura-sculpt-and-lacquer",
+      "classic/scarab",
+      "classic/scarab-ruins",
+      "classic/selectable-animal-companions",
+      "classic/shustrik-companion",
+      "classic/siege-cover-only",
+      "classic/siege-defense-roles",
+      "classic/silver-ninja",
+      "classic/silver-ninja-arms",
+      "classic/tanuki-scout",
+      "classic/tigritsa-companion",
+      "classic/tower-and-robot-sound",
+      "classic/ulybashka-companion",
+      "classic/umka-and-companion-foley",
+      "codex/classic-137",
+      "codex/classic-character-combat",
+      "codex/classic-coins",
+      "codex/classic-combat-fx",
+      "codex/classic-contact-rigs",
+      "codex/classic-fall-fx",
+      "codex/classic-gait-172",
+      "codex/classic-ninja-171",
+      "codex/classic-polish",
+      "codex/classic-tower-visibility",
+      "codex/factory-engineering-222",
+      "codex/knowledge-combat-world-1231",
+      "codex/master-factory-3-1230",
+      "codex/premium-graphics-228",
+      "codex/production-combat-world-229",
+      "codex/sakura-citadel-world",
+      "codex/sakura-recipes-044",
+      "codex/spy224-inspector-1230",
+      "codex/west-living-night-lab-1230",
+      "dot/alpha-frame-pacing-1807",
+      "dot/alpha-retreat-defense",
+      "dot/anatomy-lab-pilot-20261224",
+      "dot/boss-contact-1781",
+      "dot/bridge-roster-1747",
+      "dot/buran-closed-mouth-pilot-1788",
+      "dot/classic-1802-hero-load-recovery",
+      "dot/classic-1803-verified-hero-cache",
+      "dot/classic-1804-archive-exclusion",
+      "dot/classic-1805-background-safety",
+      "dot/classic-1806-winter-shadows",
+      "dot/classic-1807-frame-diagnostics",
+      "dot/classic-1807-third-camera",
+      "dot/classic-1808-pbr-shader-retention",
+      "dot/classic-1810-frame-preflight",
+      "dot/classic-1811-lab046-playable",
+      "dot/classic-1811-shadow-clip",
+      "dot/classic-contact-qa-1756",
+      "dot/classic-first-audio-1761",
+      "dot/classic-localization-ru-en",
+      "dot/classic-menu-music-1760",
+      "dot/classic-sakura-music-1762",
+      "dot/companion-ground-1779",
+      "dot/companion-seals-1783",
+      "dot/elemental-combos-1775",
+      "dot/engine-2.0-sakura",
+      "dot/fast-qa-compare",
+      "dot/fast-qa-night-observer",
+      "dot/final04-intake",
+      "dot/final04-mayk-preview",
+      "dot/final04-sakura-monsters",
+      "dot/first-match-recall-1764",
+      "dot/four-arenas-strategy-1797",
+      "dot/ground-monster-death-1777",
+      "dot/hero-death-preview",
+      "dot/hero-evolution-1765",
+      "dot/hero-loadout-1796",
+      "dot/hero-pet-personality-1770",
+      "dot/hero-signature-1774",
+      "dot/hero-strategy-builds-1763",
+      "dot/hero-strategy-counterplay-1748",
+      "dot/hero-strategy-pilot",
+      "dot/hohotala-v15-pilot-1792",
+      "dot/ice-citadel-1798",
+      "dot/ice-summit-1799",
+      "dot/lab-dynamic-destruction",
+      "dot/lab-starglade-audit",
+      "dot/living-bush-audio-1769",
+      "dot/living-lobby-greet-1771",
+      "dot/living-pets-emotions-1754",
+      "dot/living-pets-emotions-pilot",
+      "dot/living-pets-fox-1750",
+      "dot/living-pets-roster-1751",
+      "dot/living-pets-roster-pilot",
+      "dot/living-pets-tactical-1753",
+      "dot/living-pets-tactical-pilot",
+      "dot/lobby-lighting-1776",
+      "dot/long-term-mastery-1749",
+      "dot/long-term-mastery-pilot",
+      "dot/mayk-kinetic-1766",
+      "dot/mayk-motion-1766",
+      "dot/nature2-preview-1810",
+      "dot/night-hunt-1755-pilot",
+      "dot/night-hunt-squirrel-1794",
+      "dot/night-wolf-contact-1780",
+      "dot/oreshek-1790",
+      "dot/oreshek-anatomy-1795",
+      "dot/pet-pair-1785-review",
+      "dot/pet-roster-1787-review",
+      "dot/pets-batch-1793",
+      "dot/premium-contact-feedback",
+      "dot/progression-hub-1784",
+      "dot/pushinka-1786-review",
+      "dot/replay-video-1782",
+      "dot/roster-grounded-strikes-1768",
+      "dot/sakura-battlefield-match",
+      "dot/sakura-brand-menu-1746",
+      "dot/sakura-bridge-control-1744",
+      "dot/sakura-camp-boons",
+      "dot/sakura-combat-1742",
+      "dot/sakura-combat-readability",
+      "dot/sakura-day-night",
+      "dot/sakura-destructible-bridges",
+      "dot/sakura-duel-honor",
+      "dot/sakura-fountain-siege-qa",
+      "dot/sakura-fox-shelter-1745",
+      "dot/sakura-graphics-presets",
+      "dot/sakura-hero-readability",
+      "dot/sakura-hud-fan-1791",
+      "dot/sakura-living-lord",
+      "dot/sakura-living-world",
+      "dot/sakura-minion-floor-cleanup",
+      "dot/sakura-natural-audio-1789",
+      "dot/sakura-pet-contact-qa",
+      "dot/sakura-premium-terrain",
+      "dot/sakura-retreat-order-qa",
+      "dot/sakura-river-depth",
+      "dot/sakura-river-haze-1743",
+      "dot/sakura-shadow-river-debris",
+      "dot/sakura-tactical-point-one",
+      "dot/sakura-talisman-1752",
+      "dot/sakura-talisman-pilot",
+      "dot/sakura-world-overhaul",
+      "dot/smart-replay-tactical-1772",
+      "dot/tactical-1-siege-241",
+      "dot/team-combo-1767",
+      "dot/thumb-hud-1778",
+      "dot/weekly-mastery-1773",
+      "evolution/rebuild",
+      "evolution-10.3-world-assets",
+      "feature/animation-lab",
+      "fix/classic-hero-physics",
+      "fix/classic-mobile-touch-dec20",
+      "fix/classic-sakura-mid-base",
+      "forge-lab-v1",
+      "main",
+      "pet-art/buran-toon-pilot-dec24",
+      "qa/lab046-ui-restart-independent",
+      "stable-v60",
+      "stable-v80",
+      "stable-v92"
+    ]
+  },
+  "heads": {
+    "character-forge": "633f3a6bc3a398bb88ddf90396fabba7d37ee073",
+    "classic/animation-lab-rig-inspection": "214e39728ba3bb0969869601d5194cb350c41e11",
+    "codex/west-living-night-lab-1230": "cfaf7d13d7746f0a1c673c23ba1a622ed90262cc",
+    "dot/anatomy-lab-pilot-20261224": "8415d79db2b0bf636e8851fd4486f9beb976f5ca",
+    "dot/classic-1811-lab046-playable": "2f7936df95c3117c9f12c3ed92c6718860094771",
+    "dot/lab-dynamic-destruction": "45f1562fc0a0dfab489c1266296aa4f6c76d96c2",
+    "dot/lab-starglade-audit": "451bbcab66cbe037093e8f540fa7d13bab640edc",
+    "dot/oreshek-anatomy-1795": "cfe7f05553445471614d172a1def7c8ea2fd0eb8",
+    "feature/animation-lab": "5d9e7dfa421a02e5bf78162400ed2535945c7a61",
+    "forge-lab-v1": "ad448e0b6f20ee93aabcbd39d6870f2456bde89e",
+    "main": "5832c263398b7a56389d8f43e6d8ad7ec707fe3e",
+    "qa/lab046-ui-restart-independent": "6a932fa2adcfa4f392e9bf965e1a4619f68ad584"
+  },
+  "pullRequests": [
+    [
+      1,
+      "closed",
+      "Evolution 10.2: Siege of Clans"
+    ],
+    [
+      2,
+      "closed",
+      "Evolution 10.3 world assets playable preview"
+    ],
+    [
+      3,
+      "closed",
+      "Classic 136 DEV — Ronin v109, Сад сакуры, управление и проверка матча"
+    ],
+    [
+      4,
+      "closed",
+      "Classic 137 DEV — камера 360°, лиса, карта 3000×3000 и оптимизация Babylon.js"
+    ],
+    [
+      5,
+      "closed",
+      "Classic 169 · скелетная анимация героев и проверка моделей в Character Studio"
+    ],
+    [
+      6,
+      "closed",
+      "Classic 171 · Sakura Citadel, синхронизация боя и поведение лагерей"
+    ],
+    [
+      7,
+      "closed",
+      "Classic 172 · восстановление ходьбы и опоры стоп"
+    ],
+    [
+      8,
+      "closed",
+      "Classic · world-space foot contact and editable Blender rigs"
+    ],
+    [
+      9,
+      "closed",
+      "Classic · Sakura Citadel jungle routes, districts and road clearance"
+    ],
+    [
+      10,
+      "closed",
+      "Classic · LC treasure and guarded pickup"
+    ],
+    [
+      11,
+      "closed",
+      "Classic · combat feedback and charged hero abilities"
+    ],
+    [
+      12,
+      "closed",
+      "Classic · staged monster falls and tower destruction"
+    ],
+    [
+      13,
+      "closed",
+      "Classic 172: keep live cannons visible after tower destruction"
+    ],
+    [
+      14,
+      "closed",
+      "Classic: separate hero spawns and solid body collisions"
+    ],
+    [
+      15,
+      "closed",
+      "Classic: character motion, held weapons and fox companions"
+    ],
+    [
+      16,
+      "closed",
+      "Classic: герои с характером и живые лисы"
+    ],
+    [
+      17,
+      "closed",
+      "Classic: Киберволк и живое логово"
+    ],
+    [
+      18,
+      "closed",
+      "Classic: Скарабей, панцирь и янтарное логово"
+    ],
+    [
+      19,
+      "closed",
+      "Classic: Механический Лорд и три фазы"
+    ],
+    [
+      20,
+      "closed",
+      "Classic: Плазмозверь и электрическое логово"
+    ],
+    [
+      21,
+      "closed",
+      "Classic: Living Arenas, respawn circuits and original Sakura"
+    ],
+    [
+      22,
+      "closed",
+      "Classic: keep warning and contact layers above living camps"
+    ],
+    [
+      23,
+      "closed",
+      "Classic: deliver rigged Hunter Drone with readable combat"
+    ],
+    [
+      24,
+      "closed",
+      "Classic master plan: first match onboarding and reachable breached keep"
+    ],
+    [
+      25,
+      "open",
+      "Draft: Classic bots read enemy ground warnings; hold for Lord balance"
+    ],
+    [
+      26,
+      "closed",
+      "Classic: Sakura Battleground terrain, bridges and faction gardens"
+    ],
+    [
+      27,
+      "closed",
+      "Classic: distinct palace and donjon in Sakura Battleground"
+    ],
+    [
+      28,
+      "closed",
+      "Classic Sakura Battleground: Sunken Sun Shrine"
+    ],
+    [
+      29,
+      "open",
+      "Classic: immersive audio foundation"
+    ],
+    [
+      30,
+      "closed",
+      "Classic: mirrored Scarab ruins and restored hero models"
+    ],
+    [
+      31,
+      "open",
+      "Classic Sakura Battleground: mirrored Frost Foundries"
+    ],
+    [
+      32,
+      "closed",
+      "Classic: Frost Foundries on current main"
+    ],
+    [
+      33,
+      "closed",
+      "Classic: Neo Tokyo central district"
+    ],
+    [
+      34,
+      "closed",
+      "Classic: unified audio, surface footsteps, and speech-free Audio Studio"
+    ],
+    [
+      35,
+      "closed",
+      "Classic: add the original dance_free lobby track"
+    ],
+    [
+      36,
+      "closed",
+      "Classic lobby: maps above, heroes below, portrait layout"
+    ],
+    [
+      37,
+      "closed",
+      "Classic: recorded melee contact sounds and shield layers"
+    ],
+    [
+      38,
+      "closed",
+      "Classic: tower launch, collapse, robot impulse and shutdown audio"
+    ],
+    [
+      39,
+      "closed",
+      "Classic: dancing lobby, combat audio, companions and Sakura camps"
+    ],
+    [
+      40,
+      "closed",
+      "Classic: ultimate sound cues and outer Neo-Tokyo stations"
+    ],
+    [
+      41,
+      "closed",
+      "Classic: secure Kitsune’s hammer grip during combat"
+    ],
+    [
+      42,
+      "closed",
+      "Classic: living fox sounds and fewer redundant pose uploads"
+    ],
+    [
+      43,
+      "closed",
+      "Classic: dedicated Energy Golem and Guardian sound design"
+    ],
+    [
+      44,
+      "closed",
+      "Classic: quieter footsteps with unique hero and surface textures"
+    ],
+    [
+      45,
+      "closed",
+      "Classic: choose fox, kitten or owl for each hero"
+    ],
+    [
+      46,
+      "closed",
+      "Classic: a clearer first match, live shop, and Lord objective"
+    ],
+    [
+      47,
+      "closed",
+      "Classic: guided first match, mobile shop and Lord objective"
+    ],
+    [
+      48,
+      "closed",
+      "Classic: first match, shop and Lord with current branding"
+    ],
+    [
+      49,
+      "closed",
+      "Classic: chosen lobby companions and readable robot waves"
+    ],
+    [
+      50,
+      "closed",
+      "Classic: first battle, companion choice, and clearer team robots"
+    ],
+    [
+      51,
+      "closed",
+      "Classic: clearer first match and mobile shop without clipped items"
+    ],
+    [
+      52,
+      "closed",
+      "Classic: clear post-match objectives and one next step"
+    ],
+    [
+      53,
+      "closed",
+      "Classic: cinematic lobby, loading and live companions"
+    ],
+    [
+      54,
+      "closed",
+      "Classic: cinematic lobby, responsive loading and live companion gallery"
+    ],
+    [
+      55,
+      "closed",
+      "Classic: responsive cinematic menu, loading, and real companion previews"
+    ],
+    [
+      56,
+      "closed",
+      "Classic: companion coin pickup and occasional greetings"
+    ],
+    [
+      57,
+      "closed",
+      "Classic: one defender intercepts a threatening Lord siege"
+    ],
+    [
+      58,
+      "closed",
+      "Classic: make companions actually go to the coins"
+    ],
+    [
+      59,
+      "closed",
+      "Classic: one central ally escorts a friendly Lord siege"
+    ],
+    [
+      60,
+      "closed",
+      "Classic: faster mobile battle loading"
+    ],
+    [
+      61,
+      "closed",
+      "Classic: use lossless jungle ZIP ranges on mobile"
+    ],
+    [
+      62,
+      "closed",
+      "Classic: Ponchik the panda companion"
+    ],
+    [
+      63,
+      "closed",
+      "Classic: Umka and distinct companion sounds"
+    ],
+    [
+      64,
+      "closed",
+      "Classic: wounded bots recover when a fountain approach is blocked"
+    ],
+    [
+      65,
+      "closed",
+      "Classic: original Energy Golem and persistent graphics mode"
+    ],
+    [
+      66,
+      "closed",
+      "Classic: visible Guardian wind-up and first-match directions; fix shop close and respawn"
+    ],
+    [
+      67,
+      "closed",
+      "Classic: Ulybashka, an original blossom companion"
+    ],
+    [
+      68,
+      "closed",
+      "Classic: Ore Beetle collapse and readable Ninja axe carry"
+    ],
+    [
+      69,
+      "closed",
+      "Classic: bring the Lava Golem's existing fissures to life"
+    ],
+    [
+      70,
+      "closed",
+      "Classic: keep heroes fully framed in short landscape lobbies"
+    ],
+    [
+      72,
+      "closed",
+      "Classic: re-sculpt Sakura’s facial features and lacquered armor"
+    ],
+    [
+      74,
+      "closed",
+      "Classic: Sakura Petal Guard original rebuild"
+    ],
+    [
+      75,
+      "closed",
+      "Classic Ninja: forged crescent and unobstructed lobby pose"
+    ],
+    [
+      76,
+      "closed",
+      "Classic Forest Golem: amber oath finish and lighter mobile mesh"
+    ],
+    [
+      77,
+      "closed",
+      "Show Classic Oni in full with his battle resonator"
+    ],
+    [
+      78,
+      "closed",
+      "Classic: Tanuki scout materials and lighter mobile geometry"
+    ],
+    [
+      79,
+      "closed",
+      "Classic: Silver Ninja’s Moonsteel sword and lobby framing"
+    ],
+    [
+      80,
+      "closed",
+      "Classic: Forest Guardian’s jade sickle and portrait"
+    ],
+    [
+      81,
+      "closed",
+      "Classic: Kitsune’s prism hammer and matching HUD portrait"
+    ],
+    [
+      82,
+      "closed",
+      "Classic: Lava Golem’s Ember Seal and own HUD portrait"
+    ],
+    [
+      83,
+      "closed",
+      "Classic: Energy Golem's own portrait and lit teal runes"
+    ],
+    [
+      84,
+      "closed",
+      "Recover the Classic lobby from damaged saved level tables"
+    ],
+    [
+      85,
+      "closed",
+      "Classic: mirrored Energy Golem quarries in Sakura"
+    ],
+    [
+      86,
+      "closed",
+      "Classic: clear one foreground maple from the Sakura Hunter Drone"
+    ],
+    [
+      87,
+      "closed",
+      "Classic: fire Lava Golem projectiles from the Ember Seal"
+    ],
+    [
+      88,
+      "closed",
+      "Load the Classic fox model without downloading the full archive"
+    ],
+    [
+      89,
+      "closed",
+      "Add Shustrik, an original animated Classic companion"
+    ],
+    [
+      90,
+      "closed",
+      "Stop the legacy pet mesh drawing over Ninja’s summoned companion"
+    ],
+    [
+      91,
+      "closed",
+      "Classic: keep companion preview and back visible on mobile"
+    ],
+    [
+      92,
+      "closed",
+      "Classic: add Tigritsa, a living white tiger companion"
+    ],
+    [
+      93,
+      "open",
+      "Classic: restore Silver Ninja arm movement"
+    ],
+    [
+      94,
+      "closed",
+      "Classic: animate Oni’s resonator shots and Crow Eye"
+    ],
+    [
+      95,
+      "closed",
+      "Classic: add Polosatik, the ring-tailed raccoon"
+    ],
+    [
+      96,
+      "closed",
+      "Fix the axe Ninja's five frozen combat animations"
+    ],
+    [
+      97,
+      "closed",
+      "Classic — второй палец больше не перехватывает стик"
+    ],
+    [
+      98,
+      "open",
+      "Classic — удерживать позицию у открытой базы при появлении дальнего защитника"
+    ],
+    [
+      99,
+      "open",
+      "Classic HUD — оставить место под боевые кнопки при открытом магазине"
+    ],
+    [
+      100,
+      "closed",
+      "Keep Classic loading when the legacy monster archive stalls"
+    ],
+    [
+      101,
+      "open",
+      "Classic — оживить реакцию Искры и третий выстрел"
+    ],
+    [
+      102,
+      "open",
+      "Classic replay keeps guidance and accepted portrait play"
+    ],
+    [
+      103,
+      "open",
+      "Character Forge · сборка героя и питомца, сохранение и испытание"
+    ],
+    [
+      104,
+      "closed",
+      "Classic: не перекрывать боевые кнопки магазином"
+    ],
+    [
+      105,
+      "open",
+      "Classic: восстановить третий выстрел Искры и реакцию на сильный удар"
+    ],
+    [
+      106,
+      "open",
+      "Classic: не бросать осаду ради защитника за препятствием"
+    ],
+    [
+      107,
+      "closed",
+      "Classic: restore Forest Golem strike motion"
+    ],
+    [
+      108,
+      "closed",
+      "Classic: restore Guardian strike and ultimate motion"
+    ],
+    [
+      109,
+      "closed",
+      "Restore Energy Golem’s third shot animation"
+    ],
+    [
+      110,
+      "closed",
+      "Restore keyed recoil when Kitsune takes a hit"
+    ],
+    [
+      111,
+      "closed",
+      "Restore the Lava Golem ultimate's firing motion"
+    ],
+    [
+      112,
+      "open",
+      "Restore strong-hit reactions on seven Classic heroes"
+    ],
+    [
+      113,
+      "closed",
+      "Keep the first-match guide pointing forward until an opponent appears"
+    ],
+    [
+      114,
+      "closed",
+      "Keep the First Match gold hint from sending players back to spawn"
+    ],
+    [
+      115,
+      "open",
+      "Explain the tower targeting control in the First Match tutorial"
+    ],
+    [
+      116,
+      "open",
+      "Fix Animation Lab startup and preserve GLB rig hierarchy"
+    ],
+    [
+      117,
+      "closed",
+      "Play native recoil when Sakura takes a heavy hit"
+    ],
+    [
+      118,
+      "open",
+      "Classic 172.1: safe boss reach and correct team shields"
+    ],
+    [
+      119,
+      "closed",
+      "Classic: reduce pathfinding CPU without changing routes"
+    ],
+    [
+      120,
+      "closed",
+      "Classic 172.2: navigation and mobile gesture stability"
+    ],
+    [
+      121,
+      "closed",
+      "Classic 172.3: conservative shadow culling and lower frame work"
+    ],
+    [
+      122,
+      "open",
+      "Classic: skip terrain lookup beyond horizontal viewport"
+    ],
+    [
+      123,
+      "closed",
+      "Classic: fit robot contact shadows to the bridge and terrain"
+    ],
+    [
+      124,
+      "closed",
+      "Classic: фиксированный размер питомцев при повышении уровня"
+    ],
+    [
+      125,
+      "closed",
+      "Classic: раздел «Обновления и разработка» в настройках"
+    ],
+    [
+      126,
+      "closed",
+      "Classic: убрать совёнка Лунь из списка питомцев"
+    ],
+    [
+      127,
+      "closed",
+      "Classic 172.4: боевая прокачка питомцев"
+    ],
+    [
+      128,
+      "closed",
+      "Classic 172.5: Сакура с двуручной глефой"
+    ],
+    [
+      129,
+      "closed",
+      "Classic 172.6: вступление в матч в Саду сакуры"
+    ],
+    [
+      130,
+      "closed",
+      "Classic 172.7: возврат на базу в Саду сакуры"
+    ],
+    [
+      131,
+      "open",
+      "Classic: Tactical-1 bot target selection, casts and siege priorities"
+    ],
+    [
+      132,
+      "closed",
+      "Classic: remove the detached minion markers in Sakura Garden"
+    ],
+    [
+      133,
+      "closed",
+      "Classic 172.8 — Tactical Intelligence в Саду сакуры"
+    ],
+    [
+      134,
+      "closed",
+      "Classic 172.9 — живые лесные лагеря Сада сакуры"
+    ],
+    [
+      135,
+      "closed",
+      "Classic 173.0 — пробуждение и союзный осадный Лорд Сада сакуры"
+    ],
+    [
+      136,
+      "closed",
+      "Classic 173.1 — динамика матча, перехват Лорда и заслуженные награды"
+    ],
+    [
+      137,
+      "closed",
+      "Classic 173.2 — живое окружение Сада сакуры"
+    ],
+    [
+      138,
+      "closed",
+      "Classic 173.3 — одобренная смена времени суток Сада сакуры"
+    ],
+    [
+      139,
+      "closed",
+      "Classic 173.4 — эксперимент DUEL OF HONOR (Сад сакуры, выключен по умолчанию)"
+    ],
+    [
+      140,
+      "closed",
+      "Classic 173.5 — тени автоматически и полноценный Ultra (Сад сакуры)"
+    ],
+    [
+      141,
+      "closed",
+      "Classic 173.6 — premium Sakura terrain and citadel plazas"
+    ],
+    [
+      142,
+      "closed",
+      "Classic 173.7 — readable hero shadows and Recall button"
+    ],
+    [
+      143,
+      "closed",
+      "Classic 173.8 candidate — opt-in destructible Sakura bridges"
+    ],
+    [
+      144,
+      "closed",
+      "Classic 173.9 candidate — real hero shadows and progressive bridge destruction"
+    ],
+    [
+      145,
+      "closed",
+      "Classic 174.0 — Sakura Garden world overhaul"
+    ],
+    [
+      146,
+      "closed",
+      "Classic 174.1 — Recessed Sakura river and water depth"
+    ],
+    [
+      147,
+      "closed",
+      "Classic 174.2 — читаемость боя и скрытность в кустах Сада сакуры"
+    ],
+    [
+      148,
+      "closed",
+      "Classic 174.3 — устранение коричневых полос на реке"
+    ],
+    [
+      149,
+      "closed",
+      "Classic 174.4 — контекстная атака моста"
+    ],
+    [
+      150,
+      "closed",
+      "Classic 174.5 — лисёнок прячется вместе с героем"
+    ],
+    [
+      151,
+      "closed",
+      "Classic 174.6 — Sakura brush identity and hero switch"
+    ],
+    [
+      152,
+      "closed",
+      "Classic 174.7 — contextual bridge control for all heroes"
+    ],
+    [
+      153,
+      "closed",
+      "Classic 174.8 — counter equipment and role-specific shop advice"
+    ],
+    [
+      154,
+      "closed",
+      "Classic 174.9 — earned mastery, daily missions and cosmetic titles"
+    ],
+    [
+      155,
+      "closed",
+      "Classic 175.0 — persistent fox friendship and unlocked emotes"
+    ],
+    [
+      156,
+      "closed",
+      "Classic 175.1 — friendship for all eight existing companions"
+    ],
+    [
+      157,
+      "closed",
+      "Classic 175.2 — Sakura talismans, animated opening and cosmetic seals"
+    ],
+    [
+      158,
+      "closed",
+      "Classic 175.3 — smarter existing companion support"
+    ],
+    [
+      159,
+      "closed",
+      "Classic 175.4 — individual companion victory emotions"
+    ],
+    [
+      160,
+      "closed",
+      "Classic 175.5 candidate — Night Hunt / Ночная охота"
+    ],
+    [
+      161,
+      "closed",
+      "FAST AUTO QA: compare existing matched reports; fix real kickoff"
+    ],
+    [
+      162,
+      "closed",
+      "Classic 175.6 — contact feedback and FAST AUTO QA night observer"
+    ],
+    [
+      163,
+      "closed",
+      "Classic 175.7 — Final04 Sakura models, animations and effects"
+    ],
+    [
+      164,
+      "closed",
+      "Sakura hero death visual preview — keep bodies above terrain"
+    ],
+    [
+      165,
+      "closed",
+      "Classic RU/EN localization — real browser preview"
+    ],
+    [
+      166,
+      "closed",
+      "Classic 176.0 — menu music and sound enabled by default"
+    ],
+    [
+      167,
+      "closed",
+      "Classic 176.1 — first launch menu audio"
+    ],
+    [
+      168,
+      "closed",
+      "Classic 176.2 — Sakura battle background music"
+    ],
+    [
+      169,
+      "closed",
+      "Classic 176.3 — optional hero builds"
+    ],
+    [
+      170,
+      "closed",
+      "Classic 176.4 — first match recall and shop"
+    ],
+    [
+      171,
+      "closed",
+      "Classic 176.5 — ultimate evolution"
+    ],
+    [
+      172,
+      "closed",
+      "Classic 176.6 — Mayk movement, grip and scarf"
+    ],
+    [
+      173,
+      "closed",
+      "Classic 176.7 — team synergy combos"
+    ],
+    [
+      174,
+      "closed",
+      "Classic 176.8 — grounded attack movement for the cast"
+    ],
+    [
+      175,
+      "closed",
+      "Classic 176.9 — spatial river, foliage and Kitsune personality vignette"
+    ],
+    [
+      176,
+      "closed",
+      "Classic 177.0 — ten hero and eight companion personalities"
+    ],
+    [
+      177,
+      "closed",
+      "Classic 177.1 — interactive living lobby greetings"
+    ],
+    [
+      178,
+      "closed",
+      "Classic 177.2 — SMART REPLAY tactical highlights"
+    ],
+    [
+      179,
+      "closed",
+      "Classic 177.3 — weekly challenges and cosmetic titles"
+    ],
+    [
+      180,
+      "closed",
+      "Classic 177.4 — individual hero signature specializations"
+    ],
+    [
+      181,
+      "closed",
+      "Classic 177.5 — elemental combo reactions"
+    ],
+    [
+      182,
+      "closed",
+      "Classic 177.6 — living lobby lantern lighting"
+    ],
+    [
+      183,
+      "closed",
+      "Classic 177.7 — grounded forest monster collapse"
+    ],
+    [
+      184,
+      "closed",
+      "Classic 177.8 — mobile combat HUD"
+    ],
+    [
+      185,
+      "closed",
+      "Classic 177.9 — batch companion animation contact"
+    ],
+    [
+      186,
+      "closed",
+      "Classic 178.0 — night-wolf animation contact"
+    ],
+    [
+      187,
+      "closed",
+      "Classic 178.1 — Lord and Guardian visual contact"
+    ],
+    [
+      188,
+      "closed",
+      "Classic 178.2 — actual 3D match highlights"
+    ],
+    [
+      189,
+      "closed",
+      "Classic 178.3 — earned 3D companion talismans"
+    ],
+    [
+      190,
+      "closed",
+      "Classic 178.4 — coherent talisman and mastery rewards"
+    ],
+    [
+      191,
+      "open",
+      "Buran and Oreshek — companion candidates for visual acceptance"
+    ],
+    [
+      192,
+      "open",
+      "Pushinka arctic fox — 178.6 stacked companion review"
+    ],
+    [
+      193,
+      "open",
+      "Classic 178.7 draft — five remaining Living Pets"
+    ],
+    [
+      194,
+      "open",
+      "Draft: Buran connected anatomy and CC0 motion — visual review only"
+    ],
+    [
+      195,
+      "closed",
+      "Classic 178.8 — Buran closed-mouth default pilot on Sakura"
+    ],
+    [
+      196,
+      "closed",
+      "Classic 178.9 — quieter recorded Sakura nature"
+    ],
+    [
+      197,
+      "closed",
+      "Classic 179.0 — Орешек: проверенная модель и способности"
+    ],
+    [
+      198,
+      "closed",
+      "Classic 179.1 — компактная боевая дуга и быстрые команды"
+    ],
+    [
+      199,
+      "open",
+      "Anatomy Lab: reference-driven GLB audit and pilot"
+    ],
+    [
+      200,
+      "closed",
+      "Classic 179.2 — Хохотала: проверенный пилот движения"
+    ],
+    [
+      201,
+      "closed",
+      "Classic 179.3 — grouped pet pilots"
+    ],
+    [
+      202,
+      "closed",
+      "Classic 179.4 — night hunt, respawn and squirrel"
+    ],
+    [
+      203,
+      "closed",
+      "Classic 179.5 — Oreshek anatomy and motion"
+    ],
+    [
+      204,
+      "closed",
+      "Classic 179.6: bought equipment and free specialization visibility"
+    ],
+    [
+      205,
+      "closed",
+      "Classic 179.7: four existing maps 3000×3000 and shared strategy"
+    ],
+    [
+      206,
+      "closed",
+      "Classic 179.8 — Ice Citadel highlands and slippery ice"
+    ],
+    [
+      207,
+      "closed",
+      "Classic 179.9 — Ice Citadel summit above clouds"
+    ],
+    [
+      208,
+      "closed",
+      "Classic 180.0 — approved Ice Citadel: softer snow, ice and natural trails [skip render]"
+    ],
+    [
+      209,
+      "closed",
+      "Classic alpha: defend while physically pinned during retreat"
+    ],
+    [
+      210,
+      "closed",
+      "Classic 180.2 — recover original hero models after transient asset failures"
+    ],
+    [
+      211,
+      "closed",
+      "Classic 180.3 — verified mobile match hero model cache"
+    ],
+    [
+      212,
+      "closed",
+      "Classic 180.4 — исключение двух самостоятельных архивов"
+    ],
+    [
+      213,
+      "closed",
+      "Classic 180.5 — безопасное сворачивание матча"
+    ],
+    [
+      214,
+      "closed",
+      "Classic 180.6 — Ледяная цитадель второй, реальные тени"
+    ],
+    [
+      215,
+      "closed",
+      "Classic 180.7: avoid redundant A* collision checks"
+    ],
+    [
+      216,
+      "open",
+      "Classic 180.7 — opt-in frame stall diagnostics (preview only)"
+    ],
+    [
+      217,
+      "closed",
+      "Test preview: optional lower third-person camera"
+    ],
+    [
+      218,
+      "closed",
+      "Classic 180.8 — shader reuse and targeted PBR preflight"
+    ],
+    [
+      219,
+      "closed",
+      "Classic 181.0 — preflight remaining first-use shader variants"
+    ],
+    [
+      220,
+      "closed",
+      "Classic 181.1 — conservative Sakura perspective shadow culling"
+    ],
+    [
+      221,
+      "open",
+      "ENGINE 2.0 opt-in Sakura preview — CI only, do not merge"
+    ],
+    [
+      222,
+      "open",
+      "Dot · 044 · автоматическая сборка окружения Сада и экспорт GLB"
+    ],
+    [
+      223,
+      "open",
+      "TEST ONLY — Classic 181.1 LAB-046 playable Sakura preview"
+    ],
+    [
+      224,
+      "open",
+      "AI Studio · изолированный пакет WORLD / ARCHITECT / ENGINE / QA для Dot"
+    ],
+    [
+      225,
+      "open",
+      "[skip render] [CF-Pages-Skip] Studio retry scheduling and PLAYER SPY inspector for DOT"
+    ],
+    [
+      226,
+      "open",
+      "[CF-Pages-Skip] [skip render] LAB only — west crossing Living Night pilot and minion atlas preparation"
+    ],
+    [
+      227,
+      "open",
+      "R&D only: original EffectFactory stand and guarded Starglade audit"
+    ],
+    [
+      228,
+      "open",
+      "[CF-Pages-Skip] [skip render] Studio 3.0 — WATCHDOG, PLAYER SPY review, geometry batches and Retro minion"
+    ],
+    [
+      229,
+      "open",
+      "[CF-Pages-Skip] [skip render] Studio premium lighting, original sword FX, 49 material checks and PLAYER SPY frame handoff"
+    ],
+    [
+      230,
+      "open",
+      "[DOT] Studio #229 · Live combat FX, 56 world assets and PLAYER SPY evidence"
+    ],
+    [
+      231,
+      "open",
+      "[CF-Pages-Skip] [skip render] DOT · База знаний и индекс 800 слотов способностей для #230"
+    ]
+  ],
+  "forge": [
+    [
+      "arena/forge/index.html",
+      "439280eaa9e29e827b1eec91aaed89ae5e996b9f"
+    ],
+    [
+      "arena/forge/lab.js",
+      "f3ebdc80f861206aaf68be82da00e81a66d1342e"
+    ],
+    [
+      "arena/forge/recipe.mjs",
+      "ec61206864552395591f1fee19ddea5f918bc780"
+    ],
+    [
+      "tools/build-forge.py",
+      "74127716c41d23b8a71115018f696cf1ba3d769e"
+    ],
+    [
+      "tests/forge-motion.py",
+      "ed32f78d3df2041a6cdae12632ee8c90a5179cfa"
+    ],
+    [
+      "tests/forge-studio.py",
+      "3169f0afa3fc1f6eeb8982acf896284a86760f20"
+    ],
+    [
+      "tests/forge.py",
+      "c9aeb52ccb84db342146a21057ecdc71868506c6"
+    ],
+    [
+      "CHARACTER_FORGE_TASKS.md",
+      "060a2b091b8749b6d58b449da3838d193679fa64"
+    ]
+  ],
+  "party": "ad9eb8135d953eaef86c41bc25df295bb274a9ed"
+}
