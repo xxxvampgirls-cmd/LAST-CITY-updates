@@ -1,0 +1,264 @@
+{
+  "acceptance": false,
+  "art": "HOLD",
+  "files": {
+    "frames.json": "c8f3675724c109179ad4a8182aece4f6eb19573b867ff904eae5006bf352a739",
+    "local-game/frames.json": "cc57861329dfa855728bb2a92b090c541485f112db1526f83bbdd8bfc0dabcbd",
+    "local-game/local-game.json": "50b8ff3e877bcea5aabbb06197ee5dd216c3afcfdacd941b46224f930d3923b0",
+    "metrics.json": "83c8a59b38fab05e63c753a047893d741b708d6a8bb6749b8ca7a2085b34130f",
+    "world.json": "1cc67a85752580ca2237b7622cf583871cebb45385f83c9433de9f1bf5edede0"
+  },
+  "images": {
+    "Falls.png": "c480902e9cc0d208205bc2ab17c2249b4ecdb35b007761c97787f8260597f80e",
+    "House1_Ruin.png": "c5c946d9c7ee9211f8f2d90adaedd172600f6a5541f858753e0460ce16cf80ff",
+    "House2_Ruin.png": "245cb2510fb2fb68d8407e7350339c7a270c28ba274f37ab2e3a4c1757010139",
+    "House3_Ruin.png": "eeeaaef58ea92e765811f4e326b93dbc4906e7ae24a79ad1c22e850dcd4cf27d",
+    "House4_Ruin.png": "4299b1b4a2c9076c813db281f25031d312551fa4bc54fda16b1281f736eaa1f8",
+    "Pond.png": "1b2cf2e56322d29e936a6f58336bf394e1305311398444f15a82a46c42885c54",
+    "River.png": "e4e720396e27077d49ac28b47a53152237cbe979b0d86f35ece2c3de3f823587",
+    "local-game/fx-cast.png": "ce7a3e467bdd824e59b794b45427a0f1c6883c13f7891f1b9b150c1b7cec40e6",
+    "local-game/fx-dash.png": "5bcf75ba996d2a1c30c6683420db45dd64b98eb856dca46e747382c706491f16",
+    "local-game/fx-ray.png": "92dc86451bd9792329e83b6f9e498fd40630133011b7de8676f4fc4a861a7350",
+    "local-game/fx-strike.png": "92dc86451bd9792329e83b6f9e498fd40630133011b7de8676f4fc4a861a7350",
+    "local-game/fx-ultimate.png": "822af52f7aadd230a3c01ad3737e58553f8f54a7f05c826dc4c80b9f17545588",
+    "local-game/fx-windup.png": "ce7a3e467bdd824e59b794b45427a0f1c6883c13f7891f1b9b150c1b7cec40e6"
+  },
+  "roles": [
+    "WORLD",
+    "ARCHITECT",
+    "ENGINE",
+    "QA",
+    "PLAYER SPY"
+  ],
+  "scripts": {
+    "premium-effects.mjs": "9d8dec5b1cc629a82fe26cc81ff4aa3199dea62a0ce14a4b64459946a1d13601",
+    "premium-materials.mjs": "335621d801f8748a379ff1de81b194ae3f2042cca42162a6d031610fdb9302bd",
+    "spy-local-game.mjs": "565bd5a74a5eef99bbc2d97fc2d1e48f01aa76bcd5497a9423f3504dcee2d5bd",
+    "studio-premium.mjs": "24200beedcd002b4842d971d33de9352459869a0cf411b8147612083f89b8fd7",
+    "studio-premium.py": "d2fef0d60858e58d9ab4dace28bfd59910dc31380a308767be31557bdcf8b3fb"
+  },
+  "status": "LOCAL_ONLY",
+  "runtime": {
+    "originalHTML": "1f47eec06c21e371e551346316c7449612726ab21797d6691a5bd0de547c5405",
+    "originalRenderer": "ed2acc72c106a5dbcf6d8e6b2772550bce9731bf79270ca5c38685e65367fce4",
+    "version": "172-dev",
+    "trace": {
+      "renders": 100,
+      "flags": {
+        "ray": 16,
+        "strike": 35,
+        "windup": 39,
+        "cast": 29,
+        "ultimate": 34,
+        "dash": 14
+      },
+      "heroes": 5,
+      "events": 2,
+      "webgl": 2
+    },
+    "errors": [],
+    "displacement": 461.1678990720568,
+    "combat": {
+      "ray": {
+        "time": 3.0658666666189767,
+        "triangles": 14,
+        "bytes": 1008,
+        "flags": [
+          "ray",
+          "strike"
+        ],
+        "sha256": "92dc86451bd9792329e83b6f9e498fd40630133011b7de8676f4fc4a861a7350"
+      },
+      "strike": {
+        "time": 3.0658666666189767,
+        "triangles": 14,
+        "bytes": 1008,
+        "flags": [
+          "ray",
+          "strike"
+        ],
+        "sha256": "92dc86451bd9792329e83b6f9e498fd40630133011b7de8676f4fc4a861a7350"
+      },
+      "windup": {
+        "time": 3.3491666666189768,
+        "triangles": 290,
+        "bytes": 20880,
+        "flags": [
+          "windup",
+          "cast",
+          "strike"
+        ],
+        "sha256": "ce7a3e467bdd824e59b794b45427a0f1c6883c13f7891f1b9b150c1b7cec40e6"
+      },
+      "cast": {
+        "time": 3.3491666666189768,
+        "triangles": 290,
+        "bytes": 20880,
+        "flags": [
+          "windup",
+          "cast",
+          "strike"
+        ],
+        "sha256": "ce7a3e467bdd824e59b794b45427a0f1c6883c13f7891f1b9b150c1b7cec40e6"
+      },
+      "ultimate": {
+        "time": 4.015766666618975,
+        "triangles": 160,
+        "bytes": 11520,
+        "flags": [
+          "ultimate"
+        ],
+        "sha256": "822af52f7aadd230a3c01ad3737e58553f8f54a7f05c826dc4c80b9f17545588"
+      },
+      "dash": {
+        "time": 6.665766666618967,
+        "triangles": 14,
+        "bytes": 1008,
+        "flags": [
+          "dash"
+        ],
+        "sha256": "5bcf75ba996d2a1c30c6683420db45dd64b98eb856dca46e747382c706491f16"
+      }
+    }
+  },
+  "studio": {
+    "version": "9.40.0",
+    "compiles": 0,
+    "frames": [
+      {
+        "name": "day.png",
+        "sha256": "f90a7dfcc6f7c23cf23f244d377b58e7df9efb73d9d782573a6132dd3a4730f0",
+        "fxUploadBytes": 6912,
+        "drawCalls": 119
+      },
+      {
+        "name": "sunset.png",
+        "sha256": "587ccd3ec9c4f94700fd3f8dc6bab18135aa500d09c5a7456ceb9eb55acbeb1c",
+        "fxUploadBytes": 10944,
+        "drawCalls": 119
+      },
+      {
+        "name": "night.png",
+        "sha256": "42b00939a309d4b8959e9b24895261b7f20409070e7c105e644b78ef668610b1",
+        "fxUploadBytes": 10944,
+        "drawCalls": 119
+      },
+      {
+        "name": "guard.png",
+        "sha256": "7417c4bc83f320745bace19173fb6165b8c758aeedd66b9514f09d87d07e2a8c",
+        "fxUploadBytes": 86400,
+        "drawCalls": 119
+      },
+      {
+        "name": "slash.png",
+        "sha256": "8633d778a5b75d2e17be173dfb22cf346aaf34c8a36f6ac1100a9d2530927c94",
+        "fxUploadBytes": 42192,
+        "drawCalls": 119
+      },
+      {
+        "name": "dawn.png",
+        "sha256": "dc56eb36320926a227b03bd5fd55effe466cccd985f1f8c2ec10b9e513acb626",
+        "fxUploadBytes": 10944,
+        "drawCalls": 119
+      }
+    ]
+  },
+  "world": {
+    "count": 56,
+    "changed": 735156,
+    "nightCompiles": 0,
+    "extras": [
+      {
+        "name": "House1_Ruin",
+        "kind": "ruin",
+        "changed": 4572,
+        "triangles": 1572,
+        "uvBytes": 36576,
+        "calls": 1,
+        "nightCompiles": 0,
+        "shared": 4,
+        "generatedBytesWithMips": 731819,
+        "source": "5bcaa5b18b756a7adafe6ccb9083d709e86ba150b87d89d60023b33fab5ebbd1",
+        "image": "c5c946d9c7ee9211f8f2d90adaedd172600f6a5541f858753e0460ce16cf80ff"
+      },
+      {
+        "name": "House2_Ruin",
+        "kind": "ruin",
+        "changed": 4572,
+        "triangles": 1572,
+        "uvBytes": 36576,
+        "calls": 1,
+        "nightCompiles": 0,
+        "shared": 4,
+        "generatedBytesWithMips": 731819,
+        "source": "26ca7aa950ea75cf010ce627bf962a6883857ea304935b109b3cc45215814156",
+        "image": "245cb2510fb2fb68d8407e7350339c7a270c28ba274f37ab2e3a4c1757010139"
+      },
+      {
+        "name": "House3_Ruin",
+        "kind": "ruin",
+        "changed": 4572,
+        "triangles": 1572,
+        "uvBytes": 36576,
+        "calls": 1,
+        "nightCompiles": 0,
+        "shared": 4,
+        "generatedBytesWithMips": 731819,
+        "source": "ab45013aa0086b33956f84b8bd6e64d77efc236320a812d079f1614babb51c73",
+        "image": "eeeaaef58ea92e765811f4e326b93dbc4906e7ae24a79ad1c22e850dcd4cf27d"
+      },
+      {
+        "name": "House4_Ruin",
+        "kind": "ruin",
+        "changed": 4572,
+        "triangles": 1572,
+        "uvBytes": 36576,
+        "calls": 1,
+        "nightCompiles": 0,
+        "shared": 4,
+        "generatedBytesWithMips": 731819,
+        "source": "2f32a201a48029e9afa09782684276d15314b7558ea28c849b60cd5bbb2ad5b1",
+        "image": "4299b1b4a2c9076c813db281f25031d312551fa4bc54fda16b1281f736eaa1f8"
+      },
+      {
+        "name": "Falls",
+        "kind": "water",
+        "changed": 11088,
+        "triangles": 3704,
+        "uvBytes": 88704,
+        "calls": 3,
+        "nightCompiles": 0,
+        "shared": 5,
+        "generatedBytesWithMips": 906582,
+        "source": "692982ec6ef3ce5f95d70b234add36b3bbd1829930e2cab19c2507e076d05bb8",
+        "image": "c480902e9cc0d208205bc2ab17c2249b4ecdb35b007761c97787f8260597f80e"
+      },
+      {
+        "name": "River",
+        "kind": "water",
+        "changed": 11064,
+        "triangles": 3692,
+        "uvBytes": 88512,
+        "calls": 3,
+        "nightCompiles": 0,
+        "shared": 5,
+        "generatedBytesWithMips": 906582,
+        "source": "8e8dd2ab69a66b0248fdb7ce4f3b1dcee21330458a97eda88334b10d43141de5",
+        "image": "e4e720396e27077d49ac28b47a53152237cbe979b0d86f35ece2c3de3f823587"
+      },
+      {
+        "name": "Pond",
+        "kind": "water",
+        "changed": 11184,
+        "triangles": 3772,
+        "uvBytes": 89472,
+        "calls": 3,
+        "nightCompiles": 0,
+        "shared": 5,
+        "generatedBytesWithMips": 906582,
+        "source": "2f364dc83eca452ed9f96e2b4d2734d07600c743ee6bb7e04a6f45fa26219893",
+        "image": "1b2cf2e56322d29e936a6f58336bf394e1305311398444f15a82a46c42885c54"
+      }
+    ]
+  }
+}
