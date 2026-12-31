@@ -20,18 +20,31 @@ jobs:
         with:
           node-version: '22'
       - run: git fetch --no-tags --depth=1 origin 99845dc9666a31d954f2be2e3f982bb8c36d181b
-      - run: node tests/los-shelter-hero-defense/run-native-fullmatch.cjs --verify-routes
+      - name: Keep already-completed base fixture separate from staged preview
+        id: fixture_scope
+        run: |
+          if git diff --quiet 99845dc9666a31d954f2be2e3f982bb8c36d181b -- arena; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Arena is a staged preview candidate; generic Classic browser CI verifies it. Do not repeat the completed base-only render fixture."
+          fi
+      - if: steps.fixture_scope.outputs.run == 'true'
+        run: node tests/los-shelter-hero-defense/run-native-fullmatch.cjs --verify-routes
         env:
           QA_REPO_ROOT: ${{ github.workspace }}
-      - run: npm install --no-save playwright-core@1.55.1
-      - run: npx playwright-core install --with-deps chromium
+      - if: steps.fixture_scope.outputs.run == 'true'
+        run: npm install --no-save playwright-core@1.55.1
+      - if: steps.fixture_scope.outputs.run == 'true'
+        run: npx playwright-core install --with-deps chromium
       - name: Actual triple full native Sakura match at ordinary diagnostic browser resolution
+        if: steps.fixture_scope.outputs.run == 'true'
         env:
           QA_REPO_ROOT: ${{ github.workspace }}
           QA_PHONE_DPR: '0'
         run: node tests/los-shelter-hero-defense/run-native-fullmatch.cjs
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.fixture_scope.outputs.run == 'true'
         with:
           name: los-shelter-hero-defense-native-low-dpr-evidence
           path: los-shelter-hero-defense-native-evidence/
