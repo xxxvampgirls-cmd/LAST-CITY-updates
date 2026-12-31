@@ -33,7 +33,7 @@ export const PREMIUM_CATALOG=Object.freeze({
  shield:candidate('critical','visible alive hero personality.blocked, opt-in shared shield geometry; legacy gameplay remains authoritative'),
  dash:candidate('critical','exact local player burstAt dash 42/.26; legacy visual samples only, actual dashMotion unchanged'),
  slow:old('critical','legacy pet/frost/boon state'),
- heal:candidate('critical','actual positive local heal spell, opt-in shared restoration rings; pet/boon legacy unaffected'),
+ heal:candidate('critical','actual positive local heal spell, opt-in shared upward restoration accent; pet/boon legacy unaffected'),
  death:old('critical','drawHeroDeathFX/deathVisual, preserve visibility/death pose'),
  zone:old('critical','legacy radius and readability cone/range/duration'),
  wave:old('critical','legacy mode/ultimate visual geometry'),
@@ -118,12 +118,12 @@ export function planPremiumFrame(v,w,height,{contactAccents=false,sakuraBloom=fa
  // Positive healing from the legal local cast only. Preserve the original
  // floating gain, and never reveal a hidden/dead owner or infer healing.
  if(liveHeal&&Array.isArray(v.heroes)&&effects.length<16&&Number.isInteger(v.player.i)){
-  const id=v.player.team*5+v.player.i,h=v.heroes.find(h=>h.id===id&&h.stealthAlpha===1&&finite(h.personality?.hpRatio)&&h.personality.hpRatio>0&&h.personality.intent!=='death');
+  const id=v.player.team*5+v.player.i,h=v.heroes.find(h=>h.id===id&&h.stealthAlpha===1&&finite(h.personality?.hpRatio)&&h.personality.hpRatio>0&&h.personality.intent!=='death'&&finite(h.x)&&finite(h.y));
   if(h)for(const f of v.combatFx){
    const q=f?.healCue;
    if(!q||q.owner!==id||!finite(q.amount)||q.amount<=0||q.amount>90+1e-7||f.max!==1||typeof f.float!=='string'||f.radius||f.projectile||f.mode||f.readability||!finite(f.life)||f.life<=0||f.life>1||![f.a?.x,f.a?.y,h.angle].every(finite))continue;
-   let y;try{y=height(f.a.x,f.a.y)}catch{continue}if(!finite(y))continue;
-   effects.push({kind:'heal',variant:'classic-live-heal',position:[f.a.x,y,f.a.y],team:3,age:1-f.life,duration:1,progress:1-f.life,rotation:h.angle,seed:id,particleBudget:0});
+   let y;try{y=height(h.x,h.y)}catch{continue}if(!finite(y))continue;
+   effects.push({kind:'heal',variant:'classic-live-heal',position:[h.x,y,h.y],team:3,age:1-f.life,duration:1,progress:1-f.life,rotation:h.angle,seed:id,particleBudget:0});
    heals.add(f);break;
   }
  }

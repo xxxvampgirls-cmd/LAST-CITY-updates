@@ -32,3 +32,23 @@ test('actual spell producer preserves HP/cooldown, emits only positive bounded h
   if(fx.length){assert.equal(fx[0].healCue.amount,gain);assert.equal(fx[0].healCue.owner,0);}
  }
 });
+test('positive recovery rises with the actual living recipient instead of a fixed ground marker',()=>{
+ const moved={...hero,x:114,y:177};
+ const p=plan([record],[moved]);
+ assert.deepEqual(p.effects[0].position,[114,12,177]);
+ assert.equal(plan([record],[{...moved,x:NaN}]).expected,0);
+});
+test('restorative accent uses two upward brush strokes and a small elevated crescent, no ground ring',async()=>{
+ const {emitLiveHealAccent}=await import('../../../arena/effect-visuals-catalog.mjs');
+ const phases=[.05,.35,.65,.95].map(p=>{
+  const rows=[];emitLiveHealAccent((...args)=>rows.push(args),100,12,150,.4,3,p);
+  assert.deepEqual(rows.map(r=>r[0]),['streak','streak','arc']);
+  assert.ok(rows.every(r=>r[2]>12&&r[9]>0&&r[10]>=0&&r[10]<=1));
+  assert.ok(rows.slice(0,2).every(r=>Math.abs(r[11]+Math.PI/2)<1e-9));
+  assert.ok(rows.every(r=>Math.hypot(r[1]-100,r[3]-150)<20));
+  assert.ok(rows.every(r=>r[4]<22&&r[6]<22));
+  return rows;
+ });
+ assert.ok(phases[2][0][2]>phases[0][0][2]);
+ assert.ok(phases[3][0][9]<phases[1][0][9]);
+});

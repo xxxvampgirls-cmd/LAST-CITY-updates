@@ -36,6 +36,17 @@ const FORMS={
  petal:geometry(g=>g.streak(true)),
  dome:geometry(g=>{g.dome();g.band(.92,1,TAU,0,32,.017,.65);})
 };
+// A heal is an upward restorative brushstroke, not a protective perimeter.
+// Two feathered vertical cross-sheets and a small raised crescent reuse the
+// existing pool; the actual positive heal cue remains the only lifetime.
+export function emitLiveHealAccent(put,x,y,z,a,team,p){
+ const t=1-p,fade=Math.min(1,t*4),rise=6+44*p,az=a+p*Math.PI*.8;
+ const dx=Math.cos(az)*12,dz=Math.sin(az)*12;
+ put('streak',x+dx,y+rise+8,z+dz,5,5,12+5*t,az,team,.90*fade,.58,-Math.PI/2);
+ put('streak',x-dx,y+rise+2,z-dz,4,4,10+4*t,az+Math.PI/2,team,.68*fade,.40,-Math.PI/2);
+ const r=13-4*p;
+ put('arc',x,y+rise+3,z,r,1,r,az+Math.PI,team,.42*fade,.38);
+}
 export function createEffectVisuals(B,scene,{maxEffects=48,maxParticles=256,allyTeam=0,unitScale=1}={}){
  if(!B?.Mesh||!B?.VertexData||!B?.ShaderMaterial)throw Error('Babylon mesh/shader API required');
  if(!finite(unitScale)||unitScale<=0||unitScale>1000||unitScale<.001||![0,1].includes(allyTeam)||!Number.isInteger(maxEffects)||maxEffects<1||maxEffects>128||!Number.isInteger(maxParticles)||maxParticles<0||maxParticles>1024)throw Error('invalid visual budgets');
@@ -79,12 +90,16 @@ void main(){
  }
  const pool=Object.values(slots);
  let disposed=false,effects=0,particles=0,telegraphs=0,draws=0,instances=0,triangles=0;
- function put(name,x,y,z,sx,sy,sz,yaw,team,alpha,highlight=0){
+ function put(name,x,y,z,sx,sy,sz,yaw,team,alpha,highlight=0,pitch=0){
   const q=slots[name];if(q.count>=cap||alpha<=.002||sx<=0||sy<=0||sz<=0)return false;
   const o=q.count*16,c=Math.cos(yaw),s=Math.sin(yaw),m=q.matrices;
   x*=unitScale;y*=unitScale;z*=unitScale;sx*=unitScale;sy*=unitScale;sz*=unitScale;
   // Column-major Y-axis rotation & positive scale. No Matrix/Vector allocation.
   m[o]=c*sx;m[o+1]=0;m[o+2]=-s*sx;m[o+3]=0;m[o+4]=0;m[o+5]=sy;m[o+6]=0;m[o+7]=0;m[o+8]=s*sz;m[o+9]=0;m[o+10]=c*sz;m[o+11]=0;m[o+12]=x;m[o+13]=y;m[o+14]=z;m[o+15]=1;
+  if(pitch!==0){const cp=Math.cos(pitch),sp=Math.sin(pitch);
+   m[o+4]=s*sp*sy;m[o+5]=cp*sy;m[o+6]=c*sp*sy;
+   m[o+8]=s*cp*sz;m[o+9]=-sp*sz;m[o+10]=c*cp*sz;
+  }
   const col=PALETTE[team===3?3:team===allyTeam?0:team===0||team===1?1:2],j=q.count*4;
   for(let k=0;k<3;k++)q.colors[j+k]=col[k]+(1-col[k])*highlight;
   q.colors[j+3]=clamp(alpha,0,1);q.count++;return true;
@@ -159,14 +174,8 @@ void main(){
       put('streak',x-Math.sin(a)*17*p,y+9,z-Math.cos(a)*17*p,16*t+5,1,42*t+9,a,team,.83*fade,.48);
       put('arc',x,ground,z,18+16*p,1,18+16*p,a+Math.PI,team,.6*fade,.2);break;
     case 'heal':
-      // Spring-green restoring rings rising from the actual healing position;
-      // one ring and two existing arcs, no emitter, light or new geometry.
-      if(e.variant==='classic-live-heal'){
-       const r=22+15*p,opacity=.10+.67*t;
-       put('ring',x,ground,z,r,1,r,a,team,opacity,.35);
-       put('arc',x,y+9+47*p,z,24-7*p,1,24-7*p,a+p*TAU,team,.12+.67*t,.46);
-       put('arc',x,y+16+42*p,z,24-7*p,1,24-7*p,a+p*TAU+Math.PI,team,.10+.55*t,.30);
-      }break;
+      if(e.variant==='classic-live-heal')emitLiveHealAccent(put,x,y,z,a,team,p);
+      break;
     case 'slow':
       telegraphs++;put('zone',x,ground,z,25,1,25,a,team,.46+.12*flicker,.16);
       put('arc',x,ground+.4,z,32,1,32,a-p*TAU,team,.62,.31);
