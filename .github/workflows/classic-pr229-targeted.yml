@@ -8,22 +8,40 @@ on:
 permissions:
   contents: read
 jobs:
-  smart-shop-icons:
+  targeted:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: quick-progress
+            pass: A
+            path: tests/smart-combat-ui/quick-progress-native
+          - package: scarab-monument
+            pass: A
+            path: tests/factory-real-production-monument
+          - package: scarab-monument
+            pass: B
+            path: tests/factory-real-production-monument
+    outputs:
+      run_fixture: ${{ steps.fixture_scope.outputs.run }}
     env:
-      QA_ECONOMY_OUT: qa-smart-ui-icons-economy
+      FACTORY_PASS: ${{ matrix.pass }}
       QA_REPO_ROOT: ${{ github.workspace }}
+      QA_ECONOMY_OUT: qa-sync-evidence
+      QA_DIRECTIONAL_OUT: qa-sync-evidence
+      QA_MASS_OUT: qa-sync-evidence
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only new targeted fixture
+      - name: Only new coordinated fixtures
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Smart-Shop-Icons]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Factory-Sync-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -34,58 +52,43 @@ jobs:
         run: git checkout a71a22d0096f517f996798521b1166415fde208f -- arena
       - name: Exact source preflight
         if: steps.fixture_scope.outputs.run == 'true'
-        run: node tests/smart-combat-ui/economy-icons-followup/run.cjs --verify-routes
+        run: node ${{ matrix.path }}/run.cjs --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npx playwright-core install --with-deps chromium
-      - name: Real item icons and missing natural gold and level
+      - name: Actual new game scenario
         if: steps.fixture_scope.outputs.run == 'true'
-        run: node tests/smart-combat-ui/economy-icons-followup/run.cjs
+        run: node ${{ matrix.path }}/run.cjs
       - uses: actions/upload-artifact@v4
         if: always() && steps.fixture_scope.outputs.run == 'true'
         with:
-          name: qa-smart-shop-icons-economy
-          path: qa-smart-ui-icons-economy/
+          name: qa-${{ matrix.package }}-${{ matrix.pass }}
+          path: qa-sync-evidence/
           if-no-files-found: warn
-
-  living-shrine:
-    if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
+  compare-monument:
+    if: always() && needs.targeted.outputs.run_fixture == 'true'
+    needs: targeted
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    env:
-      QA_SHRINE_OUT: qa-living-shrine
-      QA_REPO_ROOT: ${{ github.workspace }}
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 2
-      - name: Only new targeted fixture
-        id: fixture_scope
-        run: |
-          if git log -1 --format=%s | grep -Fq '[Living-Shrine]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
-        if: steps.fixture_scope.outputs.run == 'true'
         with:
           node-version: '22'
-      - if: steps.fixture_scope.outputs.run == 'true'
-        run: git fetch --no-tags --depth=1 origin a71a22d0096f517f996798521b1166415fde208f
-      - if: steps.fixture_scope.outputs.run == 'true'
-        run: git checkout a71a22d0096f517f996798521b1166415fde208f -- arena
-      - name: Exact route source preflight
-        if: steps.fixture_scope.outputs.run == 'true'
-        run: node tests/factory-real-production-living-shrine/run-native.cjs --verify-routes
-      - if: steps.fixture_scope.outputs.run == 'true'
-        run: npm install --no-save playwright-core@1.55.1
-      - if: steps.fixture_scope.outputs.run == 'true'
-        run: npx playwright-core install --with-deps chromium
-      - name: Controlled actual Tanuki Solar Flash, live shrine and residual damage
-        if: steps.fixture_scope.outputs.run == 'true'
-        run: node tests/factory-real-production-living-shrine/run-native.cjs
-      - uses: actions/upload-artifact@v4
-        if: always() && steps.fixture_scope.outputs.run == 'true'
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
         with:
-          name: qa-living-shrine-controlled
-          path: qa-living-shrine/
+          pattern: qa-scarab-monument-*
+          path: comparison-input
+      - run: |
+          mkdir -p qa-monument-comparison
+          node tests/factory-real-production-monument/compare-combined.mjs comparison-input/qa-scarab-monument-A/receipt.json comparison-input/qa-scarab-monument-B/receipt.json qa-monument-comparison
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-scarab-monument-comparison
+          path: qa-monument-comparison/receipt.json
           if-no-files-found: warn
