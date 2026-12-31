@@ -1,5 +1,6 @@
 // Owner-approved isolated Sakura minion texture reference. No pose/geometry/index/color edits.
 import {UV_BASE64,ALBEDO_BASE64,EYE_BASE64,POSE_FINGERPRINTS} from './minion-surface-data.mjs';
+import {applyIvoryMinionLacquer} from './minion-ivory-pigment.mjs';
 const V=9711,COUNT=110,SIZE=256;
 // Decode directly where supported. Avoid the intermediate per-byte JS array on older phones.
 export function atlasBytes(s){
@@ -25,8 +26,9 @@ export function minionTextureFingerprint(p){
 export function prepareMinionTexture(B,scene,entries,material){
  const K=B.VertexBuffer,engine=scene.getEngine(),buffers=[],textures=[],rows=[];
  const old={albedoTexture:material?.albedoTexture,emissiveTexture:material?.emissiveTexture,emissiveColor:material?.emissiveColor};
- let report={active:false,reason:'disabled'};
+ let report={active:false,reason:'disabled'},ivoryControl=null;
  function reset(){
+  if(ivoryControl&&typeof window!=='undefined'){if(window.setMinionIvoryPreview===ivoryControl.set)delete window.setMinionIvoryPreview;if(window.inspectMinionIvoryPreview===ivoryControl.inspect)delete window.inspectMinionIvoryPreview;ivoryControl=null;}
   for(const row of rows.splice(0)){
     const m=row.mesh;if(m.isDisposed?.())continue;
     const bound=m.getVertexBuffer(K.UVKind);
@@ -50,20 +52,36 @@ export function prepareMinionTexture(B,scene,entries,material){
  try{
   const teams=teamUVs(new Float32Array(atlasBytes(UV_BASE64).buffer));
   for(const a of teams)buffers.push(new B.Buffer(engine,a,false,2));
+  let ivoryReport=null;
+  const ivoryRequested=typeof location!=='undefined'&&new URLSearchParams(location.search).get('minionIvory')==='1';
+  const ivoryQA=ivoryRequested&&new URLSearchParams(location.search).get('minionIvoryQA')==='1';
   function texture(name,payload,gamma){
-   const data=atlasBytes(payload);if(data.length!==SIZE*SIZE*4)throw Error('invalid atlas payload');
+   const data=atlasBytes(payload);
+   if(name==='minion-lacquer-atlas'&&ivoryRequested){
+    const candidate=ivoryQA?data.slice():data;
+    ivoryReport=applyIvoryMinionLacquer(candidate,atlasBytes(EYE_BASE64));
+    if(ivoryQA&&ivoryReport.ok)ivoryControl={source:data,candidate,active:false};
+   }if(data.length!==SIZE*SIZE*4)throw Error('invalid atlas payload');
    const t=B.RawTexture.CreateRGBATexture(data,SIZE,SIZE,scene,true,false,B.Texture.TRILINEAR_SAMPLINGMODE);t.name=name;t.gammaSpace=gamma;t.wrapU=t.wrapV=B.Texture.CLAMP_ADDRESSMODE;textures.push(t);return t
   }
   material.albedoTexture=texture('minion-lacquer-atlas',ALBEDO_BASE64,true);
   material.emissiveTexture=texture('minion-eye-only-atlas',EYE_BASE64,true);
   material.emissiveColor=new B.Color3(.85,.85,.85);
+  if(ivoryControl){
+    const q=ivoryControl,albedo=material.albedoTexture,eye=material.emissiveTexture,internal=albedo.getInternalTexture();
+    if(typeof albedo.update!=='function'||!internal)return fail('existing minion atlas update unsupported');
+    const valid=()=>material.albedoTexture===albedo&&material.emissiveTexture===eye&&albedo.getInternalTexture()===internal&&scene.textures.includes(albedo)&&scene.textures.includes(eye);
+    const set=on=>{if(typeof on!=='boolean'||!valid())return false;albedo.update(on?q.candidate:q.source);q.active=on;return valid();};
+    const inspect=()=>({active:q.active,ok:valid(),changed:ivoryReport.changed,albedo:albedo.uniqueId,eyes:eye.uniqueId,poseCount:entries.length,rawBytes:q.source.length});
+    q.set=set;q.inspect=inspect;window.setMinionIvoryPreview=set;window.inspectMinionIvoryPreview=inspect;
+  }
   for(const [k,m] of entries){
     const team=k[1]==='1'?1:0,buf=buffers[team].createVertexBuffer(K.UVKind,0,2);
     const row={mesh:m,buffer:buf,useVertexColors:m.useVertexColors};rows.push(row);
     m.setVerticesBuffer(buf);m.useVertexColors=false;
     if(m.getVertexBuffer(K.UVKind)!==buf||buf.getWrapperBuffer()!==buffers[team])throw Error('UV buffer sharing unavailable')
   }
-  report={active:true,reason:null,count:rows.length,verticesPerPose:V,trianglesAdded:0,drawsAdded:0,newUvBuffers:2,uvBytes:2*V*2*4,textureRawBytes:2*SIZE*SIZE*4,estimatedTextureMipBytes:Math.ceil(2*SIZE*SIZE*4*4/3),materialTextureCount:2,eyeOnly:true,retainsOriginalColors:true};
+  report={active:true,reason:null,count:rows.length,verticesPerPose:V,trianglesAdded:0,drawsAdded:0,newUvBuffers:2,uvBytes:2*V*2*4,textureRawBytes:2*SIZE*SIZE*4,estimatedTextureMipBytes:Math.ceil(2*SIZE*SIZE*4*4/3),materialTextureCount:2,eyeOnly:true,retainsOriginalColors:true,ivory:ivoryReport};
   return {...report,reset,info:()=>report}
  }catch(e){return fail(String(e?.message||e))}
 }
