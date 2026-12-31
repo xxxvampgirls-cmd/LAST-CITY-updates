@@ -1,8 +1,8 @@
-name: Classic Living Night West Motion (CI only)
+name: Classic Render Counter Lifecycle (CI only)
 on:
   pull_request:
     paths:
-      - 'tests/west-night-motion/**'
+      - 'tests/render-counter-reset/**'
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
@@ -22,18 +22,21 @@ jobs:
       - run: git fetch --no-tags --depth=1 origin 7e32c9ba1884bdda8642a89d4f2717acda7b449b
       - name: Verify exact already-tested candidate files and syntax
         run: |
-          node --check tests/west-night-motion/run.cjs
-          cd tests/west-night-motion
-          echo 'bb117a7f7968e5ebc232736b2365ed349a2568a1b500e380d14a43b997fbc26b  run.cjs' | sha256sum -c -
-          echo '57919622b5e3d6dccc8a5fc09c3f7a7648f843d7d63fb6e5983d351ab8d3582d  pins.json' | sha256sum -c -
-          echo 'fcbf807b608d39b09f078b4199baae2a2798fbaade6ac9b93d9774cbef6dd219  atmosphere.motion.candidate.mjs' | sha256sum -c -
+          node --check tests/render-counter-reset/run.cjs
+          cd tests/render-counter-reset
+          echo '3d68d6a9c65fe9b1f8337b49bb3e9899ea7024e34e3be486427a4c292343151d  run.cjs' | sha256sum -c -
+          echo '52a2ad1c5a54cf19b109733a9fe40813f3c08459b6710e63953769b8a78a0f6f  pins.json' | sha256sum -c -
+          echo '99edd25d02867528f67d2ddb27c0e5f2afb21a0babf20d3ac867000e1bb3c2ac  render-category-probe.candidate.mjs' | sha256sum -c -
+          echo '7f7c7390b10ea76ab54b1749c0b3181dd21ce840abb7895db10c5bd365a71d4b  transform-engine.cjs' | sha256sum -c -
+          echo '35c4a9580d68f5381e4462ef37fdd916ec43f2c18ad75c8f880bc7f0c105bc59  probe.test.mjs' | sha256sum -c -
+          node --test probe.test.mjs
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Existing west night composition, one actual renderer and temporal witnesses
-        run: node tests/west-night-motion/run.cjs
+      - name: Actual same-frame submit counts and scene reset witness
+        run: node tests/render-counter-reset/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-west-night-motion-evidence
-          path: qa-west-night-motion-evidence/
+          name: qa-render-counter-evidence
+          path: qa-render-counter-evidence/
           if-no-files-found: warn
