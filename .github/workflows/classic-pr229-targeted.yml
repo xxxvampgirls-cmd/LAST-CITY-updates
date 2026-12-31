@@ -1,8 +1,8 @@
-name: Classic Render Counter Lifecycle (CI only)
+name: Classic Framebench Exact Copy (CI only)
 on:
   pull_request:
     paths:
-      - 'tests/render-counter-reset/**'
+      - 'tests/framebench-exact-copy/**'
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
@@ -22,21 +22,24 @@ jobs:
       - run: git fetch --no-tags --depth=1 origin 7e32c9ba1884bdda8642a89d4f2717acda7b449b
       - name: Verify exact already-tested candidate files and syntax
         run: |
-          node --check tests/render-counter-reset/run.cjs
-          cd tests/render-counter-reset
-          echo '3d68d6a9c65fe9b1f8337b49bb3e9899ea7024e34e3be486427a4c292343151d  run.cjs' | sha256sum -c -
-          echo '52a2ad1c5a54cf19b109733a9fe40813f3c08459b6710e63953769b8a78a0f6f  pins.json' | sha256sum -c -
+          node --check tests/framebench-exact-copy/run-copy.cjs
+          cd tests/framebench-exact-copy
+          echo '052198dd4917df752040184aa4afe2b7b24e2b961d5847e1670ae566bb508b37  run-copy.cjs' | sha256sum -c -
+          echo '880c638cf216f6966d0af6b2ecd52b81c8892d84c11cd4494d30971eb240b8e4  pins-copy.json' | sha256sum -c -
+          echo '7d0f5b9dd5bb1d53d78f67769f623b0ff097572254a5397e92d790b90f0fc25c  frame-bench.candidate.mjs' | sha256sum -c -
           echo '99edd25d02867528f67d2ddb27c0e5f2afb21a0babf20d3ac867000e1bb3c2ac  render-category-probe.candidate.mjs' | sha256sum -c -
           echo '7f7c7390b10ea76ab54b1749c0b3181dd21ce840abb7895db10c5bd365a71d4b  transform-engine.cjs' | sha256sum -c -
-          echo '35c4a9580d68f5381e4462ef37fdd916ec43f2c18ad75c8f880bc7f0c105bc59  probe.test.mjs' | sha256sum -c -
-          node --test probe.test.mjs
+          echo '293c724ec2f96df03decbb01635126948dd220132ae046d299a256e0596ff57c  transform-index.cjs' | sha256sum -c -
+          echo 'e59867d0e451a4bb0c126a6e2c43dcbb511a9d2430a551553ef17d57f69f29fd  snapshot.test.mjs' | sha256sum -c -
+          cp ../../arena/classic-render-detail.mjs .
+          node --test snapshot.test.mjs
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Actual same-frame submit counts and scene reset witness
-        run: node tests/render-counter-reset/run.cjs
+      - name: Actual user FPS panel benchmark and copy receipt
+        run: node tests/framebench-exact-copy/run-copy.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-render-counter-evidence
-          path: qa-render-counter-evidence/
+          name: qa-framebench-exact-copy-evidence
+          path: qa-framebench-exact-copy-evidence/
           if-no-files-found: warn
