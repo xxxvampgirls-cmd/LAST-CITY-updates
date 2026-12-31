@@ -1207,3 +1207,12 @@ Ground CTM root cause exact double scaling; actual new one-boot A/B/A2 target529
 - LAB046115-triple-natural-combat-17.png — libfile_879951e98b188191877a34a66655b943
 - LAB046115-triple-natural-combat-6.png — libfile_51ca579776cc81918655011688323ef0
 - LAB046115-triple-natural-combat-7.png — libfile_bb8f3e65e7e08191841607c33b2c5753
+
+
+## 31 Dec 11:53 IL — SOUTH V2 authentic A/B, visible orphan removed but technical HOLD
+Second distinct SOUTH native run52942450703 A/B actual8 PNG hashes verified. A18321410030 SHA62bc75bb20ec204d4e0523398295777233d4ee57a3b0fa32d5f0b9e5c012f61b receipt1000c856fc34f56bc915d538824186a279b02a93c3571cf01faa915a8e6240e4; B18319289289 SHA6e8b1061bf24c6f630a5ea986a5db1aa96337342d21e44232377c0522435579d receipt f44e5a61add39f41d3b3baf85eb0a3885fcfb657cf7895da555e6d2be40230a8; comparison18320506849 receipt eb08a8a29b24e12d0eca86b2e997afdcd51c64033d547a98956d4c232ed724fc. Actual south bright apparent floating limestone patch disappears visually on B, genuine noticeable improvement of horizon; however strict budget/geometry/context false, software ready140.880/190.637>90. HOLD, not release. Two attempts, no third blind SOUTH variant; GPT review/technical decision required. Exact read-only lair source audit A/B both SHA4f1e19d02e81f207702b53bafa171d70f3aa775bd08f53d6d7b18e978d1bb9cd independently verified, terrain matched, 262 rows16480 samples shared current contact hash drift from historical; actual original arch196tri; R6 prewrite guard blocks R7. Offline existing solvers on exact actual data passed zero blockers, four post-R6 mesh hashes match historical R7, blend seam31.5268→~0, no extra triangles/vertices. This supports explicit version-specific alternate guard only (not a third South attempt), no duplicate R7 model redesign. Source support snapshots are private technical evidence, not art assets. User received day comparison. GPT: visible south material aim worthwhile but budget/context unresolved, and arch pending exact activation. Selected originals:
+- LAB046115-south-horizon-day-third-A0.png — libfile_fa2b853bbe30819199291ac969470293
+- LAB046115-south-horizon-day-third-B0.png — libfile_96ef0d3eafec81918fd099d3134159dd
+- LAB046115-south-horizon-night-third-A0.png — libfile_40f07097f74c8191a635e2a76eb69c47
+- LAB046115-south-horizon-night-third-B0.png — libfile_24fa0aa456308191864ff1fd258178d4
+- LAB046115-south-horizon-day-third-comparison.jpg — libfile_52452430f9b881919b90d3bb5f0c5f7d
