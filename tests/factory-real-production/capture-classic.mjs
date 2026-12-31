@@ -16,6 +16,7 @@ export async function captureClassic(page,dir,label,checkpoint,commit){
     });
     if(scenes.length!==1)throw Error('missing or ambiguous match scene');
     const scene=scenes[0];
+    const {captureSouthHorizon}=await import('/capture-south-horizon.mjs');
     if(!scene||scene.isDisposed||!scene.activeCamera||!scene.isReady())throw Error('scene not ready');
     const engine=scene.getEngine(),canvas=engine.getRenderingCanvas();
     const poseWitness=()=>scene.meshes.filter(m=>m.skeleton&&m.isEnabled()&&m.isVisible&&m.getTotalVertices()>0).map(m=>[m.uniqueId,m.name,Array.from(m.getWorldMatrix().m),Array.from(m.skeleton.getTransformMatrices(m))]).sort((a,b)=>a[0]-b[0]);
@@ -31,7 +32,7 @@ export async function captureClassic(page,dir,label,checkpoint,commit){
             l.specular?.asArray(),l.direction?.asArray(),l.position?.asArray(),l.range,l.radius]);
           if(!lights.length||!canvas.width||!canvas.height)throw Error('missing lighting or canvas');
           const shaderRows=[];const active=scene.getActiveMeshes();for(let i=0;i<active.length;i++){const m=active.data[i];for(const sub of m.subMeshes||[]){const e=sub.effect||sub._drawWrapper?.effect;if(!e||typeof e.defines!=='string')continue;const d=e.defines;shaderRows.push([m.material?.getClassName()||null,e.name||null,d]);}}const shaderSet=[...new Set(shaderRows.map(r=>JSON.stringify(r)))].sort();
-          resolve({image:canvas.toDataURL('image/png').split(',')[1],native:true,shaderCount:shaderRows.length,shaderSet,
+          resolve({image:canvas.toDataURL('image/png').split(',')[1],native:true,horizon:captureSouthHorizon(B,scene,window.naturePreviewInspect),shaderCount:shaderRows.length,shaderSet,
             phase:actual.dayNight.phase,dayNight:actual.dayNight,dpr:devicePixelRatio,quality:actual.quality,
             time:window.LAST_CITY_TEST.state().time,
             actor:typeof player==='undefined'?null:{x:player.x,y:player.y,team:player.team},

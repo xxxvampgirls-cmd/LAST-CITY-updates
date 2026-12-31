@@ -4,17 +4,17 @@
 // No game source edits, no media requests, no physical FPS claim.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
 const cfg=require('./pins.json');const pass=process.env.FACTORY_PASS||'A';assert.ok(['A','B'].includes(pass));
-const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||('qa-tower-terraces-'+pass));
+const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||('qa-south-horizon-v2-'+pass));
 const git=(...a)=>execFileSync('git',a,{cwd:repo,maxBuffer:32*1024*1024}).toString();
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),blob=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const media=/\.(?:mp3|ogg|wav|m4a|aac|flac|opus|mp4|webm)(?:\?|$)/i;
 const mime={html:'text/html;charset=utf-8',js:'text/javascript',mjs:'text/javascript',css:'text/css',json:'application/json',glb:'model/gltf-binary',gltf:'model/gltf+json',png:'image/png',webp:'image/webp',svg:'image/svg+xml',jpg:'image/jpeg',jpeg:'image/jpeg',wasm:'application/wasm',woff2:'font/woff2',ktx2:'image/ktx2'};
-const routes=cfg.routes, query=cfg.query+'&towerStonePlinth='+(pass==='B'?1:0);
+const routes=cfg.routes, query=cfg.query+'&southHorizonCap='+(pass==='B'?1:0);
 for(const [route,[file,digest]] of Object.entries(routes))assert.equal(sha(fs.readFileSync(path.resolve(__dirname,file))),digest,'exact route '+route);
 if(process.argv.includes('--verify-routes')){console.log(JSON.stringify({pass,routes,query}));process.exit(0);}
 const {chromium}=require('playwright-core');
 fs.mkdirSync(output,{recursive:true});
-const report={scope:'existing .11.5 tower + WORLD east terrace native proof; no deployment or physical FPS claim',status:'HOLD',pass,base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
+const report={scope:'existing .11.5 south horizon V2 and pre-mutation R6 source audit native proof; no deployment or physical FPS claim',status:'HOLD',pass,base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
 const save=()=>{fs.writeFileSync(path.join(output,'receipt.json.tmp'),JSON.stringify(report,null,2));fs.renameSync(path.join(output,'receipt.json.tmp'),path.join(output,'receipt.json'))};
 let browser,server,p;
 (async()=>{try{
@@ -55,10 +55,19 @@ let browser,server,p;
  const start=Date.now();await play().click({timeout:45000});await p.waitForFunction(()=>inMatch&&active3D&&!assetLoading&&time>.25&&modernRenderer?.info().riggedHeroes===10&&!$('artScene').hidden,null,{timeout:300000});
  report.readyMs=Date.now()-start;report.ready=await p.evaluate(()=>({valid,lab:CLASSIC_LAB_BUILD,hero:player.i,side,rigs:modernRenderer.info().riggedHeroes,factory:window.premiumEffectFactoryInspect?.()}));assert.ok(report.ready.valid&&report.ready.lab==='046.11.5'&&report.ready.hero===0&&report.ready.side===0&&report.ready.rigs===10);save();
  const {capturePackages}=await import('./capture-packages.mjs'),{captureClassic}=await import('./capture-classic.mjs'),{captureWestCheckpoints}=await import('./capture-west-checkpoints.mjs');
+ await p.evaluate(async()=>{await import('/south-horizon-cap.mjs?v=1');});
+ try{
+  const audit=await p.evaluate(()=>window.captureLocalContactSourceAudit?.()??null);
+  if(!audit||audit.schema!=='local-contact-source-audit-v1'||audit.ok===false||!audit.report||!Array.isArray(audit.sourceRows)||!audit.terrain||!audit.arch)throw Error('actual pre-mutation source snapshot unavailable '+JSON.stringify(audit?.reason??null));
+  const encoded=Buffer.from(JSON.stringify(audit));fs.mkdirSync(path.join(output,'source-audit'),{recursive:true});
+  const name='local-contact-source-'+pass+'.json';fs.writeFileSync(path.join(output,'source-audit',name),encoded,{flag:'wx'});
+  report.sourceAudit={ok:true,name,sha256:sha(encoded),bytes:encoded.length,report:audit.report};
+ }catch(e){report.sourceAudit={ok:false,reason:String(e.message||e)};}finally{save();}
+
  const prior=await p.evaluate(()=>{const s={paused,freezeUntil,accumulator};paused=true;freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;return s;});
  try{await capturePackages(p,output,cfg.base,captureClassic,captureWestCheckpoints,pass,report,save);}finally{await p.evaluate(s=>{paused=s.paused;freezeUntil=s.freezeUntil;accumulator=s.accumulator},prior);}
  const exactRoutes=Object.entries(routes).every(([n,[file,digest]])=>Object.entries(report.sourceRows).some(([k,v])=>k.split('?')[0]==='/'+n&&v.override&&v.sha256===digest&&v.served>0));
- report.gates={actualGame:report.ready?.valid===true&&report.ready?.rigs===10,exactRoutes,strictReady:report.readyMs<=90000,noErrors:!report.errors.length,towerCaptured:report.tower?.groups?.length===4&&report.tower.restored,worldCaptured:pass==='B'||report.world?.groups?.length===4&&report.world.restored};
+ report.gates={actualGame:report.ready?.valid===true&&report.ready?.rigs===10,exactRoutes,strictReady:report.readyMs<=90000,noErrors:!report.errors.length,horizonCaptured:report.horizon?.groups?.length===2&&report.horizon.restored,lairReadOnly:!!report.lair,sourceAudit:report.sourceAudit?.ok===true};
  report.status=Object.values(report.gates).every(Boolean)?'NATIVE_PACKAGES_PENDING_COMPARE':'HOLD';save();console.log(JSON.stringify(report.gates));if(report.status==='HOLD')process.exitCode=1;
  }catch(e){report.status='HOLD';report.error=e.stack;save();console.error(e.stack);process.exitCode=1}
  finally{await browser?.close();if(server)await new Promise(r=>server.close(r))}

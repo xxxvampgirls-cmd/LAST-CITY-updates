@@ -17,7 +17,7 @@ jobs:
         pass: [A, B]
     env:
       FACTORY_PASS: ${{ matrix.pass }}
-      QA_MASS_OUT: qa-tower-terraces-evidence
+      QA_MASS_OUT: qa-south-horizon-v2-evidence
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,6 +27,8 @@ jobs:
         with:
           node-version: '22'
       - run: git fetch --no-tags --depth=1 origin 99845dc9666a31d954f2be2e3f982bb8c36d181b
+      # Checkout exact .11.5 arena only inside ephemeral CI, never push or modify branch.
+      - run: git checkout 99845dc9666a31d954f2be2e3f982bb8c36d181b -- arena
       - name: Exact source preflight
         run: |
           cd tests/factory-real-production
@@ -37,16 +39,23 @@ jobs:
           node run.cjs --verify-routes
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Actual tower and east terraces boot
+      - name: Actual south horizon V2 and lair source snapshot boot
         run: node tests/factory-real-production/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-tower-terraces-${{ matrix.pass }}
+          name: qa-south-horizon-v2-${{ matrix.pass }}
           path: |
-            qa-tower-terraces-evidence/*.png
-            qa-tower-terraces-evidence/*.json
+            qa-south-horizon-v2-evidence/*.png
+            qa-south-horizon-v2-evidence/*.json
           if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-south-r6-source-internal-${{ matrix.pass }}
+          path: qa-south-horizon-v2-evidence/source-audit/*.json
+          if-no-files-found: warn
+          retention-days: 1
   compare:
     if: always()
     needs: targeted
@@ -62,15 +71,15 @@ jobs:
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          pattern: qa-tower-terraces-*
+          pattern: qa-south-horizon-v2-*
           path: comparison-input
       - name: Compare independent native packages and shared source scope
         run: |
-          mkdir -p qa-tower-terraces-comparison
-          node tests/factory-real-production/compare-combined.mjs comparison-input/qa-tower-terraces-A/receipt.json comparison-input/qa-tower-terraces-B/receipt.json qa-tower-terraces-comparison/receipt.json
+          mkdir -p qa-south-horizon-v2-comparison
+          node tests/factory-real-production/compare-combined.mjs comparison-input/qa-south-horizon-v2-A/receipt.json comparison-input/qa-south-horizon-v2-B/receipt.json qa-south-horizon-v2-comparison/receipt.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-tower-terraces-comparison
-          path: qa-tower-terraces-comparison/receipt.json
+          name: qa-south-horizon-v2-comparison
+          path: qa-south-horizon-v2-comparison/receipt.json
           if-no-files-found: warn
