@@ -1132,3 +1132,23 @@ Minion target optimization exact candidate14aecf5680a03403da7a272507cb4522f78f3f
 - LAB046115-optimized-minion-natural-combat-14.png — libfile_e10515f1eebc819182819a57ba58bd58
 - LAB046115-optimized-minion-natural-combat-23.png — libfile_b300aa04f220819194c439f61d90d629
 - LAB046115-optimized-minion-natural-combat-24.png — libfile_03b56cb4a68c8191b5072b6da70b9714
+
+
+## 31 Dec 11:14 IL — ART-PLASMA-SOCKET-046115: independent real frames / Dot rejects narrow visual change
+Actual A/B/A2 on both exact owners(830,712)/(2170,2288), two cameras day/night,24 original PNG SHA verified,16 A/B originals below. Technical native per-frame coverage/nav/authority/context/counters/noOp/changed/restored true; strict ready117.233s>90 HOLD, exactRoutes outer false because inline source art helper route not independently requested (do not waive). Run52936952343 artifact18316819315 SHA469fac858241d55d8e1b2bd7574770e5a6870b25fa7fa6fc08be3ec196e1745b receipt aff1feb18c6ff6de833a8ab6272682287705a4696cd2d2eec08c17d671ebb391. Dot and WORLD independently inspected true frames: thin gray rim becomes olive scalloped strip; visual effect 0.1565–0.3879% whole-frame pixels, nearly invisible at night, artificial black circular socket, purple aura and angular surrounding crystal pedestals remain. REJECT as finished art (not independent GPT acceptance). Stop another tiny annulus/GLB hue iteration. GPT decision required: keep purposeful dark combat floor and telegraph but create layered geological surround/ground-contact rocks, moss and asymmetrically rooted mineral crystal silhouettes, or reinterpret broader disk/cue preserving gameplay and legal footprint; not a recolor or tiny gradient. Only if new coherent design may proceed, no stable publication. User requested 9/10 whole-location quality. Original files:
+- LAB046115-plasma-east-day-overhead-A.png — libfile_feec10b8d3e08191ba6ef2bee91d029e
+- LAB046115-plasma-east-day-overhead-B.png — libfile_2bc6e3133dec8191954af0192e78df60
+- LAB046115-plasma-east-day-third-A.png — libfile_b2e72c9b21288191b2f318485a07f4fe
+- LAB046115-plasma-east-day-third-B.png — libfile_5a99a3110c688191a12ff00bb7b7dece
+- LAB046115-plasma-east-night-overhead-A.png — libfile_d653c24d10ec81919923eef1e80b142f
+- LAB046115-plasma-east-night-overhead-B.png — libfile_a59071578f5881918ec829838f570135
+- LAB046115-plasma-east-night-third-A.png — libfile_9290307621d88191b099371f631efb50
+- LAB046115-plasma-east-night-third-B.png — libfile_dcc0d7a318748191bcc73a0278bd0522
+- LAB046115-plasma-west-day-overhead-A.png — libfile_e5cb111a0d148191babcf51685a1d49e
+- LAB046115-plasma-west-day-overhead-B.png — libfile_3eb30ad945c081918ca1baab17c11b1b
+- LAB046115-plasma-west-day-third-A.png — libfile_7bcd9f40480c8191a314b1b53389dee2
+- LAB046115-plasma-west-day-third-B.png — libfile_92de3f5839688191b8bd7c7792120b2c
+- LAB046115-plasma-west-night-overhead-A.png — libfile_1c96163981748191a39a374bee9e11ff
+- LAB046115-plasma-west-night-overhead-B.png — libfile_0e5da3421270819193b4047248d0d325
+- LAB046115-plasma-west-night-third-A.png — libfile_02d4523ff92081919051958b646dddc7
+- LAB046115-plasma-west-night-third-B.png — libfile_27eb82aea5fc81918f384dfc7bd38a9e
