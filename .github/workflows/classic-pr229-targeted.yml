@@ -17,14 +17,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: restorative-accent
+          - package: mineral-outcrop
             path: tests/smart-combat-ui/character-combat-package
-            base: 26b06500b1e203f87d7d166c40c5913e59f1c65b
-            entry: run-restorative-accent.cjs
-          - package: release-logic
-            path: tests/smart-combat-ui/character-combat-package
-            base: 26b06500b1e203f87d7d166c40c5913e59f1c65b
-            entry: run-release-logic.cjs
+            base: 81ba4a03f6dd1069bf67d1ec3e3f23aac88d5480
+            entry: run-mineral-outcrop.cjs
     env:
       QA_REPO_ROOT: ${{ github.workspace }}
       QA_ECONOMY_OUT: qa-sync-evidence
@@ -36,10 +32,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only exact restorative and logical package
+      - name: Only exact integrated mineral outcrop
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Restorative-Package-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Mineral-Outcrop-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -52,7 +48,7 @@ jobs:
         run: |
           node --check arena/terrain-prebake.mjs
           node --check ${{ matrix.path }}/${{ matrix.entry }}
-          node --test ${{ matrix.path }}/premium-live-heal.test.mjs ${{ matrix.path }}/premium-live-shield.test.mjs
+          node --test ${{ matrix.path }}/mineral-outcrop.test.mjs
           node ${{ matrix.path }}/${{ matrix.entry }} --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
@@ -65,7 +61,7 @@ jobs:
           run-id: 53038123296
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: qa-release-cache
-      - name: Current actual positive heal or accelerated full match
+      - name: Current actual natural outcrop day and night comparison
         if: steps.fixture_scope.outputs.run == 'true'
         run: node ${{ matrix.path }}/${{ matrix.entry }}
       - uses: actions/upload-artifact@v4

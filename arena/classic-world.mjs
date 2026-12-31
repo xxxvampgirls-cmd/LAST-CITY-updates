@@ -1,3 +1,4 @@
+import {buildMineralOutcrop} from './mineral-outcrop.mjs';
 import {planArchitectureUV,createArchitectureSurface,applyArchitectureUV} from './premium-architecture.mjs';
 import {copyStaticVertexData} from './vertex-data-safe.mjs';
 import {captureMirrorRuinContact} from './mirror-contact-audit.mjs';
@@ -1342,6 +1343,16 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       const art=natureActive?.art[key]||(['cedar','vermilion'].includes(key)?natureActive?.art.bush:null);
       let data=['lantern-focal','ruin-smart','ruin-architect'].includes(key)?library.get(key).data:art?.data||info.data;
       if(groupKey==='house:codex228-reference')data=library.get('house-codex228').data;
+      // Decorative camp indicators only. Preserve gameplay and the authored
+      // thin-instance transform/mat, replace the visibly artificial pedestal.
+      let mineral=null;
+      if(worldIndex===0&&params.get('mineralOutcrops')==='1'&&['jade','amethyst'].includes(groupKey)){
+        const original=data,result=buildMineralOutcrop(groupKey,original);
+        natureStatus.mineralOutcrops??={};
+        natureStatus.mineralOutcrops[groupKey]={ok:result.ok,reason:result.reason||null,report:result.report||null,instances:items.length};
+        if(result.ok){data=Object.assign(new B.VertexData(),result.data);mineral={original,candidate:data,active:true,report:result.report};}
+      }
+
       const lanternTorou=key==='lantern'&&worldIndex===0&&new URLSearchParams(location.search).get('lanternTorou')==='1'?buildLanternTorou(info.data):null;
       if(lanternTorou){natureStatus.lanternTorou={ok:lanternTorou.ok,reason:lanternTorou.reason||null,report:lanternTorou.report||null,instances:items.length};if(lanternTorou.ok)data=Object.assign(new B.VertexData(),lanternTorou.data);}
       const uploadEnabled=params.get('natureVertexUpload')==='1'&&worldIndex===0;
@@ -1490,6 +1501,20 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       if(useArch222&&items.length===1&&natureStatus.arch222?.[key]&&natureStatus.arch222[key].ok){batch.arch222={expected:data,matrix:items[0].matrix.slice(),sourceMaterial:chosenMat};}
       if(archPlan)batch.premiumArchitecture={counts:archPlan.counts,uvLength:archPlan.uvs.length};
       if(uploadWitness)batch.natureVertexUpload=uploadWitness;
+      if(mineral){Object.assign(natureStatus.mineralOutcrops[groupKey],{actualIndices:mesh.getTotalIndices(),actualVertices:mesh.getTotalVertices(),material:mesh.material.name,matrices:items.map(a=>a.matrix.slice())});
+        if(params.get('mineralOutcropQA')==='1'){
+          const pos=mineral.candidate.positions,minY=info.minY,bottom=[];
+          for(let k=0;k<pos.length;k+=3)if(Math.abs(pos[k+1]-minY)<1e-6)bottom.push([pos[k],pos[k+1],pos[k+2]]);
+          const contact=items.map(a=>{
+            const m=a.matrix,terrain=createNativeTerrainHeight(B,scene,{x:a.x,z:a.y,radius:Math.max(30,a.r*2+8)});
+            const rows=bottom.map(([x,y,z])=>{const wx=m[0]*x+m[4]*y+m[8]*z+m[12],wy=m[1]*x+m[5]*y+m[9]*z+m[13],wz=m[2]*x+m[6]*y+m[10]*z+m[14],ground=terrain.height(wx,wz);
+              return Number.isFinite(ground)?wy-ground:null;});
+            return {x:a.x,y:a.y,samples:rows.length,missing:rows.filter(x=>x==null).length,min:Math.min(...rows.filter(Number.isFinite)),max:Math.max(...rows.filter(Number.isFinite)),terrainMeshes:terrain.terrainMeshes};
+          });
+          batch.mineral={...mineral,contact};
+        }
+      }
+
        batches.push(batch);worldInstances+=items.length;
     }
     return outletPlan;
@@ -1835,6 +1860,16 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
   if(typeof window!=='undefined'&&new URLSearchParams(location.search).get('premiumArchitectureQA')==='1'){
     window.setPremiumArchitecture=on=>premiumArchitecture?.toggle(on);
     window.premiumArchitectureInspect=()=>({surface:premiumArchitecture?.inspect()??null,groups:batches.filter(b=>b.premiumArchitecture).map(b=>({key:b.key,counts:b.premiumArchitecture.counts,vertices:b.mesh.getTotalVertices(),indices:b.mesh.getTotalIndices(),material:b.mesh.material.name,expectedUVLength:b.premiumArchitecture.uvLength,actualUVLength:b.mesh.getVerticesData(B.VertexBuffer.UVKind)?.length??0,ghostUVLength:b.ghost?.getVerticesData(B.VertexBuffer.UVKind)?.length??0,items:b.items.map(a=>({x:a.x,y:a.y,r:a.r,height:a.height,matrix:a.matrix})),visible:b.shown.length,ghost:!!b.ghost}))});
+  }
+  // Test-only reversible switch on the actual existing batches; no fake scene,
+  // extra meshes/materials or change to gameplay/layout. Default is candidate.
+  if(typeof window!=='undefined'&&new URLSearchParams(location.search).get('mineralOutcropQA')==='1'){
+    window.setMineralOutcropQA=on=>{
+      const rows=batches.filter(b=>b.mineral);
+      for(const b of rows){const next=on?b.mineral.candidate:b.mineral.original;next.applyToMesh(b.mesh);b.mesh.thinInstanceRefreshBoundingInfo(true);b.mineral.active=!!on;}
+      return rows.length;
+    };
+    window.mineralOutcropInspect=()=>batches.filter(b=>b.mineral).map(b=>({key:b.key,active:b.mineral.active,report:b.mineral.report,contact:b.mineral.contact,vertices:b.mesh.getTotalVertices(),indices:b.mesh.getTotalIndices(),material:b.mesh.material.name,meshId:b.mesh.uniqueId,instances:b.mesh.thinInstanceCount,items:b.items.map(a=>({x:a.x,y:a.y,r:a.r,height:a.height,matrix:a.matrix})),shown:b.shown.length}));
   }
   async function preflightPremiumArchitecture(){if(!premiumArchitecture)return;for(const b of batches)if(b.premiumArchitecture)for(const mesh of [b.mesh,b.ghost].filter(Boolean)){await mesh.material.forceCompilationAsync(mesh,{useInstances:true});}}
   return {prepare,setup,update,clear,preflightBridgeFragments,preflightPremiumArchitecture,westBridgeLampAnchor:()=>valley&&natureActive?selectWestBridgeLamp(valley.bridges[0],batches,B.VertexBuffer.PositionKind):null,bindVillageRuinTrim:tex=>{if(villageRuinMat&&tex){villageRuinMat.diffuseTexture=tex;for(const b of batches)if(b.precinctRuin&&b.ghost)b.ghost.material.diffuseTexture=tex;}},shadowCasters:()=>batches.filter(b=>/^(sakura|maple|sakura-rich|maple-rich|sakura-landmark|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|ruin-smart|ruin-architect|lantern)$/.test(b.key)).map(b=>b.mesh).concat(bridgeCasters,nightLairCasters),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:bridgeState?.bridges.some(b=>!bridgeState.isPassable(b)&&bridgeState.onDeck(b,{x,y}))?valley.land(x,y):valley?.height(x,y)||0,
