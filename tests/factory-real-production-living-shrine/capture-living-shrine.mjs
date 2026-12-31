@@ -4,7 +4,7 @@
 // resistance, targets list, pending event or authority ledger injection.
 import assert from 'node:assert/strict';
 import {captureClassic} from './capture-shrine-classic.mjs';
-const SITE={x:724.1256185494964,y:551.4446459656789},ORIGIN={x:700,y:600},TARGET={x:800,y:500},MIRROR={x:2300,y:2400},M=[-8.346546743901408,0,2.8144140197440595,0,0,8.808278425587098,0,0,-2.8144140197440595,0,-8.346546743901408,0,724.7156192933631,28.4364851522496,553.1943774384025,1];
+const SITE={x:724.1256185494964,y:551.4446459656789},ORIGIN={x:700,y:600},TARGET={x:800,y:500},MIRROR={x:2200,y:2500},M=[-8.346546743901408,0,2.8144140197440595,0,0,8.808278425587098,0,0,-2.8144140197440595,0,-8.346546743901408,0,724.7156192933631,28.4364851522496,553.1943774384025,1];
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const MIRROR_MATRIX=[8.346546743901408,0,-2.8144140197440586,0,0,8.808278425587098,0,0,2.8144140197440586,0,8.346546743901408,0,2275.284380706637,28.436485152249528,2446.805622561598,1];
 const mirrorRoles=['slab','stair-1','stair-2','stair-3','post-left','post-right'];
@@ -23,10 +23,22 @@ async function pose(page,{clock,third=true,origin=ORIGIN,aim=TARGET}){
   if(clock>time){let j=0;for(const f of fx)if((f.life-=clock-time)>0)fx[j++]=f;fx.length=j;}
   time=clock;player.x=origin.x;player.y=origin.y;player.angle=Math.atan2(aim.y-origin.y,aim.x-origin.x);rememberPose(player);cam.x=origin.x;cam.y=origin.y;rememberPose(cam);
   cameraFree=false;overview=false;setThirdPerson(third);thirdYaw=thirdYawGoal=player.angle;thirdPitch=8;thirdPose=null;cameraZoom=cameraGoal=.78;
+  // Same stock home overhead orientation, making east/west source occlusion
+  // deterministic even after changing third-person camera. No scene cull override.
+  yaw=orbit=homeYaw;ca=Math.cos(yaw);sa=Math.sin(yaw);tilt=tiltGoal=0;pitchChoice=0;
   return {time:clock,third,origin,aim};
  },{clock,third,origin,aim});
  const phase=clock>=390?'night':'day';
  await page.waitForFunction(({third,phase})=>modernRenderer.info().dayNight?.phase===phase&&modernRenderer.info().cameraMode===(third?0:1),{third,phase},{timeout:90000});
+ // A phase/mode wait can pass from a previous pose. Require two actual
+ // after-render receipts before reading compacted native instance matrices.
+ await page.evaluate(({third,phase,origin,clock})=>{
+  const B=window.BABYLON,canvas=document.getElementById('artScene'),scenes=(B.Engine.Instances||B.EngineStore.Instances).flatMap(e=>e.scenes).filter(s=>!s.isDisposed&&s.activeCamera&&s.getEngine().getRenderingCanvas()===canvas);
+  if(scenes.length!==1)throw Error('actual pose scene not unique');const scene=scenes[0];
+  return new Promise((resolve,reject)=>{let count=0,o;const timer=setTimeout(()=>{scene.onAfterRenderObservable.remove(o);reject(Error('fresh actual pose frame timeout'))},20000);
+   o=scene.onAfterRenderObservable.add(()=>{if(++count<2)return;clearTimeout(timer);scene.onAfterRenderObservable.remove(o);const actual=modernRenderer.info();if(player.x!==origin.x||player.y!==origin.y||time!==clock||actual.dayNight?.phase!==phase||actual.cameraMode!==(third?0:1))return reject(Error('fresh actual pose drift'));resolve(true);});
+  });
+ },{third,phase,origin,clock});
  return r;
 }
 async function capture(page,dir,base,name,checkpoint){return captureClassic(page,dir,name,{scenario:'CONTROLLED_NATIVE_SHRINE',...checkpoint},base)}
@@ -65,6 +77,8 @@ export async function captureLivingShrineControlled(page,dir,base,report,save){
   assert.equal(start.initial?.accepted,0);assert.equal(start.initial?.remaining,240);
   // Exact original live opaque frame preflight; no substitute simulated proof.
   r.before=await page.evaluate(strategy);
+  assert.ok(Array.isArray(r.before.footprints)&&r.before.footprints.length>0,'actual layout footprint witness missing; require worldAudit=1');
+  for(const a of [SITE,{x:3000-SITE.x,y:3000-SITE.y}])assert.ok(r.before.footprints.some(p=>p.asset==='shrine'&&Math.hypot(p.x-a.x,p.y-a.y)<.003&&Number.isFinite(p.bound)&&p.bound>0),'actual shrine footprint missing');
   // Both original fitted sites proved in same actual game before any cast.
   await pose(page,{clock:150,third:false,origin:MIRROR,aim:{x:3000-SITE.x,y:3000-SITE.y}});
   r.mirrorBefore=await page.evaluate(()=>window.captureOrdinaryShrineGround?.('ordinary-shrine-east'));
@@ -91,7 +105,7 @@ export async function captureLivingShrineControlled(page,dir,base,report,save){
   r.mirrorAfter=await page.evaluate(()=>window.captureOrdinaryShrineGround?.('ordinary-shrine-east'));
   r.mirrorFrame=await capture(page,dir,base,'SHRINE-07-east-mirror-unchanged-night-overhead',{stage:'mirror-original'});
   const stages=r.frames.slice(2).map(matrixRows),receipts=r.casts.map(c=>c.after.authority.last);
-  r.gates={nav: same(r.before.nav,r.after.nav)&&r.before.nav.length===841&&same(r.before.footprints,r.after.footprints),mirror:validMirror(r.mirrorBefore)&&validMirror(r.mirrorAfter)&&same(r.mirrorBefore.matrix,r.mirrorAfter.matrix)&&same(r.mirrorBefore.roles,r.mirrorAfter.roles)&&r.mirrorFrame.shrine.meshes.some(m=>m.name==='classic / shrine:ordinary-ground-pair'&&m.enabled&&m.visible&&m.triangles===6676&&countMatrix(m,MIRROR_MATRIX)===1),strategy:['towers','bases','camps','bosses','bridges','rocks','score'].every(k=>same(r.before[k],r.after[k]))&&r.before.lineClear===false&&r.after.lineClear===false,receipts:receipts.every((e,i)=>e.id>0&&e.castOrigin?.x===ORIGIN.x&&e.castOrigin?.y===ORIGIN.y&&e.castOrigin?.serial===r.casts[i].after.authority.serial&&e.castOrigin?.id===e.id),visual:stages.every(s=>s.opaque===0&&s.ghost===0&&s.windows===0&&s.replacement.length>0&&s.replacement.length<=3&&s.replacement.every(m=>!m.pickable&&!m.collision&&countMatrix(m,M)===1)),resource:r.frames.slice(2).every(f=>f.shrine.resources.materials===r.frames[1].shrine.resources.materials&&f.shrine.resources.textures===r.frames[1].shrine.resources.textures&&f.shrine.resources.lights===r.frames[1].shrine.resources.lights&&f.shrine.visual?.triangles===7084),ground:r.casts.every((c,i)=>validRenderedGround(r.frames[2+2*i],c))};
+  r.gates={nav: same(r.before.nav,r.after.nav)&&r.before.nav.length===841&&Array.isArray(r.after.footprints)&&r.after.footprints.length>0&&same(r.before.footprints,r.after.footprints),mirror:validMirror(r.mirrorBefore)&&validMirror(r.mirrorAfter)&&same(r.mirrorBefore.matrix,r.mirrorAfter.matrix)&&same(r.mirrorBefore.roles,r.mirrorAfter.roles)&&r.mirrorFrame.shrine.meshes.some(m=>m.name==='classic / shrine:ordinary-ground-pair'&&m.enabled&&m.visible&&m.triangles===6676&&countMatrix(m,MIRROR_MATRIX)===1),strategy:['towers','bases','camps','bosses','bridges','rocks','score'].every(k=>same(r.before[k],r.after[k]))&&r.before.lineClear===false&&r.after.lineClear===false,receipts:receipts.every((e,i)=>e.id>0&&e.castOrigin?.x===ORIGIN.x&&e.castOrigin?.y===ORIGIN.y&&e.castOrigin?.serial===r.casts[i].after.authority.serial&&e.castOrigin?.id===e.id),visual:stages.every(s=>s.opaque===0&&s.ghost===0&&s.windows===0&&s.replacement.length>0&&s.replacement.length<=3&&s.replacement.every(m=>!m.pickable&&!m.collision&&countMatrix(m,M)===1)),resource:r.frames.slice(2).every(f=>f.shrine.resources.materials===r.frames[1].shrine.resources.materials&&f.shrine.resources.textures===r.frames[1].shrine.resources.textures&&f.shrine.resources.lights===r.frames[1].shrine.resources.lights&&f.shrine.visual?.triangles===7084),ground:r.casts.every((c,i)=>validRenderedGround(r.frames[2+2*i],c))};
   r.status=Object.values(r.gates).every(Boolean)?'CONTROLLED_NATIVE_TECH_PASS_ART_PENDING':'HOLD';
  }catch(e){r.status='HOLD';r.error=String(e.stack||e);}finally{save();}
  return r;
