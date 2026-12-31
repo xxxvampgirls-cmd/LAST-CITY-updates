@@ -1,8 +1,14 @@
 const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const html=fs.readFileSync(require('node:path').resolve(__dirname,'../arena/index.html'),'utf8');
 function setup(){
- const c=vm.createContext({window:{axeNinja:true,classicLead:'Ниндзя'},mode:'classic',idx:0,inMatch:true,over:false,time:10,alive:h=>h.hp>0,campCooldown:(h,s)=>s*(h.boon||1),duelSameSpace:()=>true,D:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),lineClear:()=>true,towerProtected:()=>false,sakuraReadability:()=>true,duelIn:()=>false,fx:[],pendingHits:[],motion:()=>{},heroStyle:h=>h.team*5+h.i,ultimateAudio:null,quietAudio:null,playTone:()=>{},heroes:[]});
+ const c=vm.createContext({URLSearchParams,location:{search:''},window:{axeNinja:true,classicLead:'Ниндзя'},mode:'classic',idx:0,inMatch:true,over:false,time:10,alive:h=>h.hp>0,campCooldown:(h,s)=>s*(h.boon||1),duelSameSpace:()=>true,D:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),lineClear:()=>true,towerProtected:()=>false,sakuraReadability:()=>true,duelIn:()=>false,fx:[],pendingHits:[],motion:()=>{},heroStyle:h=>h.team*5+h.i,ultimateAudio:null,quietAudio:null,playTone:()=>{},heroes:[]});
  vm.runInContext(html.match(/const tacticsEnabled=.*?;/)?.[0],c);
+ // Evaluate the actual arena opt-in declarations copied by heroUltimate.
+ for(const flag of ['smartCombatUI','smartCombatAim']){
+  const declaration=html.match(new RegExp('^const '+flag+'=.*?;','m'))?.[0];
+  a.ok(declaration,'missing arena declaration '+flag);
+  vm.runInContext(declaration,c);
+ }
  vm.runInContext(html.slice(html.indexOf('const ULTIMATES=['),html.indexOf('const waveCells=')),c);return c
 }
 const hero=(id=0,x=0)=>({team:Math.floor(id/5),i:id%5,lv:8,hp:100,max:100,ult:0,cd:0,spec:{name:'test',color:'#fff'},angle:0,x,y:0,shield:0});
