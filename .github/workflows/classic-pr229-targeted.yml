@@ -31,7 +31,7 @@ jobs:
           echo 'd68c8112dd8ae8cc867fc9a79a787876da0f56a89cb15d292a22ca30d1d7986c  capture-classic.contact.mjs' | sha256sum -c -
           echo '44f13d2ba08f2dc84570dc5542b3872fd4773663e31717fd8982ed19f643e6f0  capture-classic.mjs' | sha256sum -c -
           echo '82661a33f1c06495450c34da47ff721c629932f8a0965d8d0c66e2b44e4173b1  capture-contact.mjs' | sha256sum -c -
-          echo '308d1989d93583a30a7ace5fc595f11d19e6cf3e9b26c74c45e95b246ecfeaf5  capture-natural-match.mjs' | sha256sum -c -
+          echo 'e170ccd969ae69d1caccb34f38c2388d595478f9043cac632007eb443cab7783  capture-natural-match.mjs' | sha256sum -c -
           echo 'ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68  capture-west-checkpoints.mjs' | sha256sum -c -
           echo '561074554197ed2b3a2a0bec34638855d7978e1568979846b684126da6c156e6  classic-combat.mjs' | sha256sum -c -
           echo '4845cec14a4892225a18560f302efd4e93e97bbbfe150a7ad9a627318381dd48  classic-weapon-kit-premium-factory.candidate.mjs' | sha256sum -c -
@@ -54,7 +54,7 @@ jobs:
           echo 'f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b  projectile-adapter.mjs' | sha256sum -c -
           echo '3ced7c70836abb8d61979fb10372d4b838a29dd6391abef378f5a9dd22821d18  reactor-approach.mjs' | sha256sum -c -
           echo '99edd25d02867528f67d2ddb27c0e5f2afb21a0babf20d3ac867000e1bb3c2ac  render-category-probe.candidate.mjs' | sha256sum -c -
-          echo 'd349b9adcdd8088f32cfdaff049223a7562b34105f31ebe84d2f13712bfd876f  run.cjs' | sha256sum -c -
+          echo '781b236a37196ee02e99e1959bc9f82ab185bb0135b59e10effbd11eed0230c7  run.cjs' | sha256sum -c -
           echo '1a3d4db4abb94f07bc0888f91e6596af99a52648583ef18f48d8e0286f5a814a  startup-trace.mjs' | sha256sum -c -
           echo '4a52e42feabb24e5a17b07d687f4e325b8313730969f672e1c59681e3ba5685e  terrain-prebake.mjs' | sha256sum -c -
           echo '405acb6bbef369f751d2866e2c07e3472fe414fa44b1c21911f15214d60b334d  villa-roof-glow.mjs' | sha256sum -c -
@@ -82,11 +82,11 @@ jobs:
           node tests/factory-real-production/compile-artifact.mjs qa-terrain-canonical-input/terrain-prebake-capture.json qa-terrain-canonical-input/canonical.rgba qa-terrain-canonical-compiled qa-terrain-canonical-input/receipt.json
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Actual canonical texture consumer with exact readiness
+      - name: Full natural match on exact canonical texture consumer
         run: node tests/factory-real-production/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-real-production-prebake-use-evidence
-          path: qa-real-production-prebake-use-evidence/
+          name: qa-real-production-prebake-match-evidence
+          path: qa-real-production-prebake-match-evidence/
           if-no-files-found: warn

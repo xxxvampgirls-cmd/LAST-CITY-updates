@@ -4,7 +4,7 @@
 // No game source edits, no media requests, no physical FPS claim.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
 const cfg=require('./pins.json');
-const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||'qa-real-production-prebake-use-evidence');
+const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||'qa-real-production-prebake-match-evidence');
 const git=(...a)=>execFileSync('git',a,{cwd:repo,maxBuffer:32*1024*1024}).toString();
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),blob=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const media=/\.(?:mp3|ogg|wav|m4a|aac|flac|opus|mp4|webm)(?:\?|$)/i;
@@ -47,7 +47,7 @@ assert.equal(sha(preparedFiles.get('terrain-prebake/sakura-ultra2048.png')),prep
 assert.equal(preparedFiles.get('terrain-prebake/sakura-ultra2048.png').length,prepManifest.pngBytes);
 const {chromium}=require('playwright-core');
 fs.mkdirSync(output,{recursive:true});
-const report={scope:'existing .11.4 exact canonical terrain consumer and actual readiness; no deployment or physical FPS claim',status:'HOLD',base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
+const report={scope:'existing .11.4 canonical terrain consumer full natural gameplay regression; no deployment or physical FPS claim',status:'HOLD',base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
 const save=()=>{fs.writeFileSync(path.join(output,'receipt.json.tmp'),JSON.stringify(report,null,2));fs.renameSync(path.join(output,'receipt.json.tmp'),path.join(output,'receipt.json'))};
 let browser,server,p;
 (async()=>{try{
@@ -97,7 +97,14 @@ let browser,server,p;
  const {captureClassic}=await import('./capture-classic.mjs');
  // Native rendered current player/camera; no teleport or synthetic screenshot.
  try{report.realFrames=[await captureClassic(p,output,'prebake-native-overhead',{scenario:'PREBAKE_NATIVE_REAL_READY',source:'canonical'},cfg.base)];}catch(e){report.frameError=e.message}
- report.gates={startupTrace:report.startup?.engine?.status==='complete'&&report.startup?.match?.status==='complete',prebakeUsed:report.startup?.world?.groundBake?.staticPrebake===true&&report.startup?.world?.groundBake?.identitySHA===prepManifest.identitySHA&&report.startup?.world?.groundBake?.rgbaSHA===prepManifest.rgbaSHA&&report.startup?.world?.groundBake?.pngSHA===prepManifest.pngSHA,exactRoutes:Object.keys(routes).every(n=>Object.entries(report.sourceRows).some(([k,v])=>k.startsWith('/'+n)&&v.override&&v.served>0)),actualFrame:report.realFrames?.length===1,strictReady:report.readyMs<=90000,noErrors:!report.errors.length};
+ // The new texture consumer already passed strict startup; this distinct run proves full gameplay with the consumer active.
+ report.navigation=await p.evaluate(()=>{const nav=[];for(let x=100;x<=2900;x+=100)for(let y=100;y<=2900;y+=100)nav.push([free(x,y,heroRadius(player)),inCover({x,y})]);return {radius:heroRadius(player),count:nav.length,nav};});
+ if(report.startup?.world?.groundBake?.staticPrebake===true){
+   await p.evaluate(()=>{if(!setPremiumEffectFactory(true))throw Error('factory disabled');window.setPremiumRecallAccentPreview?.(false);window.setPremiumContactAccentPreview?.(false);window.setPremiumSakuraBloomPreview?.(false);});
+   const {captureNaturalMatch}=await import('./capture-natural-match.mjs');
+   report.match=await captureNaturalMatch(p,output,cfg.base,captureClassic,{maxCombatShots:8,observeContacts:false,observePriorFx:false,onProgress:async ({rows,shots})=>{report.match={rows,shots,complete:false};save()}});
+ }else report.match={complete:false,reason:'prebake exact identity not accepted; no redundant match'};
+ report.gates={fullMatch:report.match?.complete===true,navProbe:report.navigation?.count===841,startupTrace:report.startup?.engine?.status==='complete'&&report.startup?.match?.status==='complete',prebakeUsed:report.startup?.world?.groundBake?.staticPrebake===true&&report.startup?.world?.groundBake?.identitySHA===prepManifest.identitySHA&&report.startup?.world?.groundBake?.rgbaSHA===prepManifest.rgbaSHA&&report.startup?.world?.groundBake?.pngSHA===prepManifest.pngSHA,exactRoutes:Object.keys(routes).every(n=>Object.entries(report.sourceRows).some(([k,v])=>k.startsWith('/'+n)&&v.override&&v.served>0)),actualFrame:report.realFrames?.length===1,strictReady:report.readyMs<=90000,noErrors:!report.errors.length};
  report.status=Object.values(report.gates).every(Boolean)?'NATIVE_PASS_PENDING_ART_DEVICE':'HOLD';save();console.log(JSON.stringify(report.gates));if(report.status==='HOLD')process.exitCode=1;
  }catch(e){report.status='HOLD';report.error=e.stack;save();console.error(e.stack);process.exitCode=1}
  finally{await browser?.close();if(server)await new Promise(r=>server.close(r))}

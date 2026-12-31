@@ -1,12 +1,12 @@
 // Reuses original PR225 deterministic accelerated game loop and native PNG capture.
 // Contact candidate capture only on actual naturally emitted records.
 import {captureContactAtCurrentFrame} from './capture-contact.mjs';
-export async function captureNaturalMatch(page,dir,commit,capture,{onProgress=()=>{},maxChunks=480,maxCombatShots=4}={}){
+export async function captureNaturalMatch(page,dir,commit,capture,{onProgress=()=>{},maxChunks=480,maxCombatShots=4,observeContacts=true,observePriorFx=true}={}){
  const rows=[],shots=[],effectAttempts={},contactAttempts={},contactResults=[];
  await page.evaluate(()=>{paused=false;freezeUntil=0;accumulator=0});
  for(let i=0;i<maxChunks;i++){
-  const wanted=['projectiles','impacts','respawns','dashes'].filter(k=>(effectAttempts[k]||0)<2);
-  const contactWanted=['guard','heavy'].filter(k=>(contactAttempts[k]||0)<2&&!contactResults.some(r=>r.kind===k&&r.status==='TECHNICAL_PASS_ART_PENDING'));
+  const wanted=(observePriorFx?['projectiles','impacts','respawns','dashes']:[]).filter(k=>(effectAttempts[k]||0)<2);
+  const contactWanted=(observeContacts?['guard','heavy']:[]).filter(k=>(contactAttempts[k]||0)<2&&!contactResults.some(r=>r.kind===k&&r.status==='TECHNICAL_PASS_ART_PENDING'));
   const row=await page.evaluate(({wanted,contactWanted})=>{
    const events=[];let effectWitness=null;
    for(let j=0;j<100&&!over;j++){
@@ -53,6 +53,6 @@ export async function captureNaturalMatch(page,dir,commit,capture,{onProgress=()
   if(i>2&&row.time<=rows[i-2].time)throw Error('simulation stalled');
  }
  const last=rows.at(-1);
- for(const k of ['guard','heavy'])if(!contactResults.some(r=>r.kind===k))contactResults.push({kind:k,status:'HOLD',reason:'UNOBSERVED no unique actual eligible event in natural match'});
+ for(const k of (observeContacts?['guard','heavy']:[]))if(!contactResults.some(r=>r.kind===k))contactResults.push({kind:k,status:'HOLD',reason:'UNOBSERVED no unique actual eligible event in natural match'});
  return {rows,shots,contactResults,complete:!!last?.over&&[0,1].includes(last.winner),limitation:'accelerated natural match; sampled original PNGs, not physical FPS or video'};
 }
