@@ -1,0 +1,526 @@
+{
+  "art": "HOLD",
+  "party": "b9582562ead2c64ebcd1b35be62df2c35c49f31ed80b4191b4b82a0e0d8f8911",
+  "bank": "c0ff192ef4d5799fc82609096dd0e86454038e6af546f4d7024105a2b68a4ad0",
+  "recipes": 32,
+  "results": {
+    "ninja": {
+      "profile": {
+        "id": "ninja",
+        "family": "human"
+      },
+      "vertices": 24253,
+      "bad": 0,
+      "adjusted": 0,
+      "actions": [
+        {
+          "action": "Walk_Fwd_Loop",
+          "peak": 0.5367547616921743,
+          "stretch": 23.577656719790298,
+          "worst": {
+            "mesh": 0,
+            "edge": [
+              13181,
+              13405
+            ],
+            "phase": 0.64
+          },
+          "gap": 0.011862298734424629,
+          "scarfMotion": 0.006676398102694159,
+          "floorRange": 0.04578730876930831,
+          "elapsedMs": 236.20000004768372
+        },
+        {
+          "action": "Sword_Attack_Standing",
+          "peak": 0.9515872779991728,
+          "stretch": 31.579725893888785,
+          "worst": {
+            "mesh": 0,
+            "edge": [
+              8954,
+              7777
+            ],
+            "phase": 0.16
+          },
+          "gap": 0.018258147965354,
+          "scarfMotion": 0.002027813323794536,
+          "floorRange": 0.05679255737804632,
+          "elapsedMs": 125.39999997615814
+        },
+        {
+          "action": "Death01",
+          "peak": 2.6619850604784654,
+          "stretch": 31.061631364074767,
+          "worst": {
+            "mesh": 0,
+            "edge": [
+              8954,
+              7777
+            ],
+            "phase": 0.98
+          },
+          "gap": 0.01315664457425232,
+          "scarfMotion": 0.00006866641534997164,
+          "floorRange": 0.4046441687761116,
+          "elapsedMs": 105.60000002384186
+        }
+      ],
+      "scarf": true,
+      "sha256": "0518974b7d2afca4c2a816e524b638329b0e7a1cc6ad36af359d99779838a1de",
+      "image": "a4b3447bb9b5bd5fa10e484c4a20df5db4240c6d23d966812bb4dfef42619d1a"
+    },
+    "sakura": {
+      "profile": {
+        "id": "sakura",
+        "family": "human"
+      },
+      "vertices": 120236,
+      "bad": 0,
+      "adjusted": 0,
+      "actions": [
+        {
+          "action": "Walk",
+          "peak": 0.8040672011647343,
+          "stretch": 4.216343404770496,
+          "worst": {
+            "mesh": 0,
+            "edge": [
+              2174,
+              3424
+            ],
+            "phase": 0.8
+          },
+          "floorRange": 0.002286376782807721,
+          "elapsedMs": 661.8000000715256
+        },
+        {
+          "action": "Sword slash",
+          "peak": 1.414717005319756,
+          "stretch": 8.605231682203682,
+          "worst": {
+            "mesh": 0,
+            "edge": [
+              61831,
+              60931
+            ],
+            "phase": 0.48
+          },
+          "floorRange": 0.012238526884017954,
+          "elapsedMs": 397.89999997615814
+        },
+        {
+          "action": "Sprint",
+          "peak": 1.1833054222417227,
+          "stretch": 6.828974100051293,
+          "worst": {
+            "mesh": 0,
+            "edge": [
+              6845,
+              7151
+            ],
+            "phase": 0.8
+          },
+          "floorRange": 0.08931463660518371,
+          "elapsedMs": 352.39999997615814
+        }
+      ],
+      "scarf": false,
+      "sha256": "dbb316ea57f085a4572de4a52ea37d1525ad32a9b366abb29ec2556a8d99a425",
+      "image": "8b67806a663283db7785ae34bc202241501d91447a4ed0b77096d2cac71079bc"
+    },
+    "ronin": {
+      "profile": {
+        "id": "ronin",
+        "family": "human"
+      },
+      "vertices": 16622,
+      "bad": 0,
+      "adjusted": 0,
+      "actions": [
+        {
+          "action": "Walk",
+          "peak": 0.8062694703572229,
+          "stretch": 4.265246558634662,
+          "worst": {
+            "mesh": 18,
+            "edge": [
+              39,
+              43
+            ],
+            "phase": 0.16
+          },
+          "floorRange": 0.009989612311313156,
+          "elapsedMs": 368,
+          "socketMin": 0.8008925114894195,
+          "socketMax": 0.8008925825862147
+        },
+        {
+          "action": "Attack01",
+          "peak": 1.7026607455864051,
+          "stretch": 3.6817282056416345,
+          "worst": {
+            "mesh": 14,
+            "edge": [
+              763,
+              769
+            ],
+            "phase": 0.64
+          },
+          "floorRange": 0.00024901019103379856,
+          "elapsedMs": 132.59999990463257,
+          "socketMin": 0.800892679964678,
+          "socketMax": 0.8008927638220421
+        },
+        {
+          "action": "Death",
+          "peak": 2.279888151459206,
+          "stretch": 4.014958220603365,
+          "worst": {
+            "mesh": 14,
+            "edge": [
+              748,
+              753
+            ],
+            "phase": 0.48
+          },
+          "floorRange": 0.17630164826779335,
+          "elapsedMs": 75.30000007152557,
+          "socketMin": 0.800892587172915,
+          "socketMax": 0.8008927638220421
+        },
+        {
+          "action": "Respawn",
+          "peak": 2.3749719376053933,
+          "stretch": 4.318266268838322,
+          "worst": {
+            "mesh": 14,
+            "edge": [
+              748,
+              753
+            ],
+            "phase": 0.48
+          },
+          "floorRange": 0.1746294328744391,
+          "elapsedMs": 81.29999995231628,
+          "socketMin": 0.8008924880395117,
+          "socketMax": 0.8008926378660953
+        }
+      ],
+      "scarf": false,
+      "sha256": "c94b17f765b523fa7f811446201c17343e791752ab7fa0840ca4528121237384",
+      "image": "6d5f93b0a9d7cb7de1ae77e37d7c0f0ea53f0c7aaf9e87f2853d4549930459e9"
+    },
+    "retro": {
+      "profile": {
+        "id": "retro",
+        "family": "robot"
+      },
+      "vertices": 1108,
+      "bad": 0,
+      "adjusted": 0,
+      "actions": [
+        {
+          "action": "Robot_Walking",
+          "peak": 0.014210441988181404,
+          "stretch": 1,
+          "worst": null,
+          "floorRange": 0.0626232573803923,
+          "elapsedMs": 292.2000000476837
+        },
+        {
+          "action": "Robot_Punch",
+          "peak": 0.026379116003732737,
+          "stretch": 1,
+          "worst": null,
+          "floorRange": 0.16515070784682034,
+          "elapsedMs": 36.59999990463257
+        },
+        {
+          "action": "Robot_Death",
+          "peak": 0.039380812596485064,
+          "stretch": 1,
+          "worst": null,
+          "floorRange": 0.15339187633242637,
+          "elapsedMs": 9.300000071525574
+        }
+      ],
+      "scarf": false,
+      "sha256": "72536da52deeac87736e0fdc857af68559e5dad191ae3f169543fcaeb1ffb483",
+      "image": "34f485b0f4152ffb890bfc9aa38dee7d617db6ff57f4cd6a1a212cc21da2970d"
+    },
+    "fox": {
+      "profile": {
+        "id": "fox",
+        "family": "quadruped"
+      },
+      "vertices": 5910,
+      "bad": 0,
+      "adjusted": 0,
+      "actions": [
+        {
+          "action": "walk",
+          "peak": 0.1230959079993169,
+          "stretch": 1.376113119674195,
+          "worst": {
+            "mesh": 0,
+            "edge": [
+              2965,
+              2950
+            ],
+            "phase": 0.64
+          },
+          "floorRange": 0.0006084650287012138,
+          "elapsedMs": 155.39999997615814
+        },
+        {
+          "action": "attack",
+          "peak": 0.3812553753467691,
+          "stretch": 1.4739552267570013,
+          "worst": {
+            "mesh": 0,
+            "edge": [
+              2965,
+              2950
+            ],
+            "phase": 0.48
+          },
+          "floorRange": 0.00042460474310582224,
+          "elapsedMs": 56.700000047683716
+        },
+        {
+          "action": "death",
+          "peak": 0.6607424292349097,
+          "stretch": 1.5001378103449872,
+          "worst": {
+            "mesh": 0,
+            "edge": [
+              2034,
+              2049
+            ],
+            "phase": 0.8
+          },
+          "floorRange": 0.000405745353371198,
+          "elapsedMs": 32.5
+        },
+        {
+          "action": "run",
+          "peak": 0.07432019378082506,
+          "stretch": 1.7168119526415027,
+          "worst": {
+            "mesh": 0,
+            "edge": [
+              3730,
+              3715
+            ],
+            "phase": 0.98
+          },
+          "floorRange": 0.0021391806586787037,
+          "elapsedMs": 32.199999928474426
+        }
+      ],
+      "scarf": false,
+      "transferred": 57,
+      "sha256": "ac78f3102ff11f64f0cb8a4ea11a7d7a1f56bafa0b39e978ef2ca257ec8d4958",
+      "image": "e5f4ff546fa0d6cfeb29fa7f33793ac104909e82026bee74d2b0a9d6fa5686b3"
+    },
+    "ninja-relaxed": {
+      "profile": {
+        "id": "ninja",
+        "family": "human"
+      },
+      "vertices": 24253,
+      "bad": 0,
+      "adjusted": 1372,
+      "actions": [
+        {
+          "action": "Walk_Fwd_Loop",
+          "peak": 0.5367547616921743,
+          "stretch": 10.929787272066235,
+          "worst": {
+            "mesh": 0,
+            "edge": [
+              9897,
+              9598
+            ],
+            "phase": 0.8
+          },
+          "gap": 0.011862298734424629,
+          "scarfMotion": 0.006676398102694159,
+          "floorRange": 0.04578730876930831,
+          "elapsedMs": 242.5
+        },
+        {
+          "action": "Sword_Attack_Standing",
+          "peak": 0.9515872779991728,
+          "stretch": 12.508952389533592,
+          "worst": {
+            "mesh": 0,
+            "edge": [
+              7777,
+              8506
+            ],
+            "phase": 0.16
+          },
+          "gap": 0.018258147965354,
+          "scarfMotion": 0.002027813323794536,
+          "floorRange": 0.05679255737804632,
+          "elapsedMs": 110.10000002384186
+        },
+        {
+          "action": "Death01",
+          "peak": 2.6619850604784654,
+          "stretch": 12.185001503468442,
+          "worst": {
+            "mesh": 0,
+            "edge": [
+              7777,
+              8506
+            ],
+            "phase": 0.98
+          },
+          "gap": 0.01315664457425232,
+          "scarfMotion": 0.00006866641534997164,
+          "floorRange": 0.4046441687761116,
+          "elapsedMs": 107.69999992847443
+        }
+      ],
+      "scarf": true,
+      "sha256": "0518974b7d2afca4c2a816e524b638329b0e7a1cc6ad36af359d99779838a1de",
+      "image": "8b17faae905f9f102db0244ccad1fa89a35def4a1b85c4fd032f5f492ba01578"
+    }
+  },
+  "watchdog": {
+    "acceptance": false,
+    "art": "HOLD",
+    "files": {
+      "characters.json": "4220424980c6d47bac9a175222590cd74d99b9a37f3a187164d6c5ad1adfed65",
+      "frames.json": "cd46f975fe8e7ebf257d9d4016f2b26dfa9a12c39895ce46fdb8e5c169f2e4ee",
+      "local-game/frames.json": "59d31d14b1f3249d520fb97e05f168615e95a72eb66a6de9db95f549ce3471e7",
+      "local-game/local-game.json": "7c1709b0395f394e0d3a8cb11b0be3edc541af88d862479c480a11376a831f9d",
+      "metrics.json": "3b145c7035599662c03c9e23e324f0b3f4cfa420a33c4e0a9151f507bb9abcfb",
+      "world.json": "1cc67a85752580ca2237b7622cf583871cebb45385f83c9433de9f1bf5edede0"
+    },
+    "images": {
+      "Falls.png": "c480902e9cc0d208205bc2ab17c2249b4ecdb35b007761c97787f8260597f80e",
+      "House1_Ruin.png": "c5c946d9c7ee9211f8f2d90adaedd172600f6a5541f858753e0460ce16cf80ff",
+      "House2_Ruin.png": "245cb2510fb2fb68d8407e7350339c7a270c28ba274f37ab2e3a4c1757010139",
+      "House3_Ruin.png": "eeeaaef58ea92e765811f4e326b93dbc4906e7ae24a79ad1c22e850dcd4cf27d",
+      "House4_Ruin.png": "4299b1b4a2c9076c813db281f25031d312551fa4bc54fda16b1281f736eaa1f8",
+      "Pond.png": "1b2cf2e56322d29e936a6f58336bf394e1305311398444f15a82a46c42885c54",
+      "River.png": "e4e720396e27077d49ac28b47a53152237cbe979b0d86f35ece2c3de3f823587",
+      "fox.png": "e5f4ff546fa0d6cfeb29fa7f33793ac104909e82026bee74d2b0a9d6fa5686b3",
+      "local-game/fx-cast.png": "93a95b403e1f162fcf7457e143a6d36732425824180a503e8e04e633c975b887",
+      "local-game/fx-dash.png": "5c6a8914574cc737696542750aef66b7ac1131273f738ceba50a2de609c3239b",
+      "local-game/fx-ray.png": "61dcd97ec53f3f785bb407feac02e01e5b8517a5c76b7ba7eeeb62475e7f22f8",
+      "local-game/fx-strike.png": "61dcd97ec53f3f785bb407feac02e01e5b8517a5c76b7ba7eeeb62475e7f22f8",
+      "local-game/fx-ultimate.png": "367d91b93a2a44479537e8b7cac560d7518eb51cb956b38d1d5f02cd4f8866c2",
+      "local-game/fx-windup.png": "93a95b403e1f162fcf7457e143a6d36732425824180a503e8e04e633c975b887",
+      "ninja-relaxed.png": "8b17faae905f9f102db0244ccad1fa89a35def4a1b85c4fd032f5f492ba01578",
+      "ninja.png": "a4b3447bb9b5bd5fa10e484c4a20df5db4240c6d23d966812bb4dfef42619d1a",
+      "retro.png": "34f485b0f4152ffb890bfc9aa38dee7d617db6ff57f4cd6a1a212cc21da2970d",
+      "ronin.png": "6d5f93b0a9d7cb7de1ae77e37d7c0f0ea53f0c7aaf9e87f2853d4549930459e9",
+      "sakura.png": "8b67806a663283db7785ae34bc202241501d91447a4ed0b77096d2cac71079bc"
+    },
+    "roles": [
+      "WORLD",
+      "ARCHITECT",
+      "ENGINE",
+      "QA",
+      "PLAYER SPY",
+      "CHARACTER"
+    ],
+    "scripts": {
+      "../arena/character-rig.mjs": "268e82965016dfacdc09223549a3d2f675d92b3412690152a4fdc6f1bfc61446",
+      "../arena/forge/recipe.mjs": "f9427ee47de3a9636dc0630527d3b1287cbbc6d1af93b9f9ea595dda5dc34b75",
+      "premium-characters.mjs": "a46958c121e153c2d18e51f1f69996e0a28ddbacaab2a6ab8af63d396f381ada",
+      "premium-effects.mjs": "9d8dec5b1cc629a82fe26cc81ff4aa3199dea62a0ce14a4b64459946a1d13601",
+      "premium-materials.mjs": "335621d801f8748a379ff1de81b194ae3f2042cca42162a6d031610fdb9302bd",
+      "premium-weights.mjs": "ad72cc9e0d2aa3094c54e5441591327cd09dc685ba94e6e7eee16925eecd2bda",
+      "spy-local-game.mjs": "565bd5a74a5eef99bbc2d97fc2d1e48f01aa76bcd5497a9423f3504dcee2d5bd",
+      "studio-premium.mjs": "5ddf5d5c02669bfd4047dc468ee9cc9a32fcf9c7dea636b4c344406c1fc551b4",
+      "studio-premium.py": "759a7df164ddfee55dab9e0ff778d6a858d57e10518345de633b8eadcc45361e"
+    },
+    "status": "LOCAL_ONLY"
+  },
+  "playerSpy": {
+    "version": "172-dev",
+    "trace": {
+      "renders": 100,
+      "flags": {
+        "ray": 16,
+        "strike": 35,
+        "windup": 39,
+        "cast": 29,
+        "ultimate": 34,
+        "dash": 14
+      },
+      "heroes": 5,
+      "events": 2,
+      "webgl": 2
+    },
+    "errors": [],
+    "displacement": 467.72759251941267,
+    "combat": {
+      "ray": {
+        "time": 3.1160666665712946,
+        "triangles": 14,
+        "bytes": 1008,
+        "flags": [
+          "ray",
+          "strike"
+        ],
+        "sha256": "61dcd97ec53f3f785bb407feac02e01e5b8517a5c76b7ba7eeeb62475e7f22f8"
+      },
+      "strike": {
+        "time": 3.1160666665712946,
+        "triangles": 14,
+        "bytes": 1008,
+        "flags": [
+          "ray",
+          "strike"
+        ],
+        "sha256": "61dcd97ec53f3f785bb407feac02e01e5b8517a5c76b7ba7eeeb62475e7f22f8"
+      },
+      "windup": {
+        "time": 3.4160666665712935,
+        "triangles": 290,
+        "bytes": 20880,
+        "flags": [
+          "windup",
+          "cast",
+          "strike"
+        ],
+        "sha256": "93a95b403e1f162fcf7457e143a6d36732425824180a503e8e04e633c975b887"
+      },
+      "cast": {
+        "time": 3.4160666665712935,
+        "triangles": 290,
+        "bytes": 20880,
+        "flags": [
+          "windup",
+          "cast",
+          "strike"
+        ],
+        "sha256": "93a95b403e1f162fcf7457e143a6d36732425824180a503e8e04e633c975b887"
+      },
+      "ultimate": {
+        "time": 4.082666666571292,
+        "triangles": 160,
+        "bytes": 11520,
+        "flags": [
+          "ultimate"
+        ],
+        "sha256": "367d91b93a2a44479537e8b7cac560d7518eb51cb956b38d1d5f02cd4f8866c2"
+      },
+      "dash": {
+        "time": 6.7326666665712835,
+        "triangles": 14,
+        "bytes": 1008,
+        "flags": [
+          "dash"
+        ],
+        "sha256": "5c6a8914574cc737696542750aef66b7ac1131273f738ceba50a2de609c3239b"
+      }
+    }
+  }
+}
