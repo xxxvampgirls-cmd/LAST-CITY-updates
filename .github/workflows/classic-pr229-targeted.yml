@@ -24,7 +24,7 @@ jobs:
         run: |
           node --check tests/factory-real-production/run.cjs
           cd tests/factory-real-production
-          echo '79da7f49a8b851c6f04ddb3018a5ed4a8d11bd6a903df21e2c08d80326a9b24f  run.cjs' | sha256sum -c -
+          echo 'b0c872be57c0e1f3c7d7d07844b76b378e8ab967ee1a31c69c9cf4f685cb0c95  run.cjs' | sha256sum -c -
           echo '62936e9f7c09495f3e9897f1c7f8320cc307657c40b6bd66a9ef1291e4705e67  pins.json' | sha256sum -c -
           echo '44f13d2ba08f2dc84570dc5542b3872fd4773663e31717fd8982ed19f643e6f0  capture-classic.mjs' | sha256sum -c -
           echo 'beeae776fd27061d819fbc41ed6fea9ef2dd744d9cef875ee85f65e85cfef930  index.candidate.html' | sha256sum -c -
@@ -37,11 +37,11 @@ jobs:
           node run.cjs --verify-routes
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Actual mobile preview canonical capture and explicit export UI
+      - name: Immutable published mobile preview original runtime smoke
         run: node tests/factory-real-production/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-mobile-terrain-preview-evidence
-          path: qa-mobile-terrain-preview-evidence/
+          name: qa-mobile-terrain-published-evidence
+          path: qa-mobile-terrain-published-evidence/
           if-no-files-found: warn
