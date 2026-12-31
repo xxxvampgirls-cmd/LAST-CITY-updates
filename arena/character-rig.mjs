@@ -1,5 +1,6 @@
 // Shared inspection for existing Babylon editors. Unknown skeletons remain read-only.
 export const profiles={
+ 'party-1':['human',['handslot.l','handslot.r','kneeIK.l','kneeIK.r','elbowIK.l','elbowIK.r']],
  ninja:['human',['IK_hand.R','socket.R','foot.L','foot.R']],
  sakura:['human',['Hips','LeftFoot','RightFoot','LeftHand','RightHand']],
  ronin:['human',['foot1','foot-1','hand1','hand-1']],

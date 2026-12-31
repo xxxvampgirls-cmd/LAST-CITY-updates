@@ -4,7 +4,7 @@ export const slots = {
   armor: ["Knight", "Barbarian"],
   hat: ["—", "Knight_Helmet", "Barbarian_Hat"],
   cape: ["—", "Knight_Cape", "Barbarian_Cape"],
-  weapon: ["1H_Axe", "1H_Sword"],
+  weapon: ["1H_Axe", "1H_Sword", "2H_Sword"],
   shield: ["—", "Badge_Shield", "Round_Shield", "Barbarian_Round_Shield"],
   pet: ["cat", "owl"],
 };
@@ -23,7 +23,7 @@ export function generate(seed) {
     seed,
   };
   for (const [key, list] of Object.entries(slots))
-    r[key] = list[pick(list.length)];
+    r[key] = list[pick(key==="weapon"?2:list.length)]; // Preserve the v1 seed sequence.
   for (const key of shapes) r[key] = pick(101);
   return validate(r);
 }
@@ -37,6 +37,7 @@ export function validate(r) {
   for (const key of shapes)
     if (!Number.isInteger(r[key]) || r[key] < 0 || r[key] > 100)
       throw Error("Недопустимый морф " + key);
+  if(r.weapon==="2H_Sword"&&r.shield!=="—")throw Error("Two-handed grip requires a free left hand")
   const clean={version:1,rig:"party-1",seed:r.seed}
   for(const k of [...Object.keys(slots),...shapes])clean[k]=r[k]
   return clean;
@@ -46,6 +47,10 @@ export function active(name, r) {
   if (/_(ArmLeft|ArmRight|Body|LegLeft|LegRight)$/.test(name))
     return name.startsWith(r.armor + "_");
   return [r.hat, r.cape, r.weapon, r.shield].includes(name);
+}
+export function strikeClip(recipe){
+  const {weapon}=validate(recipe)
+  return weapon==="2H_Sword"?"2H_Melee_Attack_Chop":weapon==="1H_Axe"?"1H_Melee_Attack_Chop":"1H_Melee_Attack_Slice_Diagonal"
 }
 // Keep the author's skin, clips, socket hierarchy and binary data intact.
 export function bake(buffer, r) {

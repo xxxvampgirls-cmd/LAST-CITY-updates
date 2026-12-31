@@ -58,10 +58,10 @@ if __name__=='__main__':
         actors={}
         if os.environ.get('LC_CHARACTER_MANIFEST'):
             actors=load(root/'characters.json')['results']
-            if set(actors)!={'ninja','sakura','ronin','fox','retro','ninja-relaxed'}:
+            if set(actors)!={'ninja','sakura','ronin','fox','retro','ninja-relaxed','forge-one','forge-two'}:
                 raise ValueError('incomplete character batch')
             for name,row in actors.items():
-                if (row['bad'] or row['profile']['id']!=name.split('-')[0] or
+                if (row['bad'] or row['profile']['id']!=('party-1' if name.startswith('forge-') else name.split('-')[0]) or
                     any(not a['peak'] or not a['stretch'] for a in row['actions'])):
                     raise ValueError('rig, weights or motion '+name)
             for a,b in zip(actors['ninja']['actions'],actors['ninja-relaxed']['actions'],strict=True):

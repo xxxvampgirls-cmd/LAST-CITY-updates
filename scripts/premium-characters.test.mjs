@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import B from 'babylonjs'
 import {identify,compatible,poseRotation,frameAt,weightsOf,materialChoice} from '../arena/character-rig.mjs'
-import {generate,validate} from '../arena/forge/recipe.mjs'
+import {generate,validate,strikeClip} from '../arena/forge/recipe.mjs'
 import {footPath,strideMotion} from '../arena/classic-feet.mjs'
 test('no gameplay fields from saved or legacy recipes',()=>{
  const clean=generate('Fox')
@@ -10,6 +10,8 @@ test('no gameplay fields from saved or legacy recipes',()=>{
  assert.throws(()=>validate({...clean,Body:101}))
  assert.throws(()=>validate({...clean,weapon:'../../x'}))
  assert.throws(()=>validate({...clean,rig:'fox'}))
+ assert.throws(()=>strikeClip({...clean,weapon:'2H_Sword',shield:'Round_Shield'}))
+ assert.equal(strikeClip({...clean,weapon:'2H_Sword',shield:'—'}),'2H_Melee_Attack_Chop')
  assert.deepEqual(JSON.parse(JSON.stringify(clean)),clean)
  const a=materialChoice(12),b=materialChoice(12)
  for(let i=0;i<25;i++)assert.equal(a(),b())

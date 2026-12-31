@@ -4,7 +4,7 @@ const require=createRequire(import.meta.url)
 import fs from 'node:fs'
 import path from 'node:path'
 import {createHash} from 'node:crypto'
-import {bake,generate,validate} from '../arena/forge/recipe.mjs'
+import {bake,generate,validate,strikeClip} from '../arena/forge/recipe.mjs'
 const hash=data=>createHash('sha256').update(data).digest('hex')
 export async function characters(page,root,out,manifest){
  const paths=JSON.parse(fs.readFileSync(manifest)),results={}
@@ -34,9 +34,15 @@ export async function characters(page,root,out,manifest){
  await page.goto('http://localhost/')
  for(const n of ['babylonjs','babylonjs-loaders'])await page.addScriptTag({path:require.resolve(n)})
  const clips={ninja:['Walk_Fwd_Loop','Sword_Attack_Standing','Death01'],sakura:['Walk','Sword slash','Sprint'],ronin:['Walk','Attack01','Death','Respawn'],retro:['Robot_Walking','Robot_Punch','Robot_Death'],fox:['walk','attack','death','run']}
+ const variants={}
+ for(const [key,weapon] of [['forge-one','1H_Axe'],['forge-two','2H_Sword']]){
+   const r=validate({...generate('Fjord'),weapon,shield:'—'})
+   variants[key]=Buffer.from(bake(party.buffer.slice(party.byteOffset,party.byteOffset+party.length),r))
+   clips[key]=['Walking_A',strikeClip(r)]
+ }
  for(const [key,actions] of [...Object.entries(clips),['ninja-relaxed',clips.ninja]]){
-   const id=key.split('-')[0]
-   const bytes=read(id),doc=documentOf(bytes)
+   const id=variants[key]?'party-1':key.split('-')[0]
+   const bytes=variants[key]||read(id),doc=documentOf(bytes)
    if(doc.buffers.some(x=>x.uri)||doc.images?.some(x=>x.uri))throw Error('external data')
    const record=await page.evaluate(async([id,actions,data,relax])=>{
      const B=BABYLON,V=B.Vector3,{identify,frameAt,compatible,weightsOf,transferClip}=await import('/character-rig.mjs')
@@ -54,6 +60,11 @@ export async function characters(page,root,out,manifest){
        if(profile.id!==id||!compatible(asset,asset))throw Error(id+' profile '+profile.id)
        const root=asset.meshes[0],{min,max}=root.getHierarchyBoundingVectors(),size=max.subtract(min).length()
        camera.target=min.add(max).scale(.5);camera.radius=size*1.6
+       if(id==='party-1'){
+         const sword=actions[1].startsWith('2H')?'2H_Sword':'1H_Axe'
+         const prop=scene.getNodeByName(sword)
+         if(!prop||!prop.getDescendants(false).concat(prop).some(m=>m.getTotalVertices?.()>0))throw Error('weapon not attached')
+       }
        let rigs=[]
        if(id==='ninja'){
          const kit=await import('/classic-motion.mjs')
@@ -129,7 +140,7 @@ export async function characters(page,root,out,manifest){
        }
        return result
      }finally{scene.dispose();engine.dispose()}
-   },[id,actions,bytes.toString('base64'),key!==id])
+   },[id,actions,bytes.toString('base64'),key==='ninja-relaxed'])
    const png=Buffer.from(record.frame.split(',')[1],'base64');delete record.frame
    fs.writeFileSync(path.join(out,key+'.png'),png)
    results[key]={...record,sha256:hash(bytes),image:hash(png)}
