@@ -1,3 +1,4 @@
+import {installPremiumSakuraTrail} from './premium-sakura-blade.mjs?v=1';
 import {installPhoneShaderOwners} from './phone-shader-owners.mjs?v=1';
 import {createHeroCameraBinding} from './hero-camera-binding.mjs?v=1';
 import {inspectHeroLampOwners} from './hero-lamp-owners.mjs?v=1';
@@ -275,7 +276,14 @@ function create(canvas,providedEngine=null){
   root.onDisposeObservable.addOnce(()=>{scene.onBeforeRenderObservable.remove(lookBefore);scene.onAfterRenderObservable.remove(lookAfter);});
 
   const top=find('GlaiveTip'),base=find('GlaiveHeel'),blade=a.meshes.find(m=>m.name.includes('SakuraGlaive')&&m.getTotalVertices());
-  if(top&&base&&blade)u.nativeTrail=installClassicWeaponTrail(B,scene,{mesh:blade,spec:{id:'sakura',accent:'#ff8dc0'},endpoints:{top,base}},root);
+  if(top&&base&&blade){
+   const weapon={mesh:blade,spec:{id:'sakura',accent:'#ff8dc0'},endpoints:{top,base}};
+   if(settings.get('premiumSakuraBlade')==='1'){
+     const trail=installPremiumSakuraTrail(B,scene,weapon,root);
+     u.nativeTrail=trail;
+     trail.prepare().then(()=>trail.setEnabled(true)).catch(error=>console.warn('Sakura premium trail warmup failed',error));
+   }else u.nativeTrail=installClassicWeaponTrail(B,scene,weapon,root);
+  }
  }
  const m=a.meshes.find(m=>m.skeleton && (+id!==0||!m.name.includes('SakuraGlaive')));
  if(m){
@@ -289,7 +297,7 @@ function create(canvas,providedEngine=null){
   if(!u.stealthParts){if(alpha===1){u.stealthAlpha=1;return;}u.stealthParts=[...new Set(meshes)].filter(m=>m?.getTotalVertices?.()>0).map(m=>[m,m.visibility]);}
   for(const [m,v] of u.stealthParts)m.visibility=v*alpha;u.stealthAlpha=alpha;if(alpha===1)u.stealthParts=null;
  }
- function customHeroUpdate(u,h,t,deathOn){u.deathAge=deathOn&&h.dead?Math.max(0,h.deathAge||0):null;if(u.deathAge===null)u.deathContact=null;u.root.position.set(h.x,classic.height(h.x,h.y),h.y);playCast(u,h,t,(x,z)=>classic.height(x,z));u.weapon?.update(h);u.nativeTrail?.(h);const alpha=(h.stealthAlpha??1)*(u.deathAge===null?1:deathVisual(u.deathAge).alpha);if(u.stealthAlpha!==alpha)stealthMeshVisibility(u,[...u.root.getChildMeshes(),...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])],alpha)}
+ function customHeroUpdate(u,h,t,deathOn){u.deathAge=deathOn&&h.dead?Math.max(0,h.deathAge||0):null;if(u.deathAge===null)u.deathContact=null;u.root.position.set(h.x,classic.height(h.x,h.y),h.y);playCast(u,h,t,(x,z)=>classic.height(x,z));u.weapon?.update(h);u.nativeTrail?.(h,t);const alpha=(h.stealthAlpha??1)*(u.deathAge===null?1:deathVisual(u.deathAge).alpha);if(u.stealthAlpha!==alpha)stealthMeshVisibility(u,[...u.root.getChildMeshes(),...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])],alpha)}
  function updateRigs(list,time,deathOn=false){referenceHero?.hide();if(previewSakuraMap&&settings.get('nature2')==='1')natureContrast.prepare(customHeroes);// Suspend off-screen animation groups once per visibility transition.
  for(const [id,u] of customHeroes){
   const visible=rigEnabled&&list?.some(h=>h.id===id);
