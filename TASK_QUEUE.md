@@ -983,3 +983,7 @@ Sakura native blade actual14/15 functional, unchanged164 draw calls and stock da
 
 ## 31 Dec 19:32 IL — unified native package
 [Actual combined match](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/actions/runs/53005949835), 11:14 natural game, score27:25, 6837 hits, zero protected damage, 13/13 functional (9 match +4 integration), 11 original frames, active20 architecture/152 nature throughout. Outer9/10 HOLD ready142.162>90, wet anchor/art/device unresolved, no public release. Next P0 uses existing canonical exact terrain pre-bake on same package, source capture/replay in fresh CI contexts and exact RGBA identity; source-only head59382cd2427477c1cbc66667081d6e3fdf4e7a00; no changed runtime or repeated full match, no device claim. See ART_REVIEW_INBOX. Stable181.1/Render untouched.
+
+
+## 31 Dec 20:11 IL — P0 terrain reuse proven
+[Exact native replay](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/actions/runs/53009031210), ground44.899→0.589s with actual verified2048² RGBA, nav841/world/factory/profile parity. One CI pair readiness148.168→102.473s, strict90 still HOLD, not phone speed. B postPrepare82.818s. FAST QA only next has stock x1 first3.25 intro seconds (owner warmup window), then actual stock x4 and restore before battle; exact prior artifact validation, authority/600 ticks/warmup/native proof required. Source head3e54fad94e186923d3155e22eb2c8e3b54a51b18, real target53014548639, no production intro/arena/release change. Art/device gates retained, stable181.1 and Render unchanged. See ART_REVIEW_INBOX.
