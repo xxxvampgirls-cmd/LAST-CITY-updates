@@ -384,3 +384,67 @@ Exact SMART icons test-only head1a5b3f1962616b12e747df24a42f391d39371904 tree7f6
 Living actual first target52947277933 job163927868207 artifact18321209965 SHA52dd0eee7757092f79ba48f3ba7d802a113e745bbdce28b18d5ce4d88f90bc85 receipt2fac4d5499b9c0c094b28b99de87718924d3182837d211c06d07468be4b773b4. Test-only head29bc002c6718e776afb792e82d8539c34fe5b8e6 tree269aed3feffbffc5dff46715421fb3274c861623, exact existing .11.6 arena unchanged. Combined index47a446c0404178a8d77d37b8d4636f7d1e18cd1b5b36333405877d95e2d29a74, runtime route receipt407 all exact, real10 rigs and legal initial Tanuki/target/capacity240/accepted0, no JS errors. Ready192.799s HOLD. No casts or screenshots, preflight mirror {ok:false,reason:'target candidate not visible opaque'}, not proof of actual destruction. Root cause source: existing homeYaw relative front+53.998 at old mirror origin2300,2400 invokes canopy ghost; exact alternative2200,2500 legal/unhidden in actual nav receipt with front−75.447, outside ghost; need fresh scene render and read-only worldAudit flag footprint witness. Existing worker correcting fixture only, one further distinct attempt; no guard bypass. Existing exact combined private libfile_f8acfbe50da88191bf48b5426bb277ea SHA25288facb44d3638ee5cb707586dae1914b72a3087561c71a4f10526ff73f790; updated capture private libfile_6681c869e24481919d74f32b030057a3 SHA d5dd400c8943bb6bd99d93135f91d63a17cd51c566edc0808bf347f39dcf505f; source3/3, all16 routes pinned, no standalone GLB. Generic52947277949 success.
 WORLD exact .11.6 source old orthographic width threshold1550 excludes all third-person west cover (pseudo logical width2166.67). Recovered previously tested binding-only candidate8c75e38abc1bbffe7ab2bcdbe2f5f70368115982fdf8ca1661cff8fecc4fbce8, existing stock atmosphere SHA1db2b62b7427fe5feeccbe9a89a3d509e61de81fe0ea17f930462d8c4d8e02a9, source4/4, earlier actual third/above8 slots, day0, no new resources, +8 planes/16tris previously absent, art subtle/HOLD. Private libfile_43641b081a2881919d013f943e2c23d9 SHA924b55d61ff6834a67937667609fe418a72b9249f1ce9f9e4d8f6f2ce9f6f027; don't merge with current Living atmosphere blindly. No repeated native. Lair actual context false solely across-boot pose hash, indices+4122 (visible3732 and remaining390 consistent with extra arch shadow, no pass-specific proof), variant counts decline but keys differ. Draws/resources equal, retained HOLD. 
 Private new checkpoint LAST-CITY-FACTORY-PARALLEL-1308-CHECKPOINT.zip libfile_06dbed73b9288191b6f1976a357300f5 SHA787283faa32496d6e29b85288a2c634bc5a984f0547db4dfbefb7f295e0d3897 59 verified files/90,550,864B, exact receipts/new UI/Living/World sources. Restore first before1212 etc. Codex 12:48 checkpoint: PR232 open head5f26e32a7b7381e48a8943294c2c80b1ae8b327f unchanged; no eligible existing Codex thread in list, only Dot Character Forge, no local Windows attached; no confirmed renewed quota or resume, don't claim. Existing queue continues. Owner last two-hour summary sent13:06 and exact shop screenshots13:08. Stable Classic181.1 and Render unchanged.
+
+## 31 Dec 13:14 IL — full repository inventory reconciliation (metadata + divergent refs, preservation)
+GitHub returned 256 unique existing branch names and 230 accessible PR records: 188 merged, 195 closed including7 closed-unmerged, 35 open. 229 unique branch names match returned PR heads (one branch used for two PRs); 27 without PR. All returned PR heads exist. No branch deleted or merged. Direct main comparisons for all 35 open and 26 no-PR refs excluding main (61): 13 behind with zero unique commits, 48 divergent. Nine compare results cap file listing at300; use own stacked PR base/diff for precise Codex delta, never bulk cherry-pick from main diff. Seven closed-unmerged PRs #46,47,48,49,50,53,54 retained historical; no automatic reopen. Open old refs already main ancestors: #93,105,106,102,112,115,118; these carry no unique commits. Others diverged are retained/read against exact current code only if approved task calls for it, old 600–1188 commit lag is not evidence their features absent (possible cherry-pick). Atlas/input baseline stable181.1, exact test branch PR223. PR220 stable merge retained, #221 experimental engine isolated; #222→224→225→228→229→230→232 chain against old base share hundreds of paths, #226 and #227 separate PR223 descendants, #231 separate docs. Full delta audit assigned benchmark; no reimport verified .11.6 exact PR226 atmosphere/minion blobs. No new runtime work until scoped source ownership. Branch compare snapshot (unique commits ahead / behind; PR or no PR):
+- character-forge (no PR): 1/1059; diverged; 1 file records
+- chatgpt/classic-immersive-audio #29: 4/1183; diverged; 2 file records
+- check/classic-audio-dec20b (no PR): 0/1037; behind; 0 file records
+- check/classic-footstep-mix-dec20 (no PR): 0/1037; behind; 0 file records
+- check/classic-hud-dec20b #99: 1/1037; diverged; 1 file records
+- check/classic-motion-dec20b #101: 1/1037; diverged; 1 file records
+- check/classic-routes-dec20b (no PR): 0/1037; behind; 0 file records
+- classic/ai-readable-dodge #25: 1/1188; diverged; 11 file records
+- classic/animation-lab-rig-inspection #116: 5/1023; diverged; 2 file records
+- classic/cyberwolf-foundry #31: 1/1162; diverged; 12 file records
+- classic/early-visibility-reject #122: 1/998; diverged; 1 file records
+- classic/first-match-tower-target #115: 0/1018; behind; 0 file records
+- classic/gameplay-quality-172-1 #118: 0/1013; behind; 0 file records
+- classic/iskra-motion-touch #105: 0/1031; behind; 0 file records
+- classic/match-retry-context #102: 0/1035; behind; 0 file records
+- classic/roster-strong-hit-motion #112: 0/1023; behind; 0 file records
+- classic/siege-cover-only #106: 0/1030; behind; 0 file records
+- classic/silver-ninja-arms #93: 0/1041; behind; 0 file records
+- codex/character-consolidation-230 #232: 163/509; diverged; 300+ file records
+- codex/factory-engineering-222 #224: 131/509; diverged; 300+ file records
+- codex/knowledge-combat-world-1231 #231: 4/83; diverged; 2 file records
+- codex/master-factory-3-1230 #228: 137/509; diverged; 300+ file records
+- codex/premium-graphics-228 #229: 140/509; diverged; 300+ file records
+- codex/production-combat-world-229 #230: 149/509; diverged; 300+ file records
+- codex/sakura-recipes-044 #222: 129/509; diverged; 300+ file records
+- codex/spy224-inspector-1230 #225: 135/509; diverged; 300+ file records
+- codex/west-living-night-lab-1230 #226: 22/412; diverged; 175 file records
+- dot/anatomy-lab-pilot-20261224 #199: 22/1023; diverged; 212 file records
+- dot/classic-1807-frame-diagnostics #216: 2/520; diverged; 5 file records
+- dot/classic-1811-lab046-playable #223: 65/412; diverged; 300+ file records
+- dot/engine-2.0-sakura (no PR): 131/509; diverged; 300+ file records
+- dot/fast-qa-night-observer (no PR): 1/773; diverged; 4 file records
+- dot/final04-intake (no PR): 1/774; diverged; 3 file records
+- dot/final04-mayk-preview (no PR): 1/760; diverged; 9 file records
+- dot/hero-strategy-pilot (no PR): 1/822; diverged; 3 file records
+- dot/lab-dynamic-destruction (no PR): 22/412; diverged; 180 file records
+- dot/lab-starglade-audit #227: 22/412; diverged; 191 file records
+- dot/living-pets-emotions-pilot (no PR): 1/785; diverged; 8 file records
+- dot/living-pets-roster-pilot (no PR): 1/796; diverged; 9 file records
+- dot/living-pets-tactical-pilot (no PR): 1/788; diverged; 7 file records
+- dot/long-term-mastery-pilot (no PR): 1/807; diverged; 5 file records
+- dot/mayk-kinetic-1766 (no PR): 1/707; diverged; 9 file records
+- dot/nature2-preview-1810 #221: 1/498; diverged; 14 file records
+- dot/pet-pair-1785-review #191: 2/643; diverged; 33 file records
+- dot/pet-roster-1787-review #193: 4/643; diverged; 50 file records
+- dot/premium-contact-feedback (no PR): 1/777; diverged; 3 file records
+- dot/pushinka-1786-review #192: 3/643; diverged; 37 file records
+- dot/sakura-combat-readability (no PR): 14/843; diverged; 19 file records
+- dot/sakura-fountain-siege-qa (no PR): 5/887; diverged; 3 file records
+- dot/sakura-pet-contact-qa (no PR): 5/887; diverged; 3 file records
+- dot/sakura-retreat-order-qa (no PR): 5/887; diverged; 3 file records
+- dot/sakura-talisman-pilot (no PR): 1/793; diverged; 6 file records
+- dot/tactical-1-siege-241 #131: 5/894; diverged; 2 file records
+- feature/animation-lab (no PR): 4/1023; diverged; 2 file records
+- fix/classic-sakura-mid-base #98: 2/1037; diverged; 1 file records
+- forge-lab-v1 #103: 2/1059; diverged; 21 file records
+- pet-art/buran-toon-pilot-dec24 #194: 7/643; diverged; 53 file records
+- qa/lab046-ui-restart-independent (no PR): 15/412; diverged; 111 file records
+- stable-v60 (no PR): 0/1557; behind; 0 file records
+- stable-v80 (no PR): 0/1548; behind; 0 file records
+- stable-v92 (no PR): 0/1531; behind; 0 file records
