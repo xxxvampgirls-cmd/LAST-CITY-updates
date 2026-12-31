@@ -4,7 +4,7 @@
 // No game source edits, no media requests, no physical FPS claim.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
 const cfg=require('./pins.json');
-const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||'qa-real-production-prebake-evidence');
+const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||'qa-real-production-prebake-use-evidence');
 const git=(...a)=>execFileSync('git',a,{cwd:repo,maxBuffer:32*1024*1024}).toString();
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),blob=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const media=/\.(?:mp3|ogg|wav|m4a|aac|flac|opus|mp4|webm)(?:\?|$)/i;
@@ -37,9 +37,17 @@ const routes={
 };
 for(const [route,[file,digest]] of Object.entries(routes)){assert.equal(sha(fs.readFileSync(path.join(__dirname,file))),digest,'exact local override pin '+route);}
 if(process.argv.includes('--verify-routes')){console.log('All exact override route hashes verified: '+Object.keys(routes).length);process.exit(0);}
+const prepDir=path.resolve(process.env.QA_TERRAIN_ARTIFACT||'qa-terrain-canonical-compiled');
+const prepManifest=JSON.parse(fs.readFileSync(path.join(prepDir,'sakura-ultra2048.json'),'utf8'));
+assert.equal(prepManifest.identitySHA,'70d5e5eb7cac1c69a918eac270daf45be748f1f6efaf05251bc7c6cbed21ad74');
+assert.equal(prepManifest.rgbaSHA,'9bef4f75fa8f5f285b27b43c9ad5f9994082daa4fecd6dce816aef1844fa1d11');
+assert.equal(prepManifest.fixtureOnly,false);
+const preparedFiles=new Map(['sakura-ultra2048.json','sakura-ultra2048.png'].map(name=>['terrain-prebake/'+name,fs.readFileSync(path.join(prepDir,name))]));
+assert.equal(sha(preparedFiles.get('terrain-prebake/sakura-ultra2048.png')),prepManifest.pngSHA);
+assert.equal(preparedFiles.get('terrain-prebake/sakura-ultra2048.png').length,prepManifest.pngBytes);
 const {chromium}=require('playwright-core');
 fs.mkdirSync(output,{recursive:true});
-const report={scope:'existing .11.4 canonical terrain capture and actual Sakura R; no deployment or physical FPS claim',status:'HOLD',base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
+const report={scope:'existing .11.4 exact canonical terrain consumer and actual readiness; no deployment or physical FPS claim',status:'HOLD',base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
 const save=()=>{fs.writeFileSync(path.join(output,'receipt.json.tmp'),JSON.stringify(report,null,2));fs.renameSync(path.join(output,'receipt.json.tmp'),path.join(output,'receipt.json'))};
 let browser,server,p;
 (async()=>{try{
@@ -52,6 +60,7 @@ let browser,server,p;
   const u=new URL(req.url,'http://localhost'),name=decodeURIComponent(u.pathname).replace(/^\/$/,'/index.html');
   if(media.test(name)){report.blockedMedia.push(name);res.writeHead(403).end();return}
   const rel=path.posix.normalize(name).replace(/^\/+/,''),f=path.resolve(root,rel);
+  if(preparedFiles.has(rel)){const body=preparedFiles.get(rel),key=name+u.search;report.sourceRows[key]={compiledCanonical:true,sha256:sha(body),bytes:body.length,served:(report.sourceRows[key]?.served||0)+1};res.writeHead(200,{'Content-Type':rel.endsWith('.png')?'image/png':'application/json','Content-Length':body.length,'Cache-Control':'no-store'});res.end(body);return;}
   if(Object.hasOwn(routes,rel)){const [file,digest]=routes[rel],b=fs.readFileSync(path.join(__dirname,file));assert.equal(sha(b),digest);const k=name+u.search;report.sourceRows[k]={override:true,sha256:digest,bytes:b.length,served:(report.sourceRows[k]?.served||0)+1};res.writeHead(200,{'Content-Type':rel==='index.html'?'text/html;charset=utf-8':'text/javascript','Content-Length':b.length,'Cache-Control':'no-store'});res.end(b);return;}
   if(!f.startsWith(root+path.sep)||!tree.has('arena/'+rel)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404).end();return}
   const baseline=fs.readFileSync(f),observed=blob(baseline);assert.equal(observed,tree.get('arena/'+rel),'base blob mismatch '+rel);const b=baseline;
@@ -84,21 +93,11 @@ let browser,server,p;
   const resources=performance.getEntriesByType('resource').filter(r=>match&&r.responseEnd>=match.start&&r.startTime<=match.end&&!/\.(?:mp3|ogg|wav|m4a|aac|flac|opus|mp4|webm)(?:\?|$)/i.test(r.name)).map(r=>{let name='unknown';try{const u=new URL(r.name);name=u.protocol==='blob:'?'[blob]':u.pathname.slice(-180)}catch{}return {name,start:r.startTime,end:r.responseEnd,responseStart:r.responseStart,transferSize:r.transferSize,encodedBodySize:r.encodedBodySize,decodedBodySize:r.decodedBodySize}});
   return {match,engine,world,worker,resources:resources.slice(0,2048),resourceCount:resources.length,now:performance.now()};
  });report.startup.serverRouteTiming={clock:'Node monotonic request receipt to response finish; not browser transfer/decode nor GPU time',rows:report.routeTiming.slice(),external:report.externalTiming.slice()};save();
- // Explicit canonical capture only: raw bytes already returned by original worker before postbake overlays.
- const priorSchedule=await p.evaluate(()=>{const s={paused,freezeUntil,accumulator};paused=true;freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;return s});
- try{
-   const meta=await p.evaluate(()=>window.__lcTerrainPrebakeCapture?.meta?.()??null);
-   if(!meta)throw Error('canonical capture unavailable: '+String(report.startup?.world?.prebakeReject||report.startup?.world?.prebakeCaptureError||'identity/worker not accepted'));
-   assert.equal(meta.W,2048);assert.equal(meta.H,2048);assert.equal(meta.origin,'canonical-native-worker');assert.equal(meta.identitySHA,report.startup.world.prebakeIdentity);
-   const full=Buffer.alloc(2048*2048*4);for(let offset=0;offset<full.length;offset+=196608){const str=await p.evaluate(offset=>window.__lcTerrainPrebakeCapture.chunk(offset,196608),offset),b=Buffer.from(str,'base64');assert.equal(b.length,Math.min(196608,full.length-offset));b.copy(full,offset)}
-   assert.equal(sha(full),meta.rgbaSHA);fs.writeFileSync(path.join(output,'canonical.rgba'),full,{flag:'wx'});fs.writeFileSync(path.join(output,'terrain-prebake-capture.json'),JSON.stringify(meta,null,2),{flag:'wx'});
-   report.terrainPrebakeCapture={identitySHA:meta.identitySHA,rgbaSHA:meta.rgbaSHA,bytes:full.length,scope:'Native canonical worker output before postbake overlays; raw private bytes; not a tested consumer'};
- }catch(e){report.terrainPrebakeError=e.message}
- finally{await p.evaluate(s=>{window.__lcTerrainPrebakeCapture?.release?.();paused=s.paused;freezeUntil=s.freezeUntil;accumulator=s.accumulator},priorSchedule)}save();
- const {seekSakuraBloom}=await import('./capture-bloom.mjs'),{captureClassic}=await import('./capture-classic.bloom.mjs');
- await p.evaluate(()=>{if(!setPremiumEffectFactory(true))throw Error('factory disabled');window.setPremiumRecallAccentPreview?.(false);window.setPremiumContactAccentPreview?.(false);window.setPremiumSakuraBloomPreview?.(true);});
- report.bloom=[];for(const phase of ['day','night']){const q=await seekSakuraBloom(p,output,cfg.base,captureClassic,{phase,label:'actual-sakura-R',maxChunks:350,maxSteps:30});report.bloom.push(q);save()}
- report.gates={startupTrace:report.startup?.engine?.status==='complete'&&report.startup?.match?.status==='complete',canonicalCapture:!!report.terrainPrebakeCapture&&report.startup?.world?.prebakeCaptureReady===true,groundApplied:report.startup?.world?.groundBake?.applied===true,bloom:report.bloom?.length===2&&report.bloom.every(x=>x.status==='TECHNICAL_PASS_ART_PENDING'),exactRoutes:Object.keys(routes).every(n=>Object.entries(report.sourceRows).some(([k,v])=>k.startsWith('/'+n)&&v.override&&v.served>0)),strictReady:report.readyMs<=90000,noErrors:!report.errors.length};
+ report.prebakeConsumer={identitySHA:prepManifest.identitySHA,rgbaSHA:prepManifest.rgbaSHA,pngSHA:prepManifest.pngSHA,pngBytes:prepManifest.pngBytes,native:report.startup?.world?.groundBake,baselineReadyMs:187057,baselineNatureMs:69198.3,baselineGroundBakeMs:55244.9};
+ const {captureClassic}=await import('./capture-classic.mjs');
+ // Native rendered current player/camera; no teleport or synthetic screenshot.
+ try{report.realFrames=[await captureClassic(p,output,'prebake-native-overhead',{scenario:'PREBAKE_NATIVE_REAL_READY',source:'canonical'},cfg.base)];}catch(e){report.frameError=e.message}
+ report.gates={startupTrace:report.startup?.engine?.status==='complete'&&report.startup?.match?.status==='complete',prebakeUsed:report.startup?.world?.groundBake?.staticPrebake===true&&report.startup?.world?.groundBake?.identitySHA===prepManifest.identitySHA&&report.startup?.world?.groundBake?.rgbaSHA===prepManifest.rgbaSHA&&report.startup?.world?.groundBake?.pngSHA===prepManifest.pngSHA,exactRoutes:Object.keys(routes).every(n=>Object.entries(report.sourceRows).some(([k,v])=>k.startsWith('/'+n)&&v.override&&v.served>0)),actualFrame:report.realFrames?.length===1,strictReady:report.readyMs<=90000,noErrors:!report.errors.length};
  report.status=Object.values(report.gates).every(Boolean)?'NATIVE_PASS_PENDING_ART_DEVICE':'HOLD';save();console.log(JSON.stringify(report.gates));if(report.status==='HOLD')process.exitCode=1;
  }catch(e){report.status='HOLD';report.error=e.stack;save();console.error(e.stack);process.exitCode=1}
  finally{await browser?.close();if(server)await new Promise(r=>server.close(r))}

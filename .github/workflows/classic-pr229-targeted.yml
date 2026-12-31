@@ -6,6 +6,7 @@ on:
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   targeted:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
@@ -48,24 +49,44 @@ jobs:
           echo '81a6a518e2a90973f0c00514367587a2b0551117cc3ec5ccf737d0a6f57b5cf5  nature-night-garden-east.mjs' | sha256sum -c -
           echo '1e936903d91e746055d0ff1cee9dcd38eaf5049b80297c10a0f17c68f81a7a29  pine-material.mjs' | sha256sum -c -
           echo 'e1f0675234261526f03f96c151d1e8151fa9ce48bad713a0ce62551e406a2c9b  pine-switch.mjs' | sha256sum -c -
-          echo 'd690cea2e512d05d7ce0be307261360c0d6713dfda871e3d83e205b53ea8d797  pins.json' | sha256sum -c -
+          echo 'd780eb75e62c84fba8329d36ba7e60b88129e1383c4a4c09088db52418e1021c  pins.json' | sha256sum -c -
           echo '8014473df9918d08d780092280f29a922ddb1217e49274b9b1a5cecefb0de5fa  premium-effect-factory.qa.mjs' | sha256sum -c -
           echo 'f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b  projectile-adapter.mjs' | sha256sum -c -
           echo '3ced7c70836abb8d61979fb10372d4b838a29dd6391abef378f5a9dd22821d18  reactor-approach.mjs' | sha256sum -c -
           echo '99edd25d02867528f67d2ddb27c0e5f2afb21a0babf20d3ac867000e1bb3c2ac  render-category-probe.candidate.mjs' | sha256sum -c -
-          echo '5f4f1406bde4516e7dcaf9afb7c9abfad7f43e24997302bd2f276d1ecf48652b  run.cjs' | sha256sum -c -
+          echo 'd349b9adcdd8088f32cfdaff049223a7562b34105f31ebe84d2f13712bfd876f  run.cjs' | sha256sum -c -
           echo '1a3d4db4abb94f07bc0888f91e6596af99a52648583ef18f48d8e0286f5a814a  startup-trace.mjs' | sha256sum -c -
           echo '4a52e42feabb24e5a17b07d687f4e325b8313730969f672e1c59681e3ba5685e  terrain-prebake.mjs' | sha256sum -c -
           echo '405acb6bbef369f751d2866e2c07e3472fe414fa44b1c21911f15214d60b334d  villa-roof-glow.mjs' | sha256sum -c -
           for f in *.mjs; do node --check "$f"; done
+          echo '488a58177f57bbf398eb79d079febafd34828b6c1fce732b39f785a18ad79ea2  compile-artifact.mjs' | sha256sum -c -
           node run.cjs --verify-routes
+      - uses: actions/download-artifact@v4
+        with:
+          name: qa-real-production-prebake-evidence
+          run-id: 52918679309
+          github-token: ${{ github.token }}
+          path: qa-terrain-canonical-input
+      - name: Validate canonical native worker capture and build lossless PNG
+        run: |
+          cd qa-terrain-canonical-input
+          echo '8baef6e01a22edb4061e2915fddfb3100fd9e5d660c9b40e68bd7f9f9e251fc7  receipt.json' | sha256sum -c -
+          echo 'e55772b7019d1463d973948cebc7e0473ef1303de38f3eac8ec8f16e5ad9dee3  terrain-prebake-capture.json' | sha256sum -c -
+          echo '9bef4f75fa8f5f285b27b43c9ad5f9994082daa4fecd6dce816aef1844fa1d11  canonical.rgba' | sha256sum -c -
+          cd ..
+          if ! python -c 'from PIL import Image'; then
+            python3 -m venv /tmp/lc-terrain-png
+            . /tmp/lc-terrain-png/bin/activate
+            python -m pip install --disable-pip-version-check Pillow==13.0.0
+          fi
+          node tests/factory-real-production/compile-artifact.mjs qa-terrain-canonical-input/terrain-prebake-capture.json qa-terrain-canonical-input/canonical.rgba qa-terrain-canonical-compiled qa-terrain-canonical-input/receipt.json
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Canonical native terrain capture and real Sakura R authority
+      - name: Actual canonical texture consumer with exact readiness
         run: node tests/factory-real-production/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-real-production-prebake-evidence
-          path: qa-real-production-prebake-evidence/
+          name: qa-real-production-prebake-use-evidence
+          path: qa-real-production-prebake-use-evidence/
           if-no-files-found: warn
