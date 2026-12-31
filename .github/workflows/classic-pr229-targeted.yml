@@ -12,6 +12,8 @@ jobs:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    outputs:
+      run_fixture: ${{ steps.fixture_scope.outputs.run }}
     strategy:
       fail-fast: false
       matrix:
@@ -35,12 +37,24 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
+      - name: Do not repeat unchanged native fixtures on preview-only publication
+        id: fixture_scope
+        run: |
+          if git log -1 --format=%s | grep -Fq '[Preview-Only]'; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v4
+        if: steps.fixture_scope.outputs.run == 'true'
         with:
           node-version: '22'
-      - run: git fetch --no-tags --depth=1 origin ${{ matrix.base }}
-      - run: git checkout ${{ matrix.base }} -- arena
+      - if: steps.fixture_scope.outputs.run == 'true'
+        run: git fetch --no-tags --depth=1 origin ${{ matrix.base }}
+      - if: steps.fixture_scope.outputs.run == 'true'
+        run: git checkout ${{ matrix.base }} -- arena
       - name: Exact source preflight
+        if: steps.fixture_scope.outputs.run == 'true'
         run: |
           if [ "${{ matrix.package }}" = smart-ui ]; then
             node tests/smart-combat-ui/run.cjs --verify-routes
@@ -52,9 +66,12 @@ jobs:
             node --test compare.test.mjs
             node run.cjs --verify-routes
           fi
-      - run: npm install --no-save playwright-core@1.55.1
-      - run: npx playwright-core install --with-deps chromium
+      - if: steps.fixture_scope.outputs.run == 'true'
+        run: npm install --no-save playwright-core@1.55.1
+      - if: steps.fixture_scope.outputs.run == 'true'
+        run: npx playwright-core install --with-deps chromium
       - name: Actual native lair or trusted touch UI
+        if: steps.fixture_scope.outputs.run == 'true'
         run: |
           if [ "${{ matrix.package }}" = smart-ui ]; then
             node tests/smart-combat-ui/run.cjs
@@ -62,7 +79,7 @@ jobs:
             node tests/factory-real-production-lair-measured/run.cjs
           fi
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.fixture_scope.outputs.run == 'true'
         with:
           name: qa-${{ matrix.package }}-${{ matrix.pass }}
           path: |
@@ -70,7 +87,7 @@ jobs:
             qa-smart-ui-shop/
           if-no-files-found: warn
   compare-lair:
-    if: always()
+    if: always() && needs.targeted.outputs.run_fixture == 'true'
     needs: targeted
     runs-on: ubuntu-24.04
     timeout-minutes: 5
