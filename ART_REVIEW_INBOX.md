@@ -971,3 +971,30 @@ Actual original Library PNG and contact sheets (sheets labelled A, motion0–4, 
 - LAB046114-WEST-MOTION-site1-third.jpg — libfile_09b9b38c73148191aa91ec531b812e00
 - LAB046114-WEST-MOTION-site1-overhead-motion0.png — libfile_dbff1dae20d881918486b7837be1b79e
 - LAB046114-WEST-MOTION-site1-overhead.jpg — libfile_5860606de0e08191ad7accd547b95c18
+
+
+## ART-FACTORY-MASS-046114-1231-0804 — independent visual review requested
+Candidate source cafee247e1b5b761a8544c862e8b63f13c2ad6b0 (PR223 test-only); CI 52911290186 job 163809119071 HOLD exclusively on ready 150.414s >90s. Exact ZIP artifact 18306544853 SHA256 4f2dc9a0fb1c21261eb805cc978c505bcd67e18a3d84d6627bdfb79b3f0a159e; 65 actual nonblank native PNGs individually verified; 402 source rows. Seven substantive functional gates pass; 16/16 A/B/A2 comparisons matched draw counts and submitted indices, not pixel-identical ambient/time. Natural 5×5 12:13.8, score34:24, 10 heroes, no errors; actual five profiles projectile/impact/dash/respawn/Sakura blade observed. No phone FPS claim. Recall not enabled in this run. Review actual before/after day and night for three improvements (reactor composition, merchant materials, pale ceramic minion readable vs night-blue), and combat screenshots for clearly visible meaningful FX. Give decisions per item and concrete remedy for rejected art, not release approval. Stable 181.1 unchanged.
+
+Original PNGs and labelled contact sheets (private Library):
+- LAB046114-FACTORY-reactor-actual.jpg — libfile_dabb8e0ec29881918744dc8d428b3cc7
+- LAB046114-FACTORY-merchant-actual.jpg — libfile_c5f511d3434c8191bb14304f5f5c733a
+- LAB046114-FACTORY-combat-actual.jpg — libfile_a67ed20e26088191a5b02405c246722b
+- LAB046114-FACTORY-minion-actual.jpg — libfile_90dca5a8d40c819196df9c8252eea2b7
+- actual-factory-impacts.png — libfile_1f04584ab4408191830c5e68ff56dd85
+- actual-factory-respawns.png — libfile_9101251b7b788191b534b8375b6a34e5
+- actual-factory-dashes.png — libfile_c0c9ca71601881918646c5c72cf26131
+- actual-factory-blade.png — libfile_ca8f7a0f980081919c1036164a328e98
+- actual-factory-projectiles.png — libfile_ea670032ef64819180513245c788500a
+- minion-0-day-third-A.png — libfile_d6652c82c83881919483b99cdd24d22e
+- minion-0-day-third-B.png — libfile_aef4cbeee6cc81919610a8a1466e980e
+- minion-0-night-third-A.png — libfile_728333015bb08191bd04e2bfe3b51de4
+- minion-0-night-third-B.png — libfile_4fefbec9ca748191a85f5c0f3a344aa1
+- merchant-0-day-third-A.png — libfile_83a4951ccbc88191b5cd10102d7adec5
+- merchant-0-day-third-B.png — libfile_716e5b12473481918e92e9450d624162
+- merchant-0-night-third-A.png — libfile_28f3cacdea0081918bbff00bd78e1108
+- merchant-0-night-third-B.png — libfile_e87fd5399528819194ed6813e5b2e37e
+- reactor-0-day-third-A.png — libfile_3d0e791a107481919199669d46f4da1c
+- reactor-0-day-third-B.png — libfile_f3c10a6b714c81918cce0d602c8008b2
+- reactor-0-night-third-A.png — libfile_c0b8aa145c188191a6a2f7a0c42d7c18
+- reactor-0-night-third-B.png — libfile_ee086eb5be908191aba1587905f7934d
