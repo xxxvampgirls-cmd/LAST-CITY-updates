@@ -53,11 +53,12 @@ jobs:
           echo 'f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b  projectile-adapter.mjs' | sha256sum -c -
           echo '3ced7c70836abb8d61979fb10372d4b838a29dd6391abef378f5a9dd22821d18  reactor-approach.mjs' | sha256sum -c -
           echo '99edd25d02867528f67d2ddb27c0e5f2afb21a0babf20d3ac867000e1bb3c2ac  render-category-probe.candidate.mjs' | sha256sum -c -
-          echo '63cbf8619b1c297553d6e66a034c84aeeb6759a3abe45f108d3dab12d5aee47a  run.cjs' | sha256sum -c -
+          echo '5f4f1406bde4516e7dcaf9afb7c9abfad7f43e24997302bd2f276d1ecf48652b  run.cjs' | sha256sum -c -
           echo '1a3d4db4abb94f07bc0888f91e6596af99a52648583ef18f48d8e0286f5a814a  startup-trace.mjs' | sha256sum -c -
           echo '4a52e42feabb24e5a17b07d687f4e325b8313730969f672e1c59681e3ba5685e  terrain-prebake.mjs' | sha256sum -c -
           echo '405acb6bbef369f751d2866e2c07e3472fe414fa44b1c21911f15214d60b334d  villa-roof-glow.mjs' | sha256sum -c -
           for f in *.mjs; do node --check "$f"; done
+          node run.cjs --verify-routes
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
       - name: Canonical native terrain capture and real Sakura R authority

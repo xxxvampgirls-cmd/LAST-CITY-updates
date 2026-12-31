@@ -3,7 +3,7 @@
 // one ordinary fixed-step 5x5 terminal, actual result retry, active-page reload.
 // No game source edits, no media requests, no physical FPS claim.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
-const {chromium}=require('playwright-core'),cfg=require('./pins.json');
+const cfg=require('./pins.json');
 const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||'qa-real-production-prebake-evidence');
 const git=(...a)=>execFileSync('git',a,{cwd:repo,maxBuffer:32*1024*1024}).toString();
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),blob=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
@@ -11,78 +11,33 @@ const media=/\.(?:mp3|ogg|wav|m4a|aac|flac|opus|mp4|webm)(?:\?|$)/i;
 const mime={html:'text/html;charset=utf-8',js:'text/javascript',mjs:'text/javascript',css:'text/css',json:'application/json',glb:'model/gltf-binary',gltf:'model/gltf+json',png:'image/png',webp:'image/webp',svg:'image/svg+xml',jpg:'image/jpeg',jpeg:'image/jpeg',wasm:'application/wasm',woff2:'font/woff2',ktx2:'image/ktx2'};
 const routes={
   "terrain-prebake.mjs": ["terrain-prebake.mjs","4a52e42feabb24e5a17b07d687f4e325b8313730969f672e1c59681e3ba5685e"],
-  "nature-ground-loader.mjs": ["nature-ground-loader.candidate.mjs","422f06a83dde07f9326a79e129cab78949e19186dd8b3d599bb2d743b5fc1642"],
+  "nature-ground-loader.mjs": ["nature-ground-loader.candidate.mjs","930c590ff1e074e68cc430d9d9e34224ef0d23d2943aae17d5e504f078f888e1"],
   "east-lantern-approach.mjs": ["east-lantern-approach.mjs","f6110c2fc02ea13ac034d5fc3e06791ac0fd9acd8f68316eba6ca94130698084"],
   "east-switch.mjs": ["east-switch.mjs","20768b84b110b000a4e7b3866214b9b0879ded9dcf9393b42adc9a100c3c6526"],
   "nature-night-garden-east.mjs": ["nature-night-garden-east.mjs","81a6a518e2a90973f0c00514367587a2b0551117cc3ec5ccf737d0a6f57b5cf5"],
   "pine-switch.mjs": ["pine-switch.mjs","e1f0675234261526f03f96c151d1e8151fa9ce48bad713a0ce62551e406a2c9b"],
   "pine-material.mjs": ["pine-material.mjs","1e936903d91e746055d0ff1cee9dcd38eaf5049b80297c10a0f17c68f81a7a29"],
   "villa-roof-glow.mjs": ["villa-roof-glow.mjs","405acb6bbef369f751d2866e2c07e3472fe414fa44b1c21911f15214d60b334d"],
-  "index.html": [
-    "index.combined.html",
-    "fd3fa73a165cc100b235ec78f11095820914b56b9e6d3a168138a7250e69f258"
-  ],
-  "babylon-engine.mjs": [
-    "engine.combined.mjs",
-    "32d4f62bda819ccaa23c1e5fb6841adc3388b28db9cde7683a6e0840a58a798f"
-  ],
-  "startup-trace.mjs": [
-    "startup-trace.mjs",
-    "1a3d4db4abb94f07bc0888f91e6596af99a52648583ef18f48d8e0286f5a814a"
-  ],
-  "classic-world.mjs": [
-    "classic-world.combined.mjs",
-    "bb056618f81b2f9a340ac1df74d77811798a9e1d1cb91d0cc9701a971a147336"
-  ],
-  "reactor-approach.mjs": [
-    "reactor-approach.mjs",
-    "3ced7c70836abb8d61979fb10372d4b838a29dd6391abef378f5a9dd22821d18"
-  ],
-  "merchant-finish.mjs": [
-    "merchant-finish.mjs",
-    "6e9dfe7ae5cbe568b7746f277c5c9562fbb7b5495056c5d59450ecfe34edba55"
-  ],
-  "classic-frame-bench.mjs": [
-    "frame-bench.candidate.mjs",
-    "7d0f5b9dd5bb1d53d78f67769f623b0ff097572254a5397e92d790b90f0fc25c"
-  ],
-  "render-category-probe.mjs": [
-    "render-category-probe.candidate.mjs",
-    "99edd25d02867528f67d2ddb27c0e5f2afb21a0babf20d3ac867000e1bb3c2ac"
-  ],
-  "atmosphere.mjs": [
-    "atmosphere.candidate.mjs",
-    "5abb5607ded5a11c9bf714a97a576d330f233d4fc7d4393af6c0217b5fe5297f"
-  ],
-  "premium-effect-factory.mjs": [
-    "premium-effect-factory.qa.mjs",
-    "8014473df9918d08d780092280f29a922ddb1217e49274b9b1a5cecefb0de5fa"
-  ],
-  "effect-visuals-catalog.mjs": [
-    "effect-visuals-catalog.mjs",
-    "0f2025efde408377e6b3daa51385ec2891c2403c0cad7448ac4e8f73f5ebd690"
-  ],
-  "projectile-adapter.mjs": [
-    "projectile-adapter.mjs",
-    "f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b"
-  ],
-  "classic-weapon-kit.mjs": [
-    "classic-weapon-kit-premium-factory.candidate.mjs",
-    "4845cec14a4892225a18560f302efd4e93e97bbbfe150a7ad9a627318381dd48"
-  ],
-  "classic-combat.mjs": [
-    "classic-combat.mjs",
-    "561074554197ed2b3a2a0bec34638855d7978e1568979846b684126da6c156e6"
-  ],
-  "minion-texture.mjs": [
-    "minion-texture.candidate.mjs",
-    "709719968003d153c09b1edfb62f7c80e4258bf372e1b2daf9cfd70d8c350c9b"
-  ],
-  "minion-ceramic-palette.mjs": [
-    "minion-ceramic-palette.mjs",
-    "b164b90759f2351114cf56c740793b8bb5b7d861b936709d5e769208931c3963"
-  ]
+  "index.html": ["index.combined.html","fd3fa73a165cc100b235ec78f11095820914b56b9e6d3a168138a7250e69f258"],
+  "babylon-engine.mjs": ["engine.combined.mjs","32d4f62bda819ccaa23c1e5fb6841adc3388b28db9cde7683a6e0840a58a798f"],
+  "startup-trace.mjs": ["startup-trace.mjs","1a3d4db4abb94f07bc0888f91e6596af99a52648583ef18f48d8e0286f5a814a"],
+  "classic-world.mjs": ["classic-world.combined.mjs","bb056618f81b2f9a340ac1df74d77811798a9e1d1cb91d0cc9701a971a147336"],
+  "reactor-approach.mjs": ["reactor-approach.mjs","3ced7c70836abb8d61979fb10372d4b838a29dd6391abef378f5a9dd22821d18"],
+  "merchant-finish.mjs": ["merchant-finish.mjs","6e9dfe7ae5cbe568b7746f277c5c9562fbb7b5495056c5d59450ecfe34edba55"],
+  "classic-frame-bench.mjs": ["frame-bench.candidate.mjs","7d0f5b9dd5bb1d53d78f67769f623b0ff097572254a5397e92d790b90f0fc25c"],
+  "render-category-probe.mjs": ["render-category-probe.candidate.mjs","99edd25d02867528f67d2ddb27c0e5f2afb21a0babf20d3ac867000e1bb3c2ac"],
+  "atmosphere.mjs": ["atmosphere.candidate.mjs","5abb5607ded5a11c9bf714a97a576d330f233d4fc7d4393af6c0217b5fe5297f"],
+  "premium-effect-factory.mjs": ["premium-effect-factory.qa.mjs","8014473df9918d08d780092280f29a922ddb1217e49274b9b1a5cecefb0de5fa"],
+  "effect-visuals-catalog.mjs": ["effect-visuals-catalog.mjs","0f2025efde408377e6b3daa51385ec2891c2403c0cad7448ac4e8f73f5ebd690"],
+  "projectile-adapter.mjs": ["projectile-adapter.mjs","f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b"],
+  "classic-weapon-kit.mjs": ["classic-weapon-kit-premium-factory.candidate.mjs","4845cec14a4892225a18560f302efd4e93e97bbbfe150a7ad9a627318381dd48"],
+  "classic-combat.mjs": ["classic-combat.mjs","561074554197ed2b3a2a0bec34638855d7978e1568979846b684126da6c156e6"],
+  "minion-texture.mjs": ["minion-texture.candidate.mjs","709719968003d153c09b1edfb62f7c80e4258bf372e1b2daf9cfd70d8c350c9b"],
+  "minion-ceramic-palette.mjs": ["minion-ceramic-palette.mjs","b164b90759f2351114cf56c740793b8bb5b7d861b936709d5e769208931c3963"]
 };
+for(const [route,[file,digest]] of Object.entries(routes)){assert.equal(sha(fs.readFileSync(path.join(__dirname,file))),digest,'exact local override pin '+route);}
+if(process.argv.includes('--verify-routes')){console.log('All exact override route hashes verified: '+Object.keys(routes).length);process.exit(0);}
+const {chromium}=require('playwright-core');
 fs.mkdirSync(output,{recursive:true});
 const report={scope:'existing .11.4 canonical terrain capture and actual Sakura R; no deployment or physical FPS claim',status:'HOLD',base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
 const save=()=>{fs.writeFileSync(path.join(output,'receipt.json.tmp'),JSON.stringify(report,null,2));fs.renameSync(path.join(output,'receipt.json.tmp'),path.join(output,'receipt.json'))};
