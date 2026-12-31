@@ -15,7 +15,7 @@
   },
   "files": {
     "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551",
-    "run-live-shield.cjs": "e477e276e50231262b18fdc933255354f4b0f195cf7cc6db43001e06753d5078",
+    "run-live-shield.cjs": "aef1e5aab11fb108ae251436bb95642e308e0e414791fb74290e503bab816fe8",
     "premium-live-shield.test.mjs": "896689851f673520fab18672241b1288a107c733eb67e1ab1495a6c5e69c5038"
   },
   "indexBlob": "83397b461b8577d65e9062e89f90149a3b590367",

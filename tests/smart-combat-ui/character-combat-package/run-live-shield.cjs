@@ -96,8 +96,26 @@ let browser,server,p;const generated=new Map();
   await p.evaluate(()=>{setThirdPerson(true);window.__shieldInput=[];window.addEventListener('keydown',e=>{if(e.code==='KeyF')window.__shieldInput.push({trusted:e.isTrusted,code:e.code,time})},true)});
   await p.waitForFunction(()=>{const i=window.premiumEffectFactoryInspect?.();return alive(player)&&!paused&&!over&&time>.5&&!(player.shield>time)&&i?.shieldRequested&&i.ready&&i.enabled&&i.shieldOwners?.includes(player.team*5+player.i)===false},null,{timeout:30000});
   const state=()=>p.evaluate(()=>({time,hp:player.hp,shield:player.shield??0,cd:spellCd,id:player.team*5+player.i,spell:profile.spell,actual:window.premiumEffectFactoryInspect(),input:window.__shieldInput,stealth:stealthVisual(player).alpha,alive:alive(player)}));
-  const before=await state();report.shield={before};save();
-  report.shield.beforeFrame=await captureClassic(p,output,'live-shield-before',{mode:'legal-before'},report.integratedHead);save();
+  // The last run reached legal readiness, but the first perspective capture
+  // crossed a shader/camera-transition frame. Wait for the actual render
+  // pipeline and camera telemetry to agree before the one trusted spell input.
+  const stablePerspective=()=>p.waitForFunction(()=>{
+    const B=window.BABYLON,stats=window.LAST_CITY_TEST?.performance()?.stats;
+    const canvas=document.getElementById('artScene'),mode=B?.Camera?.PERSPECTIVE_CAMERA;
+    const scenes=(B?.Engine?.Instances||B?.EngineStore?.Instances||[]).flatMap(e=>e.scenes).filter(s=>!s.isDisposed&&s.getEngine().getRenderingCanvas()===canvas);
+    const scene=scenes.length===1?scenes[0]:null,cam=scene?.activeCamera,pos=stats?.cameraPosition;
+    const ok=thirdPerson&&canvas&&!canvas.hidden&&scene?.isReady()&&cam&&cam.mode===mode&&stats?.cameraMode===mode&&pos&&['x','y','z'].every(k=>Math.abs(cam.position[k]-pos[k])<.01)&&stats?.dayNight?.phase;
+    window.__qaStablePerspective=ok?(window.__qaStablePerspective||0)+1:0;
+    return window.__qaStablePerspective>=3;
+  },null,{timeout:30000,polling:'raf'});
+  await stablePerspective();
+  const before=await state();report.shield={before,captureRejected:[]};save();
+  // Capture helper retains its strict readiness/identity check. A rejected
+  // transient frame is never accepted; allow one further stable frame in
+  // the same live scene, without reloading or changing authority.
+  try{report.shield.beforeFrame=await captureClassic(p,output,'live-shield-before',{mode:'legal-before'},report.integratedHead);}
+  catch(e){if(!String(e.message).includes('unstable frame'))throw e;report.shield.captureRejected.push({phase:'before',reason:e.message});save();await p.evaluate(()=>window.__qaStablePerspective=0);await stablePerspective();report.shield.beforeFrame=await captureClassic(p,output,'live-shield-before',{mode:'legal-before'},report.integratedHead);}
+  save();
   await p.keyboard.press('KeyF');
   await p.waitForFunction(()=>player.shield>time&&window.premiumEffectFactoryInspect?.()?.shieldOwners?.includes(player.team*5+player.i),null,{timeout:30000});
   const active=await state();report.shield.active=active;save();
