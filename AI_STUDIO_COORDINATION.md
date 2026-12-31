@@ -409,3 +409,71 @@ WORLD exact ore camp native two-boot QA source files validated: classic-living-c
 
 ## 31 Dec 11:04 IL — PLAYER SPY second HOLD / independent GPT technical decision
 PR225 original monolithic inspector: first actual CI failed exact URL canonical defaults; correction verified2/2, second CI52935308983 job163887896264 reached real lobby, ready76.695s for resources/10 rigs (not post-kickoff), then actual waitForFunction(!state.kickoff) timeout30000ms. Artifact18317961946 SHA043607fe6324321bba965f6e6ae503dade9b79106e9f542ae9186b4d84789407 / receipt54d19a1dcb3d3469d299d8e4696b0afed16007405e3746d257af5077a555804d: 396/396 unique pinned routes, 518 responses, 16 denied unknown routes (15 exact local lobby alternatives including Mayk desktop, gallery JS,13 companion WebPs; one unknown-license external scorpio fallback blocked; do not fetch). Lobby audio toggle false defect due intentionally denied playback/unlock. No in-match shots/input/controls/match proof for this inspector. Godot/other labs not needed. Existing 72-chunk native minion fixture independently completed 9 actual functional gates, 8 true battle PNG SHA verified; not PlayerSpy full coverage. Two iterations: stop monolithic retry, GPT/root technical decision to split independently pinned lobby source/UI/actual ready, existing proven actual natural-match fixture, and separate physical traversal. Preserve full source/quality/error gates, no raising startup limit, do not accept user-side audio or unseen routes automatically. Exact worker handoff GPT-DECISION-HANDOFF.md SHA3d053ff37201b65b72b5867e7d2b12496c2cb7c19ecc3fd2e53dfb8da20d3781, machine proof SHA113b4d4ea89c4d4b7ec8c45868ea119e0d3ec35fc5f676ede3db36e253736efd PASS. GPT response/external delivery not confirmed. Production continues independent WORLD/ARCH/ENGINE, stable Classic181.1/Render unchanged.
+
+
+## 31 Dec 13:13 IL — OWNER PRIORITY: FACTORY SYNCHRONIZATION MODE 10/10
+Use one existing AI Studio as autonomous production, not invented persistent bots. Current owner directive: sync all accessible branches/PRs/commits/labs/tasks and Codex unintegrated components; identify ready, fix, duplicate, and mergeable pieces without losing earlier work; create one current queue from existing documents. No new labs, engines, competing systems without technical necessity. Each actual worker obtains real game/verified frames, finds specific defect, proposes solution, obtains applicable technical/art approval, implements, plays/checks, hands verified component to coordinator, then next independent work. No report/source/self-test/model render counted as completed in-game function. Isolated base SHA and file ownership, no active Codex interference, no force/merge stale branches, switch technology after two unsuccessful iterations, defer blocked tasks and continue others. DOT coordination/integration; existing actual ENGINE (architect_bot) performance, loading, FPS; WORLD (world_production) nature/map/light; ARCHITECT (architect_worker) geometry/destruction, latest retry exact native; UI research/QA (architect_production) real interactive Starglade inspection; UI integration/data sync (benchmark); MOTION/PET: reuse actual available existing worker when independent and only approved tasks from old queue, no fake active bots; PLAYER SPY split existing PR225 actual UI/traversal/real frame paths; QA independent tests; GPT ART DIRECTOR external independent gate, don't claim delivery/approval without evidence; CODEX existing external worker PR224–232, current quota/contact not confirmed. Use same queue, current active PRIORITY UI: actually interact with https://kevintngo.github.io/starglade-astra/ (not superficial screenshots), inspect menus, control shop skill/ult, layout/timing/touch aim/cancel, quick actions. Preserve own Japanese aesthetic, original icons/no copied assets or audio; shop must not obscure whole arena, quick direct explicit purchase, full item icons/names/prices/real bonuses, near-skill button upgrades only existing actual specialization mechanics unless owner approves new progression, minimal taps, two independently routed fingers, camera/attack/movement/shop no conflict. Real comparative gameplay frames + functional UX tests. Do not interrupt independent ENGINE/WORLD/ARCH. Existing actual shop9/10 (strict software ready188.703>90 HOLD) and prior16 actual controls, do not repeat; next new UI flow only. Current personal .11.6 exact preview unchanged, stable181.1/Render protected, publish after existing release gates; FAST AUTO QA/full match5×5/device evidence and art/owner gate, do not lower tests. Explicit compact two-hour consolidated owner report (actual role status, finished, integrated Codex, real game changes, tests, blockers, next, links/frames/video when actual). Last report13:06; next15:06 IL. No new automations; schedule existing queue to support cadence and active CI checks. No continuous intermediate text reports. Current shrine retry head343488846 exact native, target52953986929 active. Current interactive agent explicitly tasked. 
+
+## 31 Dec 13:14 IL — full repository inventory reconciliation (metadata + divergent refs, preservation)
+GitHub returned 256 unique existing branch names and 230 accessible PR records: 188 merged, 195 closed including7 closed-unmerged, 35 open. 229 unique branch names match returned PR heads (one branch used for two PRs); 27 without PR. All returned PR heads exist. No branch deleted or merged. Direct main comparisons for all 35 open and 26 no-PR refs excluding main (61): 13 behind with zero unique commits, 48 divergent. Nine compare results cap file listing at300; use own stacked PR base/diff for precise Codex delta, never bulk cherry-pick from main diff. Seven closed-unmerged PRs #46,47,48,49,50,53,54 retained historical; no automatic reopen. Open old refs already main ancestors: #93,105,106,102,112,115,118; these carry no unique commits. Others diverged are retained/read against exact current code only if approved task calls for it, old 600–1188 commit lag is not evidence their features absent (possible cherry-pick). Atlas/input baseline stable181.1, exact test branch PR223. PR220 stable merge retained, #221 experimental engine isolated; #222→224→225→228→229→230→232 chain against old base share hundreds of paths, #226 and #227 separate PR223 descendants, #231 separate docs. Full delta audit assigned benchmark; no reimport verified .11.6 exact PR226 atmosphere/minion blobs. No new runtime work until scoped source ownership. Branch compare snapshot (unique commits ahead / behind; PR or no PR):
+- character-forge (no PR): 1/1059; diverged; 1 file records
+- chatgpt/classic-immersive-audio #29: 4/1183; diverged; 2 file records
+- check/classic-audio-dec20b (no PR): 0/1037; behind; 0 file records
+- check/classic-footstep-mix-dec20 (no PR): 0/1037; behind; 0 file records
+- check/classic-hud-dec20b #99: 1/1037; diverged; 1 file records
+- check/classic-motion-dec20b #101: 1/1037; diverged; 1 file records
+- check/classic-routes-dec20b (no PR): 0/1037; behind; 0 file records
+- classic/ai-readable-dodge #25: 1/1188; diverged; 11 file records
+- classic/animation-lab-rig-inspection #116: 5/1023; diverged; 2 file records
+- classic/cyberwolf-foundry #31: 1/1162; diverged; 12 file records
+- classic/early-visibility-reject #122: 1/998; diverged; 1 file records
+- classic/first-match-tower-target #115: 0/1018; behind; 0 file records
+- classic/gameplay-quality-172-1 #118: 0/1013; behind; 0 file records
+- classic/iskra-motion-touch #105: 0/1031; behind; 0 file records
+- classic/match-retry-context #102: 0/1035; behind; 0 file records
+- classic/roster-strong-hit-motion #112: 0/1023; behind; 0 file records
+- classic/siege-cover-only #106: 0/1030; behind; 0 file records
+- classic/silver-ninja-arms #93: 0/1041; behind; 0 file records
+- codex/character-consolidation-230 #232: 163/509; diverged; 300+ file records
+- codex/factory-engineering-222 #224: 131/509; diverged; 300+ file records
+- codex/knowledge-combat-world-1231 #231: 4/83; diverged; 2 file records
+- codex/master-factory-3-1230 #228: 137/509; diverged; 300+ file records
+- codex/premium-graphics-228 #229: 140/509; diverged; 300+ file records
+- codex/production-combat-world-229 #230: 149/509; diverged; 300+ file records
+- codex/sakura-recipes-044 #222: 129/509; diverged; 300+ file records
+- codex/spy224-inspector-1230 #225: 135/509; diverged; 300+ file records
+- codex/west-living-night-lab-1230 #226: 22/412; diverged; 175 file records
+- dot/anatomy-lab-pilot-20261224 #199: 22/1023; diverged; 212 file records
+- dot/classic-1807-frame-diagnostics #216: 2/520; diverged; 5 file records
+- dot/classic-1811-lab046-playable #223: 65/412; diverged; 300+ file records
+- dot/engine-2.0-sakura (no PR): 131/509; diverged; 300+ file records
+- dot/fast-qa-night-observer (no PR): 1/773; diverged; 4 file records
+- dot/final04-intake (no PR): 1/774; diverged; 3 file records
+- dot/final04-mayk-preview (no PR): 1/760; diverged; 9 file records
+- dot/hero-strategy-pilot (no PR): 1/822; diverged; 3 file records
+- dot/lab-dynamic-destruction (no PR): 22/412; diverged; 180 file records
+- dot/lab-starglade-audit #227: 22/412; diverged; 191 file records
+- dot/living-pets-emotions-pilot (no PR): 1/785; diverged; 8 file records
+- dot/living-pets-roster-pilot (no PR): 1/796; diverged; 9 file records
+- dot/living-pets-tactical-pilot (no PR): 1/788; diverged; 7 file records
+- dot/long-term-mastery-pilot (no PR): 1/807; diverged; 5 file records
+- dot/mayk-kinetic-1766 (no PR): 1/707; diverged; 9 file records
+- dot/nature2-preview-1810 #221: 1/498; diverged; 14 file records
+- dot/pet-pair-1785-review #191: 2/643; diverged; 33 file records
+- dot/pet-roster-1787-review #193: 4/643; diverged; 50 file records
+- dot/premium-contact-feedback (no PR): 1/777; diverged; 3 file records
+- dot/pushinka-1786-review #192: 3/643; diverged; 37 file records
+- dot/sakura-combat-readability (no PR): 14/843; diverged; 19 file records
+- dot/sakura-fountain-siege-qa (no PR): 5/887; diverged; 3 file records
+- dot/sakura-pet-contact-qa (no PR): 5/887; diverged; 3 file records
+- dot/sakura-retreat-order-qa (no PR): 5/887; diverged; 3 file records
+- dot/sakura-talisman-pilot (no PR): 1/793; diverged; 6 file records
+- dot/tactical-1-siege-241 #131: 5/894; diverged; 2 file records
+- feature/animation-lab (no PR): 4/1023; diverged; 2 file records
+- fix/classic-sakura-mid-base #98: 2/1037; diverged; 1 file records
+- forge-lab-v1 #103: 2/1059; diverged; 21 file records
+- pet-art/buran-toon-pilot-dec24 #194: 7/643; diverged; 53 file records
+- qa/lab046-ui-restart-independent (no PR): 15/412; diverged; 111 file records
+- stable-v60 (no PR): 0/1557; behind; 0 file records
+- stable-v80 (no PR): 0/1548; behind; 0 file records
+- stable-v92 (no PR): 0/1531; behind; 0 file records
