@@ -17,7 +17,7 @@ jobs:
       matrix:
         include:
           - package: quarry-decor
-            path: tests/smart-combat-ui/quick-purchase-natural-1x
+            path: tests/factory-real-production-quarry-decor
             base: a71a22d0096f517f996798521b1166415fde208f
             entry: run.cjs
     env:
