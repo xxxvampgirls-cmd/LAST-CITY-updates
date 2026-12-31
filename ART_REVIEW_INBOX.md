@@ -1021,3 +1021,24 @@ Exact PR223 head2f7936df95c3117c9f12c3ed92c6718860094771, CI52913544602/job16381
 - LAB046114-RECALL-RISE-night-peak-overhead-B.png — libfile_1bf7f04c1920819182d6a1a796aa204c
 - LAB046114-RECALL-RISE-night-peak-third-A.png — libfile_19f992335b8481918624c213df711242
 - LAB046114-RECALL-RISE-night-peak-third-B.png — libfile_220455b09f6c8191bbd2905d08ecb71b
+
+
+## ART-FACTORY-EAST-CONTACT-1231-0832 and P0 technology escalation
+Test-only PR223 head95e713a4fa8cae3d70852a4422892d0ff4ad33a2, CI52915357521/job163822428370 HOLD ground performance/strict readiness162.236s, blade unobserved in changed natural match, contact strict visual/resource witnesses HOLD. 40 original native PNG hashes verified; archive18308848738 SHA f2aa79ea6b239d5c97e7dfbf46d349911b5466d11f9e7895b1cdaaab813a62d6, receipt6438e094593e1dfdf39d4c0853bf5a99f84daf94b6065d9f31bbe9d8eaed2b58. Full raw private archive LAST-CITY-FACTORY-NATIVE-0832-CHECKPOINT.zip libfile_4900861458f481918f2c150c62225474 SHA9b512262f2089026f4988c270ac88e51daedadae49320c6a5f5bb2b33bbdb1dc. Actual full 5×5 9:40.97 score14:25, bases0/1900, 10 heroes, no JS errors; actual four previous profiles, no new blade evidence. EAST new directional warm lantern rings:4/4 same view/authority/indices/draw counts in day/night both cameras; changes visually subtle, assess whole-location value and no false acceptance; no new lights/geometry. Actual guard/heavy source selection witnesses same unique live event and authority; both guard groups all technical counters match except A2 full pixel drift and visible change small; heavy one draw/42 indices difference exactly traced to preexisting Ninja crescent trace/Moon edge enable drift, still HOLD (one camera drift). No invented critical event. Reviewer inspect original A/B/A2 and whether it reads as actual block/heavy with normal camera; if subtle do not request repeated minor color changes.
+P0 technology escalation after TWO rejected approaches: old Canvas willReadFrequently moved stall to full map read AND changed pixel hashes; current exact order relocation six atlas samples before paint achieved 54.4367s→115.3ms first tile, all six same browser RGBA/Float32 and copied input worker output SHA matched, but full native map read 17.9ms→61.9377s, early plus bake62.6927s vs54.9897s prior and overall162.236s vs140.996 (mixed software single runs, not device benchmark). REJECT performance, no further context/reorder experiments. ENGINE pursuing bounded canonical lossless pre-baked static base terrain artifact before all existing dynamic/post-bake overlays, exact source/layout/flags/device and decoder guard; if unsafe fallback original, no runtime published. Request GPT technical direction if alternative materially superior; preserve graphics, no timeout increase/no skip intro or stable version change. No release authorization.
+Original native Library files:
+- LAB046114-contact-actual.jpg — libfile_c876933a3b8c8191886d6d33c250b809
+- LAB046114-EAST-night-actual.jpg — libfile_1eb568e248b48191a75ad4cc01204ed1
+- LAB046114-THIRD-east-0-night-overhead-A.png — libfile_f5ea520889fc8191bc4f9ea2c6cdb331
+- LAB046114-THIRD-east-0-night-overhead-B.png — libfile_11451a1a74908191951a3d4f323a5e13
+- LAB046114-THIRD-east-0-night-third-A.png — libfile_4310db8d65dc81918411c22c6d4c8f6b
+- LAB046114-THIRD-east-0-night-third-B.png — libfile_664afa485a7081918496ac20b94225cf
+- LAB046114-THIRD-actual-contact-3-heavy-A.png — libfile_e6d433a52ac881919a5b6498b03fc4ea
+- LAB046114-THIRD-actual-contact-3-heavy-B.png — libfile_8b2fa7d693ac8191a4caf87369071914
+- LAB046114-THIRD-actual-contact-3-heavy-A2.png — libfile_7bed07d6332c819196b93c4a654f5bb2
+- LAB046114-THIRD-actual-contact-64-guard-A.png — libfile_a5e3eba53e1c8191a3d85a9fc3e1933b
+- LAB046114-THIRD-actual-contact-64-guard-B.png — libfile_dfd9872e914481919976d69dfa57beb6
+- LAB046114-THIRD-actual-contact-64-guard-A2.png — libfile_00c5c7de511c81919c411ccc66faf49d
+- LAB046114-THIRD-actual-contact-65-guard-A.png — libfile_f4949b93f28c8191a0b002b06a25a4a3
+- LAB046114-THIRD-actual-contact-65-guard-B.png — libfile_43d57d8d98648191b033d05d77a16757
+- LAB046114-THIRD-actual-contact-65-guard-A2.png — libfile_26bd7f0f84008191b8f8f3c1ffff34ed
