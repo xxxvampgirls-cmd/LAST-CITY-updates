@@ -1,8 +1,8 @@
-name: Classic Owner Cover Readability (CI only)
+name: Classic House Native Contact (CI only)
 on:
   pull_request:
     paths:
-      - 'tests/owner-cover-night/**'
+      - 'tests/house-contact-431/**'
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
@@ -20,18 +20,18 @@ jobs:
         with:
           node-version: '22'
       - run: git fetch --no-tags --depth=1 origin 7e32c9ba1884bdda8642a89d4f2717acda7b449b
-      - name: Exact source and original behavior checks
+      - name: Generate exact own model privately and verify corrected orientation
         run: |
-          node --check tests/owner-cover-night/run.cjs
-          node -e "const fs=require('fs');fs.writeFileSync('/tmp/owner-cover-candidate.html',require('./tests/owner-cover-night/transform.cjs')(fs.readFileSync('arena/index.html')))"
-          node tests/owner-cover-night/cover.test.cjs /tmp/owner-cover-candidate.html
+          node --check tests/house-contact-431/run.cjs
+          python tests/house-contact-431/repair-foundation.py arena/assets/world/Buildings/House1-Codex228.glb /tmp/House1-Codex228-outward.glb --receipt /tmp/house-source-receipt.json
+          echo 'bbc40ec4a533ed7bc088c5f210619c4cc6562eefa72f40be10483ed5433fc04b  /tmp/House1-Codex228-outward.glb' | sha256sum -c -
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: One browser, two real cover sites, fixed day/night overhead/third
-        run: node tests/owner-cover-night/run.cjs
+      - name: Native single house and same legal camera day/night ground witnesses
+        run: node tests/house-contact-431/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-owner-cover-evidence
-          path: qa-owner-cover-evidence/
+          name: qa-house-contact-evidence
+          path: qa-house-contact-evidence/
           if-no-files-found: warn
