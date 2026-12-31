@@ -3,21 +3,19 @@ on:
   pull_request:
     paths:
       - 'tests/factory-real-production/**'
+      - 'tests/los-shelter-combined/**'
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
 jobs:
-  targeted:
+  production:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        pass: [A, B]
-    env:
-      FACTORY_PASS: ${{ matrix.pass }}
-      QA_MASS_OUT: qa-tower-terraces-evidence
+        pass: [parity, native, plasma]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,49 +26,33 @@ jobs:
           node-version: '22'
       - run: git fetch --no-tags --depth=1 origin 99845dc9666a31d954f2be2e3f982bb8c36d181b
       - name: Exact source preflight
+        env:
+          QA_REPO_ROOT: ${{ github.workspace }}
         run: |
-          cd tests/factory-real-production
-          sha256sum -c source-sha256.txt
-          node --check run.cjs
-          for f in *.mjs; do node --check "$f"; done
-          node --test compare.test.mjs
-          node run.cjs --verify-routes
+          if [ "${{ matrix.pass }}" = plasma ]; then
+            cd tests/factory-real-production/plasma-native
+            node --test plasma-qa.test.mjs
+            node run.cjs --verify-routes
+          else
+            node tests/los-shelter-combined/run-native-witness.cjs --verify-routes
+          fi
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Actual tower and east terraces boot
-        run: node tests/factory-real-production/run.cjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: qa-tower-terraces-${{ matrix.pass }}
-          path: |
-            qa-tower-terraces-evidence/*.png
-            qa-tower-terraces-evidence/*.json
-          if-no-files-found: warn
-  compare:
-    if: always()
-    needs: targeted
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          pattern: qa-tower-terraces-*
-          path: comparison-input
-      - name: Compare independent native packages and shared source scope
+      - name: Existing factory native or FAST QA
+        env:
+          QA_REPO_ROOT: ${{ github.workspace }}
         run: |
-          mkdir -p qa-tower-terraces-comparison
-          node tests/factory-real-production/compare-combined.mjs comparison-input/qa-tower-terraces-A/receipt.json comparison-input/qa-tower-terraces-B/receipt.json qa-tower-terraces-comparison/receipt.json
+          case "${{ matrix.pass }}" in
+            parity) node tests/los-shelter-combined/run-parity.cjs ;;
+            native) node tests/los-shelter-combined/run-native-witness.cjs ;;
+            plasma) node tests/factory-real-production/plasma-native/run.cjs ;;
+          esac
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-tower-terraces-comparison
-          path: qa-tower-terraces-comparison/receipt.json
+          name: factory-los-shelter-plasma-${{ matrix.pass }}
+          path: |
+            los-shelter-combined-parity-evidence/
+            los-shelter-combined-native-evidence/
+            qa-plasma-native-evidence/
           if-no-files-found: warn
