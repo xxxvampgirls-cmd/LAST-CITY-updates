@@ -1042,3 +1042,22 @@ Original native Library files:
 - LAB046114-THIRD-actual-contact-65-guard-A.png — libfile_f4949b93f28c8191a0b002b06a25a4a3
 - LAB046114-THIRD-actual-contact-65-guard-B.png — libfile_43d57d8d98648191b033d05d77a16757
 - LAB046114-THIRD-actual-contact-65-guard-A2.png — libfile_26bd7f0f84008191b8f8f3c1ffff34ed
+
+
+## ART-SAKURA-R-BLOOM-1231-0904 — actual current game original comparison
+PR223 test-only c6db635545f7c656692dab5470ce0adee91885e0, target52918679309 actual 12 original PNGs hash-verified, no page errors and exact route pins. Two genuine day/night R casts with actual scheduled hit, warning and post-impact event: event/authority/binding/old visuals true in all four groups. 3/4 exact resource/camera groups: day overhead163 draws/1509912 indices; day third222/2218497; night third267/2960454. Night overhead existing Lord mesh lifecycle33 removals and existing Sakura blade +1draw/+30 indices between A and B, independent scene mismatch; all groups full A2 PNG restoration fails, so technical HOLD. Same factory and stock geometry, no new damage/zone/timing. Actual warning retained, B visual stronger curved pink strokes and bright tilted particles; QA observed sharp shard/crystal-like rather than soft petal shape especially third camera; assess whether actually reads as Japanese Sakura R and whether clear amidst battle, no automatic art approval. QA diagnostic per-effect native matrix witness prepared4/4 source, doesn't waive full scene gates. Request decision concrete change if needed, no repeated cosmetic iteration. Current art/technical acceptance pending. Full raw native archive LAST-CITY-FACTORY-CANONICAL-NATIVE-0904-CHECKPOINT.zip libfile_a8dcad1b58c08191bc469e906ad22253 SHA4bad1f095632c6746f339e6101ae2cb99c5af1d1a26e32f0fb8d2e9d31435f3c contains all originals, receipt and private canonical terrain capture; no asset public deployment.
+P0 canonical capture now actually valid (prior two performance failures escalated): native worker RGBA16,777,216 bytes before existing overlays, SHA9bef4f75fa8f5f285b27b43c9ad5f9994082daa4fecd6dce816aef1844fa1d11, exact34 source rows and identity70d5e5eb7cac1c69a918eac270daf45be748f1f6efaf05251bc7c6cbed21ad74. Compiled lossless PNG8158476 bytes, decoded identical, PNG SHA1ae95ca2b5ca11e3d202d0dfda45c4adf11cecec6ab1ebd38a485e2e4943cbba. Actual capture ready187.057s, nature69.1983s, ground55.2449s; no claimed speed until same input/profile consumer next. Stable181.1/Render untouched.
+Actual original Library files:
+- LAB046114-SAKURA-R-actual.jpg — libfile_34bf2570780c81919a8afb1493884ef3
+- LAB046114-actual-sakura-R-182-night-overhead-A.png — libfile_27b7601f01148191af30c93f152b3e17
+- LAB046114-actual-sakura-R-182-night-overhead-A2.png — libfile_1d87fcc92afc8191ab74c0d5ebb98fab
+- LAB046114-actual-sakura-R-182-night-overhead-B.png — libfile_646a8cf7b9d88191bbbff645b13b834b
+- LAB046114-actual-sakura-R-182-night-third-A.png — libfile_67663353a75c8191876949288971465d
+- LAB046114-actual-sakura-R-182-night-third-A2.png — libfile_942643f5b01c8191a48a19886feb4ee2
+- LAB046114-actual-sakura-R-182-night-third-B.png — libfile_123e450fdf9481919c13b9ba91baa2fa
+- LAB046114-actual-sakura-R-54-day-overhead-A.png — libfile_c8b1c50138388191b9cea1d49555ec6c
+- LAB046114-actual-sakura-R-54-day-overhead-A2.png — libfile_d5d438017bec81919d8e1c68dd0d0bdb
+- LAB046114-actual-sakura-R-54-day-overhead-B.png — libfile_600ec785c610819182c57e46d0968474
+- LAB046114-actual-sakura-R-54-day-third-A.png — libfile_67171ef33b68819195b32c5a0d1f8c33
+- LAB046114-actual-sakura-R-54-day-third-A2.png — libfile_3723fa8cb9608191ac9d684bbe2ef2e7
+- LAB046114-actual-sakura-R-54-day-third-B.png — libfile_c1bbe828d80481918e68d4ef3f83b3a6
