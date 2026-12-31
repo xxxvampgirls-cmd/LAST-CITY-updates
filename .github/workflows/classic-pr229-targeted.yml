@@ -16,10 +16,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: premium-architecture-package
+          - package: nature-vertex-upload
             path: tests/smart-combat-ui/character-combat-package
             base: a71a22d0096f517f996798521b1166415fde208f
-            entry: run-premium-architecture.cjs
+            entry: run-nature-vertex-upload.cjs
     env:
       QA_REPO_ROOT: ${{ github.workspace }}
       QA_ECONOMY_OUT: qa-sync-evidence
@@ -30,10 +30,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only new actual premium architecture package
+      - name: Only new actual nature vertex upload
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Premium-Architecture-UV-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Nature-Vertex-Upload-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -45,12 +45,11 @@ jobs:
       - name: Exact integrated source preflight
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          node --test ${{ matrix.path }}/premium-architecture.test.mjs
           curl -fSL --max-time 90 'https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js' -o "$RUNNER_TEMP/babylon-9.39.0.cjs"
           echo 'afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea  '"$RUNNER_TEMP/babylon-9.39.0.cjs" | sha256sum -c
-          QA_BABYLON_PATH="$RUNNER_TEMP/babylon-9.39.0.cjs" node --test ${{ matrix.path }}/premium-architecture-uv.test.mjs
-          node --check ${{ matrix.path }}/capture-premium-architecture.mjs
-          node ${{ matrix.path }}/run-premium-architecture.cjs --verify-routes
+          QA_BABYLON_PATH="$RUNNER_TEMP/babylon-9.39.0.cjs" node --test ${{ matrix.path }}/nature-vertex-upload.test.mjs
+          node --check ${{ matrix.path }}/capture-nature-vertex-upload.mjs
+          node ${{ matrix.path }}/run-nature-vertex-upload.cjs --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'
