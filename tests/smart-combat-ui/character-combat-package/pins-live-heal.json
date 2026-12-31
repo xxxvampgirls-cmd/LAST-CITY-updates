@@ -15,12 +15,12 @@
   },
   "files": {
     "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551",
-    "run-live-heal.cjs": "db41ba2fc16ac5764af486654ea8991f68c9a98f903306edc9f15fb6efe13d01",
+    "run-live-heal.cjs": "8c03d8405c5608983989a07ef3db12f3dcfd54f9fb998d1a81d1823167eeed69",
     "premium-live-heal.test.mjs": "a538d01257df8d0a3aaac18b4eba9e0b0f168505b69f340d3a31dcd406badce5"
   },
   "indexBlob": "874db552f0c72f8c8bc395bef2926eb7ddb2ed84",
   "provenance": {
-    "scope": "actual positive combat module heal after natural damage by trusted movement/attack and KeyF. Existing shared visual pool only; no temporary HP, clock, position or enemy state forced."
+    "scope": "actual positive combat module heal after natural scarab AI damage inside real leash, trusted navigation and KeyF; no state mutation"
   },
   "priorNative": {
     "archiveSHA256": "00d50cd9163e37e9da417c7ea7e222b47a58eac97a1d9f18ee375d7921e2aa28",

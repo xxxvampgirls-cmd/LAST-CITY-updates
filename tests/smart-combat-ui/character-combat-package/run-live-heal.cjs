@@ -100,10 +100,27 @@ let browser,server,p;const generated=new Map();
   const state=()=>p.evaluate(()=>({time,hp:player.hp,max:player.max,cd:spellCd,id:player.team*5+player.i,spell:profile.spell,actual:window.premiumEffectFactoryInspect(),input:window.__healInput,cues:fx.filter(f=>f.healCue).map(f=>({cue:f.healCue,life:f.life,max:f.max,float:f.float})),stealth:stealthVisual(player).alpha,alive:alive(player),x:player.x,y:player.y,attacker:lockedTarget?.name??null}));
   const stock=await p.evaluate(()=>camps.filter(c=>alive(c)&&c.owner===player.team).sort((a,b)=>D(player,a)-D(player,b)).map(c=>({name:c.name,x:c.x,y:c.y,d:D(player,c)})));
   if(!stock.length)throw Error('no legal live camps');report.heal.camp=stock[0];save();
+  // Scarab's real aggro leash is 105 (source PROFILE), whereas previous
+  // attempt stopped 203 units from camp and merely held generic attack.
+  // Pick an actual walkable, uncovered point INSIDE its home leash, with
+  // clear line to the scarab, and let the unmodified neutral AI attack.
+  const approach=await p.evaluate(c=>{
+   const z=camps.find(z=>z.name===c.name&&z.owner===player.team&&Math.hypot(z.home?.x-c.x,z.home?.y-c.y)<5)||camps.find(z=>z.name===c.name&&z.owner===player.team);
+   if(!z||!alive(z)||z.species!=='scarab'||!window.ClassicScarab)return null;
+   const leash=ClassicScarab.PROFILE.leash,home=z.home||z,candidates=[];
+   for(const r of [55,65,75,85])for(let i=0;i<24;i++){
+    const a=i*Math.PI/12,q={x:home.x+Math.cos(a)*r,y:home.y+Math.sin(a)*r};
+    if(r>leash-15||!free(q.x,q.y,heroRadius(player))||inCover(q)||!lineClear(z,q)||crossesWater(z,q))continue;
+    candidates.push({...q,r,d:D(player,q)});
+   }
+   candidates.sort((a,b)=>a.d-b.d);
+   return candidates.length?{...candidates[0],home:{x:home.x,y:home.y},leash}:null;
+  },stock[0]);
+  if(!approach)throw Error('no legal uncovered approach inside scarab leash');report.heal.approach=approach;save();
   for(let step=0;step<16;step++){
    const candidate=await p.evaluate(c=>{
     const distance=Math.hypot(c.x-player.x,c.y-player.y);
-    if(distance<370||player.max-player.hp>10)return {done:true,distance,hp:player.hp};
+    if(distance<18||player.max-player.hp>10)return {done:true,distance,hp:player.hp};
     const goal=nearestFree({x:c.x,y:c.y},heroRadius(player)),points=findRoute(player,goal);
     const r=C.getBoundingClientRect();
     for(const point of points.slice(0,1)){
@@ -115,14 +132,14 @@ let browser,server,p;const generated=new Map();
      }
     }
     return {done:false,error:'no unobstructed projected legal route waypoint',distance,hp:player.hp};
-   },stock[0]);
+   },approach);
    report.heal.travel.push(candidate);save();
    if(candidate.done)break;if(candidate.error)throw Error(candidate.error);
    await p.mouse.click(candidate.cx,candidate.cy);
    await p.waitForFunction(q=>Math.hypot(player.x-q.ox,player.y-q.oy)>20||time>q.time+2,candidate,{timeout:30000});
    await p.waitForFunction(q=>time>q.time+1.4||Math.hypot(player.x-q.x,player.y-q.y)<25,candidate,{timeout:30000});
   }
-  const approaching=await state();report.heal.approaching=approaching;save();
+  const approaching=await state();report.heal.approaching=approaching;save();if(approaching.max-approaching.hp<10&&Math.hypot(approaching.x-approach.home.x,approaching.y-approach.home.y)>=approach.leash-5)throw Error("never reached actual scarab leash");
   // Switch camera before provoking combat, so shader warmup cannot consume
   // the short actual heal window. Same original frame readiness capture gate.
   await p.evaluate(()=>{setThirdPerson(true);window.__qaStablePerspective=0});
@@ -134,9 +151,17 @@ let browser,server,p;const generated=new Map();
    window.__qaStablePerspective=ok?(window.__qaStablePerspective||0)+1:0;return window.__qaStablePerspective>=3;
   },null,{timeout:30000,polling:'raf'});
   if(approaching.max-approaching.hp<10){
-   await p.keyboard.down('Space');
-   try{await p.waitForFunction(()=>alive(player)&&player.max-player.hp>=10&&player.hp>90&&!inCover(player),null,{timeout:120000})}
-   finally{await p.keyboard.up('Space')}
+   // Record actual AI targeting and damage, rather than attack blindly.
+   report.heal.neutralWitness=[];
+   for(let i=0;i<24;i++){
+    const q=await p.evaluate(c=>{
+     const z=camps.find(z=>z.name===c.name&&z.owner===player.team);
+     return {time,hp:player.hp,max:player.max,player:{x:player.x,y:player.y},cover:inCover(player),stealth:stealthVisual(player).alpha,alive:alive(player),camp:z&&{x:z.x,y:z.y,hp:z.hp,mode:z.scarab?.mode,target:z.scarab?.target===player,attacker:z.attacker===player,leash:D(z.home||z,player),clear:lineClear(z,player),pending:pendingHits.filter(h=>h.a===z&&h.b===player).length}};
+    },stock[0]);report.heal.neutralWitness.push(q);save();
+    if(q.alive&&q.max-q.hp>=10&&q.hp>90&&q.stealth===1)break;
+    if(!q.alive||q.camp?.hp<=0)throw Error('natural neutral encounter unreachable or ended');
+    await p.waitForFunction(t=>time>t+.35,q.time,{timeout:20000});
+   }
   }
   await p.waitForFunction(()=>alive(player)&&player.max-player.hp>=10&&player.hp>90&&stealthVisual(player).alpha===1&&spellCd<=time&&window.premiumEffectFactoryInspect?.()?.healRequested&&window.premiumEffectFactoryInspect?.()?.heals===0,null,{timeout:30000});
   report.heal.before=await state();save();
