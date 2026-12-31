@@ -7,7 +7,75 @@ on:
 permissions:
   contents: read
 jobs:
-  minion-authority:
+  targeted:
+    if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        pass: [A, B]
+    env:
+      FACTORY_PASS: ${{ matrix.pass }}
+      QA_MASS_OUT: qa-house3-ore-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: git fetch --no-tags --depth=1 origin 99845dc9666a31d954f2be2e3f982bb8c36d181b
+      - name: Exact source preflight
+        run: |
+          cd tests/factory-real-production
+          sha256sum -c source-sha256.txt
+          node --check run.cjs
+          for f in *.mjs; do node --check "$f"; done
+          node --test combined.test.mjs
+          node run.cjs --verify-routes
+      - run: npm install --no-save playwright-core@1.55.1
+      - run: npx playwright-core install --with-deps chromium
+      - name: Actual combined House3 and ore boot
+        run: node tests/factory-real-production/run.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-house3-ore-${{ matrix.pass }}
+          path: |
+            qa-house3-ore-evidence/*.png
+            qa-house3-ore-evidence/*.json
+          if-no-files-found: warn
+  compare:
+    if: always()
+    needs: targeted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: qa-house3-ore-*
+          path: comparison-input
+      - name: Compare independent native packages and shared source scope
+        run: |
+          mkdir -p qa-house3-ore-comparison
+          node tests/factory-real-production/compare-combined.mjs comparison-input/qa-house3-ore-A/receipt.json comparison-input/qa-house3-ore-B/receipt.json qa-house3-ore-comparison/receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-house3-ore-comparison
+          path: qa-house3-ore-comparison/receipt.json
+          if-no-files-found: warn
+
+  shader-live:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -20,22 +88,32 @@ jobs:
         with:
           node-version: '22'
       - run: git fetch --no-tags --depth=1 origin 99845dc9666a31d954f2be2e3f982bb8c36d181b
-      - name: Exact source and syntax
+      - name: Exact live-context shader source preflight
         run: |
-          cd tests/factory-real-production/minion-behavior
-          node --check classic-fast-auto-qa-parity.cjs
-          node --check run-parity.cjs
-          node --check transform.cjs
-          node -e 'const fs=require("node:fs"),c=require("node:crypto"),assert=require("node:assert/strict"),p=require("./pins.json");for(const [n,h] of Object.entries(p.files))assert.equal(c.createHash("sha256").update(fs.readFileSync(n)).digest("hex"),h,n);console.log("exact file pins",Object.keys(p.files).length)'
+          cd tests/factory-real-production/shader-live
+          echo '664d3d04224d7b491a89a6a43d39d25d3aefa2094ff9bdf4dd6a9d2365ee7c5a  run.cjs' | sha256sum -c -
+          echo 'c42a33ca1b6df36435e9523493d13c00724a9febf63d3e3b0183344b957a3f61  pins.json' | sha256sum -c -
+          echo '44f13d2ba08f2dc84570dc5542b3872fd4773663e31717fd8982ed19f643e6f0  capture-classic.mjs' | sha256sum -c -
+          echo '7793841dd3ede5ae7deff0b99a30a7b8c921c793ddce2f583532b8f02714c262  capture-phone-warm.mjs' | sha256sum -c -
+          echo '88c5261e5fe5db5eccf666498f0e6c88d633a697146a4192d2f1b72b94e456ad  babylon-engine.native-qa.mjs' | sha256sum -c -
+          echo 'e523f3937aa8f61d2b2a1ec32d6228d75a63b6184a631abe848b854b780ae27a  kickoff-exact-owner.mjs' | sha256sum -c -
+          echo 'c6ea55ca2afbdeec32aa6c7d12aa91282b4866549aaaeacef833d45de1292ae0  shader-owner-warmup.mjs' | sha256sum -c -
+          echo 'f9e9036de0869deb63e65eb74b795d2b87bc75ef5a11b4145b6ae9a439ef0b5e  classic-shader-retention.mjs' | sha256sum -c -
+          echo '6005905f2f9dcb357626238a4026cc93663e759e30a735914d425b6e756ad9da  phone-observed-owners.mjs' | sha256sum -c -
+          echo 'bd82a76b249292fc51693030455a85283243ab01ab4bb488b884bc4986b7cae2  test-live-warm.mjs' | sha256sum -c -
+          echo '87b399eb0cc9f553c84ce60529a731b222276bc0449fe62d31609a7ae2fae8c2  shader-owner-manifest.mjs' | sha256sum -c -
+          node --check run.cjs
+          node run.cjs --verify-routes
+          node --test test-live-warm.mjs
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Actual 5x5 baseline and candidate authority
+      - name: Actual native kickoff warmup from previous observed keys
         env:
           QA_REPO_ROOT: ${{ github.workspace }}
-        run: node tests/factory-real-production/minion-behavior/run-parity.cjs
+        run: node tests/factory-real-production/shader-live/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-minion-los-behavior
-          path: minion-los-parity-evidence/
+          name: qa-phone-live-native
+          path: qa-phone-live-evidence/
           if-no-files-found: warn

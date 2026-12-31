@@ -1,0 +1,64 @@
+{
+  "base": "99845dc",
+  "sourceBlobs": {
+    "arena/classic-living-camps.mjs": "0f294265509337a4a45bd170dc59c0abd684ead5",
+    "arena/classic-world.mjs": "5cf1be424bd0af2ded1f645cb74bfce7cf6aaf30",
+    "arena/terrain-albedo-atlas.jpg": "d8b0866f87a40bb251b38c18012fcaf75227d352"
+  },
+  "sameBootFlags": [
+    "oreCampWeatheredQA=1",
+    "worldAudit=1",
+    "terrainPrebake=0",
+    "terrainPrebakeCapture=0"
+  ],
+  "A": [
+    "oreCampWeathered=0",
+    "oreCampApron=0"
+  ],
+  "B": [
+    "oreCampWeathered=1",
+    "oreCampApron=1"
+  ],
+  "files": {
+    "classic-living-camps.original.mjs": {
+      "bytes": 21366,
+      "sha256": "2ee7c288f2b1b20b4825743b2d66628e9904a1c1db96112b147747b2ec60826b"
+    },
+    "classic-living-camps.qa.candidate.mjs": {
+      "bytes": 26937,
+      "sha256": "2bd31e38ae0216586d07f7fc0da8e3e09dc5d3b1524e6bc7948a6f8fff1977af"
+    },
+    "classic-world.ore-apron.qa.candidate.mjs": {
+      "bytes": 152515,
+      "sha256": "cc3de56fe15a7ee7dd60a068441992c7d1045575ee33663709f567cd40fc9a57"
+    },
+    "ore-camp-apron.mjs": {
+      "bytes": 4573,
+      "sha256": "5d0ae01037b56f1299bd88dd433f00c8ce12aff1180c9d96f19e1da12d5826a4"
+    },
+    "capture-ore-classic.mjs": {
+      "bytes": 4094,
+      "sha256": "8fd354bad59c78e87ee4ebe50a660dd00bee9339978fe40399e0b5e85fe513b4"
+    },
+    "capture-ore-camp.mjs": {
+      "bytes": 7431,
+      "sha256": "669cfe88c2bbc2b6b88609d19c97207ea30fd8160de9bf0dbede176d1edd3caa"
+    },
+    "transform-ore-camp-qa.cjs": {
+      "bytes": 4627,
+      "sha256": "a8b71380e5db027d848bc2da44ef6a83fe72e0709deecd89019e162951d4d067"
+    },
+    "transform-ore-apron-qa.cjs": {
+      "bytes": 1559,
+      "sha256": "00f8ffb235669037016b75ccecbc3f8d81fbfa2562cc572e8de20a0d602e377c"
+    },
+    "ore-native-compare.test.mjs": {
+      "bytes": 2670,
+      "sha256": "b45725d62267ef0db68627b02b9c543a927527c12113df748449cf6dfcd40dcf"
+    },
+    "ore-native-unit.log": {
+      "bytes": 337,
+      "sha256": "d158bce4b80e2061b360fd37ac05732b5690c54fc4339993f6e55ca659638d51"
+    }
+  }
+}
