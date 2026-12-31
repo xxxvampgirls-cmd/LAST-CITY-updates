@@ -7,67 +7,46 @@ on:
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
-  actions: read
 jobs:
   targeted:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - package: minion-lacquer
-            path: tests/smart-combat-ui/character-combat-package
-            base: a67fd03feea77618c153e38f77e7064fce658870
-            entry: run-minion-lacquer.cjs
-    env:
-      QA_REPO_ROOT: ${{ github.workspace }}
-      QA_ECONOMY_OUT: qa-sync-evidence
-      QA_MASS_OUT: qa-sync-evidence
-      QA_PACE_OUT: qa-sync-evidence
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only direct minion lacquer
+      - name: Only shop layout correction
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Minion-Lacquer-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Shop-Layout-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
           node-version: '22'
-      - if: steps.fixture_scope.outputs.run == 'true'
-        run: |
-          git fetch --no-tags --depth=1 origin ${{ matrix.base }}
-      - name: Exact integrated source preflight
+      - name: Exact existing browser test and source
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          node --check arena/minion-texture.mjs
-          node --test ${{ matrix.path }}/minion-lacquer.test.mjs
-          node --check ${{ matrix.path }}/run-minion-lacquer.cjs
-          node ${{ matrix.path }}/run-minion-lacquer.cjs --verify-routes
+          test "$(git rev-parse HEAD^)" = "06af859062ec7fdd90c4c24a083666786ff54623"
+          test "$(git diff --name-only HEAD^ HEAD -- arena)" = "arena/index.html"
+          test "$(git hash-object arena/index.html)" = "24c6fdbf38a42cf00fc1cef834db4b59220cb909"
+          test "$(git hash-object tests/classic-shop-tray-browser.cjs)" = "3adae23bb1408d4e021df05ef410fd8afb43ae5e"
+          test "$(git hash-object arena/classic-shop-tray.css)" = "d2b33569668c120fcb81ef5c16b7a6420f0f1b2a"
+          node --check tests/classic-shop-tray-browser.cjs
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npx playwright-core install --with-deps chromium
-      - uses: actions/download-artifact@v4
+      - name: Real five viewport shop regression (unchanged assertions)
         if: steps.fixture_scope.outputs.run == 'true'
-        with:
-          name: qa-coherent-terrain-prebake
-          run-id: 53009031210
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/verified-terrain-replay
-      - name: Actual comparable workload
-        if: steps.fixture_scope.outputs.run == 'true'
-        env:
-          QA_TERRAIN_REPLAY_DIR: ${{ runner.temp }}/verified-terrain-replay
-        run: node ${{ matrix.path }}/${{ matrix.entry }}
+        run: |
+          mkdir -p qa-shop-layout
+          set -o pipefail
+          SHOP_SHOTS="$PWD/qa-shop-layout" node tests/classic-shop-tray-browser.cjs | tee qa-shop-layout/test.log
       - uses: actions/upload-artifact@v4
         if: always() && steps.fixture_scope.outputs.run == 'true'
         with:
-          name: qa-${{ matrix.package }}
-          path: qa-sync-evidence/
+          name: qa-shop-layout
+          path: qa-shop-layout/
           if-no-files-found: warn

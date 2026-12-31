@@ -664,8 +664,14 @@ body.inmatch .skills #petBattleUltimate:before,body.inmatch .skills #petBattleUl
 #shop .lc-shop-item[data-buy]>.lc-counter-detail{grid-column:2/-1;grid-row:3;color:#d5e9e4;font:600 10px/1.18 system-ui}
 #shop .lc-shop-item[data-buy]>:is(b,span,small){min-width:0!important;max-block-size:none!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
 #shop:has([data-buy]) .lc-shop-safety{max-block-size:none!important;overflow:visible!important}
+/* Fit the three complete purchase cards, without enlarging the tray past the combat-safe 56% of the field. */
+body.inmatch #shop:has([data-buy]){max-height:min(56%,318px)}
 @media(orientation:landscape) and (max-height:520px){
- body.inmatch #shop:has([data-buy]){width:min(320px,calc(100% - 16px));max-height:min(64%,265px)}
+ body.inmatch #shop:has([data-buy]){width:min(320px,calc(100% - 16px));max-height:56%}
+ #shop .lc-shop-item[data-buy]{grid-template-columns:28px minmax(0,1fr) minmax(52px,auto)!important;min-height:36px!important;padding:3px 5px!important;row-gap:1px}
+ #shop .lc-shop-item[data-buy]>.lc-shop-item-icon{width:28px;height:28px}
+ #shop .lc-shop-item[data-buy]>.lc-shop-item-name{font-size:11px}
+ #shop:has([data-buy]) .lc-shop-safety{max-block-size:44px!important;overflow:auto!important;overscroll-behavior:contain}
 }
 @media(orientation:landscape) and (max-height:450px){
  body.inmatch #stage #shop:has([data-buy]){width:min(320px,calc(100% - var(--lc-shop-combat-gutter) - 8px))}
