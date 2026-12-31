@@ -1,0 +1,9 @@
+# LAST CITY Classic 181.0 — ENGINE 2.0 opt-in preview candidate
+This branch is based on the verified published Classic181.0 runtime, plus documentation-only commits. It is **not a production release**. No deployment is requested; commit uses CF-Pages-Skip and skip render. Query nature2=1 alone enables the Sakura visual pack; default and all other maps keep original native rendering, no balance/navigation changes. The native preview source was tested against actual public Classic181.0 assets by intercepting identical module paths locally. 
+- 14 compressed original environment art meshes, four LODs, exact source placement bounds, alpha-tested vegetation, unique direct landmark.
+- 1.48 MB added asset files, WebP alpha preserves exact alpha, tiny RGB difference; original native asset loading retained for placement/extent.
+- Ground bitmap processed in async worker prior to setup, deterministic byte-identical output, fallback original on failure.
+- Painted distant horizon applied to existing native RawTexture, same texture/layer/no new draw, seam zero.
+- Actual integrated native PNG variant natural 5v5 956.667 seconds, 10 original rigs, 3 passable bridges, no observed page/shader errors, explicitly disabled path verified. V2 actual native WebP/horizon/worker/pack fixed views passed with same 14 assets and 1681 placement total; no repeated full match for texture-only compression/horizon change. Separate full refined nature test verified unique native fade; isolated texture clone leak fixed and native teardown test verified.
+- Art review 005 pending independent review, physical Galaxy S25 FE frame-time measurements, full CI and explicit release approval still required.
+Source and full reports live on the ENGINE lab branch at 83b3bfa540f5fed28a8a7d3b86399989453e023a. This branch must not be merged to production until the owner accepts visual result, mobile QA, and required CI.
