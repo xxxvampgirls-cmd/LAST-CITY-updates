@@ -1174,3 +1174,36 @@ Two independent controlled native comparison matrices target52937412129; 20+8+28
 - LAB046115-tower-enemy-night-third-B0.png — libfile_16acfaf2f2bc8191b9f67edb6f58e9bf
 - LAB046115-tower-allied-day-third-comparison.jpg — libfile_6bca337e499081918200bf3cc578891d
 - LAB046115-near-allied-day-third-comparison.jpg — libfile_ae257bddf42c819186be1947cdc21753
+
+
+## 31 Dec 11:41 IL — actual corrected WORLD ground, native triple battle originals
+Ground CTM root cause exact double scaling; actual new one-boot A/B/A2 target52939838575 artifact18318504030 SHAc5ecaf3dd5807b1655278f5a9b67f6516fa965aeef232d6ce6282c31ad290b06 receipt86204d792b7d2556fc2cbdd9aa28aa232ad4643d17496550dde1d57d1c234e39,24 original PNG hashes verified. Both actual crop and whole-frame changed true, other crops/protected crest/coverage/nav/budget/binding/restored true; East noOp/context true, resources false, verge noOp/context/resources false, both strict ready114.296>90 HOLD. Actual visual now visible day: brown moss mineral transitions along east river and base circle exterior, not final composition leap, no art acceptance. 16 selected authentic originals plus two sheets. User received base comparison. South horizon A/B actual both no-op inside boot but geometry/context gates false, visible rock remains; actual lair R7 not active, both original196tris, R6 perimeter/wings historical fixture fingerprint rejected, terrain fingerprint passed. No duplicate R7 redesign; exact original arch stream hashes already reproduced and source R6/R7 transformations pass, QA-only pre-mutation narrow contact capture next. No broader terrain edits. Triple functional actual 16:15 WebGL at HUD Ultra/raw1198×552, 12/13 gates (only phone profile false), all11 originals below, exact receipt788d77bbb8fcdfb7b2e42e4bfb2dcf55f9bdd5486176a193f96909b7f54b4e39, artifact18318932883, software ready185.140>90, no phone FPS. No artistic improvement claimed from functional fixture; independent inspection can use actual battle images. 
+- LAB046115-east-dry-minus-day-third-A.png — libfile_1b8804dbf2b0819197335ad16b10f17c
+- LAB046115-east-dry-minus-day-third-B.png — libfile_1f69208f708081919e07d797bb10a596
+- LAB046115-east-dry-minus-night-overhead-A.png — libfile_c8b380ba6cdc81919a406e25e8d6dd03
+- LAB046115-east-dry-minus-night-overhead-B.png — libfile_00edf40489388191873a43b6d81b7f0f
+- LAB046115-east-dry-plus-day-third-A.png — libfile_dd17df85a1308191ba21bbd071144682
+- LAB046115-east-dry-plus-day-third-B.png — libfile_a4b0e4834d288191b954c1c9ac84e065
+- LAB046115-east-dry-plus-night-overhead-A.png — libfile_7747fe475e7c8191be0017843f57f5b0
+- LAB046115-east-dry-plus-night-overhead-B.png — libfile_16e4d813a6488191a6fff7e59459c9ae
+- LAB046115-verge-allied-day-overhead-A.png — libfile_7fd0b5d2a3e88191bbf762c7a43f84e6
+- LAB046115-verge-allied-day-overhead-B.png — libfile_969389ccf5408191847587fdd37e9add
+- LAB046115-verge-allied-night-overhead-A.png — libfile_0ec388766f7c819194df7b068af814bf
+- LAB046115-verge-allied-night-overhead-B.png — libfile_f4614260fcfc81919848e57f3b20761b
+- LAB046115-verge-enemy-day-overhead-A.png — libfile_a2d438678c5c8191aa1cc3e9218a13a8
+- LAB046115-verge-enemy-day-overhead-B.png — libfile_c29aea8ecd5481918f15adcc4d17778f
+- LAB046115-verge-enemy-night-overhead-A.png — libfile_b8e71c004ec881919e833a0a46d038f9
+- LAB046115-verge-enemy-night-overhead-B.png — libfile_e6de1b5d5c548191ae751e82d89f1ca7
+- LAB046115-verge-allied-day-overhead-comparison.jpg — libfile_0f112f612d6881918599dc0ea3a10ee3
+- LAB046115-east-dry-minus-day-third-comparison.jpg — libfile_b3f7f5ba637c8191bfcf310557dc8ac9
+- LAB046115-triple-initial-native.png — libfile_93694b7a5b288191ac2c75a4bd5558f2
+- LAB046115-triple-native-match-0.png — libfile_c607bb71bdc88191be2132dc942e3c72
+- LAB046115-triple-native-match-1.png — libfile_45232e0e422c8191b067fc4493eb87c0
+- LAB046115-triple-native-match-2.png — libfile_c7f30e70d9f08191adabd981e5360fdb
+- LAB046115-triple-native-match-3.png — libfile_b3267abbc37881918b0fdea4d8785c8a
+- LAB046115-triple-native-match-4.png — libfile_79fcbbb922ac81919c7ed1e88b301910
+- LAB046115-triple-native-result.png — libfile_6952851d42588191bf39338dd0a133f0
+- LAB046115-triple-natural-combat-16.png — libfile_e33f7d55f27881919621b2fab53963fb
+- LAB046115-triple-natural-combat-17.png — libfile_879951e98b188191877a34a66655b943
+- LAB046115-triple-natural-combat-6.png — libfile_51ca579776cc81918655011688323ef0
+- LAB046115-triple-natural-combat-7.png — libfile_bb8f3e65e7e08191841607c33b2c5753
