@@ -303,4 +303,8 @@ try{
    fs.writeFileSync(path.join(out,'world.json'),JSON.stringify(results,null,2))
    console.log('world',results.length)
  }
+ if(process.env.LC_CHARACTER_MANIFEST){
+   const {characters}=await import('./premium-characters.mjs')
+   await characters(page,path.join(here,'../arena'),out,process.env.LC_CHARACTER_MANIFEST)
+ }
 }finally{await browser.close()}
