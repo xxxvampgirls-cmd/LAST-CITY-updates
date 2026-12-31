@@ -16,15 +16,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: quick-progress
+          - package: directional
             pass: A
-            path: tests/smart-combat-ui/quick-progress-native
-          - package: scarab-monument
-            pass: A
-            path: tests/factory-real-production-monument
-          - package: scarab-monument
-            pass: B
-            path: tests/factory-real-production-monument
+            path: tests/smart-combat-ui/directional-native
     outputs:
       run_fixture: ${{ steps.fixture_scope.outputs.run }}
     env:
@@ -41,7 +35,7 @@ jobs:
       - name: Only new coordinated fixtures
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Factory-Sync-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Directional-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -65,30 +59,4 @@ jobs:
         with:
           name: qa-${{ matrix.package }}-${{ matrix.pass }}
           path: qa-sync-evidence/
-          if-no-files-found: warn
-  compare-monument:
-    if: always() && needs.targeted.outputs.run_fixture == 'true'
-    needs: targeted
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          pattern: qa-scarab-monument-*
-          path: comparison-input
-      - run: |
-          mkdir -p qa-monument-comparison
-          node tests/factory-real-production-monument/compare-combined.mjs comparison-input/qa-scarab-monument-A/receipt.json comparison-input/qa-scarab-monument-B/receipt.json qa-monument-comparison
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: qa-scarab-monument-comparison
-          path: qa-monument-comparison/receipt.json
           if-no-files-found: warn
