@@ -1,8 +1,8 @@
-name: Classic Framebench Exact Copy (CI only)
+name: Classic Real Factory Production (CI only)
 on:
   pull_request:
     paths:
-      - 'tests/framebench-exact-copy/**'
+      - 'tests/factory-real-production/**'
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
@@ -22,24 +22,37 @@ jobs:
       - run: git fetch --no-tags --depth=1 origin 7e32c9ba1884bdda8642a89d4f2717acda7b449b
       - name: Verify exact already-tested candidate files and syntax
         run: |
-          node --check tests/framebench-exact-copy/run-copy.cjs
-          cd tests/framebench-exact-copy
-          echo '052198dd4917df752040184aa4afe2b7b24e2b961d5847e1670ae566bb508b37  run-copy.cjs' | sha256sum -c -
-          echo '880c638cf216f6966d0af6b2ecd52b81c8892d84c11cd4494d30971eb240b8e4  pins-copy.json' | sha256sum -c -
+          node --check tests/factory-real-production/run.cjs
+          cd tests/factory-real-production
+          echo '22694dce7389692be47463bf545f959a6bd6e0da86ec155b42ea0535cdc47f84  run.cjs' | sha256sum -c -
+          echo 'ffb0a0066788d0c58e8fdab7c1c4b7cd8666aa39db3e42126d3a1eb9ec704f43  pins.json' | sha256sum -c -
+          echo '316cc1d6ced33d4244d657475cbab542aee16928ee97287db63aa2e2647d0f78  index.combined.html' | sha256sum -c -
+          echo 'fa2e0753ef68b06402f3417c21d34fbf7fb63985c891ae43bc98664439ce642b  engine.combined.mjs' | sha256sum -c -
+          echo '2e59fc12561a28a12d4d9e918925901e16a686d340a9cfcb71dbbe86d0dbeec3  startup-trace.mjs' | sha256sum -c -
+          echo '9626c497bee6739398157f68a40207ba9a3fc036a78ed917e0599af006a11ee3  classic-world.combined.mjs' | sha256sum -c -
+          echo '3ced7c70836abb8d61979fb10372d4b838a29dd6391abef378f5a9dd22821d18  reactor-approach.mjs' | sha256sum -c -
+          echo '6e9dfe7ae5cbe568b7746f277c5c9562fbb7b5495056c5d59450ecfe34edba55  merchant-finish.mjs' | sha256sum -c -
           echo '7d0f5b9dd5bb1d53d78f67769f623b0ff097572254a5397e92d790b90f0fc25c  frame-bench.candidate.mjs' | sha256sum -c -
           echo '99edd25d02867528f67d2ddb27c0e5f2afb21a0babf20d3ac867000e1bb3c2ac  render-category-probe.candidate.mjs' | sha256sum -c -
-          echo '7f7c7390b10ea76ab54b1749c0b3181dd21ce840abb7895db10c5bd365a71d4b  transform-engine.cjs' | sha256sum -c -
-          echo '293c724ec2f96df03decbb01635126948dd220132ae046d299a256e0596ff57c  transform-index.cjs' | sha256sum -c -
-          echo 'e59867d0e451a4bb0c126a6e2c43dcbb511a9d2430a551553ef17d57f69f29fd  snapshot.test.mjs' | sha256sum -c -
-          cp ../../arena/classic-render-detail.mjs .
-          node --test snapshot.test.mjs
+          echo '1a42a856bb13517478c6e041a63963b06689b7aba9f8bee34cd96e5131c98245  atmosphere.candidate.mjs' | sha256sum -c -
+          echo 'a08ed1d2ced82dff93144123b7702b00be7176f253e9e16d9f0b662d34f257fb  premium-effect-factory.qa.mjs' | sha256sum -c -
+          echo '0f2025efde408377e6b3daa51385ec2891c2403c0cad7448ac4e8f73f5ebd690  effect-visuals-catalog.mjs' | sha256sum -c -
+          echo 'f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b  projectile-adapter.mjs' | sha256sum -c -
+          echo '4845cec14a4892225a18560f302efd4e93e97bbbfe150a7ad9a627318381dd48  classic-weapon-kit-premium-factory.candidate.mjs' | sha256sum -c -
+          echo '4d4dc02494c3637aa8e3afe2650fc31f2ae73a5885b1a414765792879f319f60  classic-combat.mjs' | sha256sum -c -
+          echo '44f13d2ba08f2dc84570dc5542b3872fd4773663e31717fd8982ed19f643e6f0  capture-classic.mjs' | sha256sum -c -
+          echo 'a267fb57c43a3f0afada28b48af50a8c41e7982479609e6f6360a802bcfc3f1e  capture-natural-match.mjs' | sha256sum -c -
+          echo 'ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68  capture-west-checkpoints.mjs' | sha256sum -c -
+          echo '709719968003d153c09b1edfb62f7c80e4258bf372e1b2daf9cfd70d8c350c9b  minion-texture.candidate.mjs' | sha256sum -c -
+          echo 'b164b90759f2351114cf56c740793b8bb5b7d861b936709d5e769208931c3963  minion-ceramic-palette.mjs' | sha256sum -c -
+          for f in *.mjs; do node --check "$f"; done
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Actual user FPS panel benchmark and copy receipt
-        run: node tests/framebench-exact-copy/run-copy.cjs
+      - name: Actual startup stages, art sites, and virtual-player full match
+        run: node tests/factory-real-production/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-framebench-exact-copy-evidence
-          path: qa-framebench-exact-copy-evidence/
+          name: qa-real-production-evidence
+          path: qa-real-production-evidence/
           if-no-files-found: warn
