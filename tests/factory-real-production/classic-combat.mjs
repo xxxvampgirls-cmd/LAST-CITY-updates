@@ -136,7 +136,12 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
      put(pool(style,true),x,y+16,z,d,(1-k)*48*light,d,0,f.cone?-angle:i*tau/3+k*3,0);
     }
    }else if(mode==='guard'){
-    put(pool(7,true),x,y+23,z,22,22,22,0,Math.PI-angle,.2);
+    // Exact blocked-contact preview: turn the existing single feathered ribbon
+    // into a brief upright parry stroke. This is not a persistent shield.
+    if(v.premiumGuardAccents?.has(f)){
+     const sweep=22*(.68+.32*Math.sin(Math.PI*p)),rise=4*Math.sin(Math.PI*p);
+     put(pool(7,true),x,y+23+rise,z,sweep,22*(.65+.35*life),sweep,.92,Math.PI-angle+.36*(p-.5),.18);
+    }else put(pool(7,true),x,y+23,z,22,22,22,0,Math.PI-angle,.2);
    }else if(mode==='dash'){
     for(let j=-1;j<=1;j++)put(b,x+p*r*Math.cos(angle)-j*8*Math.sin(angle),y+7+j*3,z+p*r*Math.sin(angle)+j*8*Math.cos(angle),r*life,1,1,0,-angle);
    }else if(mode||f.destruction){
@@ -163,7 +168,13 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
     }
     if(heavy)for(let j=0;j<3;j++){
      const d=r*(1-life*life);
-     put(pool(style,true),x,y+3,z,d,7*life*light,d,0,j*tau/3,0);
+     // Three existing ground ribbons become an asymmetric fan of ink strokes
+     // aligned to actual contact angle. Same count/pool, all heavy shards and
+     // debris above remain untouched; heavy is not a critical hit.
+     if(v.premiumHeavyAccents?.has(f)){
+      const k=j===0?1:j===1?.82:.64,spread=j===0?0:j===1?-.95:.79;
+      put(pool(style,true),x,y+3+j*.45,z,d*k,7*life*light,d*k,0,-angle+spread+.18*p,0);
+     }else put(pool(style,true),x,y+3,z,d,7*life*light,d,0,j*tau/3,0);
     }
     if(p<.38&&!rising){
      const shine=light*(1-p/.38);

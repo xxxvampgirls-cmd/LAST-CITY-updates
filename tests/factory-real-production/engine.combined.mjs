@@ -641,7 +641,14 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
    // Livery is baked into the six batched parts, not duplicated animated banners.
    return {root,label,gem,crystal,energy,windowMat,snowMat,alpine:true,banners:[],base:true,upgrades:[],flashes:[],lastLevel:1,fortress:plan.name};
  }
- function updateTowerKit(poses,t,withFortresses){let seen=new Set(),out=[];for(let p of poses){let m=/^(tower|base):(\d):1(?:[:]|$)/.exec(p.key);if(!m){
+ // Experimental scratch containers never outlive their synchronous updatePoseBatches consumer.
+ const towerPoseReuse=settings.get('towerPoseReuse')==='1',towerPoseScratch=towerPoseReuse?{seen:new Set(),out:[],busy:false}:null;
+ function updateTowerPoses(poses,t,withFortresses,eligible){
+  const s=eligible?towerPoseScratch:null;
+  if(!s||s.busy)return updatePoses(updateTowerKit(poses,t,withFortresses));
+  s.busy=true;try{return updatePoses(updateTowerKit(poses,t,withFortresses,s));}finally{s.seen.clear();s.out.length=0;s.busy=false;}
+ }
+ function updateTowerKit(poses,t,withFortresses,scratch=null){let seen=scratch?.seen??new Set(),out=scratch?.out??[];for(let p of poses){let m=/^(tower|base):(\d):1(?:[:]|$)/.exec(p.key);if(!m){
    const broken=/^(tower|base):(\d):0/.exec(p.key);
    if(broken&&p.destroyedAt){
      const key=broken[1]+':'+broken[2]+':'+p.x+':'+p.y,model=towerModels.get(key);
@@ -1064,7 +1071,7 @@ if(g){
    else sun.position.set(v.cam.x-450,900,v.cam.y+350)
   }if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y)}if(w.index===0&&settings.get("legacyWorld")!=="1")classic.update(v,sky);campArt.sync(w,ice?w.bosses:undefined);campArt.update({x:v.cam.x,z:v.cam.y},Math.hypot(W,H)*.72+105,v,Math.min(.1,avg*.001));atmosphere.update(v,w,classic.height,sky);lastSnowTrackTime=v.heroTime??v.time??0;snowTrackCount=snowTracks?.update(v)||0;if(detail)detail.worldEnd=performance.now();updateContacts(v.contacts||[],sameTerrain);updateHeroShadows(v.contacts||[],sky);updateEffects(v.effects||[]);let newPet=fox&&rigEnabled?v.fox:null;if(newPet){fox.setVariant?.(newPet.variant);fox.update(newPet,v.heroTime??v.time,(x,y)=>classic.height(x,y));fox.root.position.y+=classic.height(newPet.x,newPet.y)}else fox?.hide();nightHuntView.sync(w,v);wolfView.sync(w,v);scarabView.sync(w,v);lordView.sync(w,v.siegeLord?{...v,bosses:[...(v.bosses||[]),v.siegeLord]}:v);if(jungleNativeOnly&&!jungleLordRecovery&&!jungleModels.has('lord')&&!candidateJungle(w,'lord')&&(v.bosses||[]).some(z=>z.kind==='lord'&&z.hp>0&&!lordView.has(z))){
    jungleLordRecovery=withJungleArchiveBudget(archiveRequest,signal=>loadJungleArchive(['lord'],null,signal)).catch(e=>{if(!scene.isDisposed)console.warn('Jungle Lord recovery',e)});
-  }plasmaView.sync(w,v);droneView.sync(w,v);const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!wolfView.has(p.neutral)&&!scarabView.has(p.neutral)&&!lordView.has(p.neutral)&&!plasmaView.has(p.neutral)&&!droneView.has(p.neutral)&&!jungleHidden.has(p.key));updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time,fortressOn(w.index,settings)));updateRigs(v.heroes||[],v.heroTime??v.time,w.index===0);updatePartyFoxRender(v,w.index===0);if(w.index===0&&v.bushLife){bushInsect??=makeBushLifeVisual(B,scene);bushInsect.update(v.bushLife,v.heroTime??v.time,classic.height);}else bushInsect?.hide();characterDebug(v.characterDebug);updateRaw(data);engine.beginFrame();
+  }plasmaView.sync(w,v);droneView.sync(w,v);const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!wolfView.has(p.neutral)&&!scarabView.has(p.neutral)&&!lordView.has(p.neutral)&&!plasmaView.has(p.neutral)&&!droneView.has(p.neutral)&&!jungleHidden.has(p.key));updateTowerPoses(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time,fortressOn(w.index,settings),w.index===0);updateRigs(v.heroes||[],v.heroTime??v.time,w.index===0);updatePartyFoxRender(v,w.index===0);if(w.index===0&&v.bushLife){bushInsect??=makeBushLifeVisual(B,scene);bushInsect.update(v.bushLife,v.heroTime??v.time,classic.height);}else bushInsect?.hide();characterDebug(v.characterDebug);updateRaw(data);engine.beginFrame();
  let categorySample=false,sceneStart=0;
  if(categoryProbe){try{categorySample=categoryProbe.begin(frame,now,{shadowExpected:!!shadowGen&&scene.shadowsEnabled,shadowObserved:!!categoryShadowMap&&categoryShadowMap===shadowGen?.getShadowMap()});if(categorySample)sceneStart=performance.now()}catch{categoryProbe=null;categorySample=false}}
  if(phoneOwnersEnabled){if(detail){phoneOwnerTrace??=installPhoneShaderOwners(B,scene,{enabled:true});phoneOwnerTrace.begin();}else if(phoneOwnerTrace)stopPhoneOwners();}
