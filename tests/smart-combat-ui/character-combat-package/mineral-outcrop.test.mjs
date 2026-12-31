@@ -28,3 +28,23 @@ test('invalid or unexpected source fails closed instead of replacing unrelated m
  assert.equal(buildMineralOutcrop('unknown',asset('jade')).ok,false);
  assert.equal(buildMineralOutcrop('jade',{positions:[0,0,0],indices:[0,0,0]}).ok,false);
 });
+
+test('selective glowing ore UVs never illuminate the stone and preserve distinct mineral palettes',async()=>{
+ const {mineralGlowPixels,mineralGlowLevel,appendMineralGlowPools}=await import('../../../arena/mineral-outcrop.mjs');
+ for(const [kind,row] of [['jade',0],['amethyst',1]]){
+  const r=buildMineralOutcrop(kind,asset(kind));
+  const e=r.emission;assert.equal(e.uvs.length,r.data.positions.length/3*2);
+  assert.equal(e.rockVertices,60);assert.equal(e.oreVertices,132);
+  assert.ok(e.uvs.every(Number.isFinite));
+  for(let i=0;i<e.rockVertices;i++)assert.deepEqual(e.uvs.slice(i*2,i*2+2),[.5/16,(row+.5)/2]);
+  const u=e.uvs.filter((_,i)=>i%2===0).slice(e.rockVertices);
+  assert.ok(u.some(q=>q>.90)&&u.some(q=>q<.15));
+ }
+ const pixels=mineralGlowPixels();assert.equal(pixels.length,16*2*4);
+ for(const i of [0,64])assert.deepEqual(Array.from(pixels.slice(i,i+4)),[0,0,0,255]);
+ assert.ok(pixels[61]>pixels[125]&&pixels[126]>pixels[62],'jade gold vs rose');
+ assert.equal(mineralGlowLevel({moonStrength:0}),0);assert.ok(mineralGlowLevel({moonStrength:.5})<mineralGlowLevel({moonStrength:1}));assert.ok(mineralGlowLevel({moonStrength:1})<=1);
+ const P=[],C=[],N=[],I=[],layout=[{asset:'jade',x:100,y:150,r:11},{asset:'amethyst',x:200,y:250,r:11},{asset:'house',x:300,y:350,r:11}];
+ const o=appendMineralGlowPools(layout,{S:3000,land:(x,z)=>x*.001+z*.001},P,C,N,I);
+ assert.equal(o.count,2);assert.equal(I.length/3,64);assert.equal(P.length/3,48);assert.ok(I.every(i=>i<P.length/3));assert.ok(C.every(Number.isFinite));assert.ok(C.filter((_,i)=>i%4===3).every(v=>v>=0&&v<=.2));assert.ok(C[3]>0&&C[4*16+3]===0);
+});

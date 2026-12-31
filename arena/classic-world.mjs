@@ -1,4 +1,4 @@
-import {buildMineralOutcrop} from './mineral-outcrop.mjs';
+import {buildMineralOutcrop,mineralGlowPixels,mineralGlowLevel} from './mineral-outcrop.mjs';
 import {planArchitectureUV,createArchitectureSurface,applyArchitectureUV} from './premium-architecture.mjs';
 import {copyStaticVertexData} from './vertex-data-safe.mjs';
 import {captureMirrorRuinContact} from './mirror-contact-audit.mjs';
@@ -1229,7 +1229,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     if(indices.length<3)return null;
     d.positions=p;d.normals=n;d.indices=indices;return d;
   }
-  let naturePools=null,villageRuinMat=null,livingNightCoverActive=false;
+  let naturePools=null,villageRuinMat=null,livingNightCoverActive=false,mineralGlow=null;
   function refineArch222Candidate(candidate,source,key,a,terrain){
     if(!useArch222||!candidate?.ok)return candidate;
     const before=candidate,site={x:a.x,z:a.y},original=before.data,M=before.matrix;
@@ -1290,7 +1290,16 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       natureStatus.ordinaryShrineGround={ok:result.ok,reason:result.reason||null,report:result.report||null};
     }
     const natureMats={};
-    if(natureActive&&natureActive.night){const extra=quarryPoolEntries(natureActive.quarryLightPlans||[]),poolLayout=extra.length?layout.concat(extra):layout;naturePools=livingNightCoverActive?natureActive.night.createNatureLanternPools(B,scene,poolLayout,valley,{world:w,coverFireflies:true}):natureActive.night.createNatureLanternPools(B,scene,poolLayout,valley);}
+    // Exact opt-in only for the two already-authorized visual-only ore batches
+    // and the existing v2 night pool. Shared wood/stone materials are untouched.
+    if(worldIndex===0&&params.get('mineralOutcrops')==='1'&&params.get('mineralGlow')==='1'&&params.get('livingNightCover')==='2'&&livingNightCoverActive&&['jade','amethyst'].every(k=>buildMineralOutcrop(k,library.get(k)?.data).ok)){
+      const material=wood.clone('Living Night / mineral internal glow');
+      const tex=B.RawTexture.CreateRGBATexture(mineralGlowPixels(),16,2,scene,false,false,B.Texture.BILINEAR_SAMPLINGMODE);
+      tex.name='Living Night / mineral emission ramp';tex.wrapU=tex.wrapV=B.Texture.CLAMP_ADDRESSMODE;tex.level=0;
+      material.emissiveTexture=tex;material.emissiveColor=rgb(0,0,0);materials.push(material);textures.push(tex);
+      mineralGlow={material,tex,enabled:true,level:0,warmup:[]};
+    }
+    if(natureActive&&natureActive.night){const extra=quarryPoolEntries(natureActive.quarryLightPlans||[]),poolLayout=extra.length?layout.concat(extra):layout;naturePools=livingNightCoverActive?natureActive.night.createNatureLanternPools(B,scene,poolLayout,valley,{world:w,coverFireflies:true,mineralGlow:!!mineralGlow}):natureActive.night.createNatureLanternPools(B,scene,poolLayout,valley);}
     if(natureActive){
       for(const [name,atlasName] of Object.entries({tree:'tree',green:'green',rock:'rock',limestone:'rock'})){
         const m=surface('Nature preview / '+name);m.diffuseTexture=natureActive.textures[atlasName];
@@ -1350,7 +1359,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         const original=data,result=buildMineralOutcrop(groupKey,original);
         natureStatus.mineralOutcrops??={};
         natureStatus.mineralOutcrops[groupKey]={ok:result.ok,reason:result.reason||null,report:result.report||null,instances:items.length};
-        if(result.ok){data=Object.assign(new B.VertexData(),result.data);mineral={original,candidate:data,active:true,report:result.report};}
+        if(result.ok){data=Object.assign(new B.VertexData(),result.data);mineral={original,candidate:data,active:true,report:result.report,emission:result.emission};}
       }
 
       const lanternTorou=key==='lantern'&&worldIndex===0&&new URLSearchParams(location.search).get('lanternTorou')==='1'?buildLanternTorou(info.data):null;
@@ -1385,6 +1394,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
            archPlan=plan;chosenMat=premiumArchitecture.material;
          }
        }
+       if(mineral&&mineralGlow){data=Object.assign(new B.VertexData(),data,{uvs:mineral.emission.uvs});chosenMat=mineralGlow.material;}
        const mesh=geometry('classic / '+groupKey,data,chosenMat);
        if(archPlan)applyArchitectureUV(B,mesh,archPlan);
        let uploadWitness=null;
@@ -1501,6 +1511,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       if(useArch222&&items.length===1&&natureStatus.arch222?.[key]&&natureStatus.arch222[key].ok){batch.arch222={expected:data,matrix:items[0].matrix.slice(),sourceMaterial:chosenMat};}
       if(archPlan)batch.premiumArchitecture={counts:archPlan.counts,uvLength:archPlan.uvs.length};
       if(uploadWitness)batch.natureVertexUpload=uploadWitness;
+      if(mineral&&mineralGlow)batch.mineralGlow=true;
       if(mineral){Object.assign(natureStatus.mineralOutcrops[groupKey],{actualIndices:mesh.getTotalIndices(),actualVertices:mesh.getTotalVertices(),material:mesh.material.name,matrices:items.map(a=>a.matrix.slice())});
         if(params.get('mineralOutcropQA')==='1'){
           const pos=mineral.candidate.positions,minY=info.minY,bottom=[];
@@ -1529,7 +1540,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     if(villageRuinMat){villageRuinMat.diffuseTexture=null;villageRuinMat=null;}naturePools?.dispose();naturePools=null;livingNightCoverActive=false;natureRidgeMaterial=null;natureEmbeddedPeaks=0;
     deckBridges=[];bridgeCasters=[];nightLairCasters=[];bridgeState=null;bridgeVisuals=[];bridgeFragments=null;duelGround=null;
     for(const o of objects)o.dispose();
-    premiumArchitecture=null;
+    premiumArchitecture=null;mineralGlow=null;
     for(const m of materials)m.dispose();
     for(const t of textures)t.dispose();
     objects=[];materials=[];textures=[];batches=[];water=null;foam=null;riverMat=null;lastSky=null;nightGlowMat=null;
@@ -1745,7 +1756,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
   function update(v,sky=null){
     if(!valley)return;syncBridgeVisuals();syncBridgeDebris(v);
     if(sky!==lastSky&&riverMat){
-      naturePools?.update(sky);if(natureRidgeMaterial){const n=sky?.moonStrength||0;natureRidgeMaterial.emissiveColor.set(.019+.013*n,.026+.019*n,.029+.029*n);}
+      naturePools?.update(sky);if(mineralGlow){mineralGlow.level=mineralGlow.enabled?mineralGlowLevel(sky):0;mineralGlow.tex.level=mineralGlow.level;}if(natureRidgeMaterial){const n=sky?.moonStrength||0;natureRidgeMaterial.emissiveColor.set(.019+.013*n,.026+.019*n,.029+.029*n);}
       if(sky){riverMat.diffuseColor.set(...sky.waterTint);riverMat.emissiveColor.set(...sky.waterGlow)}
       else {riverMat.diffuseColor.set(1,1,1);riverMat.emissiveColor.set(.012,.045,.051)}
       if(nightGlowMat){
@@ -1871,8 +1882,17 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     };
     window.mineralOutcropInspect=()=>batches.filter(b=>b.mineral).map(b=>({key:b.key,active:b.mineral.active,report:b.mineral.report,contact:b.mineral.contact,vertices:b.mesh.getTotalVertices(),indices:b.mesh.getTotalIndices(),material:b.mesh.material.name,meshId:b.mesh.uniqueId,instances:b.mesh.thinInstanceCount,items:b.items.map(a=>({x:a.x,y:a.y,r:a.r,height:a.height,matrix:a.matrix})),shown:b.shown.length}));
   }
+  if(typeof window!=='undefined'&&new URLSearchParams(location.search).get('mineralGlowQA')==='1'){
+    window.mineralGlowInspect=()=>mineralGlow?{active:mineralGlow.enabled,level:mineralGlow.tex.level,texture: mineralGlow.tex.getSize(),material:mineralGlow.material.name,warmup:mineralGlow.warmup.slice(),pool:naturePools?.info(),groups:batches.filter(b=>b.mineralGlow).map(b=>({key:b.key,mat:b.mesh.material.name,vertices:b.mesh.getTotalVertices(),indices:b.mesh.getTotalIndices(),visible:b.mesh.thinInstanceCount,receiveShadows:b.mesh.receiveShadows,uvs:b.mesh.getVerticesData(B.VertexBuffer.UVKind)?.length??0,lit:!b.mesh.material.disableLighting})),borrowers:scene.meshes.filter(m=>m.material===mineralGlow.material).map(m=>m.name).sort(),lights:scene.lights.length}:null;
+    window.setMineralGlowQA=on=>{if(!mineralGlow)return false;mineralGlow.enabled=!!on;mineralGlow.level=on?mineralGlowLevel(lastSky):0;mineralGlow.tex.level=mineralGlow.level;naturePools?.setMineralGlow?.(!!on);return true;};
+  }
+  async function preflightMineralGlow(){
+    if(!mineralGlow)return;
+    const cam=scene.activeCamera,old=cam.mode,owned=batches.filter(b=>b.mineralGlow);
+    try{for(const mode of [B.Camera.ORTHOGRAPHIC_CAMERA,B.Camera.PERSPECTIVE_CAMERA]){cam.mode=mode;for(const b of owned){const n=b.mesh.thinInstanceCount;try{if(!n)b.mesh.thinInstanceCount=1;await b.mesh.material.forceCompilationAsync(b.mesh,{useInstances:true});mineralGlow.warmup.push({key:b.key,mode});}finally{b.mesh.thinInstanceCount=n;}}}}finally{cam.mode=old;}
+  }
   async function preflightPremiumArchitecture(){if(!premiumArchitecture)return;for(const b of batches)if(b.premiumArchitecture)for(const mesh of [b.mesh,b.ghost].filter(Boolean)){await mesh.material.forceCompilationAsync(mesh,{useInstances:true});}}
-  return {prepare,setup,update,clear,preflightBridgeFragments,preflightPremiumArchitecture,westBridgeLampAnchor:()=>valley&&natureActive?selectWestBridgeLamp(valley.bridges[0],batches,B.VertexBuffer.PositionKind):null,bindVillageRuinTrim:tex=>{if(villageRuinMat&&tex){villageRuinMat.diffuseTexture=tex;for(const b of batches)if(b.precinctRuin&&b.ghost)b.ghost.material.diffuseTexture=tex;}},shadowCasters:()=>batches.filter(b=>/^(sakura|maple|sakura-rich|maple-rich|sakura-landmark|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|ruin-smart|ruin-architect|lantern)$/.test(b.key)).map(b=>b.mesh).concat(bridgeCasters,nightLairCasters),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:bridgeState?.bridges.some(b=>!bridgeState.isPassable(b)&&bridgeState.onDeck(b,{x,y}))?valley.land(x,y):valley?.height(x,y)||0,
+  return {prepare,setup,update,clear,preflightBridgeFragments,preflightPremiumArchitecture,preflightMineralGlow,westBridgeLampAnchor:()=>valley&&natureActive?selectWestBridgeLamp(valley.bridges[0],batches,B.VertexBuffer.PositionKind):null,bindVillageRuinTrim:tex=>{if(villageRuinMat&&tex){villageRuinMat.diffuseTexture=tex;for(const b of batches)if(b.precinctRuin&&b.ghost)b.ghost.material.diffuseTexture=tex;}},shadowCasters:()=>batches.filter(b=>/^(sakura|maple|sakura-rich|maple-rich|sakura-landmark|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|ruin-smart|ruin-architect|lantern)$/.test(b.key)).map(b=>b.mesh).concat(bridgeCasters,nightLairCasters),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:bridgeState?.bridges.some(b=>!bridgeState.isPassable(b)&&bridgeState.onDeck(b,{x,y}))?valley.land(x,y):valley?.height(x,y)||0,
     info:()=>({naturePreview:{...natureStatus,active:!!natureActive},bridgeVisuals:bridgeVisuals.map(q=>({id:q.id,variant:q.variant,wear:q.wear||0,triangles:q.triangles,assemblyRequested:!!q.assemblyRequested,assemblyActive:!!q.assembly,assemblyPieces:q.assembly?.cache?.shownPieces??null,water:q.variant==='closed'||q.variant==='repairing',debris:q.rubble.isEnabled()})),terrainSource:source,waterCount:water?3:0,worldInstances,worldBatches:batches.length,farScenery:batches.filter(b=>b.far).map(b=>({key:b.key,count:b.far.count,triangles:b.far.count*b.far.triangles,active:b.far.mesh.isEnabled()})),droneCanopyFocus:lastDroneX,droneCanopyFaded,
       sceneryGLB:Object.keys(KIT).filter(key=>library.has(key)).length,sceneryPlaced:worldInstances,sceneryErrors:failures.size,
       nightPanels:batches.reduce((n,b)=>n+(b.light?.isEnabled()?b.light.thinInstanceCount:0),0),foliageLevels:batches.filter(b=>b.lods).map(b=>b.level),sceneryVisible:batches.reduce((n,b)=>n+b.shown.length,0)}),
