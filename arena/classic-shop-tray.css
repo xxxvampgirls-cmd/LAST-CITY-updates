@@ -24,7 +24,7 @@ body.inmatch #shop{
 #shop .lc-shop-item[aria-disabled="false"]{background:#234139;border-color:#80af97}
 #shop .lc-shop-close:focus-visible,#shop .lc-shop-item:focus-visible{outline:2px solid #ffdfa2;outline-offset:-2px}
 @media(orientation:landscape) and (max-height:520px){
- body.inmatch #shop{top:max(44px,calc(env(safe-area-inset-top) + 40px));width:min(276px,calc(100% - 16px));max-height:56.5%;padding:5px 6px;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+ body.inmatch #shop{top:max(44px,calc(env(safe-area-inset-top) + 40px));width:min(276px,calc(100% - 16px));max-height:min(56.5%,calc(100% - max(44px,env(safe-area-inset-top) + 40px) - 160px - env(safe-area-inset-bottom)));padding:5px 6px;text-size-adjust:100%;-webkit-text-size-adjust:100%}
  #shop .lc-shop-header h2{font-size:14px}
  #shop .lc-shop-close{min-height:33px}
  /* Reserve a small feedback area independently of the fallback font.
