@@ -28,7 +28,7 @@
           "gap": 0.011862298734424629,
           "scarfMotion": 0.006676398102694159,
           "floorRange": 0.04578730876930831,
-          "elapsedMs": 236.20000004768372
+          "elapsedMs": 302.7000000476837
         },
         {
           "action": "Sword_Attack_Standing",
@@ -45,7 +45,7 @@
           "gap": 0.018258147965354,
           "scarfMotion": 0.002027813323794536,
           "floorRange": 0.05679255737804632,
-          "elapsedMs": 125.39999997615814
+          "elapsedMs": 140.29999995231628
         },
         {
           "action": "Death01",
@@ -62,7 +62,7 @@
           "gap": 0.01315664457425232,
           "scarfMotion": 0.00006866641534997164,
           "floorRange": 0.4046441687761116,
-          "elapsedMs": 105.60000002384186
+          "elapsedMs": 115
         }
       ],
       "scarf": true,
@@ -91,7 +91,7 @@
             "phase": 0.8
           },
           "floorRange": 0.002286376782807721,
-          "elapsedMs": 661.8000000715256
+          "elapsedMs": 767.8000000715256
         },
         {
           "action": "Sword slash",
@@ -106,7 +106,7 @@
             "phase": 0.48
           },
           "floorRange": 0.012238526884017954,
-          "elapsedMs": 397.89999997615814
+          "elapsedMs": 421.5
         },
         {
           "action": "Sprint",
@@ -121,7 +121,7 @@
             "phase": 0.8
           },
           "floorRange": 0.08931463660518371,
-          "elapsedMs": 352.39999997615814
+          "elapsedMs": 377.6999999284744
         }
       ],
       "scarf": false,
@@ -150,7 +150,7 @@
             "phase": 0.16
           },
           "floorRange": 0.009989612311313156,
-          "elapsedMs": 368,
+          "elapsedMs": 410,
           "socketMin": 0.8008925114894195,
           "socketMax": 0.8008925825862147
         },
@@ -167,7 +167,7 @@
             "phase": 0.64
           },
           "floorRange": 0.00024901019103379856,
-          "elapsedMs": 132.59999990463257,
+          "elapsedMs": 98.89999997615814,
           "socketMin": 0.800892679964678,
           "socketMax": 0.8008927638220421
         },
@@ -184,7 +184,7 @@
             "phase": 0.48
           },
           "floorRange": 0.17630164826779335,
-          "elapsedMs": 75.30000007152557,
+          "elapsedMs": 80.19999992847443,
           "socketMin": 0.800892587172915,
           "socketMax": 0.8008927638220421
         },
@@ -201,7 +201,7 @@
             "phase": 0.48
           },
           "floorRange": 0.1746294328744391,
-          "elapsedMs": 81.29999995231628,
+          "elapsedMs": 92.60000002384186,
           "socketMin": 0.8008924880395117,
           "socketMax": 0.8008926378660953
         }
@@ -225,7 +225,7 @@
           "stretch": 1,
           "worst": null,
           "floorRange": 0.0626232573803923,
-          "elapsedMs": 292.2000000476837
+          "elapsedMs": 305.39999997615814
         },
         {
           "action": "Robot_Punch",
@@ -233,7 +233,7 @@
           "stretch": 1,
           "worst": null,
           "floorRange": 0.16515070784682034,
-          "elapsedMs": 36.59999990463257
+          "elapsedMs": 31.100000023841858
         },
         {
           "action": "Robot_Death",
@@ -241,7 +241,7 @@
           "stretch": 1,
           "worst": null,
           "floorRange": 0.15339187633242637,
-          "elapsedMs": 9.300000071525574
+          "elapsedMs": 6.800000071525574
         }
       ],
       "scarf": false,
@@ -270,7 +270,7 @@
             "phase": 0.64
           },
           "floorRange": 0.0006084650287012138,
-          "elapsedMs": 155.39999997615814
+          "elapsedMs": 159.5
         },
         {
           "action": "attack",
@@ -285,7 +285,7 @@
             "phase": 0.48
           },
           "floorRange": 0.00042460474310582224,
-          "elapsedMs": 56.700000047683716
+          "elapsedMs": 48.5
         },
         {
           "action": "death",
@@ -300,7 +300,7 @@
             "phase": 0.8
           },
           "floorRange": 0.000405745353371198,
-          "elapsedMs": 32.5
+          "elapsedMs": 26.5
         },
         {
           "action": "run",
@@ -315,13 +315,101 @@
             "phase": 0.98
           },
           "floorRange": 0.0021391806586787037,
-          "elapsedMs": 32.199999928474426
+          "elapsedMs": 28.5
         }
       ],
       "scarf": false,
       "transferred": 57,
       "sha256": "ac78f3102ff11f64f0cb8a4ea11a7d7a1f56bafa0b39e978ef2ca257ec8d4958",
       "image": "e5f4ff546fa0d6cfeb29fa7f33793ac104909e82026bee74d2b0a9d6fa5686b3"
+    },
+    "forge-one": {
+      "profile": {
+        "id": "party-1",
+        "family": "human"
+      },
+      "vertices": 3342,
+      "bad": 0,
+      "adjusted": 0,
+      "actions": [
+        {
+          "action": "Walking_A",
+          "peak": 0.6580365320108446,
+          "stretch": 1.9360227183382976,
+          "worst": {
+            "mesh": 4,
+            "edge": [
+              278,
+              231
+            ],
+            "phase": 0.8
+          },
+          "floorRange": 0.005804764953188303,
+          "elapsedMs": 315.2000000476837
+        },
+        {
+          "action": "1H_Melee_Attack_Chop",
+          "peak": 0.6433435371097298,
+          "stretch": 1.752134713183436,
+          "worst": {
+            "mesh": 1,
+            "edge": [
+              115,
+              106
+            ],
+            "phase": 0.64
+          },
+          "floorRange": 0.0016926614702779928,
+          "elapsedMs": 103.89999997615814
+        }
+      ],
+      "scarf": false,
+      "sha256": "bf14353883e60d913f588ec3143fd7cf8d4249500f3240a92fd4a38292fd1bd4",
+      "image": "08a0d10a345d0594c941e91b0f67e70017529ef574c4c0627c6aee99ac04bd7d"
+    },
+    "forge-two": {
+      "profile": {
+        "id": "party-1",
+        "family": "human"
+      },
+      "vertices": 3342,
+      "bad": 0,
+      "adjusted": 0,
+      "actions": [
+        {
+          "action": "Walking_A",
+          "peak": 0.6580365320108446,
+          "stretch": 1.9360227183382976,
+          "worst": {
+            "mesh": 4,
+            "edge": [
+              278,
+              231
+            ],
+            "phase": 0.8
+          },
+          "floorRange": 0.005212564365586235,
+          "elapsedMs": 324
+        },
+        {
+          "action": "2H_Melee_Attack_Chop",
+          "peak": 0.8868904641229808,
+          "stretch": 1.8821594691129082,
+          "worst": {
+            "mesh": 0,
+            "edge": [
+              44,
+              54
+            ],
+            "phase": 0.48
+          },
+          "floorRange": 0.007392485787368097,
+          "elapsedMs": 29.899999976158142
+        }
+      ],
+      "scarf": false,
+      "sha256": "43b3cfbf587fb36f46f167015573eaa83430335491fe1c0908f91b0023db2129",
+      "image": "066907f441087ccd5685ef2d99231ff0f64a3a3af3382e08b6c67d362de03143"
     },
     "ninja-relaxed": {
       "profile": {
@@ -347,7 +435,7 @@
           "gap": 0.011862298734424629,
           "scarfMotion": 0.006676398102694159,
           "floorRange": 0.04578730876930831,
-          "elapsedMs": 242.5
+          "elapsedMs": 250.39999997615814
         },
         {
           "action": "Sword_Attack_Standing",
@@ -364,7 +452,7 @@
           "gap": 0.018258147965354,
           "scarfMotion": 0.002027813323794536,
           "floorRange": 0.05679255737804632,
-          "elapsedMs": 110.10000002384186
+          "elapsedMs": 120.20000004768372
         },
         {
           "action": "Death01",
@@ -381,7 +469,7 @@
           "gap": 0.01315664457425232,
           "scarfMotion": 0.00006866641534997164,
           "floorRange": 0.4046441687761116,
-          "elapsedMs": 107.69999992847443
+          "elapsedMs": 106.60000002384186
         }
       ],
       "scarf": true,
@@ -393,11 +481,11 @@
     "acceptance": false,
     "art": "HOLD",
     "files": {
-      "characters.json": "4220424980c6d47bac9a175222590cd74d99b9a37f3a187164d6c5ad1adfed65",
-      "frames.json": "cd46f975fe8e7ebf257d9d4016f2b26dfa9a12c39895ce46fdb8e5c169f2e4ee",
-      "local-game/frames.json": "59d31d14b1f3249d520fb97e05f168615e95a72eb66a6de9db95f549ce3471e7",
-      "local-game/local-game.json": "7c1709b0395f394e0d3a8cb11b0be3edc541af88d862479c480a11376a831f9d",
-      "metrics.json": "3b145c7035599662c03c9e23e324f0b3f4cfa420a33c4e0a9151f507bb9abcfb",
+      "characters.json": "e862bc43e34ad3e2116abe65ae44626e141da6e2e8a3c61f798b11bd55700daa",
+      "frames.json": "aa234dd88bba161e9bbf63d5a301b14fcaf51f9b0a4dbf976907d2989a1c8fb7",
+      "local-game/frames.json": "4bc6a963d69ead48803a6f4398fa811ee649a9d06cbb37b675f0c42705b08f5a",
+      "local-game/local-game.json": "a6e0da9c230c94f4958c6ec6bb4a153faa98e5698ecccc0ceb3e9e18c27a7a60",
+      "metrics.json": "d3da23a412be55d80c57e9ac3236d6453549188f969e9f0cd4fa85f02f750d18",
       "world.json": "1cc67a85752580ca2237b7622cf583871cebb45385f83c9433de9f1bf5edede0"
     },
     "images": {
@@ -408,13 +496,15 @@
       "House4_Ruin.png": "4299b1b4a2c9076c813db281f25031d312551fa4bc54fda16b1281f736eaa1f8",
       "Pond.png": "1b2cf2e56322d29e936a6f58336bf394e1305311398444f15a82a46c42885c54",
       "River.png": "e4e720396e27077d49ac28b47a53152237cbe979b0d86f35ece2c3de3f823587",
+      "forge-one.png": "08a0d10a345d0594c941e91b0f67e70017529ef574c4c0627c6aee99ac04bd7d",
+      "forge-two.png": "066907f441087ccd5685ef2d99231ff0f64a3a3af3382e08b6c67d362de03143",
       "fox.png": "e5f4ff546fa0d6cfeb29fa7f33793ac104909e82026bee74d2b0a9d6fa5686b3",
-      "local-game/fx-cast.png": "93a95b403e1f162fcf7457e143a6d36732425824180a503e8e04e633c975b887",
-      "local-game/fx-dash.png": "5c6a8914574cc737696542750aef66b7ac1131273f738ceba50a2de609c3239b",
-      "local-game/fx-ray.png": "61dcd97ec53f3f785bb407feac02e01e5b8517a5c76b7ba7eeeb62475e7f22f8",
-      "local-game/fx-strike.png": "61dcd97ec53f3f785bb407feac02e01e5b8517a5c76b7ba7eeeb62475e7f22f8",
-      "local-game/fx-ultimate.png": "367d91b93a2a44479537e8b7cac560d7518eb51cb956b38d1d5f02cd4f8866c2",
-      "local-game/fx-windup.png": "93a95b403e1f162fcf7457e143a6d36732425824180a503e8e04e633c975b887",
+      "local-game/fx-cast.png": "8786c57994da572a8466c6f1b5489c475bc94474bffd8e19df75d7a4547e8681",
+      "local-game/fx-dash.png": "dda57a2532e66189e278f1893f928b9a785becb64f37a1b3488708fc8bfdc497",
+      "local-game/fx-ray.png": "242dfd2133362790e41b5ef296a1a88ae4329f0afc8a35e6213932ef5b5dbd8c",
+      "local-game/fx-strike.png": "242dfd2133362790e41b5ef296a1a88ae4329f0afc8a35e6213932ef5b5dbd8c",
+      "local-game/fx-ultimate.png": "6caf8bd91ea988c3cd27f58e2a839eb66b1edfcfd8692b71d74e5ce2674c7346",
+      "local-game/fx-windup.png": "8786c57994da572a8466c6f1b5489c475bc94474bffd8e19df75d7a4547e8681",
       "ninja-relaxed.png": "8b17faae905f9f102db0244ccad1fa89a35def4a1b85c4fd032f5f492ba01578",
       "ninja.png": "a4b3447bb9b5bd5fa10e484c4a20df5db4240c6d23d966812bb4dfef42619d1a",
       "retro.png": "34f485b0f4152ffb890bfc9aa38dee7d617db6ff57f4cd6a1a212cc21da2970d",
@@ -430,27 +520,27 @@
       "CHARACTER"
     ],
     "scripts": {
-      "../arena/character-rig.mjs": "268e82965016dfacdc09223549a3d2f675d92b3412690152a4fdc6f1bfc61446",
-      "../arena/forge/recipe.mjs": "f9427ee47de3a9636dc0630527d3b1287cbbc6d1af93b9f9ea595dda5dc34b75",
-      "premium-characters.mjs": "a46958c121e153c2d18e51f1f69996e0a28ddbacaab2a6ab8af63d396f381ada",
+      "../arena/character-rig.mjs": "2cdb2b23f43e2811b3fac5c21e35ba0f769d9739c9e04ccec1e3d8606aedb606",
+      "../arena/forge/recipe.mjs": "66703600a857cd1f3894d8e5b9d7c73c573000d30f941aa345a03350874db978",
+      "premium-characters.mjs": "357fb9c3b1764cc3e2bb67a8aafd4ed84168290317f5bd002e313e74b79e06b3",
       "premium-effects.mjs": "9d8dec5b1cc629a82fe26cc81ff4aa3199dea62a0ce14a4b64459946a1d13601",
       "premium-materials.mjs": "335621d801f8748a379ff1de81b194ae3f2042cca42162a6d031610fdb9302bd",
       "premium-weights.mjs": "ad72cc9e0d2aa3094c54e5441591327cd09dc685ba94e6e7eee16925eecd2bda",
       "spy-local-game.mjs": "565bd5a74a5eef99bbc2d97fc2d1e48f01aa76bcd5497a9423f3504dcee2d5bd",
       "studio-premium.mjs": "5ddf5d5c02669bfd4047dc468ee9cc9a32fcf9c7dea636b4c344406c1fc551b4",
-      "studio-premium.py": "759a7df164ddfee55dab9e0ff778d6a858d57e10518345de633b8eadcc45361e"
+      "studio-premium.py": "8f036c701c451000e1364fdc57637d057d57e4d6d20aa1bfd305a88ed71d155f"
     },
     "status": "LOCAL_ONLY"
   },
   "playerSpy": {
     "version": "172-dev",
     "trace": {
-      "renders": 100,
+      "renders": 98,
       "flags": {
-        "ray": 16,
-        "strike": 35,
-        "windup": 39,
-        "cast": 29,
+        "ray": 15,
+        "strike": 33,
+        "windup": 38,
+        "cast": 28,
         "ultimate": 34,
         "dash": 14
       },
@@ -459,30 +549,30 @@
       "webgl": 2
     },
     "errors": [],
-    "displacement": 467.72759251941267,
+    "displacement": 471.3574681646964,
     "combat": {
       "ray": {
-        "time": 3.1160666665712946,
+        "time": 3.2140333333810114,
         "triangles": 14,
         "bytes": 1008,
         "flags": [
           "ray",
           "strike"
         ],
-        "sha256": "61dcd97ec53f3f785bb407feac02e01e5b8517a5c76b7ba7eeeb62475e7f22f8"
+        "sha256": "242dfd2133362790e41b5ef296a1a88ae4329f0afc8a35e6213932ef5b5dbd8c"
       },
       "strike": {
-        "time": 3.1160666665712946,
+        "time": 3.2140333333810114,
         "triangles": 14,
         "bytes": 1008,
         "flags": [
           "ray",
           "strike"
         ],
-        "sha256": "61dcd97ec53f3f785bb407feac02e01e5b8517a5c76b7ba7eeeb62475e7f22f8"
+        "sha256": "242dfd2133362790e41b5ef296a1a88ae4329f0afc8a35e6213932ef5b5dbd8c"
       },
       "windup": {
-        "time": 3.4160666665712935,
+        "time": 3.5140333333810103,
         "triangles": 290,
         "bytes": 20880,
         "flags": [
@@ -490,10 +580,10 @@
           "cast",
           "strike"
         ],
-        "sha256": "93a95b403e1f162fcf7457e143a6d36732425824180a503e8e04e633c975b887"
+        "sha256": "8786c57994da572a8466c6f1b5489c475bc94474bffd8e19df75d7a4547e8681"
       },
       "cast": {
-        "time": 3.4160666665712935,
+        "time": 3.5140333333810103,
         "triangles": 290,
         "bytes": 20880,
         "flags": [
@@ -501,25 +591,25 @@
           "cast",
           "strike"
         ],
-        "sha256": "93a95b403e1f162fcf7457e143a6d36732425824180a503e8e04e633c975b887"
+        "sha256": "8786c57994da572a8466c6f1b5489c475bc94474bffd8e19df75d7a4547e8681"
       },
       "ultimate": {
-        "time": 4.082666666571292,
+        "time": 4.180633333381007,
         "triangles": 160,
         "bytes": 11520,
         "flags": [
           "ultimate"
         ],
-        "sha256": "367d91b93a2a44479537e8b7cac560d7518eb51cb956b38d1d5f02cd4f8866c2"
+        "sha256": "6caf8bd91ea988c3cd27f58e2a839eb66b1edfcfd8692b71d74e5ce2674c7346"
       },
       "dash": {
-        "time": 6.7326666665712835,
+        "time": 6.880933333380996,
         "triangles": 14,
         "bytes": 1008,
         "flags": [
           "dash"
         ],
-        "sha256": "5c6a8914574cc737696542750aef66b7ac1131273f738ceba50a2de609c3239b"
+        "sha256": "dda57a2532e66189e278f1893f928b9a785becb64f37a1b3488708fc8bfdc497"
       }
     }
   }
