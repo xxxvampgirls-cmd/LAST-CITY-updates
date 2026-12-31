@@ -4,7 +4,7 @@
 // No game source edits, no media requests, no physical FPS claim.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
 const cfg=require('./pins.json');
-const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||'qa-grass-cull-evidence');
+const root=path.resolve(__dirname,'../../arena'),repo=path.resolve(root,'..'),output=path.resolve(process.env.QA_MASS_OUT||'qa-animation-clock-evidence');
 const git=(...a)=>execFileSync('git',a,{cwd:repo,maxBuffer:32*1024*1024}).toString();
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),blob=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const media=/\.(?:mp3|ogg|wav|m4a|aac|flac|opus|mp4|webm)(?:\?|$)/i;
@@ -23,7 +23,7 @@ for(const [route,[file,digest]] of Object.entries(routes)){assert.equal(sha(fs.r
 if(process.argv.includes('--verify-routes')){console.log('All exact override route hashes verified: '+Object.keys(routes).length);process.exit(0);}
 const {chromium}=require('playwright-core');
 fs.mkdirSync(output,{recursive:true});
-const report={scope:'existing .11.5 exact grass culling same-boot native parity; no deployment or physical FPS claim',status:'HOLD',base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
+const report={scope:'existing .11.5 QA animation clock calibration and exact grass culling pixel witness; no deployment or physical FPS claim',status:'HOLD',base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
 const save=()=>{fs.writeFileSync(path.join(output,'receipt.json.tmp'),JSON.stringify(report,null,2));fs.renameSync(path.join(output,'receipt.json.tmp'),path.join(output,'receipt.json'))};
 let browser,server,p;
 (async()=>{try{
@@ -62,12 +62,12 @@ let browser,server,p;
  await p.goto(url,{waitUntil:'domcontentloaded',timeout:90000});await p.waitForFunction(()=>window.BABYLON&&window.LAST_CITY_TEST&&document.querySelector('#lobby [data-action=play]'),null,{timeout:90000});if(await p.locator('#skipIntro').isVisible())await p.locator('#skipIntro').click();
  const start=Date.now();await play().click({timeout:45000});await p.waitForFunction(()=>inMatch&&active3D&&!assetLoading&&time>.25&&modernRenderer?.info().riggedHeroes===10&&!$('artScene').hidden,null,{timeout:300000});
  report.readyMs=Date.now()-start;report.ready=await p.evaluate(()=>({valid,lab:CLASSIC_LAB_BUILD,hero:player.i,side,rigs:modernRenderer.info().riggedHeroes,factory:window.premiumEffectFactoryInspect?.()}));assert.ok(report.ready.valid&&report.ready.lab==='046.11.5'&&report.ready.hero===0&&report.ready.side===0&&report.ready.rigs===10);save();
- const {captureGrassNative}=await import('./capture-grass-native.mjs'),{captureClassic}=await import('./capture-classic.mjs'),{captureWestCheckpoints}=await import('./capture-west-checkpoints.mjs');
+ const {captureAnimationClock}=await import('./capture-animation-clock.mjs'),{captureClassic}=await import('./capture-classic.mjs'),{captureWestCheckpoints}=await import('./capture-west-checkpoints.mjs');
  const prior=await p.evaluate(()=>{const s={paused,freezeUntil,accumulator};paused=true;freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;return s;});
- try{report.grass=await captureGrassNative(p,output,cfg.base,captureClassic,captureWestCheckpoints,groups=>{report.grassGroups=groups;save()});}
+ try{report.animationClock=await captureAnimationClock(p,output,cfg.base,captureClassic,captureWestCheckpoints,groups=>{report.animationGroups=groups;save()});}
  finally{await p.evaluate(s=>{paused=s.paused;freezeUntil=s.freezeUntil;accumulator=s.accumulator},prior);}
  save();
- report.gates={actualGame:report.ready?.valid===true&&report.ready?.rigs===10,actualFrames:report.grass?.groups?.length===6&&report.grass.groups.every(g=>g.frames.length===3),exactVisibility:report.grass?.allParity===true&&report.grass?.inputUnchanged===true,exactRoutes:Object.keys(routes).every(n=>Object.entries(report.sourceRows).some(([k,v])=>k.startsWith('/'+n)&&v.override&&v.served>0)),strictReady:report.readyMs<=90000,noErrors:!report.errors.length};
+ report.gates={actualGame:report.ready?.valid===true&&report.ready?.rigs===10,actualFrames:report.animationClock?.groups?.length===2&&report.animationClock.groups.every(g=>g.frames.length===5),frozenPixels:report.animationClock?.restored===true&&report.animationClock?.groups?.every(g=>Object.values(g.gates).every(Boolean)),exactRoutes:Object.keys(routes).every(n=>Object.entries(report.sourceRows).some(([k,v])=>k.startsWith('/'+n)&&v.override&&v.served>0)),strictReady:report.readyMs<=90000,noErrors:!report.errors.length};
  report.status=Object.values(report.gates).every(Boolean)?'NATIVE_PASS_PENDING_ART':'HOLD';save();console.log(JSON.stringify(report.gates));if(report.status==='HOLD')process.exitCode=1;
  }catch(e){report.status='HOLD';report.error=e.stack;save();console.error(e.stack);process.exitCode=1}
  finally{await browser?.close();if(server)await new Promise(r=>server.close(r))}

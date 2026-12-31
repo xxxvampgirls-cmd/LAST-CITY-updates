@@ -23,23 +23,25 @@ jobs:
       - name: Exact source preflight
         run: |
           cd tests/factory-real-production
-          echo '7165758e4817bf367aa9c5d92bdfb92c829c4533dd03c68c79b21c1ed6b904c0  run.cjs' | sha256sum -c -
-          echo 'eb0cf83b130ae35fca0eff9afafc39058acd91f5d56d75d7809ce5f2dcdd8bb9  pins.json' | sha256sum -c -
-          echo '44f13d2ba08f2dc84570dc5542b3872fd4773663e31717fd8982ed19f643e6f0  capture-classic.mjs' | sha256sum -c -
+          echo '9d23ae2f040a00596b4d4863829d941aa6a848656d42e2e732a846f8cf5ff5c9  run.cjs' | sha256sum -c -
+          echo '1c83cbe348f5b9f8576f65fa931c29b7a930fb0e745c4034b9206f890861ab40  pins.json' | sha256sum -c -
+          echo '939be15004ab8b2c030a0b25dc98142af545080c84414aca0aa1c4a7e6830805  capture-classic.mjs' | sha256sum -c -
           echo 'ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68  capture-west-checkpoints.mjs' | sha256sum -c -
-          echo '253120a955a3e6b8d72e0247a8cda5d2a79a7b03c4c4554a4f531564c89c0f5c  capture-grass-native.mjs' | sha256sum -c -
+          echo 'b653a69c106d17af5f239fa84f1241f571426542b5d98102d72fd9b955178240  capture-animation-clock.mjs' | sha256sum -c -
+          echo '213f4c8013b4eec238c1bc0736385b6ea0c2f2bc8960625b7670c4e21048e868  test-clock-compare.mjs' | sha256sum -c -
           echo '9fdb1306e1fd70e1ea40b26d64b8ae19f9c34daf6d3e7d51f2ae3e0affeddd98  classic-world.culling.audit.candidate.mjs' | sha256sum -c -
           echo '9a929159fcddedb5742202d10cf38970cb893113ccd22fe3a69eb2e951176e3d  visibility-cells.mjs' | sha256sum -c -
           node --check run.cjs
           for f in *.mjs; do node --check "$f"; done
           node run.cjs --verify-routes
+          node --test test-clock-compare.mjs
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Actual grass visibility conservative culling parity
+      - name: Actual QA visual clock calibration and grass pixel proof
         run: node tests/factory-real-production/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-grass-cull-native
-          path: qa-grass-cull-evidence/
+          name: qa-animation-clock-native
+          path: qa-animation-clock-evidence/
           if-no-files-found: warn

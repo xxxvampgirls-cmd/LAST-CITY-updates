@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {compareAnimationClock} from './capture-animation-clock.mjs';
+function sample(){const base={native:true,poseMeshCount:10,actor:{x:1},camera:{m:[1]},light:{},resolution:[1200,554],time:150,phase:'day',draws:10,indices:123,animatables:[[1,null]],audit:{records:[{acceptedSame:true,shownSame:true,nearSame:true,fadedSame:true,ghostSame:true,used:true,items:876,cells:65,coarseChecks:65,candidateChecks:200,legacyChecks:876}]}};
+ return [{...base,animationsEnabled:true,poseSha256:'p1',sha256:'x1'},{...base,animationsEnabled:true,poseSha256:'p2',sha256:'x2'},...Array.from({length:3},()=>({...base,animationsEnabled:false,poseSha256:'p3',sha256:'x3'}))];}
+test('requires actual five frame witnesses',()=>assert.throws(()=>compareAnimationClock(sample().slice(1))));
+test('clock freeze plus real no-op and candidate parity',()=>assert.ok(Object.values(compareAnimationClock(sample()).gates).every(Boolean)));
+test('rejects pixel drift even if pose stable',()=>{let q=sample();q[4].sha256='changed';const g=compareAnimationClock(q).gates;assert.equal(g.frozen,true);assert.equal(g.noOpRollback,false);assert.equal(g.pixels,false);});
+test('rejects unobserved drift and changed context',()=>{let q=sample();q[1].poseSha256=q[0].poseSha256;q[3].draws++;const g=compareAnimationClock(q).gates;assert.equal(g.observedDrift,false);assert.equal(g.context,false);});
+test('rejects changed pose or failed ordered visibility',()=>{let q=sample();q[3].poseSha256='changed';q[3].audit={records:[{...q[3].audit.records[0],shownSame:false}]};const g=compareAnimationClock(q).gates;assert.equal(g.frozen,false);assert.equal(g.auditExact,false);});

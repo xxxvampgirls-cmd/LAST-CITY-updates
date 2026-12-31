@@ -13,5 +13,5 @@
       "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea"
     }
   },
-  "integration": "actual .11.5 only grass conservative culling with shadow parity audit"
+  "integration": "actual .11.5 QA calibration: freeze Babylon render animation only after simulation freeze, reversible; exact grass source unchanged"
 }
