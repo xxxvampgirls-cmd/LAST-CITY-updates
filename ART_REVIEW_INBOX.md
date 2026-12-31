@@ -1216,3 +1216,24 @@ Second distinct SOUTH native run52942450703 A/B actual8 PNG hashes verified. A18
 - LAB046115-south-horizon-night-third-A0.png — libfile_40f07097f74c8191a635e2a76eb69c47
 - LAB046115-south-horizon-night-third-B0.png — libfile_24fa0aa456308191864ff1fd258178d4
 - LAB046115-south-horizon-day-third-comparison.jpg — libfile_52452430f9b881919b90d3bb5f0c5f7d
+
+
+## 31 Dec 12:10 IL — authentic lair R7 and SMART UI screenshots / independent review pending
+R7 lair exact source activation after current contact fingerprint match. All16 original PNG checks verified; visible old angular196→new layered326-triangle arch; sharedRoutes, coverage/nav/restored/noOp/stage/geometry/changed true, context and budget false, strict software ready188.329/176.982s>90. HOLD, not personal preview. A/B18320628253 SHA8bf7b09df1bb45df0becd06e20a282762011e0fc7ae68419b54da0ce014d6dbe and18320579942 SHA3d1306efe602da7d6a828336ae50dabdbbe8b80bd59fb86038cb674ffdc3de62. Owner saw West comparison. GPT: evaluate silhouette, grounding, natural strata/day-night, do not accept based on counts; external delivery not confirmed. Selected exact originals (A/B), comparisons separately labelled:
+- LAB-east-lair-current-day-third-A0.png — libfile_d0f5d4c7e058819195c028d622b7407e
+- LAB-east-lair-current-day-third-B0.png — libfile_ba53f82e5dd88191a4c2b8306bd4b7ec
+- LAB-east-lair-current-night-third-A0.png — libfile_2a67160e9f148191a69b69866e9f3f53
+- LAB-east-lair-current-night-third-B0.png — libfile_824208f96ce881919ed987a24e0f95e8
+- LAB-west-lair-oblique-day-third-A0.png — libfile_0976a4e8ecd081919942972caa079e0f
+- LAB-west-lair-oblique-day-third-B0.png — libfile_293ff2c254e8819192b8ba0498d97700
+- LAB-west-lair-oblique-night-third-A0.png — libfile_67e0a2cae8688191889a9c10bcdb4fc9
+- LAB-west-lair-oblique-night-third-B0.png — libfile_9c6a401d22e48191b93395e672272d4b
+- LAB-east-lair-current-day-third-comparison.jpg — libfile_c8e61b59b578819182ffdb0747703015
+- LAB-west-lair-oblique-day-third-comparison.jpg — libfile_3c0629ac2ec4819198411f0f80fd49fe
+SMART UI: 16/16 actual observed input checks passed; earned purchase/lv5 not observed, software ready152.105s HOLD. GPT evaluate readability/manual control on original captures, not art approval. Actual screenshots:
+- LAB-hud-initial.png — libfile_afc896cb00d4819185b44cf5528d46dd
+- LAB-shop-insufficient.png — libfile_93c0716e25cc8191acdefe7400fff2c7
+- LAB-shop-open.png — libfile_1e129440544c819187bc92f4dca13280
+- LAB-two-fingers-moving-attack.png — libfile_6e29a13c4c9c8191b390fe52279da96f
+- LAB-ultimate-cooldown.png — libfile_c289e77c9eb88191b1334e336ef4b271
+- LAB-ultimate-preview.png — libfile_b843a8b057888191af5eabb8e106b3a2
