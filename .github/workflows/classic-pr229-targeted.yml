@@ -16,16 +16,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: hot-pine
-            path: tests/factory-real-production-fastqa-hot-pine
+          - package: quick-natural-1x
+            path: tests/smart-combat-ui/quick-purchase-natural-1x
             base: a71a22d0096f517f996798521b1166415fde208f
-            entry: benchmark.cjs
-          - package: fast-pace
-            path: tests/factory-real-production-fastqa-pace
-            base: 387d76f9cfcb6a3515c846b1d7a986a56808faf8
-            entry: run-pace-benchmark.cjs
+            entry: run.cjs
     env:
       QA_REPO_ROOT: ${{ github.workspace }}
+      QA_ECONOMY_OUT: qa-sync-evidence
       QA_MASS_OUT: qa-sync-evidence
       QA_PACE_OUT: qa-sync-evidence
     steps:
@@ -33,10 +30,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only approved FAST QA measurement
+      - name: Only new actual shop measurement
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[FAST-QA-Benchmark]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Quick-Natural-1x]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -45,9 +42,9 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin ${{ matrix.base }}
           git checkout ${{ matrix.base }} -- arena
-      - name: Exact hot source preflight
-        if: steps.fixture_scope.outputs.run == 'true' && matrix.package == 'hot-pine'
-        run: node ${{ matrix.path }}/run.cjs --verify-routes
+      - name: Exact unchanged candidate input preflight
+        if: steps.fixture_scope.outputs.run == 'true'
+        run: node ${{ matrix.path }}/run.cjs --verify-inputs
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'
