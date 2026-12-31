@@ -1120,3 +1120,15 @@ Actual native A/B combined independent WORLD/ARCH test on published .11.5 base 9
 - LAB046115-ore-central-overhead-night-1-comparison.jpg — libfile_c21045180c40819196684efabb565b4b
 - LAB046115-ore-central-overhead-night-overhead-A0.png — libfile_c1f9d6ea08cc8191b4d63fb177629b96
 - LAB046115-ore-central-overhead-night-overhead-B0.png — libfile_422d5b39b2088191bc4e414ac57607dd
+
+
+## PLAYER SPY supplemental actual 3D battle evidence (31 Dec 11:00 IL; not comparative art acceptance)
+Minion target optimization exact candidate14aecf5680a03403da7a272507cb4522f78f3fc62956f521450d756f6f6c3e4c in native 5x5 run52934904638 artifact18317802018. Full match 5:59, score19:6, 9 functional gates, no JS errors, software startup188.863s HOLD, Balanced1198×552, no physical FPS claim. Originals below (8 SHA verified). Existing actual combat frame23 reveals industrial tower body and apparent purple crystalline circular slab; independent package to inspect coordinates, don't duplicate accepted/in-flight work. These are not A/B images, no artistic improvement claim. 
+- LAB046115-optimized-minion-initial-native.png — libfile_496b9b16b470819191444e9e171289e6
+- LAB046115-optimized-minion-native-match-0.png — libfile_aad22343a85081918924b12d26bf4f9f
+- LAB046115-optimized-minion-native-match-1.png — libfile_1a65a5d9cd9c81918f2a8c7048289a11
+- LAB046115-optimized-minion-native-match-2.png — libfile_a5460539e8488191a899e8f990f2324d
+- LAB046115-optimized-minion-natural-combat-13.png — libfile_50c6546aef40819196592a82baf08f50
+- LAB046115-optimized-minion-natural-combat-14.png — libfile_e10515f1eebc819182819a57ba58bd58
+- LAB046115-optimized-minion-natural-combat-23.png — libfile_b300aa04f220819194c439f61d90d629
+- LAB046115-optimized-minion-natural-combat-24.png — libfile_03b56cb4a68c8191b5072b6da70b9714
