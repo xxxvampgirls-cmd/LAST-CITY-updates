@@ -1,8 +1,8 @@
-name: Classic House Native Contact (CI only)
+name: Classic Owner Cover Material Contrast (CI only)
 on:
   pull_request:
     paths:
-      - 'tests/house-contact-431/**'
+      - 'tests/owner-cover-contrast/**'
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
@@ -20,18 +20,19 @@ jobs:
         with:
           node-version: '22'
       - run: git fetch --no-tags --depth=1 origin 7e32c9ba1884bdda8642a89d4f2717acda7b449b
-      - name: Generate exact own model privately and verify corrected orientation
+      - name: Exact source and original behavior checks
         run: |
-          node --check tests/house-contact-431/run.cjs
-          python tests/house-contact-431/repair-foundation.py arena/assets/world/Buildings/House1-Codex228.glb /tmp/House1-Codex228-outward.glb --receipt /tmp/house-source-receipt.json
-          echo 'bbc40ec4a533ed7bc088c5f210619c4cc6562eefa72f40be10483ed5433fc04b  /tmp/House1-Codex228-outward.glb' | sha256sum -c -
+          node --check tests/owner-cover-contrast/run.cjs
+          node -e "const fs=require('fs');fs.writeFileSync('/tmp/owner-cover-engine.mjs',require('./tests/owner-cover-contrast/transform-engine.cjs')(fs.readFileSync('arena/babylon-engine.mjs')))"
+          node --check /tmp/owner-cover-engine.mjs
+          node --test tests/owner-cover-contrast/contrast.test.mjs
       - run: npm install --no-save playwright-core@1.55.1
       - run: npx playwright-core install --with-deps chromium
-      - name: Native single house and same legal camera day/night ground witnesses
-        run: node tests/house-contact-431/run.cjs
+      - name: One browser, two real cover sites, fixed day/night overhead/third and legal entry/exit
+        run: node tests/owner-cover-contrast/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa-house-contact-evidence
-          path: qa-house-contact-evidence/
+          name: qa-owner-cover-contrast-evidence
+          path: qa-owner-cover-contrast-evidence/
           if-no-files-found: warn
