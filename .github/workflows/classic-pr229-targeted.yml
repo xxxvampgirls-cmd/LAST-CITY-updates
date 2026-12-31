@@ -16,10 +16,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: exterior-foundation-package
+          - package: village-shoulder-package
             path: tests/smart-combat-ui/character-combat-package
             base: a71a22d0096f517f996798521b1166415fde208f
-            entry: run-exterior-foundation.cjs
+            entry: run-village-shoulder.cjs
     env:
       QA_REPO_ROOT: ${{ github.workspace }}
       QA_ECONOMY_OUT: qa-sync-evidence
@@ -30,10 +30,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only new actual exterior foundation package
+      - name: Only new actual village shoulder package
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Exterior-Foundation-Package-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Village-Shoulder-Package-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -45,9 +45,9 @@ jobs:
       - name: Exact integrated source preflight
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          node --test ${{ matrix.path }}/exterior-foundation.test.mjs
-          node --check ${{ matrix.path }}/capture-exterior-foundation.mjs
-          node ${{ matrix.path }}/run-exterior-foundation.cjs --verify-routes
+          node --test ${{ matrix.path }}/exterior-village-shoulder.test.mjs
+          node --check ${{ matrix.path }}/capture-village-shoulder.mjs
+          node ${{ matrix.path }}/run-village-shoulder.cjs --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'
