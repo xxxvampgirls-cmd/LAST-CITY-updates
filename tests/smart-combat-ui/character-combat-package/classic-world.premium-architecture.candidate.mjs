@@ -1,4 +1,4 @@
-import {planArchitectureUV,createArchitectureSurface} from './premium-architecture.mjs';
+import {planArchitectureUV,createArchitectureSurface,applyArchitectureUV} from './premium-architecture.mjs';
 import {captureMirrorRuinContact} from './mirror-contact-audit.mjs';
 import {ordinaryShrineSite,ordinaryShrineMatrix,buildOrdinaryShrinePair,captureOrdinaryShrineGround} from './ordinary-shrine-ground.mjs';
 import {prepareBridgeAssembly,bridgeAssemblyFrame} from './bridge-assembly.mjs';
@@ -1366,10 +1366,11 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       let archPlan=null;
        if(worldIndex===0&&params.get('premiumArchitecture')==='1'&&['house','inn','shrine','forge'].includes(groupKey)&&chosenMat===wood&&!chosenMat.diffuseTexture&&!outletData&&!pairedRuin&&!fittedShrine){
          const plan=planArchitectureUV(data);if(plan.ok){if(!premiumArchitecture){premiumArchitecture=createArchitectureSurface(B,scene,wood);materials.push(premiumArchitecture.material);textures.push(...premiumArchitecture.textures);}
-           archPlan=plan;data=Object.assign(new B.VertexData(),data,{uvs:plan.uvs});chosenMat=premiumArchitecture.material;
+           archPlan=plan;chosenMat=premiumArchitecture.material;
          }
        }
        const mesh=geometry('classic / '+groupKey,data,chosenMat);
+       if(archPlan)applyArchitectureUV(B,mesh,archPlan);
       if(outletData){
         const checked=ensureOutletMesh(B,scene,mesh,groupKey,outletData,library.get(groupKey).data);
         natureStatus.outletGeometryValidation??={};natureStatus.outletGeometryValidation[groupKey]=checked;
@@ -1473,7 +1474,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         }
       }
       if(useArch222&&items.length===1&&natureStatus.arch222?.[key]&&natureStatus.arch222[key].ok){batch.arch222={expected:data,matrix:items[0].matrix.slice(),sourceMaterial:chosenMat};}
-      if(archPlan)batch.premiumArchitecture={counts:archPlan.counts};
+      if(archPlan)batch.premiumArchitecture={counts:archPlan.counts,uvLength:archPlan.uvs.length};
        batches.push(batch);worldInstances+=items.length;
     }
     return outletPlan;
@@ -1817,7 +1818,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
   if(typeof window!=='undefined')window.naturePreviewInspect=()=>({status:natureStatus,pools:naturePools?.info()||null,embeddedExteriorPeaks:natureEmbeddedPeaks,active:!!natureActive,batches:batches.filter(b=>b.engine2Landmark||b.engine2RockActive||b.engine2OrdinaryAiryActive||['pine','bamboo','grass','flower','bush','cedar','vermilion'].includes(b.key)).map(b=>({key:b.key,items:b.items.length,visible:b.shown.length,ghost:b.ghost?.isEnabled()||false,level:b.level,triangles:b.mesh.getTotalIndices()/3,alphaTest:b.mesh.material.needAlphaTesting()})),total:batches.reduce((n,b)=>n+b.items.length,0)});
   if(typeof window!=='undefined'&&new URLSearchParams(location.search).get('premiumArchitectureQA')==='1'){
     window.setPremiumArchitecture=on=>premiumArchitecture?.toggle(on);
-    window.premiumArchitectureInspect=()=>({surface:premiumArchitecture?.inspect()??null,groups:batches.filter(b=>b.premiumArchitecture).map(b=>({key:b.key,counts:b.premiumArchitecture.counts,vertices:b.mesh.getTotalVertices(),indices:b.mesh.getTotalIndices(),material:b.mesh.material.name,items:b.items.map(a=>({x:a.x,y:a.y,r:a.r,height:a.height,matrix:a.matrix})),visible:b.shown.length,ghost:!!b.ghost}))});
+    window.premiumArchitectureInspect=()=>({surface:premiumArchitecture?.inspect()??null,groups:batches.filter(b=>b.premiumArchitecture).map(b=>({key:b.key,counts:b.premiumArchitecture.counts,vertices:b.mesh.getTotalVertices(),indices:b.mesh.getTotalIndices(),material:b.mesh.material.name,expectedUVLength:b.premiumArchitecture.uvLength,actualUVLength:b.mesh.getVerticesData(B.VertexBuffer.UVKind)?.length??0,ghostUVLength:b.ghost?.getVerticesData(B.VertexBuffer.UVKind)?.length??0,items:b.items.map(a=>({x:a.x,y:a.y,r:a.r,height:a.height,matrix:a.matrix})),visible:b.shown.length,ghost:!!b.ghost}))});
   }
   async function preflightPremiumArchitecture(){if(!premiumArchitecture)return;for(const b of batches)if(b.premiumArchitecture)for(const mesh of [b.mesh,b.ghost].filter(Boolean)){await mesh.material.forceCompilationAsync(mesh,{useInstances:true});}}
   return {prepare,setup,update,clear,preflightBridgeFragments,preflightPremiumArchitecture,westBridgeLampAnchor:()=>valley&&natureActive?selectWestBridgeLamp(valley.bridges[0],batches,B.VertexBuffer.PositionKind):null,bindVillageRuinTrim:tex=>{if(villageRuinMat&&tex){villageRuinMat.diffuseTexture=tex;for(const b of batches)if(b.precinctRuin&&b.ghost)b.ghost.material.diffuseTexture=tex;}},shadowCasters:()=>batches.filter(b=>/^(sakura|maple|sakura-rich|maple-rich|sakura-landmark|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|ruin-smart|ruin-architect|lantern)$/.test(b.key)).map(b=>b.mesh).concat(bridgeCasters,nightLairCasters),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:bridgeState?.bridges.some(b=>!bridgeState.isPassable(b)&&bridgeState.onDeck(b,{x,y}))?valley.land(x,y):valley?.height(x,y)||0,
@@ -1827,5 +1828,6 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     dispose(){disposed=true;clear();library.clear();failures.clear()}
   };
 }
+
 
 

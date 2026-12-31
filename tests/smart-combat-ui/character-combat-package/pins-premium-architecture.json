@@ -15,14 +15,15 @@
   },
   "files": {
     "run-premium-architecture.cjs": "4650213421a27d1833c6f2215237525d34bf6891c1e6bfc76db3626a9afa4157",
-    "capture-premium-architecture.mjs": "9a8cc2038849b5d4a3d80a0a18acfef0a8b53eafa5ca7da6597a16d8e29c8f0c",
+    "capture-premium-architecture.mjs": "6d0b12b153b410bb84a876c1d71e9c507f67d41536baf8da01bbe20382db20d5",
     "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551",
     "capture-west-checkpoints.mjs": "ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68",
-    "premium-architecture.test.mjs": "e909bbab4b9ceba36c85797bb181e0a5ad3ce7784447a872517eba9bf1a718aa"
+    "premium-architecture.test.mjs": "e909bbab4b9ceba36c85797bb181e0a5ad3ce7784447a872517eba9bf1a718aa",
+    "premium-architecture-uv.test.mjs": "d41892fb828b85cef351fed499c610a81e5b5b405cde3c0c7d05ce1134bd6049"
   },
   "indexBlob": "83397b461b8577d65e9062e89f90149a3b590367",
   "provenance": {
-    "scope": "Exact integrated combat UI runtime retained. PR229 original procedural height/normal idea, four exact original building GLB classes, projected UV plan rejected unless all triangles consistent, one shared ceramic/lacquer/plaster/window atlas with two textures and one additional material, no geometry/light/authority changes; controlled A/B/A2 in one actual loaded scene, no physical FPS or art claim."
+    "scope": "Exact integrated combat UI runtime retained. PR229 original procedural height/normal idea, four exact original building GLB classes, projected UV plan rejected unless all triangles consistent, one shared ceramic/lacquer/plaster/window atlas with two textures and one additional material, no geometry/light/authority changes; controlled A/B/A2 in one actual loaded scene, no physical FPS or art claim. Actual prior 20 building instances had correct material but absent UV due Babylon 9.39 VertexData Object.assign copying enumerable bound _applyTo; exact pinned NullEngine reproduced and direct setVerticesData regression passed. Explicit actual vertex UV, ghost witness and unchanged geometry now required."
   },
   "priorNative": {
     "archiveSHA256": "00d50cd9163e37e9da417c7ea7e222b47a58eac97a1d9f18ee375d7921e2aa28",
@@ -85,9 +86,9 @@
     },
     "classic-world.mjs": {
       "file": "classic-world.premium-architecture.candidate.mjs",
-      "sha256": "018b3c6b281f17b0d5226029bf38aaddd71bfb9d0e4e851fe9bebfe7a7380997",
-      "blob": "c2e6daed4e9ffa19c72a3299b288731ae758b9ce",
-      "bytes": 153319,
+      "sha256": "5e829beb15e58853f8094d983d46d332ae97b13a746b66f420e4b22fb4a6ca4d",
+      "blob": "f5aae7110fe6595c27cadc9f61af188e4ea37dd8",
+      "bytes": 153560,
       "originalBlob": "5cf1be424bd0af2ded1f645cb74bfce7cf6aaf30"
     },
     "babylon-engine.mjs": {
@@ -99,9 +100,9 @@
     },
     "premium-architecture.mjs": {
       "file": "premium-architecture.mjs",
-      "sha256": "3d79cd5be462ff869b2d115f337662d3a24b07fb8d7a1238ef558ef8c73ac45f",
-      "blob": "c115e7cc6dcfadc8a82b797070baffbe771e2ad8",
-      "bytes": 4542,
+      "sha256": "efb45413d07f54759046a88b2bacccfe85234d4932847651fde4887ffaffad5d",
+      "blob": "0686f6a8e08b09d841d18cd94f29b21077f3663a",
+      "bytes": 5143,
       "originalBlob": null
     }
   }

@@ -41,3 +41,13 @@ export function createArchitectureSurface(B,scene,original){
  const material=original.clone('Premium architecture / ceramic lacquer plaster');material.diffuseTexture=diffuse;material.bumpTexture=normal;let active=true;
  return {material,textures:[diffuse,normal],toggle(on){active=on===true;diffuse.update(active?atlas.diffuse:atlas.flatDiffuse);normal.update(active?atlas.normal:atlas.flatNormal);return active},inspect:()=>({active,textureBytes:atlas.diffuse.length+atlas.normal.length,estimatedMipBytes:Math.ceil((atlas.diffuse.length+atlas.normal.length)*4/3),atlas:atlas.size,materials:1})};
 }
+
+// Babylon VertexData owns a bound enumerable _applyTo closure. Do not clone
+// VertexData with Object.assign: the copied closure applies the old instance.
+export function applyArchitectureUV(B,mesh,plan){
+ if(!plan?.ok||plan.uvs.length!==mesh.getTotalVertices()*2)throw Error('invalid architecture UV projection');
+ mesh.setVerticesData(B.VertexBuffer.UVKind,plan.uvs,false,2);
+ const actual=mesh.getVerticesData(B.VertexBuffer.UVKind);
+ if(!actual||actual.length!==plan.uvs.length||actual.some((v,i)=>v!==plan.uvs[i]))throw Error('actual architecture UV upload mismatch');
+ return actual.length;
+}

@@ -33,7 +33,7 @@ jobs:
       - name: Only new actual premium architecture package
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Premium-Architecture-Package-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Premium-Architecture-UV-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -46,6 +46,9 @@ jobs:
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
           node --test ${{ matrix.path }}/premium-architecture.test.mjs
+          curl -fSL --max-time 90 'https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js' -o "$RUNNER_TEMP/babylon-9.39.0.cjs"
+          echo 'afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea  '"$RUNNER_TEMP/babylon-9.39.0.cjs" | sha256sum -c
+          QA_BABYLON_PATH="$RUNNER_TEMP/babylon-9.39.0.cjs" node --test ${{ matrix.path }}/premium-architecture-uv.test.mjs
           node --check ${{ matrix.path }}/capture-premium-architecture.mjs
           node ${{ matrix.path }}/run-premium-architecture.cjs --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
