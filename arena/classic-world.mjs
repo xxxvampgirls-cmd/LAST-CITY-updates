@@ -575,6 +575,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
   }
   let localContactModule=null,localContactLoadError=null,lairArtModules=null,lairArtLoadError=null;
   async function prepare(w){
+    if(typeof window!=='undefined'&&window.__lcTerrainPrebakeCapture){window.__lcTerrainPrebakeCapture.release?.();delete window.__lcTerrainPrebakeCapture;}
     // Recovered opt-in exact source; never in ordinary play.
     if(w.index===0&&mobile&&window.classicHUD?.quality==='Ultra'&&new URLSearchParams(location.search).get('localContact')==='1'&&!localContactModule){
       try{localContactModule=await import('./local-contact-production/local-contact.mjs');localContactLoadError=null;}catch(e){localContactLoadError=String(e.message||e);}
@@ -662,8 +663,22 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         }
         const riverProfile=params.get('riverArt');if(worldArt&&['A','B','C'].includes(riverProfile))natureArt.paintChannel=(g,v)=>paintRiverbed(g,v,riverProfile);
         if(turboTreeFade)window.__turboPrep.phase="terrain-atlas";
-        const startupDetail=params.get('startupDetail')==='1'?{prePaintMs:performance.now()-start}:null,paintStart=startupDetail?performance.now():0;
-        const canvas=paintGroundCanvas(w,v,layout,res,natureArt),img=new Image();
+        const startupDetail=(params.get('startupDetail')==='1'||params.get('terrainPrebakeCapture')==='1'||params.get('terrainPrebake')==='1')?{prePaintMs:performance.now()-start}:null;
+        const meanLuma=[0.40882, 0.33733, 0.52188, 0.54992, 0.36856, 0.65224],chroma=worldArt?worldArt.VARIANTS[worldProfile].chroma:0;
+        // Rejected atlas-order pilot is disabled. Static full canonical base image
+        // is a separate capture/use experiment, before untouched postbake overlays.
+        const prebakeScope=w.index===0&&mobile&&window.classicHUD?.quality==='Ultra'&&res===2048&&w.size===3000;
+        const requestCapture=prebakeScope&&params.get('terrainPrebakeCapture')==='1',requestPrebake=prebakeScope&&!requestCapture&&params.get('terrainPrebake')==='1';
+        let pre=null,identity=null,capturedRGBA=null,prebaked=null;
+        if(requestCapture||requestPrebake){const preStart=performance.now();try{
+          pre=await import('./terrain-prebake.mjs?v=1');const sourceRows=await pre.sourceIdentity({base:import.meta.url});
+          identity=await pre.buildInputIdentity({w,v,layout,originalLayout,hierarchyLayout,decor,patches,integrated,params,res,meanLuma,chroma,mobile,fast,quality:window.classicHUD?.quality,profile:await pre.browserProfile(scene.getEngine()),sourceRows});
+          if(requestPrebake){const loaded=await pre.loadPrebake({identity,base:import.meta.url});if(loaded.ok){pre.restorePaintMetadata(loaded.paint,natureArt,integrated);prebaked=loaded;}
+            else if(startupDetail)startupDetail.prebakeReject=loaded.reason;}
+        }catch(e){if(startupDetail)startupDetail.prebakeReject=String(e.message||e);prebaked=null;}
+        if(startupDetail){startupDetail.prebakeCheckMs=performance.now()-preStart;startupDetail.prebakeRequested=!!requestPrebake;startupDetail.prebakeCaptureRequested=!!requestCapture;startupDetail.prebakeIdentity=identity?.sha256??null;}}
+        const paintStart=startupDetail?performance.now():0;if(startupDetail)startupDetail.prePaintMs=paintStart-start;
+        const canvas=prebaked?.canvas||paintGroundCanvas(w,v,layout,res,natureArt),img=new Image();
         if(startupDetail)startupDetail.paintCanvasCallMs=performance.now()-paintStart;
         const atlasStart=startupDetail?performance.now():0;
         img.src=new URL('./terrain-albedo-atlas.jpg?v=nature2-1',import.meta.url).href;await img.decode();
@@ -671,9 +686,11 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
           const entry=performance.getEntriesByName?.(img.src,'resource')?.filter(e=>e.startTime>=atlasStart-.1).at(-1);
           startupDetail.atlasResource=entry?{startTime:entry.startTime,duration:entry.duration,responseStart:entry.responseStart,responseEnd:entry.responseEnd,transferSize:entry.transferSize,encodedBodySize:entry.encodedBodySize}:null;
         }
-        const meanLuma=[0.40882, 0.33733, 0.52188, 0.54992, 0.36856, 0.65224];
-        const bake=await ground.prepareNatureGround(canvas,img,{S:w.size,meanLuma,strength:.82,chroma:worldArt?worldArt.VARIANTS[worldProfile].chroma:0,trace:!!startupDetail});
-        const postBakeStart=startupDetail?performance.now():0;
+        const groundBakeStart=startupDetail?performance.now():0;
+        const bake=prebaked?{applied:true,staticPrebake:true,identitySHA:prebaked.identitySHA,rgbaSHA:prebaked.rgbaSHA,pngSHA:prebaked.pngSHA,bytes:prebaked.bytes}:await ground.prepareNatureGround(canvas,img,{S:w.size,meanLuma,strength:.82,chroma,trace:!!startupDetail,captureRGBA:requestCapture&&identity?(rgba,W,H)=>{if(W===2048&&H===2048)capturedRGBA=new Uint8Array(rgba).slice()}:null});
+        if(requestCapture&&identity&&capturedRGBA&&bake.applied){try{window.__lcTerrainPrebakeCapture=await pre.createCapture(identity,capturedRGBA,2048,2048,pre.paintMetadata(natureArt,integrated));if(startupDetail)startupDetail.prebakeCaptureReady=true;}catch(e){if(startupDetail)startupDetail.prebakeCaptureError=String(e.message||e);}}
+        const postBakeStart=startupDetail?performance.now():0;if(startupDetail){startupDetail.groundBakeAwaitMs=postBakeStart-groundBakeStart;startupDetail.groundBake=bake;}
+
         if(['E','F'].includes(params.get('integratedNature'))&&integrated?.groups?.length){
           const gardenGround=await import('./grove-garden-ground.mjs?v=1');
           integrated.ground=gardenGround.paintGardenGround(canvas,w,v,integrated,img,{refine:params.get('integratedNature')==='F'});
@@ -789,6 +806,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
           try{outletLipApply=(await import('./outlet-pool-lip.mjs?v=1')).applyPoolLipAfterOutlet;}catch(e){console.warn('Outlet pool lip unavailable',e);}
         }
         if(turboTreeFade)window.__turboPrep.phase="prepared";naturePrepared={...(terrainBoxCull?{terrainBoxCull}:{}),...(flowerRootFit?{flowerRootFit}:{}),...(flowerRootAudit?{flowerRootAudit}:{}),...(reactorEnsemble?{reactorEnsemble}:{}),...(outletLipApply?{outletLipApply}:{}),...(wetReedAnchor?{wetReedAnchor}:{}),...(wetShoreNativeAudit?{wetShoreNativeAudit}:{}),...(horizonCapSource?{horizonCapSource}:{}),wetShoreContact,id:w.id,ruinCandidate,treePlan,art,textures:atlases,valley:v,layout,garden1100,canvas,bake,night,ridgeArt,quarryLightPlans:natureArt.quarryLightPlans||[]};
+        if(startupDetail){startupDetail.totalNatureMs=performance.now()-start;startupDetail.status='complete';}
         natureStatus={enabled:true,...(startupDetail?{startupDetail}:{}),westGarden:westGarden?{version:westGarden.version,bounds:westGarden.bounds,doors:westGarden.doors,routes:westGarden.routes,counts:westGarden.counts,moved:westGarden.moved,changes:westGarden.changes,groups:westGarden.groups.map(g=>({recipe:g.recipe,points:g.points.length})),planMs:westGarden.planMs,added:westGarden.added,donorCount:westGarden.donorCount,paint:village.paint}:null,architectureTerrain:ruinCandidate?.report||null,architecturePaint,treeGround:treePaint,treeRootReports:[],prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,naturalRiverbank:natureArt.naturalRiverbank||null,focalGround:natureArt.focalGround||null,quarryApron:natureArt.quarryApron||null,quarryTerrace:natureArt.quarryTerrace||null,quarryLightPlans:natureArt.quarryLightPlans||[],meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length,villagePrecinct:village?{version:village.version,focus:village.focus,moved:village.moved,routeCount:village.routes.length,groups:village.groups.map(g=>({x:g.x,y:g.y,points:g.points.length,anchor:g.anchor})),stones:village.stones,groundPatches:village.groundPatches,paint:village.paint||null}:null,integratedNature:integrated?{version:integrated.version,moved:integrated.moved,foundationCount:integrated.foundationCount||0,gardenGround:integrated.ground||null,gardenChanges:integrated.changes||null,focus:integrated.focus,hierarchy:hierarchyLayout.filter(a=>a.integratedRole).map(a=>({x:a.x,y:a.y,asset:a.asset,role:a.integratedRole,scale:a.integratedHeightScale})),groups:integrated.groups.map(g=>({id:g.id,x:g.x,y:g.y,anchor:g.anchor,points:g.points.length,flowers:g.points.filter(p=>p.asset==='flower').length}))}:null};
         if(precinctPaintResult)natureStatus.westPrecinctPaint=precinctPaintResult;
       }catch(e){for(const t of made)t.dispose();naturePrepared=null;natureStatus={enabled:false,error:String(e.message||e)};console.warn('Nature preview fallback',e);}

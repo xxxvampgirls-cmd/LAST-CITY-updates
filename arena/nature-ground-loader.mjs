@@ -1,6 +1,6 @@
 // Call during async map preparation before native setup. If unsupported/aborted,
 // retain the original terrain, never fall back to blocking the active match.
-export async function prepareNatureGround(canvas,atlas,{S,meanLuma,strength=.82,chroma=0,signal,workerURL=new URL('./nature-ground-worker.mjs',import.meta.url),timeoutMs=12000,trace=false}){
+export async function prepareNatureGround(canvas,atlas,{S,meanLuma,strength=.82,chroma=0,signal,workerURL=new URL('./nature-ground-worker.mjs',import.meta.url),timeoutMs=12000,trace=false,captureRGBA=null}){
  let worker,timer;const start=performance.now();if(typeof Worker!=='function'||signal?.aborted)return {applied:false,reason:'worker unavailable'};
  try{
  const detail=trace===true?{tiles:[]}:null;
@@ -17,6 +17,7 @@ export async function prepareNatureGround(canvas,atlas,{S,meanLuma,strength=.82,
  });
  if(signal?.aborted)return {applied:false,reason:'ground aborted'};
  const applyStart=performance.now();if(detail){detail.workerWaitMs=Math.max(0,applyStart-detail.postEnd);delete detail.postEnd;}ctx.putImageData(new ImageData(new Uint8ClampedArray(result.rgba),W,H),0,0);
- const metrics={applied:true,preparedMs,workerMs:result.workerMs,applyMs:performance.now()-applyStart,totalMs:performance.now()-start};if(detail)metrics.detail=detail;return metrics;
+ const appliedAt=performance.now();if(typeof captureRGBA==='function'){try{captureRGBA(result.rgba,W,H);}catch(e){if(detail)detail.captureError=String(e.message||e);}if(detail)detail.captureCopyMs=performance.now()-appliedAt;}
+ const metrics={applied:true,preparedMs,workerMs:result.workerMs,applyMs:appliedAt-applyStart,totalMs:performance.now()-start};if(detail)metrics.detail=detail;return metrics;
  }catch(e){return {applied:false,reason:String(e.message||e)}}finally{clearTimeout(timer);worker?.terminate()}
 }

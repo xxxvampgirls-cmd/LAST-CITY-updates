@@ -1,3 +1,4 @@
+import {terrainSummary,installDeviceTerrainExport} from './terrain-device-export.mjs?v=1';
 import {summarizeRenderDetail} from './classic-render-detail.mjs?v=0467detail1';
 /** Opt-in foreground frame pacing diagnostics. This is not GPU completion timing. */
 export function summarizeFrameTimes(times) {
@@ -119,12 +120,14 @@ export function installFrameBench({ inMatch, ready, matchId, snapshot, categoryR
     }
   });
   document.body.append(panel);
+  const terrainExport=installDeviceTerrainExport(panel,()=>window.__lcTerrainPrebakeCapture);
   return {
     tracing(){return !!attempt?.trace},
     tracingDetail(){return renderDetail&&!!attempt?.trace},
     frame(rendered, phase) {
       const playing = inMatch();
       if (panel.hidden === playing) panel.hidden = !playing;
+      if(playing)terrainExport?.refresh();
       if (!attempt) return;
       if (document.hidden || !ready() || attempt.match !== matchId()) {
         cancel('Замер сброшен: матч, пауза или режим изменились.');
@@ -140,6 +143,8 @@ export function installFrameBench({ inMatch, ready, matchId, snapshot, categoryR
         first: attempt.start, last: snapshot(), ...result,
       };
       if(attempt.trace) report.stallTrace=attempt.trace.report();
+      const terrain=terrainSummary(window.__lcTerrainPrebakeCapture,window.naturePreviewInspect?.()?.status?.startupDetail);if(terrain)report.terrainPrebake=terrain;
+      if(window.__lcMobileTerrainTiming)report.startupTiming={...window.__lcMobileTerrainTiming};
       if(categoryReport){try{report.renderCategories=categoryReport(attempt.categoryStart,performance.now())}catch{report.renderCategories=null}}
       const f = x => x.toFixed(1);
       cancel('FPS ' + f(result.fps) + ' · 1% Low ' + f(result.low1) +
