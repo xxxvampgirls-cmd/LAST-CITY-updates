@@ -8,12 +8,19 @@ export async function captureNativeBridge(p,dir,report,save){
  const actor=u=>u?{x:u.x,y:u.y,job:u.bridgeJob?.id??null,working:!!u.bridgeWorking,walk:u.walk,legal:free(u.x,u.y,u.kind==='hero'?heroRadius(u):10),deck:river.bridgeState.onDeck(b,u)}:null;
  return {time,phase:b.phase,hp:b.hp,max:b.max,repair:b.repair,owner:b.destroyedByTeam,emergency:b.emergencyRestoration??false,closedAt:b.closedAt,available:river.bridgeState.bridges.filter(river.bridgeState.available).length,walkable:free(b.x,b.y),visual:v,fragmentCount:m?.isEnabled()?m.thinInstanceCount:0,own:actor(z.own),enemy:actor(z.enemy),wait:z.wait,ownAssigned:z.ownAssigned,enemyAssigned:z.enemyAssigned,enemyWorked:z.enemyWorked,illegal:z.illegal,stats:{gold:player.gold,xp:player.xp,score:score.slice(),bases:bases.map(b=>b.hp)},rigs:modernRenderer.info().riggedHeroes}});
  const frame=async(label,variant)=>{
-  await p.waitForFunction(v=>{const info=modernRenderer.info(),b=info.bridgeVisuals?.find(q=>q.id===1);return b?.variant===v&&b.assemblyActive&&info.cameraMode===0},variant,{timeout:90000});
-  const a=await read();const f=await captureClassic(p,dir,'bridge-'+label,{scenario:'CONTROLLED_BRIDGE_NATIVE',...a},report.integratedHead);f.bridge=a;r.captures.push(f);save();return a;
+  // 'repairing' is unchanged while repair increases. Wait actual newly
+  // rendered frames after each stock step before reading the visual witness.
+  const renderedBefore=await p.evaluate(()=>modernRenderer.info().renderedFrames);
+  await p.waitForFunction(({v,n})=>{const info=modernRenderer.info(),b=info.bridgeVisuals?.find(q=>q.id===1);return info.renderedFrames>=n+2&&b?.variant===v&&b.assemblyActive&&info.cameraMode===0},{v:variant,n:renderedBefore},{timeout:90000});
+  const a=await read();const f=await captureClassic(p,dir,'bridge-'+label,{scenario:'CONTROLLED_BRIDGE_NATIVE',...a},report.integratedHead);const after=await read();
+  if(JSON.stringify(a)!==JSON.stringify(after)||f.time!==a.time)throw Error('bridge witness changed during native capture '+label);
+  f.bridge=after;f.renderedBefore=renderedBefore;r.captures.push(f);save();return after;
  };
  const step=(n,until)=>p.evaluate(({n,until})=>{const z=window.__bridgeNative,b=river.bridgeState.bridges[1],dt=1/60;
  for(let i=0;i<n;i++){time+=dt;advanceBridges(dt);if(z.own){z.wait+=Number(bridgeWaitStep(z.own,dt));z.ownAssigned||=!!z.own.bridgeJob;z.illegal+=Number(!free(z.own.x,z.own.y,10)||river.bridgeState.onDeck(b,z.own));}
  if(z.enemy){z.enemyAssigned||=z.enemy.bridgeJob?.id===b.id;if(z.enemy.bridgeJob)bridgeBuilderStep(z.enemy,dt);z.enemyWorked||=!!z.enemy.bridgeWorking;z.illegal+=Number(!free(z.enemy.x,z.enemy.y,10)||river.bridgeState.onDeck(b,z.enemy));}
+ // Account for the stock simulation FX lifetime (index.html update) during these controlled game ticks; no artificial fresh effect.
+ let e=0;for(const f of fx)if((f.life-=dt)>0)fx[e++]=f;fx.length=e;
  if(until==='closed'&&b.phase==='closed'||until==='open'&&river.bridgeState.available(b)||typeof until==='number'&&b.repair>=until)break;}
  return {time,phase:b.phase,repair:b.repair};},{n,until});
  try{

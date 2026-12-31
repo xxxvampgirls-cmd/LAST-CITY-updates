@@ -19,7 +19,7 @@ jobs:
         include:
           - package: native-bridge
             path: tests/smart-combat-ui/character-combat-package
-            base: 46d0a8af4a3a4b9ab59cb81334c76710aee40233
+            base: 0edfdf8cc6ed4a969d3d184525a822399e1cdb2a
             entry: run-native-bridge.cjs
     env:
       QA_REPO_ROOT: ${{ github.workspace }}
@@ -48,7 +48,7 @@ jobs:
         run: |
           node --check arena/terrain-prebake.mjs
           node --check ${{ matrix.path }}/${{ matrix.entry }}
-          node --test tests/classic-bridge-debris.test.cjs tests/classic-bridges.test.cjs tests/classic-bridge-water.test.cjs
+          node --test tests/classic-bridge-debris.test.cjs tests/classic-bridges.test.cjs tests/classic-bridge-water.test.cjs ${{ matrix.path }}/bridge-assembly-progress.test.mjs
           node ${{ matrix.path }}/${{ matrix.entry }} --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1

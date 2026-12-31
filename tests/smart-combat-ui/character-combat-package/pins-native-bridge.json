@@ -1,6 +1,6 @@
 {
-  "base": "46d0a8af4a3a4b9ab59cb81334c76710aee40233",
-  "tree": "9d5c0df8a3dccd6e8be9b564546675da418cfe9a",
+  "base": "0edfdf8cc6ed4a969d3d184525a822399e1cdb2a",
+  "tree": "be4e4ea2fdd60e84683fb0f6a4131ae8ecc86416",
   "indexSha256": "fbe892db6f3ab3368e33d9335988ab743a79c056e08c3569e42213272f3ab875",
   "query": "farview=1&farflora=1&resetCampLifecycle=1&stableFog=1&quality=Ultra&gpu=0&bridges=1&premiumRails=1&lanternTorou=1&lanternDedup=1&garden1100=0&bridgeAssembly=1&shaderOwnerWarmup=1&kickoffOwnerWarmup=1&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&nature2=1&minionLit=1&lightingAudit=0&westBridgeLampPilot=1&livingNightCover=2&shrineRoofGlow=1&startupDetail=1&integratedNature=F&localContact=1&outletFlowPreview=1&outletNativeAudit=0&westPrecinctRuin=1&westPrecinctPaint=1&heroLampAudit=0&heroCameraBinding=1&wetShoreContact=1&focalBridge=B&horizonCapIntegration=1&wetShoreNativeAudit=0&mirrorRuinContactAudit=0&wetReedAnchor=1&legacyRuinContact=1&legacyRuinNativeAudit=0&heroLampPilot=1&audioLifecycle=0&lairArtReview=1&outletPoolLip=1&plasmaStoneBase=1&reactorEnsemble=1&plasmaStoneGround=1&heroCoverAlpha=1&plasmaCrystalSilhouette=1&plasmaCrystalPigment=1&flowerRootAudit=0&flowerRootFit=1&ordinaryShrineNativeAudit=0&lairArtPreview=1&ordinaryShrineGround=1&terrainBoxCulling=1&minionTexture=1&minionNeutralPigment=1&livingNightWest=1&codex228House=1&native=1&renderCategories=1&premiumEffectFactory=1&premiumDuelArrival=1&premiumContactAccent=1&premiumSakuraBloom=1&livingNightWestThird=0&premiumOniWave=1&smartCombatUI=1&smartCombatAim=1&hero=0&premiumArchitecture=1&premiumArchitectureQA=1&natureVertexUpload=1&natureVertexUploadQA=1&premiumLiveShield=1&premiumLiveHeal=1&mineralOutcrops=1&mineralOutcropQA=1",
   "external": {
@@ -15,12 +15,13 @@
   },
   "files": {
     "run-native-bridge.cjs": "733380d27695e547c773c89ba8287ad90311a86b53445b7c7c60c78a2db9ad0b",
-    "capture-native-bridge.mjs": "9bdbaeab136ec996d2ae2471a10f1b7457180e2b9411200474d93aed991ddd1b",
-    "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551"
+    "capture-native-bridge.mjs": "230556a9f5aa73fa7f352b5d92fba2e66b2f9cf4421bad11ac7659c7b14f8b14",
+    "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551",
+    "bridge-assembly-progress.test.mjs": "d05b940162ef7ae6d224b90b9f27054d5e3b1d158f29b35f1a793d2a14649a41"
   },
   "indexBlob": "874db552f0c72f8c8bc395bef2926eb7ddb2ed84",
   "provenance": {
-    "scope": "Exact changed integrated arena, controlled actual bridge ownership/repair sequence using existing assembly. No runtime edits or new lab."
+    "scope": "Exact changed integrated arena, controlled actual bridge ownership/repair sequence using existing assembly. No runtime edits or new lab. Correct stale visual witness: wait two newly rendered frames even if variant is unchanged; exact before/after witness stability; stock FX age during controlled ticks."
   },
   "priorNative": {
     "archiveSHA256": "00d50cd9163e37e9da417c7ea7e222b47a58eac97a1d9f18ee375d7921e2aa28",
