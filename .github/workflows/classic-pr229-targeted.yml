@@ -16,10 +16,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: integrated-combat-package
+          - package: premium-architecture-package
             path: tests/smart-combat-ui/character-combat-package
             base: a71a22d0096f517f996798521b1166415fde208f
-            entry: run-integrated.cjs
+            entry: run-premium-architecture.cjs
     env:
       QA_REPO_ROOT: ${{ github.workspace }}
       QA_ECONOMY_OUT: qa-sync-evidence
@@ -30,10 +30,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only new actual integrated combat package
+      - name: Only new actual premium architecture package
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Integrated-Combat-Package-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Premium-Architecture-Package-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -45,9 +45,9 @@ jobs:
       - name: Exact integrated source preflight
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          node --test ${{ matrix.path }}/premium-auto-activation.test.cjs
-          node --check ${{ matrix.path }}/capture-integrated.mjs
-          node ${{ matrix.path }}/run-integrated.cjs --verify-routes
+          node --test ${{ matrix.path }}/premium-architecture.test.mjs
+          node --check ${{ matrix.path }}/capture-premium-architecture.mjs
+          node ${{ matrix.path }}/run-premium-architecture.cjs --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'
