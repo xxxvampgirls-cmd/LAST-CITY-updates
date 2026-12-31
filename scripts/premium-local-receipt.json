@@ -260,5 +260,49 @@
         "image": "1b2cf2e56322d29e936a6f58336bf394e1305311398444f15a82a46c42885c54"
       }
     ]
+  },
+  "finalAB": {
+    "activeWebGL2StreamsMatched": 18,
+    "strictPixels": "HOLD",
+    "baseline": 884736,
+    "total": 168336,
+    "frames": [
+      {
+        "name": "day.png",
+        "pixels": 0,
+        "maxDelta": 0,
+        "bytes": 6912
+      },
+      {
+        "name": "sunset.png",
+        "pixels": 0,
+        "maxDelta": 0,
+        "bytes": 10944
+      },
+      {
+        "name": "night.png",
+        "pixels": 0,
+        "maxDelta": 0,
+        "bytes": 10944
+      },
+      {
+        "name": "guard.png",
+        "pixels": 130,
+        "maxDelta": 5,
+        "bytes": 86400
+      },
+      {
+        "name": "slash.png",
+        "pixels": 12,
+        "maxDelta": 1,
+        "bytes": 42192
+      },
+      {
+        "name": "dawn.png",
+        "pixels": 1,
+        "maxDelta": 1,
+        "bytes": 10944
+      }
+    ]
   }
 }
