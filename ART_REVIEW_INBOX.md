@@ -1061,3 +1061,7 @@ Actual original Library files:
 - LAB046114-actual-sakura-R-54-day-third-A.png — libfile_67171ef33b68819195b32c5a0d1f8c33
 - LAB046114-actual-sakura-R-54-day-third-A2.png — libfile_3723fa8cb9608191ac9d684bbe2ef2e7
 - LAB046114-actual-sakura-R-54-day-third-B.png — libfile_c1bbe828d80481918e68d4ef3f83b3a6
+
+
+## P0-CANONICAL-CONSUMER-1231-0914 — measured real browser success (technical)
+Target52920673105/job163839719270 EXACT PASS 6/6, same current canonical source/profile/identity, actual strict readiness85.477s <90 vs preceding canonical capture187.057s; nature69.1983→8.4351s, ground55.2449→0s; matched PNG decoded RGBA exact SHA9bef4f75fa8f5f285b27b43c9ad5f9994082daa4fecd6dce816aef1844fa1d11. Only exact CI software profile, no phone performance or release authorization. Actual original native ground scene frame LAB046114-PREBAKE-PASS-native.png — libfile_09d63e6425c08191b06a640813954f84 (138 draw calls,2013561 indices). Artifact18310709225 SHA76f547e0b2c3fa3e962adf44903d1ce1111585d5a6377acf9cecc3c5146b70a7, receipt3c1f7225cbc5d4403006af2168b0bb5df464d4e5efe270abbbda32c2b9c49f02. Fullmatch distinct regression active. Preserve base pixels and actual new original evidence; do not score global art on one frame. Stable181.1/Render unchanged.
