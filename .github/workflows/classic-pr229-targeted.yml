@@ -17,10 +17,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: live-heal
+          - package: release-prebake
             path: tests/smart-combat-ui/character-combat-package
-            base: 638f4ec7933c4ceb066f7f02255414b23142f5a8
-            entry: run-live-heal.cjs
+            base: 056e3524e075c2490524fa993b9ddcf61a1849e0
+            entry: run-release-prebake.cjs
     env:
       QA_REPO_ROOT: ${{ github.workspace }}
       QA_ECONOMY_OUT: qa-sync-evidence
@@ -31,10 +31,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only live heal integration
+      - name: Only canonical artifact for current release candidate
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Live-Heal-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Release-Prebake-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -45,26 +45,15 @@ jobs:
       - name: Exact integrated source preflight
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          node --check arena/premium-effect-factory.mjs
-          node --test ${{ matrix.path }}/premium-live-heal.test.mjs ${{ matrix.path }}/premium-live-shield.test.mjs
-          node --test tests/classic-hero-evolution.test.cjs
-          node --check ${{ matrix.path }}/run-live-heal.cjs
-          node ${{ matrix.path }}/run-live-heal.cjs --verify-routes
+          node --check arena/terrain-prebake.mjs
+          node --check ${{ matrix.path }}/run-release-prebake.cjs
+          node ${{ matrix.path }}/run-release-prebake.cjs --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npx playwright-core install --with-deps chromium
-      - uses: actions/download-artifact@v4
+      - name: Current exact canonical artifact and normal replay
         if: steps.fixture_scope.outputs.run == 'true'
-        with:
-          name: qa-coherent-terrain-prebake
-          run-id: 53009031210
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/verified-terrain-replay
-      - name: Actual comparable workload
-        if: steps.fixture_scope.outputs.run == 'true'
-        env:
-          QA_TERRAIN_REPLAY_DIR: ${{ runner.temp }}/verified-terrain-replay
         run: node ${{ matrix.path }}/${{ matrix.entry }}
       - uses: actions/upload-artifact@v4
         if: always() && steps.fixture_scope.outputs.run == 'true'
