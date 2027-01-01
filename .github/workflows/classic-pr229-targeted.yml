@@ -8,6 +8,7 @@ on:
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   targeted:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
@@ -25,7 +26,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Final-Sakura-Live-Native]' <<< "$subject"; then
+          if grep -Fq '[Final-Aim-Replay-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=final-aim-replay" >> "$GITHUB_OUTPUT"
+            echo "base=69af88a61cf82ae8807d0f25082e9e022337b0a9" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Final-Sakura-Live-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=final-sakura-live" >> "$GITHUB_OUTPUT"
             echo "base=f7c3e350be98aa53e66a99ffefda5d7b10133fc7" >> "$GITHUB_OUTPUT"
@@ -48,6 +53,13 @@ jobs:
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npx playwright-core install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        if: steps.fixture_scope.outputs.package == 'final-aim-replay'
+        with:
+          name: qa-unified-prebake-aim
+          run-id: 53071973163
+          github-token: ${{ github.token }}
+          path: qa-prior-prebake
       - name: Execute selected exact native test
         if: steps.fixture_scope.outputs.run == 'true'
         run: node tests/smart-combat-ui/character-combat-package/run-${{ steps.fixture_scope.outputs.package }}.cjs
