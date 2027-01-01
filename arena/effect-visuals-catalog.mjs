@@ -3,7 +3,7 @@
 // dynamic lights, postprocess, timers, collision, game state or asset fetch.
 const TAU=2*Math.PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),finite=Number.isFinite;
 const KINDS=new Set(['impact','trail','zone','wave','shield','dash','slow','heal','respawn']);
-const PALETTE=[[.22,.92,.86],[1,.28,.22],[.94,.69,.37],[.46,.98,.29]];
+const PALETTE=[[.22,.92,.86],[1,.28,.22],[.94,.69,.37],[.46,.98,.29],[.50,.83,1]];
 const hash=(seed,i)=>{let a=Math.imul((seed|0)^Math.imul(i+1,1597334677),2246822519);a=Math.imul(a^(a>>>13),3266489917);return ((a^(a>>>16))>>>0)/4294967296};
 function geometry(build){
  const positions=[],colors=[],indices=[],normals=[];
@@ -46,6 +46,13 @@ export function emitLiveHealAccent(put,x,y,z,a,team,p){
  put('streak',x-dx,y+rise+2,z-dz,4,4,10+4*t,az+Math.PI/2,team,.68*fade,.40,-Math.PI/2);
  const r=13-4*p;
  put('arc',x,y+rise+3,z,r,1,r,az+Math.PI,team,.42*fade,.38);
+}
+// Existing shared short streak geometry follows the slowed actor's feet.
+// A cold accent is a status cue, not an attack range/targeting circle.
+export function emitLiveSlowAccent(put,x,y,z,a,p){
+ const fade=Math.max(.04,Math.min(1,(1-p)*4)),dx=Math.cos(a)*10,dz=Math.sin(a)*10;
+ put('streak',x+dx,y+5,z+dz,4.2,4.2,12,a+Math.PI/2,4,.72*fade,.42);
+ put('streak',x-dx,y+7,z-dz,3.2,3.2,10,a+Math.PI/2,4,.52*fade,.25);
 }
 export function createEffectVisuals(B,scene,{maxEffects=48,maxParticles=256,allyTeam=0,unitScale=1}={}){
  if(!B?.Mesh||!B?.VertexData||!B?.ShaderMaterial)throw Error('Babylon mesh/shader API required');
@@ -100,7 +107,7 @@ void main(){
    m[o+4]=s*sp*sy;m[o+5]=cp*sy;m[o+6]=c*sp*sy;
    m[o+8]=s*cp*sz;m[o+9]=-sp*sz;m[o+10]=c*cp*sz;
   }
-  const col=PALETTE[team===3?3:team===allyTeam?0:team===0||team===1?1:2],j=q.count*4;
+  const col=PALETTE[team===4?4:team===3?3:team===allyTeam?0:team===0||team===1?1:2],j=q.count*4;
   for(let k=0;k<3;k++)q.colors[j+k]=col[k]+(1-col[k])*highlight;
   q.colors[j+3]=clamp(alpha,0,1);q.count++;return true;
  }
@@ -190,6 +197,7 @@ void main(){
       if(e.variant==='classic-live-heal')emitLiveHealAccent(put,x,y,z,a,team,p);
       break;
     case 'slow':
+      if(e.variant==='classic-live-slow'){emitLiveSlowAccent(put,x,y,z,a,p);break;}
       telegraphs++;put('zone',x,ground,z,25,1,25,a,team,.46+.12*flicker,.16);
       put('arc',x,ground+.4,z,32,1,32,a-p*TAU,team,.62,.31);
       put('arc',x,ground+.5,z,32,1,32,a-p*TAU+Math.PI,team,.62,.31);break;

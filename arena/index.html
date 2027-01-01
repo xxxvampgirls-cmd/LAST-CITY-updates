@@ -855,6 +855,7 @@ const castDurations=new WeakMap();
 const smartCombatUI=nextControls||new URLSearchParams(location.search).get('smartCombatUI')==='1';
 const combatProfileQuery=new URLSearchParams(location.search);
 const combatProfileOn=combatProfileQuery.get('premiumCombat')==='1'&&combatProfileQuery.get('premiumEffectFactory')!=='0';
+const premiumLiveSlow=combatProfileQuery.get('premiumLiveSlow')==='1'&&combatProfileQuery.get('premiumEffectFactory')!=='0';
 const premiumLiveHeal=(combatProfileQuery.has('premiumEffectFactory')?combatProfileQuery.get('premiumEffectFactory')==='1':combatProfileOn)&&(combatProfileQuery.has('premiumLiveHeal')?combatProfileQuery.get('premiumLiveHeal')==='1':combatProfileOn);
 const livingCombatScars=new URLSearchParams(location.search).get('livingCombatScars')==='1';
 let battleScars=[],battleScarRevision=0,nextBattleScarExpiry=Infinity;
@@ -3164,7 +3165,9 @@ function renderCastContext(h){
  h.poseProbeTime=time;h.poseProbeX=h.x;h.poseProbeY=h.y;
  const fox=partyFoxOn?classicFoxParty.foxes[id]:null;
  api.updateCastContext(c,h,h.visualEnemy,fox,time,partyFoxWinner===h.team,h.poseVX,h.poseVY);
- return {personality:c,speedX:h.poseVX,speedY:h.poseVY,speed:Math.hypot(h.poseVX||0,h.poseVY||0)};
+ const slowScale=premiumLiveSlow&&alive(h)?ClassicPetBattleProgress.speed(h,time,h.dashMotion?.end>time):1;
+ const remaining=slowScale===.7?(h.petFrostUntil-time):slowScale===.82?(h.petSlowUntil-time):0;
+ return {personality:c,speedX:h.poseVX,speedY:h.poseVY,speed:Math.hypot(h.poseVX||0,h.poseVY||0),...(remaining>0?{slowStatus:{remaining,scale:slowScale}}:{})};
 }
 function renderModern3D(detail){
  let preferBabylon=!forceThree&&!babylonFailed&&!!window.BABYLON&&!!window.LCBabylon;

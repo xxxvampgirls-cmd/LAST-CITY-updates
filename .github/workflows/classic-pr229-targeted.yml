@@ -31,6 +31,10 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=shrine-first-hit-accent" >> "$GITHUB_OUTPUT"
             echo "base=ee03f58adabe494b3be5fc92ad604a499c74d8d2" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Live-Slow-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=live-slow" >> "$GITHUB_OUTPUT"
+            echo "base=4914ee05d4fdbbf5b319da8eafe2b9de19ecce50" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Minion-Panel-Value-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=minion-panel-value" >> "$GITHUB_OUTPUT"
@@ -72,6 +76,9 @@ jobs:
           if [ "${{ steps.fixture_scope.outputs.package }}" = "shrine-first-hit-accent" ]; then
             node --test tests/factory-real-production-living-shrine/first-hit-accent.test.mjs tests/factory-real-production-living-shrine/debris-contact.test.mjs
             node tests/factory-real-production-living-shrine/run-shrine-first-hit-accent.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "live-slow" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/premium-live-slow.test.mjs tests/smart-combat-ui/character-combat-package/premium-live-heal.test.mjs tests/smart-combat-ui/character-combat-package/premium-live-shield.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-live-slow.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "minion-panel-value" ]; then
             node --test tests/smart-combat-ui/character-combat-package/minion-panel-value.test.mjs tests/smart-combat-ui/character-combat-package/minion-lacquer.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-minion-panel-value.cjs --verify-routes
