@@ -2,6 +2,7 @@
 // Existing classic combat/particle pools remain authoritative fallback.
 import {createEffectVisuals} from './effect-visuals-catalog.mjs';
 import {planClassicProjectiles} from './projectile-adapter.mjs';
+import {planSolarGroundTrace} from './solar-ground-trace.mjs';
 const finite=Number.isFinite;
 // Each entry distinguishes implementation from native approval. Critical
 // timing/geometry remains authoritative; stock renderer is always fallback.
@@ -46,7 +47,7 @@ export const PREMIUM_CATALOG=Object.freeze({
  pet:old('critical','pet contact/skills/recall/heal/slow existing source'),
  environment:old('normal','PR226 west bridge lantern/haze/dust; no replacement'),
 });
-export function planPremiumFrame(v,w,height,{contactAccents=false,sakuraBloom=false,duelArrival=false,oniWave=false,liveShield=false,liveHeal=false}={}){
+export function planPremiumFrame(v,w,height,{contactAccents=false,sakuraBloom=false,duelArrival=false,oniWave=false,liveShield=false,liveHeal=false,solarGround=false,solarCache=null}={}){
  const projectiles=new Set(),respawns=new Set(),impacts=new Set(),dashes=new Set(),recalls=new Set(),guards=new Set(),heavies=new Set(),blooms=new Set(),duelArrivals=new Set(),oniWaves=new Set(),shields=new Set(),heals=new Set(),effects=[];
  if(w?.index!==0||v?.quietLight===true||!Array.isArray(v?.combatFx)||![0,1].includes(v?.player?.team)||typeof height!=='function')return {projectiles,respawns,impacts,dashes,recalls,guards,heavies,blooms,duelArrivals,oniWaves,shields,heals,effects,expected:0};
  const p=planClassicProjectiles(v,w,height,{maxEvents:8});for(const f of p.handled)projectiles.add(f);effects.push(...p.effects);
@@ -171,11 +172,13 @@ export function planPremiumFrame(v,w,height,{contactAccents=false,sakuraBloom=fa
   let y;try{y=height(f.a.x,f.a.y)}catch{continue}if(!finite(y))continue;
   oniWaves.add(f);
  }
- return {projectiles,respawns,impacts,dashes,recalls,guards,heavies,blooms,duelArrivals,oniWaves,shields,heals,effects,expected:projectiles.size*5+respawns.size*3+impacts.size*3+dashes.size*3+shields.size*3+heals.size*3};
+ const solar=effects.length<16?planSolarGroundTrace(v,w,height,{enabled:solarGround,cache:solarCache}):null;if(solar)effects.push(solar);
+ return {projectiles,respawns,impacts,dashes,recalls,guards,heavies,blooms,duelArrivals,oniWaves,shields,heals,effects,solarGroundInstances:solar?.samples.length||0,expected:projectiles.size*5+respawns.size*3+impacts.size*3+dashes.size*3+shields.size*3+heals.size*3+(solar?.samples.length||0)};
 }
 export function createPremiumEffectFactory(B,scene){
  const art=createEffectVisuals(B,scene,{maxEffects:16,maxParticles:0});
- let recallAccentPreview=true;
+ let recallAccentPreview=true;const solarCache=new WeakMap();
+ const solarGroundRequested=typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('premiumSolarGround')==='1';
  const shieldRequested=typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('premiumLiveShield')==='1';
  const healRequested=typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('premiumLiveHeal')==='1';
  const contactRequested=typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('premiumContactAccent')==='1';
@@ -192,9 +195,9 @@ export function createPremiumEffectFactory(B,scene){
  const contactQA=contactRequested&&new URLSearchParams(window.location?.search).get('premiumContactAccentQA')==='1';
  if(contactQA)window.setPremiumContactAccentPreview=on=>{contactAccentPreview=on===true;return contactAccentPreview};
  if(typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('recallAccentQA')==='1')window.setPremiumRecallAccentPreview=on=>{recallAccentPreview=on===true;return recallAccentPreview;};
- let ready=false,enabled=false,disposed=false,state={projectiles:0,respawns:0,impacts:0,dashes:0,recalls:0,guards:0,heavies:0,blooms:0,duelArrivals:0,oniWaves:0,shields:0,shieldOwners:[],heals:0,expectedInstances:0};
+ let ready=false,enabled=false,disposed=false,state={projectiles:0,respawns:0,impacts:0,dashes:0,recalls:0,guards:0,heavies:0,blooms:0,duelArrivals:0,oniWaves:0,shields:0,shieldOwners:[],heals:0,solarGroundInstances:0,expectedInstances:0};
  const empty=()=>({projectiles:new Set(),respawns:new Set(),impacts:new Set(),dashes:new Set(),recalls:new Set(),guards:new Set(),heavies:new Set(),blooms:new Set(),duelArrivals:new Set(),oniWaves:new Set(),shields:new Set(),heals:new Set(),effects:[],expected:0});
- function clear(){art.update({effects:[]});state={projectiles:0,respawns:0,impacts:0,dashes:0,recalls:0,guards:0,heavies:0,blooms:0,duelArrivals:0,oniWaves:0,shields:0,shieldOwners:[],heals:0,expectedInstances:0}}
+ function clear(){art.update({effects:[]});state={projectiles:0,respawns:0,impacts:0,dashes:0,recalls:0,guards:0,heavies:0,blooms:0,duelArrivals:0,oniWaves:0,shields:0,shieldOwners:[],heals:0,solarGroundInstances:0,expectedInstances:0}}
  async function prepare(){if(disposed)return false;ready=await art.prepareCatalog();return ready}
  function setEnabled(on){
   enabled=on===true&&ready&&!disposed;
@@ -208,12 +211,12 @@ export function createPremiumEffectFactory(B,scene){
   // If actor assets finished later than the atmosphere compile, attach the
   // same control lazily. Never creates another history or material owner.
   if(typeof window!=='undefined'){const blade=window.sakuraPremiumBladeInspect?.(),on=w?.index===0&&v?.quietLight!==true;if(blade?.ready&&blade.enabled!==on)window.setSakuraPremiumBlade?.(on);}
-  const p=planPremiumFrame(v,w,height,{contactAccents:contactAccentPreview,sakuraBloom:bloomPreview,duelArrival:duelArrivalRequested,oniWave:oniWavePreview,liveShield:shieldRequested,liveHeal:healRequested});if(!recallAccentPreview)p.recalls.clear();
+  const p=planPremiumFrame(v,w,height,{contactAccents:contactAccentPreview,sakuraBloom:bloomPreview,duelArrival:duelArrivalRequested,oniWave:oniWavePreview,liveShield:shieldRequested,liveHeal:healRequested,solarGround:solarGroundRequested,solarCache});if(!recallAccentPreview)p.recalls.clear();
   try{
    if(art.update({effects:p.effects})!==true||art.info().instances!==p.expected)throw Error('exact replacement count guard');
-   state={projectiles:p.projectiles.size,respawns:p.respawns.size,impacts:p.impacts.size,dashes:p.dashes.size,recalls:p.recalls.size,guards:p.guards.size,heavies:p.heavies.size,blooms:p.blooms.size,duelArrivals:p.duelArrivals.size,oniWaves:p.oniWaves.size,shields:p.shields.size,shieldOwners:[...p.shields],heals:p.heals.size,expectedInstances:p.expected};return p;
+   state={projectiles:p.projectiles.size,respawns:p.respawns.size,impacts:p.impacts.size,dashes:p.dashes.size,recalls:p.recalls.size,guards:p.guards.size,heavies:p.heavies.size,blooms:p.blooms.size,duelArrivals:p.duelArrivals.size,oniWaves:p.oniWaves.size,shields:p.shields.size,shieldOwners:[...p.shields],heals:p.heals.size,solarGroundInstances:p.solarGroundInstances||0,expectedInstances:p.expected};return p;
   }catch{try{clear()}catch{art.dispose();disposed=true;ready=enabled=false}return empty();}
  }
  function dispose(){if(oniWaveQA)delete window.setPremiumOniWavePreview;if(bloomQA)delete window.setPremiumSakuraBloomPreview;if(contactQA)delete window.setPremiumContactAccentPreview;if(disposed)return;setEnabled(false);disposed=true;ready=false;art.dispose()}
- return {prepare,setEnabled,frame,dispose,info:()=>({ready,enabled,disposed,contactRequested,contactAccentPreview,bloomRequested,bloomPreview,duelArrivalRequested,oniWaveRequested,oniWavePreview,shieldRequested,healRequested,...state,visuals:art.info(),blade:typeof window!=='undefined'?window.sakuraPremiumBladeInspect?.()??null:null})};
+ return {prepare,setEnabled,frame,dispose,info:()=>({ready,enabled,disposed,contactRequested,contactAccentPreview,bloomRequested,bloomPreview,duelArrivalRequested,oniWaveRequested,oniWavePreview,shieldRequested,healRequested,solarGroundRequested,...state,visuals:art.info(),blade:typeof window!=='undefined'?window.sakuraPremiumBladeInspect?.()??null:null})};
 }

@@ -578,6 +578,8 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     }
   }
   let localContactModule=null,localContactLoadError=null,lairArtModules=null,lairArtLoadError=null;
+  // Isolated Living Shrine visual preview; no resources or mutations when flag off.
+  let livingShrineResources=null,livingShrineVisual=null,livingShrineBatch=null,livingShrineEpoch=0;
   async function prepare(w){
     if(typeof window!=='undefined'&&window.__lcTerrainPrebakeCapture){window.__lcTerrainPrebakeCapture.release?.();delete window.__lcTerrainPrebakeCapture;}
     // Recovered opt-in exact source; never in ordinary play.
@@ -586,6 +588,12 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     }
     if(w.index===0&&mobile&&window.classicHUD?.quality==='Ultra'&&localContactModule&&new URLSearchParams(location.search).get('localContact')==='1'&&new URLSearchParams(location.search).get('lairArtReview')==='1'&&!lairArtModules){
       try{const [a,b]=await Promise.all([import('./local-contact-production/lair-art.mjs'),import('./local-contact-production/lair-blend.mjs')]);lairArtModules={buildLairArt:a.buildLairArt,blendLairContact:b.blendLairContact};lairArtLoadError=null;}catch(e){lairArtLoadError=String(e.message||e);}
+    }
+    const shrinePreview=w.index===0&&new URLSearchParams(location.search).get('livingShrinePilot')==='1'&&new URLSearchParams(location.search).get('livingShrineVisual')==='1'&&new URLSearchParams(location.search).get('ordinaryShrineGround')==='1';
+    if(shrinePreview&&!livingShrineResources){
+      try{const [module,asset,manifest]=await Promise.all([import('./living-shrine-pilot/shrine-render-binding.mjs'),fetch('./assets/world/Buildings/Temple1.glb'),fetch('./living-shrine-pilot/shrine-segment-manifest.json')]);
+        if(!asset.ok||!manifest.ok)throw Error('existing Temple1 source/manifest unavailable');livingShrineResources={module,bytes:await asset.arrayBuffer(),manifest:await manifest.json()};
+      }catch(e){console.warn('Living Shrine render HOLD',e.message);}
     }
     const focalProfile=new URLSearchParams(location.search).get('focalBridge');
     if(w.index===0&&focalProfile==='B')KIT['lantern-focal']='Props/SmartLantern-focal';
@@ -1532,6 +1540,8 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     return outletPlan;
   }
   function clear(){
+    livingShrineEpoch++;livingShrineVisual?.dispose();livingShrineVisual=null;livingShrineBatch=null;
+    if(typeof window!=='undefined'){delete window.prepareLivingShrineVisual;delete window.canPrepareLivingShrineVisual;delete window.consumeLivingShrineReceipt;delete window.livingShrineVisualStatus;}
     if(typeof window!=='undefined'&&window.captureOutletLifecycle)delete window.captureOutletLifecycle;
     if(typeof window!=='undefined'&&window.captureFlowerRoots)delete window.captureFlowerRoots;
     if(typeof window!=='undefined'&&window.captureWetShoreNative)delete window.captureWetShoreNative;
@@ -1656,6 +1666,21 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     makeLand(w,baseLayout);makeRidges(baseLayout);makeRiver(w.index===0);makeBattlegroundBridges(w.index);
     if(w.index===0&&w.duelPocket)makeDuelShrine(w.duelPocket,layout);
     const outletPlan=populate(layout,w.index,w,p);
+    if(w.index===0&&p.get('livingShrinePilot')==='1'&&p.get('livingShrineVisual')==='1'&&p.get('ordinaryShrineGround')==='1'&&livingShrineResources){
+      const source=livingShrineResources,owners=batches.filter(b=>source.module.shrineBatchIdentity(b));
+      if(owners.length===1){livingShrineBatch=owners[0];
+        window.canPrepareLivingShrineVisual=()=>!!livingShrineBatch?.shown.some(a=>a.x===724.1256185494964&&a.y===551.4446459656789);
+        window.prepareLivingShrineVisual=async(initialSnapshot)=>{
+          if(livingShrineVisual)return {ok:true,already:true};const epoch=livingShrineEpoch,b=livingShrineBatch;
+          try{const terrain=createNativeTerrainHeight(B,scene,{x:724.1256185494964,z:551.4446459656789,radius:130});
+            const visual=await source.module.bindLiveShrine({B,scene,batch:b,bytes:source.bytes,manifest:source.manifest,captureWitness:siteId=>captureOrdinaryShrineGround({B,scene,batches,siteId,createTerrain:createNativeTerrainHeight}),groundWorld:(x,z)=>terrain.height(x,z)??NaN,shadow:sun.getShadowGenerator?.(),initialSnapshot});
+            if(epoch!==livingShrineEpoch||b!==livingShrineBatch||livingShrineVisual){visual.dispose();return {ok:false,reason:'match/source changed'};}livingShrineVisual=visual;lastX=NaN;return {ok:true,status:visual.status()};
+          }catch(e){return {ok:false,reason:String(e.message||e)};}
+        };
+        window.consumeLivingShrineReceipt=(snapshot,origin)=>{if(!livingShrineVisual)return {ok:false,reason:'visual preflight unavailable'};const r=livingShrineVisual.consume(snapshot,origin);if(r.changed||r.restoreOriginal)lastX=NaN;return r;};
+        window.livingShrineVisualStatus=()=>livingShrineVisual?.status()||{active:false,prepared:false};
+      }
+    }
     if(natureActive?.outletLipApply&&p.get('outletPoolLip')==='1')natureStatus.outletPoolLip=natureActive.outletLipApply(B,scene,outletPlan,{enabled:true});
     delete window.applyLairArtReview;
     if(p.get('localContact')==='1'&&w.index===0&&mobile&&window.classicHUD?.quality==='Ultra'){
@@ -1768,6 +1793,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       lastSky=sky;
     }
     const t=v.time||0;
+    if(livingShrineVisual?.step(t)?.restoreOriginal)lastX=NaN;
     if(livingNightCoverActive)naturePools?.tick?.(sky,t,performance.now());
     if(water)water.vOffset=-t*.086;
     if(foam)foam.vOffset=-t*.85;
@@ -1782,27 +1808,33 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     const visible=farMoved||thirdEyeChanged(lastThirdEye,thirdEye)||focusMoved||!(Math.abs(hx-lastHX)<9&&Math.abs(hy-lastHY)<9&&Math.abs(cx-lastX)<18&&Math.abs(cy-lastY)<18&&Math.abs(width-lastWidth)<22&&Math.abs(height-lastHeight)<22&&v.ca===lastCa&&v.sa===lastSa&&v.sin===lastPitch);
     const tick=Math.floor(t*(mobile?12:18)),wind=tick!==lastWind&&!fast;
     if(!visible&&!wind)return;
+    let shrineRestorePending=false;
     const s=v.sin||.65,c=v.cos||.74;
     const screened=visible&&focus&&width<valley.S?chooseDroneCanopy(droneCanopies.get(focus)||[],focus,v,valley.land(fx,fy)):null;
     if(visible)droneCanopyFaded=Number(Boolean(screened));
     for(const b of batches){
       if(!visible&&(!wind||!b.wind))continue;
       if(visible){
-        b.shown.length=0;let ghosts=0;const ghostGeometryReady=!b.ghostLink||syncSeparatedThinGeometry(b.ghostLink,b.mesh,b.ghost);const near=b.far&&farPose?new Set():null;
+        b.shown.length=0;let ghosts=0,shrineMode='none';const shrineVisual=b===livingShrineBatch?livingShrineVisual:null;const ghostGeometryReady=!b.ghostLink||syncSeparatedThinGeometry(b.ghostLink,b.mesh,b.ghost);const near=b.far&&farPose?new Set():null;
         for(const a of b.items){
           const x=a.x-cx,y=a.y-cy,margin=Math.max(a.r*1.6,62)+58;
           if(Math.abs(x*v.ca+y*v.sa)>width*.5+margin)continue;
           if(Math.abs((x*v.sa-y*v.ca)*s)>height*.57+margin+a.height*c)continue;
           if(near)near.add(a);
-          if(a===screened){b.faded.set(a.matrix,ghosts++*16);continue}
+          const shrineSite=shrineVisual?.site===a,shrineReplace=shrineSite&&shrineVisual.active();
+          if(a===screened){if(shrineSite)shrineMode='ghost';if(!shrineReplace)b.faded.set(a.matrix,ghosts++*16);continue}
           if(b.ghost&&ghostGeometryReady&&a.height>32&&width<valley.S){
             const dx=a.x-hx,dy=a.y-hy;
             const front=dy*v.ca-dx*v.sa;
             if(thirdEye&&isFadeTree(b.key)?(thirdTreeOccludes(a,{x:hx,y:hy},thirdEye,heroGround)&&thirdTreeCoverageStable(b.treeCoverage,b.level,a.matrix,{x:hx,y:hy},thirdEye,heroGround).hit):(front>0&&front*s<(a.height-14)*c+8&&Math.abs(dx*v.ca+dy*v.sa)<a.r*.88+10)){
-              b.faded.set(a.matrix,ghosts++*16);continue
+              if(shrineSite)shrineMode='ghost';if(!shrineReplace)b.faded.set(a.matrix,ghosts++*16);continue
             }
           }
-          b.shown.push(a);
+          if(shrineSite)shrineMode='opaque';if(!shrineReplace)b.shown.push(a);
+        }
+        if(shrineVisual?.setMode(shrineMode)?.restoreOriginal){
+          // Recompute compact matrices next frame; fail closed to original.
+          shrineRestorePending=true;
         }
         if(b.far){
           const f=b.far,cam=scene.activeCamera,aspect=scene.getEngine().getRenderWidth()/Math.max(1,scene.getEngine().getRenderHeight());
@@ -1845,6 +1877,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       if(visible&&b.light?.thinInstanceCount)b.light.thinInstanceBufferUpdated('matrix');
     }
     if(visible){lastFarPose=farPose?{eye:{...farPose.eye},forward:{...farPose.forward}}:null;lastX=cx;lastY=cy;lastHX=hx;lastHY=hy;lastWidth=width;lastHeight=height;lastCa=v.ca;lastSa=v.sa;lastPitch=v.sin;lastDroneX=fx;lastDroneY=fy;lastThirdEye=thirdEye?{...thirdEye}:null}
+    if(shrineRestorePending)lastX=NaN;
     lastWind=tick;
   }
   // The rendered Sakura crossing has a stone cap .55 above the navigation surface.
