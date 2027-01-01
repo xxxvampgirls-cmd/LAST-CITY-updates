@@ -1087,7 +1087,9 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       if(tide.active)riverMesh.metadata={...riverMesh.metadata,nextTide:true};
     }else if(natureActive&&recessed&&['A','B'].includes(smartProfile)){
       const focal=new URLSearchParams(location.search).get('focalBridge');if(['A','B'].includes(focal)){const bridge=valley.bridges[1],rocks=(natureActive?.layout||[]).filter(a=>a.shoreToken&&a.asset==='crag'&&Math.hypot(a.x-bridge.x,a.y-bridge.y)<450);riverMesh.setVerticesData('lcRiverField',buildFocalField(d.positions,valley,bridge,rocks),false,4);}
-      const smart=['A','B'].includes(focal)?installFocalRiverShader(B,mat,smartProfile):installSmartRiverShader(B,mat,smartProfile);
+      const tide=smoothShore&&nextRiver5();
+      const smart=['A','B'].includes(focal)?installFocalRiverShader(B,mat,smartProfile,tide):installSmartRiverShader(B,mat,smartProfile,tide);
+      if(tide&&smart.active)riverMesh.metadata={...riverMesh.metadata,nextTide:true};
       if(smart.active&&new URLSearchParams(location.search).get('smartRiverLab')==='1'){
         window.smartRiverSelect=mode=>smart.plugin.select(mode);
         window.smartRiverInspect=()=>{const fx=riverMesh.subMeshes[0]?.effect,src=fx?.getFragmentShaderSource?.()||fx?._fragmentSourceCode||'';return {active:true,mode:smart.plugin.mode,ready:mat.isReady(riverMesh,false),defines:fx?.defines||'',sourceContains:src.includes('lcRiverNoise'),noNewSampler:!src.includes('lcRiverSampler'),vertices:riverMesh.getTotalVertices(),indices:riverMesh.getTotalIndices(),material:mat.getClassName()}}

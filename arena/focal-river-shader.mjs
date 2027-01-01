@@ -1,5 +1,5 @@
 import {smartRiverCode} from './smart-river-shader-v1.1.mjs';
-export function focalRiverCode(shaderType){
+export function focalRiverCode(shaderType,tide=false){
  if(shaderType==='vertex')return {CUSTOM_VERTEX_DEFINITIONS:`
 #ifdef LC_FOCAL_DEPTH
 attribute vec4 lcRiverField;
@@ -9,7 +9,7 @@ varying vec4 vLcRiverField;
 vLcRiverField=lcRiverField;
 #endif`};
  if(shaderType!=='fragment')return null;
- const code=smartRiverCode('switch');
+ const code=smartRiverCode('switch',tide);
  return {...code,CUSTOM_FRAGMENT_DEFINITIONS:code.CUSTOM_FRAGMENT_DEFINITIONS+`
 #ifdef LC_FOCAL_DEPTH
 varying vec4 vLcRiverField;
@@ -33,7 +33,7 @@ varying vec4 vLcRiverField;
 #endif`
  }
 }
-export function installFocalRiverShader(B,material,profile){
+export function installFocalRiverShader(B,material,profile,tide=false){
  if(!B?.MaterialPluginBase||!material||material.getScene().getEngine().isWebGPU)return {active:false,reason:'native GLSL required'};
  class FocalPlugin extends B.MaterialPluginBase{
   constructor(m){super(m,'LCFocalRiver',210,{LC_SMART_RIVER:false,LC_SMART_RIVER_RICH:false,LC_FOCAL_DEPTH:false});this.mode=profile;this._enable(true)}
@@ -42,7 +42,7 @@ export function installFocalRiverShader(B,material,profile){
   getAttributes(attributes){attributes.push('lcRiverField')}
   prepareDefines(defines){defines.LC_SMART_RIVER=this.mode!=='off';defines.LC_SMART_RIVER_RICH=this.mode==='B';defines.LC_FOCAL_DEPTH=this.mode==='B'}
   select(m){if(!['off','A','B'].includes(m))throw Error('mode');if(m!==this.mode){this.mode=m;this.markAllDefinesAsDirty()}}
-  getCustomCode(shaderType){return focalRiverCode(shaderType)}
+  getCustomCode(shaderType){return focalRiverCode(shaderType,tide)}
  }
  const plugin=new FocalPlugin(material);return {active:true,profile,version:'focal-1.0-lab',plugin}
 }
