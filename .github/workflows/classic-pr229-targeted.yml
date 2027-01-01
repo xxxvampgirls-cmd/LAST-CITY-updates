@@ -11,7 +11,7 @@ permissions:
   actions: read
 jobs:
   targeted:
-    if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-oni-moving-cover') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -35,6 +35,10 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=plasma-natural-growth" >> "$GITHUB_OUTPUT"
             echo "base=0b94fdeff6cbc54ef0104933f2feccbbb13832fd" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next235-Oni-Moving-Cover-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next235-oni-moving-cover" >> "$GITHUB_OUTPUT"
+            echo "base=cf18ce1396575695553a42eb172c45126247fbb4" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Next235-Shoal-Surface-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next235-shoal-surface" >> "$GITHUB_OUTPUT"
