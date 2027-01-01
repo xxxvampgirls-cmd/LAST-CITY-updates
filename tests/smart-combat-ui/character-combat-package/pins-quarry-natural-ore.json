@@ -18,7 +18,7 @@
   "files": {
     "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551",
     "capture-west-checkpoints.mjs": "ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68",
-    "capture-quarry-natural-ore.mjs": "9b72f7c939edb5725277a5ca12d0ac58b93b97cca81dd8baa90339e37baef9d0",
+    "capture-quarry-natural-ore.mjs": "6ac6bc57374eeaf343108d1baaf2927d4f041a2dbf21d6c778043b86fd511a88",
     "run-quarry-natural-ore.cjs": "404386663778f6ee864748cfae480219a44953d201adc11ddfbb3eaa046bd165"
   },
   "indexBlob": "a771904a26e6dd52e45be8e5a780d7fbd301d937",
