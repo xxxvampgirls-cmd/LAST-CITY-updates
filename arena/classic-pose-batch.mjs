@@ -66,3 +66,11 @@ export function createJungleDebrisPool(B,scene,limit=80){
  function dispose(){if(disposed)return;disposed=true;for(const m of all)m.dispose(false,false);template?.dispose(false,false);for(const m of materials.values())m.dispose();all.clear();used.clear();materials.clear();free.length=0;template=null;}
  return {take,release,reset,dispose,info:()=>({active:used.size,free:free.length,meshes:all.size,materials:materials.size,template:!!template})};
 }
+
+// Draw all visual samples up-front with an isolated deterministic seed.
+// Babylon constructors may consume Math.random; pool reuse must not change
+// the already selected size and impulse of any fragment.
+export function sampleJungleFragments(seed,count=10){
+ let state=seed>>>0;const rng=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
+ return Array.from({length:Math.max(0,Math.min(80,Math.floor(count)))},()=>({size:3+rng()*5,vx:(rng()-.5)*85,vz:(rng()-.5)*85,vy:35+rng()*55}));
+}

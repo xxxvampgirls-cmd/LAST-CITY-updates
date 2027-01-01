@@ -34,7 +34,7 @@ import {addTanukiScoutFinish} from "./classic-tanuki-scout.mjs?v=1";
 import {addLavaIncandescence} from './classic-lava-material.mjs?v=1';
 import {addEnergyIncandescence} from './classic-energy-incandescence.mjs?v=1';
 import {loadForestOathMobile,addForestOathFinish} from './classic-forest-oath.mjs?v=1';
-import {createPoseBatches,createJungleDebrisPool} from './classic-pose-batch.mjs?v=minion-ground1';
+import {createPoseBatches,createJungleDebrisPool,sampleJungleFragments} from './classic-pose-batch.mjs?v=minion-ground1';
 import {neoMode,neoPad} from './classic-neo-tokyo.mjs?v=5';
 import {reactorOn} from './classic-plasma-reactor.mjs?v=1';
 import {foundryOn} from './classic-cyberwolf-foundry.mjs?v=1';
@@ -944,14 +944,14 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
   if(final04FXEnabled&&!archiveCanceled(signal))for(const type of ['juk','lord2',...(!nativeLord?['lord']:[])]){if(archiveCanceled(signal))break;if(!target.has(type)||final04FX.has(type))continue;try{const r=await fetch('./classic-final04/'+type+'_fx.glb?v=1',{signal,priority:'low'});if(!r.ok)throw Error('FX '+r.status);await loadJungleContainer(type,await r.arrayBuffer(),signal,final04FX)}catch(e){if(!archiveCanceled(signal))console.warn('Final04 FX asset fallback:',type,e)}}
  }
  function candidateJungle(w,type){return final04Enabled(w.index,settings.get('final04'))?final04Current?.get(type):null}
- function spawnDebris(z,type){const colors={juk:[.7,.48,.15],lord:[.35,.48,.3],lord2:[.8,.25,.08],energygolem:[.18,.68,.53],cherepaha:[.3,.65,.75]};for(let i=0;i<10&&debris.length<80;i++){const size=3+Math.random()*5;let m,mat,pooled=false;if(jungleDebrisPoolActive&&jungleDebrisPool){const q=jungleDebrisPool.take(type,colors[type],size,[z.x,classic.height(z.x,z.y)+12,z.y]);if(q){m=q.m;mat=q.material;pooled=true}}if(!m){m=B.MeshBuilder.CreateBox('jungle-fragment',{size},scene);mat=new B.StandardMaterial('fragment',scene);mat.diffuseColor=new B.Color3(...colors[type]);m.material=mat;m.position.set(z.x,classic.height(z.x,z.y)+12,z.y)}debris.push({m,mat,...(pooled?{pooled:true,size}:{}),vx:(Math.random()-.5)*85,vz:(Math.random()-.5)*85,vy:35+Math.random()*55,life:1.6})}}
+ function spawnDebris(z,type,time=0,samples=null){const colors={juk:[.7,.48,.15],lord:[.35,.48,.3],lord2:[.8,.25,.08],energygolem:[.18,.68,.53],cherepaha:[.3,.65,.75]};const count=Math.min(10,80-debris.length),seed=Math.imul(Math.round(z.x*1024),73856093)^Math.imul(Math.round(z.y*1024),19349663)^Math.round(time*600)^type.split('').reduce((n,c)=>Math.imul(n,31)+c.charCodeAt(0),0),planned=samples??(jungleDebrisPoolActive?sampleJungleFragments(seed,count):null);for(let i=0;i<count;i++){const sample=planned?.[i],size=sample?.size??(3+Math.random()*5);let m,mat,pooled=false;if(jungleDebrisPoolActive&&jungleDebrisPool){const q=jungleDebrisPool.take(type,colors[type],size,[z.x,classic.height(z.x,z.y)+12,z.y]);if(q){m=q.m;mat=q.material;pooled=true}}if(!m){m=B.MeshBuilder.CreateBox('jungle-fragment',{size},scene);mat=new B.StandardMaterial('fragment',scene);mat.diffuseColor=new B.Color3(...colors[type]);m.material=mat;m.position.set(z.x,classic.height(z.x,z.y)+12,z.y)}debris.push({m,mat,...(pooled?{pooled:true,size}:{}),vx:sample?.vx??((Math.random()-.5)*85),vz:sample?.vz??((Math.random()-.5)*85),vy:sample?.vy??(35+Math.random()*55),life:1.6})}}
  // Shared stock motion/lifetime path; QA samples actual renderer fragments only.
  function advanceJungleFragments(dt){for(let i=debris.length-1;i>=0;i--){const d=debris[i];d.life-=dt;d.vy-=dt*130;d.m.position.x+=d.vx*dt;d.m.position.z+=d.vz*dt;d.m.position.y=Math.max(classic.height(d.m.position.x,d.m.position.z)+2,d.m.position.y+d.vy*dt);d.m.rotation.x+=dt*4;d.m.rotation.z+=dt*3;if(d.life<.4)d.m.scaling.setAll((d.size??1)*Math.max(.01,d.life/.4));if(d.life<=0){if(d.pooled)jungleDebrisPool.release(d.m);else{d.m.dispose();d.mat.dispose()}debris.splice(i,1)}}}
  function clearJungleFragments(){for(const d of debris)if(d.pooled)jungleDebrisPool.release(d.m);else{d.m.dispose();d.mat.dispose()}debris.length=0;jungleDebrisPool?.reset();}
  if(jungleDebrisQA)window.jungleDebrisPoolQA={
   inspect:()=>({pool:jungleDebrisPool.info(),active:jungleDebrisPoolActive,rows:debris.map(d=>{const m=d.m,b=m.getBoundingInfo().boundingBox.extendSize,p=m.position,r=m.rotation,k=m.scaling;return {id:m.uniqueId,material:m.material.uniqueId,geometry:m.geometry?.uniqueId??null,position:[p.x,p.y,p.z],rotation:[r.x,r.y,r.z],size:[2*b.x*k.x,2*b.y*k.y,2*b.z*k.z],velocity:[d.vx,d.vy,d.vz],life:d.life,color:m.material.diffuseColor.asArray(),enabled:m.isEnabled()}})}),
   sample:({lane,x,y,type,seed,steps})=>{if(!['A','B'].includes(lane)||!Number.isFinite(x)||!Number.isFinite(y)||!Number.isInteger(seed)||!Number.isInteger(steps)||steps<0||steps>120)return false;
-   clearJungleFragments();jungleDebrisPoolActive=lane==='B';const random=Math.random;let state=seed;try{Math.random=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);spawnDebris({x,y},type)}finally{Math.random=random}
+   clearJungleFragments();jungleDebrisPoolActive=lane==='B';spawnDebris({x,y},type,0,sampleJungleFragments(seed,10));
    for(let i=0;i<steps;i++)advanceJungleFragments(1/60);return true;
   },reset:()=>{clearJungleFragments();jungleDebrisPoolActive=settings.get('jungleDebrisPool')==='1';return true;}
  };
@@ -984,7 +984,7 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
   u.deathContact??=makeCorpseContact(u.root.getChildMeshes().filter(m=>m.skeleton&&m.getTotalVertices()),u.root,(x,y)=>classic.height(x,y));
   u.deathContact(age);
  }
- if(!u.shattered&&age>=u.duration*.72){if(!u.hasBreak)spawnDebris(z,type);u.shattered=true}
+ if(!u.shattered&&age>=u.duration*.72){if(!u.hasBreak)spawnDebris(z,type,v.time);u.shattered=true}
  if(age<u.duration)continue;
  const fade=Math.min(1,(age-u.duration)/(boss?.78:.46));
  if(u.root.isEnabled())for(const [m,original] of u.parts)m.visibility=original*(1-fade*fade*(3-2*fade));

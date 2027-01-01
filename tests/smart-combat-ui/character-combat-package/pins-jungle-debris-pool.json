@@ -94,14 +94,14 @@
       "sha256": "2bddcfc5532d91f39f2aec7c45838454264324e627a1018453b6ce2865723843"
     },
     "babylon-engine.mjs": {
-      "blob": "c7d6211f07c17c2d5edbfd9f92c46cdbfe998bcc",
-      "bytes": 155865,
-      "sha256": "25d8095cd4600cfa3f9835eb21a48b3ba4d006490b765265dc5bd552eae20d2a"
+      "blob": "ab55f07f7f8b13ab6bdfb7824a16dcbd965ee744",
+      "bytes": 156157,
+      "sha256": "1b550aba19700803b1166798854cfcd0b84cbc73226c1794bc993f6dbb2c8971"
     },
     "classic-pose-batch.mjs": {
-      "blob": "86b01cfb3a33dec01be6768b12de51033b66ce1d",
-      "bytes": 3795,
-      "sha256": "de41f90cccedd69cd7d92aaf383b44bdbcef2c28326d37919c4068aa65007632"
+      "blob": "2c94f661cda23517bc739acae2322da024986f98",
+      "bytes": 4300,
+      "sha256": "43f8350d8fd9119030547994664e016ca7b539b495d583eb06476f48aca1cd56"
     }
   },
   "tree": "bad45e86e0694ecd21cadc6830540ad93b130221"
