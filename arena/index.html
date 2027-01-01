@@ -749,6 +749,10 @@ body.inmatch #stage .skills [data-skill="ult"]:is([data-ult-state="blocked"],[da
 #quickBranches.compact{box-sizing:border-box;right:max(8px,env(safe-area-inset-right));top:max(5px,env(safe-area-inset-top));transform:none;display:grid;grid-template-columns:1fr 1fr;width:clamp(232px,28vw,270px);gap:3px;max-height:54vh}
 #quickBranches.compact div{grid-column:1/-1;padding:1px 2px}
 #quickBranches.compact button{font-size:11px;line-height:1.13;margin:0;padding:4px;min-height:46px}
+#quickBranches.compact.compact-rail{width:clamp(128px,21vw,148px);grid-template-columns:1fr;gap:2px;padding:4px;max-height:none}
+#quickBranches.compact.compact-rail div{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+#quickBranches.compact.compact-rail button{min-height:44px;padding:3px 4px}
+
 #quickBranches button{display:block;width:100%;min-height:44px;background:#2a2d40;color:#eeeaff;text-align:left;font:inherit;border:1px solid #ffffff20;border-radius:6px;margin-top:3px;touch-action:manipulation}
 #quickBranches strong{display:block;color:#ffda8f}
 #quickBranches button:is(:active,:focus-visible,.branch-hover){background:#543c48;border-color:#ffd694}
@@ -4414,10 +4418,29 @@ function compactBranchPosition(w,h,pw,ph,boxes,anchor){
  }
  return best;
 }
+// Responsive alternative uses the same four choices, measurements and collision solver.
+// Keep the normal grid unless a measured alternate preserves the HUD and improves central combat.
+function compactBranchChoose(w,h,options,boxes,anchor){
+ const cx=w*.5,cy=h*.5,rx=Math.min(50,w*.08),ry=Math.min(48,h*.14),combat={left:cx-rx,right:cx+rx,top:cy-ry,bottom:cy+ry};
+ let best=null;
+ for(const o of options){
+  if(!(o.width>0&&o.height>0))continue;
+  const p=compactBranchPosition(w,h,o.width,o.height,boxes,anchor),overlap=b=>Math.max(0,Math.min(p.x+o.width,b.right)-Math.max(p.x,b.left))*Math.max(0,Math.min(p.y+o.height,b.bottom)-Math.max(p.y,b.top));
+  const q={...p,rail:o.rail,hud:boxes.reduce((n,b)=>n+overlap(b),0),combat:overlap(combat),inside:p.x+o.width<=w-8&&p.y+o.height<=h-8};
+  if(!best||q.inside&&(!best.inside||q.hud<best.hud||q.hud===best.hud&&q.combat<best.combat))best=q;
+  if(best.inside&&best.hud===0&&best.combat===0)break;
+ }
+ return best;
+}
 function positionCompactQuickBranches(panel,trigger){
  const selectors=['#lcStatus','#classicQuickOffer','#classicQuickEvolution','#combatUtility','#stick','#stage .skills','#quickShop','#quickMenu','#lordstat','#lcCartography','#lcHero','#lcScores','#petBattleHud','#cameraControls','#lcCompass','#lcFlip'];
  const boxes=selectors.flatMap(sel=>[...document.querySelectorAll(sel)]).filter(e=>e!==panel&&!e.hidden&&e.getClientRects().length).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0);
- const r=panel.getBoundingClientRect(),a=trigger.getBoundingClientRect(),q=compactBranchPosition(innerWidth,innerHeight,r.width,r.height,boxes,a);
+ const r=panel.getBoundingClientRect(),a=trigger.getBoundingClientRect(),options=[{rail:false,width:r.width,height:r.height}];
+ let q=compactBranchChoose(innerWidth,innerHeight,options,boxes,a);
+ if(innerWidth<=740&&(q.combat>0||q.hud>0||!q.inside)){
+  panel.classList.add('compact-rail');const rail=panel.getBoundingClientRect();options.push({rail:true,width:rail.width,height:rail.height});
+  q=compactBranchChoose(innerWidth,innerHeight,options,boxes,a);panel.classList.toggle('compact-rail',q.rail===true);
+ }
  panel.style.right='auto';panel.style.left=q.x+'px';panel.style.top=q.y+'px';
 }
 function closeQuickBranches(){
