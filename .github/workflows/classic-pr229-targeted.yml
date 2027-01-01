@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Jungle-Debris-Pool-Native]' <<< "$subject"; then
+          if grep -Fq '[Jungle-Debris-Match-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=jungle-debris-match" >> "$GITHUB_OUTPUT"
+            echo "base=d5bfa8f1106522fa2143801cc9330adf57264c48" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Jungle-Debris-Pool-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=jungle-debris-pool" >> "$GITHUB_OUTPUT"
             echo "base=d5bfa8f1106522fa2143801cc9330adf57264c48" >> "$GITHUB_OUTPUT"
@@ -185,7 +189,9 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
           node --test tests/classic-production-preview.test.mjs
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "jungle-debris-pool" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "jungle-debris-match" ]; then
+            node tests/smart-combat-ui/character-combat-package/run-jungle-debris-match.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "jungle-debris-pool" ]; then
             node --test tests/smart-combat-ui/character-combat-package/jungle-debris-pool.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-jungle-debris-pool.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "release190-match" ]; then
