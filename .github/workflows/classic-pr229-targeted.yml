@@ -11,7 +11,7 @@ permissions:
   actions: read
 jobs:
   targeted:
-    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-wreck-preflight' || github.event.pull_request.head.ref == 'dot/qa-next5-compact-rail' || github.event.pull_request.head.ref == 'dot/qa-next5-nav-goal' || github.event.pull_request.head.ref == 'dot/qa-next5-tower-rubble-lit' || github.event.pull_request.head.ref == 'dot/release-190-unified' || github.event.pull_request.head.ref == 'dot/qa-190-quarry-natural-ore') && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-wreck-preflight' || github.event.pull_request.head.ref == 'dot/qa-next5-compact-rail' || github.event.pull_request.head.ref == 'dot/qa-next5-nav-goal' || github.event.pull_request.head.ref == 'dot/qa-next5-tower-rubble-lit' || github.event.pull_request.head.ref == 'dot/release-190-unified' || github.event.pull_request.head.ref == 'dot/qa-190-quarry-natural-ore' || github.event.pull_request.head.ref == 'dot/qa-190-quarry-receipt') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Quarry-Natural-Ore-Native]' <<< "$subject"; then
+          if grep -Fq '[Quarry-Natural-Ore-Receipt]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=quarry-receipt-diagnostic" >> "$GITHUB_OUTPUT"
+            echo "base=9c074d76377ff40b30c8735d66f5049782c31f2b" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Quarry-Natural-Ore-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=quarry-natural-ore" >> "$GITHUB_OUTPUT"
             echo "base=d5bfa8f1106522fa2143801cc9330adf57264c48" >> "$GITHUB_OUTPUT"
@@ -237,9 +241,16 @@ jobs:
             node --test tests/smart-combat-ui/character-combat-package/minion-panel-value.test.mjs tests/smart-combat-ui/character-combat-package/minion-lacquer.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-minion-panel-value.cjs --verify-routes
           else node tests/smart-combat-ui/character-combat-package/run-${{ steps.fixture_scope.outputs.package }}.cjs --verify-routes; fi
-      - if: steps.fixture_scope.outputs.run == 'true'
+      - uses: actions/download-artifact@v4
+        if: steps.fixture_scope.outputs.package == 'quarry-receipt-diagnostic'
+        with:
+          name: qa-quarry-natural-ore
+          run-id: 53210584847
+          github-token: ${{ github.token }}
+          path: qa-quarry-native
+      - if: steps.fixture_scope.outputs.run == 'true' && steps.fixture_scope.outputs.package != 'quarry-receipt-diagnostic'
         run: npm install --no-save playwright-core@1.55.1
-      - if: steps.fixture_scope.outputs.run == 'true'
+      - if: steps.fixture_scope.outputs.run == 'true' && steps.fixture_scope.outputs.package != 'quarry-receipt-diagnostic'
         run: npx playwright-core install --with-deps chromium
       - uses: actions/download-artifact@v4
         if: steps.fixture_scope.outputs.package == 'final-aim-replay'
