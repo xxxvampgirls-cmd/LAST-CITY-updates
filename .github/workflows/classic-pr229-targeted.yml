@@ -35,6 +35,10 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=plasma-natural-growth" >> "$GITHUB_OUTPUT"
             echo "base=0b94fdeff6cbc54ef0104933f2feccbbb13832fd" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next235-Followup-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next235-followup" >> "$GITHUB_OUTPUT"
+            echo "base=c730318579065438e4b872e8fe01f80a43a1f50a" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Next235-Camp-Preflight-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next235-camp-preflight" >> "$GITHUB_OUTPUT"
