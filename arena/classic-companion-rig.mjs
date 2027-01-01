@@ -5,11 +5,36 @@ import {floorContact} from './classic-feet.mjs?v=monster1';
 // Model files stay local; the active 3D pool only loads species actually used.
 const modelFiles={cat:'cat.glb',owl:'owl.glb',panda:'panda.glb',polar:'polar.glb',smile:'smile.glb',shustrik:'shustrik.glb',tigritsa:'tigritsa.glb',polosatik:'polosatik.glb',buran:'buran.glb',oreshek:'oreshek.glb',hohotala:'hohotala.glb',volchok:'volchok.glb',pushinka:'pushinka.glb',persik:'persik.glb'};
 const fitHeight={cat:20,owl:23,panda:25,polar:25,smile:23,shustrik:24,tigritsa:23,polosatik:22,buran:22,oreshek:20,hohotala:22,volchok:23,pushinka:20,persik:20};
+// Buran is the measured repeated self-contained GLB (5 identical requests in
+// the actual current match). Cache only verified original bytes for one scene,
+// never an AssetContainer, skeleton, animation group or material instance.
+const BURAN_BYTES=3866292,BURAN_SHA='5553e8b8ced276e1ab4adc787daee9e742563920224a72f4df635e02269e284c';
+export function createBuranByteLoader({request=globalThis.fetch?.bind(globalThis),crypto=globalThis.crypto,createURL=b=>URL.createObjectURL(b),revokeURL=u=>URL.revokeObjectURL(u)}={}){
+ const byScene=new WeakMap();
+ return async function loadBuran(scene,path,load){
+  if(!scene||scene.isDisposed||!request||!crypto?.subtle)return load(path,false);
+  let record=byScene.get(scene);
+  if(!record||record.path!==path){
+   record={path,promise:null};
+   record.promise=(async()=>{const r=await request(path);if(!r.ok)throw Error('Buran asset '+r.status);const b=await r.arrayBuffer();if(b.byteLength!==BURAN_BYTES)throw Error('Buran asset size mismatch');
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
+    if(hash!==BURAN_SHA)throw Error('Buran asset identity mismatch');return new Blob([b],{type:'model/gltf-binary'});
+   })().catch(e=>{if(byScene.get(scene)===record)byScene.delete(scene);throw e});
+   byScene.set(scene,record);
+   scene.onDisposeObservable?.addOnce(()=>{if(byScene.get(scene)===record)byScene.delete(scene)});
+  }
+  let url;try{const blob=await record.promise;if(scene.isDisposed)throw Error('companion scene disposed');url=createURL(blob);}catch(e){if(scene.isDisposed)throw e;return load(path,false);}
+  try{return await load(url,true);}finally{revokeURL(url);}
+ };
+}
+const loadBuranBytes=createBuranByteLoader();
 export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
  const file=modelFiles[species];
  if(!file)throw new RangeError('Unknown companion model: '+species);
  const baseURL=new URL('./classic/companions/',import.meta.url).href;
- const a=await B.SceneLoader.LoadAssetContainerAsync(baseURL,species==='oreshek'?file+'?v=ore1795':file,scene,undefined,species==='oreshek'?'.glb':undefined);
+ const direct=()=>B.SceneLoader.LoadAssetContainerAsync(baseURL,species==='oreshek'?file+'?v=ore1795':file,scene,undefined,species==='oreshek'?'.glb':undefined);
+ const useBuranBytes=species==='buran'&&new URLSearchParams(globalThis.location?.search||'').get('companionByteCache')==='1';
+ const a=await (useBuranBytes?loadBuranBytes(scene,new URL(file,baseURL).href,(url,blob)=>blob?B.SceneLoader.LoadAssetContainerAsync('',url,scene,undefined,'.glb'):direct()):direct());
  const root=new B.TransformNode('companion-'+species,scene),offset=new B.TransformNode('companion-offset-'+species,scene);
  try{
   a.addAllToScene();offset.parent=root;
