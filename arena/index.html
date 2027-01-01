@@ -1517,7 +1517,9 @@ function obstaclePadding(z,pad){
  return pad+(z.kind==='lamp'||z.kind==='tower'||z.kind==='pillar'||z.kind==='trunk'||z.kind==='statue'?0:5);
 }
 function free(x,y,pad=10){if(nightNavRadius&&!ClassicNightHunt.dryFootprint(river,x,y,nightNavRadius))return false;if(duelSession&&duelPocketContains({x,y},pad))return true;if(river?.blocked(x,y)||iceHighlands?.blocked(x,y,pad))return false;if(x<=20||y<=20||x>=S-20||y>=S-20)return false;let idx=navigationIndex(),list=pad<=24?(idx.cells.get((Math.floor(y/NAV_CELL)+1)*idx.N+Math.floor(x/NAV_CELL)+1)||[]):idx.all;for(let z of list){let r=obstacleRadius(z)+obstaclePadding(z,pad),dx=x-z.x,dy=y-z.y;if(dx*dx+dy*dy<r*r)return false}return true}
-function nearestFree(p,pad=10){if(free(p.x,p.y,pad))return{x:p.x,y:p.y};for(let r=8;r<=180;r+=8)for(let i=0;i<24;i++){let t=i*Math.PI/12,x=p.x+r*Math.cos(t),y=p.y+r*Math.sin(t);if(free(x,y,pad))return{x,y}}return{x:clamp(p.x,25,S-25),y:clamp(p.y,25,S-25)}}
+// Same 24 radial probes, same floating-point coordinates and order; only invariant angles are prepared once.
+const NEAREST_FREE_RAYS=Array.from({length:24},(_,i)=>{const t=i*Math.PI/12;return [Math.cos(t),Math.sin(t)]});
+function nearestFree(p,pad=10){if(free(p.x,p.y,pad))return{x:p.x,y:p.y};for(let r=8;r<=180;r+=8)for(let i=0;i<24;i++){const ray=NEAREST_FREE_RAYS[i],x=p.x+r*ray[0],y=p.y+r*ray[1];if(free(x,y,pad))return{x,y}}return{x:clamp(p.x,25,S-25),y:clamp(p.y,25,S-25)}}
 // Collision footprint follows the body, not the silhouette of its weapon or cape.
 const HERO_BODY_RADII=[15,14,18,15,14,16,15,16,17,18];
 function heroRadius(h){return HERO_BODY_RADII[(h.team||0)*5+h.i]??14}
