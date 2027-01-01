@@ -211,6 +211,7 @@ const channelPoses=[
  ['Spell_Simple_Idle_Loop','Yes'],
 ];
 const responsiveGait=new URLSearchParams(globalThis.location?.search).get('nextControls')==='1';
+const stanceLock=responsiveGait&&new URLSearchParams(globalThis.location?.search).get('phase3')==='1';
 export function playCast(u,h,t,height){
  const p=profiles[h.id];
  if(!p)return;
@@ -288,6 +289,11 @@ export function playCast(u,h,t,height){
  const travelStrike=u.rigs.length>0&&moving&&!h.dead&&!h.spawn&&!h.dash&&!h.hit&&!forced&&!channel&&!celebrate&&
   (strike||h.cast||airSwing||/^Attack0[123]|SpinAttack/.test(h.motion||''))&&h.motion!=='JumpAttack';
  const locomoting=travel||travelStrike;
+ if(stanceLock){
+  if(locomoting)u.plantStop=null;
+  else if(u.wasWalking)u.plantStop=t;
+  u.wasWalking=locomoting;
+ }
  const step=dt/(p.duty>.02?.155:.115);
  u.mix=clamp01((u.mix||0)+(locomoting?step:-step));
  const old=u.runWeight??0;
@@ -343,8 +349,9 @@ export function playCast(u,h,t,height){
   if((!loop&&!travelStrike)||h.dash||d>=45||!u.mix||forced)rig.anchors=null;
   rig.groundedStrike=!forced&&!h.dead&&!h.dash&&!h.spawn&&(strike||airSwing||/^Attack[0-9]/.test(h.motion||'')||h.id===1&&/^(SpinAttack|Block)$/.test(h.motion||''))&&h.motion!=='JumpAttack';
   rig.slashing=h.id===1&&(forced?/Attack|Sword_|GroundPound/.test(g.name):!h.dead&&(strike||h.cast||/^Attack|SpinAttack|JumpAttack/.test(h.motion||'')));
+  if(stanceLock&&(!loop&&!travelStrike||h.dash||forced||channel||celebrate||h.spawn||h.dead||d>=45))rig.anchors?.clear();
   rig.gait=(loop||travelStrike)&&!h.dash&&!forced&&!channel&&!celebrate?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
-    height,x:h.x,z:h.y,angle:forward,travel:locomoting,direction:u.direction,duty:p.duty,personalityId:h.id}:null;
+    height,x:h.x,z:h.y,angle:forward,travel:locomoting,stanceLock,stopAge:u.plantStop==null?Infinity:t-u.plantStop,direction:u.direction,duty:p.duty,personalityId:h.id}:null;
  }
  if(u.previous){
   u.fade=clamp01(u.fade+dt/(loop?.16:.085));

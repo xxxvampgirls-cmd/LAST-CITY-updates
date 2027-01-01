@@ -107,6 +107,7 @@ export function castAccent(put,b,f,j,n,k,light,height){
 const tauFull=2*Math.PI;
 export function combat(B,scene,batch,put,sparks,debris,mobile){
  const next=new URLSearchParams(globalThis.location?.search).get('nextControls')==='1';
+ const polish=next&&new URLSearchParams(globalThis.location?.search).get('phase3')==='1';
  const colors=['#ff7fa2','#56eaff','#ffbc62','#c4fc8c','#ffcf5c','#c19aff','#ef68ce','#66ffcd','#51a6ff','#ff6748','#ffd67e'];
  const arcs=new Map(),bits=new Map();
  function pool(style,cut=false){
@@ -155,7 +156,11 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
    if(f.slash&&style!==1){
     const u=Math.min(1,age/f.windup),s=Math.min(1,Math.max(0,(u-.23)/.77));
     const size=Math.min(78,Math.hypot(f.b.x-x,f.b.y-z)+3);
-    if(s>0)put(pool(style,true),x,y+23,z,size,22*s,size*light,0,-angle+1.09*(1-s),.13);
+    if(s>0){
+     const follow=polish?Math.max(0,1-(age-f.windup)/.17):1;
+     const stroke=polish?s*s*(3-2*s):s;
+     if(follow>0)put(pool(style,true),x,y+23,z,size,22*stroke*follow,size*light,0,-angle+1.09*(1-stroke),.13);
+    }
    }
    if(mode==='ultimate'){
     const charging=age<f.windup,k=charging?age/f.windup:(age-f.windup)/.57;
@@ -247,7 +252,7 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
     }
     if(p<.38&&!rising){
      const shine=light*(1-p/.38)*(next?(accents[style]?.[5]??1):1);
-     put(b,x,base,z,15*shine,1,1,0,-angle,.62);
+     put(b,x,base,z,15*shine,1,1,0,-angle,polish?.62+p*.9:.62);
      put(b,x,base,z,1,12*shine,1,0,-angle,.62);
     }
    }

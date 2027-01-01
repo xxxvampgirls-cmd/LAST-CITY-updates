@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {castAccent} from '../arena/classic-combat.mjs';
-import {swiftFrame,shoalFrame,groveWake,groveWings,createAtmosphere} from '../arena/atmosphere.mjs';
+import {riverImpact,swiftFrame,shoalFrame,groveWake,groveWings,createAtmosphere} from '../arena/atmosphere.mjs';
 const B=createRequire(import.meta.url)('babylonjs'),engine=new B.NullEngine(),scene=new B.Scene(engine);
 const a={x:20,z:0,y:0,seed:1,pink:true,height:30},f={mode:'ultimate',life:.5,max:1,windup:.25,a:{x:0,y:0},reach:100,angle:0,cone:true};
 assert.equal(groveWake(a,{combatFx:[f]}),.8);
@@ -10,7 +10,7 @@ assert.equal(groveWake(a,{combatFx:[{...f,life:.9}]}),0);
 assert.equal(groveWake(a,{player:{x:20,y:0,hp:1}}),1);
 assert.equal(groveWings(assert.fail,{n:17,max:18},a,0,1,1),false);
 assert.equal(groveWings(assert.fail,{n:0,max:18},a,0,1,0),false);
-globalThis.location={search:'?nextControls=1'};
+globalThis.location={search:'?nextControls=1&phase3=1'};
 const art=createAtmosphere(B,scene,true,false),w={index:0,groves:Array(16).fill(a)},v={cam:{x:0,y:0},player:{hp:1,x:0,y:0},time:1,cw:640,ch:320,scale:1,combatFx:[]};
 const mesh=scene.getMeshByName('sakura flakes');
 for(let i=0;i<240;i++){
@@ -46,3 +46,22 @@ console.log('10 distinct casts, channel and dry ground PASS');
 const bird={n:0,max:3};
 assert(swiftFrame(a,1,0,(b,...args)=>{assert(args.every(Number.isFinite));b.n++},bird));
 assert.equal(bird.n,3);assert(!swiftFrame(a,1,0,assert.fail,bird));
+
+river.blocked=()=>true;
+const water={n:0,max:10};
+riverImpact(f,river,(b,...args)=>{assert(args.every(Number.isFinite));b.n++},water);
+assert.equal(water.n,10);
+river.bridges=[{x:0,y:0}];
+riverImpact(f,river,assert.fail,{n:0,max:10});
+const {settleStance}=await import('../arena/classic-feet.mjs');
+for(const hz of [30,60,120]){
+ const pin={x:3,z:4};
+ for(let i=0;i<hz;i++){
+  const q=settleStance(pin,3+i/hz*4,4,12,0);
+  assert.equal(q.x,3);assert.equal(q.z,4);
+ }
+ const lift=settleStance(pin,6,4,12,.075);
+ assert(lift.lift>0&&lift.x>3&&lift.x<6);
+ assert.equal(settleStance(pin,6,4,12,.15),null);
+ assert.equal(settleStance(pin,30,40,12,0),null);
+}

@@ -180,17 +180,39 @@ const server=require('http').createServer((req,res)=>{
   await p.close();assert.deepEqual(errors,[]);
  }
  // Run the new LAB path after both unmodified baseline gates.
- if(process.env.CI||process.env.NEXT_CONTROLS){
+ if(process.env.CI||process.env.NEXT_CONTROLS)for(const phase of [2,3]){
   const p=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(new URL('?ronin=1&productionPreview=1&nextControls=1',process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
+  await p.goto(new URL('?ronin=1&productionPreview=1&nextControls=1&phase3='+(phase===3?1:0),process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
   await p.evaluate(()=>{document.getElementById('classicQuality').value='Low';selected=3;begin('classic',1)});
   await p.waitForFunction(()=>time>1&&nextControls&&ultimateAimReady(),null,{timeout:120000});
   const info=await p.evaluate(()=>({heroes:heroes.length,hero:player.spec.name,cone:ultimateAimDirectional(),time}));
   console.log('[next-controls] ready',info);assert.equal(info.heroes,10);
   const b=p.locator('[data-skill="ult"]').first();
-  await b.tap({timeout:10000});
+  const shot=async label=>p.screenshot({path:'sakura-p'+phase+'-'+label+'.jpg',quality:91});
+  await shot('day');
+  const layout=await p.evaluate(()=>Array.from(document.querySelectorAll('button[data-skill]'),b=>{
+   const r=b.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
+   return {skill:b.dataset.skill,x,y,width:r.width,height:r.height,enabled:!b.disabled,clear:b.contains(document.elementFromPoint(x,y))};
+  }));
+  console.log('[sakura controls]',phase,JSON.stringify(layout));
+  const r=await b.boundingBox();assert(r&&r.width>0);
+  await p.mouse.move(r.x+r.width/2,r.y+r.height/2);await p.mouse.down();
+  await p.mouse.move(r.x-45,r.y+20,{steps:3});
+  await p.waitForFunction(()=>ultimateAimGesture?.dragged,null,{timeout:5000});
+  await shot('aim');await p.mouse.up();
   await p.waitForFunction(()=>player.ult>time&&castDurations.has(player),null,{timeout:5000});
+  await shot('cast');
+  await p.evaluate(()=>{const n=document.getElementById('classicDayNight');n.value='night';n.dispatchEvent(new Event('change'))});
+  await p.waitForFunction(()=>window.classicHUD.dayNight==='night',null,{timeout:5000});
+  await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
+  await shot('night');
+  if(phase===2){await p.close();assert.deepEqual(errors,[]);continue}
+  for(const item of layout.filter(x=>x.enabled&&x.clear&&x.skill!=='ult')){
+   const button=p.locator('button[data-skill="'+item.skill+'"]').first();
+   if(await button.isEnabled())await button.tap({timeout:5000});
+  }
+  await shot('actions');
   const result=await p.evaluate(()=>{
    const cast=player.ult;
    for(let i=0;i<72000&&!over;i++){update(.05);if(alive(player)&&!over)bot(player,.05)}
