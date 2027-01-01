@@ -1,0 +1,102 @@
+import {captureClassic} from './capture-classic.mjs';
+import {createHash} from 'node:crypto';import {join} from 'node:path';
+const observe=p=>p.evaluate(()=>{const scene=BABYLON.Engine.Instances.flatMap(e=>e.scenes).find(x=>!x.isDisposed&&x.getEngine().getRenderingCanvas()===$('artScene')),info=modernRenderer?.info(),scar=scene?.meshes.find(m=>m.name==='Living combat / terrain history'),blade=scene?.meshes.find(m=>m.name==='edge-sakura'),glow=window.mineralGlowInspect?.();return {time,over,settled,heroes:heroes.length,teams:[0,1].map(t=>heroes.filter(h=>h.team===t).length),baseHp:bases.map(b=>b.hp),score:score.slice(),minions:minions.length,fx:window.premiumEffectFactoryInspect?.()??null,rigs:info?.riggedHeroes,phase:info?.dayNight?.phase,drawCalls:info?.drawCalls,triangles:info?.triangles,petSpecies:player.companionSpecies,petSummoned:pet.summoned,petRigs:scene?.meshes.filter(m=>/Buran_LOD|Kitsune|fox/i.test(m.name)&&m.skeleton&&m.isEnabled()).length??0,heroSkinned:scene?.meshes.filter(m=>m.skeleton&&m.isEnabled()&&m.getTotalVertices()>0).length??0,scarCount:battleScars.length,scarTriangles:scar?.isEnabled()?scar.getTotalIndices()/3:0,bladeIndices:blade?.getTotalIndices()??0,bladeActive:blade?.isEnabled()??false,glow:glow?{active:glow.active,level:glow.level,groups:glow.groups?.length}:null,bridge:(river.bridgeState?.bridges??[]).map(b=>[b.id,b.phase,b.hp]),lights:scene?.lights.map(l=>[l.name,l.intensity]),player:{gold:player.gold,level:player.lv,inventory:inventory.length,ult:player.ult},renderedFrames:modernRenderer?.renderedFrames};});
+async function captureHUD(p,out,name){const raw=await p.screenshot({path:join(out,name+'.png'),animations:'disabled'});return {name:name+'.png',sha256:createHash('sha256').update(raw).digest('hex'),resolution:[raw.readUInt32BE(16),raw.readUInt32BE(20)]};}
+const uiState=p=>p.evaluate(()=>({gold:player.gold,inventory:inventory.map(x=>ITEMS.indexOf(x)),hp:player.hp,max:player.max,atk:player.atk,ult:player.ult,angle:player.angle,profile:profile.coins,evolution:player.heroEvolution??null,offer:$('classicQuickOffer')?.dataset?.offer??null,upgrade:$('classicQuickEvolution')?.hidden===false,shop:$('shop').hidden,joy:{...joy},stick:stickPointer,aim:ultimateAimGesture?{directional:ultimateAimGesture.directional,cancelled:ultimateAimGesture.cancelled}:null}));
+async function frozen(p,fn){const old=await p.evaluate(()=>{const f=freezeUntil;freezeUntil=Number.MAX_SAFE_INTEGER;return f});try{return await fn()}finally{await p.evaluate(f=>{freezeUntil=f},old);}}
+async function checkUI(p,output,report,save,r){
+ r.controls={gates:{},errors:[]};
+ try{await frozen(p,async()=>{
+  const state=await uiState(p);await p.locator('#quickShop').tap();
+  const shop=await p.evaluate(()=>{const panel=$('shop'),rect=panel.getBoundingClientRect(),stage=$('stage').getBoundingClientRect();return {hidden:panel.hidden,height:rect.height,stage:stage.height,rows:[...panel.querySelectorAll('[data-buy]')].map(x=>({name:x.querySelector('.lc-shop-item-name')?.textContent,stats:x.querySelector('.lc-shop-item-stats')?.textContent,price:x.querySelector('.lc-shop-price')?.textContent,icon:!!x.querySelector('.lc-shop-item-icon')}))}});
+  r.controls.shop=shop;r.controls.gates.shop=!shop.hidden&&shop.height<=shop.stage*.57&&shop.rows.length>=3&&shop.rows.every(x=>x.name&&x.stats&&x.price&&x.icon);
+  r.controls.shopFrame=await captureHUD(p,output,'preview-shop');
+  await p.locator('#shop [data-action="closeShop"]').tap();
+  const after=await uiState(p);r.controls.gates.shopClose=after.shop&&after.gold===state.gold&&JSON.stringify(after.inventory)===JSON.stringify(state.inventory);
+  const cam=await p.evaluate(()=>modernRenderer.info().cameraMode);const cb=p.locator('#thirdPersonCamera');
+  if(await cb.isVisible()){
+   await cb.tap();await p.waitForFunction(old=>modernRenderer.info().cameraMode!==old,cam,{timeout:10000});
+   r.controls.cameraThird=await captureClassic(p,output,'preview-camera-third',{scenario:'actual camera switch'},report.integratedHead);
+   await cb.tap();await p.waitForFunction(old=>modernRenderer.info().cameraMode===old,cam,{timeout:10000});r.controls.gates.camera=true;
+  }else r.controls.gates.camera=false;
+  if(await p.evaluate(()=>ultimateAimReady()&&ultimateAimDirectional())){
+   const cdp=await p.context().newCDPSession(p),box=await p.locator('[data-skill="ult"]').boundingBox(),stick=await p.locator('#stick').boundingBox();
+   const point=(x,y,id)=>({x,y,id,radiusX:3,radiusY:3,force:1});
+   const a=point(stick.x+stick.width*.7,stick.y+stick.height*.5,11),b=point(box.x+box.width*.5,box.y+box.height*.5,12),before=await uiState(p);
+   try{
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[a]});await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[a,b]});
+    const armed=await uiState(p),cancel=await p.locator('#ultimateAimCancel').boundingBox();r.controls.aimArmed=armed;
+    if(!cancel)throw Error('actual cancel button unavailable');
+    const c=point(cancel.x+cancel.width/2,cancel.y+cancel.height/2,12);
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[a,c]});
+    r.controls.aimFrame=await captureHUD(p,output,'preview-aim-cancel');
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[c]});const released=await uiState(p);r.controls.aimReleased=released;
+    r.controls.gates.aimCancel=armed.aim?.directional===true&&armed.stick!==null&&released.ult===before.ult&&released.angle===before.angle&&released.stick===armed.stick&&released.aim===null&&Math.hypot(released.joy.x,released.joy.y)>.05;
+   }finally{await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]}).catch(()=>{});await cdp.detach();}
+  }else r.controls.gates.aimCancel=false;
+ });}catch(e){r.controls.errors.push(String(e.stack||e));}
+ save();
+}
+async function tryBuy(p,r,output,report){
+ if(r.controls?.purchase||!await p.locator('#classicQuickOffer').isVisible())return;
+ try{await frozen(p,async()=>{
+   const before=await uiState(p);if(before.offer===null)return;const item=await p.evaluate(id=>{const q=ITEMS[Number(id)];return q?{id:Number(id),price:q.price,name:q.name}:null;},before.offer);if(!item||before.gold<item.price)return;
+   await p.locator('#classicQuickOffer').tap();const after=await uiState(p);r.controls.purchase={before,after,item};
+   r.controls.gates.purchase=after.gold===before.gold-item.price&&after.inventory.length===before.inventory.length+1&&after.inventory.at(-1)===item.id&&after.profile===before.profile;
+   r.controls.buyFrame=await captureHUD(p,output,'preview-quick-buy');
+ });}catch(e){r.controls.errors.push('purchase:'+String(e.message||e));}
+}
+async function tryUpgrade(p,r,output,report){
+ if(r.controls?.upgradeResult||!await p.locator('#classicQuickEvolution').isVisible())return;
+ try{await frozen(p,async()=>{
+  const before=await uiState(p);await p.locator('#classicQuickEvolution').tap();
+  const choice=p.locator('#shop [data-evolution="signature"]');
+  if(!await choice.isVisible())throw Error('actual signature choice unavailable');
+  await choice.tap();const after=await uiState(p);r.controls.upgradeResult={before,after};
+  r.controls.gates.upgrade=after.evolution==='signature'&&after.gold===before.gold&&after.profile===before.profile;
+  r.controls.upgradeFrame=await captureHUD(p,output,'preview-skill-upgrade');
+  await p.locator('#shop [data-action="closeShop"]').tap();
+ });}catch(e){r.controls.errors.push('upgrade:'+String(e.message||e));if(await p.locator('#shop [data-action="closeShop"]').isVisible())await p.locator('#shop [data-action="closeShop"]').tap().catch(()=>{});}
+}
+export async function captureIntegrated(p,output,report,save){
+ const r=report.integrated={scope:'One exact integrated native game, actual auto-enabled premium factory; stock fixed-tick natural match, AI controls local hero; sampled native render, NOT continuously rendered FPS test',captures:[],samples:[],errors:[],acceptedMax:{},naturalEvents:{},gates:{}};
+ let previousPause;
+ try{
+  r.initial=await observe(p);
+  if(!r.initial.fx?.ready||!r.initial.fx?.enabled||r.initial.fx.disposed)throw Error('opt-in shared premium factory did not auto-enable');
+  if(r.initial.teams.join()!=='5,5')throw Error('actual 5v5 roster absent');
+  await checkUI(p,output,report,save,r);
+  await p.evaluate(()=>{window.__integratedProbe={hits:0,protectedHits:0,ticks:0,fxKinds:{},bridgeEvents:[],before:hit};hit=function(a,b,...args){const hp=b.hp, protectedBefore=(b.kind==='tower'||b.kind==='base')&&towerProtected(b);const result=window.__integratedProbe.before(a,b,...args);if(b.hp<hp){window.__integratedProbe.hits++;if(protectedBefore)window.__integratedProbe.protectedHits++}return result;};if(!pet.summoned)act('pet')});
+  let eventCapture=new Set(),lastCapture=-90,lastPhase=null;
+  for(let batch=0;batch<240&&!r.final?.over;batch++){
+   const chunk=await p.evaluate(seen=>{
+    const z=window.__integratedProbe,dt=tickDuration;let candidate=null;
+    for(let i=0;i<900&&!over&&time<2400;i++){
+     if(kickoffActive()){update(dt);continue}
+     for(const h of heroes)rememberPose(h);for(const u of minions)rememberPose(u);for(const b of camps.concat(bosses))if(b.species){rememberPose(b);b.lastTravel=b.travel;}rememberPose(cam);
+     if(pet.summoned)rememberPose(pet);
+     if(alive(player)){bot(player,dt);if(z.ticks%15===0&&player.petCd<=time&&heroes.some(a=>a.team!==side&&alive(a)&&D(player,a)<200&&lineClear(player,a)))act('pet');if(z.ticks%15===0&&player.petBattleLevel===7&&!(pet.flameReadyAt>time))act('petUlt');}
+     const previous=river.bridgeState?.bridges.map(b=>b.phase)??[];update(dt);z.ticks++;for(const b of river.bridgeState?.bridges??[])if(previous[b.id]!==b.phase)z.bridgeEvents.push({time,id:b.id,from:previous[b.id],to:b.phase,hp:b.hp});
+     for(const f of fx){if(!(f.life>0))continue;const kind=f.projectile?'projectile':f.slash?'slash':f.mode||null;if(kind)z.fxKinds[kind]=(z.fxKinds[kind]||0)+1;if(kind&&['projectile','slash','ultimate','guard','crush','dash','recall','respawn'].includes(kind)&&!seen.includes(kind)&&!candidate)candidate=kind}
+     if(candidate)break;
+    }
+    return {candidate,time,over,settled,ticks:z.ticks,protectedHits:z.protectedHits,hits:z.hits,naturalEvents:{...z.fxKinds},bridgeEvents:z.bridgeEvents.slice()};
+   },[...eventCapture]);
+   r.naturalEvents=chunk.naturalEvents;r.bridgeEvents=chunk.bridgeEvents;r.final=await observe(p);r.final.ticks=chunk.ticks;r.final.hits=chunk.hits;r.final.protectedHits=chunk.protectedHits;
+   const stats=r.final.fx??{};for(const k of ['projectiles','respawns','impacts','dashes','recalls','guards','heavies','blooms','duelArrivals','oniWaves','heals','shields','solarGroundInstances','expectedInstances'])r.acceptedMax[k]=Math.max(r.acceptedMax[k]||0,stats[k]||0);
+   r.samples.push(r.final);if(!chunk.over){await tryBuy(p,r,output,report);await tryUpgrade(p,r,output,report);}
+   if(chunk.candidate)eventCapture.add(chunk.candidate);
+   if(!chunk.over&&r.captures.length<14&&(chunk.candidate||chunk.time-lastCapture>=90||(r.final.phase&&r.final.phase!==lastPhase))){
+    previousPause=await p.evaluate(()=>{const old=paused;paused=true;return old});
+    try{const frame=await captureClassic(p,output,'integrated-'+String(r.captures.length+1).padStart(2,'0'),{time:chunk.time,naturalEvent:chunk.candidate??'periodic'},report.integratedHead);frame.factory=await p.evaluate(()=>window.premiumEffectFactoryInspect?.()??null);r.captures.push(frame);for(const [k,v] of Object.entries(frame.factory||{}))if(k in r.acceptedMax&&typeof v==='number')r.acceptedMax[k]=Math.max(r.acceptedMax[k],v);lastCapture=chunk.time;lastPhase=r.final.phase;}
+    catch(e){r.errors.push('capture:'+String(e.message||e))}
+    finally{await p.evaluate(old=>{paused=old},previousPause);previousPause=undefined;}
+   }
+   save();if(chunk.over||chunk.time>=2400)break;
+  }
+  r.gates={autoEnabled:r.initial.fx?.ready===true&&r.initial.fx?.enabled===true,roster:r.initial.teams.join()==='5,5'&&r.final?.teams.join()==='5,5'&&r.final.rigs===10,naturalVictory:r.final?.over===true&&r.final.settled===true&&r.final.baseHp.filter(x=>x<=0).length===1,protectedStructures:r.final?.protectedHits===0,actualCombat:r.final?.hits>0,nativeSamples:r.captures.length>=3&&r.captures.every(f=>f.native&&f.backend==='WebGL'),factorySurvived:r.samples.every(s=>s.fx?.ready===true&&s.fx?.enabled===true&&!s.fx?.disposed),realAcceptedEffect:Object.entries(r.acceptedMax).some(([k,v])=>k!=='expectedInstances'&&v>0),noError:r.errors.length===0};
+  r.componentGates={shop:r.controls?.gates.shop===true&&r.controls.gates.shopClose===true,aim:r.controls?.gates.aimCancel===true,quickBuy:r.controls?.gates.purchase===true,upgrade:r.controls?.gates.upgrade===true,pet:r.samples.some(s=>s.petSummoned&&s.petRigs>0),scar:r.samples.some(s=>s.scarCount>0&&s.scarTriangles>0),phase:new Set(r.samples.map(s=>s.phase).filter(Boolean)).size>=2,glow:r.samples.some(s=>s.glow?.active&&s.glow.level>0),blade:r.samples.some(s=>s.bladeIndices>=60&&s.bladeActive),bridgeNatural:r.bridgeEvents?.length>0};
+ }catch(e){r.errors.push(String(e.stack||e))}
+ finally{await p.evaluate(old=>{if(old!==null)paused=old;if(window.__integratedProbe){hit=window.__integratedProbe.before;delete window.__integratedProbe}},previousPause??null).catch(e=>r.errors.push(String(e.message||e)))}
+ r.status=Object.values(r.gates).length===9&&Object.values(r.gates).every(Boolean)&&r.errors.length===0?'INTEGRATED_NATURAL_MATCH_PASS_ART_DEVICE_PENDING':'HOLD';save();return r;
+}
