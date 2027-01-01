@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright-core');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {execFileSync}=require('node:child_process'),crypto=require('node:crypto');
 const repo=path.resolve(process.env.QA_REPO_ROOT||path.join(__dirname,'../../..')),root=path.join(repo,'arena'),out=path.resolve(process.env.QA_ECONOMY_OUT||'qa-sync-evidence');
 const base='6d58d875b6eed6b91c491ab989af1f89abf60e1f',hash=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -9,7 +9,7 @@ assert.equal(git('diff','--name-only',base,'--','arena').toString().trim(),'aren
 if(process.argv.includes('--verify-routes')){console.log('exact UI A/B source preflight only');process.exit(0)}
 fs.mkdirSync(out,{recursive:true});const results=[];
 const media=/\.(mp3|ogg|wav|mp4|webm|aac|flac|opus)(?:\?|$)/i;
-(async()=>{const browser=await chromium.launch({args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']});
+(async()=>{const {chromium}=require('playwright-core');const browser=await chromium.launch({args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']});
 try{for(const [w,h,lang] of [[832,384,'ru'],[667,375,'ru'],[915,412,'en']])for(const id of ['A','B']){
  const p=await browser.newPage({viewport:{width:w,height:h},isMobile:true,hasTouch:true}),errors=[];
  p.on('pageerror',e=>errors.push(e.message));
