@@ -1,5 +1,5 @@
 {
-  "base": "7802994f181827021435949ccd72d31284e0023f",
+  "base": "9bab5a8f75f418821598f8ca96d873a47743070a",
   "changedRoutes": [],
   "external": {
     "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
@@ -12,10 +12,10 @@
     }
   },
   "files": {
-    "run-phase3-combat-view-native.cjs": "cf5461e09d75e313c08ffc3f17817407235b9953f357b616fb3d1dc9bf586af0"
+    "run-phase3-combat-view-native.cjs": "d1251b791469d8c855ed8156969346694c40135dcee419648cca67e3d4c4e304"
   },
-  "indexBlob": "589df31d79919dd54bf09596649b16cb9a75a0d9",
-  "indexSha256": "644a0a5f9a7e6d1a3268293c0f7e3151dfef683b07b7c0c7e17c1180c7d0a2d1",
+  "indexBlob": "9babf04cda47fb43a8125a4d9467426daef19ffc",
+  "indexSha256": "e40999c5e5a356336dd3aa9a70b5e9ab5ff3b096cffbc2985285e409997daf72",
   "profileFlags": {
     "bridgeAssembly": "1",
     "bridges": "1",
@@ -64,7 +64,7 @@
     "westPrecinctRuin": "1"
   },
   "provenance": {
-    "scope": "Only new actual native HUD placement and two-contact drag; 2D A/B already succeeded 3/3; no repeated natural match or bridge/weapon checks."
+    "scope": "Final camera-safe Phase3 HUD current exact arena; 2D three-width A/B 53137972754 passed all camera/control overlap. 832 center0 and actual trusted drag with stick held. No repeated natural match/bridge/weapon."
   },
   "query": "productionPreview=1&hero=3&gpu=0&quality=Ultra&native=1&startupDetail=1&worldAudit=1&premiumArchitectureQA=1&natureVertexUploadQA=1&mineralGlowQA=1&renderCategories=1&audioLifecycle=0&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&kickoffWallClock=1&terrainLocalCache=1&nextControls=1&phase3=1",
   "routes": {
@@ -149,9 +149,9 @@
       "sha256": "dfe266e11949c4f556bfde7a2abfef9c28e58e4bbbdbf9a88aaf516af436046b"
     },
     "index.html": {
-      "blob": "589df31d79919dd54bf09596649b16cb9a75a0d9",
-      "bytes": 623874,
-      "sha256": "644a0a5f9a7e6d1a3268293c0f7e3151dfef683b07b7c0c7e17c1180c7d0a2d1"
+      "blob": "9babf04cda47fb43a8125a4d9467426daef19ffc",
+      "bytes": 623915,
+      "sha256": "e40999c5e5a356336dd3aa9a70b5e9ab5ff3b096cffbc2985285e409997daf72"
     },
     "living-combat-scars.mjs": {
       "blob": "15205e14999f22442196fbe6e56a4aa6aff8a67c",
@@ -244,5 +244,5 @@
       "sha256": "cbf884bc476454f9755617ec978db93d7d8c3745b796e91332480e891e312b4c"
     }
   },
-  "tree": "4c2be24a03c19591c7bb524540e888a716693cf2"
+  "tree": "f9f9a9ac7a673d8b327a222632371af2c63651ff"
 }

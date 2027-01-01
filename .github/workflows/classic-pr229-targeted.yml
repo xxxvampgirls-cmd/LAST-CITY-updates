@@ -34,7 +34,7 @@ jobs:
           elif grep -Fq '[Phase3-Combat-View-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=phase3-combat-view-native" >> "$GITHUB_OUTPUT"
-            echo "base=7802994f181827021435949ccd72d31284e0023f" >> "$GITHUB_OUTPUT"
+            echo "base=9bab5a8f75f418821598f8ca96d873a47743070a" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Phase3-Combat-View]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=phase3-combat-view" >> "$GITHUB_OUTPUT"
