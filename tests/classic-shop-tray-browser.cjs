@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
-  for(const [width,height,touch] of [[1280,720,false],[844,390,true],[667,375,true],[390,720,true],[320,568,true]]){
+  for(const [width,height,touch] of [[1280,720,false],[844,390,true],[832,384,true],[667,375,true],[390,720,true],[320,568,true]]){
    const page=await browser.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    // No third-party renderer request is necessary for the game's built-in 2D mode.
@@ -148,6 +148,9 @@ const server=http.createServer((req,res)=>{
     assert.ok(await shown.isVisible());
     const offerHit=await offer.evaluate(e=>{const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return e.contains(t)});
     assert.ok(offerHit,'HUD offer blocked by another control');
+    const clearLord=await offer.evaluate(e=>{const a=e.getBoundingClientRect(),lord=document.querySelector('#lcLordObjective');if(!lord||lord.hidden)return true;const b=lord.getBoundingClientRect();return a.right<=b.left+1||a.left>=b.right-1||a.bottom<=b.top+1||a.top>=b.bottom-1});
+    assert.ok(clearLord,'quick-purchase HUD overlaps the Lord objective');
+
     if(process.env.SHOP_SHOTS)await page.screenshot({path:process.env.SHOP_SHOTS+'/quick-offer-'+width+'.png'});
     if(touch)await offer.tap();else await offer.click();
     const quick=await page.evaluate(()=>({gold:player.gold,count:inventory.length,id:ITEMS.indexOf(inventory.at(-1)),paused}));
