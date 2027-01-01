@@ -35,6 +35,10 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=plasma-natural-growth" >> "$GITHUB_OUTPUT"
             echo "base=0b94fdeff6cbc54ef0104933f2feccbbb13832fd" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Oni-Cover-Alpha-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=oni-cover-alpha" >> "$GITHUB_OUTPUT"
+            echo "base=7e68ff9ff2df1ce156fd30636b1f351309e1933b" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Oni-Night-Owner-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=oni-night-owner" >> "$GITHUB_OUTPUT"
