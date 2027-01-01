@@ -1,3 +1,4 @@
+import {reverseNeutralBlend} from './classic-motion-transition.mjs?v=1';
 import {importedMaykPivots} from './classic-final04-mayk.mjs?v=1';
 import {createNinjaForgedAxe,NINJA_AXE_EDGE} from './classic-ninja-forged-axe.mjs?v=1';
 import {strikeVariation,contactPhase as alignContact} from './classic-combat-visual.mjs?v=1';
@@ -271,9 +272,10 @@ export function playCast(u,h,t,height){
   h.dead?'death':h.spawn?'spawn':command?`move:${h.motionId??h.motion}`:
   h.cast?'cast':strike?`strike:${h.sequence}`:h.hit?'hit':airSwing?'air-swing':specialMove?'dash':idleGesture?'pet-yes':'neutral';
  const restarted=u.active!==g||u.loop!==loop||u.serial!==serial||u.forced!==!!forced;
- if(restarted){
+ if(restarted&&!reverseNeutralBlend(u,g,loop,serial,!!forced,t)){
   if(u.previous)u.previous.stop();
   u.previous=u.active===g?null:u.active;
+  u.previousSerial=u.previous?u.serial:null;u.previousLoop=!!u.previous&&u.loop;
   g.stop();g.start(loop,1);u.active=g;u.loop=loop;u.serial=serial;u.forced=!!forced;
   u.fade=u.previous?0:1;u.began=t;u.sampled=null;
  }
