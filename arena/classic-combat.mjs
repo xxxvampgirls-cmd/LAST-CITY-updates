@@ -108,6 +108,7 @@ const tauFull=2*Math.PI;
 export function combat(B,scene,batch,put,sparks,debris,mobile){
  const next=new URLSearchParams(globalThis.location?.search).get('nextControls')==='1';
  const polish=next&&new URLSearchParams(globalThis.location?.search).get('phase3')==='1';
+ const oniRimPolish=polish&&new URLSearchParams(globalThis.location?.search).get('oniPerimeterContrast')==='1';
  const colors=['#ff7fa2','#56eaff','#ffbc62','#c4fc8c','#ffcf5c','#c19aff','#ef68ce','#66ffcd','#51a6ff','#ff6748','#ffd67e'];
  const arcs=new Map(),bits=new Map();
  function pool(style,cut=false){
@@ -167,6 +168,9 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
     const width=f.cone?Math.acos(.2)*2:tau;
     const bloom=!charging&&v.premiumSakuraBlooms?.has(f);
     const oniWave=!charging&&v.premiumOniWaves?.has(f);
+    // Post-impact cosmetic emphasis only. Preserve the original charging warning,
+    // authoritative cone, radius, lifetime, material and interior energy front.
+    const softRim=oniRimPolish&&oniWave&&style===3&&f.cone===true;
     // Codex PR230's existing live wave: capped cosmetic radius and eased
     // outward phase. The true full stock cone and warning remain untouched.
     const waveT=oniWave?Math.max(0,Math.min(1,k)):0;
@@ -175,7 +179,7 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
     for(let j=0;j<=n;j++){
      const t=angle+width*(j/n-.5),dx=Math.cos(t),dz=Math.sin(t);
      const R=charging?r:r*(1+.04*k);
-     put(b,x+R*dx,height(x+R*dx,z+R*dz)+3,z+R*dz,1.1,charging?1+k:3.5*(1-k),R*width/n*.34,0,-t);
+     put(b,x+R*dx,height(x+R*dx,z+R*dz)+3,z+R*dz,1.1,(charging?1+k:3.5*(1-k))*(softRim?.5:1),R*width/n*.34*(softRim?.6:1),0,-t);
      if(j%3===0){
       const d=r*(charging?.22+.68*(1-k):Math.sqrt(k));
       // After the original exact windup, the same inner shard instances
