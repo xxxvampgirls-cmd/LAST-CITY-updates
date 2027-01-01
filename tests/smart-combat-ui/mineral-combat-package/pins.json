@@ -1,0 +1,122 @@
+{
+  "base": "a71a22d0096f517f996798521b1166415fde208f",
+  "tree": "ae41a0953105f08d86cc7a9931feea603cbb687a",
+  "indexSha256": "dff5ce6d89974f243a779599d1d5fba415a0450f4895d85bdd100bdda683e180",
+  "query": "farview=1&farflora=1&resetCampLifecycle=1&stableFog=1&quality=Ultra&gpu=0&bridges=1&premiumRails=1&lanternTorou=1&lanternDedup=1&garden1100=0&bridgeAssembly=1&shaderOwnerWarmup=1&kickoffOwnerWarmup=1&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&nature2=1&minionLit=1&lightingAudit=0&westBridgeLampPilot=1&livingNightCover=2&shrineRoofGlow=1&startupDetail=1&integratedNature=F&localContact=1&outletFlowPreview=1&outletNativeAudit=0&westPrecinctRuin=1&westPrecinctPaint=1&heroLampAudit=0&heroCameraBinding=1&wetShoreContact=1&focalBridge=B&horizonCapIntegration=1&wetShoreNativeAudit=0&mirrorRuinContactAudit=0&wetReedAnchor=1&legacyRuinContact=1&legacyRuinNativeAudit=0&heroLampPilot=1&audioLifecycle=0&lairArtReview=1&outletPoolLip=1&plasmaStoneBase=1&reactorEnsemble=1&plasmaStoneGround=1&heroCoverAlpha=1&plasmaCrystalSilhouette=1&plasmaCrystalPigment=1&flowerRootAudit=0&flowerRootFit=1&ordinaryShrineNativeAudit=0&lairArtPreview=1&ordinaryShrineGround=1&terrainBoxCulling=1&minionTexture=1&minionNeutralPigment=1&livingNightWest=1&codex228House=1&native=1&renderCategories=1&premiumEffectFactory=1&premiumDuelArrival=1&premiumContactAccent=0&premiumSakuraBloom=0&livingNightWestThird=0&premiumOniWave=1&premiumOniWaveQA=1&smartCombatUI=1&smartCombatAim=1&hero=3&mineralPrecinct=1&mineralPrecinctQA=1&rootedMineral=1&rootedMineralQA=1",
+  "external": {
+    "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
+      "bytes": 901729,
+      "sha256": "e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c"
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js": {
+      "bytes": 9083440,
+      "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea"
+    }
+  },
+  "files": {
+    "run.cjs": "56b960aee3bed4a4fb02dfce9c012404a2e1de47234de3f04a777dafb3e7a628",
+    "capture-mineral.mjs": "e6e0a178df0a5ae9aae3b03c26fdad00da7a4d9641fa87ff91f24f48ad268c59",
+    "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551",
+    "capture-west-checkpoints.mjs": "ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68",
+    "rooted-mineral.test.mjs": "701b911e0e004b9a2b05acd1b34bdb8e29ead44dd26a91cef2ae695279575786"
+  },
+  "indexBlob": "83397b461b8577d65e9062e89f90149a3b590367",
+  "provenance": {
+    "scope": "coherent same actual plasma precinct terrain+bedrock+three actual rooted primitive Amethyst decorations per owner, all existing instances, prior combat stack enabled, no other source changed; old rim/pedestal path not repeated"
+  },
+  "priorNative": {
+    "archiveSHA256": "00d50cd9163e37e9da417c7ea7e222b47a58eac97a1d9f18ee375d7921e2aa28",
+    "receiptSHA256": "97932e5ba0c361737e0ebdef07315836f4c8a0ebaa9f922fe6785a8f198a02c5",
+    "passedExistingChecks": 16,
+    "missing": [
+      "purchaseGold",
+      "exactPurchaseDebit",
+      "level5Readiness",
+      "evolutionChoiceFree"
+    ],
+    "scope": "Prior actual input preserved; only absent economy observations targeted. Timing and physical profile remain HOLD."
+  },
+  "shopVisual": {
+    "previousCandidateSHA": "30cab7c865bf8dbe37cb85d41debd9d844614059f3c23aa5af1fa6a052f74984",
+    "scope": "Five original SVG icons, full name/price/numeric stats, both passive detail lines, mobile 320 CSS-pixel panel, no clipping or combat-control overlap. Explicit exact new candidate only."
+  },
+  "routes": {
+    "classic-combat.mjs": {
+      "file": "classic-combat.mjs",
+      "sha256": "cd2991d3a9120c1c78a9f1377951b41c784a3ce2d76935b2c8d059cfd0bb39f2",
+      "blob": "a3a9e3d95d9aa2c951723aea4df33250b9a1187a",
+      "bytes": 11816,
+      "originalBlob": "ceb650db1595b8c90c5e306983560489c35c15fc"
+    },
+    "atmosphere.mjs": {
+      "file": "atmosphere.candidate.mjs",
+      "sha256": "55dfa5b694b0ea1ecd4c2ad52d51bbe268a25dbc74c133b99d0195fd222ea64e",
+      "blob": "424c56fac6c8cb1390c583c39e24b834f9812e00",
+      "bytes": 19213,
+      "originalBlob": "e10a2e9f691fbe822218d3b8e5e550da246dbdb8"
+    },
+    "premium-effect-factory.mjs": {
+      "file": "premium-effect-factory.qa.mjs",
+      "sha256": "3444b01a6703ade1a0af207736007c533a6a2460b608873457acab2626606a44",
+      "blob": "f81a5ada745c10e9723f3c31426825fe6284b265",
+      "bytes": 15924,
+      "originalBlob": null
+    },
+    "effect-visuals-catalog.mjs": {
+      "file": "effect-visuals-catalog.mjs",
+      "sha256": "0f2025efde408377e6b3daa51385ec2891c2403c0cad7448ac4e8f73f5ebd690",
+      "blob": "b01af1b6b16f6b26da721fb20d6382b0d32863fa",
+      "bytes": 13146,
+      "originalBlob": null
+    },
+    "projectile-adapter.mjs": {
+      "file": "projectile-adapter.mjs",
+      "sha256": "f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b",
+      "blob": "12b11b81473011c41b25b4f809e5f9ba8c3a7d88",
+      "bytes": 2675,
+      "originalBlob": null
+    },
+    "index.html": {
+      "file": "index.candidate.html",
+      "sha256": "efd4978f74561623f391a35165b17c3bd2ce242646f56a5e317358070faeec6c",
+      "blob": "aa4e2dbf0289fbde93c1198f0b2601f095c1c89b",
+      "bytes": 593199,
+      "originalBlob": "83397b461b8577d65e9062e89f90149a3b590367"
+    },
+    "classic-world.mjs": {
+      "file": "classic-world.rooted-mineral.candidate.mjs",
+      "sha256": "451e3a78988bb9a047b543d0aae41459f36c5ef528b069e757da210bc500d4c9",
+      "blob": "b5cb4c8cf630ead63201b998a62d5c1c828fe14d",
+      "bytes": 155310,
+      "originalBlob": "5cf1be424bd0af2ded1f645cb74bfce7cf6aaf30"
+    },
+    "classic-living-camps.mjs": {
+      "file": "classic-living-camps.candidate.mjs",
+      "sha256": "c836ac9050b16fd6b71a91ca30e0dd0dc34ac0da15375f608c86c0ba343db3eb",
+      "blob": "4327ea10378d2a7d70fd46ccda88996483e45e50",
+      "bytes": 23668,
+      "originalBlob": "0f294265509337a4a45bd170dc59c0abd684ead5"
+    },
+    "classic-plasma-reactor.mjs": {
+      "file": "classic-plasma-reactor.candidate.mjs",
+      "sha256": "6d0fa6f3f571b30ca29e23ac0b9fd0ddbd8cc6868f1b9a895418ec1967a3957b",
+      "blob": "67ed78cbfb0f16e802f896a018e10c907b5d744e",
+      "bytes": 11613,
+      "originalBlob": "78a037787a58436a0d2515db36b0b60f74ef8c37"
+    },
+    "mineral-precinct.mjs": {
+      "file": "mineral-precinct.mjs",
+      "sha256": "bac9458963a7e706072f6a97c5d9e9ac5ef6732dce8587af936514d0f9cc9b65",
+      "blob": "a21f9ee4e14779e41458a514dc53f16eaa7cf0d3",
+      "bytes": 4848,
+      "originalBlob": null
+    },
+    "rooted-mineral.mjs": {
+      "file": "rooted-mineral.mjs",
+      "sha256": "fb3145fa4b238e2d57bbe260ed1bbf25f50ab6e4063af4ac3bb965fa1ecc8673",
+      "blob": "8493f58104146366b4cf44edec82f0e2bec618ce",
+      "bytes": 3314,
+      "originalBlob": null
+    }
+  }
+}

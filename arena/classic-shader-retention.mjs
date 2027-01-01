@@ -4,13 +4,26 @@
  * No shader defines, materials, render quality or engine-global PersistentMode
  * change. The ordinary scene/material references remain Babylon's. */
 const isPbr=name=>name==='pbr'||name?.vertex==='pbr'&&name?.fragment==='pbr';
-export function retainPbrEffects(engine,maxEntries=64){
- const original=engine.createEffect,holds=new Map();let active=true,acquired=0,evicted=0,standardWarm=0;
- const limit=Math.max(0,Math.floor(maxEntries));
+const isStandard=name=>name==='default'||name?.vertex==='default'&&name?.fragment==='default';
+export function isPerspectiveFoliageEffect(name,opts,legacyDefines){
+ if(!isStandard(name))return false;
+ const d=String(typeof opts==='object'&&!Array.isArray(opts)?opts?.defines??'':legacyDefines??'');
+ const flags=new Set(d.split('\n').map(x=>x.trim().replace(/^#define\s+/,'')));
+ const required=['MAINUV1','UV1','DIFFUSE','DIFFUSEDIRECTUV 1','NORMAL','VERTEXCOLOR','NUM_BONE_INFLUENCERS 0','INSTANCES','THIN_INSTANCES','SHADOWS','CAMERA_PERSPECTIVE','MAXLIGHTCOUNT 3'];
+ return required.every(f=>flags.has(f))&&(flags.has('ALPHABLEND')||flags.has('ALPHATEST'))&&!flags.has('DETAIL')&&!flags.has('EMISSIVE')&&!flags.has('LC_SMART_GROUND');
+}
+export function retainPbrEffects(engine,maxEntries=64,{retainPerspectiveFoliage=false,maxWorldStandardEntries=0,exactPerspectivePins=false}={}){
+ const original=engine.createEffect,holds=new Map(),worldHolds=new Map(),exactHolds=new Map();let exactAttempt=0,exactAcquired=0,exactTransferred=0;let worldWarm=0,worldHits=0,worldAcquired=0,worldEvicted=0;let active=true,acquired=0,evicted=0,standardWarm=0,perspectiveAcquired=0,perspectiveEvicted=0;
+ const limit=Math.max(0,Math.floor(maxEntries)),worldLimit=Math.max(0,Math.min(32,Math.floor(maxWorldStandardEntries)||0));
  function wrapped(...args){
   const effect=original.apply(this,args);
-  if(!active||this!==engine||!limit||!effect||!(isPbr(args[0])||standardWarm&&(args[0]==='default'||args[0]?.vertex==='default'&&args[0]?.fragment==='default')))return effect;
-  if(holds.has(effect)){holds.delete(effect);holds.set(effect,true);return effect;}
+  const perspective=retainPerspectiveFoliage&&isPerspectiveFoliageEffect(args[0],args[1],args[4]);
+  if(!active||this!==engine||!effect||exactAttempt||exactHolds.has(effect))return effect;
+  const ordinary=limit>0&&(isPbr(args[0])||standardWarm&&isStandard(args[0])||perspective);
+  const world=worldLimit>0&&worldWarm>0&&isStandard(args[0]);
+  if(!ordinary&&!world)return effect;
+  if(holds.has(effect)){const classification=holds.get(effect);holds.delete(effect);holds.set(effect,classification);return effect;}
+  if(worldHolds.has(effect)){worldHolds.delete(effect);worldHolds.set(effect,true);if(world)worldHits++;return effect;}
   // A cache hit acquires ownership through the engine's ordinary public API.
   // Suppress duplicate callbacks; the caller's original invocation is untouched.
   const pinArgs=args.slice();
@@ -18,15 +31,39 @@ export function retainPbrEffects(engine,maxEntries=64){
   pinArgs[6]=undefined;pinArgs[7]=undefined;
   const pin=original.apply(this,pinArgs);
   if(pin!==effect){pin?.dispose();return effect;} // never substitute a shader
-  holds.set(effect,true);acquired++;
-  if(holds.size>limit){const oldest=holds.keys().next().value;holds.delete(oldest);oldest.dispose();evicted++}
+  if(world&&!ordinary){
+   worldHolds.set(effect,true);worldAcquired++;
+   if(worldHolds.size>worldLimit){const oldest=worldHolds.keys().next().value;worldHolds.delete(oldest);oldest.dispose();worldEvicted++}
+   return effect;
+  }
+  holds.set(effect,perspective?'perspective':'other');acquired++;if(perspective)perspectiveAcquired++;
+  if(holds.size>limit){const oldest=holds.keys().next().value;if(holds.get(oldest)==='perspective')perspectiveEvicted++;holds.delete(oldest);oldest.dispose();evicted++}
   return effect;
  }
  engine.createEffect=wrapped;
  return {
+  // The exact private manifest uses a separate bounded pool. No ordinary
+  // LRU eviction from attempts; normal future use of an exact-pinned effect
+  // also bypasses ordinary retention. One held reference per effect.
+  // A validated actor binding owns its detached submesh references locally;
+  // ownerLocal suppresses ordinary retention only, never enables the global pool.
+  withExactAttempt(fn,{ownerLocal=false}={}){if(!active||(!exactPerspectivePins&&ownerLocal!==true))throw Error('exact pin pool disabled');exactAttempt++;try{return fn()}finally{exactAttempt--}},
+  canPinExact(key,family){if(!active||!exactPerspectivePins||!['pbr','default'].includes(family))return false;return [...exactHolds].some(([e])=>e.key===key)||[...exactHolds.values()].filter(v=>v===family).length<(family==='pbr'?3:5)},
+  pinExact(effect,args,family,key){
+   if(!effect||effect.key!==key||!this.canPinExact(key,family)||engine._compiledEffects?.[key]!==effect)return false;
+   if(exactHolds.has(effect))return true;
+   if(holds.has(effect)){holds.delete(effect);exactHolds.set(effect,family);exactTransferred++;return true;}
+   if(worldHolds.has(effect)){worldHolds.delete(effect);exactHolds.set(effect,family);exactTransferred++;return true;}
+   const pinArgs=args.slice();if(pinArgs[1]&&typeof pinArgs[1]==='object'&&!Array.isArray(pinArgs[1]))pinArgs[1]={...pinArgs[1],onCompiled:undefined,onError:undefined};pinArgs[6]=undefined;pinArgs[7]=undefined;
+   const pin=original.apply(engine,pinArgs);if(pin!==effect){pin?.dispose();return false;}
+   exactHolds.set(effect,family);exactAcquired++;return true;
+  },
+  dropExact(effect){if(exactHolds.delete(effect))effect.dispose()},
+  clearExact(){for(const e of exactHolds.keys())e.dispose();exactHolds.clear()},
   async withStandard(fn){standardWarm++;try{return await fn()}finally{standardWarm--}},
-  info(){return{retained:holds.size,limit,acquired,evicted}},
-  dispose(){if(!active)return;active=false;if(engine.createEffect===wrapped)engine.createEffect=original;for(const effect of holds.keys())effect.dispose();holds.clear()}
+  async withWorldStandard(fn){worldWarm++;try{return await fn()}finally{worldWarm--}},
+  info(){return{retained:holds.size,limit,acquired,evicted,...(exactPerspectivePins?{exactRetained:exactHolds.size,exactPbr:[...exactHolds.values()].filter(v=>v==='pbr').length,exactStandard:[...exactHolds.values()].filter(v=>v==='default').length,exactAcquired,exactTransferred}:{}),...(worldLimit?{worldRetained:worldHolds.size,worldLimit,worldHits,worldAcquired,worldEvicted}:{}),...(retainPerspectiveFoliage?{perspectiveAcquired,perspectiveEvicted,currentPerspective:[...holds.values()].filter(x=>x==='perspective').length}:{})}},
+  dispose(){if(!active)return;active=false;if(engine.createEffect===wrapped)engine.createEffect=original;for(const effect of holds.keys())effect.dispose();holds.clear();for(const effect of worldHolds.keys())effect.dispose();worldHolds.clear();for(const effect of exactHolds.keys())effect.dispose();exactHolds.clear()}
  };
 }
 

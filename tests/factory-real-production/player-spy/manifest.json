@@ -1,0 +1,1594 @@
+{
+  "commit": "99845dc9666a31d954f2be2e3f982bb8c36d181b",
+  "tree": "6f1754b3071616a60504b0009c693941f2bbc715",
+  "url": "https://8cc6c298.last-city-classic.pages.dev/index.html?farview=1&farflora=1&resetCampLifecycle=1&stableFog=1&quality=Ultra&gpu=0&bridges=1&premiumRails=1&lanternTorou=1&lanternDedup=1&garden1100=0&bridgeAssembly=1&shaderOwnerWarmup=1&kickoffOwnerWarmup=1&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&nature2=1&minionLit=1&lightingAudit=0&westBridgeLampPilot=1&livingNightCover=2&shrineRoofGlow=1&startupDetail=1&integratedNature=F&localContact=1&outletFlowPreview=1&outletNativeAudit=0&westPrecinctRuin=1&westPrecinctPaint=1&heroLampAudit=0&heroCameraBinding=1&wetShoreContact=1&focalBridge=B&horizonCapIntegration=1&wetShoreNativeAudit=0&mirrorRuinContactAudit=0&wetReedAnchor=1&legacyRuinContact=1&legacyRuinNativeAudit=0&heroLampPilot=1&audioLifecycle=0&lairArtReview=1&outletPoolLip=1&plasmaStoneBase=1&reactorEnsemble=1&plasmaStoneGround=1&heroCoverAlpha=1&plasmaCrystalSilhouette=1&plasmaCrystalPigment=1&flowerRootAudit=0&flowerRootFit=1&ordinaryShrineNativeAudit=0&lairArtPreview=1&ordinaryShrineGround=1&terrainBoxCulling=1&minionTexture=1&minionNeutralPigment=1&livingNightWest=1&codex228House=1&native=1&renderCategories=1&natureDetail=1&natureComposition=1&worldArt=B&riverArt=C&shoreArt=1&smartShore=1&smartRiver=B&precinctArt=C&bridgeNormals=1&naturalRiverbank=B&quarryKit=C&quarryLights=off&perspectiveRetention=1&groundDetail=B&shrineArt=C&cinematicNight=1&towerPavilion=Q&premiumPrecinct=1&architectRuin=1&architectureTerrainCandidate=1&treeGroundCandidate=1&shrinePrecinctFinal=1&turboPrecinct044=1&artArchPr222=1",
+  "map": "Сад сакуры",
+  "version": "046.11.5",
+  "seed": 813,
+  "sources": {
+    "/Cute-Pets-Wildlife-FREE-Sample-CC0.zip": {
+      "sha256": "0cfdb20b7d631d13a2825c62c974290367bfc21bfc0c395a48482b4591519ce8",
+      "bytes": 4655836
+    },
+    "/apk-minion.js": {
+      "sha256": "83b5157a17f48b34f91c9ca2ea53315d3bc4efb7f798ac07ce58a828649032ea",
+      "bytes": 534725
+    },
+    "/architect-pr222-revise/refine-044-architecture.mjs": {
+      "sha256": "7b6115e2306ff5b7af2917940e3cea5d7808b63bbad7c55443f8d7dbeaa0c5f0",
+      "bytes": 14713
+    },
+    "/architect-terrain-foundation.mjs": {
+      "sha256": "90afb08d5ef05bb79822a45e47afb39c5d03cd9e6b8341a6bd4a9fda4b2736a4",
+      "bytes": 7839
+    },
+    "/architect-west-shrine.mjs": {
+      "sha256": "80cc6e03c9b76fceab0b5e754afa8c6c26ceb9c58ee6f432ce33bced3a1a7f63",
+      "bytes": 8901
+    },
+    "/architect-western-precinct.mjs": {
+      "sha256": "8d26be1357171f9ef6fc048e891a445fc4f9d1fd0c50459e9b369a4e67187866",
+      "bytes": 17702
+    },
+    "/architecture-foundation-material.mjs": {
+      "sha256": "ec105ca9d9fa21dcffd40f535c00a966efdaf6362d283e52e9b6c0d3cdb0ef9f",
+      "bytes": 949
+    },
+    "/architecture-ground-composition-044.mjs": {
+      "sha256": "64ec0cd74d76b0c425219177d87cbc446b8708a7ba540514691b230990bb663c",
+      "bytes": 11770
+    },
+    "/architecture-terrain-audit-runtime.mjs?v=1": {
+      "sha256": "98e4b3106eb7be8e7938f91dd0fe74e2e672cee8340040b4f0add6d3fb6c80f6",
+      "bytes": 6625
+    },
+    "/architecture-terrain-placement.mjs": {
+      "sha256": "bfcac86fc4aab0adb38129e6192dc3c7b038054bfe3e37c3557387d36f6399f3",
+      "bytes": 10530
+    },
+    "/architecture-terrain-reference.mjs": {
+      "sha256": "657e7182a6007401c56bb1bbd5cb08dee7b05d9d44f98f329858186748316801",
+      "bytes": 2284
+    },
+    "/architecture-terrain-reference.mjs?v=1": {
+      "sha256": "657e7182a6007401c56bb1bbd5cb08dee7b05d9d44f98f329858186748316801",
+      "bytes": 2284
+    },
+    "/asset-cache.mjs?v=frost8": {
+      "sha256": "cd62d98fd0955b094643cb2511b109244fc1259b7f687f78ef96a7bf1605f815",
+      "bytes": 2965
+    },
+    "/assets/fonts/LastCitySakura.woff2?v=1": {
+      "sha256": "2b4fcee081b67e77cade2c034caf3e9d163b59f191c31b3725f451faf317f56f",
+      "bytes": 25940
+    },
+    "/assets/garden-models.js": {
+      "sha256": "1ff77a9ba74d6a5e89bf047f2d34f6f61481565bd413d978457702026fc40da3",
+      "bytes": 218868
+    },
+    "/assets/nature-models.js": {
+      "sha256": "2781a42a2f9e1a19a35930d11eb6b2dd061374483a0431bee205487c3f3c6800",
+      "bytes": 52612
+    },
+    "/assets/world/Buildings/Forge1.glb": {
+      "sha256": "67da33d4165080bb75442151f2f999e7c3d7bfbff4da41c6558b4a0dd6ebb90f",
+      "bytes": 299016
+    },
+    "/assets/world/Buildings/House1-Codex228.glb": {
+      "sha256": "66617841b723f2154e4bb047ca114a66473064e0e3888abef20dd4f625e18b79",
+      "bytes": 799012
+    },
+    "/assets/world/Buildings/House1.glb": {
+      "sha256": "b8159de7a1f435db9ff1594895a9cc010b873724e056e5084edbeaa86f31e9b4",
+      "bytes": 288684
+    },
+    "/assets/world/Buildings/House2.glb": {
+      "sha256": "b291b5bd80bcf1ba68902d33ef148ab6eb0e97aa8a0905a3e55dea9d551bb6ed",
+      "bytes": 535292
+    },
+    "/assets/world/Buildings/House3.glb": {
+      "sha256": "ae749bac760953716964a91dbf358ac40938801b527d4287c9424e7ddf97d376",
+      "bytes": 288756
+    },
+    "/assets/world/Buildings/House4.glb": {
+      "sha256": "fd32c63babe512c37c56aa27d65a0e0e081754328fc382fe61539e6a171b5321",
+      "bytes": 535832
+    },
+    "/assets/world/Buildings/Temple1.glb": {
+      "sha256": "24f8bf8db690b266922bdc0763abe562458e946f029300fc961089e7c741e75b",
+      "bytes": 533460
+    },
+    "/assets/world/Buildings/Temple2.glb": {
+      "sha256": "89f8f63f6cdaa8a8e8a5fe3c538f8afe18b96d89688cee4a170dda683d6f1676",
+      "bytes": 780720
+    },
+    "/assets/world/Flora/Bush1.glb": {
+      "sha256": "cd696c684fc5cb65b37b12faa18612af0700a3de63ba6f6b5f5e404b382bc745",
+      "bytes": 134572
+    },
+    "/assets/world/Flora/Flower1.glb": {
+      "sha256": "44a52b363751f988b535786ac767033829b5eaf214ccb99dc1106c79481dfef4",
+      "bytes": 133184
+    },
+    "/assets/world/Flora/Grass1.glb": {
+      "sha256": "641d4000342ce34692fcd74bad861e28704d80a81e27ab6ee73591f8eac8ce03",
+      "bytes": 20420
+    },
+    "/assets/world/Paths/StoneBridge.glb": {
+      "sha256": "8cb3a7a402b6cb167612dd30c0fd35094f711d9b94205ffd38d59bef8af2c950",
+      "bytes": 139000
+    },
+    "/assets/world/Props/Lantern.glb": {
+      "sha256": "cd86c0692fc9a275e1ead96d4a04af96ce942479336e73c8e1a9a52f4ad547df",
+      "bytes": 19976
+    },
+    "/assets/world/Props/SmartLantern-focal.glb": {
+      "sha256": "b12d5c76e77dc3252570dff758b28915c1a94380f7c841e2066bdd6f3f11c4c7",
+      "bytes": 19268
+    },
+    "/assets/world/Resources/Amethyst.glb": {
+      "sha256": "5f1dfc33a2c21967ab9a23e5ed22b5ac7765cb99b38796d5a984678000d03d99",
+      "bytes": 14404
+    },
+    "/assets/world/Resources/Jade.glb": {
+      "sha256": "5fd22c9d7b05667ced35a3d73c7d935c78c3ab136467b2981b15645760a8c2bd",
+      "bytes": 14396
+    },
+    "/assets/world/Ruins/Architect-Ruin-Collapsed-Hall.glb": {
+      "sha256": "681941905e3ae080166bd035080465a18d7185db51882727d1e7e7d0c78e814e",
+      "bytes": 174040
+    },
+    "/assets/world/Ruins/SmartRuin-strong.glb": {
+      "sha256": "9d8c5dee1b571b89205a014198c4b1b41965436dc267ceca9c80411010360dde",
+      "bytes": 205632
+    },
+    "/assets/world/Ruins/Temple1_Ruin.glb": {
+      "sha256": "7af367582d56b470648b737fa29002e3ecb704fd29454579574a66fc4cf6c0b8",
+      "bytes": 175200
+    },
+    "/assets/world/Stone/Crag1.glb": {
+      "sha256": "025284361c224b08eefe298af49334c3fb811b2b58c26f47c795c9f3653ff0a9",
+      "bytes": 8828
+    },
+    "/assets/world/Stone/Peak1.glb": {
+      "sha256": "27b8614f2f4aaed9e4cbb48ce1da27e44d40d6f4600d86b43edff1786ae56cce",
+      "bytes": 8828
+    },
+    "/assets/world/Trees/Bamboo1.glb": {
+      "sha256": "12f2b5187190d2bbe8ed49c76165f95816d9fe9f140372e902e86a6e4e59d64b",
+      "bytes": 184156
+    },
+    "/assets/world/Trees/Maple1.glb": {
+      "sha256": "6b64ebd80e44fb0400f97969694fb05c41cb0fb624ca1078803c2f6057cc91b1",
+      "bytes": 253896
+    },
+    "/assets/world/Trees/Pine1.glb": {
+      "sha256": "0ec882be63c0a7ac84422b80813f62beb42deeb13e29cbbb4059321dd77c760f",
+      "bytes": 253892
+    },
+    "/assets/world/Trees/Sakura1.glb": {
+      "sha256": "2f7ac57a6ec05e8f51b084475bab8aefcd57b7abd36d903008cf60cb21417b7d",
+      "bytes": 253900
+    },
+    "/assets/world/Walls/Gate.glb": {
+      "sha256": "724a157d38609a0b15d3f6c981d887e47cc1f29f5e487b2b3cb2f0475f07e011",
+      "bytes": 243328
+    },
+    "/assets/world/Walls/StoneWall.glb": {
+      "sha256": "99799dcbc0d2d4d7fa954b1b6851ead8f1bbbe7761528271b162d7a7fc55d03d",
+      "bytes": 14264
+    },
+    "/assets/world/Water/Falls.glb": {
+      "sha256": "692982ec6ef3ce5f95d70b234add36b3bbd1829930e2cab19c2507e076d05bb8",
+      "bytes": 427640
+    },
+    "/atmosphere.mjs?v=ice1799-preflight1810": {
+      "sha256": "1db2b62b7427fe5feeccbe9a89a3d509e61de81fe0ea17f930462d8c4d8e02a9",
+      "bytes": 15803
+    },
+    "/babylon-engine.mjs?v=preview1811lab046114codex": {
+      "sha256": "5a49d3be17ad2736ea00704f34a91c02785974665cc04d638b6f9e3c3c7c0e07",
+      "bytes": 148989
+    },
+    "/bridge-assembly.mjs": {
+      "sha256": "8d56ab0fe951c1c369eb18b44eac7e35abbda0b848dcdc09b54266764b7a969f",
+      "bytes": 3853
+    },
+    "/bridge-normal-audit.mjs?v=1": {
+      "sha256": "ea1360660509a29a608d44a0dd277c9f192be431bb8aae28ca869c3a35a11bbe",
+      "bytes": 1574
+    },
+    "/bridge-precinct-pigment.mjs": {
+      "sha256": "374028c4a1e4003c972694f5dae824ec9b66b97bba8b740f6adc08339ce57367",
+      "bytes": 6158
+    },
+    "/bridge-precinct-runtime.mjs": {
+      "sha256": "ce58da8aff5ba7dac07df0f4532865795c9954adcd937763cad219d85752dfe8",
+      "bytes": 3857
+    },
+    "/cap-integration.mjs": {
+      "sha256": "2b03bd2248fe10fb95e856c1781ec1ee9b52be20ef61817e75b25e56eca9e615",
+      "bytes": 6609
+    },
+    "/cascade-material.mjs": {
+      "sha256": "c4ca9f3e604e6332539132de2b189d15d923b366fe9a88c2ebd8d1a808ef544c",
+      "bytes": 3408
+    },
+    "/characters.mjs": {
+      "sha256": "6ca30e6fc50ab53ce7986fab7ea6ae0f22ce7f9824e665fc29d84476da2d9a76",
+      "bytes": 6443
+    },
+    "/classic-battleground.mjs?v=1": {
+      "sha256": "ec78b5d2c7d76b3ba3df5e2d39b66247a88c877483bd091284ebb5acb31d261c",
+      "bytes": 8128
+    },
+    "/classic-bot-siege-defense.js?v=tactical2": {
+      "sha256": "ebccf59532dea2350366ad445df316ec7571a257e1af360dd5f5ea83961fc9fd",
+      "bytes": 6965
+    },
+    "/classic-bush-life-render.mjs?v=1": {
+      "sha256": "810e6c9606e86d8a0b1d2c3f3e58abd860277f90e9de643850850b7991ba6f60",
+      "bytes": 2683
+    },
+    "/classic-bush-life.js?v=night1794": {
+      "sha256": "99714b2cfe3120a444424b41e5a3f01fbf7d4c4aaaca453aef00c7a9f144055f",
+      "bytes": 5198
+    },
+    "/classic-camp-boons.js?v=1": {
+      "sha256": "95e156b168b0fb7c5a79c7c8e22d92573ab65a2e17590f45ae4568f511963668",
+      "bytes": 2878
+    },
+    "/classic-cast-context.mjs?v=living1": {
+      "sha256": "91232c677d9c7d3568cbf076318f74c77a88d9c43f9066465d17a411841da483",
+      "bytes": 1970
+    },
+    "/classic-character-dev.css?v=living1": {
+      "sha256": "8c0992fdf351ab598765b28857d7980511fa6e7f4f89d105814c13c2412a6139",
+      "bytes": 2014
+    },
+    "/classic-character-dev.js?v=living1": {
+      "sha256": "d53f4790a0d91dc153e45c0f6dfba08fe5109d2999ba846ddf64da3759e965cf",
+      "bytes": 8654
+    },
+    "/classic-cinema-menu.css?v=lantern1776": {
+      "sha256": "86db6e6f6c2b233ae195211cbd490bef6fe7b737c7b53383edcd0ccc6d3e00dd",
+      "bytes": 19630
+    },
+    "/classic-citadel.css?v=172-lobby": {
+      "sha256": "239a3aa9b2c5b1013015aee6d9c7079b8ae466764c0dbb854a5c83549a829fa0",
+      "bytes": 7790
+    },
+    "/classic-codecs/babylon.ktx2Decoder.js": {
+      "sha256": "873ad0e8aabb45efeb398850127c245e1009c2afe57b120094d685b96d21033f",
+      "bytes": 24810
+    },
+    "/classic-codecs/meshopt_decoder.js": {
+      "sha256": "a706bbac4cfbea66798936a2c35d1036f594fec955514508e9c14ec329f020fd",
+      "bytes": 25486
+    },
+    "/classic-codecs/msc_basis_transcoder.js": {
+      "sha256": "b8906bae7e55606aba070642eb3bce790a2b5aea774874e120e9fd41f7c7d60b",
+      "bytes": 63318
+    },
+    "/classic-codecs/msc_basis_transcoder.wasm": {
+      "sha256": "29becbf0eef2ce9f6d72109ad217704ec3799c432da0c26e3893b793ecab6bdc",
+      "bytes": 455582
+    },
+    "/classic-codecs/uastc_astc.wasm": {
+      "sha256": "6846c972b4a52d938866f43896fd2b2450052da807cdd1285e898be80614d612",
+      "bytes": 12212
+    },
+    "/classic-codecs/zstddec.wasm": {
+      "sha256": "67d12d34f82ef700ec3a3795a77590252858c70330908a87ed1e73efc268cb4b",
+      "bytes": 29232
+    },
+    "/classic-combat-readability.js?v=1": {
+      "sha256": "20d363d7174754122f56011f1513a9b7ee1e7463f28fa079595b448283b1949f",
+      "bytes": 1981
+    },
+    "/classic-combat-visual.mjs?v=1": {
+      "sha256": "28e56235927dfa3df86f442b4e4e3dba71e0b8fa928bdacb97cee94d02e24041",
+      "bytes": 578
+    },
+    "/classic-combat.js?v=recall1": {
+      "sha256": "24360ee3d72e109b2bbf4d80257332c7f9f0993ab901058353effe9494ca0dec",
+      "bytes": 3532
+    },
+    "/classic-combat.mjs?v=1810": {
+      "sha256": "5e7c2f68df305d68870fe69f01bfa8505babca6cb3e4373d187c33fb5dc69347",
+      "bytes": 8399
+    },
+    "/classic-compact-heroes.mjs?v=tanuki-scout1": {
+      "sha256": "cb44d118017ad0b1e342c9f12098320d03f185a8c39e20fdc002648dad226fa8",
+      "bytes": 739
+    },
+    "/classic-companion-cards.css?v=picker1": {
+      "sha256": "3944e91672e6ca1d4c5016c0d89930ca9b0e3138ba9199e188c5f6594f30a9d0",
+      "bytes": 4302
+    },
+    "/classic-companion-rig.mjs?v=ore1795": {
+      "sha256": "a56440cf35fcbb0e86f3b52e24c63304086bf1a946a897e98a1161ee9a011ab4",
+      "bytes": 7142
+    },
+    "/classic-companion-social.js?v=night1794": {
+      "sha256": "fc3df2f20f399fe5bbc2576373c163b3ca308fb48bfd9439e57993f5cb3c0175",
+      "bytes": 4715
+    },
+    "/classic-companion-species.js?v=night1794": {
+      "sha256": "498523e04f1d837b469ed559371d07e8d8611194bc29aa4c2be7d6799f25c27a",
+      "bytes": 6913
+    },
+    "/classic-cyberwolf-audio.mjs?v=classic-mix1": {
+      "sha256": "de02456ffa63dc0a5a7f4e7af4950c1166329d07321281345a4419542cc6fe5a",
+      "bytes": 8029
+    },
+    "/classic-cyberwolf-foundry.mjs?v=1": {
+      "sha256": "73000a878d0f75324c840d40a482e7cebaea3b4eb98c364584a74bb5bc769dcf",
+      "bytes": 7714
+    },
+    "/classic-cyberwolf-view.mjs?v=boss-contact1781": {
+      "sha256": "f4182a8e504f16600f9758a09a0d37a75039dd313fea83b59fa0b822dfc6f7c1",
+      "bytes": 13092
+    },
+    "/classic-cyberwolf.js?v=1": {
+      "sha256": "a3f93e03be9f7f4c01357a5289907bb2b16268968a13c43cc12c07d1d1d5acd3",
+      "bytes": 6964
+    },
+    "/classic-day-night.mjs?v=1": {
+      "sha256": "4504b1f743eb88d531cb1ad15f58bf268a7d67618b8c332f504c8dc7f61335e3",
+      "bytes": 1993
+    },
+    "/classic-development-status.js?v=locale1": {
+      "sha256": "93444dfe8c2cc0f5632b58d3a7970c8326f520e6734d6962b22f199bbe5aa305",
+      "bytes": 8006
+    },
+    "/classic-drone-canopy.mjs?v=1": {
+      "sha256": "7ead608e954ff8e6642ff2a6296e5142b5bbd34d097071038edc22db16447a4f",
+      "bytes": 1337
+    },
+    "/classic-duel-policy.mjs?v=1": {
+      "sha256": "e62f25ef5e50f9da77a4033b87b0e33bfca372175ee98075ef5087c6560a5126",
+      "bytes": 3173
+    },
+    "/classic-economy-audio.js?v=1": {
+      "sha256": "cd33fc8ef326acffd6d0baa1c45506daa65de7ba71fce4103056aff22f1688f4",
+      "bytes": 5079
+    },
+    "/classic-energy-golem-view.mjs?v=1": {
+      "sha256": "51160834cfc1c8d066f8b9abaa624f115bbab422853d28573ab977bd858f6597",
+      "bytes": 1143
+    },
+    "/classic-energy-incandescence.mjs?v=1": {
+      "sha256": "3b1ada1ef24b2d056808b43e3ce1fdf8daabc7468673ecbc4aa5fbedf464cefe",
+      "bytes": 1344
+    },
+    "/classic-energy-quarry.mjs?v=1": {
+      "sha256": "c867d303ec8c69942c8f163139d1d7b2cca44ff5f097dd7c6af7fe7492dff0d6",
+      "bytes": 5107
+    },
+    "/classic-feet.mjs?v=172": {
+      "sha256": "6f4088953bf3436e134ade801d0aa51c3f1f5531c740695f0ffa381bf3db5218",
+      "bytes": 9284
+    },
+    "/classic-feet.mjs?v=classic-motion-living1": {
+      "sha256": "6f4088953bf3436e134ade801d0aa51c3f1f5531c740695f0ffa381bf3db5218",
+      "bytes": 9284
+    },
+    "/classic-feet.mjs?v=monster1": {
+      "sha256": "6f4088953bf3436e134ade801d0aa51c3f1f5531c740695f0ffa381bf3db5218",
+      "bytes": 9284
+    },
+    "/classic-feet.mjs?v=personality-1": {
+      "sha256": "6f4088953bf3436e134ade801d0aa51c3f1f5531c740695f0ffa381bf3db5218",
+      "bytes": 9284
+    },
+    "/classic-final04-assets.mjs?v=1": {
+      "sha256": "1f32027073eb7cc2483bca0a95f627cc97e9148ac378bb7186602ce352c4ccad",
+      "bytes": 2413
+    },
+    "/classic-final04-mayk.mjs?v=1": {
+      "sha256": "f7374ba44dc82ca93d01b11e7b3ca37d8ab1373d7673ccbc86e5b9a3ea78ee82",
+      "bytes": 2754
+    },
+    "/classic-final04/cherepaha_rigged.glb?v=1": {
+      "sha256": "e6e492d698694689f9358900d8f1f099dcd3926369a6bb03bebc0def6c49a136",
+      "bytes": 1492940
+    },
+    "/classic-final04/juk_fx.glb?v=1": {
+      "sha256": "05a918409946a2f840cc0d2c1462def7cab045ac2976398a3e18ab9de3e77453",
+      "bytes": 257892
+    },
+    "/classic-final04/juk_rigged.glb?v=1": {
+      "sha256": "a5fde8fecfee3c438e13b68f71d55aad9b7943607f79b86cdc927ebb4a600a26",
+      "bytes": 1410456
+    },
+    "/classic-final04/lord2_fx.glb?v=1": {
+      "sha256": "34cdfaf818676ccad1fc5bdd6d02ad1e6328ffdee980ef4ef3735cd41b9eb294",
+      "bytes": 257976
+    },
+    "/classic-final04/lord2_rigged.glb?v=1": {
+      "sha256": "36f02a933ffdc3902d996198d9a4a6150e3e945e728519ebcf4292bfbe23fcd6",
+      "bytes": 1536424
+    },
+    "/classic-final04/mayk-mobile.glb?v=1": {
+      "sha256": "d1cfc53c83a76f2673c70a98ef798a232d4d8f1eab172ba61eb3f246a192eddf",
+      "bytes": 2357728
+    },
+    "/classic-final04/mayk-ual.bin?v=1": {
+      "sha256": "c0ff192ef4d5799fc82609096dd0e86454038e6af546f4d7024105a2b68a4ad0",
+      "bytes": 197784
+    },
+    "/classic-footsteps.js?v=1": {
+      "sha256": "4318e7326224a83bc5be3798da38710e97d1994c8d57fea832aa814fc72a4edc",
+      "bytes": 5683
+    },
+    "/classic-forest-oath.mjs?v=1": {
+      "sha256": "ce867e2ac6591957e20903d8306b30f24098d9f660d7f3b84500f4499f78aca7",
+      "bytes": 3345
+    },
+    "/classic-fortress.mjs?v=1": {
+      "sha256": "93b73a10c4dd7c7378c1617cf0aac399746e40233d50fcc65c5e7a1f92b1f0f4",
+      "bytes": 5527
+    },
+    "/classic-fox-audio.js?v=smile1": {
+      "sha256": "df697bd08d6aaa37760f2d83e96f0ee0ad785bd03d8a5ac0cccac9ac375bafbf",
+      "bytes": 8400
+    },
+    "/classic-fox-party.js?v=night-hunt-threat": {
+      "sha256": "b407c287283d40bb64e194cf8233d2b023c126044e2c176e7015650e93a7f919",
+      "bytes": 17634
+    },
+    "/classic-fox-pose.js?v=night-hunt-threat": {
+      "sha256": "1db62c3729d66ba010d5aaccdd65e481cc62401f1e2a46c040ee18cb14528467",
+      "bytes": 12529
+    },
+    "/classic-fox-render.mjs?v=ore1795": {
+      "sha256": "dcbe483d3b8f34e817b9fb1b87ff8b14a5b212ebf81aa86c05be402e86d28016",
+      "bytes": 10891
+    },
+    "/classic-fox-variants.mjs?v=1": {
+      "sha256": "1cac561b0892e0b97862fe227c546ab5486763ff03fb938541bc12cf064b88b0",
+      "bytes": 4519
+    },
+    "/classic-fox-variants.mjs?v=2": {
+      "sha256": "1cac561b0892e0b97862fe227c546ab5486763ff03fb938541bc12cf064b88b0",
+      "bytes": 4519
+    },
+    "/classic-fox.js?v=night-hunt-threat": {
+      "sha256": "9c17057d4beeae83df4c261ab3442f1ee277fa954e818105115a7253d39c6ca9",
+      "bytes": 6931
+    },
+    "/classic-frame-bench.mjs?v=stalltrace2detail1": {
+      "sha256": "97933fce6ec6af783a4864241d81521f2dac2cc635d251f15dae237b1548f352",
+      "bytes": 8516
+    },
+    "/classic-frontline-audio.js?v=1": {
+      "sha256": "01373a1b0767c7397afd1b5def0be1cb3491be511f8886b9493d00aeb577ccee",
+      "bytes": 5270
+    },
+    "/classic-guardian-view.mjs?v=1": {
+      "sha256": "67d92350c0bc9959e7f4143276a63c8b7dc12d3b671d37666a1aaa2646745b6d",
+      "bytes": 1032
+    },
+    "/classic-hero-death.mjs?v=1": {
+      "sha256": "4fdf97a2cb7cf1ebc9fc2915c86f09efd32497b6d9d147c1db13c6de6df1582f",
+      "bytes": 4517
+    },
+    "/classic-hero-drive.js?v=cast1": {
+      "sha256": "fec38a652876600d0ccf7da09cb2d2d7c88f41e573b3f2a63000ba33766dc94c",
+      "bytes": 804
+    },
+    "/classic-hero-mobile/iskra.glb?v=tanuki-scout1": {
+      "sha256": "074438e0f5112d5dfad409fc274642acd9e7a8f2ec7e0cc68d7342426d215bf2",
+      "bytes": 1049548
+    },
+    "/classic-hero-mobile/krayn.glb?v=1": {
+      "sha256": "ee5631efd3ffec6c3106a5c080e5498c338cf8b2f385b5bc82ba89d02416321a",
+      "bytes": 2698740
+    },
+    "/classic-hero-mobile/magnific_image-to-3d_lJQ0Xsfgv9.glb?v=1": {
+      "sha256": "c7aaa955453e10445c11f1a1ebd6ad4c73323f27dc4554abe6e25633db47b641",
+      "bytes": 3929676
+    },
+    "/classic-hero-mobile/nexia.glb?v=1": {
+      "sha256": "a0cd8bdb56c0f5eead8b4f189a0df2ba0b0ab2359279e9c7c243827e007502e4",
+      "bytes": 2595504
+    },
+    "/classic-hero-mobile/oni.glb?v=1": {
+      "sha256": "ec0913b4ead6fe22b23bb91b8bcc9aa3156afe67e29ff8e963ec8525900829d5",
+      "bytes": 2435448
+    },
+    "/classic-hero-mobile/voron.glb?v=1": {
+      "sha256": "1a13bd7671ee1b5e0d81fdd17da35c248e4800356e1a68bb4d2eb3f4ba848113",
+      "bytes": 2532816
+    },
+    "/classic-hero-mobile/zhbec.glb?v=1": {
+      "sha256": "c7f70276d73ce2ed600990c01f97d5fb60cf6bef21b04678c3ceb286b7760a2b",
+      "bytes": 2212084
+    },
+    "/classic-heroes/energy-glow.webp?v=1": {
+      "sha256": "4ab93b5a1dd6c2f684ae73e38c9b44bcd0bb92559c64d6a56813ba135285547c",
+      "bytes": 32906
+    },
+    "/classic-heroes/forest-oath-amber.webp": {
+      "sha256": "b137aafce1c8a399ec16d31b57e95e64028d9c7c69e5f1abbd00bbabcfce2dfb",
+      "bytes": 7252
+    },
+    "/classic-heroes/forest-oath-mobile.glb.gz": {
+      "sha256": "9d63ba0c28d6329f08012f35452db7f79a9b2279c6d951780aa00e8eb1d4034a",
+      "bytes": 961020
+    },
+    "/classic-heroes/forest-oath-surface.webp": {
+      "sha256": "2a3009188763f6e5f228a1c82c690cb16dcca5a3b2eede9c3b7046077c6abe42",
+      "bytes": 57960
+    },
+    "/classic-heroes/lava-incandescence.webp?v=1": {
+      "sha256": "18f04c793757072235d90af8afd9891e52191a1f094907ba4225836cfef10718",
+      "bytes": 253932
+    },
+    "/classic-heroes/sakura-marrow-mobile.glb.gz?v=172.5": {
+      "sha256": "af3adc6bba979a25e4ad4df36fb6e58bed96ef2c00fd4fa5249fbdd30288855b",
+      "bytes": 2349354
+    },
+    "/classic-heroes/tanuki-scout-lenses.webp": {
+      "sha256": "9335a4621029daf8a93a9a1e2ceb5125a6ca767d2921ebc873ebea75807911b8",
+      "bytes": 1362
+    },
+    "/classic-heroes/tanuki-scout-surface.webp": {
+      "sha256": "c9cf8edb03636690e3d8deef6e352e4196361e242d323dd3ca2f081da0fe4dad",
+      "bytes": 54638
+    },
+    "/classic-hud.css?v=centred1791": {
+      "sha256": "ec3423a5525f063af814571512b9b2bfba0d788faddd4a9e013fc9d2e6c18135",
+      "bytes": 30785
+    },
+    "/classic-hud.js?v=lab046102quality": {
+      "sha256": "24101434af367e546c9ba097f0755edee0293be3ddc1ee6168356a4e712a6e6a",
+      "bytes": 25859
+    },
+    "/classic-hunter-drone.js?v=1": {
+      "sha256": "a0bf4b4878c53e999d3b639338a1343cc8ce83096e562c09e5f4db068fb4a9a4",
+      "bytes": 7371
+    },
+    "/classic-ice-highlands.js?v=ice1799": {
+      "sha256": "2997b0a853146fedfe9ff34e091d0343c357191e4f7b9d35ba9d421ea0f08153",
+      "bytes": 10930
+    },
+    "/classic-ice-wind.js?v=ice1799": {
+      "sha256": "ca6962d533b1d914cd952995efa66116edceca3bb6515355f1d3f5ee5863b1e9",
+      "bytes": 1892
+    },
+    "/classic-jungle-loading.mjs?v=deadline1": {
+      "sha256": "05e74f901bc213543b53ea355e3c9346925a5f0a48a288b7b0afc9633ae248cb",
+      "bytes": 3109
+    },
+    "/classic-kickoff.css?v=1": {
+      "sha256": "9b73dd980ce7fcbd0dc0d6c1dff3f2631151467b521e619662a32edf07110a8c",
+      "bytes": 1828
+    },
+    "/classic-kickoff.js?v=1": {
+      "sha256": "37c4cafc6fd0352ef6ef28609410fb0c8c5223203992b2dbdab4352cd39fbac9",
+      "bytes": 1147
+    },
+    "/classic-lava-material.mjs?v=1": {
+      "sha256": "7dbd3675295dd98f8e8743f23ab24a9145aec6e899ef8c88def6829dd633b05a",
+      "bytes": 1111
+    },
+    "/classic-layout.js?v=sakura-world1": {
+      "sha256": "498375c1d3975f36633dd80de0fa62d7fb6ad75379b0bd76c1c837d59502b3a8",
+      "bytes": 4486
+    },
+    "/classic-living-camps.mjs?v=ice1799": {
+      "sha256": "2ee7c288f2b1b20b4825743b2d66628e9904a1c1db96112b147747b2ec60826b",
+      "bytes": 21366
+    },
+    "/classic-living-camps.mjs?v=sakura-world1": {
+      "sha256": "2ee7c288f2b1b20b4825743b2d66628e9904a1c1db96112b147747b2ec60826b",
+      "bytes": 21366
+    },
+    "/classic-living-respawn.js?v=locale2": {
+      "sha256": "d6c505e53f1c2987b349587e2247653f9c3688e7aa0ed105b9c917b29733550d",
+      "bytes": 6429
+    },
+    "/classic-loader.css?v=1": {
+      "sha256": "d9245870e5e6a0a5d48ad3dea11451318afa3689c3b5ddd1bb982ddf4b7ccd57",
+      "bytes": 2487
+    },
+    "/classic-lobby-dance.css?v=1": {
+      "sha256": "b84a6b36593669d67d09ac7dbfa39c1fb8d510d514b74ec9f7fa64563f723d66",
+      "bytes": 1912
+    },
+    "/classic-lobby-dance.mjs?v=marrow1725": {
+      "sha256": "d4e25868d8b8a944f4671266ef2e34d4b08c675a2cde13dd1c7321b824921fd4",
+      "bytes": 5399
+    },
+    "/classic-lobby-maprail.css?v=companion1": {
+      "sha256": "adae347da1397f7f29c14f455c3871ff74bc9f51b096012ad4d01f5d20210cdc",
+      "bytes": 10065
+    },
+    "/classic-localization.js?v=ice1799": {
+      "sha256": "ac6302a605666f3da7ca48c378d51f5876e58fc2a2a195d0e4a8935f40d0be96",
+      "bytes": 62917
+    },
+    "/classic-lord-sanctuary-final.mjs": {
+      "sha256": "cb754d62d9cb99c1624cbb6f7268f02c6f4f298efe7746caef82054fb2974032",
+      "bytes": 11909
+    },
+    "/classic-lord-sanctuary.mjs?v=sakura-world1": {
+      "sha256": "5cad000a9876ca1c080e9e794853f033791c7c1bceb26c5aa0d4ea4dfce4baab",
+      "bytes": 11872
+    },
+    "/classic-mastery.js?v=weekly1773": {
+      "sha256": "8172b4552d6ae3fb2cac6436cf9ecd656c1a3c3dbd2e72c2fc9a58a14b149d20",
+      "bytes": 7559
+    },
+    "/classic-match-hero-cache.mjs?v=1803": {
+      "sha256": "e5f0affd0c542b7965057422fdd08fe18a4c29351b572c7600f8cd21458ecf4e",
+      "bytes": 3203
+    },
+    "/classic-match-hero-manifest.mjs?v=1": {
+      "sha256": "b851b80d815483b61646d886d290b92fb5294d3cd5f80a769f64a7a9b7ec8b8e",
+      "bytes": 1506
+    },
+    "/classic-match-recap.js?v=1": {
+      "sha256": "5459843fc4cbc9e1186629c8a8fca510acbdf5a4ce3e1f79035711bc1cfa9f67",
+      "bytes": 3348
+    },
+    "/classic-mechanical-lord.js?v=clock1": {
+      "sha256": "560a72e13e440e9710476902644024a7aeab4dd71af4f03362bf55abbca36bca",
+      "bytes": 5655
+    },
+    "/classic-minion-readability.js?v=2": {
+      "sha256": "009e21332e921e372638e4f7628d14032ce1fa2810c2200c87a9f4b38ce218fd",
+      "bytes": 2421
+    },
+    "/classic-monster-dev.css?v=1": {
+      "sha256": "2b48ec2e99fffe73b9b1e23f71252c3881d7f35a44a386679f418651717a4786",
+      "bytes": 1661
+    },
+    "/classic-monster-dev.js?v=1": {
+      "sha256": "15191ad44b4af8c5d841d830343cbcc4d06e4721846ad8bee1302a34a63cf9fb",
+      "bytes": 5444
+    },
+    "/classic-monster-spawn-audio.js?v=mix1-1": {
+      "sha256": "49d5d7a155647aa2983813883865207479639b8a101230ed1f7f9ca6b59884fe",
+      "bytes": 3828
+    },
+    "/classic-monsters/cyberwolf.glb.gz?v=4": {
+      "sha256": "65bf538ab72639f0d96eba939d54bbb4af20bdf1053b4c9c98c94f6ae722ed66",
+      "bytes": 442448
+    },
+    "/classic-monsters/energygolem.glb.gz?v=1": {
+      "sha256": "6b5d92b5249e5e2cc23d7da818e7b6eb9396c45d9a0babab91c9f28032c03c42",
+      "bytes": 114820
+    },
+    "/classic-monsters/hunterdrone.glb.gz?v=4": {
+      "sha256": "5001cfa84fe755fc42c715875f8e95663339c821d7cb5a1cffb3782046e25cec",
+      "bytes": 423835
+    },
+    "/classic-monsters/lord.glb.gz?v=4": {
+      "sha256": "75e7fa8682af3fe0af1dcad04acbef68ef3beab709b7682ab09680f593dff04b",
+      "bytes": 638348
+    },
+    "/classic-monsters/plasmabeast.glb.gz?v=4": {
+      "sha256": "feef84f92f232f5a73cfeb844723d21a85f47f25f5b1d124b2b01fbf68ed8b4a",
+      "bytes": 557200
+    },
+    "/classic-monsters/scarab.glb.gz?v=4": {
+      "sha256": "627092d9458e305c2bc926bc0b040fadd9d5563b31e52bc9483bb45ee2cf8643",
+      "bytes": 505113
+    },
+    "/classic-motion.mjs?v=habits1770": {
+      "sha256": "584b870190220a652d2443c94906ff1c7f0341cc40cadd904fca9068e548124e",
+      "bytes": 42642
+    },
+    "/classic-native-hero.mjs?v=marrow1725": {
+      "sha256": "7b07b15a423b771fc224883836946ca4daeb37d429afac646a8e4665c50d320f",
+      "bytes": 3080
+    },
+    "/classic-nature-hybrid-pack.bin.gz?v=nature2-5": {
+      "sha256": "ad5f9596352dd3c470c5f3488d824df043534ef41a7b93b771d24a4dd71766af",
+      "bytes": 644602
+    },
+    "/classic-nature-recordings.js?v=nature1789": {
+      "sha256": "0ccc0eae72226ca4906f6a1e37bacd76f4dc696787b502bc7b74c5de6c3be83d",
+      "bytes": 688593
+    },
+    "/classic-neo-tokyo.mjs?v=5": {
+      "sha256": "a31924a50771258149249230339cab1c26f0383f879630fb22beb972e0bf2854",
+      "bytes": 18095
+    },
+    "/classic-neutral-foley.js?v=1": {
+      "sha256": "949191fdef81481b83ca82784fa846d364cf5d55c8a86a1994022a7d5a6640de",
+      "bytes": 4702
+    },
+    "/classic-night-hunt-audio.js?v=1": {
+      "sha256": "c8f16a9770d852867d64769c4ca1ac387d6d9da44654f32985e80991c0e132c4",
+      "bytes": 3662
+    },
+    "/classic-night-hunt-view.mjs?v=ground-contact1780-preflight1810": {
+      "sha256": "1928bb995d74001d65595679b40a356fccc6a7387ad087cd68b93217c46b818d",
+      "bytes": 10660
+    },
+    "/classic-night-hunt.js?v=night-hunt-threat": {
+      "sha256": "f870d875eb9b210f1d8b2dfbc6788b9c448811d4f9832dd0d967974bb45793d0",
+      "bytes": 16425
+    },
+    "/classic-night-wolf.glb": {
+      "sha256": "ac127403528a733b3ea3769e56149cc154212db5d0af22d4539a56bb949c828b",
+      "bytes": 588896
+    },
+    "/classic-ninja-forged-axe.mjs?v=1": {
+      "sha256": "f476747cf4455c6cb13f85fab7fa250a0f8759aa64aadd8032829f6e4a8a4da6",
+      "bytes": 6780
+    },
+    "/classic-ore-beetle-view.mjs?v=1": {
+      "sha256": "57a55c461debb35b8233537493f864b3a63626307bdff0e5c92baeaf1efdcda1",
+      "bytes": 2656
+    },
+    "/classic-personality.mjs?v=1": {
+      "sha256": "a5bb2ea5c8c11a4f68bef0057fed171d3b3a05313a8c27ffad805c5031bc538e",
+      "bytes": 10482
+    },
+    "/classic-personality.mjs?v=habits1770": {
+      "sha256": "a5bb2ea5c8c11a4f68bef0057fed171d3b3a05313a8c27ffad805c5031bc538e",
+      "bytes": 10482
+    },
+    "/classic-pet-battle-progression.js?v=night1794": {
+      "sha256": "2606eb3dce7ea996ab19a2b3a11e19859cf60327ebe235d4efc67e19f20748bf",
+      "bytes": 10502
+    },
+    "/classic-pet-bond.js?v=night1794": {
+      "sha256": "2c688bf2aa836d025f69b028a1be2a0fa9168a738325a7f0695405ced95020fb",
+      "bytes": 5396
+    },
+    "/classic-pet-collection.js?v=1": {
+      "sha256": "9e22bf850370cbe2a86896e672ea8f733debb91250f357e984ed2a026a95925b",
+      "bytes": 3269
+    },
+    "/classic-pet-emotions.js?v=night1794": {
+      "sha256": "e5dd7d566c640d71ab0ebb89a3170a86018b37b7b3742f0445136114412cc8ea",
+      "bytes": 1004
+    },
+    "/classic-pet-gallery.css?v=1": {
+      "sha256": "ed90ef61742de3b8d1169625dc66baf89311071bf8c429b04d96f6e4281a89bb",
+      "bytes": 911
+    },
+    "/classic-pet-loot.js?v=fetch2": {
+      "sha256": "16981c6c634672fb3717d76042f95d51f8b73139a629390a8d6736d368813776",
+      "bytes": 2650
+    },
+    "/classic-plasma-beast.js?v=1": {
+      "sha256": "d08d0e183a73d78d8051cb38332fb6caf11b15d8c6b11f778679307302c3ed30",
+      "bytes": 5232
+    },
+    "/classic-plasma-reactor.mjs?v=1": {
+      "sha256": "edb9f79d454541cc5fa050592633c7e813869d81ae824883fd8b2efe100acc95",
+      "bytes": 10668
+    },
+    "/classic-pose-batch.mjs?v=minion-ground1": {
+      "sha256": "3536f429a90e619058923ec515c5f6609c0d2fdf76e30b87c2db59468a1cf975",
+      "bytes": 2130
+    },
+    "/classic-premium-mixer.js?v=1": {
+      "sha256": "532fc9ac85153008336db234dac460b634295699efc125d7d9f62d115c2d20ae",
+      "bytes": 1742
+    },
+    "/classic-premium-terrain.mjs?v=1": {
+      "sha256": "fe72f3b22aabf50a44aec7dabb0db145d6388b1b607064b9d0a9aa48f362b3ab",
+      "bytes": 13930
+    },
+    "/classic-quiet-audio.js?v=nature1789": {
+      "sha256": "b790e21540101e31c60d4bac20c61c7b352c8fc6d8cff75be8d86620071c2481",
+      "bytes": 19578
+    },
+    "/classic-ranged-audio.js?v=1": {
+      "sha256": "52f874f1327c9ce42f6ce9a8f29a22a52a8ef290e8d3642f7291610235c08172",
+      "bytes": 5515
+    },
+    "/classic-recall.css?v=readability1": {
+      "sha256": "235ab604a73842885ec98f90334722be64dfe1b5448087b81806f0047a5ba848",
+      "bytes": 344
+    },
+    "/classic-recall.js?v=1": {
+      "sha256": "0d93910cd5bfbac4f03d662ff69b62cacf4c3b1681b17c03bc3ae2778602e5c7",
+      "bytes": 885
+    },
+    "/classic-recorded-contacts.js?v=1": {
+      "sha256": "23c2f55cec00af3995a0fac60b23cda8021619c5613bb70e09611f19a73cc549",
+      "bytes": 4826
+    },
+    "/classic-render-detail.mjs?v=0467detail1": {
+      "sha256": "1d1ace6e406768418ee314306297dbd21168f42e64428a3095c4f856d74f26ed",
+      "bytes": 1727
+    },
+    "/classic-replay-video.js?v=1782": {
+      "sha256": "51cc4785ab6a5d503e5c97d432c6c0057ab7a7f7d3482d7c0bdd7fb86f831d30",
+      "bytes": 9960
+    },
+    "/classic-river.js?v=sakura-bridges1": {
+      "sha256": "6cb850537a9fdd6b1244449fb577ac972508c71384954d5cdade8e4cc9eb7e48",
+      "bytes": 4941
+    },
+    "/classic-ronin.mjs?v=137": {
+      "sha256": "1318beec10d8c202e891ecd005ccbd70e367e5dd37f693f45fa892ea2c4cf3f7",
+      "bytes": 4280
+    },
+    "/classic-scarab-ruins-normal.mjs?v=1": {
+      "sha256": "55944b02574494bca51ec0da367dd6bd76e01cdfb7c1bb30c997719130181399",
+      "bytes": 7512
+    },
+    "/classic-scarab-ruins.mjs?v=1": {
+      "sha256": "a8d7105d392c0f3c92e8a08e3cef5c3b5e0c2fe7ded12feca7d9a29b6a4c1f4a",
+      "bytes": 7104
+    },
+    "/classic-scarab.js?v=1": {
+      "sha256": "6b9dc82ff03946a51220d7f9ab6cd48117d23cf224fb4d87688d7cb9f55d93f7",
+      "bytes": 5778
+    },
+    "/classic-shader-retention.mjs?v=046102-owner1": {
+      "sha256": "647a14b5c74f1fad855556b84410166e67aa05954b3e312ccb5bab97c716998c",
+      "bytes": 9059
+    },
+    "/classic-shadow-instance-clip.mjs?v=lab04610": {
+      "sha256": "779a444df519c1ce8fed94a56885a240089684a2207763f1fe4c19f43e7b5826",
+      "bytes": 4060
+    },
+    "/classic-shop-tray.css?v=thumb1778": {
+      "sha256": "c430a326b2d30e2bb9af5b286c1d94085a5818f23fe951abadcaee5b4ec3304c",
+      "bytes": 4464
+    },
+    "/classic-skin.mjs": {
+      "sha256": "66f69cd41cff3bd3d3c9bc18e7f1454c00d3a2e7364c09940da4c6392a1ccd65",
+      "bytes": 6992
+    },
+    "/classic-smart-replay.js?v=1": {
+      "sha256": "32bb137b184876f490ae608c08f685dfaf0c632612f8e12a1500a2b3092c0e39",
+      "bytes": 9723
+    },
+    "/classic-snow-tracks.mjs?v=direction6": {
+      "sha256": "b7633df3035723dfe4db32ff26fd06faec62372ac533656d35fc008830a9fb13",
+      "bytes": 6242
+    },
+    "/classic-tanuki-scout.mjs?v=1": {
+      "sha256": "97ecc4203ad0886312c4d6f9a8a315efee7874cee7d0d7d9f9e6d7645b2f6f99",
+      "bytes": 2059
+    },
+    "/classic-team-combo.js?v=2": {
+      "sha256": "224f1899c1e7a95b1e53d8367b828f6dc271be701cd3133f8cd4a511817e06fe",
+      "bytes": 3070
+    },
+    "/classic-terrain.mjs?v=sakura-river-depth1-nature3": {
+      "sha256": "ca79c28f6f9a849e4532d5b869b8d95e82db5732fbac5005e5fcde5566ab16d5",
+      "bytes": 16113
+    },
+    "/classic-third-camera.js?v=2": {
+      "sha256": "5ed1353f89b6a194b85a32cbe1c295c42f91f6cc162b9df5a0a37d05c59b8d14",
+      "bytes": 4523
+    },
+    "/classic-third-horizon.mjs?v=2-nature4": {
+      "sha256": "e858ae143186a43ae857acefa2f1725d7015363f808b0f1420c7358d6501a601",
+      "bytes": 4743
+    },
+    "/classic-tutorial.css?v=2": {
+      "sha256": "e868f8523d7205b14b6a5fffc3ed48dfc33dd0211a84caff07d704750bd17122",
+      "bytes": 3327
+    },
+    "/classic-tutorial.js?v=3": {
+      "sha256": "ac312d095a6771087a8b84e718208b995773d1767e13506925661b6a138ab797",
+      "bytes": 2333
+    },
+    "/classic-ual.bin?v=living1": {
+      "sha256": "a0a86c27cb13ce2049033000ab0fd4426b016eaf9fccdf495ef4ba628f74699f",
+      "bytes": 197784
+    },
+    "/classic-ultimate-audio.js?v=1": {
+      "sha256": "2e5ed43b76ce53be95b8b426d8993e2fcbe1b54761dd8884e119052286c79f24",
+      "bytes": 4609
+    },
+    "/classic-weapon-kit.mjs?v=jade-sickle1-lava-focus1": {
+      "sha256": "527cbb71291a1299c95e4fd68acbcec4c996aedf8647e80ba3584766e94f9c4b",
+      "bytes": 14143
+    },
+    "/classic-world.mjs?v=lab046101": {
+      "sha256": "fc6a6a5ec834a3bf0bd9b061f084d89c70ab9da2651476cca6bd7ae194052715",
+      "bytes": 151436
+    },
+    "/classic/companions/buran.glb": {
+      "sha256": "5553e8b8ced276e1ab4adc787daee9e742563920224a72f4df635e02269e284c",
+      "bytes": 3866292
+    },
+    "/classic/companions/buran.webp": {
+      "sha256": "348af093456109eedcf629d62a896dca1034a2f8051648c6d75487bac41e515f",
+      "bytes": 10102
+    },
+    "/classic/foliage-137.bin": {
+      "sha256": "a853eb22e0abb9258a9b154f283d9c3a4e7ca2b26ba2b69ab509c0f34464648e",
+      "bytes": 109166
+    },
+    "/codex-222-import-qa.mjs": {
+      "sha256": "24bc09f61a84424130c9384ad370f15537978929ee3c19861d9878f1d40e1650",
+      "bytes": 19587
+    },
+    "/codex228-house-guard.mjs": {
+      "sha256": "b101fdda67d53287aab0dddc4e5797725ada3966024c70e6c3aab1445aaab53f",
+      "bytes": 3257
+    },
+    "/coin-rim-lod.mjs?v=1": {
+      "sha256": "72985c2d83ed915caa0fb9f5f303956a57e7880b75232374dde01dc687922b71",
+      "bytes": 1662
+    },
+    "/concept-art.js": {
+      "sha256": "fee19eaec3d5481d21794c1f02ac71e70127644b18da3e35a617e22a091c5eba",
+      "bytes": 100083
+    },
+    "/crystal-pigment.mjs?v=1": {
+      "sha256": "f92032a5fa247a618e8713733659f20e6759d77e71f92ff7f8966eac22e2807d",
+      "bytes": 2782
+    },
+    "/fall-wall-repair.mjs": {
+      "sha256": "cbf7a76a27493a135ed7c28baebc9792e90ae494c3d00faf5bcf2edba68d79d7",
+      "bytes": 3329
+    },
+    "/flower-root-fit.mjs?v=1": {
+      "sha256": "d6a7c34fd452ac1dbe28b87f92affa1c6dd8e9d356046b81e14ef8e663c8ea96",
+      "bytes": 3924
+    },
+    "/flower-root-native.mjs?v=1": {
+      "sha256": "754bd6771cbca80918f0470be1792cc54444e931a75a2150ecc5868e13779b37",
+      "bytes": 5360
+    },
+    "/focal-bridge-art.mjs?v=1": {
+      "sha256": "e32adb3ea94c14061320bbc92b95b0f637c989a1e3f5c586cbb8b5c3a6d7ee8c",
+      "bytes": 3822
+    },
+    "/focal-river-shader.mjs?v=1": {
+      "sha256": "f463a32df29b9e1209fcd8c8461fd6e98db85bab76d979e3182427ad90dd5392",
+      "bytes": 2696
+    },
+    "/fort-label-texture-attribution.mjs": {
+      "sha256": "3de5274a5feb0e6d546048510197bc56089edcb3874c918e6252198fae09bbc5",
+      "bytes": 4885
+    },
+    "/fox-prototype.mjs?v=fox-shelter1": {
+      "sha256": "ac82b6cd3db6144241da0eb40c9e10cc189a6acc06b4c39c737a4a7702783c69",
+      "bytes": 12211
+    },
+    "/ftm-reference.mjs?v=100": {
+      "sha256": "16e3c628d900746a07dad95682111b3faff53e13aba9d36aeb6a5bd1da4bf1f9",
+      "bytes": 2225
+    },
+    "/garden-1100-runtime.mjs": {
+      "sha256": "d02a489865931e6287fdc7e5d02dbec8ffc475e8915505acf5ff0bca8e134ded",
+      "bytes": 2935
+    },
+    "/green-foliage-atlas.webp?v=nature2-1": {
+      "sha256": "24800ec33987591f8b5c3b996c52aed9f2ff0d19e575af458b52042e2454b784",
+      "bytes": 180098
+    },
+    "/grove-garden-ground.mjs?v=1": {
+      "sha256": "d4705bce17fa9c64e2ee66165fe05a456d78398c9cdec7368d0613f63233b7fe",
+      "bytes": 7407
+    },
+    "/grove-garden-v2.mjs?v=1": {
+      "sha256": "c04e8f275dd375659705e6703ae91c56b688283ef71e9f9625ad34e63d27762b",
+      "bytes": 7489
+    },
+    "/hero-camera-binding.mjs?v=1": {
+      "sha256": "dfe266e11949c4f556bfde7a2abfef9c28e58e4bbbdbf9a88aaf516af436046b",
+      "bytes": 10837
+    },
+    "/hero-lamp-owners.mjs?v=1": {
+      "sha256": "6aca4cd952f96cedcdbb7437c5ef4de5f7a6da2e140c83b4d496bcc5763bbd36",
+      "bytes": 2692
+    },
+    "/hero-portraits/hero-0.webp?v=petal-guard1": {
+      "sha256": "2363e8ca676616e338b65a6afab60f4da9d1b9b883809eff6f4c8c6106abbc94",
+      "bytes": 33810
+    },
+    "/hero-portraits/hero-1.webp": {
+      "sha256": "85fdcd69656fd239a46761e66fe411b000e1fc25f0bae6107a0715f5d19d16b1",
+      "bytes": 32998
+    },
+    "/hero-portraits/hero-2.webp": {
+      "sha256": "a0ceba38d4ac75b6cff8451dfc5a72f3824f921c8bf048932804718f4de5ebe6",
+      "bytes": 61124
+    },
+    "/hero-portraits/hero-3.webp": {
+      "sha256": "1f82c812e77d297f73b4cfd9dd5ba42daac00f24f09da2bfd0c3edd9806fec1d",
+      "bytes": 49368
+    },
+    "/hero-portraits/hero-4.webp": {
+      "sha256": "6330696dd832ae43758810cc915d32c544cf7b5ce514286e993cf27272cc8bf6",
+      "bytes": 49152
+    },
+    "/hero-portraits/hero-5.webp": {
+      "sha256": "8ca37bc530044afa5b6a92386274308aceb67721912fe335ed14188594229259",
+      "bytes": 38082
+    },
+    "/hero-portraits/hero-6.webp": {
+      "sha256": "110490bd4466da17c1a460f59e13d042b8228219a6d00167a078c7e8019e4da6",
+      "bytes": 56056
+    },
+    "/hero-portraits/hero-7.webp": {
+      "sha256": "1ced4627cef9334098e6abf5b44d16fbeba15557468aa9929beb8a3224846a2e",
+      "bytes": 43124
+    },
+    "/hero-portraits/hero-8.webp": {
+      "sha256": "a4b8e91a84ef331f2c5c14eea8f2833785a10374c83fb5772fecbaa4b100a485",
+      "bytes": 85154
+    },
+    "/hero-portraits/hero-9.webp": {
+      "sha256": "869c059939e83f186edfcc77d1c4624612461e93b9f65f75c360b3f0c83e4915",
+      "bytes": 56196
+    },
+    "/hero-rig.mjs?v=living1": {
+      "sha256": "c0b6829a8b43442a8b6015602f18b11a3f42dc46ac3aae1926d2624746996418",
+      "bytes": 16562
+    },
+    "/horizon-native-apply.mjs?v=1": {
+      "sha256": "3029aba5a1d0aacc7bea111c4dc1d423e218b41db225e86295ad241bfae3d7cf",
+      "bytes": 6237
+    },
+    "/ice-citadel-art.mjs?v=shrine3": {
+      "sha256": "b944735092b74fc743281f4f4465bdf52f5be45fc31c63f7cc74838593153e8f",
+      "bytes": 13103
+    },
+    "/ice-crag-art.mjs?v=4": {
+      "sha256": "45d753d7e2d709c31f04c790eb01a6590ea58d66def82f213190a8e809851d8c",
+      "bytes": 2244
+    },
+    "/ice-landscape-art.mjs?v=5": {
+      "sha256": "5485166e6b1c5b35d21862d376a9e456ba537fc97252f352396e6c1502d569ea",
+      "bytes": 3757
+    },
+    "/ice-snowdrift-art.mjs?v=8": {
+      "sha256": "3eec8c23bbd0e6d7c26bbeff2ea964f1e70c540902e1e8b66c552bfabadbb589",
+      "bytes": 3740
+    },
+    "/ice-summit-art.mjs?v=2": {
+      "sha256": "4f10ff50071320cd4db0929b1eb279042bfb732dc839c6bbb09660c1666b028a",
+      "bytes": 2538
+    },
+    "/ice-surface.mjs?v=frost8": {
+      "sha256": "e2efd673be509e5d8504a6bd03e041e76f53a646090696b637c3146c2f7dedf3",
+      "bytes": 24265
+    },
+    "/index.html?farview=1&farflora=1&resetCampLifecycle=1&stableFog=1&quality=Ultra&gpu=0&bridges=1&premiumRails=1&lanternTorou=1&lanternDedup=1&garden1100=0&bridgeAssembly=1&shaderOwnerWarmup=1&kickoffOwnerWarmup=1&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&nature2=1&minionLit=1&lightingAudit=0&westBridgeLampPilot=1&livingNightCover=2&shrineRoofGlow=1&startupDetail=1&integratedNature=F&localContact=1&outletFlowPreview=1&outletNativeAudit=0&westPrecinctRuin=1&westPrecinctPaint=1&heroLampAudit=0&heroCameraBinding=1&wetShoreContact=1&focalBridge=B&horizonCapIntegration=1&wetShoreNativeAudit=0&mirrorRuinContactAudit=0&wetReedAnchor=1&legacyRuinContact=1&legacyRuinNativeAudit=0&heroLampPilot=1&audioLifecycle=0&lairArtReview=1&outletPoolLip=1&plasmaStoneBase=1&reactorEnsemble=1&plasmaStoneGround=1&heroCoverAlpha=1&plasmaCrystalSilhouette=1&plasmaCrystalPigment=1&flowerRootAudit=0&flowerRootFit=1&ordinaryShrineNativeAudit=0&lairArtPreview=1&ordinaryShrineGround=1&terrainBoxCulling=1&minionTexture=1&minionNeutralPigment=1&livingNightWest=1&codex228House=1&native=1&renderCategories=1&natureDetail=1&natureComposition=1&worldArt=B&riverArt=C&shoreArt=1&smartShore=1&smartRiver=B&precinctArt=C&bridgeNormals=1&naturalRiverbank=B&quarryKit=C&quarryLights=off&perspectiveRetention=1&groundDetail=B&shrineArt=C&cinematicNight=1&towerPavilion=Q&premiumPrecinct=1&architectRuin=1&architectureTerrainCandidate=1&treeGroundCandidate=1&shrinePrecinctFinal=1&turboPrecinct044=1&artArchPr222=1": {
+      "sha256": "beeae776fd27061d819fbc41ed6fea9ef2dd744d9cef875ee85f65e85cfef930",
+      "bytes": 566210
+    },
+    "/integrated-nature.mjs": {
+      "sha256": "5c309340d311a24644bb9785277a50190b06e08317265b547756726bda4bef59",
+      "bytes": 12256
+    },
+    "/integrated-nature.mjs?v=1": {
+      "sha256": "5c309340d311a24644bb9785277a50190b06e08317265b547756726bda4bef59",
+      "bytes": 12256
+    },
+    "/kickoff-exact-owner.mjs?v=1": {
+      "sha256": "acd6457452d236bd6f84a8bd27fbdaa2bd0a6d6963cb753cf7bdc043b6519657",
+      "bytes": 5724
+    },
+    "/lantern-duplicate-gate.mjs": {
+      "sha256": "c34f911357efea73d0853fe3c90f52be6cdaf4611d66729e4827c58b13b9532e",
+      "bytes": 2839
+    },
+    "/lantern-torou.mjs": {
+      "sha256": "ae95f07a77c5fde3af122e3d928b193f82ae0f033f1016c49295d8d691e7021a",
+      "bytes": 6995
+    },
+    "/last-city-sakura-logo.svg?v=2": {
+      "sha256": "a930a45913bcd6df39da12d157fc252179080e2581d008f96a57ae7db1c6b2f5",
+      "bytes": 31661
+    },
+    "/late-owner-life.mjs?v=2": {
+      "sha256": "9f3d52a7661fb57150839bb0c01c5dede311a8fd9ec92ad5aa71cca521fbfd06",
+      "bytes": 2913
+    },
+    "/lighting-owner-audit.mjs?v=1": {
+      "sha256": "64fdbcaaeac40aa75c6b88ae7ab065072a82bae8de5a36c3030286a05aca5f25",
+      "bytes": 2910
+    },
+    "/living-night-cover-v2.mjs": {
+      "sha256": "4fe247fccdd404d84b773b35f202fd0853e23046622317971615d615ac4f8fc6",
+      "bytes": 5931
+    },
+    "/lobby-art/sakura-twilight.webp": {
+      "sha256": "abf74558488bf6d38f2bccd5c0f444842d848c3a05493e7d2066d5d41431f172",
+      "bytes": 291242
+    },
+    "/lobby-fonts/manrope-bold.woff": {
+      "sha256": "c523ba97714493614424cba83223544d43eddbe0cb7768f607c2afe1c263be2b",
+      "bytes": 42516
+    },
+    "/lobby-fonts/manrope-regular.woff": {
+      "sha256": "e910899e120f4de1b29458671c0caaed9093951b826d782eefb54c57a9b8b256",
+      "bytes": 42476
+    },
+    "/lobby-fonts/oswald-bold.woff": {
+      "sha256": "7552b537f7b6dc4efe242c2e1238c823f1eb0a18de4507bd780be8686958fad7",
+      "bytes": 45532
+    },
+    "/local-contact-production/edge-continuity-r6.mjs": {
+      "sha256": "e7ba2dc0cbd047181759387b9d61f8f0112868caef502c5c3751101c66e7c863",
+      "bytes": 11510
+    },
+    "/local-contact-production/exterior-native-support-inventory.mjs": {
+      "sha256": "408de1ebdac3bc53bb5b24b6b5fb9c087610db959d8171b457a7f92af107ec6b",
+      "bytes": 3606
+    },
+    "/local-contact-production/lair-art.mjs": {
+      "sha256": "c710e5b9c382655917d5e320893df7aee1a623e6d4549da1c5918583a29570d4",
+      "bytes": 12205
+    },
+    "/local-contact-production/lair-blend.mjs": {
+      "sha256": "d88097a80c4791d79b2d41b4d9f74f8b76cbd7ff55de837491f07ce78839cd7d",
+      "bytes": 8573
+    },
+    "/local-contact-production/lair-recess.mjs": {
+      "sha256": "c37e93610e3e2bc76a900c8ba283ad1e674bd228e6a86a57a3e159158e36d051",
+      "bytes": 4951
+    },
+    "/local-contact-production/local-contact.mjs": {
+      "sha256": "aeed1986a60c9a2ac04317cf25ed96d750c86800c6ec9f8467554c8382d41c00",
+      "bytes": 9549
+    },
+    "/local-contact-production/shoulder-wing.mjs": {
+      "sha256": "f4a0cb8e6f0d2cc2432ff0e2e8959d9734a8ede1bb9335b2288a5354779bd8fc",
+      "bytes": 4273
+    },
+    "/local-contact-production/terrain-sampler.mjs": {
+      "sha256": "84b42ff2501ea623627670fda80bd31e9152ecaed952cf9c45f7a545541e7f89",
+      "bytes": 3266
+    },
+    "/materials.mjs": {
+      "sha256": "cb034c182ad3107435e045f1f65ec1eb1bce0713cd00ff538a825b4c78871a25",
+      "bytes": 2267
+    },
+    "/mayk-camera-manifest.mjs": {
+      "sha256": "cbd777d6f5a7292b0a4c69f42c64e3cef1e61bc398c6c6f3f8631079ff086714",
+      "bytes": 6961
+    },
+    "/mesh-loader.js?v=172": {
+      "sha256": "4b70809de2d3f71a47ecbccbe0892f57c9e5497d6046fa653050c36a9d7bd994",
+      "bytes": 7736
+    },
+    "/minion-lit.mjs": {
+      "sha256": "517385257eeffdc39f19b87d103295ecd2ec72c224cb2ea0de9dc02b6fe49108",
+      "bytes": 8171
+    },
+    "/minion-lit.mjs?v=1": {
+      "sha256": "517385257eeffdc39f19b87d103295ecd2ec72c224cb2ea0de9dc02b6fe49108",
+      "bytes": 8171
+    },
+    "/minion-neutral-pigment.mjs": {
+      "sha256": "16fd27ce2ca3ab8c4164c3a3775d5236d1ffd65b35a526d1981c452a5cf580c5",
+      "bytes": 7229
+    },
+    "/minion-surface-data.mjs": {
+      "sha256": "b14e1f0c6b760df9f093ebca8b8df5a6588e67ba55397f9b5f3cd1e62510dfeb",
+      "bytes": 806757
+    },
+    "/minion-texture.mjs": {
+      "sha256": "159ef380ee5037f3e7a91f250c5353545550d323c5523fe8a3846a68b2deef4e",
+      "bytes": 4829
+    },
+    "/mirror-contact-audit.mjs": {
+      "sha256": "d666433b9eed1618897b094d81abe9718366131245b0149bfb50e89028aed31a",
+      "bytes": 6145
+    },
+    "/mirror-legacy-ruin.mjs": {
+      "sha256": "39f96082e4da401b50bd066f7e96373aa838efac6a82ed11229a07d4b16c50e1",
+      "bytes": 5675
+    },
+    "/mirror-legacy-sites.mjs": {
+      "sha256": "fe2aabe13e5efea0fa4168c5fad08ad07ebfa53d26a547c26190d53f649df0e3",
+      "bytes": 800
+    },
+    "/mirror-support-piers.mjs": {
+      "sha256": "ef917d38f1019c4d1d8af33512494e1fb0641285d9d9722642619cb11234fdec",
+      "bytes": 18290
+    },
+    "/natural-world-final-structural-probe.mjs": {
+      "sha256": "0b2ecf03c75ecfa52e9b527848dc564f932063b23848cbd27e45fe8c6e0e3772",
+      "bytes": 4017
+    },
+    "/nature-contact.mjs?v=nature2-3": {
+      "sha256": "99e4bf7751af5101caca7f192cd00fe8bd667f81f55ed06c72093e22db11069e",
+      "bytes": 524
+    },
+    "/nature-edge-band.mjs": {
+      "sha256": "85e8d798ec8fe7c8f639a168aa4d6ec619c9d03f25085232d12f4be08ffea5a2",
+      "bytes": 5505
+    },
+    "/nature-edge-band.mjs?v=1": {
+      "sha256": "85e8d798ec8fe7c8f639a168aa4d6ec619c9d03f25085232d12f4be08ffea5a2",
+      "bytes": 5505
+    },
+    "/nature-fortress-art.mjs?v=1": {
+      "sha256": "12a6781e271f0c88ba7b0423019215de8abb1093ec50ef64ef3643144b04e434",
+      "bytes": 1544
+    },
+    "/nature-fortress-uv.mjs": {
+      "sha256": "1680a5586065b40e14b5203f3f4b807808320200f47f773df35ff713b00af64c",
+      "bytes": 6769
+    },
+    "/nature-ground-kernel.mjs": {
+      "sha256": "c46729b39a308483168ac74203c1f15972c59fb7d9a44a422e60310eef879cb7",
+      "bytes": 2607
+    },
+    "/nature-ground-loader.mjs?v=nature2-1": {
+      "sha256": "930c590ff1e074e68cc430d9d9e34224ef0d23d2943aae17d5e504f078f888e1",
+      "bytes": 3418
+    },
+    "/nature-ground-worker.mjs": {
+      "sha256": "68ab05152ee9e5819fbc92c2e594b5d11329fe3ec3a0dabb7a1f4641f75ec2af",
+      "bytes": 359
+    },
+    "/nature-horizon.mjs?v=nature2-1": {
+      "sha256": "375640528f5663b981498f7167f3203735daf7bea82c22420e6d7cfa8e6e7593",
+      "bytes": 1591
+    },
+    "/nature-landscape-composition.mjs": {
+      "sha256": "1e88482787dc22031c9e83b90765091e1f879e73f69a47ffd1aa96cf32f6abce",
+      "bytes": 4894
+    },
+    "/nature-landscape-composition.mjs?v=1": {
+      "sha256": "1e88482787dc22031c9e83b90765091e1f879e73f69a47ffd1aa96cf32f6abce",
+      "bytes": 4894
+    },
+    "/nature-local-contrast.mjs?v=1": {
+      "sha256": "97a02a3eab46138895fbbfdd59a1845325dbb9f82fd89aad53d8270b26902928",
+      "bytes": 1665
+    },
+    "/nature-night-cinematic.mjs?v=1": {
+      "sha256": "9810487e7e8cc854f15c3715799f96166e34647cac5fe5b6b272da42e6e944e6",
+      "bytes": 2308
+    },
+    "/nature-night-garden-cover-v2.mjs?v=2": {
+      "sha256": "31ace69dc5f7fa8c14c42b473a2568750038efecadfad518cd024e059c2c5747",
+      "bytes": 6227
+    },
+    "/nature-night-garden.mjs": {
+      "sha256": "543639932ffac6ab78226021f7546a71e8a618154132bb36162c7722bc29ad47",
+      "bytes": 5663
+    },
+    "/nature-night.mjs?v=nature2-4": {
+      "sha256": "9c331ea1049f2229c49796904626f5f40a7f496b870512efe5229c21dbd28ba9",
+      "bytes": 5502
+    },
+    "/nature-pack.mjs?v=nature2-1": {
+      "sha256": "641b9b44d19dc288928c3eb8621c50b1cf39991734e3d2f86bb853ec54780b7c",
+      "bytes": 3505
+    },
+    "/nature-ridge.mjs?v=1": {
+      "sha256": "51677ac42e6b90b3de1b684e8d662f0e292fca7430fc5831b09c071dc3a4987c",
+      "bytes": 2035
+    },
+    "/ordinary-shrine-contact-v2.mjs": {
+      "sha256": "a2abf20cc033d1b8488f74307699a33ffb4c2a41bba3cf788693e4f2ee59cdd3",
+      "bytes": 5175
+    },
+    "/ordinary-shrine-ground.mjs": {
+      "sha256": "17bd11e27d541abf17221828e3a2cb2879d96ff41d38e1e5a939a3e558e75436",
+      "bytes": 10577
+    },
+    "/outlet-body-fix.mjs?v=2": {
+      "sha256": "2248d81b6d9ca638dccf7bf41bd7668d9650dd751ccaf86133edba584d08372e",
+      "bytes": 3270
+    },
+    "/outlet-flow.mjs": {
+      "sha256": "e6cceea0330de243f9e3b4e5d40cdfee91bc4a5efd7cf335edd2ccc368950a45",
+      "bytes": 6074
+    },
+    "/outlet-native-consistency.mjs?v=1": {
+      "sha256": "b6ac4ce4d6fe75ec92b51ddab2a5de061d2f543c08726e8e7929ce508fc84761",
+      "bytes": 4796
+    },
+    "/outlet-pool-lip.mjs?v=1": {
+      "sha256": "4b2a07d6b6776e7e8f301579fc136ef45b56278a00953fb133a5d69f30a3a822",
+      "bytes": 3934
+    },
+    "/outlet-production.mjs?v=1": {
+      "sha256": "65800ada7199f35ff42a03d618010953ae69646d3356ecc9d25b9e5ab1bbf9f0",
+      "bytes": 5118
+    },
+    "/pacing-trace.mjs?v=1": {
+      "sha256": "0059957c7012be5ee92fd5e048449314ea5b503d547a113d10e31d3b25c62413",
+      "bytes": 3818
+    },
+    "/paint-engine.mjs?v=100": {
+      "sha256": "a01aa6645f2f1df461e7d244476f6433f2be88b56da91cd6e076d7bc2e6b0579",
+      "bytes": 3716
+    },
+    "/phone-shader-owners.mjs?v=1": {
+      "sha256": "fb9a7e257f69f8c8ece8343ce5a9338601103280d2a30fd68a77eda988bdf88a",
+      "bytes": 8230
+    },
+    "/precinct-composition.mjs?v=1": {
+      "sha256": "c11f7631aee1edd96ef9f4e77a954a5401132d63e772cc6850de8d3f248f47f8",
+      "bytes": 4260
+    },
+    "/precinct-ruin.mjs": {
+      "sha256": "590ca33feedbb1272b1b3ce6882c003fca2d4632de2faf29981bc9c7859ea092",
+      "bytes": 3547
+    },
+    "/premium-pavilion-c.mjs?v=1": {
+      "sha256": "0f2fd06a13e8f21dfa7f42712b8eb6dff0f30cdacdf3bd2f1123cc2520e49580",
+      "bytes": 2168
+    },
+    "/premium-pavilion.mjs?v=1": {
+      "sha256": "27226bc4e0f16bed11f985dda32929c1bc338007859fe7d3ab378fc33fb5d3e5",
+      "bytes": 1857
+    },
+    "/premium-ui.css?v=90": {
+      "sha256": "98dc079f51c60c7e55d0ad16a10fefd7d5458e1be2f06692135548fa7e2c09df",
+      "bytes": 11680
+    },
+    "/quarry-landmark-kit.mjs?v=1": {
+      "sha256": "3d297a6730e3aed4ac51d31ae89f7a4e2aadfe75fca8c01f8612cd3f336887da",
+      "bytes": 6457
+    },
+    "/quarry-light-kit.mjs?v=1": {
+      "sha256": "1c2e8e3a36b211937377e7dc9a631e80e4595457dfba5935e793bdd2254cdc9f",
+      "bytes": 1070
+    },
+    "/quarry-world-kit.mjs?v=1": {
+      "sha256": "bc3faacd9bb98261a58d50af28e2610b7bf343f4b85a84d90c5f52833fe65908",
+      "bytes": 8598
+    },
+    "/reactor-ensemble.mjs?v=1": {
+      "sha256": "52162f1ec8181b522f81632f55b7472168f4321dc88b5485fecf7440a54c0177",
+      "bytes": 6275
+    },
+    "/render-category-probe.mjs": {
+      "sha256": "2a23923a4d3bc53751985249e77c5511be39c7444c7f6a74b0e2113c01f4408f",
+      "bytes": 2864
+    },
+    "/river-shoal-kit.mjs?v=1": {
+      "sha256": "2057fb6fc0b9c5ee723b001a5efcf81a6884b094488e0c7ed3dbcf9f64585665",
+      "bytes": 3700
+    },
+    "/river-surface-art.mjs?v=1": {
+      "sha256": "6e6b6360837249e0f62e8924a328038365fbde1add38ac2f928b82c5f84932e3",
+      "bytes": 3244
+    },
+    "/riverbank-natural-v1.1.mjs?v=1": {
+      "sha256": "f05854f073bd4f07e18584c1a8039bc719e60444db173ca2ba9513f9a63df9ca",
+      "bytes": 5480
+    },
+    "/ronin-prototype.mjs?v=101": {
+      "sha256": "f02bd05614dfc9e676fbb4eafb2e5f99c74712f532eaf3f439013971b22e231e",
+      "bytes": 13592
+    },
+    "/rounded-foliage-atlas.webp?v=nature2-1": {
+      "sha256": "b14d06a37ca65119b6edd189901cc4e0d754b6a9d69b6b1ef1173f0d16c019cc",
+      "bytes": 189188
+    },
+    "/sakura-cinematic-v2.webp": {
+      "sha256": "e809ef45a7c68cd6303f35375107b776d56054c97bd68df00897b46b09e3b36e",
+      "bytes": 293670
+    },
+    "/sakura-fortress-emission.png": {
+      "sha256": "275af9ab6a1582af8ac322e3986f0a4715ecfe8a0d8a8d4d263d6144ae41564f",
+      "bytes": 315
+    },
+    "/sakura-fortress-trim.jpg": {
+      "sha256": "1d232f7c109967a76aebcdee82724f5bb50a6d15dcc22ad65672a4cdf6ff59d3",
+      "bytes": 215351
+    },
+    "/sakura-horizon-painted.jpg?v=nature2-1": {
+      "sha256": "c43a86104f10838ee7b93eb90527b73c897543320ae80de8034a05871064cf3b",
+      "bytes": 89880
+    },
+    "/sakura-lobby-v2.css?v=4.1": {
+      "sha256": "25febc800956f6c9c5e641f713f3a6f206c35b86b861b930a2c66e2c2011fc9f",
+      "bytes": 33225
+    },
+    "/separate-thin-geometry.mjs": {
+      "sha256": "148fc9f1062da78e5f254ca5a809714d64e1f0fb809c701f8f20289851b825e5",
+      "bytes": 2785
+    },
+    "/shader-owner-manifest.mjs": {
+      "sha256": "87b399eb0cc9f553c84ce60529a731b222276bc0449fe62d31609a7ae2fae8c2",
+      "bytes": 41838
+    },
+    "/shader-owner-warmup.mjs": {
+      "sha256": "c6ea55ca2afbdeec32aa6c7d12aa91282b4866549aaaeacef833d45de1292ae0",
+      "bytes": 7276
+    },
+    "/shader-owner-warmup.mjs?v=046102-owner1": {
+      "sha256": "c6ea55ca2afbdeec32aa6c7d12aa91282b4866549aaaeacef833d45de1292ae0",
+      "bytes": 7276
+    },
+    "/shore-contact.mjs?v=1": {
+      "sha256": "0d02f0e904f4606316c9449b862be16c0c9aad5f86b93ea7920b92cb4b805ec7",
+      "bytes": 5861
+    },
+    "/shore-motif-variation.mjs?v=1": {
+      "sha256": "19512f8daa81f6d990766faf49a26e829ea160bfadeb9e39a73db8c8ee7ae37c",
+      "bytes": 931
+    },
+    "/shrine-entry-precinct.mjs": {
+      "sha256": "ca7e0e84a2165568b5bc4d34a6a83808d0e5d363a5326b905a120a17898778e0",
+      "bytes": 8259
+    },
+    "/shrine-roof-glow.mjs": {
+      "sha256": "50e9d889e2c2b10b7a9ab2b335f154e94c5184d47618895e9a7eaa7ff4000f62",
+      "bytes": 1789
+    },
+    "/smart-ground-detail-garden.mjs?v=1": {
+      "sha256": "3b59357c1f0efadf169f1cfece365ffb137d1c33291e2de1ca1705b921774b19",
+      "bytes": 6822
+    },
+    "/smart-ground-detail.mjs": {
+      "sha256": "2ae6fe1951558a4cdc58b4f7127a272e6207492dc2483a3fc285389dde6673bd",
+      "bytes": 5019
+    },
+    "/smart-ground-detail.mjs?v=1": {
+      "sha256": "2ae6fe1951558a4cdc58b4f7127a272e6207492dc2483a3fc285389dde6673bd",
+      "bytes": 5019
+    },
+    "/smart-river-shader-v1.1.mjs": {
+      "sha256": "65aa64ca1e9c92f347384d2b1dcbdff9e18b783afb47204cbf1d60000be055d3",
+      "bytes": 5973
+    },
+    "/smart-river-shader-v1.1.mjs?v=1": {
+      "sha256": "65aa64ca1e9c92f347384d2b1dcbdff9e18b783afb47204cbf1d60000be055d3",
+      "bytes": 5973
+    },
+    "/stable-fog.mjs?v=0468-fog1": {
+      "sha256": "02d2f07d2955f9396e1d84d4f3ae870cec193dfddca5171b6b3ac837cfef229e",
+      "bytes": 1572
+    },
+    "/stone-moss-albedo-atlas.jpg?v=nature2-1": {
+      "sha256": "e7c21e18dc031e22d14ad4e03b7c623e4e551ed9206a4d5ef182c2e36f459e65",
+      "bytes": 195853
+    },
+    "/studio-materials.mjs?v=91": {
+      "sha256": "92b6b4c12d2b8d12e2b966aba71b42b14f677874139a7bc504e3d9b86e05cc76",
+      "bytes": 2072
+    },
+    "/support-piers.mjs": {
+      "sha256": "e8d3b811d9803107d9adf8b416c7f1582c06e47cc7fe2e1dcc4248e9c9fc50ac",
+      "bytes": 18386
+    },
+    "/terrain-albedo-atlas.jpg?v=nature2-1": {
+      "sha256": "3b488b556f5d14006a1f3f9e44be8cdee749fde8a63ccbd838df272e534a2c43",
+      "bytes": 179288
+    },
+    "/terrain-canvas.mjs?v=frost8": {
+      "sha256": "244a3ee63529e0338ea79679e1417e74642bd0b0aa0a6f4f26e15c9b7490a714",
+      "bytes": 13266
+    },
+    "/terrain-device-export.mjs?v=1": {
+      "sha256": "f47cd597b371d5b1468409b3a605ef023bef8c4dd4b47287e731fffd605b232d",
+      "bytes": 3919
+    },
+    "/terrain-ground-contact-paint.mjs?v=1": {
+      "sha256": "14b43ddbf846c7360cab4e2e0298d1ae956ed4c9822f81907cde082fb8d84742",
+      "bytes": 4481
+    },
+    "/terrain-material-detail-garden.png?v=1": {
+      "sha256": "2a7577b8c7be27e6e083430e74e4fb4506939c06f72c33388aed039c5e52aafd",
+      "bytes": 286006
+    },
+    "/terrain-sector-culling.mjs?v=1": {
+      "sha256": "b321e4206ae4e12f8f31e94dab8d1f5d6e8a926b1d88befa98db354d9efa2c45",
+      "bytes": 5058
+    },
+    "/third-distant-landmarks.mjs?v=1": {
+      "sha256": "0d4d147546ae1493974fe5f2010a07d83a8d500a530aa5f1a95ca28914bcd8a9",
+      "bytes": 1769
+    },
+    "/third-tree-coverage.mjs": {
+      "sha256": "82d59b8b8f6155be983af9e132bf42e9271f53235726140dbcb3ee2027ab755d",
+      "bytes": 7739
+    },
+    "/third-tree-occlusion.mjs": {
+      "sha256": "4990b368144028307dd13d014787d6f0259bbe9feca32dc2c548d477c9441fc5",
+      "bytes": 1091
+    },
+    "/third-world-distance.mjs": {
+      "sha256": "a3a954ff3696643f2c6eb475cc4fde9a1b16daf78711044b9ba50dfd94faf086",
+      "bytes": 1939
+    },
+    "/tower-pavilion-shell.mjs?v=1": {
+      "sha256": "52b664bc118c63ebb371129dc5b492657db1fffb4a95a38a06e836c7388c731f",
+      "bytes": 2078
+    },
+    "/tree-ground-integration.mjs": {
+      "sha256": "5c316bcf456e00f3481b5a33b0a72adaa14913f857fa0ef2ac64b32931d2d379",
+      "bytes": 6807
+    },
+    "/tree-ground-integration.mjs?v=1": {
+      "sha256": "5c316bcf456e00f3481b5a33b0a72adaa14913f857fa0ef2ac64b32931d2d379",
+      "bytes": 6807
+    },
+    "/tree-ground-material.mjs": {
+      "sha256": "6213368f8e261bed3782ef564911afff4e24c1042c5d8ded39512f3b1648699b",
+      "bytes": 2182
+    },
+    "/tree-root-contact.mjs?v=1": {
+      "sha256": "08945c66da37998fb9be7c4f16e6fffa3f59784467112b341e5477d6ff747cfd",
+      "bytes": 2170
+    },
+    "/vendor/loaders/GLTFLoader.js": {
+      "sha256": "0fec32c41d0cd912f38ccfcd87b003f83e984c22ed3ac54aaa73d91cc1a418a5",
+      "bytes": 108535
+    },
+    "/vendor/three.module.js": {
+      "sha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6",
+      "bytes": 670681
+    },
+    "/vendor/utils/BufferGeometryUtils.js": {
+      "sha256": "6f7a59439dd3f4399b25e9214aef65e5969422ed467083f406272b9b1fcef48c",
+      "bytes": 31919
+    },
+    "/vendor/utils/SkeletonUtils.js": {
+      "sha256": "e1567a319b7a3a29d015d4891ec8c1fd88b48ba51bc7476ea85c3009e755c456",
+      "bytes": 8020
+    },
+    "/village-courtyard-premium-mosaic.mjs": {
+      "sha256": "cd0f963abaf23092569167b6b400d57c977a1b4a9cd2ec410bbd128b2a75d36d",
+      "bytes": 7152
+    },
+    "/village-courtyard-premium-mosaic.mjs?v=1": {
+      "sha256": "cd0f963abaf23092569167b6b400d57c977a1b4a9cd2ec410bbd128b2a75d36d",
+      "bytes": 7152
+    },
+    "/village-courtyard-premium-paint.mjs": {
+      "sha256": "33239c4f6324221d93d56c2796eb84fb2dec25bb2b5a29f72cc7c7b91f6cdfa1",
+      "bytes": 5431
+    },
+    "/village-precinct-premium.mjs?v=1": {
+      "sha256": "892e2898ae98eb94c92f41496ad527c63f3cbc858fe61803e0134e979586189c",
+      "bytes": 7167
+    },
+    "/village-precinct.mjs": {
+      "sha256": "e534f426a4aaf62ca5ca415f5f007d31ed645c3da17cf7f51934069cec5f338f",
+      "bytes": 7079
+    },
+    "/village-precinct.mjs?v=1": {
+      "sha256": "e534f426a4aaf62ca5ca415f5f007d31ed645c3da17cf7f51934069cec5f338f",
+      "bytes": 7079
+    },
+    "/visual-engine.mjs?v=23": {
+      "sha256": "c01be987fa0ba4b11d090ec131ddbf5166a1c4b54ff3cd3f0bb1991db7edc425",
+      "bytes": 24501
+    },
+    "/west-bridge-lamp.mjs?v=1": {
+      "sha256": "2db783bf06c3c35d3bcb84991b646c1f323b467b0afe9041f7edcfb519c4f7ab",
+      "bytes": 4777
+    },
+    "/western-precinct-garden.mjs": {
+      "sha256": "b73be4d1c15a3ad2de69e581f63bb275020caf0fae46e014b2a2476c6dfea02c",
+      "bytes": 12712
+    },
+    "/wet-contact-native.mjs?v=1": {
+      "sha256": "29ec291c2973dcf7155b6ed427fef4a2ee613dea08b5b159cb503aa0b643fd16",
+      "bytes": 9174
+    },
+    "/world-art.mjs?v=23": {
+      "sha256": "f8001ee093f457e82e8ad6b09ade98b5a6bd367f38944242e00f86b08ceabd3c",
+      "bytes": 28825
+    },
+    "/world-art.mjs?v=ice-land5": {
+      "sha256": "f8001ee093f457e82e8ad6b09ade98b5a6bd367f38944242e00f86b08ceabd3c",
+      "bytes": 28825
+    },
+    "/world-composition-system.mjs?v=1": {
+      "sha256": "3495b3394a46ec1ab7a6825208e61e5560d399754bdd1c6a55746926bfb3ac7e",
+      "bytes": 5777
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
+      "sha256": "e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c",
+      "bytes": 901729
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js": {
+      "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea",
+      "bytes": 9083440
+    }
+  }
+}

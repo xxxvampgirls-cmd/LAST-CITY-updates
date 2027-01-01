@@ -1,0 +1,76 @@
+name: Classic Real Factory Production (CI only)
+on:
+  pull_request:
+    paths:
+      - 'tests/factory-real-production/**'
+      - '.github/workflows/classic-pr229-targeted.yml'
+permissions:
+  contents: read
+jobs:
+  targeted:
+    if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        pass: [A, B]
+    env:
+      FACTORY_PASS: ${{ matrix.pass }}
+      QA_MASS_OUT: qa-citadel-verge-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: git fetch --no-tags --depth=1 origin 99845dc9666a31d954f2be2e3f982bb8c36d181b
+      - name: Exact source preflight
+        run: |
+          cd tests/factory-real-production
+          sha256sum -c source-sha256.txt
+          node --check run.cjs
+          for f in *.mjs; do node --check "$f"; done
+          node --test compare.test.mjs geometry-witness.test.mjs
+          node run.cjs --verify-routes
+      - run: npm install --no-save playwright-core@1.55.1
+      - run: npx playwright-core install --with-deps chromium
+      - name: Actual citadel near/far and WORLD verge boot
+        run: node tests/factory-real-production/run.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-citadel-verge-${{ matrix.pass }}
+          path: |
+            qa-citadel-verge-evidence/*.png
+            qa-citadel-verge-evidence/*.json
+          if-no-files-found: warn
+  compare:
+    if: always()
+    needs: targeted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: qa-citadel-verge-*
+          path: comparison-input
+      - name: Compare independent native packages and shared source scope
+        run: |
+          mkdir -p qa-citadel-verge-comparison
+          node tests/factory-real-production/compare-combined.mjs comparison-input/qa-citadel-verge-A/receipt.json comparison-input/qa-citadel-verge-B/receipt.json qa-citadel-verge-comparison/receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-citadel-verge-comparison
+          path: qa-citadel-verge-comparison/receipt.json
+          if-no-files-found: warn

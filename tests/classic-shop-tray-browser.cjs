@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
-  for(const [width,height,touch] of [[1280,720,false],[844,390,true],[667,375,true],[390,720,true],[320,568,true]]){
+  for(const [width,height,touch] of [[1280,720,false],[844,390,true],[832,384,true],[667,375,true],[390,720,true],[320,568,true]]){
    const page=await browser.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    // No third-party renderer request is necessary for the game's built-in 2D mode.
@@ -77,6 +77,41 @@ const server=http.createServer((req,res)=>{
    const bought=await page.evaluate(()=>({coins:profile.coins,gold:player.gold,n:inventory.length,max:player.max,atk:extraAtk}));
    assert.deepEqual(bought,{coins:before.coins,gold:0,n:before.n+1,max:before.max+100,atk:before.atk});
    assert.match(await shop.locator('[role=status]').innerText(),/Куплено: Броня Сёгуна/);
+   // The actual equipped inventory needs the original icon and real stats for each bought item.
+   const loadout=shop.locator('#classicShopLoadout');
+   await loadout.locator('summary').click();
+   const owned=loadout.locator('[data-owned-item="1"]');
+   assert.equal(await owned.locator('svg[data-item-art="armor"]').count(),1,'equipped item lacks original icon');
+   assert.match(await owned.innerText(),/Броня Сёгуна/);
+   assert.match(await owned.innerText(),/Здоровье \+100/);
+   assert.equal(await owned.locator('svg').evaluate(e=>e.getBoundingClientRect().width>=20),true);
+   assert.match(await loadout.locator('.lc-owned-stats').innerText(),/Здоровье \+100/);
+   assert.equal(await page.evaluate(()=>paused),false);
+   await loadout.locator('summary').click();
+   if(width===844){
+    // Real purchase controls fill all six slots (gold is fixture-supplied).
+    await page.evaluate(()=>{player.gold=5000;syncShop()});
+    for(const id of [0,2,0])await shop.locator('[data-buy="'+id+'"]').tap();
+    await shop.locator('[data-action="counterTab"]').tap();
+    for(const id of [3,4])await shop.locator('[data-buy="'+id+'"]').tap();
+    const full=await page.evaluate(()=>({ids:inventory.map(x=>ITEMS.indexOf(x)),gold:player.gold,expected:5000-inventory.slice(1).reduce((s,x)=>s+x.price,0),paused}));
+    assert.deepEqual(full.ids,[1,0,2,0,3,4]);assert.equal(full.gold,full.expected);assert.equal(full.paused,false);
+    await loadout.locator('summary').tap();
+    const list=loadout.locator('.lc-owned-list'),tiles=list.locator('[data-owned-item]');
+    assert.equal(await tiles.count(),6);
+    const actual=await tiles.evaluateAll(els=>els.map(el=>({id:+el.dataset.ownedItem,icon:el.querySelector('svg')?.dataset.itemArt,name:el.querySelector('b')?.textContent,stats:el.querySelector('.lc-owned-item-stats')?.textContent})));
+    assert.deepEqual(actual.map(x=>x.icon),['armor','katana','reactor','katana','ward','pierce']);
+    assert.ok(actual.every(x=>x.name&&x.stats),'all actual inventory items show name and true stats');
+    const expanded=await shop.boundingBox();assert.ok(expanded.height<height*.57&&expanded.width<=bounds.width+1);
+    assert.ok(await list.evaluate(e=>e.scrollHeight>e.clientHeight),'six slots must stay scrollable');
+    await tiles.last().scrollIntoViewIfNeeded();
+    const hit=await tiles.last().evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+Math.min(r.height/2,12)))});
+    if(!hit){console.log('inventory-scroll-diagnostic',await tiles.last().evaluate(e=>{const r=e.getBoundingClientRect(),l=e.parentElement,k=document.elementFromPoint(r.x+r.width/2,r.y+Math.min(r.height/2,12));return{tile:r.toJSON(),list:l.getBoundingClientRect().toJSON(),scroll:[l.scrollTop,l.scrollHeight,l.clientHeight],hit:k?.outerHTML?.slice(0,240),shop:document.querySelector('#shop').getBoundingClientRect().toJSON()}}));if(process.env.SHOP_SHOTS)await page.screenshot({path:process.env.SHOP_SHOTS+'/inventory-six-debug.png'});}
+    assert.ok(hit,'last inventory item can be exposed without expanding the tray');
+    if(process.env.SHOP_SHOTS)await page.screenshot({path:process.env.SHOP_SHOTS+"/inventory-six-844.png"});
+    await loadout.locator('summary').tap();
+    assert.equal(await page.evaluate(()=>paused),false);
+   }
    if(!touch){
     await page.keyboard.press('Escape');
     await shop.waitFor({state:'hidden'});
@@ -101,6 +136,35 @@ const server=http.createServer((req,res)=>{
     await close.tap();await shop.waitFor({state:'hidden'});
    }
    assert.equal(await launcher.getAttribute('aria-expanded'),'false');
+   if(width!==844){
+    await page.evaluate(()=>{player.gold=5000;syncQuickProgress()});
+    const offer=page.locator('#classicQuickOffer');
+    await offer.waitFor();
+    const expected=await page.evaluate(()=>{const id=+document.querySelector('#classicQuickOffer').dataset.offer,item=ITEMS[id];return {id,stat:shopItemStats(item,false),price:item.price,gold:player.gold,count:inventory.length}});
+    assert.ok(expected.stat);
+    const shown=offer.locator('.lc-quick-offer-stats');
+    assert.equal(await shown.count(),1,'HUD offer missing visible item stat line');
+    assert.equal(await shown.innerText(),expected.stat);
+    assert.ok(await shown.isVisible());
+    const offerHit=await offer.evaluate(e=>{const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return e.contains(t)});
+    assert.ok(offerHit,'HUD offer blocked by another control');
+    // Exercise the actual dynamic HUD geometry with a larger objective
+    // (localization/accessibility/font fallback), not a hardcoded screen offset.
+    if(width===667||width===832)await page.addStyleTag({content:'#classicHUD #lcLordObjective{width:calc(clamp(148px,21vw,186px) + 18px)}'});
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    const clearLord=await offer.evaluate(e=>{const a=e.getBoundingClientRect(),lord=document.querySelector('#lcLordObjective');if(!lord||lord.hidden)return true;const b=lord.getBoundingClientRect();return a.right<=b.left+1||a.left>=b.right-1||a.bottom<=b.top+1||a.top>=b.bottom-1});
+    if(!clearLord)console.log('quick layout diagnostic',await page.evaluate(()=>Object.fromEntries(['classicQuickOffer','edgeControls','lcLordObjective','lcScores','stage'].map(id=>{const e=document.getElementById(id);return [id,{rect:e.getBoundingClientRect().toJSON(),inline:e.style.cssText,computedRight:getComputedStyle(e).right,hidden:e.hidden}]}))));
+    assert.ok(clearLord,'quick-purchase HUD overlaps the Lord objective');
+    const overlap=await offer.evaluate(e=>{const a=e.getBoundingClientRect();return ['lcScores','quickShop','quickMenu','matchClose','cameraControls','petBattleHud'].filter(id=>{const el=document.getElementById(id);if(!el||el.hidden||getComputedStyle(el).display==='none')return false;const b=el.getBoundingClientRect();return b.width&&b.height&&a.right>b.left+1&&a.left<b.right-1&&a.bottom>b.top+1&&a.top<b.bottom-1})});
+    assert.deepEqual(overlap,[],'quick-purchase HUD must not obscure other HUD controls');
+
+
+    if(process.env.SHOP_SHOTS)await page.screenshot({path:process.env.SHOP_SHOTS+'/quick-offer-'+width+'.png'});
+    if(touch)await offer.tap();else await offer.click();
+    const quick=await page.evaluate(()=>({gold:player.gold,count:inventory.length,id:ITEMS.indexOf(inventory.at(-1)),paused}));
+    assert.deepEqual(quick,{gold:expected.gold-expected.price,count:expected.count+1,id:expected.id,paused:false});
+   }
+
    assert.deepEqual(errors,[]);
    console.log(width,height,'shop bounds',Math.round(bounds.width),Math.round(bounds.height),'reject + valid armor + running match + focus');
    await page.close();

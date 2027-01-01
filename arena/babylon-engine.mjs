@@ -1,6 +1,31 @@
-import {createShadowInstanceClip} from './classic-shadow-instance-clip.mjs?v=1811';
-import {retainPbrEffects,warmPbrVariants,warmTowerShardVariants} from './classic-shader-retention.mjs?v=1810';
-import {createThirdHorizon} from './classic-third-horizon.mjs?v=2';
+import {livingNightPalette} from './living-night-palette.mjs?v=1';
+import {premiumCombatFlag} from './premium-combat-profile.mjs?v=1';
+import {installPremiumSakuraTrail,preparePremiumTrail} from './premium-sakura-blade.mjs?v=2';
+import {installPhoneShaderOwners} from './phone-shader-owners.mjs?v=1';
+import {createHeroCameraBinding} from './hero-camera-binding.mjs?v=1';
+import {ONI_CAMERA_MANIFEST} from './mayk-camera-manifest.mjs';
+import {inspectHeroLampOwners} from './hero-lamp-owners.mjs?v=1';
+import {createWestBridgeLampPilot} from './west-bridge-lamp.mjs?v=1';
+import {createMinionLighting} from './minion-lit.mjs?v=1';
+import {inspectLightingOwners} from './lighting-owner-audit.mjs?v=1';
+import {createLateOwnerLifecycle} from './late-owner-life.mjs?v=2';
+import {createKickoffOwnerWarmup,warmKickoffOwner,createKickoffLifecycleDriver,eligibleKickoff} from './kickoff-exact-owner.mjs?v=1';
+import {warmExactPerspectiveOwners} from './shader-owner-warmup.mjs?v=046102-owner1';
+import {createStableFarFog,stableFogScope} from './stable-fog.mjs?v=0468-fog1';
+import {observeShaderCompile,createStartupStageTrace} from './classic-render-detail.mjs?v=0467detail1';
+import {makeRenderCategoryProbe,summarizeRenderCategories} from './render-category-probe.mjs';
+import {replaceFortLabelTexture} from './fort-label-texture-attribution.mjs';
+import {createShadowInstanceClip} from './classic-shadow-instance-clip.mjs?v=lab04610';
+import {compactRimIndices} from './coin-rim-lod.mjs?v=1';
+import {pavilionShell,staticPavilionMaterial} from './tower-pavilion-shell.mjs?v=1';
+import {premiumTowerEaves,premiumPavilionMaterial} from './premium-pavilion.mjs?v=1';
+import {premiumTowerCrown,compactCrownPart} from './premium-pavilion-c.mjs?v=1';
+import {createNatureLocalContrast} from './nature-local-contrast.mjs?v=1';
+import {natureNightSample,createNatureMoon} from './nature-night.mjs?v=nature2-4';
+import {cinematicNightBalancedSample as cinematicNightSample} from './nature-night-cinematic.mjs?v=1';
+import {retainPbrEffects,warmPbrVariants,warmTowerShardVariants} from './classic-shader-retention.mjs?v=046102-owner1';
+import {distanceView,distantLandmarks,mergeFortForms} from './third-distant-landmarks.mjs?v=1';
+import {createThirdHorizon} from './classic-third-horizon.mjs?v=2-nature4';
 import {iceSnowDriftMesh,iceRenderHeight,iceTreeSnowSites} from './ice-snowdrift-art.mjs?v=8';
 import {composeWinterField} from './ice-surface.mjs?v=frost8';
 import {createSnowTracks} from './classic-snow-tracks.mjs?v=direction6';
@@ -38,16 +63,16 @@ import {createFoxRenderer} from './classic-fox-render.mjs?v=ore1795';
 import {makeBushLifeVisual} from './classic-bush-life-render.mjs?v=1';
 import {bindFeet,floorContact} from './classic-feet.mjs?v=classic-motion-living1';
 import {deathVisual,makeCorpseContact} from './classic-hero-death.mjs?v=1';
-import {loadLibrary,loadFinal04MaykLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=habits1770';
+import {loadLibrary,loadFinal04MaykLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=character-package1';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
-import {createClassicWorld} from './classic-world.mjs?v=night-lairs1-preflight1810';
+import {createClassicWorld} from './classic-world.mjs?v=living-night1';
 import {dayNightAt} from './classic-day-night.mjs?v=1';
 window.ClassicDayNight=Object.freeze({sample:dayNightAt});
 
 import {createPaintKit} from './paint-engine.mjs?v=100';
 import {loadReferenceHero} from './ftm-reference.mjs?v=100';
-import {createAtmosphere} from './atmosphere.mjs?v=ice1799-preflight1810';
+import {createAtmosphere} from './atmosphere.mjs?v=living-combat1';
 import {makeStudioMaterials} from './studio-materials.mjs?v=91';
 import {makeRoninPrototype} from './ronin-prototype.mjs?v=101';
 import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=fox-shelter1';
@@ -62,11 +87,18 @@ function create(canvas,providedEngine=null){
  const mobile=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/i.test(navigator.userAgent);
  const settings=new URLSearchParams(location.search),painted=!['classic','studio'].includes(settings.get('art')),high=settings.get('quality')==='high',fast=settings.get('quality')==='performance',debug=settings.get('debug')==='1';const engine=providedEngine||new B.Engine(canvas,false,{preserveDrawingBuffer:false,stencil:false,adaptToDeviceRatio:false,powerPreference:'high-performance'},false);
  const scene=new B.Scene(engine);
- let bushInsect=null,shaderRetention=null,thirdHorizon=null;
+ const phoneOwnersEnabled=settings.get('phoneShaderOwners')==='1';let phoneOwnerTrace=null;const stopPhoneOwners=()=>{phoneOwnerTrace?.dispose();phoneOwnerTrace=null;};if(phoneOwnersEnabled)scene.onDisposeObservable.addOnce(stopPhoneOwners);
+ const ownerLife=createLateOwnerLifecycle(scene,{enabled:settings.get('lateOwnerLife')==='1'||settings.get('kickoffOwnerWarmup')==='1'});
+ const kickoffOwnerWarmup=createKickoffOwnerWarmup({enabled:settings.get('kickoffOwnerWarmup')==='1',attempt:(mesh,row)=>warmKickoffOwner(B,scene,camera,shaderRetention,mesh,row)});
+ if(kickoffOwnerWarmup)scene.onDisposeObservable.addOnce(()=>kickoffOwnerWarmup.close());
+ const ownerLifeDriver=createKickoffLifecycleDriver(ownerLife,kickoffOwnerWarmup,settings.get('lateOwnerLife')==='1');
+ let categoryProbe=settings.get('framebench')==='1'&&settings.get('renderCategories')==='1'?makeRenderCategoryProbe(()=>engine._drawCalls?.current):null,categoryShadowMap=null;
+ let bushInsect=null,shaderRetention=null,thirdHorizon=null,shaderOwnerWarmupReport=null;
+ const distantBaseMeshes=new Map();let distantBaseMaterial=null,farViewStats=null;
  if(engine.isWebGPU&&settings.get('compat')!=='1')engine.compatibilityMode=false;
  
  const meter=new B.SceneInstrumentation(scene);
- let calls=0,meanFPS=0;const instrumentation=debug&&!engine.isWebGPU&&B.EngineInstrumentation?new B.EngineInstrumentation(engine):null;if(instrumentation)instrumentation.captureGPUFrameTime=true;scene.useRightHandedSystem=true;scene.clearColor=new B.Color4(.31,.43,.45,1);scene.fogMode=B.Scene.FOGMODE_NONE;scene.imageProcessingConfiguration.contrast=1.19;scene.imageProcessingConfiguration.exposure=1.02;scene.skipPointerMovePicking=true;scene.skipPointerDownPicking=true;scene.skipPointerUpPicking=true;
+ let calls=0,meanFPS=0;const instrumentation=debug&&!engine.isWebGPU&&B.EngineInstrumentation?new B.EngineInstrumentation(engine):null;if(instrumentation)instrumentation.captureGPUFrameTime=true;scene.useRightHandedSystem=true;scene.clearColor=new B.Color4(.31,.43,.45,1);scene.fogMode=B.Scene.FOGMODE_NONE;const stableFog=settings.get('stableFog')==='1'?createStableFarFog(scene,{none:B.Scene.FOGMODE_NONE,linear:B.Scene.FOGMODE_LINEAR}):null;const stableFogFor=w=>stableFogScope({optIn:true,map:w.index,farview:settings.get('farview')==='1',thirdPersonEnabled:settings.get('thirdperson')!=='0',fortress:fortressOn(w.index,settings),size:w.size});scene.imageProcessingConfiguration.contrast=1.19;scene.imageProcessingConfiguration.exposure=1.02;scene.skipPointerMovePicking=true;scene.skipPointerDownPicking=true;scene.skipPointerUpPicking=true;
  const camera=new B.FreeCamera('MOBA camera',new B.Vector3(0,0,100),scene);camera.upVector=new B.Vector3(0,1,0);camera.mode=B.Camera.ORTHOGRAPHIC_CAMERA;camera.minZ=1;camera.maxZ=13000;scene.activeCamera=camera;
  const hemi=new B.HemisphericLight('sky',new B.Vector3(0,1,0),scene);hemi.intensity=.49;hemi.diffuse=new B.Color3(.92,.96,1);hemi.groundColor=new B.Color3(.35,.43,.36);
  const sun=new B.DirectionalLight('sun',new B.Vector3(.45,-.9,.35),scene);sun.diffuse=new B.Color3(1,.92,.80);sun.intensity=1.18;
@@ -74,6 +106,12 @@ function create(canvas,providedEngine=null){
  const originalHeight=classic.height,originalMinion=classic.minionSurfaceAt;
  classic.height=(x,y)=>ice?ice.surface(x,y):originalHeight(x,y);classic.minionSurfaceAt=(x,y,e)=>ice?ice.surface:originalMinion(x,y,e);
  const originalTerrainActive=Object.getOwnPropertyDescriptor(classic,"terrainActive").get;Object.defineProperty(classic,"terrainActive",{get:()=>!!ice||originalTerrainActive.call(classic)});
+ let previewSakuraMap=false,natureNightEnabled=settings.get('nature2')==='1'&&settings.get('natureNight')!=='0', natureMoon=null,fortArt=null,fortArtModule=null;
+ window.engine2FortArtInfo=()=>fortArt?{ready:true,texture:fortArt.trim.getSize(),emission:fortArt.emission.level}:null;
+ window.engine2NightSwitch=on=>{natureNightEnabled=Boolean(on);lastSkyKey='';};
+ window.engine2NightInfo=()=>natureMoon?.info()||null;
+ let natureHeroFill=settings.get('natureHeroFill')!=='0';window.engine2HeroFillSwitch=on=>{natureHeroFill=Boolean(on)};window.engine2HeroFillInfo=()=>natureContrast.info();
+ let cinematicNight=settings.get('cinematicNight')==='1'; window.engine2CinematicNightSwitch=on=>{cinematicNight=Boolean(on);lastSkyKey='';};
  let lastSkyKey='',skySample=null,mapLampMaterial=null,mapLampBatch=null,mapWindowMaterial=null,cloudSeaMat=null,cloudSeaTex=null,cloudMistTex=null;
  function skyFor(w,v){
   if((w.index!==0&&!ice)||settings.get('legacyWorld')==='1'){lastSkyKey='';skySample=null;return null;}
@@ -81,8 +119,9 @@ function create(canvas,providedEngine=null){
   const slot=mode!=='dynamic'?0:cycle>=70&&cycle<=220?'day':cycle>=370&&cycle<=430?'night':Math.floor(v.time*12);
   const key=w.id+':'+mode+':'+slot;
   if(key!==lastSkyKey){
-   const q=dayNightAt(v.time,mode);lastSkyKey=key;skySample=q;
+   let q=(cinematicNight?cinematicNightSample:natureNightSample)(dayNightAt(v.time,mode),w.index===0&&natureNightEnabled&&settings.get('nature2')==='1');if(w.index===0&&settings.get('livingNightPalette')==='1')q=livingNightPalette(q);lastSkyKey=key;skySample=q;
    if(w.index!==0){const tint=[[1,1,1],[.84,.95,1],[1,.91,.78],[.94,.98,1],[.95,1,.88]][w.index]||[1,1,1];q.hemiColor=q.hemiColor.map((c,i)=>c*tint[i]);q.sunColor=q.sunColor.map((c,i)=>c*tint[i]);q.hemiIntensity=Math.max(.68,q.hemiIntensity);}
+   if(fortArt)fortArt.emission.level=.06+.70*(q.audioNight||0);
    hemi.diffuse.set(...q.hemiColor);hemi.groundColor.set(...q.ground);hemi.intensity=q.hemiIntensity;
    sun.diffuse.set(...q.sunColor);sun.direction.set(...q.sunDirection);sun.intensity=q.sunIntensity;
    scene.clearColor.set(...q.sky,1);
@@ -90,11 +129,14 @@ function create(canvas,providedEngine=null){
   }
   return skySample;
  }
- const campArt=createLivingCampArchitecture(B,scene,{height:classic.height,sanctuary:w=>sanctuaryOn(w,settings),scarab:w=>scarabRuinsOn(w,settings),foundry:w=>foundryOn(w,settings),reactor:w=>reactorOn(w,settings),quarry:w=>energyQuarryOn(w,settings)});
+ const campArt=createLivingCampArchitecture(B,scene,{height:classic.height,sanctuary:w=>sanctuaryOn(w,settings),scarab:w=>scarabRuinsOn(w,settings),foundry:w=>foundryOn(w,settings),reactor:w=>reactorOn(w,settings),reactorNormals:w=>w.index===0&&settings.get('nature2')==='1',quarryPalette:w=>w.index===0&&settings.get('nature2')==='1'&&settings.get('natureComposition')==='1',quarry:w=>energyQuarryOn(w,settings),sanctuaryTrim:w=>w.index===0&&settings.get('nature2')==='1'?fortArt:null,reactorEmission:()=>classic.mineralGlowTexture?.()});
  const campOutlines=new WeakMap();
  scene.onDisposeObservable.addOnce(()=>campArt.dispose());
  const nightHuntView=createNightHuntView(B,scene,(x,y)=>classic.height(x,y),()=>shadowGen);
  const wolfView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y)),scarabView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'scarab'),lordView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'lord'),plasmaView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'plasmabeast'),droneView=createCyberwolfView(B,scene,classic.height,'hunterdrone');
+ const pulseEnabled=settings.get('nextControls')==='1'&&settings.get('phase3')==='1';
+ const groundPulse=pulseEnabled&&settings.get('phase4')==='1';
+ const castColors=pulseEnabled?['#ff94b3','#75eaff','#ffbe65','#bbfa80','#ffc651','#c8a3ff','#fc76df','#6affdc','#64baff','#ff8451'].map(hex=>B.Color3.FromHexString(hex)):null;
  let shadowGen=null,localLight=null,sakuraExtraShadow=false,sakuraExtraShadowUltra=false,sakuraExtraLight=false,sakuraPresetActive=false,sakuraPresetShadows=false,sakuraPresetUltra=false,sakuraPresetTier='Low';
  const heroCastOwners=new WeakMap();let heroCastScale=.86;
  function configureHeroCast(generator){
@@ -123,7 +165,14 @@ function create(canvas,providedEngine=null){
  // Keep animated/instanced meshes and a margin around the clip edges for PCF.
  const shadowBoundsSafe=new WeakSet(),shadowVisible=[],shadowInstanceClip=createShadowInstanceClip(B,scene);
  let sakuraShadowClipEnabled=false;scene.onDisposeObservable.addOnce(()=>shadowInstanceClip.clear());
- function installShadowCulling(){if(shadowGen&&!engine.isWebGPU){
+ function installShadowCulling(){
+ if(categoryProbe&&shadowGen&&!engine.isWebGPU){
+  const map=shadowGen.getShadowMap();
+  if(map&&map!==categoryShadowMap&&map.onBeforeRenderObservable&&map.onAfterRenderObservable){
+   map.onBeforeRenderObservable.add(()=>categoryProbe?.shadowBegin());map.onAfterRenderObservable.add(()=>categoryProbe?.shadowEnd());categoryShadowMap=map;
+  }
+ }
+ if(shadowGen&&!engine.isWebGPU){
   shadowGen.getShadowMap().getCustomRenderList=(_face,list,count)=>{
    if(frame<2){shadowInstanceClip.begin(false);return null}
    const m=shadowGen.getTransformMatrix().m;
@@ -149,6 +198,10 @@ function create(canvas,providedEngine=null){
  let terrainSource='generated',waterTex=null,waterCount=0,worldBatches=0,worldInstances=0;let materialsByColor=new Map(),objects=[],mats=[],textures=[],worldId=null,frame=0,last=0,avg=mobile?22:16.7,scale=fast?.68:mobile?.78:1,lastChange=0,cpu=0,samples=[],p95=0,p99=0,fps1low=0;
  const paint=painted?createPaintKit(B,scene):null;
  const dynamic=new B.Mesh('battle-batch',scene);dynamic.alwaysSelectAsActiveMesh=true;dynamic.isPickable=false;dynamic.material=paint?paint.material('painted-battle'):material('battle-colors','#ffffff');dynamic.useVertexColors=true;dynamic.setEnabled(false);
+ const minionLighting=settings.get('minionLit')==='1'?createMinionLighting(B,scene,camera,dynamic.material,{neutralPigment:settings.get('minionNeutralPigment')==='1',textureRequested:settings.get('minionTexture')==='1'}):null;
+ const lampPilotRequested=settings.get('westBridgeLampPilot')==='1';let lampPilot=null,lampPilotStatus={active:false,reason:'disabled'};
+ const heroLampRequested=settings.get('heroLampPilot')==='1';let heroLampStatus={active:false,reason:'disabled'};
+ if(settings.get('lightingAudit')==='1'){const capture=()=>inspectLightingOwners(scene);window.captureLightingOwners=capture;scene.onDisposeObservable.addOnce(()=>{if(window.captureLightingOwners===capture)delete window.captureLightingOwners;});}
  let capacity=0,bufP,bufN,bufC;const poses=new Map();let poseBytes=0,poseCount=0,poseTriangles=0,rawTriangles=0;
  const K=B.VertexBuffer;const studio=settings.get('art')==='studio'&&B.PBRMaterial?makeStudioMaterials(B,scene):null;
  let post=null,sakuraExtraPost=false;
@@ -194,7 +247,10 @@ function create(canvas,providedEngine=null){
  }catch(e){console.warn('Rig cache fallback',e);for(let r of heroRigs.values())r.dispose();heroRigs.clear();rigEnabled=false}}
  function disableRigs(){fox?.hide();referenceHero?.hide();roninGLB?.hide();rigEnabled=false;rigTriangles=0;for(let r of heroRigs.values()){if(shadowGen)shadowGen.removeShadowCaster(r.mesh,false);r.hide()}}
  // First-pass geometry-derived humanoid skin; authored clips remain preferred.
- const customHeroes=new Map();let customAttempt=false;
+ const customHeroes=new Map(),natureContrast=createNatureLocalContrast();let customAttempt=false;
+ const heroCoverAlpha=settings.get('heroCoverAlpha')==='1';const heroCameraBinding=settings.get('heroCameraBinding')==='1'?createHeroCameraBinding(B,scene,camera,{retention:()=>shaderRetention,coverAlpha:heroCoverAlpha}):null;
+ const oniCoverBinding=settings.get('productionPreview')==='1'&&settings.get('oniCoverAlpha')==='1'?createHeroCameraBinding(B,scene,camera,{manifest:ONI_CAMERA_MANIFEST,retention:()=>shaderRetention,coverAlpha:true,ownerLocal:true}):null;
+ if(settings.get('heroLampAudit')==='1'){const capture=id=>inspectHeroLampOwners(scene,customHeroes,id);window.captureHeroLampOwners=capture;scene.onDisposeObservable.addOnce(()=>{if(window.captureHeroLampOwners===capture)delete window.captureHeroLampOwners;});}
  function syncNativeHeroCasters(u){if(!shadowGen||!u)return;for(const m of [...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])])if(m.getTotalVertices?.()>0){if(sakuraPresetActive){heroCastOwners.set(m,u.root);shadowGen.addShadowCaster(m,false)}else if(heroCastOwners.has(m)){shadowGen.removeShadowCaster(m,false);heroCastOwners.delete(m)}}}
  function mountCastWeapon(model,id){
   const scaleByID={2:.53,3:.66,4:.58,5:.66,6:.58,7:.61,8:LAVA_FOCUS_MOUNT.scale,9:.62};
@@ -209,7 +265,7 @@ function create(canvas,providedEngine=null){
   const trace=[5,6,7].includes(id)?installClassicWeaponTrail(B,scene,weapon,mesh):null;
   return {...weapon,update(h){weapon.update(h);grip?.(h);trace?.(h)}};
  }
- async function prepareCustomHeroes(w){if(customAttempt)return;customAttempt=true;try{const files={0:'sakura-native',...(window.axeNinja?{1:'mayk'}:{}),2:'magnific_image-to-3d_WD4HkERcXe',3:'voron',4:'iskra',5:'oni',6:'zhbec',7:'nexia',8:'magnific_image-to-3d_lJQ0Xsfgv9',9:'krayn'};const missing=()=>Object.entries(files).filter(([id])=>!customHeroes.has(+id));const loadOne=async ([id,file])=>{if(scene.isDisposed)return;let a,root,finalMayk=false,maykBank=null;try{const compact=mobile&&settings.get('classicHeroAssets')!=='original';const loadHeroFile=path=>loadCachedMatchHero(path,(url,blob)=>B.SceneLoader.LoadAssetContainerAsync(blob?'':'./',url,scene,undefined,'.glb'));const loadDefault=()=>loadClassicHeroAsset(file,compact,loadHeroFile);if(+id===1&&final04Enabled(w.index,settings.get('final04'))){try{maykBank=await loadFinal04MaykLibrary();a=await loadHeroFile('classic-final04/mayk-'+(compact?'mobile':'desktop')+'.glb?v=1');finalMayk=true}catch(e){a?.dispose();a=null;maykBank=null;console.warn('Final04 MAYK fallback:',e)}}if(!a)a=+id===0?await loadClassicSakura(B,scene):+id===2&&compact?await loadForestOathMobile(B,scene,loadDefault):await loadDefault();addForestOathFinish(B,scene,a,+id);addTanukiScoutFinish(B,scene,a,+id);addLavaIncandescence(B,scene,a,+id);addEnergyIncandescence(B,scene,a,+id);a.addAllToScene();root=new B.TransformNode('custom-hero-'+id,scene);const offset=new B.TransformNode('custom-offset-'+id,scene);offset.parent=root;let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity),tri=0;for(const m of a.meshes){if(!m.getTotalVertices())continue;m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;if(+id!==0||!m.name.includes('SakuraGlaive')){min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld);}tri+=m.getTotalIndices()/3;m.isPickable=false}if(!Number.isFinite(min.y)||max.y-min.y<.001)throw Error('bounds');const rigs=a.animationGroups.length?[]:bindCast(B,scene,a,min,max,finalMayk?maykBank:await loadLibrary(),file);for(const n of a.rootNodes)n.parent=offset;offset.position.set(-(min.x+max.x)/2,-min.y,-(min.z+max.z)/2);root.scaling.setAll(48/(max.y-min.y));a.animationGroups.forEach(g=>g.stop());root.setEnabled(false);const u={a,root,offset,tri,rigs,active:null,finalMayk};
+ async function prepareCustomHeroes(w){if(customAttempt)return;customAttempt=true;try{const files={0:'sakura-native',...(window.axeNinja?{1:'mayk'}:{}),2:'magnific_image-to-3d_WD4HkERcXe',3:'voron',4:'iskra',5:'oni',6:'zhbec',7:'nexia',8:'magnific_image-to-3d_lJQ0Xsfgv9',9:'krayn'};const missing=()=>Object.entries(files).filter(([id])=>!customHeroes.has(+id));const loadOne=async ([id,file])=>{if(scene.isDisposed)return;let a,root,finalMayk=false,maykBank=null;try{const compact=mobile&&settings.get('classicHeroAssets')!=='original';const loadHeroFile=path=>loadCachedMatchHero(path,(url,blob)=>B.SceneLoader.LoadAssetContainerAsync(blob?'':'./',url,scene,undefined,'.glb'));const loadDefault=()=>loadClassicHeroAsset(file,compact,loadHeroFile);if(+id===1&&final04Enabled(w.index,settings.get('final04'))){try{maykBank=await loadFinal04MaykLibrary();a=await loadHeroFile('classic-final04/mayk-'+(compact?'mobile':'desktop')+'.glb?v=1');finalMayk=true}catch(e){a?.dispose();a=null;maykBank=null;console.warn('Final04 MAYK fallback:',e)}}if(!a)a=+id===0?await loadClassicSakura(B,scene):+id===2&&compact?await loadForestOathMobile(B,scene,loadDefault):await loadDefault();addForestOathFinish(B,scene,a,+id);addTanukiScoutFinish(B,scene,a,+id);addLavaIncandescence(B,scene,a,+id);addEnergyIncandescence(B,scene,a,+id);a.addAllToScene();root=new B.TransformNode('custom-hero-'+id,scene);const offset=new B.TransformNode('custom-offset-'+id,scene);offset.parent=root;let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity),tri=0;for(const m of a.meshes){if(!m.getTotalVertices())continue;m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;if(+id!==0||!m.name.includes('SakuraGlaive')){min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld);}tri+=m.getTotalIndices()/3;m.isPickable=false}if(!Number.isFinite(min.y)||max.y-min.y<.001)throw Error('bounds');const rigs=a.animationGroups.length?[]:bindCast(B,scene,a,min,max,finalMayk?maykBank:await loadLibrary(),file);for(const n of a.rootNodes)n.parent=offset;offset.position.set(-(min.x+max.x)/2,-min.y,-(min.z+max.z)/2);root.scaling.setAll(48/(max.y-min.y));a.animationGroups.forEach(g=>g.stop());root.setEnabled(false);const u={a,root,offset,tri,rigs,active:null,finalMayk,premiumMotion:settings.get('premiumCharacters')==='1'};
  try{u.weapon=mountCastWeapon(u,+id);if(u.weapon)root.onDisposeObservable.addOnce(()=>u.weapon.dispose());}catch(e){console.warn("Classic prop was skipped",id,e)}
  if(+id===0){
   const find=name=>a.transformNodes.find(n=>n.name===name);
@@ -227,7 +283,14 @@ function create(canvas,providedEngine=null){
   root.onDisposeObservable.addOnce(()=>{scene.onBeforeRenderObservable.remove(lookBefore);scene.onAfterRenderObservable.remove(lookAfter);});
 
   const top=find('GlaiveTip'),base=find('GlaiveHeel'),blade=a.meshes.find(m=>m.name.includes('SakuraGlaive')&&m.getTotalVertices());
-  if(top&&base&&blade)u.nativeTrail=installClassicWeaponTrail(B,scene,{mesh:blade,spec:{id:'sakura',accent:'#ff8dc0'},endpoints:{top,base}},root);
+  if(top&&base&&blade){
+   const weapon={mesh:blade,spec:{id:'sakura',accent:'#ff8dc0'},endpoints:{top,base}};
+   if(premiumCombatFlag(settings,'premiumSakuraBlade')){
+     const trail=installPremiumSakuraTrail(B,scene,weapon,root);
+     if(await preparePremiumTrail(trail,4000))u.nativeTrail=trail;
+     else if(!scene.isDisposed&&!root.isDisposed())u.nativeTrail=installClassicWeaponTrail(B,scene,weapon,root);
+   }else u.nativeTrail=installClassicWeaponTrail(B,scene,weapon,root);
+  }
  }
  const m=a.meshes.find(m=>m.skeleton && (+id!==0||!m.name.includes('SakuraGlaive')));
  if(m){
@@ -241,16 +304,16 @@ function create(canvas,providedEngine=null){
   if(!u.stealthParts){if(alpha===1){u.stealthAlpha=1;return;}u.stealthParts=[...new Set(meshes)].filter(m=>m?.getTotalVertices?.()>0).map(m=>[m,m.visibility]);}
   for(const [m,v] of u.stealthParts)m.visibility=v*alpha;u.stealthAlpha=alpha;if(alpha===1)u.stealthParts=null;
  }
- function customHeroUpdate(u,h,t,deathOn){u.deathAge=deathOn&&h.dead?Math.max(0,h.deathAge||0):null;if(u.deathAge===null)u.deathContact=null;u.root.position.set(h.x,classic.height(h.x,h.y),h.y);playCast(u,h,t,(x,z)=>classic.height(x,z));u.weapon?.update(h);u.nativeTrail?.(h);const alpha=(h.stealthAlpha??1)*(u.deathAge===null?1:deathVisual(u.deathAge).alpha);if(u.stealthAlpha!==alpha)stealthMeshVisibility(u,[...u.root.getChildMeshes(),...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])],alpha)}
- function updateRigs(list,time,deathOn=false){referenceHero?.hide();// Suspend off-screen animation groups once per visibility transition.
+ function customHeroUpdate(u,h,t,deathOn){u.deathAge=deathOn&&h.dead?Math.max(0,h.deathAge||0):null;if(u.deathAge===null)u.deathContact=null;u.root.position.set(h.x,classic.height(h.x,h.y),h.y);playCast(u,h,t,(x,z)=>classic.height(x,z));u.weapon?.update(h);u.nativeTrail?.(h,t);const alpha=(h.stealthAlpha??1)*(u.deathAge===null?1:deathVisual(u.deathAge).alpha);if(u.stealthAlpha!==alpha)stealthMeshVisibility(u,[...u.root.getChildMeshes(),...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])],alpha)}
+ function updateRigs(list,time,deathOn=false){referenceHero?.hide();if(previewSakuraMap&&settings.get('nature2')==='1')natureContrast.prepare(customHeroes);// Suspend off-screen animation groups once per visibility transition.
  for(const [id,u] of customHeroes){
   const visible=rigEnabled&&list?.some(h=>h.id===id);
   if(visible===u.visible)continue;
   u.visible=visible;u.root.setEnabled(!!visible);
-  if(!visible){u.active?.pause();u.previous?.pause()}
+  if(!visible){natureContrast.update(id,null,0,false);u.active?.pause();u.previous?.pause()}
   else{u.active?.restart();u.previous?.restart();u.x=u.y=u.time=undefined}
  }
- if(!rigEnabled){roninGLB?.hide();return;}let roninSeen=false;let seen=new Set();rigTriangles=0;for(let h of list||[]){if(roninGLB&&h.id===1&&!customHeroes.has(1)){roninSeen=true;roninGLB.update(h,classic.height(h.x,h.y));rigTriangles+=roninGLB.triangles;continue}const custom=customHeroes.get(h.id);if(custom){customHeroUpdate(custom,h,time,deathOn);rigTriangles+=custom.tri;continue}if(referenceHero&&h.player){referenceHero.update(h,time);rigTriangles+=4898;continue}let r=heroRigs.get(h.id);if(!r)continue;r.update(h,time,(x,z)=>classic.height(x,z));if(r.stealthAlpha!==(h.stealthAlpha??1))stealthMeshVisibility(r,[r.mesh,...r.mesh.getChildMeshes()],h.stealthAlpha??1);seen.add(h.id);rigTriangles+=r.triangles}if(!roninSeen)roninGLB?.hide();for(let [id,r] of heroRigs)if(!seen.has(id))r.hide()}
+ if(!rigEnabled){roninGLB?.hide();return;}let roninSeen=false;let seen=new Set();rigTriangles=0;for(let h of list||[]){if(roninGLB&&h.id===1&&!customHeroes.has(1)){roninSeen=true;roninGLB.update(h,classic.height(h.x,h.y));rigTriangles+=roninGLB.triangles;continue}const custom=customHeroes.get(h.id);if(custom){customHeroUpdate(custom,h,time,deathOn);if(heroCoverAlpha&&h.id===1)heroCameraBinding?.syncCoverAlpha(h);if(h.id===3)oniCoverBinding?.syncCoverAlpha(h);natureContrast.update(h.id,h,skySample?.moonStrength,previewSakuraMap&&natureHeroFill&&natureNightEnabled&&settings.get('nature2')==='1');rigTriangles+=custom.tri;continue}if(referenceHero&&h.player){referenceHero.update(h,time);rigTriangles+=4898;continue}let r=heroRigs.get(h.id);if(!r)continue;r.update(h,time,(x,z)=>classic.height(x,z));if(r.stealthAlpha!==(h.stealthAlpha??1))stealthMeshVisibility(r,[r.mesh,...r.mesh.getChildMeshes()],h.stealthAlpha??1);seen.add(h.id);rigTriangles+=r.triangles}if(!roninSeen)roninGLB?.hide();for(let [id,r] of heroRigs)if(!seen.has(id))r.hide()}
  const updatePoseBatches=createPoseBatches(poses,(x,y)=>classic.height(x,y),extra=>poseBytes+=extra);
  function updatePoses(entries){
   const totals=updatePoseBatches(entries);
@@ -311,7 +374,7 @@ function create(canvas,providedEngine=null){
  return {...w,rocks};
  }
 
- function clearWorld(){sakuraShadowClipEnabled=false;shadowInstanceClip.clear();iceLandscapeInfo=null;iceDriftInfo=null;winterAppliedAtlas=null;winterSharedTextures.clear();snowTracks?.dispose();snowTracks=null;snowTrackCount=0;if(shadowGen)for(const u of customHeroes.values())for(const m of [...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])])if(heroCastOwners.has(m)){shadowGen.removeShadowCaster(m,false);heroCastOwners.delete(m)}heroShadow?.setEnabled(false);if(skySample){hemi.groundColor.set(.39,.43,.46);hemi.intensity=.74;sun.direction.set(.45,-.9,.35);sun.intensity=.82;}lastSkyKey='';skySample=null;mapWindowMaterial=mapLampMaterial=mapLampBatch=cloudSeaMat=cloudSeaTex=cloudMistTex=null;if(shadowGen)for(const m of classic.shadowCasters())shadowGen.removeShadowCaster(m,false);classic.clear();
+ function clearWorld(){for(const mesh of distantBaseMeshes.values())mesh.dispose(false,false);distantBaseMeshes.clear();distantBaseMaterial?.dispose(false,false);distantBaseMaterial=null;farViewStats=null;sakuraShadowClipEnabled=false;shadowInstanceClip.clear();natureContrast.reset();iceLandscapeInfo=null;iceDriftInfo=null;winterAppliedAtlas=null;winterSharedTextures.clear();snowTracks?.dispose();snowTracks=null;snowTrackCount=0;if(shadowGen)for(const u of customHeroes.values())for(const m of [...u.a.meshes,...(u.weapon?.mesh?[u.weapon.mesh]:[])])if(heroCastOwners.has(m)){shadowGen.removeShadowCaster(m,false);heroCastOwners.delete(m)}heroShadow?.setEnabled(false);if(skySample){hemi.groundColor.set(.39,.43,.46);hemi.intensity=.74;sun.direction.set(.45,-.9,.35);sun.intensity=.82;}lastSkyKey='';skySample=null;mapWindowMaterial=mapLampMaterial=mapLampBatch=cloudSeaMat=cloudSeaTex=cloudMistTex=null;if(shadowGen)for(const m of classic.shadowCasters())shadowGen.removeShadowCaster(m,false);if(settings.get('resetCampLifecycle')==='1')campArt.clear();classic.clear();
  for(const m of [...towerModels.values()].reverse()){
    m.fragments?.dispose(false,false);
    if(shadowGen)shadowGen.removeShadowCaster(m.root,true);
@@ -319,7 +382,7 @@ function create(canvas,providedEngine=null){
      m.crystal.dispose();m.label.material.dispose(false,true);m.root.dispose(false,false)
    }else m.root.dispose(false,true);
  }
- towerModels.clear();fortTemplates.clear();for(const item of sceneryRoots){for(const a of item.entries.animationGroups||[])a.dispose();for(const sk of item.entries.skeletons||[])sk.dispose();item.root.dispose()}sceneryRoots=[];sceneryPlaced=0;waterTex=null;waterCount=0;worldBatches=worldInstances=0;if(shadowGen)shadowGen.getShadowMap().renderList=[];materialsByColor.clear();for(let o of objects)o.dispose();for(let m of mats)m.dispose();for(let t of textures)t.dispose();objects=[];mats=[];textures=[]}
+ towerModels.clear();fortTemplates.clear();natureTowerTiles.clear();for(const item of sceneryRoots){for(const a of item.entries.animationGroups||[])a.dispose();for(const sk of item.entries.skeletons||[])sk.dispose();item.root.dispose()}sceneryRoots=[];sceneryPlaced=0;waterTex=null;waterCount=0;worldBatches=worldInstances=0;if(shadowGen)shadowGen.getShadowMap().renderList=[];materialsByColor.clear();for(let o of objects)o.dispose();for(let m of mats)m.dispose();for(let t of textures)t.dispose();objects=[];mats=[];textures=[];fortArt?.dispose();fortArt=null}
  function axes(a){let out=new Float32Array(a.length);for(let i=0;i<a.length;i+=3){out[i]=a[i];out[i+1]=a[i+2];out[i+2]=-a[i+1]}return out}
  function matrices(a,count){let out=new Float32Array(count*16),p=[0,2,1,3],s=[1,1,-1,1];for(let k=0;k<count;k++)for(let j=0;j<4;j++)for(let i=0;i<4;i++)out[k*16+j*4+i]=s[i]*s[j]*a[k*16+p[j]*4+p[i]];return out}
 async function loadTowerKit(){
@@ -330,15 +393,26 @@ async function loadTowerKit(){
  return {tower:await load(pick('tower-round-build-d')),base:await load(pick('tower-square-build-f')),weapon:await load(pick('weapon-cannon'))};
  }
  let towerKit=null,towerAttempt=false,towerModels=new Map();window.LCTowerStatus='pending';
+ const natureTowerTiles=new Map();
+ function applyNatureTowerPalette(m,n,team){
+  if(!previewSakuraMap||!fortArt||settings.get('nature2')!=='1'||settings.get('natureTowerArt')==='0')return false;
+  const palette={stone:[.67,.66,.62,2],edge:[.77,.72,.61,2],dark:team?[.42,.28,.26,1]:[.31,.42,.42,1],team:team?[.77,.31,.26,0]:[.31,.53,.75,0],trim:[.72,.58,.38,3]},v=palette[n];if(!v)return false;
+  let t=natureTowerTiles.get(v[3]);if(!t){t=fortArt.trim.clone();t.name='Nature tower trim '+v[3];t.uScale=.476;t.vScale=.476;t.uOffset=(v[3]%2)*.5+.012;t.vOffset=Math.floor(v[3]/2)*.5+.012;natureTowerTiles.set(v[3],t);textures.push(t)}
+  m.diffuseTexture=t;m.diffuseColor.set(v[0],v[1],v[2]);m.specularColor.set(.045,.045,.045);m.specularPower=22;return true;
+ }
  function originalFort(key,team,base){
  const root=new B.TransformNode(key,scene),pivot=new B.TransformNode(key+'turret',scene);pivot.parent=root;
- const mat=(n,c,e=0)=>{let m=new B.StandardMaterial(key+n,scene);m.diffuseColor=B.Color3.FromHexString(c);m.emissiveColor=m.diffuseColor.scale(e*.55);m.specularColor=new B.Color3(.22,.22,.22);m.specularPower=48;if(!e){let tex=new B.DynamicTexture(key+n+'painted',256,scene,true),ctx=tex.getContext();ctx.scale(.5,.5);ctx.fillStyle=c;ctx.fillRect(0,0,512,512);let seed=17;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}let grad=ctx.createLinearGradient(0,0,0,512);grad.addColorStop(0,'rgba(255,245,218,.24)');grad.addColorStop(.35,'rgba(255,255,255,.03)');grad.addColorStop(1,'rgba(10,20,32,.12)');ctx.fillStyle=grad;ctx.fillRect(0,0,512,512);for(let y=0;y<512;y+=128){ctx.fillStyle='rgba(15,24,35,.27)';ctx.fillRect(0,y,256,5);ctx.fillStyle='rgba(255,240,211,.35)';ctx.fillRect(0,y+5,256,3);for(let x=16;x<512;x+=96){ctx.fillStyle='rgba(10,20,30,.55)';ctx.beginPath();ctx.arc(x,y+17,5,0,7);ctx.fill();ctx.fillStyle='rgba(255,245,220,.5)';ctx.fillRect(x-2,y+14,4,2)}}for(let i=0;i<110;i++){let x=rand()*256,y=rand()*256;ctx.strokeStyle='rgba(230,220,195,.17)';ctx.lineWidth=1+rand()*2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+4+rand()*18,y-2-rand()*4);ctx.stroke()}for(let i=0;i<35;i++){let x=rand()*256,y=rand()*256,r=8+rand()*35,g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(24,31,40,.13)');g.addColorStop(1,'rgba(24,31,40,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}tex.update();tex.anisotropicFilteringLevel=8;m.diffuseTexture=tex;m.diffuseColor=B.Color3.White()}return m};
+ const mat=(n,c,e=0)=>{let m=new B.StandardMaterial(key+n,scene);m.diffuseColor=B.Color3.FromHexString(c);m.emissiveColor=m.diffuseColor.scale(e*.55);m.specularColor=new B.Color3(.22,.22,.22);m.specularPower=48;if(!e&&!base&&applyNatureTowerPalette(m,n,team))return m;if(!e){let tex=new B.DynamicTexture(key+n+'painted',256,scene,true),ctx=tex.getContext();ctx.scale(.5,.5);ctx.fillStyle=c;ctx.fillRect(0,0,512,512);let seed=17;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}let grad=ctx.createLinearGradient(0,0,0,512);grad.addColorStop(0,'rgba(255,245,218,.24)');grad.addColorStop(.35,'rgba(255,255,255,.03)');grad.addColorStop(1,'rgba(10,20,32,.12)');ctx.fillStyle=grad;ctx.fillRect(0,0,512,512);for(let y=0;y<512;y+=128){ctx.fillStyle='rgba(15,24,35,.27)';ctx.fillRect(0,y,256,5);ctx.fillStyle='rgba(255,240,211,.35)';ctx.fillRect(0,y+5,256,3);for(let x=16;x<512;x+=96){ctx.fillStyle='rgba(10,20,30,.55)';ctx.beginPath();ctx.arc(x,y+17,5,0,7);ctx.fill();ctx.fillStyle='rgba(255,245,220,.5)';ctx.fillRect(x-2,y+14,4,2)}}for(let i=0;i<110;i++){let x=rand()*256,y=rand()*256;ctx.strokeStyle='rgba(230,220,195,.17)';ctx.lineWidth=1+rand()*2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+4+rand()*18,y-2-rand()*4);ctx.stroke()}for(let i=0;i<35;i++){let x=rand()*256,y=rand()*256,r=8+rand()*35,g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(24,31,40,.13)');g.addColorStop(1,'rgba(24,31,40,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}tex.update();tex.anisotropicFilteringLevel=8;m.diffuseTexture=tex;m.diffuseColor=B.Color3.White()}return m};
  const stone=mat('stone',team===0?(base?'#9bc8d9':'#327eae'):(base?'#e5a59a':'#bd5146')),edge=mat('edge',base?'#fff0cf':'#e0cba1'),dark=mat('dark',team===0?(base?'#779eb8':'#24465f'):(base?'#bd8581':'#713b3c')),trim=mat('trim','#e8b95b'),flag=mat('team',team===0?'#25b9df':'#f16c50'),energy=mat('energy',team===0?'#78f2ff':'#ffad72',.8);
  if(base){for(const m of [stone,edge,dark,trim,flag]){m.emissiveColor=new B.Color3(.13,.13,.13);m.specularColor=new B.Color3(.12,.12,.12)}}
  const k=base?2.25:1;
+ const pavilionProfile=previewSakuraMap&&!base&&fortArt&&settings.get('nature2')==='1'?settings.get('towerPavilion'):'off';
+ const pavilionMats={stone,edge,dark,trim,team:flag};
+ const pavilionStatic=(name,m)=>{const key=Object.entries(pavilionMats).find(([,v])=>v===m)?.[0];const standard=staticPavilionMaterial(name,key,['P','Q'].includes(pavilionProfile)?'B':pavilionProfile);return pavilionMats[pavilionProfile==='P'?premiumPavilionMaterial(name,standard):pavilionProfile==='Q'&&name==='belt'?'trim':standard]||m};
+
  function soften(o,w,h,d,r){let p=o.getVerticesData(B.VertexBuffer.PositionKind),norm=o.getVerticesData(B.VertexBuffer.NormalKind);for(let i=0;i<p.length;i+=3){let x=p[i],y=p[i+1],z=p[i+2],cx=Math.max(-w/2+r,Math.min(w/2-r,x)),cy=Math.max(-h/2+r,Math.min(h/2-r,y)),cz=Math.max(-d/2+r,Math.min(d/2-r,z)),dx=x-cx,dy=y-cy,dz=z-cz,l=Math.hypot(dx,dy,dz);if(l>1e-6){p[i]=cx+r*dx/l;p[i+1]=cy+r*dy/l;p[i+2]=cz+r*dz/l;norm[i]=dx/l;norm[i+1]=dy/l;norm[i+2]=dz/l}}o.setVerticesData(B.VertexBuffer.PositionKind,p);o.setVerticesData(B.VertexBuffer.NormalKind,norm);return o}
- function cyl(n,y,h,d1,d2,m,parent=root,x=0,z=0){let o=B.MeshBuilder.CreateCylinder(key+n,{height:h*k,diameterTop:d1*k,diameterBottom:d2*k,tessellation:24},scene);o.parent=parent;o.position.set(x*k,y*k,z*k);o.material=m;return o}
- function box(n,x,y,z,w,h,d,m,parent=root){let o=B.MeshBuilder.CreateBox(key+n,{width:w*k,height:h*k,depth:d*k},scene);let rr=Math.min(w,h,d)*k*.14;if(rr>.35){o.dispose();let parts=[],pos=[],idx=[],uv=[],norm=[];let dims=[w*k,h*k,d*k],N=mobile?4:6;for(let axis=0;axis<3;axis++)for(let sign of [-1,1]){let u=(axis+1)%3,v=(axis+2)%3,start=pos.length/3;for(let a=0;a<=N;a++)for(let b=0;b<=N;b++){let p=[0,0,0];p[axis]=sign*dims[axis]/2;p[u]=(a/N-.5)*dims[u];p[v]=(b/N-.5)*dims[v];pos.push(...p);let nn=[0,0,0];nn[axis]=sign;norm.push(...nn);uv.push(a/N,b/N)}for(let a=0;a<N;a++)for(let b=0;b<N;b++){let q=start+a*(N+1)+b;if(sign<0)idx.push(q,q+N+1,q+1,q+1,q+N+1,q+N+2);else idx.push(q,q+1,q+N+1,q+1,q+N+2,q+N+1)}}o=new B.Mesh(key+n,scene);let vd=new B.VertexData();vd.positions=pos;vd.indices=idx;vd.normals=norm;vd.uvs=uv;vd.applyToMesh(o);soften(o,...dims,rr);o.overrideMaterialSideOrientation=B.Material.CounterClockWiseSideOrientation;}o.parent=parent;o.position.set(x*k,y*k,z*k);o.material=m;return o}
+ function cyl(n,y,h,d1,d2,m,parent=root,x=0,z=0){let o;if(pavilionProfile==='Q'&&n==='turretCap'){const q=premiumTowerCrown(h*k,d1*k,d2*k);const part=(suffix,indices,material)=>{const mesh=new B.Mesh(key+n+suffix,scene),data=new B.VertexData();Object.assign(data,compactCrownPart(q,indices));data.applyToMesh(mesh);mesh.overrideMaterialSideOrientation=B.Material.CounterClockWiseSideOrientation;mesh.parent=parent;mesh.position.set(x*k,y*k,z*k);mesh.material=material;return mesh;};o=part('',q.roofIndices,flag);part('EaveTrim',q.trimIndices,trim);return o;}const shell=pavilionProfile==='P'&&(parent===root||n==='turretCap')?premiumTowerEaves(n,h*k,d1*k,d2*k):pavilionProfile==='C'&&parent===root?pavilionShell(n,h*k,d1*k,d2*k):null;if(shell){o=new B.Mesh(key+n,scene);const d=new B.VertexData();Object.assign(d,shell);d.applyToMesh(o);o.overrideMaterialSideOrientation=B.Material.CounterClockWiseSideOrientation;}else o=B.MeshBuilder.CreateCylinder(key+n,{height:h*k,diameterTop:d1*k,diameterBottom:d2*k,tessellation:24},scene);o.parent=parent;o.position.set(x*k,y*k,z*k);o.material=parent===root||pavilionProfile==='P'&&n==='turretCap'?pavilionStatic(n,m):m;return o}
+ function box(n,x,y,z,w,h,d,m,parent=root){let o=B.MeshBuilder.CreateBox(key+n,{width:w*k,height:h*k,depth:d*k},scene);let rr=Math.min(w,h,d)*k*.14;if(rr>.35){o.dispose();let parts=[],pos=[],idx=[],uv=[],norm=[];let dims=[w*k,h*k,d*k],N=mobile?4:6;for(let axis=0;axis<3;axis++)for(let sign of [-1,1]){let u=(axis+1)%3,v=(axis+2)%3,start=pos.length/3;for(let a=0;a<=N;a++)for(let b=0;b<=N;b++){let p=[0,0,0];p[axis]=sign*dims[axis]/2;p[u]=(a/N-.5)*dims[u];p[v]=(b/N-.5)*dims[v];pos.push(...p);let nn=[0,0,0];nn[axis]=sign;norm.push(...nn);uv.push(a/N,b/N)}for(let a=0;a<N;a++)for(let b=0;b<N;b++){let q=start+a*(N+1)+b;if(sign<0)idx.push(q,q+N+1,q+1,q+1,q+N+1,q+N+2);else idx.push(q,q+1,q+N+1,q+1,q+N+2,q+N+1)}}o=new B.Mesh(key+n,scene);let vd=new B.VertexData();vd.positions=pos;vd.indices=idx;vd.normals=norm;vd.uvs=uv;vd.applyToMesh(o);soften(o,...dims,rr);o.overrideMaterialSideOrientation=B.Material.CounterClockWiseSideOrientation;}o.parent=parent;o.position.set(x*k,y*k,z*k);o.material=parent===root?pavilionStatic(n,m):m;return o}
  if(!base){cyl('foot',3,6,49,58,dark);cyl('plinth',8,5,48,54,edge);cyl('body',23,26,31,44,stone);cyl('belt',35,5,43,39,trim);cyl('deck',40,6,47,43,dark);
  for(let i=0;i<8;i++){let a=i*Math.PI/4,x=Math.cos(a)*20,z=Math.sin(a)*20;let p=box('armor'+i,x,22,z,10,24,5,i%2?edge:flag);p.rotation.y=-a+Math.PI/2;p.rotation.x=-.13;for(let side of [-1,1]){let bolt=cyl('bolt'+i+side,12,2,3,3,edge,root,x+Math.sin(a)*side*3,z-Math.cos(a)*side*3);bolt.rotation.z=Math.PI/2;bolt.rotation.y=-a;}let f=box('foot'+i,Math.cos(a)*24,7,Math.sin(a)*24,9,12,12,stone);f.rotation.y=-a;box('lamp'+i,Math.cos(a)*22,32,Math.sin(a)*22,2,2.5,1.5,energy)}
  for(let i=0;i<8;i++){let a=i*Math.PI/4;for(let y of [16,28]){let o=box('seam'+i+y,Math.cos(a)*21,y,Math.sin(a)*21,8,1.2,1.5,dark);o.rotation.y=-a+Math.PI/2}for(let j=0;j<3;j++){let o=box('rib'+i+j,Math.cos(a)*24,8+j*2,Math.sin(a)*24,7,1,2,edge);o.rotation.y=-a+Math.PI/2}}pivot.position.y=43*k;
@@ -427,7 +501,7 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
    for(const child of src.root.getChildren())copy(child,root);
    const get=node=>nodes.get(node),label=get(src.label),gem=get(src.gem);
    const lt=new B.DynamicTexture(key+'leveltex',{width:256,height:128},scene,true);
-   lt.hasAlpha=true;label.material.diffuseTexture=lt;
+   if(previewSakuraMap)replaceFortLabelTexture(scene,src.label.material,label.material,lt);else{lt.hasAlpha=true;label.material.diffuseTexture=lt;}
    const guns=src.guns.map(({m,z,side})=>({m:get(m),z,side}));
    for(const g of guns)g.m.position.z=g.z;
    return {root,base,pivot:get(src.pivot),gem,energy:src.energy,crystal:gem.material,guns,
@@ -471,16 +545,38 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
      o.rotation.set(r.x+u*Math.cos(angle),r.y+u*.55,r.z+u*Math.sin(angle));
    }
  }
+ function prepareDistantBases(w){
+   if(w.index!==0||settings.get('farview')!=='1'||!fortressOn(w.index,settings))return;
+   distantBaseMaterial??=new B.StandardMaterial('static distant citadel',scene);
+   distantBaseMaterial.diffuseColor=B.Color3.White();distantBaseMaterial.emissiveColor=new B.Color3(.035,.039,.044);distantBaseMaterial.specularColor=B.Color3.Black();distantBaseMaterial.backFaceCulling=false;
+   for(const a of w.bases||[]){const key=a.x+':'+a.y;if(distantBaseMeshes.has(key))continue;
+    const plan=fortArt?fortArt.plan(a.team):fortressPlan(a.team),data=mergeFortForms(plan.forms),mesh=new B.Mesh('static far citadel '+a.team,scene),vd=new B.VertexData();
+    vd.positions=data.positions;vd.indices=data.indices;vd.colors=data.colors;vd.normals=[];B.VertexData.ComputeNormals(vd.positions,vd.indices,vd.normals,{useRightHandedSystem:true});vd.applyToMesh(mesh);mesh.useVertexColors=true;mesh.material=distantBaseMaterial;mesh.isPickable=false;mesh.receiveShadows=false;
+    mesh.position.set(a.x,classic.height(a.x,a.y),a.y);mesh.rotation.y=a.team?-Math.PI*.25:Math.PI*.75;mesh.freezeWorldMatrix();mesh.setEnabled(false);distantBaseMeshes.set(key,mesh);
+   }
+ }
+ function updateDistantView(w,v,view,sky,aspect){
+   if(!stableFog?.apply(view,sky?.sky||[.58,.68,.71],camera)){
+    if(view.enabled){scene.fogMode=B.Scene.FOGMODE_LINEAR;scene.fogStart=view.fog.start;scene.fogEnd=view.fog.end;
+     const shade=sky?.sky||[.58,.68,.71];scene.fogColor.set(...shade.slice(0,3));
+    }else if(scene.fogMode!==B.Scene.FOGMODE_NONE)scene.fogMode=B.Scene.FOGMODE_NONE;
+   }
+   const visible=distantLandmarks(w.bases,v.thirdPerson,view,v.poses,aspect),keys=new Set(visible.map(a=>a.x+':'+a.y));
+   for(const [key,mesh] of distantBaseMeshes){const visible=keys.has(key);if(mesh.isEnabled()!==visible)mesh.setEnabled(visible)}
+   farViewStats={enabled:view.enabled,renderFar:view.far,combatFar:v.thirdPerson?.far??null,shown:visible.filter(a=>distantBaseMeshes.has(a.x+':'+a.y)),drawBudget:distantBaseMeshes.size};
+ }
  function sakuraFort(key,team){
-   const plan=fortressPlan(team),root=new B.TransformNode(key,scene);
+   const plan=fortArt?fortArt.plan(team):fortressPlan(team),root=new B.TransformNode(key,scene);
    root.rotation.y=team?-Math.PI*.25:Math.PI*.75;
    const skin=new B.StandardMaterial(key+' kiln and plaster',scene);
    skin.diffuseColor=B.Color3.White();skin.specularColor=new B.Color3(.018,.018,.022);
    skin.emissiveColor=new B.Color3(.035,.039,.044);skin.backFaceCulling=false;
+   if(fortArt){skin.diffuseTexture=fortArt.trim;skin.emissiveTexture=fortArt.emission;}
    for(const [i,part] of plan.forms.entries()){
      const mesh=new B.Mesh(key+' section '+i,scene),d=new B.VertexData();
      d.positions=part.positions;d.colors=part.colors;d.indices=part.indices;d.normals=[];
      B.VertexData.ComputeNormals(d.positions,d.indices,d.normals,{useRightHandedSystem:true});
+     if(fortArt){d.uvs=part.uvs;d.normals=fortArtModule.smoothRoofNormals(part,d.normals);}
      d.applyToMesh(mesh);mesh.position.set(...part.anchor);mesh.parent=root;
      mesh.useVertexColors=true;mesh.material=skin;
    }
@@ -580,7 +676,7 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
    if(m.root.isEnabled())m.root.setEnabled(false);
    if(m.fragments){m.fragments.dispose(false,false);m.fragments=null;m.debris=null}
  }window.LCTowerStatus='original '+seen.size;return out}
- function setup(w,readyGround=null){clearWorld();ice=w.ice||null;if(ice)snowTracks=createSnowTracks(B,scene,ice,w,mobile);
+ function setup(w,readyGround=null){clearWorld();stableFog?.prepare(stableFogFor(w));categoryProbe?.clear();previewSakuraMap=w.index===0;ice=w.ice||null;if(ice)snowTracks=createSnowTracks(B,scene,ice,w,mobile);
   sakuraPresetActive=w.index===0&&!readyGround||!!ice;
   sakuraPresetTier=window.classicHUD?.quality||'High';
   sakuraPresetUltra=sakuraPresetActive&&sakuraPresetTier==='Ultra';
@@ -703,6 +799,18 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  const shadowMat=new B.StandardMaterial('contact',scene);shadowMat.disableLighting=true;shadowMat.diffuseTexture=shadowTex;shadowMat.emissiveColor=B.Color3.Black();shadowMat.emissiveTexture=shadowTex;shadowMat.useAlphaFromDiffuseTexture=true;shadowMat.disableDepthWrite=true;shadowMat.backFaceCulling=false;shadowMat.zOffset=-1;
  const shadow=new B.Mesh('contact-instances',scene),sv=new B.VertexData();sv.positions=[-.5,0,-.5,.5,0,-.5,.5,0,.5,-.5,0,.5];sv.indices=[0,1,2,0,2,3];sv.uvs=[0,0,1,0,1,1,0,1];sv.normals=[0,1,0,0,1,0,0,1,0,0,1,0];sv.applyToMesh(shadow);shadow.material=shadowMat;shadow.isPickable=false;shadow.alwaysSelectAsActiveMesh=true;const shadowMatrices=new Float32Array(512*16);shadow.thinInstanceSetBuffer('matrix',shadowMatrices,16,false);shadow.thinInstanceCount=0;shadow.setEnabled(false);
  const fxRing=B.MeshBuilder.CreateTorus('area-energy',{diameter:2,thickness:.025,tessellation:32},scene),fxMat=new B.StandardMaterial('area-energy',scene),fxMatrices=new Float32Array(32*16);fxMat.disableLighting=true;fxMat.emissiveColor=new B.Color3(.42,.72,1);fxMat.diffuseColor=B.Color3.Black();fxMat.alpha=.48;fxMat.disableDepthWrite=true;fxRing.material=fxMat;fxRing.isPickable=false;fxRing.alwaysSelectAsActiveMesh=true;fxRing.thinInstanceSetBuffer('matrix',fxMatrices,16,false);fxRing.thinInstanceCount=0;fxRing.setEnabled(false);
+ if(settings.get('areaRing')==='B'||settings.get('areaRingLab')==='1'){
+  const original=Uint16Array.from(fxRing.getIndices()),low=compactRimIndices(fxRing.getTotalVertices(),original,32,8);
+  if(low){
+   const select=on=>{if(fxRing.isDisposed())return false;fxRing.setIndices(on?low:original,null,false);return true;};
+   if(settings.get('areaRing')==='B')select(true);
+   if(settings.get('areaRingLab')==='1'){
+    globalThis.areaRingSelect=select;
+    globalThis.areaRingInspect=()=>({triangles:fxRing.getTotalIndices()/3,vertices:fxRing.getTotalVertices(),a:original.length/3,b:low.length/3,instances:fxRing.thinInstanceCount,geometry:fxRing.geometry?.uniqueId,material:fxRing.material?.uniqueId});
+    scene.onDisposeObservable.addOnce(()=>{if(globalThis.areaRingSelect===select){delete globalThis.areaRingSelect;delete globalThis.areaRingInspect;}});
+   }
+  }
+ }
  // Actual skinned hero geometry is projected by the ordinary shadow map.
  // Only shadow-pass world positions are compressed toward the foot plane.
  // The environment, visible models, skinning and gameplay remain unchanged.
@@ -837,7 +945,7 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  function candidateJungle(w,type){return final04Enabled(w.index,settings.get('final04'))?final04Current?.get(type):null}
  function spawnDebris(z,type){const colors={juk:[.7,.48,.15],lord:[.35,.48,.3],lord2:[.8,.25,.08],energygolem:[.18,.68,.53],cherepaha:[.3,.65,.75]};for(let i=0;i<10&&debris.length<80;i++){const m=B.MeshBuilder.CreateBox('jungle-fragment',{size:3+Math.random()*5},scene),mat=new B.StandardMaterial('fragment',scene);mat.diffuseColor=new B.Color3(...colors[type]);m.material=mat;m.position.set(z.x,classic.height(z.x,z.y)+12,z.y);debris.push({m,mat,vx:(Math.random()-.5)*85,vz:(Math.random()-.5)*85,vy:35+Math.random()*55,life:1.6})}}
  let jungleTime=0;
- function updateJungle(w,v){if(jungleWorld!==w.id){for(const u of jungleUnits.values()){stopMonsterFX(u);u.root.dispose();u.groups.forEach(g=>g.dispose());u.skeletons.forEach(g=>g.dispose())}jungleUnits.clear();jungleWorld=w.id}const dt=Math.min(.05,Math.max(0,v.time-jungleTime));jungleTime=v.time;const hide=new Set();for(const z of [...(v.camps||[]),...(v.bosses||[])]){const type=jungleType(z),candidate=candidateJungle(w,type),a=scarabView.has(z)||lordView.has(z)?null:(candidate||jungleModels.get(type));if(!a)continue;let u=jungleUnits.get(z);if(!u&&z.hp>0){const root=new B.TransformNode('jungle-'+type,scene),inst=a.instantiateModelsToScene(n=>'jungle-'+n,false,{doNotInstantiate:true});let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity);for(const n of inst.rootNodes){n.parent=root;for(const m of n.getChildMeshes(false)){if(!m.getTotalVertices())continue;m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld)}}if(!Number.isFinite(min.y)){root.dispose();continue}const k=(type==='energygolem'?ENERGY_GOLEM_HEIGHT:type==='lord'?140:type==='lord2'?155:type==='cherepaha'?90:42)/Math.max(.01,max.x-min.x,max.y-min.y,max.z-min.z);for(const n of inst.rootNodes){n.position.subtractInPlace(new B.Vector3((min.x+max.x)/2,min.y,(min.z+max.z)/2))}root.scaling.setAll(k);if(candidate)inst.animationGroups.forEach(g=>g.stop());u={root,type,final04:!!candidate,reviveUntil:0,fxOffset:new B.Vector3(-(min.x+max.x)/2,-min.y,-(min.z+max.z)/2),visualHeight:(max.y-min.y)*k,groups:inst.animationGroups,skeletons:inst.skeletons,active:null,alive:true,x:z.x,y:z.y};u.contact=bindFeet(B,scene,root,inst.skeletons[0],type);if(w.index===0&&type==='lord2'){const obs=scene.onBeforeRenderObservable.add(()=>{if(!u.alive||!root.isEnabled())return;u.groundContact??=makeCorpseContact(root.getChildMeshes().filter(m=>m.skeleton&&m.getTotalVertices()),root,(x,z)=>classic.height(x,z));const y=root.position.y;u.groundContact(0);root.position.y=y+Math.max(0,Math.min(5,root.position.y-y));});root.onDisposeObservable.addOnce(()=>scene.onBeforeRenderObservable.remove(obs));}if(type==='juk'&&isOreBeetle(z)){u.oreDeath=makeOreBeetleDeath(B,scene,inst.skeletons[0]);if(u.oreDeath)u.groups.push(u.oreDeath)}jungleUnits.set(z,u)}if(!u)continue;if(u.contact)u.contact.on=false;if(z.hp<=0){
+ function updateJungle(w,v){if(jungleWorld!==w.id){for(const u of jungleUnits.values()){stopMonsterFX(u);u.root.dispose();u.groups.forEach(g=>g.dispose());u.skeletons.forEach(g=>g.dispose())}jungleUnits.clear();jungleWorld=w.id}const dt=Math.min(.05,Math.max(0,v.time-jungleTime));jungleTime=v.time;const hide=new Set();for(const z of [...(v.camps||[]),...(v.bosses||[])]){const type=jungleType(z),candidate=candidateJungle(w,type),a=scarabView.has(z)||lordView.has(z)?null:(candidate||jungleModels.get(type));if(!a)continue;let u=jungleUnits.get(z);if(!u&&z.hp>0){const root=new B.TransformNode('jungle-'+type,scene),inst=a.instantiateModelsToScene(n=>'jungle-'+n,false,{doNotInstantiate:true});let min=new B.Vector3(Infinity,Infinity,Infinity),max=new B.Vector3(-Infinity,-Infinity,-Infinity);for(const n of inst.rootNodes){n.parent=root;for(const m of n.getChildMeshes(false)){if(!m.getTotalVertices())continue;m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;min=B.Vector3.Minimize(min,b.minimumWorld);max=B.Vector3.Maximize(max,b.maximumWorld)}}if(!Number.isFinite(min.y)){root.dispose();continue}const k=(type==='energygolem'?ENERGY_GOLEM_HEIGHT:type==='lord'?140:type==='lord2'?155:type==='cherepaha'?90:42)/Math.max(.01,max.x-min.x,max.y-min.y,max.z-min.z);for(const n of inst.rootNodes){n.position.subtractInPlace(new B.Vector3((min.x+max.x)/2,min.y,(min.z+max.z)/2))}root.scaling.setAll(k);if(candidate)inst.animationGroups.forEach(g=>g.stop());u={root,type,final04:!!candidate,reviveUntil:0,fxOffset:new B.Vector3(-(min.x+max.x)/2,-min.y,-(min.z+max.z)/2),visualHeight:(max.y-min.y)*k,groups:inst.animationGroups,skeletons:inst.skeletons,active:null,alive:true,x:z.x,y:z.y};u.contact=bindFeet(B,scene,root,inst.skeletons[0],type);if(w.index===0&&type==='lord2'){const obs=scene.onBeforeRenderObservable.add(()=>{if(!u.alive||!root.isEnabled())return;u.groundContact??=makeCorpseContact(root.getChildMeshes().filter(m=>m.skeleton&&m.getTotalVertices()),root,(x,z)=>classic.height(x,z));const y=root.position.y;u.groundContact(0);root.position.y=y+Math.max(0,Math.min(5,root.position.y-y));});root.onDisposeObservable.addOnce(()=>scene.onBeforeRenderObservable.remove(obs));}if(type==='juk'&&isOreBeetle(z)){u.oreDeath=makeOreBeetleDeath(B,scene,inst.skeletons[0]);if(u.oreDeath)u.groups.push(u.oreDeath)}jungleUnits.set(z,u);ownerLifeDriver?.observe(root,'registered')}if(!u)continue;if(u.contact)u.contact.on=false;if(z.hp<=0){
  const boss=type==='lord'||type==='lord2';
  if(u.alive){
   u.guardianCast=null;u.alive=false;u.reviveUntil=0;u.fell=v.time;u.fade?.stop();u.fade=null;
@@ -883,7 +991,7 @@ if(spawn||u.spawnTint){
  const clarity=spawn?Math.min(1,.24+spawn.phase*3.1):1;
  for(const [m,original] of u.parts)m.visibility=original*clarity;u.spawnTint=clarity<1;
 }
-u.alive=true;u.root.setEnabled(true);u.root.position.set(z.x,classic.height(z.x,z.y),z.y);const targetYaw=-(z.angle||0)+Math.PI/2+(type==='energygolem'?Math.PI:0),delta=targetYaw-u.root.rotation.y;
+u.alive=true;u.root.setEnabled(true);u.root.position.set(z.x,classic.height(z.x,z.y),z.y);if(ownerLife&&!u.ownerLifeVisible){ownerLifeDriver.observe(u.root,'visible');u.ownerLifeVisible=true;}const targetYaw=-(z.angle||0)+Math.PI/2+(type==='energygolem'?Math.PI:0),delta=targetYaw-u.root.rotation.y;
  u.root.rotation.y+=u.active?Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-dt*10)):delta;
  const travelled=Math.hypot(z.x-u.x,z.y-u.y),moving=travelled>.1;u.x=z.x;u.y=z.y;const wasGuardianCast=u.guardianCast;const guardianCast=type==='lord2'&&!z.devMonsterClip?guardianCastVisual(wasGuardianCast,z,v.time):null;u.guardianCast=guardianCast;let action=guardianCast?'Attack':type==='energygolem'?energyGolemClip(z,v.time,spawn):z.flash>v.time?'HitReaction':z.swing>v.time-.6?'Attack':z.monsterAction||(moving?'Walk':'Idle');if(u.final04&&!z.devMonsterClip)action=reviveAction(u,action,moving,u.groups.some(g=>/(?:^|[-_: ])Revive$/i.test(g.name)),v.time);const g=u.groups.find(g=>g.name===z.devMonsterClip)||u.groups.find(g=>g.name.toLowerCase().includes(action.toLowerCase()))||u.groups.find(g=>/idle/i.test(g.name))||u.groups[0];if(g&&(g!==u.active||(action==='Attack'&&!guardianCast&&u.swing!==z.swing)||Boolean(guardianCast)!==Boolean(wasGuardianCast))){
  u.fade?.stop();u.fade=u.active===g?null:u.active;
@@ -946,29 +1054,66 @@ if(g){
   const visualClock=v.heroTime??v.time,dt=partyLastRender===null?1/60:Math.max(0,visualClock-partyLastRender);
   partyLastRender=visualClock;
   if(!partyFoxRenderer&&v.partyFoxes?.length){
-   partyFoxRenderer=createFoxRenderer({B,scene,max:10,visibleDistance:450,groundY:classic.height});
+   partyFoxRenderer=createFoxRenderer({B,scene,max:10,visibleDistance:450,groundY:classic.height,...(ownerLife?{onOwnerLife:(root,stage)=>ownerLifeDriver.observe(root,stage)}:{})});
    scene.onDisposeObservable.addOnce(()=>partyFoxRenderer.dispose());
   }
   partyFoxRenderer?.sync(v.partyFoxes||[],{x:v.cam.x,z:v.cam.y},dt||1/60,Math.max(0,visualClock-v.time),grounded);
  }
- function render(w,v,data){let now=performance.now();if(last&&now-last<500){let dt=now-last;avg=avg*.92+dt*.08;samples.push(dt);if(samples.length>180)samples.shift()}last=now;const sameTerrain=worldId===w.id;if(!sameTerrain)setup(w);if(frame%30===0&&samples.length){calls=meter.drawCallsCounter?.current||0;meanFPS=Math.round(1000*samples.length/samples.reduce((a,b)=>a+b,0));let a=samples.slice().sort((x,y)=>x-y);p95=a[Math.min(a.length-1,Math.floor(a.length*.95))];p99=a[Math.min(a.length-1,Math.floor(a.length*.99))];let slow=a.slice(-Math.max(1,Math.ceil(a.length*.01)));fps1low=1000/(slow.reduce((x,y)=>x+y,0)/slow.length)}
+ function render(w,v,data,detail){ownerLifeDriver?.beforeFrame(v.ownerLifeContext,!!(kickoffOwnerWarmup&&eligibleKickoff(v.ownerLifeContext)&&shaderOwnerWarmupReport?.active&&w.index===0&&window.classicHUD?.quality==='Ultra'&&stableFogFor(w)));let now=performance.now();if(detail)detail.engineBegin=now;if(last&&now-last<500){let dt=now-last;avg=avg*.92+dt*.08;samples.push(dt);if(samples.length>180)samples.shift()}last=now;const sameTerrain=worldId===w.id;if(!sameTerrain)setup(w);if(frame%30===0&&samples.length){calls=meter.drawCallsCounter?.current||0;meanFPS=Math.round(1000*samples.length/samples.reduce((a,b)=>a+b,0));let a=samples.slice().sort((x,y)=>x-y);p95=a[Math.min(a.length-1,Math.floor(a.length*.95))];p99=a[Math.min(a.length-1,Math.floor(a.length*.99))];let slow=a.slice(-Math.max(1,Math.ceil(a.length*.01)));fps1low=1000/(slow.reduce((x,y)=>x+y,0)/slow.length)}
   if(frame>30&&now-lastChange>1800){const budget=1000/(window.classicHUD?.limit||120);if(avg>budget*1.23&&cpu<avg*.85)scale=Math.max(fast?.52:mobile?.60:.72,scale-.04);else if(avg<budget*1.05)scale=Math.min(fast?.88:1,scale+.02);if(shadowGen&&!sakuraPresetActive){if(avg>24)scene.shadowsEnabled=false;else if(avg<17.4)scene.shadowsEnabled=true}if(post&&!sakuraPresetUltra){if(avg>23)post.bloomEnabled=false;else if(avg<17.4)post.bloomEnabled=true}lastChange=now}
+  if(detail)detail.setupEnd=performance.now();
   const res=settings.get('native')==='1'?1:Math.min(scale,({Low:.58,Medium:.78,High:.92,Ultra:1})[window.classicHUD?.quality]||1);const full=settings.get('native')==='1';
-  let rw=Math.max(1,Math.round((full?canvas.clientWidth*devicePixelRatio:v.width*res)/2)*2),rh=Math.max(1,Math.round((full?canvas.clientHeight*devicePixelRatio:v.height*res)/2)*2);if(canvas.width!==rw||canvas.height!==rh)engine.setSize(rw,rh,true);
+  let rw=Math.max(1,Math.round((full?canvas.clientWidth*devicePixelRatio:v.width*res)/2)*2),rh=Math.max(1,Math.round((full?canvas.clientHeight*devicePixelRatio:v.height*res)/2)*2);if(canvas.width!==rw||canvas.height!==rh){if(detail)detail.resized=true;engine.setSize(rw,rh,true);}if(detail)detail.resizeEnd=performance.now();
   let W=v.cw/v.scale,H=v.ch/v.scale,offset=H*.045,cx=v.cam.x,cy=-v.cam.y,d=5500;const camY=ice?ice.surface(cx,-cy):0;
-  if(v.thirdPerson){const q=v.thirdPerson;camera.mode=B.Camera.PERSPECTIVE_CAMERA;camera.fov=q.fov;camera.maxZ=q.far;camera.position.set(q.eye.x,q.eye.z,q.eye.y);camera.setTarget(new B.Vector3(q.target.x,q.target.z,q.target.y));}
+  const farView=settings.get('farview')==='1'?distanceView(w.index,w.size,v.thirdPerson,fortressOn(w.index,settings)):null;
+  if(v.thirdPerson){const q=v.thirdPerson;camera.mode=B.Camera.PERSPECTIVE_CAMERA;camera.fov=q.fov;camera.maxZ=farView?.far??q.far;camera.position.set(q.eye.x,q.eye.z,q.eye.y);camera.setTarget(new B.Vector3(q.target.x,q.target.z,q.target.y));}
   else{camera.mode=B.Camera.ORTHOGRAPHIC_CAMERA;camera.maxZ=13000;camera.orthoLeft=-W/2;camera.orthoRight=W/2;camera.orthoTop=H/2+offset;camera.orthoBottom=-H/2+offset;camera.position.set(cx-v.sa*v.cos*d,v.sin*d+camY,-cy+v.ca*v.cos*d);camera.setTarget(new B.Vector3(cx,camY,-cy));}
-  camera.getProjectionMatrix(true);
-  if(cloudSeaTex){cloudSeaTex.uOffset=v.time*.000095;cloudSeaTex.vOffset=v.time*.000043;}if(waterTex){waterTex.uOffset=v.time*.023;waterTex.vOffset=v.time*.011}const sky=skyFor(w,v);thirdHorizon?.update(w.index,v.thirdPerson,rw,rh,sky,camera);if(shadowGen&&frame%2===0){
+  camera.getProjectionMatrix(true);minionLighting?.syncCameraMode();heroCameraBinding?.syncCameraMode();oniCoverBinding?.syncCameraMode();if(detail)detail.cameraEnd=performance.now();
+  if(cloudSeaTex){cloudSeaTex.uOffset=v.time*.000095;cloudSeaTex.vOffset=v.time*.000043;}if(waterTex){waterTex.uOffset=v.time*.023;waterTex.vOffset=v.time*.011}const sky=skyFor(w,v);lampPilot?.update(sky);if(farView)updateDistantView(w,v,farView,sky,rw/Math.max(1,rh));if(w.index===0&&settings.get('nature2')==='1'){natureMoon??=createNatureMoon(B,scene,camera);}natureMoon?.update(w.index,v.thirdPerson,sky);thirdHorizon?.update(w.index,v.thirdPerson,rw,rh,sky,camera);if(detail)detail.distanceEnd=performance.now();if(shadowGen&&frame%2===0){
    if(ice&&sky){const d=sky.sunDirection;sun.position.set(v.cam.x-d[0]*1000,camY-d[1]*1000,v.cam.y-d[2]*1000);}
    else if(sky&&window.classicHUD?.dayNight!=='day'){const d=sky.sunDirection;sun.position.set(v.cam.x-d[0]*1000,-d[1]*1000,v.cam.y-d[2]*1000);}
    else sun.position.set(v.cam.x-450,900,v.cam.y+350)
-  }if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y)}if(w.index===0&&settings.get("legacyWorld")!=="1")classic.update(v,sky);campArt.sync(w,ice?w.bosses:undefined);campArt.update({x:v.cam.x,z:v.cam.y},Math.hypot(W,H)*.72+105,v,Math.min(.1,avg*.001));atmosphere.update(v,w,classic.height,sky);lastSnowTrackTime=v.heroTime??v.time??0;snowTrackCount=snowTracks?.update(v)||0;updateContacts(v.contacts||[],sameTerrain);updateHeroShadows(v.contacts||[],sky);updateEffects(v.effects||[]);let newPet=fox&&rigEnabled?v.fox:null;if(newPet){fox.setVariant?.(newPet.variant);fox.update(newPet,v.heroTime??v.time,(x,y)=>classic.height(x,y));fox.root.position.y+=classic.height(newPet.x,newPet.y)}else fox?.hide();nightHuntView.sync(w,v);wolfView.sync(w,v);scarabView.sync(w,v);lordView.sync(w,v.siegeLord?{...v,bosses:[...(v.bosses||[]),v.siegeLord]}:v);if(jungleNativeOnly&&!jungleLordRecovery&&!jungleModels.has('lord')&&!candidateJungle(w,'lord')&&(v.bosses||[]).some(z=>z.kind==='lord'&&z.hp>0&&!lordView.has(z))){
+  }if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y);
+   if(pulseEnabled){
+    localLight.diffuse.set(.4,.7,1);
+    let peak=0;
+    for(const f of v.combatFx||[]){
+     if(f.mode!=='ultimate'||!castColors[f.style]||!f.a)continue;
+     const dt=(1-f.life)*f.max-f.windup;
+     if(!(dt>0&&dt<.36))continue;
+     const u=dt/.36;
+     const power=(groundPulse?Math.min(1,u/.12)*(1-u)*(1-u)*1.15:Math.sin(Math.PI*Math.sqrt(u)))*(v.quietLight?.22:.72);
+     if(power<=peak)continue;
+     peak=power;localLight.diffuse.copyFrom(castColors[f.style]);
+     const d=f.cone?Math.min(85,f.reach*.36)*dt/.36:0;
+     const lx=f.a.x+d*Math.cos(f.angle||0),lz=f.a.y+d*Math.sin(f.angle||0);
+     const ground=groundPulse&&w.index===0&&classic?.height?classic.height(lx,lz):0;
+     localLight.position.set(lx,Number.isFinite(ground)?ground+36:36,lz);
+    }
+    if(peak>0)localLight.intensity=peak;
+   }
+  }if(w.index===0&&settings.get("legacyWorld")!=="1")classic.update(v,sky);campArt.sync(w,ice?w.bosses:undefined);campArt.update({x:v.cam.x,z:v.cam.y},Math.hypot(W,H)*.72+105,v,Math.min(.1,avg*.001));atmosphere.update(v,w,classic.height,sky);lastSnowTrackTime=v.heroTime??v.time??0;snowTrackCount=snowTracks?.update(v)||0;if(detail)detail.worldEnd=performance.now();updateContacts(v.contacts||[],sameTerrain);updateHeroShadows(v.contacts||[],sky);updateEffects(v.effects||[]);let newPet=fox&&rigEnabled?v.fox:null;if(newPet){fox.setVariant?.(newPet.variant);fox.update(newPet,v.heroTime??v.time,(x,y)=>classic.height(x,y));fox.root.position.y+=classic.height(newPet.x,newPet.y)}else fox?.hide();nightHuntView.sync(w,v);wolfView.sync(w,v);scarabView.sync(w,v);lordView.sync(w,v.siegeLord?{...v,bosses:[...(v.bosses||[]),v.siegeLord]}:v);if(jungleNativeOnly&&!jungleLordRecovery&&!jungleModels.has('lord')&&!candidateJungle(w,'lord')&&(v.bosses||[]).some(z=>z.kind==='lord'&&z.hp>0&&!lordView.has(z))){
    jungleLordRecovery=withJungleArchiveBudget(archiveRequest,signal=>loadJungleArchive(['lord'],null,signal)).catch(e=>{if(!scene.isDisposed)console.warn('Jungle Lord recovery',e)});
-  }plasmaView.sync(w,v);droneView.sync(w,v);const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!wolfView.has(p.neutral)&&!scarabView.has(p.neutral)&&!lordView.has(p.neutral)&&!plasmaView.has(p.neutral)&&!droneView.has(p.neutral)&&!jungleHidden.has(p.key));updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time,fortressOn(w.index,settings)));updateRigs(v.heroes||[],v.heroTime??v.time,w.index===0);updatePartyFoxRender(v,w.index===0);if(w.index===0&&v.bushLife){bushInsect??=makeBushLifeVisual(B,scene);bushInsect.update(v.bushLife,v.heroTime??v.time,classic.height);}else bushInsect?.hide();characterDebug(v.characterDebug);updateRaw(data);engine.beginFrame();try{scene.render()}finally{engine.endFrame()}cpu=cpu*.9+(performance.now()-now)*.1;frame++;return true
+  }plasmaView.sync(w,v);droneView.sync(w,v);const jungleHidden=updateJungle(w,v);v.poses=(v.poses||[]).filter(p=>!wolfView.has(p.neutral)&&!scarabView.has(p.neutral)&&!lordView.has(p.neutral)&&!plasmaView.has(p.neutral)&&!droneView.has(p.neutral)&&!jungleHidden.has(p.key));updatePoses(updateTowerKit(newPet?(v.poses||[]).filter(p=>!p.key.startsWith('p1:')):v.poses||[],v.time,fortressOn(w.index,settings)));updateRigs(v.heroes||[],v.heroTime??v.time,w.index===0);updatePartyFoxRender(v,w.index===0);if(w.index===0&&v.bushLife){bushInsect??=makeBushLifeVisual(B,scene);bushInsect.update(v.bushLife,v.heroTime??v.time,classic.height);}else bushInsect?.hide();characterDebug(v.characterDebug);updateRaw(data);engine.beginFrame();
+ let categorySample=false,sceneStart=0;
+ if(categoryProbe){try{categorySample=categoryProbe.begin(frame,now,{shadowExpected:!!shadowGen&&scene.shadowsEnabled,shadowObserved:!!categoryShadowMap&&categoryShadowMap===shadowGen?.getShadowMap()});if(categorySample)sceneStart=performance.now()}catch{categoryProbe=null;categorySample=false}}
+ if(phoneOwnersEnabled){if(detail){phoneOwnerTrace??=installPhoneShaderOwners(B,scene,{enabled:true});phoneOwnerTrace.begin();}else if(phoneOwnerTrace)stopPhoneOwners();}
+ const finishCompile=detail?observeShaderCompile(engine):null;if(detail)detail.actorEnd=performance.now();
+ try{scene.render();ownerLifeDriver?.afterFrame()}finally{
+  if(detail){detail.sceneEnd=performance.now();Object.assign(detail,finishCompile());if(phoneOwnerTrace){const o=phoneOwnerTrace.end();o.matchedObserver=o.supported===true&&o.after===detail.shaderCompiles;if(!o.matchedObserver)o.complete=false;detail.phoneShaderOwners=o;}}
+  try{if(categorySample&&categoryProbe)categoryProbe.end({cameraMode:camera.mode===B.Camera.PERSPECTIVE_CAMERA?'third-person':'overhead',simulationSpeed:Number(document.getElementById('speed')?.value),quality:window.classicHUD?.quality,resolution:canvas.width+'×'+canvas.height,renderScale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),frameCap:window.classicHUD?.limit,shadows:!!shadowGen&&scene.shadowsEnabled,zoom:v.zoom,activeIndices:scene.getActiveIndices(),meterDraws:meter.drawCallsCounter?.current,rigTriangles,poseTriangles,rawTriangles,sceneWallMs:performance.now()-sceneStart})}catch{categoryProbe=null}finally{engine.endFrame()}
+ }cpu=cpu*.9+(performance.now()-now)*.1;frame++;if(detail)detail.engineEnd=performance.now();return true
  }
- async function prepare(w,templates,progress,specs){
+ async function prepare(w,templates,progress,specs,timing){
+  const markStartup=createStartupStageTrace(timing);
+  stableFog?.prepare(stableFogFor(w));
   const tick=()=>new Promise(r=>setTimeout(r,0));
+  if(phoneOwnerTrace)stopPhoneOwners();
+  heroCameraBinding?.reset();oniCoverBinding?.reset();minionLighting?.reset();lampPilot?.dispose();lampPilot=null;lampPilotStatus={active:false,reason:'disabled'};heroLampStatus={active:false,reason:'disabled'};
+  // Same-profile renderer can persist from the preceding match. Restore only
+  // its exact cached Mayk authored visibility before selecting/warming owners.
+  if(heroCoverAlpha){const prior=customHeroes.get(1);if(prior?.root?.name==='custom-hero-1'&&prior.stealthAlpha!==1&&Array.isArray(prior.stealthParts)&&prior.stealthParts.length)stealthMeshVisibility(prior,[],1);}
+  if(oniCoverBinding){const prior=customHeroes.get(3);if(prior?.root?.name==='custom-hero-3'&&prior.stealthAlpha!==1&&Array.isArray(prior.stealthParts)&&prior.stealthParts.length)stealthMeshVisibility(prior,[],1);}
   if(archiveRequest.signal.aborted&&!jungleCanceled()){
    // A deadline affects this match only. A fresh match may have a healthy connection.
    archiveRequest=new AbortController();jungleReady=false;jungleLordRecovery=null;
@@ -981,18 +1126,55 @@ if(g){
   final04Current=final04Tier?final04Cache.get(final04Tier):null;
   const range=!final04On&&!jungleReady&&mobile&&settings.get('classicJungleAssets')!=='original'&&typeof DecompressionStream==='function'?
    fetchJungleRange(headers=>fetch('./LAST_CITY_anatomy_v2.zip',{headers,priority:'low',signal:archive.signal})):null;
-  progress(18,'Карта и текстуры');await tick();if(w.index===0&&!engine.isWebGPU){shaderRetention??=retainPbrEffects(engine);}else if(shaderRetention){shaderRetention.dispose();shaderRetention=null;}if(settings.get('thirdperson')!=='0'&&w.index===0&&!thirdHorizon&&B.Layer)thirdHorizon=createThirdHorizon(B,scene);if(worldId!==w.id){if(settings.get('legacyWorld')!=='1'&&w.index===0){await classic.prepare(w);setup(w)}else{if(w.index===0||w.ice||w.index===4)await prepareScenery(w);let asset=await preparedTerrain(w,neoMode(w,settings));terrainSource=asset.source;setup(w,asset.canvas)}}
+  markStartup('reset-and-archive-init');
+  progress(18,'Карта и текстуры');await tick();if(w.index===0&&!engine.isWebGPU){shaderRetention??=retainPbrEffects(engine,64,{retainPerspectiveFoliage:settings.get('perspectiveRetention')==='1',maxWorldStandardEntries:settings.get('resetShaderReuse')==='1'?24:0,exactPerspectivePins:settings.get('shaderOwnerWarmup')==='1'});}else if(shaderRetention){shaderRetention.dispose();shaderRetention=null;}if(settings.get('thirdperson')!=='0'&&w.index===0&&!thirdHorizon&&B.Layer)thirdHorizon=createThirdHorizon(B,scene);if(worldId!==w.id){if(settings.get('legacyWorld')!=='1'&&w.index===0){await classic.prepare(w);setup(w)}else{if(w.index===0||w.ice||w.index===4)await prepareScenery(w);let asset=await preparedTerrain(w,neoMode(w,settings));terrainSource=asset.source;setup(w,asset.canvas)}}
+  markStartup('world-terrain-textures-and-scene-setup');
+  if(w.index===0&&settings.get('nature2')==='1'&&!fortArt){try{fortArtModule=await import('./nature-fortress-art.mjs?v=1');fortArt=await fortArtModule.prepareNatureFortress(B,scene)}catch(e){console.warn('Nature fortress fallback',e)}}
+  prepareDistantBases(w);
+  if(w.index===0&&settings.get('premiumPrecinct')==='1'&&fortArt?.trim)classic.bindVillageRuinTrim?.(fortArt.trim);
+  // World-owned camp atlases are now live; instantiate current borrowers before the readiness gate.
+  if(w.index===0&&(settings.get('resetCampLifecycle')==='1'||settings.get('plasmaNaturalGrowth')==='1'&&classic.mineralGlowTexture?.()))campArt.sync(w,ice?w.bosses:undefined);
+  markStartup('fortress-camp-resources');
   progress(35,'Модели и кадры анимации');await tick();
   for(let i=0;i<templates.length;i++){let t=templates[i];if(!poses.has(t.key))addPose(t.key,t.build());if(i%3===0||i===templates.length-1){progress(35+Math.round(48*(i+1)/templates.length),'GPU-модели '+(i+1)+' / '+templates.length);await tick()}}
+  markStartup('pose-template-creation');
   const nativeLord=lordView.prepare();
-  await Promise.all([withJungleArchiveBudget(archive,signal=>final04On?prepareFinal04Jungle(nativeLord,signal):prepareJungle(range,nativeLord,signal)),prepareEnergyGolem(w),wolfView.prepare(),scarabView.prepare(),nativeLord,plasmaView.prepare(),droneView.prepare()]);if(jungleCanceled())return;progress(83,'Подготовка скелетов героев');await tick();await prepareRigs(specs);await prepareCustomHeroes(w);if(rigEnabled&&!customHeroes.has(1)&&!roninAttempt){roninAttempt=true;try{progress(84,'Ronin v109');await loadClassicRonin(B,scene).catch(e=>{console.warn('v109',e);return loadRoninGLB(B,scene)}).then(model=>{if(scene.isDisposed)model.dispose();else roninGLB=model}).catch(e=>console.warn('Ronin GLB fallback',e))}catch(e){console.warn('Ronin GLB fallback',e)}}if(settings.get('ftmhero')==='1'&&rigEnabled&&!referenceHero&&referenceStatus==='off'){referenceStatus='loading';progress(85,'FTM: загрузка оригинального героя');let expired=false,timer;try{let task=loadReferenceHero(B,scene).then(x=>{if(expired){x.dispose();throw Error('FTM timeout')}return x});referenceHero=await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('FTM timeout')),20000)})]);referenceStatus='loaded'}catch(e){expired=true;referenceStatus='fallback';console.warn('FTM hero unavailable',e)}finally{clearTimeout(timer)}}progress(87,'Компиляция материалов и шейдеров');await tick();
+  await Promise.all([withJungleArchiveBudget(archive,signal=>final04On?prepareFinal04Jungle(nativeLord,signal):prepareJungle(range,nativeLord,signal)),prepareEnergyGolem(w),wolfView.prepare(),scarabView.prepare(),nativeLord,plasmaView.prepare(),droneView.prepare()]);markStartup('parallel-neutral-model-load-prepare');if(jungleCanceled())return;progress(83,'Подготовка скелетов героев');await tick();await prepareRigs(specs);markStartup('base-hero-rigs');await prepareCustomHeroes(w);markStartup('custom-hero-model-load-decode-setup');if(rigEnabled&&!customHeroes.has(1)&&!roninAttempt){roninAttempt=true;try{progress(84,'Ronin v109');await loadClassicRonin(B,scene).catch(e=>{console.warn('v109',e);return loadRoninGLB(B,scene)}).then(model=>{if(scene.isDisposed)model.dispose();else roninGLB=model}).catch(e=>console.warn('Ronin GLB fallback',e))}catch(e){console.warn('Ronin GLB fallback',e)}}if(settings.get('ftmhero')==='1'&&rigEnabled&&!referenceHero&&referenceStatus==='off'){referenceStatus='loading';progress(85,'FTM: загрузка оригинального героя');let expired=false,timer;try{let task=loadReferenceHero(B,scene).then(x=>{if(expired){x.dispose();throw Error('FTM timeout')}return x});referenceHero=await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('FTM timeout')),20000)})]);referenceStatus='loaded'}catch(e){expired=true;referenceStatus='fallback';console.warn('FTM hero unavailable',e)}finally{clearTimeout(timer)}}markStartup('optional-hero-fallbacks');progress(87,'Компиляция материалов и шейдеров');await tick();
+  const prepareShaders=async()=>{
   const first=poses.values().next().value;if(first){first.mesh.setEnabled(true);first.mesh.thinInstanceCount=1;try{await dynamic.material.forceCompilationAsync(first.mesh,{useInstances:true})}finally{first.mesh.setEnabled(false);first.mesh.thinInstanceCount=0}}
-  const variants=new Map();for(let o of objects){if(!o.material)continue;let key=o.material.uniqueId+':'+!!o.hasThinInstances+':'+o.isVerticesDataPresent(K.ColorKind);if(!variants.has(key))variants.set(key,o)}await Promise.all([...variants.values()].map(o=>o.material.forceCompilationAsync(o,{useInstances:!!o.hasThinInstances})));await shadowMat.forceCompilationAsync(shadow,{useInstances:true});await fxMat.forceCompilationAsync(fxRing,{useInstances:true});await atmosphere.prepare(w.index===0);
+  const variants=new Map();for(let o of objects){if(!o.material)continue;let key=o.material.uniqueId+':'+!!o.hasThinInstances+':'+o.isVerticesDataPresent(K.ColorKind);if(!variants.has(key))variants.set(key,o)}await Promise.all([...variants.values()].map(o=>o.material.forceCompilationAsync(o,{useInstances:!!o.hasThinInstances})));await shadowMat.forceCompilationAsync(shadow,{useInstances:true});await fxMat.forceCompilationAsync(fxRing,{useInstances:true});await classic.preflightPremiumArchitecture?.();await campArt.preflightNaturalGrowth?.();await atmosphere.prepare(w.index===0);
   if(shaderRetention)try{await warmPbrVariants(B,scene);if(w.index===0&&w.nightLairs?.length)await nightHuntView.preflight();await shaderRetention.withStandard(async()=>{await warmTowerShardVariants(B,scene);await classic.preflightBridgeFragments()})}catch(error){console.warn('PBR preflight unavailable',error)}
+  markStartup('material-shader-preflight');
   await scene.whenReadyAsync();
-  progress(97,'Буферы подготовлены');await tick();last=0;frame=0;samples=[];p95=p99=fps1low=0;avg=mobile?22:16.7;
+  markStartup('scene-ready-wait');
+  };if(shaderRetention&&settings.get('resetShaderReuse')==='1')await shaderRetention.withWorldStandard(prepareShaders);else await prepareShaders();
+  if(minionLighting){
+   const scope=w.index===0&&w.size===3000&&mobile&&window.classicHUD?.quality==='Ultra'&&settings.get('nature2')==='1'&&stableFogFor(w)&&scene.fogMode===B.Scene.FOGMODE_LINEAR&&!engine.isWebGPU;
+   if(lampPilotRequested&&scope){const heroBody=heroLampRequested?heroCameraBinding?.select(customHeroes):null;lampPilot=createWestBridgeLampPilot(B,scene,poses,classic.westBridgeLampAnchor?.(),{heroBody});lampPilotStatus=lampPilot?{active:true}:{active:false,reason:'actual anchor or fixed light membership not validated'};if(heroLampRequested)heroLampStatus=lampPilot?.heroBodyIncluded?.()?{active:false,reason:'awaiting exact four-light body readiness'}:{active:false,reason:'exact owned body or lamp membership unavailable'};}
+   let r=await minionLighting.prepare(poses,scope,{lampPilot});
+   if(!r.active&&lampPilot){lampPilot.dispose();lampPilot=null;lampPilotStatus={active:false,reason:'four-light material readiness failed: '+r.reason};r=await minionLighting.prepare(poses,scope);}
+   console.log('MINION_LIT '+JSON.stringify(r));
+  }
+  markStartup('minion-lighting-preflight');
+  if(heroCameraBinding){const scope=w.index===0&&w.size===3000&&mobile&&window.classicHUD?.quality==='Ultra'&&settings.get('nature2')==='1'&&stableFogFor(w)&&scene.fogMode===B.Scene.FOGMODE_LINEAR&&!engine.isWebGPU;const attempted=!!lampPilot?.heroBodyIncluded?.();let r=await heroCameraBinding.prepare(customHeroes,scope,{lampPilot:attempted?lampPilot:null});
+   if(attempted&&!r.active){heroLampStatus={active:false,reason:'four-light body readiness failed: '+r.reason};if(!lampPilot.dropHeroBeforeReady()){lampPilot.dispose();lampPilot=null;lampPilotStatus={active:false,reason:'body membership rollback failed'};if(minionLighting)await minionLighting.prepare(poses,scope);}r=await heroCameraBinding.prepare(customHeroes,scope);}
+   else if(attempted&&r.active&&r.localLamp)heroLampStatus={active:true,hero:1,mesh:'Mesh_0',lightBudget:4};
+   console.log('HERO_CAMERA_BINDING '+JSON.stringify(r));}
+  if(oniCoverBinding){const scope=w.index===0&&w.size===3000&&mobile&&window.classicHUD?.quality==='Ultra'&&settings.get('nature2')==='1'&&stableFogFor(w)&&scene.fogMode===B.Scene.FOGMODE_LINEAR&&!engine.isWebGPU;const r=await oniCoverBinding.prepare(customHeroes,scope);console.log('ONI_COVER_BINDING '+JSON.stringify(r));}
+  markStartup('hero-lighting-preflight');
+  lampPilot?.seal?.();
+  if(settings.get('shaderOwnerWarmup')==='1'){
+   if(w.index===0&&w.size===3000&&mobile&&window.classicHUD?.quality==='Ultra'&&settings.get('nature2')==='1'&&settings.get('farview')==='1'&&settings.get('farflora')==='1'&&settings.get('stableFog')==='1'&&scene.fogMode===B.Scene.FOGMODE_LINEAR&&shaderRetention&&!engine.isWebGPU&&!scene.isDisposed){
+    shaderOwnerWarmupReport=await warmExactPerspectiveOwners(B,scene,camera,shaderRetention,{enabled:true});
+   }else{shaderRetention?.clearExact?.();shaderOwnerWarmupReport={active:false,reason:'unvalidated world/profile'};}
+   console.log('SHADER_OWNER_WARMUP '+JSON.stringify(shaderOwnerWarmupReport));
+  }
+  // Mineral material keys depend on final light membership and the actual camera pass.
+  if(shaderRetention&&settings.get('mineralGlow')==='1')try{await shaderRetention.withStandard(()=>classic.preflightMineralGlow?.());}catch(error){console.warn('Mineral glow preflight unavailable',error);}
+  markStartup('owner-and-mineral-preflight');
+  progress(97,'Буферы подготовлены');await tick();last=0;frame=0;samples=[];p95=p99=fps1low=0;avg=mobile?22:16.7;markStartup('finalize-renderer-ready');
  }
- return {name:'Babylon.js',mobile,legacyUnits:true,cachedUnits:true,cancelJungleLoading:()=>jungleRequest.abort(),get riggedHeroes(){return rigEnabled},get renderedFrames(){return frame},height:classic.height,disableRigs,prepare,render,heroClips,
+ return {name:'Babylon.js',mobile,renderCategories:(from,to)=>categoryProbe?summarizeRenderCategories(categoryProbe.between(from,to)):null,legacyUnits:true,cachedUnits:true,cancelJungleLoading:()=>jungleRequest.abort(),get riggedHeroes(){return rigEnabled},get renderedFrames(){return frame},height:classic.height,disableRigs,prepare,render,heroClips,
  emberShotOrigin(x,z){
   const u=customHeroes.get(8),m=u?.weapon?.mesh;
   if(!u?.visible||!m?.isEnabled()||Math.hypot(u.root.position.x-x,u.root.position.z-z)>28)return null;
@@ -1022,7 +1204,7 @@ if(g){
  const u=jungleUnits.get(z);
  return {model:u?.type==='energygolem'?'Энергоголем · оригинальная GLB':u?'Классическая GLB':'Резервная модель',bones:u?.skeletons[0]?.bones.length||0,clip:u?.active?.name||null,clips:u?u.groups.filter(g=>!u.oreDeath||!/^jungle-Death$/i.test(g.name)).map(g=>g.name):[],
  behavior:u?.guardianCast?.action||z.monsterAction||'Idle',threat:z.attacker?Math.round(Math.hypot(z.attacker.x-z.x,z.attacker.y-z.y))+' ед.':'нет цели'};
- },info(){return {shadowInstanceClip:shadowInstanceClip.info(),shaderRetention:shaderRetention?.info()||null,thirdHorizon:thirdHorizon?.info()||null,cameraMode:camera.mode,cameraPosition:{x:camera.position.x,y:camera.position.y,z:camera.position.z},winterMaterialReference:ice?{atlasReady:!!winterAppliedAtlas,landscape:iceLandscapeInfo,drifts:iceDriftInfo,authoredRock:scene.textures.some(t=>t.name==='alpine-authored-strata'&&t.isReady()),surfaceMaps:scene.textures.filter(t=>/^winter-aligned-/.test(t.name)).map(t=>({name:t.name,width:t.getSize().width,ready:t.isReady()})),sharedShrineTextures:[...winterSharedTextures.values()].filter(t=>t.isReady()).length}:undefined,snowTrackCount,snowTrackAudit:settings.get('trackAudit')==='1'&&snowTracks?snowTracks.audit(lastSnowTrackTime):undefined,deathAudit:settings.get('deathAudit')==='1'?[...customHeroes].filter(([,u])=>u.visible&&u.deathContact).map(([id,u])=>({id,age:u.deathAge,opacity:u.stealthAlpha,...u.deathContact})):undefined,heroShadows:{...heroShadowStats},graphicsPreset:sakuraPresetActive?{tier:sakuraPresetTier,shadows:!!shadowGen&&scene.shadowsEnabled,shadowMapSize:shadowGen?.getShadowMap()?.getSize()?.width||0,customHeroShadowCasters:sakuraPresetActive&&shadowGen?[...customHeroes.values()].reduce((n,u)=>n+u.a.meshes.filter(m=>shadowGen.getShadowMap().renderList?.includes(m)).length,0):0,bloom:!!post?.bloomEnabled,fxaa:!!post?.fxaaEnabled,abilityLight:!!localLight}:null,engine:'Babylon.js '+B.Engine.Version,api:engine.isWebGPU?'WebGPU':'WebGL',riggedHeroes:rigEnabled?heroRigs.size:0,customHeroAssets:customHeroes.size,classicJungleAssets:new Set([...jungleModels.keys(),...(final04Current?.keys()||[])]).size-Number(jungleModels.has('energygolem')),final04:{lod:final04Tier,loaded:[...(final04Current?.keys()||[])],fxEnabled:final04FXEnabled,fxAssets:[...final04FX.keys()],mayk:customHeroes.get(1)?.finalMayk?{candidate:true,bones:customHeroes.get(1)?.rigs[0]?.sk.bones.length,scarf:customHeroes.get(1)?.rigs[0]?.scarf?.count,clip:customHeroes.get(1)?.active?.name}:null,units:[...jungleUnits.values()].filter(u=>u.final04).map(u=>({type:u.type,clip:u.active?.name,reviveUntil:u.reviveUntil,fx:u.monsterFX?.animationGroups.find(g=>g.isPlaying)?.name||null,visualHeight:u.visualHeight}))},energyGolemLoaded:jungleModels.has('energygolem'),fortresses:[...towerModels.values()].filter(o=>o.fortress).map(o=>({name:o.fortress,visible:o.root.isEnabled(),destroying:!!o.debris,sections:o.debris?.length||5})),rigTriangles,roninAction:customHeroes.get(1)?.active?.name||roninGLB?.action,renderedFrames:frame,sakuraNative:customHeroes.get(0)?.a.skeletons[0]?.bones.length||0,sakuraAction:customHeroes.get(0)?.active?.name||null,campArt:campArt.stats(),towerDustParticles:atmosphere.dustCount(),morningMist:atmosphere.mistCount(),dayNight:skySample?{phase:skySample.phase,sun:skySample.sunIntensity,hemi:skySample.hemiIntensity,lamp:skySample.lamp,mist:skySample.mist}:null,drawCalls:calls,meanFPS,resolution:canvas.width+'×'+canvas.height,animations:scene.animatables.length,nightHunt:nightHuntView.info(),partyFoxStats:partyFoxRenderer?.info?.(),foxAction:fox?.action,foxClips:fox?.clips?.size,foxVisible:fox?.root.isEnabled(),roninMetrics:roninGLB?.metrics,fps:Math.round(1000/avg),scale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),mobile,shadows:!!shadowGen&&scene.shadowsEnabled,art:paint?'hand-painted':studio?'studio':'classic',referenceStatus,surfaceTextures:paint?.textureCount||studio?.textureCount||0,terrainSource,waterCount,worldBatches,worldInstances,sceneryGLB:sceneryLibrary.size,sceneryPlaced,sceneryErrors:sceneryFailures.size,...(classic.info().worldInstances?classic.info():{}),particles:atmosphere.count(),bloom:!!post?.bloomEnabled,p95:Math.round(p95*10)/10,p99:Math.round(p99*10)/10,fps1low:Math.round(fps1low),samples:samples.length,cpu:Math.round(cpu*10)/10,gpuMs:instrumentation?Math.round(instrumentation.gpuFrameTimeCounter.average/1e5)/10:null,frameMs:Math.round(avg*10)/10,activeMeshes:scene.getActiveMeshes().length,quality:high?'high':fast?'performance':'balanced',activeIndices:scene.getActiveIndices(),cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){for(const u of jungleUnits.values())stopMonsterFX(u);nightHuntView.dispose();wolfView.dispose();scarabView.dispose();lordView.dispose();plasmaView.dispose();droneView.dispose();clearWorld();for(const a of sceneryLibrary.values())a.dispose();sceneryLibrary.clear();poses.clear();activePoses.clear();for(let r of heroRigs.values())r.dispose();heroRigs.clear();instrumentation?.dispose();atmosphere.dispose();fox?.dispose();referenceHero?.dispose();roninGLB?.dispose();armorTex.dispose();paint?.dispose();studio?.dispose();post?.dispose();shadowGen?.dispose();scene.dispose();engine.dispose()}};
+ },info(){return {...(heroLampRequested?{heroLampPilot:heroLampStatus}:{}),...(heroCameraBinding?{heroCameraBinding:heroCameraBinding.info()}:{}),...(oniCoverBinding?{oniCoverBinding:oniCoverBinding.info()}:{}),...(lampPilotRequested?{westBridgeLampPilot:{...lampPilotStatus,...(lampPilot?.info()||{})}}:{}),...(minionLighting?{minionLighting:minionLighting.info()}:{}),...(kickoffOwnerWarmup?{kickoffOwnerWarmup:kickoffOwnerWarmup.report()}:{}),...(ownerLife?{lateOwnerLife:ownerLife.report()}:{}),...(shaderOwnerWarmupReport?{shaderOwnerWarmup:shaderOwnerWarmupReport}:{}),shadowInstanceClip:shadowInstanceClip.info(),shaderRetention:shaderRetention?.info()||null,thirdHorizon:thirdHorizon?.info()||null,farView:farViewStats,cameraMode:camera.mode,cameraPosition:{x:camera.position.x,y:camera.position.y,z:camera.position.z},winterMaterialReference:ice?{atlasReady:!!winterAppliedAtlas,landscape:iceLandscapeInfo,drifts:iceDriftInfo,authoredRock:scene.textures.some(t=>t.name==='alpine-authored-strata'&&t.isReady()),surfaceMaps:scene.textures.filter(t=>/^winter-aligned-/.test(t.name)).map(t=>({name:t.name,width:t.getSize().width,ready:t.isReady()})),sharedShrineTextures:[...winterSharedTextures.values()].filter(t=>t.isReady()).length}:undefined,snowTrackCount,snowTrackAudit:settings.get('trackAudit')==='1'&&snowTracks?snowTracks.audit(lastSnowTrackTime):undefined,deathAudit:settings.get('deathAudit')==='1'?[...customHeroes].filter(([,u])=>u.visible&&u.deathContact).map(([id,u])=>({id,age:u.deathAge,opacity:u.stealthAlpha,...u.deathContact})):undefined,heroShadows:{...heroShadowStats},graphicsPreset:sakuraPresetActive?{tier:sakuraPresetTier,shadows:!!shadowGen&&scene.shadowsEnabled,shadowMapSize:shadowGen?.getShadowMap()?.getSize()?.width||0,customHeroShadowCasters:sakuraPresetActive&&shadowGen?[...customHeroes.values()].reduce((n,u)=>n+u.a.meshes.filter(m=>shadowGen.getShadowMap().renderList?.includes(m)).length,0):0,bloom:!!post?.bloomEnabled,fxaa:!!post?.fxaaEnabled,abilityLight:!!localLight}:null,engine:'Babylon.js '+B.Engine.Version,api:engine.isWebGPU?'WebGPU':'WebGL',riggedHeroes:rigEnabled?heroRigs.size:0,customHeroAssets:customHeroes.size,classicJungleAssets:new Set([...jungleModels.keys(),...(final04Current?.keys()||[])]).size-Number(jungleModels.has('energygolem')),final04:{lod:final04Tier,loaded:[...(final04Current?.keys()||[])],fxEnabled:final04FXEnabled,fxAssets:[...final04FX.keys()],mayk:customHeroes.get(1)?.finalMayk?{candidate:true,bones:customHeroes.get(1)?.rigs[0]?.sk.bones.length,scarf:customHeroes.get(1)?.rigs[0]?.scarf?.count,clip:customHeroes.get(1)?.active?.name}:null,units:[...jungleUnits.values()].filter(u=>u.final04).map(u=>({type:u.type,clip:u.active?.name,reviveUntil:u.reviveUntil,fx:u.monsterFX?.animationGroups.find(g=>g.isPlaying)?.name||null,visualHeight:u.visualHeight}))},energyGolemLoaded:jungleModels.has('energygolem'),fortresses:[...towerModels.values()].filter(o=>o.fortress).map(o=>({name:o.fortress,visible:o.root.isEnabled(),destroying:!!o.debris,sections:o.debris?.length||5})),rigTriangles,roninAction:customHeroes.get(1)?.active?.name||roninGLB?.action,renderedFrames:frame,sakuraNative:customHeroes.get(0)?.a.skeletons[0]?.bones.length||0,sakuraAction:customHeroes.get(0)?.active?.name||null,campArt:campArt.stats(),towerDustParticles:atmosphere.dustCount(),morningMist:atmosphere.mistCount(),dayNight:skySample?{phase:skySample.phase,sun:skySample.sunIntensity,hemi:skySample.hemiIntensity,lamp:skySample.lamp,mist:skySample.mist}:null,drawCalls:calls,meanFPS,resolution:canvas.width+'×'+canvas.height,animations:scene.animatables.length,nightHunt:nightHuntView.info(),partyFoxStats:partyFoxRenderer?.info?.(),foxAction:fox?.action,foxClips:fox?.clips?.size,foxVisible:fox?.root.isEnabled(),roninMetrics:roninGLB?.metrics,fps:Math.round(1000/avg),scale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),mobile,shadows:!!shadowGen&&scene.shadowsEnabled,art:paint?'hand-painted':studio?'studio':'classic',referenceStatus,surfaceTextures:paint?.textureCount||studio?.textureCount||0,terrainSource,waterCount,worldBatches,worldInstances,sceneryGLB:sceneryLibrary.size,sceneryPlaced,sceneryErrors:sceneryFailures.size,...(classic.info().worldInstances?classic.info():{}),particles:atmosphere.count(),bloom:!!post?.bloomEnabled,p95:Math.round(p95*10)/10,p99:Math.round(p99*10)/10,fps1low:Math.round(fps1low),samples:samples.length,cpu:Math.round(cpu*10)/10,gpuMs:instrumentation?Math.round(instrumentation.gpuFrameTimeCounter.average/1e5)/10:null,frameMs:Math.round(avg*10)/10,activeMeshes:scene.getActiveMeshes().length,quality:high?'high':fast?'performance':'balanced',activeIndices:scene.getActiveIndices(),cachedModels:poses.size,instanceCount:poseCount,cachedGeometryMiB:Math.round(poseBytes/104857.6)/10,poseTriangles,rawTriangles}},dispose(){stableFog?.release();if(phoneOwnerTrace)stopPhoneOwners();heroCameraBinding?.dispose();oniCoverBinding?.dispose();minionLighting?.dispose();lampPilot?.dispose();lampPilot=null;if(settings.get('shaderOwnerWarmup')==='1')shaderRetention?.clearExact?.();for(const u of jungleUnits.values())stopMonsterFX(u);nightHuntView.dispose();wolfView.dispose();scarabView.dispose();lordView.dispose();plasmaView.dispose();droneView.dispose();clearWorld();for(const a of sceneryLibrary.values())a.dispose();sceneryLibrary.clear();poses.clear();activePoses.clear();for(let r of heroRigs.values())r.dispose();heroRigs.clear();instrumentation?.dispose();atmosphere.dispose();fox?.dispose();referenceHero?.dispose();roninGLB?.dispose();armorTex.dispose();paint?.dispose();studio?.dispose();post?.dispose();shadowGen?.dispose();natureMoon?.dispose();natureMoon=null;scene.dispose();engine.dispose()}};
 }
 async function createAsync(canvas,allowGpu=true){
  const B=window.BABYLON,p=new URLSearchParams(location.search);if(allowGpu&&p.get('gpu')!=='0'&&B.WebGPUEngine&&await B.WebGPUEngine.IsSupportedAsync){let e;try{e=new B.WebGPUEngine(canvas,{antialias:false,adaptToDeviceRatio:false});await e.initAsync();return create(canvas,e)}catch(err){console.warn('WebGPU initialization failed',err);e?.dispose();const replacement=canvas.cloneNode();canvas.replaceWith(replacement);return create(replacement)}}
@@ -1044,4 +1226,5 @@ if(dashing)play(dash,false,!wasDash);else if(casting)play(cast,false,!wasCast);e
 wasAttack=attacking;wasCast=casting;wasDash=dashing;
 if(false&&active&&attacking&&!casting&&!dashing){active.pause();active.goToFrame(active.from+(active.to-active.from)*Math.min(1,(now-lastAttack)/340));}
 if(dt>0&&dt<.15&&now-started>100){let m=metrics[action]||(metrics[action]={n:0,ms:0,max:0});m.n++;m.ms+=dt*1000;m.max=Math.max(m.max,dt*1000)}},hide(){root.setEnabled(false);active?.stop();active=null;resetLegs();walking=false;prev=null;wasAttack=wasCast=wasDash=false},dispose(){a.dispose();root.dispose()}}}
+
 

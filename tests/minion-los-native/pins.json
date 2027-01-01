@@ -1,0 +1,33 @@
+{
+  "base": "99845dc9666a31d954f2be2e3f982bb8c36d181b",
+  "tree": "6f1754b3071616a60504b0009c693941f2bbc715",
+  "indexSha256": "beeae776fd27061d819fbc41ed6fea9ef2dd744d9cef875ee85f65e85cfef930",
+  "query": "farview=1&farflora=1&resetCampLifecycle=1&stableFog=1&quality=Ultra&gpu=0&bridges=1&premiumRails=1&lanternTorou=1&lanternDedup=1&garden1100=0&bridgeAssembly=1&shaderOwnerWarmup=1&kickoffOwnerWarmup=1&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&nature2=1&minionLit=1&lightingAudit=0&westBridgeLampPilot=1&livingNightCover=2&shrineRoofGlow=1&startupDetail=1&integratedNature=F&localContact=1&outletFlowPreview=1&outletNativeAudit=0&westPrecinctRuin=1&westPrecinctPaint=1&heroLampAudit=0&heroCameraBinding=1&wetShoreContact=1&focalBridge=B&horizonCapIntegration=1&wetShoreNativeAudit=0&mirrorRuinContactAudit=0&wetReedAnchor=1&legacyRuinContact=1&legacyRuinNativeAudit=0&heroLampPilot=1&audioLifecycle=0&lairArtReview=1&outletPoolLip=1&plasmaStoneBase=1&reactorEnsemble=1&plasmaStoneGround=1&heroCoverAlpha=1&plasmaCrystalSilhouette=1&plasmaCrystalPigment=1&flowerRootAudit=0&flowerRootFit=1&ordinaryShrineNativeAudit=0&lairArtPreview=1&ordinaryShrineGround=1&terrainBoxCulling=1&minionTexture=1&minionNeutralPigment=1&livingNightWest=1&codex228House=1&native=1&renderCategories=1",
+  "external": {
+    "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
+      "bytes": 901729,
+      "sha256": "e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c"
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js": {
+      "bytes": 9083440,
+      "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea"
+    }
+  },
+  "candidateIndex": {
+    "sha256": "14aecf5680a03403da7a272507cb4522f78f3fc62956f521450d756f6f6c3e4c",
+    "blob": "bfd554d03864ea6d19337f83f854df5e54d3426a",
+    "bytes": 566825
+  },
+  "previousCpuParity": {
+    "candidateSha256": "aac6a52ff6423569ef3ea9146ec51e9906d20d812c8ad5058d9a83c6a39ba57a",
+    "scope": "same Sakura helper, new idx!==0 guard only; no re-run"
+  },
+  "files": {
+    "run.cjs": "878e254bf7b57f0f81349fae54b58bf2343ab3ed958c57f728041f02c7464fa6",
+    "transform.cjs": "bc2efa96f3c4e449be086787a42785ab7c3bcb202e28bd370cc88a53a6b3b576",
+    "capture-natural-match.mjs": "0ab660efe3fcf1acd0e22603ae7844879d78d43cb5ca65c16f63f6c77d729937",
+    "capture-classic.mjs": "44f13d2ba08f2dc84570dc5542b3872fd4773663e31717fd8982ed19f643e6f0",
+    "capture-contact.mjs": "82661a33f1c06495450c34da47ff721c629932f8a0965d8d0c66e2b44e4173b1",
+    "sakura-scope.test.cjs": "b5c09c5d5915447bd0ba7df5f275fbf5697b8376598e5bb8df6eae82f60d2733"
+  }
+}

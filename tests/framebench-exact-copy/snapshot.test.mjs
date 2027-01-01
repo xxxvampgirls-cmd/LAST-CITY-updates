@@ -1,0 +1,6 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+const mod=await import(process.env.FRAME_MODULE||'./frame-bench.candidate.mjs');const pick=mod.selectDrawWitness;
+const stat={drawCalls:132,activeIndices:1119,resolution:'1198×552',renderedFrames:43,completedDrawCalls:{frame:42,draws:127,activeIndices:1200,resolution:'1198×552'}};
+test('first/last use same completed frame draw and triangle witnesses',()=>{assert.deepEqual(pick(stat),{drawCalls:127,triangles:400,drawCallsSource:'completed-render-frame',drawCallsFrame:42})});
+test('stale serial, inconsistent resolution, malformed counter, or no completed witness fail closed',()=>{for(const c of [null,{...stat.completedDrawCalls,frame:41},{...stat.completedDrawCalls,resolution:'936×432'},{...stat.completedDrawCalls,draws:NaN},{...stat.completedDrawCalls,activeIndices:-3}])assert.deepEqual(pick({...stat,completedDrawCalls:c}),{drawCalls:132,triangles:373,drawCallsSource:'legacy-30-frame-cache',drawCallsFrame:null})});
+test('not-ready diagnostics are explicit and never pretend a valid counter',()=>{assert.deepEqual(pick({}),{drawCalls:null,triangles:0,drawCallsSource:'unavailable',drawCallsFrame:null});assert.equal(pick({...stat,renderedFrames:0,completedDrawCalls:{...stat.completedDrawCalls,frame:-1}}).drawCallsSource,'legacy-30-frame-cache')});

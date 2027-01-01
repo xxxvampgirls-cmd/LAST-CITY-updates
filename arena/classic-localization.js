@@ -125,6 +125,8 @@ WASD / ↑↓←→ · ЛКМ: идти · SPACE: атака · C: камера 
 Рывок	Dash
 Спутник	Companion
 Ульта	Ultimate
++ Ульта	+ Ultimate
+Выбрать бесплатное развитие ульты	Choose a free ultimate upgrade
 Атака	Attack
 Башни · синие / красные	Towers · blue / red
 Герой · уровень / золото	Hero · level / gold

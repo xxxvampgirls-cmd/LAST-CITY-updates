@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createRequire} from 'node:module';import * as motion from '../arena/classic-motion.mjs';
+const B=createRequire(import.meta.url)(process.env.BABYLON_CJS||'/tmp/babylon.cjs'),V=B.Vector3;
+for(const [name,u,l,pole,end] of [['ordinary',.4,.25,[0,-1,0],[.36,.08,.12]],['too close',.4,.25,[0,-1,0],[.04,0,0]],['too far',.4,.25,[0,-1,0],[1.4,0,0]],['coincident',.4,.25,[0,-1,0],[0,0,0]],['collinear pole',.4,.25,[1,0,0],[.3,0,0]],['folded equal',.3,.3,[0,-1,0],[0,0,0]],['reverse',.4,.25,[-1,0,0],[-.2,0,0]],['short asymmetry',.015,.3,[0,0,0],[.1,.1,0]]]){
+ test(name+' feasible elbow and wrist with actual Babylon vectors',()=>{const start=V.Zero(),target=new V(...end),r=motion.solveMaykArmReach(B,start,target,u,l,V.Right(),new V(...pole));assert.ok(r);assert.ok(r.end.asArray().every(Number.isFinite)&&r.elbow.asArray().every(Number.isFinite));assert.ok(Math.abs(V.Distance(start,r.elbow)-u)<1e-6);assert.ok(Math.abs(V.Distance(r.elbow,r.end)-l)<1e-6);assert.ok(V.Distance(start,r.end)>Math.abs(u-l));assert.ok(V.Distance(start,r.end)<u+l);});
+}

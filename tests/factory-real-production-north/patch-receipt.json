@@ -1,0 +1,35 @@
+{
+  "sourceSnapshotsIdentical": true,
+  "sourceSHA": "4f1e19d02e81f207702b53bafa171d70f3aa775bd08f53d6d7b18e978d1bb9cd",
+  "sourceProfile": "R6-current-046115-046116",
+  "currentRows": 262,
+  "currentPoints": 16480,
+  "allHistoricalPostR6FingerprintsUnchanged": true,
+  "rows": [
+    {
+      "name": "edge-continuity-r6.mjs",
+      "old": "e7ba2dc0cbd047181759387b9d61f8f0112868caef502c5c3751101c66e7c863",
+      "new": "ca9cb42bdb548f9bb91c1cfc6162ad74fcb5342507c09f2a192eb6210120fdff",
+      "reverseExact": true
+    },
+    {
+      "name": "shoulder-wing.mjs",
+      "old": "f4a0cb8e6f0d2cc2432ff0e2e8959d9734a8ede1bb9335b2288a5354779bd8fc",
+      "new": "5714ade7e608adeb07d5c88a1f0ba3f9a14765702daba1e83e21cf20a701055e",
+      "reverseExact": true
+    },
+    {
+      "name": "lair-blend.mjs",
+      "old": "d88097a80c4791d79b2d41b4d9f74f8b76cbd7ff55de837491f07ce78839cd7d",
+      "new": "a6e4ca8f8273bf991048318535553eb1e112f65748a2c2bf980c06d6fa702558",
+      "reverseExact": true
+    },
+    {
+      "name": "local-contact.mjs",
+      "old": "aeed1986a60c9a2ac04317cf25ed96d750c86800c6ec9f8467554c8382d41c00",
+      "new": "75b6b34bc9a2fb19f7a50659ac80fc6bb3c2f3f0ff28550149e66466ed378536",
+      "reverseExact": true
+    }
+  ],
+  "defaultOldExact": true
+}

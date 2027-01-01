@@ -1,0 +1,175 @@
+{
+  "base": "802f0f71773c1309e3ae41f07ece44623aa239b2",
+  "tree": "a8643df914f064b6f81f4d15186cd7d7bdbea7ad",
+  "external": {
+    "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
+      "bytes": 901729,
+      "sha256": "e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c"
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js": {
+      "bytes": 9083440,
+      "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea"
+    }
+  },
+  "routes": {
+    "index.html": {
+      "sha256": "aad5d32d9aa2f9f0409a7f2af804767756039d1c7124f74b588a1f4163beab4a",
+      "blob": "081889072d514a3dae15b95c295c31424ad36272",
+      "bytes": 607681
+    },
+    "babylon-engine.mjs": {
+      "sha256": "34c51a62a05099b1e2bc8037f5f40e5871a0c0a8723d5ac5ae041ae8d4a61352",
+      "blob": "0b23ba75d006282ef45793f6f3bdca38a7f64a53",
+      "bytes": 150041
+    },
+    "classic-world.mjs": {
+      "sha256": "a8aef42647d8d31ad8b54bd6679a402239bcae085a67b16373e1a2cef6228a9f",
+      "blob": "f998643c93fcf66d689de981cf72b812dcf14eca",
+      "bytes": 166474
+    },
+    "classic-combat.mjs": {
+      "sha256": "1eec440f58348034bd0b53a65b9964cf943be27f28e7fa20f238dfbfc78ae337",
+      "blob": "90c3ff02152616cc3ebc8bef1c4fae083927d494",
+      "bytes": 11898
+    },
+    "atmosphere.mjs": {
+      "sha256": "56a788b1c96676243a2468810b2eb497445b14c339df38bb3e9f2a55d67dfdc2",
+      "blob": "62c354c85add50df91c63e8efd5f0cc1335ce914",
+      "bytes": 19606
+    },
+    "premium-architecture.mjs": {
+      "sha256": "86488d6e6ba2b3014f0402a1ca0c1b1e50ca9ca9608e87cc89914820799e4abc",
+      "blob": "5c7e0bfc2245c464a2a8c02e03bbb32f5b9adaa0",
+      "bytes": 6312
+    },
+    "sakura-ground-accents.mjs": {
+      "sha256": "6c78300a6e05044925b661beac4cc4c1ecce5093f6883276c575fe1c5f5e4bc2",
+      "blob": "da9914381364e17cb7c1c03570915405e2da8216",
+      "bytes": 3074
+    },
+    "living-night-palette.mjs": {
+      "sha256": "e9d76a3427f412da7d887454a695268040b65829442c80633b543fdcc95085b2",
+      "blob": "63d7fc5f86dee808d12802736fa3a0c35cba4cc0",
+      "bytes": 947
+    },
+    "mineral-outcrop.mjs": {
+      "sha256": "af0fe18e5088e3f014fc9247e1ae1ec269d91d8736e376ebf6215d385b435183",
+      "blob": "f7f7c9aea36b0c9d3ae7bac491a5f80734766271",
+      "bytes": 7950
+    },
+    "nature-night-garden-cover-v2.mjs": {
+      "sha256": "851521cf40eb260fd12fdd460232aa7f5579bfb8fae55c57e2e5c89dd7c5a578",
+      "blob": "26dad735054646e26cb9fda9cdf28b97b694942a",
+      "bytes": 7041
+    },
+    "living-combat-scars.mjs": {
+      "sha256": "8201713eecd5e63a739d4b62a683264764e0f77fd1a387e3f4796b8a9158a705",
+      "blob": "05d5ffa87e7c7ea9ebad9e9d53f7a28b9c47a1a1",
+      "bytes": 2580
+    },
+    "premium-effect-factory.mjs": {
+      "sha256": "e9b724880b1a26e20bc9194d14e1f6c1afefe38760b44535026f2f741a7e720f",
+      "blob": "13bb1a4b3fffd2417f589000c09f7bae35e1385f",
+      "bytes": 19580
+    },
+    "effect-visuals-catalog.mjs": {
+      "sha256": "a872a1a46f9b0de11a5092641895c1c540a7adc1806a33fb20c96c30ac7d6d04",
+      "blob": "8e67968db74e7961d414cb3cc7b9903cbc3d9629",
+      "bytes": 15411
+    },
+    "premium-combat-profile.mjs": {
+      "sha256": "e58069a5e9e75bbd0ae3ca6f44e88e15425b519ccd34524cd1f5f50f9d5653b4",
+      "blob": "caa790c31275243b847b74878b237c21d62f7ace",
+      "bytes": 614
+    },
+    "projectile-adapter.mjs": {
+      "sha256": "f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b",
+      "blob": "12b11b81473011c41b25b4f809e5f9ba8c3a7d88",
+      "bytes": 2675
+    },
+    "solar-ground-trace.mjs": {
+      "sha256": "da464dc96589933e727947876a9869d6507a80da9ca81ccc4a1bea49da65844b",
+      "blob": "07206bd2e7cead3662044b0f9f7b9fac4c269218",
+      "bytes": 4769
+    },
+    "classic-motion.mjs": {
+      "sha256": "33959112df13a17679c634061037e5489d1349f0b25c6a0a78cb281e6bfc6e33",
+      "blob": "c48892c393d55e84137fd05cc843f0e12fa08124",
+      "bytes": 42846
+    },
+    "classic-motion-transition.mjs": {
+      "sha256": "4e1e068cf8b07e030521f16e395c917569d88513654679442c2cd5ff34e8688c",
+      "blob": "9258b021083131c1902bc4c08a44c38bce7d16a4",
+      "bytes": 655
+    },
+    "classic-feet.mjs": {
+      "sha256": "b66e972288843fcaa9e09a42ffa1e8f5355f0882e2b52c20ea2635fc25c95ad1",
+      "blob": "caf40ca385ff21c36d6436b5b47c899514d9d762",
+      "bytes": 9907
+    },
+    "premium-sakura-blade.mjs": {
+      "sha256": "0afd9d3f044bc4bba161a98eb3bd5742e9d009ba82ffdddd0a6628b966d76c46",
+      "blob": "b009ccae939ea8fbfad968181847a16d4e6954b0",
+      "bytes": 5704
+    },
+    "classic-companion-rig.mjs": {
+      "sha256": "bfcb319151665db49d5bb1415ff078e2a6619e33d94bb8999fb3525eab8d67fb",
+      "blob": "fcc8732b210ebcaa8f2ec31f427c15671b5fce01",
+      "bytes": 12306
+    },
+    "classic/companions/buran.glb": {
+      "sha256": "5553e8b8ced276e1ab4adc787daee9e742563920224a72f4df635e02269e284c",
+      "blob": "e5c6a910b94fc6ca9e05072ae2a1d1c4a246417c",
+      "bytes": 3866292
+    }
+  },
+  "profileFlags": {
+    "premiumCombat": "1",
+    "premiumCharacters": "1",
+    "premiumArchitecture": "1",
+    "premiumArchitectureDetail": "1",
+    "sakuraGroundAccents": "1",
+    "livingNightPalette": "1",
+    "mineralOutcrops": "1",
+    "mineralGlow": "1",
+    "livingNightCover": "2",
+    "livingNightWest": "1",
+    "livingCombatScars": "1",
+    "smartCombatUI": "1",
+    "smartCombatAim": "1",
+    "minionTexture": "1",
+    "minionNeutralPigment": "1",
+    "natureVertexUpload": "1",
+    "bridges": "1",
+    "bridgeAssembly": "1",
+    "premiumRails": "1",
+    "lanternTorou": "1",
+    "lanternDedup": "1",
+    "ordinaryShrineGround": "1",
+    "legacyRuinContact": "1",
+    "westPrecinctRuin": "1",
+    "heroCoverAlpha": "1",
+    "heroCameraBinding": "1",
+    "flowerRootFit": "1",
+    "nature2": "1",
+    "integratedNature": "F",
+    "natureComposition": "1",
+    "productionPreview": "1",
+    "companionByteCache": "1",
+    "companionParsedCache": "1"
+  },
+  "changedRoutes": [
+    "index.html"
+  ],
+  "query": "productionPreview=1&hero=3&gpu=0&quality=Ultra&native=1&startupDetail=1&worldAudit=1&premiumArchitectureQA=1&natureVertexUploadQA=1&mineralGlowQA=1&renderCategories=1&audioLifecycle=0&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1",
+  "provenance": {
+    "scope": "Exactly inherited GPT unified PR233 merge 802f0f7 + verified opt-in Buran activation, one actual complete fixed-step native 5x5 with captured runtime/UI controls, no overrides or stale cache."
+  },
+  "indexSha256": "aad5d32d9aa2f9f0409a7f2af804767756039d1c7124f74b588a1f4163beab4a",
+  "indexBlob": "081889072d514a3dae15b95c295c31424ad36272",
+  "files": {
+    "run-final-preview.cjs": "29373809d5f9136b91f0a875a89af5ebafc106decb3170189eace8db8a7aa2a4",
+    "capture-final-preview.mjs": "f1a77800a7a5b3f0cc8765ea9934c42f0cc2b48e8d00e4174dcd9aa1280cf594",
+    "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551"
+  }
+}

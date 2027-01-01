@@ -1,0 +1,115 @@
+{
+  "base": "a71a22d0096f517f996798521b1166415fde208f",
+  "tree": "ae41a0953105f08d86cc7a9931feea603cbb687a",
+  "indexSha256": "dff5ce6d89974f243a779599d1d5fba415a0450f4895d85bdd100bdda683e180",
+  "query": "farview=1&farflora=1&resetCampLifecycle=1&stableFog=1&quality=Ultra&gpu=0&bridges=1&premiumRails=1&lanternTorou=1&lanternDedup=1&garden1100=0&bridgeAssembly=1&shaderOwnerWarmup=1&kickoffOwnerWarmup=1&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&nature2=1&minionLit=1&lightingAudit=0&westBridgeLampPilot=1&livingNightCover=2&shrineRoofGlow=1&startupDetail=1&integratedNature=F&localContact=1&outletFlowPreview=1&outletNativeAudit=0&westPrecinctRuin=1&westPrecinctPaint=1&heroLampAudit=0&heroCameraBinding=1&wetShoreContact=1&focalBridge=B&horizonCapIntegration=1&wetShoreNativeAudit=0&mirrorRuinContactAudit=0&wetReedAnchor=1&legacyRuinContact=1&legacyRuinNativeAudit=0&heroLampPilot=1&audioLifecycle=0&lairArtReview=1&outletPoolLip=1&plasmaStoneBase=1&reactorEnsemble=1&plasmaStoneGround=1&heroCoverAlpha=1&plasmaCrystalSilhouette=1&plasmaCrystalPigment=1&flowerRootAudit=0&flowerRootFit=1&ordinaryShrineNativeAudit=0&lairArtPreview=1&ordinaryShrineGround=1&terrainBoxCulling=1&minionTexture=1&minionNeutralPigment=1&livingNightWest=1&codex228House=1&native=1&renderCategories=1&premiumEffectFactory=1&premiumDuelArrival=0&premiumContactAccent=0&premiumSakuraBloom=0&livingNightWestThird=0&premiumOniWave=1&premiumOniWaveQA=1&smartCombatUI=1&smartCombatAim=1&hero=0&minionIvory=1&minionIvoryQA=1&motionWitness=1",
+  "external": {
+    "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
+      "bytes": 901729,
+      "sha256": "e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c"
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js": {
+      "bytes": 9083440,
+      "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea"
+    }
+  },
+  "files": {
+    "run.cjs": "2a5e63435ec693699f3c5f0084e2e1bfcdaf216bde004730026d724c03f20a95",
+    "capture-character.mjs": "f92d8ec012a92309dd23ba5a8228560d3afd391a4b83c19eff74333f7388c1de",
+    "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551",
+    "capture-west-checkpoints.mjs": "ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68",
+    "minion-ivory.test.mjs": "4fa6d60506c51ff1695bd2c84472d4d4aab7da4bfaf7d072b66036091838ee6c"
+  },
+  "indexBlob": "83397b461b8577d65e9062e89f90149a3b590367",
+  "provenance": {
+    "scope": "exact existing original minion atlas, direct warm ivory paint mask and paired read-only actual local Sakura motion; previous verified combat stack reused; no repeated combat test"
+  },
+  "priorNative": {
+    "archiveSHA256": "00d50cd9163e37e9da417c7ea7e222b47a58eac97a1d9f18ee375d7921e2aa28",
+    "receiptSHA256": "97932e5ba0c361737e0ebdef07315836f4c8a0ebaa9f922fe6785a8f198a02c5",
+    "passedExistingChecks": 16,
+    "missing": [
+      "purchaseGold",
+      "exactPurchaseDebit",
+      "level5Readiness",
+      "evolutionChoiceFree"
+    ],
+    "scope": "Prior actual input preserved; only absent economy observations targeted. Timing and physical profile remain HOLD."
+  },
+  "shopVisual": {
+    "previousCandidateSHA": "30cab7c865bf8dbe37cb85d41debd9d844614059f3c23aa5af1fa6a052f74984",
+    "scope": "Five original SVG icons, full name/price/numeric stats, both passive detail lines, mobile 320 CSS-pixel panel, no clipping or combat-control overlap. Explicit exact new candidate only."
+  },
+  "routes": {
+    "classic-combat.mjs": {
+      "file": "classic-combat.mjs",
+      "sha256": "cd2991d3a9120c1c78a9f1377951b41c784a3ce2d76935b2c8d059cfd0bb39f2",
+      "blob": "a3a9e3d95d9aa2c951723aea4df33250b9a1187a",
+      "bytes": 11816,
+      "originalBlob": "ceb650db1595b8c90c5e306983560489c35c15fc"
+    },
+    "atmosphere.mjs": {
+      "file": "atmosphere.candidate.mjs",
+      "sha256": "55dfa5b694b0ea1ecd4c2ad52d51bbe268a25dbc74c133b99d0195fd222ea64e",
+      "blob": "424c56fac6c8cb1390c583c39e24b834f9812e00",
+      "bytes": 19213,
+      "originalBlob": "e10a2e9f691fbe822218d3b8e5e550da246dbdb8"
+    },
+    "premium-effect-factory.mjs": {
+      "file": "premium-effect-factory.qa.mjs",
+      "sha256": "3444b01a6703ade1a0af207736007c533a6a2460b608873457acab2626606a44",
+      "blob": "f81a5ada745c10e9723f3c31426825fe6284b265",
+      "bytes": 15924,
+      "originalBlob": null
+    },
+    "effect-visuals-catalog.mjs": {
+      "file": "effect-visuals-catalog.mjs",
+      "sha256": "0f2025efde408377e6b3daa51385ec2891c2403c0cad7448ac4e8f73f5ebd690",
+      "blob": "b01af1b6b16f6b26da721fb20d6382b0d32863fa",
+      "bytes": 13146,
+      "originalBlob": null
+    },
+    "projectile-adapter.mjs": {
+      "file": "projectile-adapter.mjs",
+      "sha256": "f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b",
+      "blob": "12b11b81473011c41b25b4f809e5f9ba8c3a7d88",
+      "bytes": 2675,
+      "originalBlob": null
+    },
+    "index.html": {
+      "file": "index.candidate.html",
+      "sha256": "efd4978f74561623f391a35165b17c3bd2ce242646f56a5e317358070faeec6c",
+      "blob": "aa4e2dbf0289fbde93c1198f0b2601f095c1c89b",
+      "bytes": 593199,
+      "originalBlob": "83397b461b8577d65e9062e89f90149a3b590367"
+    },
+    "minion-texture.mjs": {
+      "file": "minion-texture.ivory.candidate.mjs",
+      "sha256": "b80f2e60f3fd9b3a0e5ff3602de8bdd6a048093c8e44937c31fa4bd47eedf16e",
+      "blob": "bfc16ade8b7d6e315d004c53345e2b969375d868",
+      "bytes": 6547,
+      "originalBlob": "2ab4a61db3f75fb78adb47129ba614ec67b633be"
+    },
+    "minion-ivory-pigment.mjs": {
+      "file": "minion-ivory-pigment.mjs",
+      "sha256": "87b63a50471e5c0c7739ca4543e35ea9aa99a74911fec77d4fbd8447d210130d",
+      "blob": "6178d8570259fc868a6067565a6321c1ea5ae2af",
+      "bytes": 1588,
+      "originalBlob": null
+    },
+    "babylon-engine.mjs": {
+      "file": "babylon-engine.motion.candidate.mjs",
+      "sha256": "16d24ab2227ac1e90549ca635ab7930c48cb4b742c9f0ad04b8c8ec8bfbdd417",
+      "blob": "64fe7aff08c26889047b967af5960774b9990b9b",
+      "bytes": 149445,
+      "originalBlob": "9676c4f272f9259b829019ce839099a242a614c7"
+    },
+    "motion-witness.mjs": {
+      "file": "motion-witness.mjs",
+      "sha256": "0459375255203e6b9cdf045bac3b8ca812bcf251909d8edbd4ec9ca173a61dbb",
+      "blob": "ab2f1ce8a394af41b8735aae666f01a304a85f00",
+      "bytes": 6243,
+      "originalBlob": null
+    }
+  }
+}

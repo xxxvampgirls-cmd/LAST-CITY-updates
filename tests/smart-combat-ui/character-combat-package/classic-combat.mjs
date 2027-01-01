@@ -1,0 +1,226 @@
+// Original double-sided LC mint. One mesh per batch, shared across drops.
+function mint(B,scene){
+ const parts=[];
+ function add(mesh,y,shade){
+  mesh.position.y=y;
+  const c=B.Color3.FromHexString(shade),rgba=[];
+  for(let i=0;i<mesh.getTotalVertices();i++)rgba.push(c.r,c.g,c.b,1);
+  mesh.setVerticesData(B.VertexBuffer.ColorKind,rgba);
+  parts.push(mesh);return mesh;
+ }
+ add(B.MeshBuilder.CreateCylinder('blank',{diameter:2,height:.25,tessellation:24},scene),0,'#d78b21');
+ for(const sign of [-1,1]){
+  add(B.MeshBuilder.CreateTorus('rim',{diameter:1.76,thickness:.14,tessellation:24},scene),.135*sign,'#ffdf68');
+  for(const [x,z,w,d] of [[-.47,0,.14,.83],[-.32,.35,.42,.14],[.10,0,.14,.83],[.31,-.35,.54,.14],[.31,.35,.54,.14]]){
+   const m=add(B.MeshBuilder.CreateBox('stamp',{width:w,height:.075,depth:d},scene),sign*.16,'#fff2a1');
+   m.position.x=x*sign;m.position.z=z;
+  }
+ }
+ return B.Mesh.MergeMeshes(parts,true,false);
+}
+export function treasury(B,scene,batch,put,mobile){
+ const coins=batch('LC ducats',mint(B,scene),'#382104',256);
+ coins.mat.disableLighting=false;coins.mat.diffuseColor=B.Color3.White();
+ coins.mat.specularColor=new B.Color3(1,.92,.52);coins.mat.specularPower=22;
+ const gem=batch('amber shards',B.MeshBuilder.CreatePolyhedron('amber',{type:1,size:1},scene),'#ff9d38',80);
+ gem.mat.disableLighting=false;gem.mat.diffuseColor=new B.Color3(.8,.61,.12);
+ const star=batch('mint glint',B.MeshBuilder.CreatePolyhedron('ray',{type:1,size:1},scene),'#fff4c1',mobile?100:220,.85);
+ star.mat.alphaMode=B.Engine.ALPHA_ADD;
+ return (v,height)=>{
+  if(!v.treasure)return;
+  const {drops,flights,now}=v.treasure;
+  function draw(c,f){
+   const age=now-c.born,u=Math.min(1,age/.55),t=Math.max(0,age-.55);
+   const large=c.tier==='lord',crystal=c.tier==='guardian';
+   const size=large?7.4:crystal?6.2:4.9;
+   const k=f?Math.min(1,(now-f.start)/.29):0,e=k*k*(3-2*k);
+   let x=c.x,z=c.y;
+   if(f){x+=(f.hero.x-x)*e;z+=(f.hero.y-z)*e}
+   if(Math.abs(x-v.cam.x)>v.cw/v.scale+120||Math.abs(z-v.cam.y)>v.ch/v.scale*2+120)return;
+   const bounce=t<.18?9*4*t/.18*(1-t/.18):t<.30?3*4*(t-.18)/.12*(1-(t-.18)/.12):0;
+   const y=height(x,z)+size+4*u*(1-u)*(large?68:37+c.seed%13)+bounce*(1-e)+23*4*k*(1-k)+e*17;
+   const s=size*(1-.6*k),spin=c.seed+u*8+Math.min(t,.34)*3+Math.sin(t*2+c.seed)*.22;
+   if(k<1){
+    if(crystal)put(gem,x,y,z,s*.8,s*1.6,s*.8,.1,spin,.1);
+    else put(coins,x,y,z,s,s,s,.9+u*Math.PI*2+.26*Math.cos(c.seed),spin,0);
+   }
+   const sparkle=Math.max(0,Math.cos(age*4+c.seed))**10;
+   if(sparkle>.15||k>.72){
+    const r=k>.72?Math.max(0,1-(now-f.start-.21)/.21)*10:sparkle*s;
+    put(star,x,y+s*.52,z,r,.45,.45);put(star,x,y+s*.52,z,.45,r*1.45,.45);
+   }
+  }
+  for(const c of drops)draw(c,null);
+  for(const f of flights)draw(f.coin,f);
+ };
+}
+
+// A tapered blade ribbon with a bright leading bevel and translucent tail.
+function ribbon(B,scene){
+ const m=new B.Mesh('cut',scene),v=new B.VertexData(),p=[],c=[],ix=[];
+ for(let i=0;i<=22;i++){
+  const u=i/22,a=(u-.5)*1.94,w=Math.pow(Math.sin(u*Math.PI),.65);
+  for(const r of [1-.21*w,1-.044*w,1]){
+   p.push(Math.cos(a)*r,.21*Math.sin(a*2),Math.sin(a)*r);
+   c.push(1,1,1,r===1?w:r>.91?.85*w:.03);
+  }
+  if(i)for(let j=i*3-3;j<i*3-1;j++)ix.push(j,j+1,j+3,j+1,j+4,j+3);
+ }
+ v.positions=p;v.colors=c;v.indices=ix;v.normals=[];B.VertexData.ComputeNormals(p,ix,v.normals);
+ v.applyToMesh(m);m.hasVertexAlpha=true;return m;
+}
+export function combat(B,scene,batch,put,sparks,debris,mobile){
+ const colors=['#ff7fa2','#56eaff','#ffbc62','#c4fc8c','#ffcf5c','#c19aff','#ef68ce','#66ffcd','#51a6ff','#ff6748','#ffd67e'];
+ const arcs=new Map(),bits=new Map();
+ function pool(style,cut=false){
+  const map=cut?arcs:bits;
+  if(!map.has(style)){
+   const mesh=cut?ribbon(B,scene):B.MeshBuilder.CreatePolyhedron('shard',{type:1,size:1},scene);
+   const b=batch('fx '+style,mesh,colors[style]||colors[1],cut?12:80,.84);
+   b.mat.alphaMode=B.Engine.ALPHA_ADD;b.mat.alpha=cut?.73:.52;map.set(style,b);
+  }
+  return map.get(style);
+ }
+ const smoke=batch('ash',B.MeshBuilder.CreateIcoSphere('dust',{radius:1,subdivisions:1},scene),'#896f60',40,.24);
+ const tau=Math.PI*2;
+ const update=(v,height)=>{
+  const quality=({Low:.35,Medium:.57,High:.82,Ultra:1})[v.fxBudget]||.7;
+  const density=quality*(mobile?.7:1)*(scene.getEngine().getFps()<43?.55:1);
+  const light=v.quietLight?.38:1;
+  const cam=v.cam;
+  for(const f of v.combatFx||[]){
+   const {a,mode,style=1,reach:r=24,angle=0}=f;
+   const p=1-f.life,life=f.life,x=a.x,z=a.y,y=height(x,z),age=p*f.max;
+   if(!mode&&!f.slash&&!f.destruction)continue;
+   const b=pool(style),count=Math.ceil(density*14);
+   if(f.destruction){
+    // Secondary pressure front and settling ash. Ground each parcel separately.
+    const extent=f.radius||46;
+    for(let j=0;j<count;j++){
+     const t=j*2.39996,d=extent*(1-life**3)*(.52+.44*(j%3)/2);
+     const X=x+d*Math.cos(t),Z=z+d*Math.sin(t),floor=height(X,Z);
+     const size=(4+16*Math.sin(p*Math.PI))*life;
+     put(smoke,X,floor+4+p*(13+2*j),Z,size,size*1.35,size,t,p,0);
+     if(p<.52)put(sparks,X,floor+5+Math.sin(p*6)*40,Z,light,9*life,light,t,p,p*4);
+    }
+   }
+   if(mode==='shell'||mode==='short'){
+    const mechanical=mode==='short';
+    for(let j=0;j<6;j++){
+     const t=j*tau/6+p*.35,d=r*(1-life**3);
+     const X=x+d*Math.cos(t),Z=z+d*Math.sin(t);
+     put(mechanical?b:debris,X,height(X,Z)+2+life*(8+Math.sin(Math.PI*p)*16),Z,
+       life*3,life*(mechanical?8:2),life*4,t,p*5,t+p*4);
+    }
+   }
+   if(f.slash&&style!==1){
+    const u=Math.min(1,age/f.windup),s=Math.min(1,Math.max(0,(u-.23)/.77));
+    const size=Math.min(78,Math.hypot(f.b.x-x,f.b.y-z)+3);
+    if(s>0)put(pool(style,true),x,y+23,z,size,22*s,size*light,0,-angle+1.09*(1-s),.13);
+   }
+   if(mode==='ultimate'){
+    const charging=age<f.windup,k=charging?age/f.windup:(age-f.windup)/.57;
+    const width=f.cone?Math.acos(.2)*2:tau;
+    const bloom=!charging&&v.premiumSakuraBlooms?.has(f);
+    const oniWave=!charging&&v.premiumOniWaves?.has(f);
+    // Codex PR230's existing live wave: capped cosmetic radius and eased
+    // outward phase. The true full stock cone and warning remain untouched.
+    const waveT=oniWave?Math.max(0,Math.min(1,k)):0;
+    const waveR=oniWave?Math.min(225,r)*(.34+.66*waveT*(2-waveT)):0;
+    const n=Math.ceil(22+density*19);
+    for(let j=0;j<=n;j++){
+     const t=angle+width*(j/n-.5),dx=Math.cos(t),dz=Math.sin(t);
+     const R=charging?r:r*(1+.04*k);
+     put(b,x+R*dx,height(x+R*dx,z+R*dz)+3,z+R*dz,1.1,charging?1+k:3.5*(1-k),R*width/n*.34,0,-t);
+     if(j%3===0){
+      const d=r*(charging?.22+.68*(1-k):Math.sqrt(k));
+      // After the original exact windup, the same inner shard instances
+      // form a five-petal wave. Outer range ring and charging phase untouched.
+      if(bloom){
+       const turn=t+k*.78,petal=(1+Math.cos(5*(turn-angle)))*.5;
+       const rr=r*(.22+.53*Math.sqrt(k))*(.62+.38*petal);
+       const pulse=Math.sin(k*Math.PI);
+       put(b,x+rr*Math.cos(turn),y+5+pulse*(20+20*petal),z+rr*Math.sin(turn),2+petal*1.5,(11+12*petal)*light*(1-.65*k),2+petal*1.5,.35,-turn,.5*pulse);
+      }else if(oniWave){
+       // Existing interior particle slots only: directional energy front
+       // with the original Codex narrower cosmetic arc and traveling sparks.
+       const u=angle+Math.PI*.62*(j/n-.5),i=j/3;
+       const rr=waveR*(.68+.3*Math.sin(i*7+v.time*4)),pulse=Math.sin(waveT*Math.PI);
+       const X=x+rr*Math.cos(u),Z=z+rr*Math.sin(u);
+       put(b,X,height(X,Z)+9+pulse*(9+i%5*3),Z,1.5+2*pulse,(5+12*pulse)*light*(1-.65*waveT),1.5+2*pulse,.18,-u,waveT);
+      }else put(b,x+d*dx,y+4+(charging?k*17:Math.sin(k*Math.PI)*30),z+d*dz,2,(charging?6:16*light)*(1-.6*k),2,0,-t,k);
+     }
+    }
+    if(!charging)for(let i=0;i<(f.cone?1:3);i++){
+     const d=r*(.24+.74*Math.sqrt(k));
+     if(bloom){
+      // Three existing blade ribbons become successive rose-colored brush
+      // strokes, held inside the authored attack reach. No additional draw.
+      const size=d*(i===0?1:i===1?.87:.73);
+      put(pool(style,true),x,y+16+i*3,z,size,(1-k)*48*light*(i===0?1.17:1),size,.12*(i-1),-angle+i*tau/3+k*2.55,.18*Math.sin(k*Math.PI));
+     }else if(oniWave){
+      // One existing cone ribbon, same pool/count; follow the Codex wave front
+      // inside the actual original attack reach, not a replacement hit zone.
+      put(pool(style,true),x,y+16,z,waveR,(1-waveT)*48*light,waveR,0,-angle,0);
+     }else put(pool(style,true),x,y+16,z,d,(1-k)*48*light,d,0,f.cone?-angle:i*tau/3+k*3,0);
+    }
+   }else if(mode==='guard'){
+    // Exact blocked-contact preview: turn the existing single feathered ribbon
+    // into a brief upright parry stroke. This is not a persistent shield.
+    if(v.premiumGuardAccents?.has(f)){
+     const sweep=22*(.68+.32*Math.sin(Math.PI*p)),rise=4*Math.sin(Math.PI*p);
+     put(pool(7,true),x,y+23+rise,z,sweep,22*(.65+.35*life),sweep,.92,Math.PI-angle+.36*(p-.5),.18);
+    }else put(pool(7,true),x,y+23,z,22,22,22,0,Math.PI-angle,.2);
+   }else if(mode==='dash'){
+    for(let j=-1;j<=1;j++)put(b,x+p*r*Math.cos(angle)-j*8*Math.sin(angle),y+7+j*3,z+p*r*Math.sin(angle)+j*8*Math.cos(angle),r*life,1,1,0,-angle);
+   }else if(mode||f.destruction){
+    const rising=mode==='rise'||mode==='soul',heavy=mode==='crush'||mode==='fracture'||f.destruction;
+    const recallAccent=mode==='rise'&&(r===36&&f.max===.72&&v.premiumRecallAccents?.has(f)||r===38&&f.max===.7&&v.premiumDuelArrivals?.has(f));
+    const base=y+(rising?1:mode==='short'?12:19);
+    for(let j=0;j<count;j++){
+     const t=j*2.39996+angle,d=r*(.32+j/count*.6)*(1-life*life);
+     const X=x+Math.cos(t)*d,Z=z+Math.sin(t)*d;
+     const Y=rising?base+p*(35+j*3):base+Math.sin(Math.PI*p)*(9+j*1.2)-p*13;
+     if(recallAccent){
+      // Repose exactly the original rise shards: inward curl, then upward.
+      // Same pool, count, material, original depth test and lifetime.
+      const turn=t+p*.85,rr=r*(.28+.40*j/count)*life**1.45;
+      const lift=base+12+p*(58+j*2),pulse=Math.sin(Math.PI*p);
+      put(j%4?b:sparks,x+Math.cos(turn)*rr,lift,z+Math.sin(turn)*rr,
+       (1+life*1.8)*light,life*(7+6*pulse),life*1.3,0,-turn,(j%3-1)*.27);
+     }else put(j%4?b:sparks,X,Y,Z,(1+life*6)*light,life*1.5,life*1.3,0,-t,rising?1.45:.65-p);
+     if(heavy&&j%3===0){
+      const size=3+life*4;
+      put(smoke,X,y+3+p*13,Z,size*(1+p),size,size,0,t,p);
+      put(debris,X,height(X,Z)+2+Math.abs(Math.sin(p*5))*life*22,Z,2*life,3*life,4*life,t,p*8,p*5);
+     }
+    }
+    if(heavy)for(let j=0;j<3;j++){
+     const d=r*(1-life*life);
+     // Three existing ground ribbons become an asymmetric fan of ink strokes
+     // aligned to actual contact angle. Same count/pool, all heavy shards and
+     // debris above remain untouched; heavy is not a critical hit.
+     if(v.premiumHeavyAccents?.has(f)){
+      const k=j===0?1:j===1?.82:.64,spread=j===0?0:j===1?-.95:.79;
+      put(pool(style,true),x,y+3+j*.45,z,d*k,7*life*light,d*k,0,-angle+spread+.18*p,0);
+     }else put(pool(style,true),x,y+3,z,d,7*life*light,d,0,j*tau/3,0);
+    }
+    if(p<.38&&!rising){
+     const shine=light*(1-p/.38);
+     put(b,x,base,z,15*shine,1,1,0,-angle,.62);
+     put(b,x,base,z,1,12*shine,1,0,-angle,.62);
+    }
+   }
+  }
+  for(const tower of v.towers||[]){
+   if(tower.hp<=0||tower.hp>tower.max*.4||Math.hypot(cam.x-tower.x,cam.y-tower.y)>650)continue;
+   for(let j=0;j<3;j++){
+    const u=(v.time*.52+j/3+tower.x)%1,s=3+u*5;
+    put(smoke,tower.x+7*u,height(tower.x,tower.y)+48+u*38,tower.y,s,s*1.35,s,0,u,0);
+   }
+  }
+ };
+ // Use the real ribbon batch to warm the shared vertex-alpha variant.
+ update.prepare=()=>pool(7,true);
+ return update;
+}

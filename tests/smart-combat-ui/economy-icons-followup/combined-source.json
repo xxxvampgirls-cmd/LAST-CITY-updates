@@ -1,0 +1,71 @@
+{
+  "scope": "exact isolated test-only index derivative",
+  "pins": {
+    "base": "dff5ce6d89974f243a779599d1d5fba415a0450f4895d85bdd100bdda683e180",
+    "controls": "9873307cbb68ba2c6c9b6acd449b0b1fa8b590d0be1e4636c4b631ffd3441d1f",
+    "shop": "9c5ddf3b4294e81c3e48663dd6ab6da7b2f7e82627ba0dd9f15eed2f97e95868"
+  },
+  "candidateIndex": {
+    "sha256": "30cab7c865bf8dbe37cb85d41debd9d844614059f3c23aa5af1fa6a052f74984",
+    "blob": "d9b20cd0c5ebc2182bf6bea94ad9c18a099d19b6",
+    "bytes": 572405
+  },
+  "edits": {
+    "controls": 5,
+    "shop": 6,
+    "disjoint": true
+  },
+  "baseRestore": true,
+  "controlsRestore": true,
+  "shopRestore": true,
+  "sourceRanges": {
+    "controls": [
+      [
+        769,
+        768
+      ],
+      [
+        3154,
+        3153
+      ],
+      [
+        3155,
+        3154
+      ],
+      [
+        4192,
+        4192
+      ],
+      [
+        4293,
+        4292
+      ]
+    ],
+    "shop": [
+      [
+        3964,
+        3964
+      ],
+      [
+        3970,
+        3970
+      ],
+      [
+        3972,
+        3972
+      ],
+      [
+        3984,
+        3984
+      ],
+      [
+        3987,
+        3987
+      ],
+      [
+        3992,
+        3992
+      ]
+    ]
+  }
+}

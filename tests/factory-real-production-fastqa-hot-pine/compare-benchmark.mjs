@@ -1,0 +1,18 @@
+import fs from 'node:fs';const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const [pa,pb,ph,out]=process.argv.slice(2),read=p=>{try{return JSON.parse(fs.readFileSync(p,'utf8'));}catch{return null;}},A=read(pa),B=read(pb),H=read(ph),all=[A,B,H],cfg=read(new URL('./pins.json',import.meta.url)),route=x=>x.split('?')[0];
+const norm=r=>Object.entries(r.sourceRows||{}).map(([k,v])=>[route(k),v.sha256,v.bytes,!!v.override]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
+const source=all.every(z=>z&&z.base===cfg.base&&z.tree===cfg.tree&&z.gates?.exactRoutes&&z.gates?.actualGame&&z.gates?.noErrors&&new URL(z.url).search===new URL(A.url).search&&same(norm(A),norm(z))&&same(A.externalRows,z.externalRows));
+const slots=r=>r?.benchmark?.frames||[],a=slots(A)[0],b=slots(B)[0],[ha,hb,ha2]=slots(H);
+const complete=slots(A).length===1&&slots(B).length===1&&slots(H).length===3&&all.every(r=>r.gates?.benchmarkCaptured===true&&r.benchmark?.final&&r.benchmark?.before&&r.benchmark?.captureWallMs>0&&r.loadWallMs>0&&r.navigationToReadyMs>0&&r.readyMs>0);
+const records=complete?[a,b,ha,hb,ha2]:[];
+const context=complete&&records.every(f=>f.native&&f.time===150&&f.phase==='day'&&f.camera.mode===0&&f.animationsEnabled===false&&['actor','camera','resolution','viewport','light'].every(k=>same(f[k],a[k]))&&['commit','zoom','quality','backend','dpr','draws','indices','shaderCount','shaderVariants','shaderKeysSha256'].every(k=>f[k]===a[k]));
+const pose=complete&&records.every(f=>f.poseSemanticSha256===a.poseSemanticSha256);
+const nav=complete&&all.every(r=>r.benchmark.before.nav.length===841&&same(r.benchmark.site,A.benchmark.site)&&['nav','footprints','heroRadius'].every(k=>same(r.benchmark.before[k],A.benchmark.before[k])&&same(r.benchmark.before[k],r.benchmark.final[k])));
+const binding=(f,on)=>Array.isArray(f?.pine)&&f.pine.length&&f.pine.every(r=>r.enabled===on&&r.vertices===3763&&r.sameGPU&&r.sourceMatches&&r.aliasMatches);
+const rollback=complete&&binding(a,false)&&binding(b,true)&&binding(ha,false)&&binding(hb,true)&&binding(ha2,false)&&same(ha.pine,ha2.pine)&&ha.sha256===ha2.sha256&&ha.poseSemanticSha256===ha2.poseSemanticSha256&&ha.sha256!==hb.sha256&&all.every(r=>{const x=r.benchmark.before.pine,y=r.benchmark.final.pine;return x.length===y.length&&x.every((v,i)=>['enabled','vertices','meshes','materials','textures','sameGPU','sourceMatches','aliasMatches'].every(k=>v[k]===y[i][k]));});
+const comparable=source&&complete&&context&&nav&&rollback,ready90=all.every(r=>r?.readyMs<=90000);
+const rows=all.map(r=>r?{pass:r.pass,loadWallMs:r.loadWallMs,navigationToReadyMs:r.navigationToReadyMs,readyMs:r.readyMs,captureWallMs:r.benchmark?.captureWallMs,perFrame:r.benchmark?.frameWall,switches:r.benchmark?.switches?.map(q=>({id:q.id,cpuMs:q.cpuMs,wallMs:q.wallMs})),strictReady:r.gates?.strictReady}:null);
+const total=r=>r.loadWallMs+r.benchmark.captureWallMs,old=complete?total(A)+total(B):null,hot=complete?total(H):null;
+const result={scope:'One exact existing pine package. Old=two fresh cold boots and one frame per arm; hot=one fresh boot plus A/B/A2 (extra rollback image). Matched source/camera/time/quality/nav/draw/indices/shader and exact hot rollback required for rate; pose equality separately reported because this is workflow timing, not exact cold-pixel/art comparison. Shared software runner, no device or general factory speed claim.',status:comparable?'COMPARABLE_WORKFLOW_BENCHMARK':'HOLD_NONCOMPARABLE',gates:{source,complete,context,pose,nav,rollback,ready90},rows,observedOldMs:old,observedHotMs:hot,measuredRate:comparable?old/hot:null};
+fs.writeFileSync(out,JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+if(!comparable)process.exitCode=1;

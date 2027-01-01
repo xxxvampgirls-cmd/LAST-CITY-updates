@@ -1,0 +1,54 @@
+// Attach to a running Classic Playwright test. Caller controls the exact match checkpoint.
+import {writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+
+export async function captureClassic(page,dir,label,checkpoint,commit){
+  if(!/^[a-zA-Z0-9_-]+$/.test(label)||!(/^[a-f0-9]{40}$/.test(commit))||!checkpoint)
+    throw Error('label, checkpoint and commit required');
+  const {image,...meta}=await page.evaluate(async()=>{
+    const B=window.BABYLON, stats=window.LAST_CITY_TEST?.performance()?.stats;
+    const target=document.getElementById('artScene');
+    const scenes=(B?.Engine?.Instances||B?.EngineStore?.Instances||[]).flatMap(e=>e.scenes).filter(s=>{
+      const c=s.activeCamera,p=stats?.cameraPosition;
+      return target&&!target.hidden&&!s.isDisposed&&s.getEngine().getRenderingCanvas()===target&&
+        c&&p&&c.mode===stats.cameraMode&&['x','y','z'].every(k=>Math.abs(c.position[k]-p[k])<.01);
+    });
+    if(scenes.length!==1)throw Error('missing or ambiguous match scene');
+    const scene=scenes[0];
+    const {captureLairStage}=await import('/capture-lair-stage.mjs');
+    if(!scene||scene.isDisposed||!scene.activeCamera||!scene.isReady())throw Error('scene not ready');
+    const engine=scene.getEngine(),canvas=engine.getRenderingCanvas();
+    const poseWitness=()=>scene.meshes.filter(m=>m.skeleton&&m.isEnabled()&&m.isVisible&&m.getTotalVertices()>0).map(m=>[m.uniqueId,m.name,Array.from(m.getWorldMatrix().m),Array.from(m.skeleton.getTransformMatrices(m))]).sort((a,b)=>a[0]-b[0]);
+    return new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>{scene.onAfterRenderObservable.remove(observer);reject(Error('no rendered frame'))},10000);
+      const observer=scene.onAfterRenderObservable.addOnce(()=>{
+        clearTimeout(timer);
+        try{
+          const cam=scene.activeCamera, actual=window.LAST_CITY_TEST.performance().stats;
+          if(!scene.isReady()||canvas.hidden||!actual.dayNight?.phase||cam.mode!==stats.cameraMode)
+            throw Error('unstable frame');
+          const lights=scene.lights.map(l=>[l.name,l.isEnabled(),l.intensity,l.diffuse?.asArray(),
+            l.specular?.asArray(),l.direction?.asArray(),l.position?.asArray(),l.range,l.radius]);
+          if(!lights.length||!canvas.width||!canvas.height)throw Error('missing lighting or canvas');
+          const shaderRows=[];const active=scene.getActiveMeshes();for(let i=0;i<active.length;i++){const m=active.data[i];for(const sub of m.subMeshes||[]){const e=sub.effect||sub._drawWrapper?.effect;if(!e||typeof e.defines!=='string')continue;const d=e.defines;shaderRows.push([m.material?.getClassName()||null,e.name||null,d]);}}const shaderSet=[...new Set(shaderRows.map(r=>JSON.stringify(r)))].sort();
+          resolve({image:canvas.toDataURL('image/png').split(',')[1],native:true,lair:captureLairStage(B,scene,window.naturePreviewInspect),shaderCount:shaderRows.length,shaderSet,
+            phase:actual.dayNight.phase,dayNight:actual.dayNight,dpr:devicePixelRatio,quality:actual.quality,
+            time:window.LAST_CITY_TEST.state().time,
+            actor:typeof player==='undefined'?null:{x:player.x,y:player.y,team:player.team},
+            zoom:typeof cameraZoom==='undefined'?null:cameraZoom,
+            viewport:[innerWidth,innerHeight],camera:{position:cam.position.asArray(),mode:cam.mode,view:Array.from(cam.getViewMatrix().m),projection:Array.from(cam.getProjectionMatrix().m)},
+            light:{lights,environment:scene.environmentIntensity,fog:[scene.fogMode,scene.fogDensity,scene.fogColor.asArray()],
+              exposure:scene.imageProcessingConfiguration.exposure},
+            backend:engine.isWebGPU?'WebGPU':'WebGL',resolution:[canvas.width,canvas.height],
+            draws:engine._drawCalls?.current??null,indices:scene.getActiveIndices(), poseRows:poseWitness(),animationsEnabled:scene.animationsEnabled,animatables:scene.animatables.map(a=>[a.masterFrame,a.paused??null])});
+        }catch(error){reject(error)}
+      });
+    });
+  });
+  const raw=Buffer.from(image,'base64'),name=label+'.png';
+  const {poseRows,shaderSet,...witness}=meta;const entry={...witness,shaderVariants:shaderSet.length,shaderKeysSha256:createHash('sha256').update(JSON.stringify(shaderSet)).digest('hex'),poseMeshCount:poseRows.length,poseSha256:createHash('sha256').update(JSON.stringify(poseRows)).digest('hex'),poseSemanticSha256:createHash('sha256').update(JSON.stringify(poseRows.map(r=>r.slice(1)).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))))).digest('hex'),name,checkpoint,commit,sha256:createHash('sha256').update(raw).digest('hex')};
+  writeFileSync(join(dir,name),raw,{flag:'wx'});
+  writeFileSync(join(dir,label+'.json'),JSON.stringify(entry,null,2),{flag:'wx'});
+  return entry;
+}

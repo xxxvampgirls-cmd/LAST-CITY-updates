@@ -57,6 +57,7 @@ const server=http.createServer((req,res)=>{
    });
    await page.goto(base+'/?quality=low',{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>typeof soundOn==='boolean'&&!!audioCtx);
+   assert.equal(await page.evaluate(()=>window.classicHUD.quality),'Low','explicit quality=low must select Low before testing premium audio');
    assert.equal(await page.evaluate(()=>soundOn),true);
    if(!(await page.evaluate(()=>classicAudioReady()))){
     await page.locator('#soundToggle').click();

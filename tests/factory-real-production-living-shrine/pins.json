@@ -1,0 +1,28 @@
+{
+  "base": "a71a22d0096f517f996798521b1166415fde208f",
+  "tree": "ae41a0953105f08d86cc7a9931feea603cbb687a",
+  "indexSha256": "dff5ce6d89974f243a779599d1d5fba415a0450f4895d85bdd100bdda683e180",
+  "indexBlob": "83397b461b8577d65e9062e89f90149a3b590367",
+  "external": {
+    "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
+      "bytes": 901729,
+      "sha256": "e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c"
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js": {
+      "bytes": 9083440,
+      "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea"
+    }
+  },
+  "query": "farview=1&farflora=1&resetCampLifecycle=1&stableFog=1&quality=Ultra&gpu=0&bridges=1&premiumRails=1&lanternTorou=1&lanternDedup=1&garden1100=0&bridgeAssembly=1&shaderOwnerWarmup=1&kickoffOwnerWarmup=1&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&nature2=1&minionLit=1&lightingAudit=0&westBridgeLampPilot=1&livingNightCover=2&shrineRoofGlow=1&startupDetail=1&integratedNature=F&localContact=1&outletFlowPreview=1&outletNativeAudit=0&westPrecinctRuin=1&westPrecinctPaint=1&heroLampAudit=0&heroCameraBinding=1&wetShoreContact=1&focalBridge=B&horizonCapIntegration=1&wetShoreNativeAudit=0&mirrorRuinContactAudit=0&wetReedAnchor=1&legacyRuinContact=1&legacyRuinNativeAudit=0&heroLampPilot=1&audioLifecycle=0&lairArtReview=1&outletPoolLip=1&plasmaStoneBase=1&reactorEnsemble=1&plasmaStoneGround=1&heroCoverAlpha=1&plasmaCrystalSilhouette=1&plasmaCrystalPigment=1&flowerRootAudit=0&flowerRootFit=1&ordinaryShrineNativeAudit=1&lairArtPreview=1&ordinaryShrineGround=1&terrainBoxCulling=1&minionTexture=1&minionNeutralPigment=1&livingNightWest=1&codex228House=1&native=1&renderCategories=1&hero=4&livingShrinePilot=1&livingShrineVisual=1&premiumEffectFactory=1&premiumSolarGround=1&premiumContactAccent=0&premiumSakuraBloom=0&livingNightWestThird=0&worldAudit=1",
+  "candidateIndex": {
+    "sha256": "47a446c0404178a8d77d37b8d4636f7d1e18cd1b5b36333405877d95e2d29a74",
+    "blob": "2db97ae98ed8b38da9c793953f71799815f00c25",
+    "bytes": 576779
+  },
+  "files": {
+    "run-native.cjs": "544aa45de66d85aa7b1e23978a316f58b756ad6bfde3cbde7da9a8295fe2be76",
+    "route-pins.json": "0c44f1ac5122bbc9896cf4c9e6e8e3bb0dcac291289e04b511fc973afbb4c623",
+    "capture-living-shrine.mjs": "db635df384569aec6f8616b60a3f072193fcd820bfd0aab162bdd0d6b61a584c",
+    "capture-shrine-classic.mjs": "162a30c6c27b2af076c56b08ec4df60923ab3b016a5e0d2e53fcb9869251a445"
+  }
+}

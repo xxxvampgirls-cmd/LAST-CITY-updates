@@ -1,0 +1,102 @@
+--- a/scripts/classic-fast-auto-qa.cjs
++++ b/tests/minion-los-1029/classic-fast-auto-qa-parity.cjs
+@@ -113,13 +113,15 @@
+  const page=await browser.newPage({ignoreHTTPSErrors:true,viewport:{width:1280,height:760}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(()=>{window.requestAnimationFrame=()=>0;Object.defineProperty(performance,'now',{value:()=>0});let seed=137;Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);});
+- if(process.env.CLASSIC_VENDOR_DIR)await page.route(/^https:\/\/cdn\.jsdelivr\.net\/npm\/(?:babylonjs|babylonjs-loaders)@9\.39\.0\//,r=>r.fulfill({path:path.resolve(process.env.CLASSIC_VENDOR_DIR||path.resolve(__dirname,'../../p95/vendor'),new URL(r.request().url()).pathname.split('/').pop()),contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}}));
++ const externalPins=require('./pins.json').external,routeEvidence={external:{},blockedMedia:0,blockedExternal:[]};
++ await page.route('**/*',async r=>{const u=r.request().url();if(/\.(?:mp3|ogg|wav|m4a|aac|flac|opus|mp4|webm)(?:\?|$)/i.test(u)){routeEvidence.blockedMedia++;return r.abort('blockedbyclient')}if(u.startsWith(origin+'/'))return r.continue();const pin=externalPins[u];if(!pin){routeEvidence.blockedExternal.push(u);return r.abort('blockedbyclient')}try{const response=await r.fetch({timeout:90000}),body=await response.body();assert.equal(response.status(),200);assert.equal(body.length,pin.bytes);assert.equal(crypto.createHash('sha256').update(body).digest('hex'),pin.sha256);routeEvidence.external[u]={bytes:body.length,sha256:pin.sha256};return r.fulfill({response,body})}catch(e){errors.push('external pin: '+e.message);return r.abort('blockedbyclient')}});
++
+  await page.addInitScript({content: 'window.__classicQaNightSample='+sampleNightHunt.toString()+';window.__classicQaNightDamage='+recordNightDamage.toString()+';'});
+- const res=await page.goto(origin+'/?v=fast-auto-qa&gpu=0'+(nightOption==='auto'?'':'&nightHunt='+nightOption)+(final04Option==='auto'?'':'&final04='+final04Option)+(teamCombo==='auto'?'':'&teamCombo='+teamCombo),{waitUntil:'domcontentloaded',timeout:55000});
++ const res=await page.goto(origin+'/?v=fast-auto-qa&gpu=0'+(nightOption==='auto'?'':'&nightHunt='+nightOption)+(final04Option==='auto'?'':'&final04='+final04Option)+(teamCombo==='auto'?'':'&teamCombo='+teamCombo)+'&bridges=1',{waitUntil:'domcontentloaded',timeout:55000});
+  const response=await res.body(), hash=crypto.createHash('sha1').update('blob '+response.length+'\0').update(response).digest('hex');
+  console.log('HTML',hash);if(process.env.EXPECT_INDEX)assert.equal(hash,process.env.EXPECT_INDEX,'deployment changed');
+  await page.waitForFunction(()=> typeof update==='function'&&typeof bot==='function'&&typeof window.ClassicHeroDrive?.reset==='function'&&!!document.querySelector('#lobby button'),null,{timeout:35000});
+- const r=await page.evaluate(({map,team,seed,species,speed,maxSeconds,scenario,qaMemory,nightOption,evolutionChoice,teamCombo,heroSlot,roster})=>{
++ const r=await page.evaluate(async ({map,team,seed,species,speed,maxSeconds,scenario,qaMemory,nightOption,evolutionChoice,teamCombo,heroSlot,roster})=>{
+   let x=seed>>>0; Math.random=()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296);
+   soundOn=false; want3D=false; selected=team*5+heroSlot;(profile.companions??={})[selected]=species;if(roster){for(let i=0;i<10;i++)profile.companions[i]=roster[i];profile.companions[selected]=species;}mapPick=map;const beforePets=JSON.stringify(profile.pets);begin('classic',1,false,true);const dt=tickDuration;
+   // Advance the actual match preparation, not a fabricated bypass.
+@@ -128,6 +130,33 @@
+   if(scenario==='pet-scout')player.petBattleXP=54;
+   const initial={teams:[heroes.filter(h=>h.team===0).length,heroes.filter(h=>h.team===1).length],towers:towers.length,base:bases.map(x=>x.hp),pos:heroes.map(x=>[x.x,x.y]),profileMatches:profile.matches};if(heroSlot)initial.heroSlot=heroSlot;if(roster){initial.companions=heroes.map(h=>h.companionSpecies);if(initial.companions.some((s,i)=>s!==(i===selected?species:roster[i])))throw Error('QA roster not applied: '+JSON.stringify(initial.companions));}
+   const metrics={},hits={},kills={},damage={},commands={},damageByCamp={},distanceByHero=heroes.map(()=>0),stuck={},positions=[],deathsByHero={},warns={},nearRivalTeamCombat={};
++  // QA-only observation of the actual fixed-step game. No authoritative object is modified.
++  // Graph references are serialized deterministically, preserving exact numeric values and cycles.
++  const encodeGraph=root=>{const seen=new Map();function walk(v){
++   if(v===null)return null;
++   if(typeof v==='number')return Number.isFinite(v)&&!Object.is(v,-0)?v:['number',Object.is(v,-0)?'-0':String(v)];
++   if(typeof v==='undefined')return ['undefined'];
++   if(typeof v==='string'||typeof v==='boolean')return v;if(typeof v==='bigint')return ['bigint',String(v)];if(typeof v==='function')return ['function'];
++   if(typeof v!=='object')return ['other',String(v)];
++   if(seen.has(v))return ['ref',seen.get(v)];const id=seen.size;seen.set(v,id);
++   if(Array.isArray(v))return ['array',id,v.map(walk)];
++   if(v instanceof Map)return ['map',id,[...v].map(([k,x])=>[walk(k),walk(x)])];
++   if(v instanceof Set)return ['set',id,[...v].map(walk)];
++   if(ArrayBuffer.isView(v))return ['typed',id,v.constructor.name,Array.from(v,walk)];
++   const proto=Object.getPrototypeOf(v);if(proto!==Object.prototype&&proto!==null)return ['opaque',id,Object.prototype.toString.call(v)];
++   return ['object',id,Object.keys(v).sort().map(k=>[k,walk(v[k])])];
++  }return JSON.stringify(walk(root))};
++  const ids=new WeakMap();let nextId=1;const objectId=o=>{if(!o||typeof o!=='object')return 0;if(!ids.has(o))ids.set(o,nextId++);return ids.get(o)};
++  const targetTrace={count:0,a:2166136261,b:2654435761},hitTrace={count:0,a:2166136261,b:2654435761};
++  const mix=(h,row)=>{const s=JSON.stringify(row);for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h.a=Math.imul(h.a^c,16777619)>>>0;h.b=(Math.imul(h.b^c,2246822519)+3266489917)>>>0}h.count++};
++  const nearBefore=near;near=function(a,list,r,filter){const q=nearBefore(a,list,r,filter);if((a?.kind==='minion'||a?.kind==='siege')&&(r===115||r===175))mix(targetTrace,[time,objectId(a),a.team,a.kind,a.x,a.y,a.hp,r,objectId(q),q?.kind,q?.team,q?.x,q?.y,q?.hp]);return q};
++  const authorityRows=[],traceRows=[];let nextAuthority=0;
++  function captureAuthority(label){
++   authorityRows.push(encodeGraph({label,time,score,over,settled,random:x,heroes,minions,towers,bases,camps,bosses,player,pet,foxes:classicFoxParty.foxes,night:nightHunt?.wolves??[],bridges:river?.bridgeState?.bridges,duel:duelSession,route,target,lockedTarget,pendingHits,fx,loot,flights,inventory,extraAtk,extraHp,spellCd,deaths,lordCaptures,lordSiege,navSearches,navExpanded,nextWave,nextChase,chaseUntil,goldTime,shownGold,autoUntil,economy:{coins:profile.coins,matches:profile.matches,wins:profile.wins,eggs:profile.eggs,challenge:profile.challenge}}));
++   traceRows.push([label,time,targetTrace.count,targetTrace.a,targetTrace.b,hitTrace.count,hitTrace.a,hitTrace.b]);
++  }
++  const digest=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(a.join('\n')))),x=>x.toString(16).padStart(2,'0')).join('');
++
+   const nightSupported=typeof nightHuntEnabled==='function'&&typeof nightTargets==='function',nightEnabled=nightSupported&&nightHuntEnabled();
+   if(nightOption==='1'&&!nightEnabled||nightOption==='0'&&nightEnabled)throw Error('Requested Night Hunt mode unavailable');
+   const nightAudit={supported:nightSupported,enabled:nightEnabled,samples:0,maxActive:0,maxPacks:[0,0],heroContacts:0,damageByTeam:[0,0]};
+@@ -140,7 +169,7 @@
+   if(evolutionChoice)heroUltimate=function(h,es){const ok=ultBefore(h,es);if(ok&&h===player){evolutionAudit.casts++;if(h.heroEvolution)evolutionAudit.afterChoice++}return ok};
+   hit=function(a,b,...p){const hp=b.hp, protectedBefore=b.kind==='tower'||b.kind==='base'?towerProtected(b):false;
+    const nightProtectedBefore=nightEnabled&&a.kind==='nightWolf'&&b.kind==='hero'&&nightProtected(b);
+-   const isPet=a===player&&p[1]===pet;const result=before(a,b,...p);
++   const isPet=a===player&&p[1]===pet;const result=before(a,b,...p);mix(hitTrace,[time,objectId(a),objectId(b),a.kind,b.kind,a.team,b.team,hp,b.hp,p[0]]);
+    if(nightEnabled)window.__classicQaNightDamage(a,b,hp,nightProtectedBefore,metrics,nightAudit);
+    if(isPet&&hp>b.hp){add(damageKinds,b.kind,hp-b.hp);if(p[0]===ClassicPetBattleProgress.profile(species)?.damage)procs.flameHits++;}
+    if(b.hp<hp){const k=a.kind+'→'+b.kind;add(hits,k);add(damage,k,hp-b.hp);
+@@ -161,7 +190,7 @@
+    return result;
+   };
+   bot=function(h,dt){const v=botBefore(h,dt);const k=h.aiHeal?'heal':h.aiPlan?.duty||(h.aiPlan?.target?.kind||h.aiPlan?.type||'none');add(commands,k);return v};
+-  if(player.companionSpecies!==species)throw Error('Expected fox: '+player.companionSpecies);const milestones={}, retained=[], procs={guard:0,slow:0,flame:0,flameHits:0}, damageKinds={};act('pet');if(!pet.summoned)throw Error('Summon failed');
++  if(player.companionSpecies!==species)throw Error('Expected fox: '+player.companionSpecies);const milestones={}, retained=[], procs={guard:0,slow:0,flame:0,flameHits:0}, damageKinds={};act('pet');if(!pet.summoned)throw Error('Summon failed');captureAuthority('initial');
+   const heap=()=>Number.isFinite(performance.memory?.usedJSHeapSize)?performance.memory.usedJSHeapSize:null;const startHeap=qaMemory?heap():null;const t0=Date.now(); let nextSample=0, steps=0;const pairStreak=new Map(),blockedStreak=new Map(),lastBossAlive=new Set(),lastBossWarn=new Map();
+   try{
+    while(!over&&time<maxSeconds){
+@@ -179,7 +208,7 @@
+      if(!living&&alive(player))retained.push([old||0,player.petBattleXP||0]);
+      if(player.petBattleLevel>1)milestones[player.petBattleLevel]??=+time.toFixed(2);
+    
+-    if(time+1e-6<nextSample)continue; nextSample+=.25;
++    if(time+1e-6<nextSample)continue; nextSample+=.25;if(time+1e-6>=nextAuthority){captureAuthority('sample');nextAuthority+=1;}
+     if(steps%5000===1)console.log('simTick',map,team,time);
+     if(nightEnabled)window.__classicQaNightSample(nightTargets(),w=>free(w.x,w.y,w.bodyRadius),w=>ClassicNightHunt.dryFootprint(river,w.x,w.y,w.bodyRadius),metrics,nightAudit);
+     for(let i=0;i<2;i++)if(!towerProtected(bases[i]))records.baseOpen[i]??=+time.toFixed(2);
+@@ -199,16 +228,17 @@
+     pairStreak.clear();for(const [k,v] of nextPairs)pairStreak.set(k,v);
+     }
+    }
+-  }finally{hit=before;bot=botBefore;heroUltimate=ultBefore;if(beforeCombo)comboFeedback=beforeCombo;}
++  }finally{hit=before;bot=botBefore;heroUltimate=ultBefore;near=nearBefore;if(beforeCombo)comboFeedback=beforeCombo;}
+   const final={xp:player.petBattleXP||0,level:player.petBattleLevel||1,coins:player.gold};
+   const out={map,name:M.name,team,seed,dt,speed,scenario,species,maxSeconds,nightAudit,qaHeap:qaMemory?{start:startHeap,end:heap()}:null,initial,time:+time.toFixed(2),wallMs:Date.now()-t0,over,settled,winner:bases[1].hp<=0?0:bases[0].hp<=0?1:null,baseHp:bases.map(b=>b.hp),score,towersDown:towers.filter(t=>!alive(t)).length,navSearches,navExpanded,profileMatches:profile.matches,result:$('result').querySelector('h2')?.textContent||null,metrics,hits,kills,commands,damageByCamp,distanceByHero:distanceByHero.map(Math.round),nearRivalTeamCombat,warns,lordCaptures,records,final,milestones,retained,procs,damageKinds};
++  captureAuthority('terminal');out.authority={schema:'minion-los-115-v1',sampleCount:authorityRows.length,sha256:await digest(authorityRows),traceSampleCount:traceRows.length,traceSha256:await digest(traceRows.map(r=>JSON.stringify(r))),targetTrace:{...targetTrace},hitTrace:{...hitTrace}};
+   if(teamCombo!=='auto')out.combo=comboAudit;
+   if(evolutionChoice){out.evolution={...evolutionAudit,final:player.heroEvolution??null};if(over&&player.lv>=5&&evolutionAudit.chosenAt===null)throw Error("Evolution was not selected")};
+   out.finalProfileChanged=beforePets!==JSON.stringify(profile.pets);
+   $('result').querySelector('[data-action="retry"],#again')?.click();
+   out.reset={time,xp:player.petBattleXP||0,level:player.petBattleLevel||1,summoned:pet.summoned};
+   return out;
+- },{map,team,seed,species,speed,maxSeconds,scenario,qaMemory,nightOption,evolutionChoice,teamCombo,heroSlot,roster});runs.push(r);console.log(JSON.stringify(r)); assert.deepEqual(r.initial.teams,[5,5]);assert.equal(r.initial.towers,18);if(r.over){assert.ok(r.settled&&r.winner!==null);assert.equal(r.profileMatches,r.initial.profileMatches+1);assert.equal(r.result,r.winner===team?'ПОБЕДА':'ПОРАЖЕНИЕ');assert.deepEqual(r.reset,{time:0,xp:0,level:1,summoned:false});}else assert.ok(maxSeconds<2400&&r.time+.01>=maxSeconds&&!r.settled,'match did not reach a natural victory before the limit');assert.equal(r.finalProfileChanged,false);assert.ok(!r.metrics.damagedProtectedStructure);assert.ok(!r.metrics.wolfProtectedHeroDamage);assert.ok(r.nightAudit.maxActive<=10&&r.nightAudit.maxPacks.every(n=>n<=5));assert.deepEqual(errors,[]);await page.close();}
++ },{map,team,seed,species,speed,maxSeconds,scenario,qaMemory,nightOption,evolutionChoice,teamCombo,heroSlot,roster});runs.push(r);console.log('ROUTE_EVIDENCE '+JSON.stringify(routeEvidence));console.log(JSON.stringify(r)); assert.deepEqual(r.initial.teams,[5,5]);assert.equal(r.initial.towers,18);if(r.over){assert.ok(r.settled&&r.winner!==null);assert.equal(r.profileMatches,r.initial.profileMatches+1);assert.equal(r.result,r.winner===team?'ПОБЕДА':'ПОРАЖЕНИЕ');assert.deepEqual(r.reset,{time:0,xp:0,level:1,summoned:false});}else assert.ok(maxSeconds<2400&&r.time+.01>=maxSeconds&&!r.settled,'match did not reach a natural victory before the limit');assert.equal(r.finalProfileChanged,false);assert.ok(!r.metrics.damagedProtectedStructure);assert.ok(!r.metrics.wolfProtectedHeroDamage);assert.ok(r.nightAudit.maxActive<=10&&r.nightAudit.maxPacks.every(n=>n<=5));assert.deepEqual(errors,[]);await page.close();}
+  const signature=({initial,profileMatches,wallMs,speed,qaHeap,...r})=>r;
+  for(const run of runs.slice(1))assert.deepEqual(signature(run),signature(runs[0]),'fixed-tick state differs at x'+run.speed);
+  console.log(JSON.stringify({match:[map,team,seed],speedResults:runs.map(r=>({speed:r.speed,simulatedSeconds:r.time,wallMs:r.wallMs,fasterThanRealtime:r.time/(r.wallMs/1000)}))}));

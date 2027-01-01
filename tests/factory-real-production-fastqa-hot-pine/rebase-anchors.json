@@ -1,0 +1,30 @@
+[
+  [
+    "  function geometry(name,data,mat){\n    const mesh=new B.Mesh(name,scene);data.applyToMesh(mesh);",
+    "  function geometry(name,data,mat,pineQA=false){\n    const mesh=new B.Mesh(name,scene);if(pineQA){const d=Object.assign(new B.VertexData(),data,{colors:null});d.applyToMesh(mesh);mesh.setVerticesData(B.VertexBuffer.ColorKind,data.colors,true,4);}else data.applyToMesh(mesh);"
+  ],
+  [
+    "          const d=new B.VertexData();d.positions=item.positions;d.normals=item.normals;d.colors=item.colors.slice();d.uvs=item.uvs;d.indices=item.levels[0];",
+    "          let natureItem=item,pineQA=null;\n          if(key==='pine'&&params.get('pineMaterial')==='1'){\n            const {pineMaterial}=await import('./pine-material.mjs?v=1');\n            const result=pineMaterial(item,{enabled:true});natureItem=result.item;\n            if(result.applied&&params.get('pineMaterialQA')==='1'){\n              const d0=new B.VertexData();d0.positions=item.positions;d0.colors=item.colors.slice();\n              pineQA={before:pigment(d0,key).data.colors,create:(await import('./pine-switch.mjs?v=1')).createPineColorSwitch};\n            }\n            if(typeof window!=='undefined')window.pineMaterialInspect=()=>({ok:result.ok,applied:result.applied,report:result.report||null,reason:result.reason||null});\n          }\n          const d=new B.VertexData();d.positions=natureItem.positions;d.normals=natureItem.normals;d.colors=natureItem.colors.slice();d.uvs=natureItem.uvs;d.indices=natureItem.levels[0];"
+  ],
+  [
+    "          art[key]={data:info.data,lods:item.levels};",
+    "          art[key]={data:info.data,lods:item.levels,...(pineQA?{pineQA:{...pineQA,after:info.data.colors.slice()}}:{})};"
+  ],
+  [
+    "  let naturePools=null,villageRuinMat=null,livingNightCoverActive=false;",
+    "  let naturePools=null,villageRuinMat=null,livingNightCoverActive=false;const pineQASwitches=[];"
+  ],
+  [
+    "      const mesh=geometry('classic / '+groupKey,data,chosenMat);",
+    "      const pineQA=key==='pine'&&art?.pineQA;\n      const mesh=geometry('classic / '+groupKey,data,chosenMat,!!pineQA);"
+  ],
+  [
+    "        ghost.setEnabled(false);batch.ghost=ghost\n",
+    "        ghost.setEnabled(false);batch.ghost=ghost\n        if(pineQA&&typeof window!=='undefined'){const qa=pineQA.create(B,mesh,ghost,{before:pineQA.before,after:pineQA.after,scene});pineQASwitches.push(qa);window.pineMaterialSwitch=pineQASwitches.every(q=>q.ok)?on=>{const prior=pineQASwitches.map(q=>q.state().enabled);try{return pineQASwitches.map(q=>q.switch(on));}catch(e){for(let i=0;i<pineQASwitches.length;i++)try{pineQASwitches[i].switch(prior[i]);}catch{}throw e;}}:undefined;window.pineMaterialSwitchInspect=()=>pineQASwitches.map(q=>q.ok?q.state():{ok:false,reason:q.reason});}\n"
+  ],
+  [
+    "  function clear(){\n",
+    "  function clear(){\n    if(typeof window!=='undefined'){delete window.pineMaterialSwitch;delete window.pineMaterialSwitchInspect;}pineQASwitches.length=0;\n"
+  ]
+]

@@ -1,0 +1,10 @@
+import {captureLairProvenance} from './capture-lair-provenance.mjs';import {vertexKinds} from './native-geometry-witness.mjs';
+export function captureLairStage(B,scene,inspect){
+ const fail=reason=>({ok:false,reason});try{const p=captureLairProvenance(B,scene,inspect),state=inspect()?.status?.localContact,per=state?.report?.perimeter,wing=state?.report?.wings,art=state?.lairArtReview?.report;if(!p.ok)return fail(p.reason||'native lair provenance missing');
+ const active=scene.getActiveMeshes(),visible=m=>{for(let i=0;i<active.length;i++)if(active.data[i]===m)return m.isEnabled()&&m.isVisible;return false;};
+ const meshes=scene.meshes.filter(m=>['garden sector 96:64','garden sector 0:32','night hunt connected stone lairs','night hunt mountain shoulder','valley shelf'].includes(m.name)).map(m=>({key:m.name+(m.name==='night hunt mountain shoulder'?(m.getVerticesData(B.VertexBuffer.PositionKind)[0]>1500?':east':':west'):''),vertices:m.getTotalVertices(),indices:m.getTotalIndices(),material:m.material?.name,attrs:vertexKinds(m),matrix:Array.from(m.getWorldMatrix().m),visible:visible(m),collision:m.checkCollisions,pickable:m.isPickable})).sort((a,b)=>a.key.localeCompare(b.key));
+ if(meshes.length!==6||new Set(meshes.map(m=>m.key)).size!==6)return fail('exact existing six procedural owner witness missing');
+ const report={r6:{ok:state?.ok===true,reason:state?.reason??null,profile:per?.contactProfile??null,points:per?.sourcePoints??null,blockers:per?.blockers?.length??null,wingBlockers:wing?.blockers?.length??null,archTriangles:state?.report?.arch?.newTriangles??null},r7:{ok:state?.lairArtReview?.ok===true,applied:state?.lairArtReview?.applied===true,points:art?.world?.points??null,blockers:art?.world?.blockers?.length??null,seams:art?.world?.sites?.map(q=>({site:q.site,mismatch:q.newHeightMismatch,degenerateUV:q.newDegenerateUV})),archTriangles:art?.architecture?.newTriangles??null}};
+ return {ok:true,provenance:p,report,meshes,resources:{meshes:scene.meshes.length,materials:scene.materials.length,textures:scene.textures.length,lights:scene.lights.length}};
+ }catch(e){return fail(String(e.message||e));}
+}

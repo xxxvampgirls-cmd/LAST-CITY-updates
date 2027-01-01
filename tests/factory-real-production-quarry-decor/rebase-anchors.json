@@ -1,0 +1,22 @@
+[
+  [
+    "import {captureMirrorRuinContact} from './mirror-contact-audit.mjs';",
+    "import {prepareQuarryDecorVisibility} from './quarry-decor-visibility.mjs';\nimport {captureMirrorRuinContact} from './mirror-contact-audit.mjs';"
+  ],
+  [
+    "  let naturePools=null,villageRuinMat=null,livingNightCoverActive=false;",
+    "  let naturePools=null,villageRuinMat=null,livingNightCoverActive=false;let quarryDecorPreview=null;"
+  ],
+  [
+    "  function clear(){\n",
+    "  function clear(){\n    quarryDecorPreview=null;if(typeof window!=='undefined'){delete window.setQuarryDecorPreview;delete window.quarryDecorPreviewInspect;}\n"
+  ],
+  [
+    "    const outletPlan=populate(layout,w.index,w,p);",
+    "    const outletPlan=populate(layout,w.index,w,p);\n    if(w.index===0&&p.get('quarryKit')==='C'&&p.get('quarryDecorCleanupQA')==='1'){\n      const q=prepareQuarryDecorVisibility(w,batches,{enabled:true});natureStatus.quarryDecorCleanup={ok:q.ok,reason:q.reason||null};\n      if(q.ok){quarryDecorPreview=q;window.setQuarryDecorPreview=on=>{const ok=q.set(on);lastX=NaN;return ok;};window.quarryDecorPreviewInspect=()=>q.status();}\n    }"
+  ],
+  [
+    "        for(const a of b.items){\n          const x=a.x-cx,y=a.y-cy",
+    "        for(const a of b.items){\n          if(quarryDecorPreview?.hide(b,a))continue;\n          const x=a.x-cx,y=a.y-cy"
+  ]
+]

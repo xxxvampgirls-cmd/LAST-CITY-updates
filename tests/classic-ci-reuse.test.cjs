@@ -1,0 +1,74 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {scopeFingerprint,validateFullJobs,readReuseReceipt,findRecentGenericReceipt}=require('../scripts/classic-ci-scope.cjs');
+const H='a'.repeat(40),M='b'.repeat(40),A='c'.repeat(40),W='d'.repeat(40),X='e'.repeat(40),Y='f'.repeat(40),repo='xxxvampgirls-cmd/LAST-CITY-updates';
+const row=(path,hash=X)=>'100644 blob '+hash+'\t'+path+'\0';
+const fingerprints=(changes={},refs='')=>scopeFingerprint((...args)=>{
+ if(args[0]==='ls-tree')return row('arena/index.html',changes.runtime??X)+row('tests/classic-browser.cjs',changes.test??X)+row('.github/workflows/classic-browser.yml',changes.workflow??X)+row('scripts/classic-ci-scope.cjs',changes.guard??X)+row('tests/smart-combat-ui/new/native.cjs',changes.target??X)+row('TASK_QUEUE.md',changes.doc??X);
+ if(args[0]==='rev-parse')return args[1].endsWith(':arena')?A:W;
+ if(args[0]==='grep')return refs;
+ throw Error(args.join(' '));
+},M);
+test('fingerprint excludes only independent fixtures and known coordination notes; every actual generic input counts',()=>{
+ const a=fingerprints();
+ assert.equal(a.fingerprint,fingerprints({target:Y,doc:Y}).fingerprint);
+ for(const key of ['runtime','test','workflow','guard'])assert.notEqual(a.fingerprint,fingerprints({[key]:Y}).fingerprint);
+ assert.throws(()=>fingerprints({},M+':tests/classic-browser.cjs\0'),/references/i);
+});
+const required={
+ 'qa-scope':['Exact generic CI scope (fail closed to full)'],
+ 'browser':['Run node tests/classic-browser.cjs'],
+ 'browser-preflight':['Run node scripts/classic-hero-cache-manifest.cjs --check','Run node --test tests/classic-match-hero-cache.test.mjs tests/classic-archive-exclusion.test.cjs','Run node --test tests/classic-kickoff.test.cjs tests/classic-recall.test.cjs','Run node --test tests/classic-premium-mixer.cjs tests/classic-menu-music.test.cjs','Run node tests/classic-premium-browser.cjs','Run node --test tests/classic-lobby-maprail.cjs','Run node --test tests/classic-experiment-defaults.cjs tests/classic-nav-cost-prune.test.cjs','Run node tests/classic-lobby-maprail-browser.cjs','Run node --test tests/classic-ice-highlands.test.cjs tests/classic-ice-wind.test.cjs tests/classic-snow-tracks.test.mjs tests/ice-citadel-art.test.mjs tests/ice-summit-art.test.mjs','Run node tests/classic-map-strategy-browser.cjs','Run node --test tests/classic-recorded-contacts.cjs','Run node tests/classic-recorded-contact-browser.cjs','Run node --test tests/classic-frontline-audio.cjs','Run node tests/classic-frontline-audio-browser.cjs','Run node tests/classic-loader.cjs'],
+ 'classic-stage (audio)':['Combat and economy audio'],
+ 'classic-stage (lobby)':['Real lobby choreography','Bilingual mobile UI, gameplay and development status'],
+ 'classic-stage (behavior)':['Companions and neutral encounters'],
+ 'classic-stage (behavior-pets)':['Companion personality and rig regression'],
+ 'classic-stage (behavior-final04)':['Grounded hero death regression','Final04 Sakura model preview'],
+ 'classic-stage (frame-pacing)':['Night Hunt and squirrel presentation','Foreground frame timing'],
+ 'classic-stage (minion-readability)':['Readable minions in mobile Sakura combat','Actual shader lifetime and preflight','Third-person camera and MOBA default','Recorded 3D match footage','Earned companion cosmetic showcase','Unified progression and legacy reward presentation']
+};
+const jobs=Object.entries(required).map(([name,steps],i)=>({id:i+1,name,status:'completed',conclusion:'success',steps:steps.map(name=>({name,status:'completed',conclusion:'success'}))}));
+test('all ten real jobs must pass with required actual step successes, not skipped/cancelled or synthetic green',()=>{
+ assert.equal(validateFullJobs(jobs),true);
+ for(const bad of [jobs.slice(0,-1),jobs.map((j,i)=>i===1?{...j,conclusion:'skipped'}:j),jobs.map((j,i)=>i===6?{...j,steps:j.steps.slice(0,-1)}:j),jobs.map((j,i)=>i===3?{...j,steps:j.steps.map(s=>({...s,conclusion:'skipped'}))}:j),jobs.concat(jobs[0])])assert.equal(validateFullJobs(bad),false);
+});
+const fp={fingerprint:'1'.repeat(64),arena:A,workflow:W};
+const receipt={schema:2,mode:'full',runId:123,head:H,merge:M,...fp};
+const run={id:123,event:'pull_request',head_branch:'dot/classic-1811-lab046-playable',head_sha:H,name:'Classic browser match',path:'.github/workflows/classic-browser.yml',status:'completed',conclusion:'success',repository:{full_name:repo},head_repository:{full_name:repo}};
+test('only exact immutable full receipt from workflow log can be reused',()=>{
+ const log='2027-01-01T00:00:00Z QA_REUSE_RECEIPT '+JSON.stringify(receipt);
+ assert.deepEqual(readReuseReceipt(log,run,fp),receipt);
+ for(const x of [{mode:'reused'},{runId:124},{fingerprint:'2'.repeat(64)},{head:Y},{merge:'bad'},{arena:Y},{workflow:Y}])assert.equal(readReuseReceipt('QA_REUSE_RECEIPT '+JSON.stringify({...receipt,...x}),run,fp),null);
+ assert.equal(readReuseReceipt(log+'\n'+log,run,fp),null);
+});
+test('API selector checks exact same-repo run and full real jobs before reading receipt; fail closed on unavailable or fabricated data',async()=>{
+ const api=async(path,mode)=>{if(path.includes('/runs?'))return {workflow_runs:[run]};if(path.endsWith('/jobs?filter=latest'))return {jobs};if(mode==='text')return 'QA_REUSE_RECEIPT '+JSON.stringify(receipt);throw Error(path)};
+ const r=await findRecentGenericReceipt(api,fp,999);assert.equal(r.runId,123);
+ for(const b of [async()=>{throw Error('offline')},async(path,mode)=>path.includes('/runs?')?{workflow_runs:[{...run,head_repository:{full_name:'other/repo'}}]}:api(path,mode),async(path,mode)=>path.endsWith('/jobs?filter=latest')?{jobs:jobs.slice(0,-1)}:api(path,mode)])assert.equal(await findRecentGenericReceipt(b,fp,999),null);
+ assert.equal(await findRecentGenericReceipt(api,fp,123),null);
+});
+const {exactCurrentScope}=require('../scripts/classic-ci-scope.cjs');
+const P='1'.repeat(40),MAIN='2'.repeat(40),STALE='3'.repeat(40);
+function exactFixture({note='Scoped native fixture [CF-Pages-Skip] [skip render]',changes='A\0tests/smart-combat-ui/next.cjs\0',mainChanges='M\0TASK_QUEUE.md\0',base=STALE,comparison={status:'ahead',behind_by:0,merge_base_commit:{sha:STALE},base_commit:{sha:STALE}}}={}){
+ const event={number:223,pull_request:{number:223,title:'TEST ONLY',body:'Preview only',head:{sha:H,ref:'dot/classic-1811-lab046-playable',repo:{full_name:repo}},base:{sha:base,ref:'main',repo:{full_name:repo}}}};
+ const git=(...a)=>{
+  if(a[0]==='rev-parse')return a[1]==='HEAD'?M:a[1]==='FETCH_HEAD'?MAIN:a[1].endsWith(':arena')?A:W;
+  if(a[0]==='cat-file')return 'tree '+A+'\n'+(a[2]===M?[MAIN,H]:[P]).map(x=>'parent '+x).join('\n')+'\n\n';
+  if(a[0]==='config')return 'https://github.com/'+repo;
+  if(a[0]==='ls-remote')return MAIN+'\trefs/heads/main';
+  if(a[0]==='fetch')return '';
+  if(a[0]==='merge-base')throw Error('historic base beyond shallow history');
+  if(a[0]==='ls-tree')return row('arena/index.html')+row('tests/classic-browser.cjs')+row('scripts/classic-ci-scope.cjs')+row('.github/workflows/classic-browser.yml')+row('TASK_QUEUE.md');
+  if(a[0]==='grep')return '';
+  if(a[0]==='show')return note;
+  if(a[0]==='diff')return a.includes(P)?changes:mainChanges;
+  throw Error(a.join(' '));
+ };
+ return {git,event,eventName:'pull_request',mergeSha:M,api:async()=>comparison};
+}
+test('stale event base requires authenticated exact ancestry, not merely an asserted parent; releases or runtime changes cannot reuse',async()=>{
+ const a=await exactCurrentScope(exactFixture());assert.equal(a.eligible,true);assert.match(a.relation,/GitHub compare/);
+ for(const x of [{changes:'M\0arena/index.html\0'},{note:'Release candidate [CF-Pages-Skip] [skip render]'},{note:'unmarked'},{mainChanges:'M\0unknown.txt\0'}])assert.equal((await exactCurrentScope(exactFixture(x))).eligible,false);
+ for(const x of [{comparison:{status:'diverged',behind_by:1,merge_base_commit:{sha:Y},base_commit:{sha:STALE}}},{comparison:{status:'ahead',behind_by:0,merge_base_commit:{sha:Y},base_commit:{sha:STALE}}}])await assert.rejects(()=>exactCurrentScope(exactFixture(x)),/ancestry/);
+ const e=exactFixture();e.event.pull_request.head.repo.full_name='other/repo';await assert.rejects(()=>exactCurrentScope(e),/not authorized/);
+});

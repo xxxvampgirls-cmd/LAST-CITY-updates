@@ -1,0 +1,56 @@
+{
+  "base": "a71a22d0096f517f996798521b1166415fde208f",
+  "tree": "ae41a0953105f08d86cc7a9931feea603cbb687a",
+  "indexSha256": "dff5ce6d89974f243a779599d1d5fba415a0450f4895d85bdd100bdda683e180",
+  "query": "farview=1&farflora=1&resetCampLifecycle=1&stableFog=1&quality=Ultra&gpu=0&bridges=1&premiumRails=1&lanternTorou=1&lanternDedup=1&garden1100=0&bridgeAssembly=1&shaderOwnerWarmup=1&kickoffOwnerWarmup=1&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&nature2=1&minionLit=1&lightingAudit=0&westBridgeLampPilot=1&livingNightCover=2&shrineRoofGlow=1&startupDetail=1&integratedNature=F&localContact=1&outletFlowPreview=1&outletNativeAudit=0&westPrecinctRuin=1&westPrecinctPaint=1&heroLampAudit=0&heroCameraBinding=1&wetShoreContact=1&focalBridge=B&horizonCapIntegration=1&wetShoreNativeAudit=0&mirrorRuinContactAudit=0&wetReedAnchor=1&legacyRuinContact=1&legacyRuinNativeAudit=0&heroLampPilot=1&audioLifecycle=0&lairArtReview=1&outletPoolLip=1&plasmaStoneBase=1&reactorEnsemble=1&plasmaStoneGround=1&heroCoverAlpha=1&plasmaCrystalSilhouette=1&plasmaCrystalPigment=1&flowerRootAudit=0&flowerRootFit=1&ordinaryShrineNativeAudit=0&lairArtPreview=1&ordinaryShrineGround=1&terrainBoxCulling=1&minionTexture=1&minionNeutralPigment=1&livingNightWest=1&codex228House=1&native=1&renderCategories=1&smartCombatUI=1&smartCombatAim=1",
+  "external": {
+    "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
+      "bytes": 901729,
+      "sha256": "e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c"
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js": {
+      "bytes": 9083440,
+      "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea"
+    }
+  },
+  "candidateIndex": {
+    "sha256": "385f97efe5b8f7e6dee918957c28bb620ec3d78638fa353854a8a0e23923dddf",
+    "blob": "43bd9ae53c0b3300ad849176e86108ef2023c7ea",
+    "bytes": 590040
+  },
+  "files": {
+    "run.cjs": "edddea799fc5ad8c6f55d87cdbb61950dc2c4dabcaae98b9fabb9e10040b7818",
+    "quick-progress.mjs": "9e8c82c135000360e96de833beab98c3c1eb6a7c999bb55231d6c9ead2ea0ad9",
+    "index.candidate.html": "385f97efe5b8f7e6dee918957c28bb620ec3d78638fa353854a8a0e23923dddf",
+    "babylon-engine.candidate.mjs": "142ba5c3160d32a9e2fc86cd768cf9bbcd9e8605c4b5eaa2c032e0b1c2013f86"
+  },
+  "indexBlob": "83397b461b8577d65e9062e89f90149a3b590367",
+  "provenance": {
+    "scope": "root exact combined quick+Oni and startup source, no other override",
+    "referenceIconsSHA": "2cbb583dce285d85e04591eddd9053f1282f583bb16ad68e35f230ca01b5f31f",
+    "combinedSHA": "8e6ec0c3d9a26cedaea9c4035a6bbea5fa443c05408de1b62c9a2bebb0fa5585",
+    "startupSHA": "385f97efe5b8f7e6dee918957c28bb620ec3d78638fa353854a8a0e23923dddf"
+  },
+  "priorNative": {
+    "archiveSHA256": "00d50cd9163e37e9da417c7ea7e222b47a58eac97a1d9f18ee375d7921e2aa28",
+    "receiptSHA256": "97932e5ba0c361737e0ebdef07315836f4c8a0ebaa9f922fe6785a8f198a02c5",
+    "passedExistingChecks": 16,
+    "missing": [
+      "purchaseGold",
+      "exactPurchaseDebit",
+      "level5Readiness",
+      "evolutionChoiceFree"
+    ],
+    "scope": "Prior actual input preserved; only absent economy observations targeted. Timing and physical profile remain HOLD."
+  },
+  "shopVisual": {
+    "previousCandidateSHA": "30cab7c865bf8dbe37cb85d41debd9d844614059f3c23aa5af1fa6a052f74984",
+    "scope": "Five original SVG icons, full name/price/numeric stats, both passive detail lines, mobile 320 CSS-pixel panel, no clipping or combat-control overlap. Explicit exact new candidate only."
+  },
+  "candidateEngine": {
+    "sha256": "142ba5c3160d32a9e2fc86cd768cf9bbcd9e8605c4b5eaa2c032e0b1c2013f86",
+    "blob": "cfee7bebea7352b8e26a6ac4221f747b1b373886",
+    "bytes": 149699
+  },
+  "engineOriginalBlob": "9676c4f272f9259b829019ce839099a242a614c7"
+}

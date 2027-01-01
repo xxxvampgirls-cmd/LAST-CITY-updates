@@ -1,3 +1,5 @@
+import {terrainSummary,installDeviceTerrainExport} from './terrain-device-export.mjs?v=1';
+import {summarizeRenderDetail} from './classic-render-detail.mjs?v=0467detail1';
 /** Opt-in foreground frame pacing diagnostics. This is not GPU completion timing. */
 export function summarizeFrameTimes(times) {
   if (!times.length) return null;
@@ -31,7 +33,38 @@ export function createFrameSample(durationMs) {
   };
 }
 
-export function installFrameBench({ inMatch, ready, matchId, snapshot }) {
+/** Completion-to-completion attribution. Outside-loop is not GPU time:
+ * it contains scheduling, cap waits, browser work and earlier diagnostic overhead. */
+export function createStallTrace({capacity=12,thresholdMs=50,renderDetail=false}={}) {
+  capacity=Math.max(1,Math.min(40,Math.floor(capacity)||12));
+  let previous=null,previousContext=null,stalls50=0,unattributedStalls=0;
+  const worst=[];
+  return {
+    frame(now,phase) {
+      if(!Number.isFinite(now)||previous!==null&&now<=previous)return;
+      const context=phase?.context??null;
+      if(previous!==null&&now-previous>=thresholdMs) {
+        const intervalMs=now-previous;
+        const valid=phase&&[phase.begin,phase.preEnd,phase.simEnd,phase.drawEnd,phase.end].every(Number.isFinite)
+          &&previous<=phase.begin&&phase.begin<=phase.preEnd&&phase.preEnd<=phase.simEnd
+          &&phase.simEnd<=phase.drawEnd&&phase.drawEnd<=phase.end&&phase.end===now;
+        stalls50++;
+        if(!valid)unattributedStalls++;
+        const row={intervalMs, outsideLoopMs:valid?phase.begin-previous:null,
+          preMs:valid?phase.preEnd-phase.begin:null,simMs:valid?phase.simEnd-phase.preEnd:null,
+          drawMs:valid?phase.drawEnd-phase.simEnd:null,uiMs:valid?phase.end-phase.drawEnd:null,
+          context,previousContext};
+        if(renderDetail)row.renderStages=valid?summarizeRenderDetail(phase):null;
+        worst.push(row);worst.sort((a,b)=>b.intervalMs-a.intervalMs);if(worst.length>capacity)worst.pop();
+      }
+      previous=now;previousContext=context;
+    },
+    report(){return {note:'Completion interval = outside-loop + pre + simulation + draw (including render preparation and overlay) + UI. Outside-loop includes scheduling and cap waits; CPU wall time, not GPU completion. Null means no valid phase trace.',
+      ...(renderDetail?{renderStagesNote:"Exclusive CPU wall stages total drawMs; resizeMs includes size decision and setSize if resized; compile callbacks observed during scene.render only, nested not additive, null unsupported/incomplete; not GPU completion."}:{}),stalls50,unattributedStalls,worstFrames:worst.slice()};}
+  };
+}
+
+export function installFrameBench({ inMatch, ready, matchId, snapshot, categoryReport, stallTrace = false, renderDetail = false }) {
   const panel = document.createElement('div');
   panel.id = 'classicFrameBench';
   panel.setAttribute('aria-label', 'Замер кадров Classic');
@@ -61,7 +94,7 @@ export function installFrameBench({ inMatch, ready, matchId, snapshot }) {
     const durationMs = Number(select.value) * 1000;
     report = null;
     copy.hidden = true;
-    attempt = { sample: createFrameSample(durationMs), match: matchId(), durationMs, start: snapshot() };
+    attempt = { sample: createFrameSample(durationMs), match: matchId(), durationMs, start: snapshot(), categoryStart:categoryReport?performance.now():null, trace:stallTrace?createStallTrace({renderDetail}):null };
     select.disabled = true;
     start.textContent = 'Отменить';
     status('Замер: ' + select.selectedOptions[0].textContent + '. Продолжай играть.');
@@ -87,22 +120,32 @@ export function installFrameBench({ inMatch, ready, matchId, snapshot }) {
     }
   });
   document.body.append(panel);
+  const terrainExport=installDeviceTerrainExport(panel,()=>window.__lcTerrainPrebakeCapture);
   return {
-    frame(rendered) {
+    tracing(){return !!attempt?.trace},
+    tracingDetail(){return renderDetail&&!!attempt?.trace},
+    frame(rendered, phase) {
       const playing = inMatch();
       if (panel.hidden === playing) panel.hidden = !playing;
+      if(playing)terrainExport?.refresh();
       if (!attempt) return;
       if (document.hidden || !ready() || attempt.match !== matchId()) {
         cancel('Замер сброшен: матч, пауза или режим изменились.');
         return;
       }
       if (!rendered) return;
-      const result = attempt.sample.frame(performance.now());
+      const stamp = performance.now();
+      if(attempt.trace) { if(phase) phase.end=stamp; attempt.trace.frame(stamp,phase); }
+      const result = attempt.sample.frame(stamp);
       if (!result) return;
       report = { scenario: 'Classic rendered loop, foreground', date: new Date().toISOString(),
         targetMs: attempt.durationMs, browser: navigator.userAgent,
         first: attempt.start, last: snapshot(), ...result,
       };
+      if(attempt.trace) report.stallTrace=attempt.trace.report();
+      const terrain=terrainSummary(window.__lcTerrainPrebakeCapture,window.naturePreviewInspect?.()?.status?.startupDetail);if(terrain)report.terrainPrebake=terrain;
+      if(window.__lcMobileTerrainTiming)report.startupTiming={...window.__lcMobileTerrainTiming};
+      if(categoryReport){try{report.renderCategories=categoryReport(attempt.categoryStart,performance.now())}catch{report.renderCategories=null}}
       const f = x => x.toFixed(1);
       cancel('FPS ' + f(result.fps) + ' · 1% Low ' + f(result.low1) +
         ' · P95 / P99 ' + f(result.p95) + ' / ' + f(result.p99) + ' мс · ' +

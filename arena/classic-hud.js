@@ -32,6 +32,8 @@
     <div id="lcRevive" hidden></div>
   `;
   stage.append(hud);
+  // Keep the existing quick offer anchored to the true objective panel width.
+  const quickOffer=el("classicQuickOffer");if(quickOffer)el("lcStatus").append(quickOffer);
   const version = window.LAST_CITY_TEST?.version || '136.0';
   el('lcVersion').textContent = 'CLASSIC · ' + version;
   el('battleNotice').setAttribute('role', 'status');
@@ -88,8 +90,10 @@
   const storageKey = 'last-city.classic.quality';
   let saved;
   try { saved = localStorage.getItem(storageKey); } catch {}
-  select.value = ['Low', 'Medium', 'High', 'Ultra'].includes(saved) ? saved :
-    matchMedia('(pointer: coarse)').matches ? 'Medium' : 'High';
+  const qualityProfiles = ['Low', 'Medium', 'High', 'Ultra'];
+  const requestedQuality = qualityProfiles.find(value => value.toLowerCase() === new URLSearchParams(location.search).get('quality')?.toLowerCase());
+  select.value = requestedQuality || (qualityProfiles.includes(saved) ? saved :
+    matchMedia('(pointer: coarse)').matches ? 'Medium' : 'High');
   syncShadowPreset();
   select.onchange = () => {
     try { localStorage.setItem(storageKey, select.value); } catch {}

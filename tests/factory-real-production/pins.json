@@ -1,0 +1,53 @@
+{
+  "base": "99845dc9666a31d954f2be2e3f982bb8c36d181b",
+  "tree": "6f1754b3071616a60504b0009c693941f2bbc715",
+  "indexSha256": "beeae776fd27061d819fbc41ed6fea9ef2dd744d9cef875ee85f65e85cfef930",
+  "query": "farview=1&farflora=1&resetCampLifecycle=1&stableFog=1&quality=Ultra&gpu=0&bridges=1&premiumRails=1&lanternTorou=1&lanternDedup=1&garden1100=0&bridgeAssembly=1&shaderOwnerWarmup=1&kickoffOwnerWarmup=1&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&nature2=1&minionLit=1&lightingAudit=0&westBridgeLampPilot=1&livingNightCover=2&shrineRoofGlow=1&startupDetail=1&integratedNature=F&localContact=1&outletFlowPreview=1&outletNativeAudit=0&westPrecinctRuin=1&westPrecinctPaint=1&heroLampAudit=0&heroCameraBinding=1&wetShoreContact=1&focalBridge=B&horizonCapIntegration=1&wetShoreNativeAudit=0&mirrorRuinContactAudit=0&wetReedAnchor=1&legacyRuinContact=1&legacyRuinNativeAudit=0&heroLampPilot=1&audioLifecycle=0&lairArtReview=1&outletPoolLip=1&plasmaStoneBase=1&reactorEnsemble=1&plasmaStoneGround=1&heroCoverAlpha=1&plasmaCrystalSilhouette=1&plasmaCrystalPigment=1&flowerRootAudit=0&flowerRootFit=1&ordinaryShrineNativeAudit=0&lairArtPreview=1&ordinaryShrineGround=1&terrainBoxCulling=1&minionTexture=1&minionNeutralPigment=1&livingNightWest=1&codex228House=1&native=1&renderCategories=1&worldAudit=1&terrainPrebake=0&terrainPrebakeCapture=0&towerPavilion=Q&localContactSourceAudit=1",
+  "external": {
+    "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
+      "bytes": 901729,
+      "sha256": "e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c"
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js": {
+      "bytes": 9083440,
+      "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea"
+    }
+  },
+  "integration": "SOUTH V2 exact .11.5 ephemeral arena, both arms QA-only pre-mutation R6 contact snapshot, unchanged R6 false stage, no unrelated overlays",
+  "routes": {
+    "classic-world.mjs": [
+      "classic-world.south-horizon.v2.audit.mjs",
+      "9d0fc458febc4c00cfa44da92264afdba150fc1f88501c7a91d320e042d59976"
+    ],
+    "south-horizon-cap.mjs": [
+      "south-horizon-cap.mjs",
+      "026f3f5eb8a0b86157fe99b534e8caaed2056af1125c5af67f36bfd48030011b"
+    ],
+    "capture-lair-provenance.mjs": [
+      "capture-lair-provenance.mjs",
+      "cdff11d2bdefeaa3403783b081f203fc270caf22a34f7cf2042b1c13edc61683"
+    ],
+    "native-geometry-witness.mjs": [
+      "native-geometry-witness.mjs",
+      "c87d9b2209530c3d3822fe9756ca773588105e945f89687462cfb244790ced07"
+    ],
+    "capture-south-horizon.mjs": [
+      "capture-south-horizon.mjs",
+      "21f62bce67b9307e2453849271bca3c8ff96d06d70340137f7999b5063619afe"
+    ],
+    "local-contact-production/local-contact.mjs": [
+      "local-contact.qa-audit.candidate.mjs",
+      "f0b325ecfa642f55fad305105b5a538dd655a862ce9bbc6d5de8ab966d6f1a8c"
+    ],
+    "local-contact-production/local-contact-source-audit.mjs": [
+      "local-contact-source-audit.mjs",
+      "d8e2d68b7279a498bc857d238844878e0413344bdc73a6b47cfdfa70f5d4f83e"
+    ]
+  },
+  "sources": {
+    "babylon-engine.mjs": "5a49d3be17ad2736ea00704f34a91c02785974665cc04d638b6f9e3c3c7c0e07",
+    "classic-world.mjs": "fc6a6a5ec834a3bf0bd9b061f084d89c70ab9da2651476cca6bd7ae194052715",
+    "cap-integration.mjs": "2b03bd2248fe10fb95e856c1781ec1ee9b52be20ef61817e75b25e56eca9e615",
+    "local-contact-production/local-contact.mjs": "aeed1986a60c9a2ac04317cf25ed96d750c86800c6ec9f8467554c8382d41c00"
+  }
+}

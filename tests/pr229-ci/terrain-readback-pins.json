@@ -1,0 +1,17 @@
+{
+  "/classic-world.mjs": {
+    "path": "terrain-readback/classic-world.candidate.mjs",
+    "bytes": 150447,
+    "sha256": "d53326b54fff0a9ccfa9be3611c3cd31ba312a3f7515ba34ecfca901d9be52c8"
+  },
+  "/classic-terrain.mjs": {
+    "path": "terrain-readback/classic-terrain.candidate.mjs",
+    "bytes": 16188,
+    "sha256": "9a6a68cff061e43e5a5d9cbfb30f083929169a3a265605dff755d02ae912f193"
+  },
+  "/nature-ground-loader.mjs": {
+    "path": "terrain-readback/nature-ground-loader.candidate.mjs",
+    "bytes": 4031,
+    "sha256": "4faaac717097e5f978fa800bee8a639802ddea52086d81253358cc158b6ed6f0"
+  }
+}

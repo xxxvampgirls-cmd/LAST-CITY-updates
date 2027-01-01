@@ -1,0 +1,31 @@
+{
+  "base": "a71a22d0096f517f996798521b1166415fde208f",
+  "tree": "ae41a0953105f08d86cc7a9931feea603cbb687a",
+  "indexSha256": "dff5ce6d89974f243a779599d1d5fba415a0450f4895d85bdd100bdda683e180",
+  "query": "farview=1&farflora=1&resetCampLifecycle=1&stableFog=1&quality=Ultra&gpu=0&bridges=1&premiumRails=1&lanternTorou=1&lanternDedup=1&garden1100=0&bridgeAssembly=1&shaderOwnerWarmup=1&kickoffOwnerWarmup=1&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&nature2=1&minionLit=1&lightingAudit=0&westBridgeLampPilot=1&livingNightCover=2&shrineRoofGlow=1&startupDetail=1&integratedNature=F&localContact=1&outletFlowPreview=1&outletNativeAudit=0&westPrecinctRuin=1&westPrecinctPaint=1&heroLampAudit=0&heroCameraBinding=1&wetShoreContact=1&focalBridge=B&horizonCapIntegration=0&wetShoreNativeAudit=0&mirrorRuinContactAudit=0&wetReedAnchor=1&legacyRuinContact=1&legacyRuinNativeAudit=0&heroLampPilot=1&audioLifecycle=0&lairArtReview=0&outletPoolLip=1&plasmaStoneBase=1&reactorEnsemble=1&plasmaStoneGround=1&heroCoverAlpha=1&plasmaCrystalSilhouette=1&plasmaCrystalPigment=1&flowerRootAudit=0&flowerRootFit=1&ordinaryShrineNativeAudit=0&lairArtPreview=0&ordinaryShrineGround=1&terrainBoxCulling=0&minionTexture=1&minionNeutralPigment=1&livingNightWest=1&codex228House=1&native=1&renderCategories=1&worldAudit=1&terrainPrebake=0&terrainPrebakeCapture=0&hero=0&quarryDecorCleanupQA=1&quarryKit=C",
+  "external": {
+    "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
+      "bytes": 901729,
+      "sha256": "e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c"
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js": {
+      "bytes": 9083440,
+      "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea"
+    }
+  },
+  "integration": "Single loaded scene, exact existing energy quarry C and purple decorative rear pair removal only, warm same camera before A, A/B/A2 day both mirrors. No new geometry.",
+  "routes": {
+    "classic-world.mjs": [
+      "classic-world.quarry-decor.candidate.mjs",
+      "f01662cebeaad80820a7f64b843cb9025e7725eba7157606c4ba2af23bef2dd1"
+    ],
+    "quarry-decor-visibility.mjs": [
+      "quarry-decor-visibility.mjs",
+      "9d5ee48cfa6df818ac634ee84cb5e8faf409956ce637d912c8d4bd8af2eb7327"
+    ]
+  },
+  "sources": {
+    "classic-world.mjs": "fc6a6a5ec834a3bf0bd9b061f084d89c70ab9da2651476cca6bd7ae194052715",
+    "babylon-engine.mjs": "5a49d3be17ad2736ea00704f34a91c02785974665cc04d638b6f9e3c3c7c0e07"
+  }
+}

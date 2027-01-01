@@ -1,0 +1,248 @@
+name: Classic Real Factory Production (CI only)
+on:
+  pull_request:
+    paths:
+      - 'tests/factory-real-production*/**'
+      - 'tests/smart-combat-ui/**'
+      - 'tests/classic-mayk-reach*'
+      - '.github/workflows/classic-pr229-targeted.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  targeted:
+    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-wreck-preflight' || github.event.pull_request.head.ref == 'dot/qa-next5-compact-rail' || github.event.pull_request.head.ref == 'dot/qa-next5-nav-goal') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      QA_REPO_ROOT: ${{ github.workspace }}
+      QA_ECONOMY_OUT: qa-sync-evidence
+      QA_SHRINE_OUT: qa-sync-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+      - name: Only selected independent native target
+        id: fixture_scope
+        run: |
+          subject=$(git log -1 --format=%s)
+          if grep -Fq '[Next5-Nav-Goal-AB]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next5-nav-goal-ab" >> "$GITHUB_OUTPUT"
+            echo "base=0c2144c5b78dbf087a9d1095335b9775d0d0e83f" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next5-Compact-Rail-HUD]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next5-compact-rail" >> "$GITHUB_OUTPUT"
+            echo "base=69f023828876137831f70cc7e091e19096751154" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next5-Wreck-Match-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next5-match" >> "$GITHUB_OUTPUT"
+            echo "base=4a8d426498ccc4558f3a4110b129269f7bc4c461" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Shrine-First-Hit-Accent-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=shrine-first-hit-accent" >> "$GITHUB_OUTPUT"
+            echo "base=ee03f58adabe494b3be5fc92ad604a499c74d8d2" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Plasma-Natural-Growth-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=plasma-natural-growth" >> "$GITHUB_OUTPUT"
+            echo "base=0b94fdeff6cbc54ef0104933f2feccbbb13832fd" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next235-Shoal-Surface-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next235-shoal-surface" >> "$GITHUB_OUTPUT"
+            echo "base=e73ad995ada9353fccdca4e70ad9e32c4ac04fd9" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next235-River-Fauna-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next235-river-fauna" >> "$GITHUB_OUTPUT"
+            echo "base=bdcdc7ca4fe7ac03380a7073582b0833edad9c52" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next235-Motion-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next235-motion-native" >> "$GITHUB_OUTPUT"
+            echo "base=03693af864109822c6b4000ab4b081d145706694" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next235-Followup-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next235-followup" >> "$GITHUB_OUTPUT"
+            echo "base=c730318579065438e4b872e8fe01f80a43a1f50a" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next235-Camp-Preflight-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next235-camp-preflight" >> "$GITHUB_OUTPUT"
+            echo "base=45c511c2ec5b94e1a29fac5eed10d31b3b8b8e98" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next235-Shader-Owners-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next235-shader-owners" >> "$GITHUB_OUTPUT"
+            echo "base=3fac37739fd76e2b84d2a9f2954fbc9bb7dbb2cc" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next235-Oni-Match-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next235-oni-match" >> "$GITHUB_OUTPUT"
+            echo "base=241695a8ce2b5c4eccc19142cd1bf0f130c831ae" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Oni-Cover-World-Resources-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=oni-cover-world-resources" >> "$GITHUB_OUTPUT"
+            echo "base=a3e2e6cac614c496e5421e37a83f26db69adddb6" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Oni-Cover-Runtime-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=oni-cover-runtime" >> "$GITHUB_OUTPUT"
+            echo "base=11dd84f5e314810b532d31fc44d4f7aac2ff6e66" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Oni-Cover-Pass-Owner-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=oni-cover-pass-owner" >> "$GITHUB_OUTPUT"
+            echo "base=462edbdf00d4e4b5cc0c8a3cf23e9c6e26c9698a" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Oni-Cover-Alpha-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=oni-cover-alpha" >> "$GITHUB_OUTPUT"
+            echo "base=7e68ff9ff2df1ce156fd30636b1f351309e1933b" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Oni-Night-Owner-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=oni-night-owner" >> "$GITHUB_OUTPUT"
+            echo "base=6fe451759849b1e694d5e1a80f85a32f113ec30f" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Startup-Engine-Stages-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=startup-engine-stages" >> "$GITHUB_OUTPUT"
+            echo "base=b7073527f639d8b5f8456a8171eac7de76c9b902" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase3-Rim-Contrast-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase3-rim-contrast" >> "$GITHUB_OUTPUT"
+            echo "base=c9747a5d0372d42b471e257ba4be45970ab3d60b" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase3-Ring-Audit-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase3-ring-audit" >> "$GITHUB_OUTPUT"
+            echo "base=34cb053de20a0402a35ac08f4a298875cf3b607d" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase3-Combat-View-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase3-combat-view-native" >> "$GITHUB_OUTPUT"
+            echo "base=9bab5a8f75f418821598f8ca96d873a47743070a" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase3-Combat-View]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase3-combat-view" >> "$GITHUB_OUTPUT"
+            echo "base=6d58d875b6eed6b91c491ab989af1f89abf60e1f" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase3-Followup-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase3-followup" >> "$GITHUB_OUTPUT"
+            echo "base=a1a69bdefe4257e4c8422f6b97c1f78d4d9b0669" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase3-Final-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase3-final-match" >> "$GITHUB_OUTPUT"
+            echo "base=d18c9e1845a94a4d1436822e05f4a03a16bef24f" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Quick-Contact-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=quick-contact-native" >> "$GITHUB_OUTPUT"
+            echo "base=2d0dce66555d8813305b7e29ce16ad7e63f9b4ff" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next-Controls-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next-controls-native" >> "$GITHUB_OUTPUT"
+            echo "base=835aec06ee585900e2a7a7deadcbacc775fb0df6" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Live-Slow-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=live-slow" >> "$GITHUB_OUTPUT"
+            echo "base=4914ee05d4fdbbf5b319da8eafe2b9de19ecce50" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Minion-Panel-Value-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=minion-panel-value" >> "$GITHUB_OUTPUT"
+            echo "base=86225a99feb931e356530134833dbe7f688d6ba2" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Release-Final-Match-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=release-final-match" >> "$GITHUB_OUTPUT"
+            echo "base=2e91a8cb322966b897b2fa0f052afda30eb59374" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Kickoff-Cache-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=kickoff-cache-native" >> "$GITHUB_OUTPUT"
+            echo "base=51c2a1b4885e1b9dbd378bb644751fa70e2b5cc3" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Local-Terrain-Cache-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=local-cache-native" >> "$GITHUB_OUTPUT"
+            echo "base=d7ef287d45451002182977dd2696bd65a0f51ec2" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Final-Aim-Replay-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=final-aim-replay" >> "$GITHUB_OUTPUT"
+            echo "base=69af88a61cf82ae8807d0f25082e9e022337b0a9" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Final-Sakura-Live-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=final-sakura-live" >> "$GITHUB_OUTPUT"
+            echo "base=f7c3e350be98aa53e66a99ffefda5d7b10133fc7" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Unified-Load-Aim-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=unified-prebake" >> "$GITHUB_OUTPUT"
+            echo "base=8bde25cb13079c14ce9a208ada927167749ea74a" >> "$GITHUB_OUTPUT"
+          else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.fixture_scope.outputs.run == 'true'
+        with:
+          node-version: '22'
+      - name: Exact source and preview regression
+        if: steps.fixture_scope.outputs.run == 'true'
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
+          node --test tests/classic-production-preview.test.mjs
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next5-nav-goal-ab" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/nav-goal-reuse.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-next5-nav-goal-ab.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next5-compact-rail" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/phase3-compact-branches.test.mjs tests/smart-combat-ui/character-combat-package/compact-rail-real667.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-next5-compact-rail.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next5-match" ]; then
+            node --test tests/next5-wreck-preflight.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-next5-match.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "shrine-first-hit-accent" ]; then
+            node --test tests/factory-real-production-living-shrine/first-hit-accent.test.mjs tests/factory-real-production-living-shrine/debris-contact.test.mjs
+            node tests/factory-real-production-living-shrine/run-shrine-first-hit-accent.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "plasma-natural-growth" ]; then
+            node --test tests/classic-plasma-reactor.mjs tests/smart-combat-ui/mineral-combat-package/reactor-natural-growth.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-plasma-natural-growth.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next235-shoal-surface" ]; then
+            node --test tests/river-shoal-surface.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-next235-shoal-surface.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "oni-cover-runtime" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/oni-cover-runtime.test.mjs tests/classic-shader-retention.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-oni-cover-runtime.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "startup-engine-stages" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/startup-engine-stage-trace.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-startup-engine-stages.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase3-rim-contrast" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/oni-perimeter-contrast.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-phase3-rim-contrast.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase3-final-match" ]; then
+            node --test tests/classic-living-combat-scars.test.mjs tests/smart-combat-ui/character-combat-package/phase3-compact-branches.test.mjs tests/smart-combat-ui/character-combat-package/phase3-existing-systems.test.mjs tests/smart-combat-ui/character-combat-package/quick-offer-contact.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-phase3-final-match.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "quick-contact-native" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/quick-offer-contact.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-quick-contact-native.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next-controls-native" ]; then
+            node --test tests/classic-hero-evolution.test.cjs tests/classic-hero-signature.test.cjs
+            node tests/smart-combat-ui/character-combat-package/run-next-controls-native.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "live-slow" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/premium-live-slow.test.mjs tests/smart-combat-ui/character-combat-package/premium-live-heal.test.mjs tests/smart-combat-ui/character-combat-package/premium-live-shield.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-live-slow.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "minion-panel-value" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/minion-panel-value.test.mjs tests/smart-combat-ui/character-combat-package/minion-lacquer.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-minion-panel-value.cjs --verify-routes
+          else node tests/smart-combat-ui/character-combat-package/run-${{ steps.fixture_scope.outputs.package }}.cjs --verify-routes; fi
+      - if: steps.fixture_scope.outputs.run == 'true'
+        run: npm install --no-save playwright-core@1.55.1
+      - if: steps.fixture_scope.outputs.run == 'true'
+        run: npx playwright-core install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        if: steps.fixture_scope.outputs.package == 'final-aim-replay'
+        with:
+          name: qa-unified-prebake-aim
+          run-id: 53071973163
+          github-token: ${{ github.token }}
+          path: qa-prior-prebake
+      - name: Browser persistence and exact cache regressions
+        if: steps.fixture_scope.outputs.package == 'local-cache-native'
+        run: |
+          node --test tests/classic-terrain-local-cache.test.mjs
+          node tests/classic-terrain-local-cache-browser.cjs
+      - name: Kickoff fixed-clock and local cache source regression
+        if: steps.fixture_scope.outputs.package == 'kickoff-cache-native'
+        run: node --test tests/classic-kickoff.test.cjs tests/classic-kickoff-wall-clock.test.cjs tests/classic-terrain-local-cache.test.mjs
+      - name: Execute selected exact native test
+        if: steps.fixture_scope.outputs.run == 'true'
+        run: |
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "shrine-first-hit-accent" ]; then node tests/factory-real-production-living-shrine/run-shrine-first-hit-accent.cjs
+          else node tests/smart-combat-ui/character-combat-package/run-${{ steps.fixture_scope.outputs.package }}.cjs; fi
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.fixture_scope.outputs.run == 'true'
+        with:
+          name: qa-${{ steps.fixture_scope.outputs.package }}
+          path: qa-sync-evidence/
+          if-no-files-found: warn
