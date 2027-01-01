@@ -35,6 +35,10 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=plasma-natural-growth" >> "$GITHUB_OUTPUT"
             echo "base=0b94fdeff6cbc54ef0104933f2feccbbb13832fd" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next235-Camp-Preflight-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next235-camp-preflight" >> "$GITHUB_OUTPUT"
+            echo "base=45c511c2ec5b94e1a29fac5eed10d31b3b8b8e98" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Next235-Shader-Owners-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next235-shader-owners" >> "$GITHUB_OUTPUT"
