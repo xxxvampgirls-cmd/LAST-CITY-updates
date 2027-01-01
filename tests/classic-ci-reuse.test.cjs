@@ -18,16 +18,19 @@ test('fingerprint excludes only independent fixtures and known coordination note
 const required={
  'qa-scope':['Exact generic CI scope (fail closed to full)'],
  'browser':['Run node tests/classic-browser.cjs'],
+ 'browser-preflight':['Run node scripts/classic-hero-cache-manifest.cjs --check','Run node --test tests/classic-match-hero-cache.test.mjs tests/classic-archive-exclusion.test.cjs','Run node --test tests/classic-kickoff.test.cjs tests/classic-recall.test.cjs','Run node --test tests/classic-premium-mixer.cjs tests/classic-menu-music.test.cjs','Run node tests/classic-premium-browser.cjs','Run node --test tests/classic-lobby-maprail.cjs','Run node --test tests/classic-experiment-defaults.cjs tests/classic-nav-cost-prune.test.cjs','Run node tests/classic-lobby-maprail-browser.cjs','Run node --test tests/classic-ice-highlands.test.cjs tests/classic-ice-wind.test.cjs tests/classic-snow-tracks.test.mjs tests/ice-citadel-art.test.mjs tests/ice-summit-art.test.mjs','Run node tests/classic-map-strategy-browser.cjs','Run node --test tests/classic-recorded-contacts.cjs','Run node tests/classic-recorded-contact-browser.cjs','Run node --test tests/classic-frontline-audio.cjs','Run node tests/classic-frontline-audio-browser.cjs','Run node tests/classic-loader.cjs'],
  'classic-stage (audio)':['Combat and economy audio'],
  'classic-stage (lobby)':['Real lobby choreography','Bilingual mobile UI, gameplay and development status'],
- 'classic-stage (behavior)':['Companions and neutral encounters','Grounded hero death regression','Final04 Sakura model preview'],
+ 'classic-stage (behavior)':['Companions and neutral encounters'],
+ 'classic-stage (behavior-pets)':['Companion personality and rig regression'],
+ 'classic-stage (behavior-final04)':['Grounded hero death regression','Final04 Sakura model preview'],
  'classic-stage (frame-pacing)':['Night Hunt and squirrel presentation','Foreground frame timing'],
  'classic-stage (minion-readability)':['Readable minions in mobile Sakura combat','Actual shader lifetime and preflight','Third-person camera and MOBA default','Recorded 3D match footage','Earned companion cosmetic showcase','Unified progression and legacy reward presentation']
 };
 const jobs=Object.entries(required).map(([name,steps],i)=>({id:i+1,name,status:'completed',conclusion:'success',steps:steps.map(name=>({name,status:'completed',conclusion:'success'}))}));
-test('all seven real jobs must pass with required actual step successes, not skipped/cancelled or synthetic green',()=>{
+test('all ten real jobs must pass with required actual step successes, not skipped/cancelled or synthetic green',()=>{
  assert.equal(validateFullJobs(jobs),true);
- for(const bad of [jobs.slice(0,6),jobs.map((j,i)=>i===1?{...j,conclusion:'skipped'}:j),jobs.map((j,i)=>i===6?{...j,steps:j.steps.slice(0,-1)}:j),jobs.map((j,i)=>i===3?{...j,steps:j.steps.map(s=>({...s,conclusion:'skipped'}))}:j),jobs.concat(jobs[0])])assert.equal(validateFullJobs(bad),false);
+ for(const bad of [jobs.slice(0,-1),jobs.map((j,i)=>i===1?{...j,conclusion:'skipped'}:j),jobs.map((j,i)=>i===6?{...j,steps:j.steps.slice(0,-1)}:j),jobs.map((j,i)=>i===3?{...j,steps:j.steps.map(s=>({...s,conclusion:'skipped'}))}:j),jobs.concat(jobs[0])])assert.equal(validateFullJobs(bad),false);
 });
 const fp={fingerprint:'1'.repeat(64),arena:A,workflow:W};
 const receipt={schema:2,mode:'full',runId:123,head:H,merge:M,...fp};
@@ -41,7 +44,7 @@ test('only exact immutable full receipt from workflow log can be reused',()=>{
 test('API selector checks exact same-repo run and full real jobs before reading receipt; fail closed on unavailable or fabricated data',async()=>{
  const api=async(path,mode)=>{if(path.includes('/runs?'))return {workflow_runs:[run]};if(path.endsWith('/jobs?filter=latest'))return {jobs};if(mode==='text')return 'QA_REUSE_RECEIPT '+JSON.stringify(receipt);throw Error(path)};
  const r=await findRecentGenericReceipt(api,fp,999);assert.equal(r.runId,123);
- for(const b of [async()=>{throw Error('offline')},async(path,mode)=>path.includes('/runs?')?{workflow_runs:[{...run,head_repository:{full_name:'other/repo'}}]}:api(path,mode),async(path,mode)=>path.endsWith('/jobs?filter=latest')?{jobs:jobs.slice(0,6)}:api(path,mode)])assert.equal(await findRecentGenericReceipt(b,fp,999),null);
+ for(const b of [async()=>{throw Error('offline')},async(path,mode)=>path.includes('/runs?')?{workflow_runs:[{...run,head_repository:{full_name:'other/repo'}}]}:api(path,mode),async(path,mode)=>path.endsWith('/jobs?filter=latest')?{jobs:jobs.slice(0,-1)}:api(path,mode)])assert.equal(await findRecentGenericReceipt(b,fp,999),null);
  assert.equal(await findRecentGenericReceipt(api,fp,123),null);
 });
 const {exactCurrentScope}=require('../scripts/classic-ci-scope.cjs');

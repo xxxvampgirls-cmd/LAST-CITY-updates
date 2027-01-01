@@ -130,16 +130,19 @@ function decide({git,event,eventName,mergeSha,base=BASE}){
 }
 // Same existing guard, but a moving exact baseline instead of a pinned old
 // runtime. A previous complete run is reusable only with its own CI receipt
-// and seven genuinely executed successful generic jobs. Unknown => full.
+// and ten genuinely executed successful generic jobs. Unknown => full.
 const REPO='xxxvampgirls-cmd/LAST-CITY-updates',HEAD_REF='dot/classic-1811-lab046-playable';
 const sha256=s=>/^[a-f0-9]{64}$/.test(s||'');
 const allGuardFiles=new Set([...guardFiles,'tests/classic-ci-reuse.test.cjs']);
 const REQUIRED_REAL_STEPS=Object.freeze({
  'qa-scope':['Exact generic CI scope (fail closed to full)'],
  'browser':['Run node tests/classic-browser.cjs'],
+ 'browser-preflight':['Run node scripts/classic-hero-cache-manifest.cjs --check','Run node --test tests/classic-match-hero-cache.test.mjs tests/classic-archive-exclusion.test.cjs','Run node --test tests/classic-kickoff.test.cjs tests/classic-recall.test.cjs','Run node --test tests/classic-premium-mixer.cjs tests/classic-menu-music.test.cjs','Run node tests/classic-premium-browser.cjs','Run node --test tests/classic-lobby-maprail.cjs','Run node --test tests/classic-experiment-defaults.cjs tests/classic-nav-cost-prune.test.cjs','Run node tests/classic-lobby-maprail-browser.cjs','Run node --test tests/classic-ice-highlands.test.cjs tests/classic-ice-wind.test.cjs tests/classic-snow-tracks.test.mjs tests/ice-citadel-art.test.mjs tests/ice-summit-art.test.mjs','Run node tests/classic-map-strategy-browser.cjs','Run node --test tests/classic-recorded-contacts.cjs','Run node tests/classic-recorded-contact-browser.cjs','Run node --test tests/classic-frontline-audio.cjs','Run node tests/classic-frontline-audio-browser.cjs','Run node tests/classic-loader.cjs'],
  'classic-stage (audio)':['Combat and economy audio'],
  'classic-stage (lobby)':['Real lobby choreography','Bilingual mobile UI, gameplay and development status'],
- 'classic-stage (behavior)':['Companions and neutral encounters','Grounded hero death regression','Final04 Sakura model preview'],
+ 'classic-stage (behavior)':['Companions and neutral encounters'],
+ 'classic-stage (behavior-pets)':['Companion personality and rig regression'],
+ 'classic-stage (behavior-final04)':['Grounded hero death regression','Final04 Sakura model preview'],
  'classic-stage (frame-pacing)':['Night Hunt and squirrel presentation','Foreground frame timing'],
  'classic-stage (minion-readability)':['Readable minions in mobile Sakura combat','Actual shader lifetime and preflight','Third-person camera and MOBA default','Recorded 3D match footage','Earned companion cosmetic showcase','Unified progression and legacy reward presentation']
 });
@@ -227,7 +230,7 @@ async function main(){
    current=await exactCurrentScope({...context,api});
    if(current.eligible&&Number.isSafeInteger(id)){
     const prior=await findRecentGenericReceipt(api,current,id);
-    if(prior)result={run_full:false,reason:'Exact immutable generic input fingerprint and all seven executed prior jobs verified; fixture only, NOT newly run',baselineRun:prior.runId,baselineHead:prior.head,baselineMerge:prior.merge,actualHead:current.head,actualMerge:current.merge,arenaTree:current.arena,identity:{relation:current.relation},fingerprint:current.fingerprint};
+    if(prior)result={run_full:false,reason:'Exact immutable generic input fingerprint and all ten executed prior jobs verified; fixture only, NOT newly run',baselineRun:prior.runId,baselineHead:prior.head,baselineMerge:prior.merge,actualHead:current.head,actualMerge:current.merge,arenaTree:current.arena,identity:{relation:current.relation},fingerprint:current.fingerprint};
    }
    if(Number.isSafeInteger(id))console.log('QA_REUSE_RECEIPT '+JSON.stringify({schema:2,mode:result.run_full?'full':'reused',runId:id,head:current.head,merge:current.merge,fingerprint:current.fingerprint,arena:current.arena,workflow:current.workflow}));
   }catch(e){console.log('QA exact moving receipt unavailable; existing fail-closed guard retained: '+String(e.message).slice(0,200));}
