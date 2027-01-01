@@ -2,6 +2,7 @@
 // original stone retaining base, approved existing lantern and ore source.
 import {quarryAnchorPlan,textureQuarryTrim,registerQuarryKit} from './quarry-world-kit.mjs?v=1';
 import {mergeShoals} from './river-shoal-kit.mjs?v=1';
+import {buildMineralOutcrop} from './mineral-outcrop.mjs?v=1';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),TAU=Math.PI*2,rng=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
 export function coherentQuarryFloor(d){
  const uvs=Array.from(d.uvs),colors=Array.from(d.colors);
@@ -14,11 +15,18 @@ export function coherentQuarryFloor(d){
  }
  return {...d,uvs,colors};
 }
-export function quarryLandmarkPlan(actor,anchor,height){
+export function quarryLandmarkPlan(actor,anchor,height,{naturalOre=false}={}){
  const p=actor.home??actor,a=Math.atan2(p.y-anchor.y,p.x-anchor.x),co=Math.cos(a),si=Math.sin(a),r=anchor.r,k=r/34,land=height(anchor.x,anchor.y);
  function pos(u,v,y,rad,h,kind,angle){return {x:anchor.x+(u*co-v*si)*k,z:anchor.y+(u*si+v*co)*k,y,radius:rad*k,height:h*k,kind,angle:a+angle,squash:.88,tint:1.03}}
  // Original tier top is 13*k*1.37. Actual lantern scaled inside the tier.
- return [pos(-2,0,land+13*k*1.37,6.6,23.8,'lamp',0),pos(10,13,land+9*k,7.6,15.5,'ore',.85),pos(-12,-10,land+5.5*k,7.5,13,'ore',-.63)]
+ const lamp=pos(-2,0,land+13*k*1.37,6.6,23.8,'lamp',0);
+ if(naturalOre){
+  const rooted=(u,v,rad,h,angle)=>{const q=pos(u,v,0,rad,h,'ore',angle);return {...q,y:height(q.x,q.z)-.6*k}};
+  // The old ore props were perched on terraces and carried their own pedestals.
+  // Instead grow asymmetric clusters inside the original reserved quarry-rock footprint.
+  return [lamp,rooted(18,11,10,12,.85),rooted(-17,-12,9,9,-.63)];
+ }
+ return [lamp,pos(10,13,land+9*k,7.6,15.5,'ore',.85),pos(-12,-10,land+5.5*k,7.5,13,'ore',-.63)]
 }
 export function trimToRetainingBase(full,base){
  const baseN=base.positions.length/3,n=Math.min(full.positions.length/3,baseN+80);const indices=[];
@@ -40,11 +48,18 @@ export function neutralSource(asset){
  return {data:{...d,uvs,colors},lods:asset.lods};
 }
 function append(a,b){const n=a.positions.length/3;return {positions:[...a.positions,...b.positions],normals:[...a.normals,...b.normals],colors:[...a.colors,...b.colors],uvs:[...a.uvs,...b.uvs],indices:[...a.indices,...b.indices.map(i=>i+n)]}}
-export function buildQuarryLandmark(full,base,actor,anchor,height,kit){
+export function buildQuarryLandmark(full,base,actor,anchor,height,kit,{naturalOre=false}={}){
  const retain=textureQuarryTrim(trimToRetainingBase(full,base));
  const stonePlan=quarryAnchorPlan(actor,anchor,height).map((p,i)=>({...p,height:p.height*(i===0?.88:.94)})),rocks=mergeShoals(stonePlan,kit.art);
- const plan=quarryLandmarkPlan(actor,anchor,height),art={lamp:neutralSource(kit.art.lamp),ore:neutralSource(kit.art.ore)},props=mergeShoals(plan,art);
- return {geometry:append(append(retain,rocks),props),plan:stonePlan,landmarkPlan:plan,rockTriangles:rocks.indices.length/3,propTriangles:props.indices.length/3,retainedTriangles:retain.indices.length/3};
+ const candidate=naturalOre?buildMineralOutcrop('quarry',kit.art.ore.data):null,active=!!candidate?.ok;
+ let ore=neutralSource(kit.art.ore);
+ if(active){
+  const d=candidate.data,uvs=[],colors=Array.from(d.colors);
+  for(let i=0;i<d.positions.length/3;i++){uvs.push(.875,.25);for(let c=0;c<3;c++)colors[i*4+c]=clamp(colors[i*4+c]*1.25)}
+  ore={data:{...d,uvs,colors},lods:[d.indices]};
+ }
+ const plan=quarryLandmarkPlan(actor,anchor,height,{naturalOre:active}),art={lamp:neutralSource(kit.art.lamp),ore},props=mergeShoals(plan,art);
+ return {geometry:append(append(retain,rocks),props),plan:stonePlan,landmarkPlan:plan,rockTriangles:rocks.indices.length/3,propTriangles:props.indices.length/3,retainedTriangles:retain.indices.length/3,...(naturalOre?{naturalOre:{active,report:candidate?.report??null,reason:candidate?.reason??null}}:{})};
 }
 const pathDist=(p,line)=>{let best=Infinity;for(let i=1;i<line.length;i++){const a=line[i-1],b=line[i],dx=b.x-a.x,dz=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.z-a.y)*dz)/(dx*dx+dz*dz||1));best=Math.min(best,Math.hypot(p.x-a.x-t*dx,p.z-a.y-t*dz))}return best};
 export function planQuarryTerrace(w,v,actor,anchor){

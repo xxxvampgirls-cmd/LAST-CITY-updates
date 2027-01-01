@@ -41,3 +41,5 @@ test('190.0 default profile has explicit diagnostic opt-outs, while old test URL
 });
 
 test('portrait quick buy is a reserved in-flow status row, not absolute overlays',()=>{const a=html.indexOf('@media(orientation:portrait){body.inmatch #stage #lcStatus #classicQuickOffer{position:static');assert.ok(a>=0);const css=html.slice(a,html.indexOf('</style>',a));assert.match(css,/right:auto;top:auto/);assert.match(css,/width:156px/);assert.match(css,/lc-quick-offer-stats\{grid-column:1\/-1;grid-row:3\}/);assert.equal(html.includes('function layoutPortraitQuickOffer'),false);});
+
+test('quarry natural mineral art pilot and QA controls remain off for ordinary 190.0',()=>{const p=expand('');assert.equal(p.has('quarryNaturalOre'),false);assert.equal(p.has('quarryNaturalOreQA'),false);const explicit=expand('quarryNaturalOre=1');assert.equal(explicit.get('quarryNaturalOre'),'1');assert.equal(explicit.has('quarryNaturalOreQA'),false);});

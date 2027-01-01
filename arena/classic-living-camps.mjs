@@ -310,7 +310,7 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
         const special=shrine||scarabArt||foundryArt||reactorArt||quarryArt;
         const g=special?{...special,center:pin(z),style}:buildLivingCampGeometry(z,params);
         const mode=lab?.get('quarryKit'),kit=quarryArt&&['A','B','C'].includes(mode)?getQuarryKit(w):null;
-        let floorMat=shrine?.floor.uvs&&borrowed?.trim?.isReady()?shrineKitMaterial(borrowed.trim,shrineMode==='C'&&borrowed.emission?.isReady()?borrowed.emission:null):null,trimMat=floorMat,kitInfo=null;
+        let floorMat=shrine?.floor.uvs&&borrowed?.trim?.isReady()?shrineKitMaterial(borrowed.trim,shrineMode==='C'&&borrowed.emission?.isReady()?borrowed.emission:null):null,trimMat=floorMat,kitInfo=null,quarryNaturalRecord=null;
         if(kit){
           floorMat=kitMaterial(kit.atlas);
           if(mode==='A')g.floor=textureLegacyQuarryFloor(g.floor,z,params.entryAngle);
@@ -321,9 +321,11 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
               let result;
               if(mode==='C'&&kit.art.lamp&&kit.art.ore){
                 const bare=buildEnergyQuarry(z,{...params,anchor:null,naturalPalette:true,clip:(x,y)=>clipToBank(v,x,y,params.river)});
-                result=buildQuarryLandmark(g.details,bare.details,z,quarryRock,height,kit);
+                const oreOn=lab?.get('quarryNaturalOre')==='1',oreQA=lab?.get('quarryNaturalOreQA')==='1';
+                result=buildQuarryLandmark(g.details,bare.details,z,quarryRock,height,kit,{naturalOre:oreOn||oreQA});
+                if(oreQA&&result.naturalOre?.active){const original=buildQuarryLandmark(g.details,bare.details,z,quarryRock,height,kit);quarryNaturalRecord={original,candidate:result,lane:oreOn?'B':'A'};if(!oreOn)result=original;}
               }else result=addQuarryAnchor(g.details,z,quarryRock,height,kit.art);
-              g.details=result.geometry;trimMat=floorMat;kitInfo={plan:result.plan,rockTriangles:result.rockTriangles,landmarkPlan:result.landmarkPlan||null,propTriangles:result.propTriangles||0,retainedTriangles:result.retainedTriangles||null};
+              g.details=result.geometry;trimMat=floorMat;kitInfo={plan:result.plan,rockTriangles:result.rockTriangles,landmarkPlan:result.landmarkPlan||null,propTriangles:result.propTriangles||0,retainedTriangles:result.retainedTriangles||null,...(result.naturalOre?{naturalOre:result.naturalOre}:{})};
             }
           }
           kitInfo={...kitInfo,profile:mode,atlas:kit.atlas.name,anchor:quarryRock?{x:quarryRock.x,y:quarryRock.y,r:quarryRock.r}:null,site:{x:v.x,y:v.y},floorTriangles:g.floor.indices.length/3,trimTriangles:g.details.indices.length/3};
@@ -336,11 +338,17 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
         }
         const id=g.style.id+' '+sites.length;
         sites.push({...g.center,radius:quarryRock?distTo(g.center,quarryRock)+quarryRock.r:crystal?distTo(g.center,crystal)+crystal.r:machine?distTo(g.center,machine)+machine.r:scarabArt?255:shrine?165:g.style.radius,shrine:shrine?.anchor,ruin:anchor,machine,crystal,reactor:Boolean(reactorArt),quarry:Boolean(quarryArt),quarryRock,opacity:1,visible:true,detailed:true,triangles:(g.floor.indices.length+g.details.indices.length)/3,
-          kitInfo,naturalGrowth,floor:mesh('camp floor '+id,g.floor,floorMat),details:mesh('camp trim '+id,g.details,trimMat)});
+          kitInfo,naturalGrowth,quarryNatural:quarryNaturalRecord,floor:mesh('camp floor '+id,g.floor,floorMat),details:mesh('camp trim '+id,g.details,trimMat)});
       }
       if(typeof window!=='undefined'&&labNaturalQA()){
         window.plasmaNaturalGrowthInspect=inspectNatural;
         window.setPlasmaNaturalGrowthQA=lane=>naturalRows().length===2&&naturalRows().every(row=>switchNatural(row,lane));
+      }
+      if(typeof window!=='undefined'&&new URLSearchParams(location.search).get('quarryNaturalOreQA')==='1'){
+        const rows=()=>sites.filter(x=>x.quarryNatural);
+        const exact=(m,d)=>Object.entries({positions:B.VertexBuffer.PositionKind,normals:B.VertexBuffer.NormalKind,colors:B.VertexBuffer.ColorKind,uvs:B.VertexBuffer.UVKind}).every(([k,v])=>{const a=m.getVerticesData(v),b=d[k];return a?.length===b.length&&Array.from(a).every((x,i)=>Math.fround(x)===Math.fround(b[i]))})&&m.getIndices().length===d.indices.length&&Array.from(m.getIndices()).every((x,i)=>x===d.indices[i]);
+        window.quarryNaturalOreInspect=()=>rows().map(row=>{const q=row.quarryNatural,r=q.lane==='B'?q.candidate:q.original,m=row.details;return {lane:q.lane,center:[row.x,row.y],anchor:[row.quarryRock.x,row.quarryRock.y,row.quarryRock.r],plan:r.landmarkPlan,report:q.candidate.naturalOre.report,mesh:m.name,id:m.uniqueId,floorId:row.floor.uniqueId,floorIndices:row.floor.getTotalIndices(),materialId:m.material.uniqueId,material:m.material.name,lit:!m.material.disableLighting,indices:m.getTotalIndices(),vertices:m.getTotalVertices(),baselineIndices:q.original.geometry.indices.length,candidateIndices:q.candidate.geometry.indices.length,retainedTriangles:r.retainedTriangles,rockTriangles:r.rockTriangles,propTriangles:r.propTriangles,exact:exact(m,r.geometry),pickable:m.isPickable,collision:m.checkCollisions,enabled:m.isEnabled()};});
+        window.setQuarryNaturalOreQA=lane=>['A','B'].includes(lane)&&rows().length===2&&rows().every(row=>{const q=row.quarryNatural,m=row.details;if(q.lane!==lane){const r=lane==='B'?q.candidate:q.original;Object.assign(new B.VertexData(),r.geometry).applyToMesh(m);m.refreshBoundingInfo(true);q.lane=lane;row.triangles=(row.floor.getTotalIndices()+m.getTotalIndices())/3}return true});
       }
       visible=sites.length;if(typeof window!=='undefined'&&new URLSearchParams(location.search).get('quarryKit'))window.quarryKitInspect=()=>sites.filter(x=>x.kitInfo).map(x=>({...x.kitInfo,material:x.floor.material.name,trimMaterial:x.details.material.name,texture:x.floor.material.diffuseTexture?.name,pickable:x.floor.isPickable||x.details.isPickable,collision:x.floor.checkCollisions||x.details.checkCollisions}));return sites.length;
     },
