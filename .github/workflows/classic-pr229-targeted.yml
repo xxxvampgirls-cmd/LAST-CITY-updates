@@ -17,9 +17,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: buran-cache
+          - package: buran-parsed
             path: tests/smart-combat-ui/character-combat-package
-            base: c150f6582ac9af103214d9d04d6137ae58c56b90
+            base: 0a830a8305ac0bb0e20b5ade8ffa3a183b35e17b
             entry: run-buran-cache.cjs
     env:
       QA_REPO_ROOT: ${{ github.workspace }}
@@ -32,10 +32,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only actual Buran byte sharing
+      - name: Only actual Buran parsed cache
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Buran-Cache-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Buran-Parsed-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -49,6 +49,13 @@ jobs:
           node --check arena/terrain-prebake.mjs
           node --check ${{ matrix.path }}/${{ matrix.entry }}
           node --test ${{ matrix.path }}/buran-byte-cache.test.mjs
+          mkdir -p /tmp/node_modules/babylonjs
+          curl -fsSL https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js -o /tmp/babylon.cjs
+          curl -fsSL https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.js -o /tmp/babylon-loaders.cjs
+          echo 'afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea  /tmp/babylon.cjs' | sha256sum -c -
+          echo 'e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c  /tmp/babylon-loaders.cjs' | sha256sum -c -
+          ln -s /tmp/babylon.cjs /tmp/node_modules/babylonjs/index.js
+          node --test ${{ matrix.path }}/buran-parsed-cache.test.mjs
           node ${{ matrix.path }}/${{ matrix.entry }} --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
@@ -61,7 +68,7 @@ jobs:
           run-id: 53038123296
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: qa-release-cache
-      - name: Actual native independent Buran load and shared bytes
+      - name: Actual Buran parsed template and independent animations
         if: steps.fixture_scope.outputs.run == 'true'
         run: node ${{ matrix.path }}/${{ matrix.entry }}
       - uses: actions/upload-artifact@v4
