@@ -4318,20 +4318,41 @@ function syncQuickProgress(){
  const label=en?'Choose free ultimate specialization':'Выбрать бесплатное развитие ульты';
  if(upgrade.getAttribute('aria-label')!==label){upgrade.setAttribute('aria-label',label);upgrade.title=label;upgrade.textContent=en?'+ ULT':'+ Ульта'}
 }
+// A secondary touch often emits pointerup but no browser click. Complete
+// the exact offered purchase on a valid release, not on a later click.
+function quickOfferInside(event){
+ const r=event.currentTarget?.getBoundingClientRect();
+ return !!r&&Number.isFinite(event.clientX)&&Number.isFinite(event.clientY)&&event.clientX>=r.left&&event.clientX<=r.right&&event.clientY>=r.top&&event.clientY<=r.bottom;
+}
 function quickOfferDown(event){
- event.stopPropagation();if(!quickOfferShown||!quickProgressAllowed())return;
+ event.stopPropagation();
+ if(event.button!==0||!quickOfferShown||!quickProgressAllowed()||!quickOfferInside(event))return;
  if(quickOfferPointer&&quickOfferPointer.pointerId!==event.pointerId){quickOfferPointer=null;return}
- quickOfferPointer={pointerId:event.pointerId,id:quickOfferShown.id,epoch:quickOfferEpoch,serial:quickOfferShown.serial,released:false};
+ quickOfferPointer={pointerId:event.pointerId,id:quickOfferShown.id,epoch:quickOfferEpoch,serial:quickOfferShown.serial,x:event.clientX,y:event.clientY};
+ try{event.currentTarget.setPointerCapture?.(event.pointerId)}catch{}
+}
+function quickOfferMove(event){
+ const p=quickOfferPointer;if(p?.pointerId!==event.pointerId)return;
+ event.stopPropagation();
+ if(!quickOfferInside(event)||Math.hypot(event.clientX-p.x,event.clientY-p.y)>18)quickOfferPointer=null;
 }
 function quickOfferUp(event){
- event.stopPropagation();if(quickOfferPointer?.pointerId===event.pointerId)quickOfferPointer.released=true;
+ event.stopPropagation();const p=quickOfferPointer;
+ if(p?.pointerId!==event.pointerId)return false;
+ quickOfferPointer=null;
+ if(!quickOfferShown||p.id!==quickOfferShown.id||p.epoch!==quickOfferEpoch||p.serial!==modernSerial||!quickOfferInside(event)||Math.hypot(event.clientX-p.x,event.clientY-p.y)>18)return false;
+ return quickOfferCommit();
 }
 function quickOfferCancel(event){event.stopPropagation();if(quickOfferPointer?.pointerId===event.pointerId)quickOfferPointer=null}
 function quickOfferClicked(event){
- event.stopPropagation();const pointer=quickOfferPointer;quickOfferPointer=null;
- const keyboard=event.detail===0;
+ event.stopPropagation();
+ // Physical click follows pointerup on some browsers and is absent on others.
+ // Never let it spend again; keyboard/assistive activation has no pointer type.
+ if(event.detail!==0||event.pointerType||quickOfferPointer)return false;
+ return quickOfferCommit();
+}
+function quickOfferCommit(){
  if(!quickOfferShown||!quickProgressAllowed())return false;
- if(!keyboard&&(!pointer?.released||pointer.id!==quickOfferShown.id||pointer.epoch!==quickOfferEpoch||pointer.serial!==modernSerial||(typeof event.pointerId==='number'&&pointer.pointerId!==event.pointerId)))return false;
  const id=quickOfferShown.id;
  const decision=quickOfferDecision();if(!decision||decision.id!==id||decision.preferred!==quickOfferShown.preferred||decision.fallback!==quickOfferShown.fallback){quickOfferCacheKey='';syncQuickProgress();return false}
  const result=purchaseMatchItem(ITEMS[id]),ok=finishMatchPurchase(result);
@@ -4408,7 +4429,7 @@ function bindBranchDrag(b){
 }
 function installQuickProgressControls(){
  const offer=$('classicQuickOffer'),upgrade=$('classicQuickEvolution');if(!offer||!upgrade)return;
- offer.addEventListener('pointerdown',quickOfferDown);offer.addEventListener('pointerup',quickOfferUp);offer.addEventListener('pointercancel',quickOfferCancel);offer.addEventListener('click',quickOfferClicked);
+ offer.addEventListener('pointerdown',quickOfferDown);offer.addEventListener('pointermove',quickOfferMove);offer.addEventListener('pointerup',quickOfferUp);offer.addEventListener('pointercancel',quickOfferCancel);offer.addEventListener('lostpointercapture',quickOfferCancel);offer.addEventListener('click',quickOfferClicked);
  if(nextControls){upgrade.style.touchAction='none';bindBranchDrag(upgrade)}
  upgrade.addEventListener('click',quickEvolutionClicked);
  for(const name of ['pointerdown','pointerup','pointercancel'])upgrade.addEventListener(name,e=>e.stopPropagation());
