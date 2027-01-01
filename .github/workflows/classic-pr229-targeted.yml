@@ -31,6 +31,10 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=shrine-first-hit-accent" >> "$GITHUB_OUTPUT"
             echo "base=ee03f58adabe494b3be5fc92ad604a499c74d8d2" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase3-Followup-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase3-followup" >> "$GITHUB_OUTPUT"
+            echo "base=a1a69bdefe4257e4c8422f6b97c1f78d4d9b0669" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Phase3-Final-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=phase3-final-match" >> "$GITHUB_OUTPUT"
