@@ -470,3 +470,9 @@ Canonical test-only dot/classic-1811-lab046-playable exact 4a8d426498ccc4558f3a4
 ## 21:10 IL — PR243 generic7/7 and actual UI/native12/12 verified, canonical test-only df5de054 tree94e096c6. PR245 isolated workflow-only next5 parallel QA head0c2144c5 base df5; same arena runtime, no stable/Render change. Full queue/memory/ENGINE checkpoint.
 
 ## 21:23 IL — canonical test-only 0c2144c5 tree3e040ef0, PR245 workflow-only exact same game as df5de054, real10/10; full generic wall24:58→12:55. New required ten real jobs; no stable or new runtime deploy. Full details TASK_QUEUE/MEMORY/ENGINE.
+
+
+### 2027-01-01 22:00 IL — NEXT5 ENGINE navigation integration
+- PR #248 merged by non-force fast-forward into test-only dot/classic-1811-lab046-playable at `ed186c52f13551f4da40d36985b53e5649ff76d8`, parent `0c2144c5b78dbf087a9d1095335b9775d0d0e83f`. Main Classic index unchanged `7877f15daac6679a5aa2123b341c5dcc158be614` (Render untouched).
+- Same-tick reuse of resolved ordinary minion goal avoids redundant nearestFree resolution; no detours/night-radius/duel/siege-Lord/night-wolf changes. Target run 53189727681: three exact natural 5×5 A/B/A2 simulations (822.65 game seconds, score 29:23, bases 0/1636, nav 13810 searches/751668 expanded; exact gameplay equality). CPU wall 32.895/31.880/33.464s, conservative improvement 3.0856%, not GPU/FPS. Full generic 53189727702 actual 10/10 successful. Rejected trig-only PR247 remains closed, no duplicate testing.
+- Cloudflare immutable preview https://0d4b6d67.last-city-classic.pages.dev/?productionPreview=1&nextControls=1&phase3=1&phase4=1&phase5=1&shoalSurface=1 verified HTTP 200 and exact index blob 9d5dc471642b4688542c837a16e1fb609990d3ce. Next measure attribution on improved runtime, only if distinct evidence; mobile FPS and art gates still open.
