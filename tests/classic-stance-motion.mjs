@@ -7,6 +7,7 @@ import {createRequire} from 'node:module';
 import fs from 'node:fs';
 const require=createRequire(import.meta.url),B=require('babylonjs');require('babylonjs-loaders');
 globalThis.location={search:'?nextControls=1&phase3=1'};
+const hz=Number(process.env.HZ||60);assert([30,60,120].includes(hz));
 const source=process.env.CLASSIC_ASSETS||'arena/';
 const bin=fs.readFileSync(path.join(source,'classic-ual.bin')),n=bin.readUInt32LE(),bank={clips:JSON.parse(bin.subarray(4,4+n)),data:new Int16Array(bin.buffer,bin.byteOffset+4+n)};
 const eng=new B.NullEngine();
@@ -21,11 +22,12 @@ for(const [file,id] of [['magnific_image-to-3d_WD4HkERcXe',2],['voron',3],['iskr
  const u={a,root,offset,rigs,active:null,premiumMotion:true},rig=rigs[0],mesh=a.meshes.find(m=>m.skeleton===rig.sk);
  if(process.env.CONTROL==='1')for(const r of rigs)r.lateralSign=1;
  let h={id,x:0,y:0,angle:0,speed:0,walk:false},samples=[],prev=new Map(),clips=new Set();
- for(let i=0;i<300;i++){
-  const speed=i<80?82:i<160?183:i<202?0:i<280?140:0;
-  h.strike=i>=220&&i<235?(235-i)/60:0;h.period=.6;h.attack=h.strike;h.angle=i<210?0:.75;h.x+=Math.cos(h.angle)*speed/60;h.y+=Math.sin(h.angle)*speed/60;h.walk=speed>0;h.speed=speed;h.speedX=Math.cos(h.angle)*speed;h.speedY=Math.sin(h.angle)*speed;
+ for(let i=0;i<5*hz;i++){
+  const k=i*60/hz;
+  const speed=k<80?82:k<160?183:k<202?0:k<280?140:0;
+  h.strike=k>=220&&k<235?(235-k)/60:0;h.period=.6;h.attack=h.strike;h.angle=k<210?0:hz===60?.75:Math.PI/2;h.x+=Math.cos(h.angle)*speed/hz;h.y+=Math.sin(h.angle)*speed/hz;h.walk=speed>0;h.speed=speed;h.speedX=Math.cos(h.angle)*speed;h.speedY=Math.sin(h.angle)*speed;
   root.position.set(h.x,0,h.y);
-  clips.add(playCast(u,h,i/60,()=>0));scene.onBeforeRenderObservable.notifyObservers(scene);
+  clips.add(playCast(u,h,i/hz,hz===60?()=>0:(x,y)=>Math.sin(x*.01)*1.3));scene.onBeforeRenderObservable.notifyObservers(scene);
   const wm=mesh.computeWorldMatrix(true);
   for(const [index,anchor] of rig.anchors||[]){
    const pos=B.Vector3.TransformCoordinates(rig.bones[index+2].getAbsolutePosition(),wm);
@@ -36,10 +38,10 @@ for(const [file,id] of [['magnific_image-to-3d_WD4HkERcXe',2],['voron',3],['iskr
  }
  samples.sort((a,b)=>a-b);
  console.log(file,id,rig.lateralSign,samples.length,samples[Math.floor(samples.length*.95)]?.toFixed(5),samples.at(-1)?.toFixed(5),[...clips].join(','));
- assert(samples.length>80&&samples.every(Number.isFinite));
+ assert(samples.length>(hz===30?15:80)&&samples.every(Number.isFinite));
  if(process.env.CONTROL!=='1'){
   assert(samples[Math.floor(samples.length*.95)]<.002,file+' support p95');
-  assert(samples.at(-1)<.3,file+' support peak');
+  assert(samples.at(-1)<.002,file+' support peak');
  }
  scene.dispose();
 }

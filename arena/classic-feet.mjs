@@ -23,7 +23,8 @@ export function settleStance(pin,x,z,span,age){
  const dx=pin.x-x,dz=pin.z-z,d=Math.hypot(dx,dz);
  if(!(span>0)||d>span*.8||age>=.15)return null;
  const u=Math.max(0,age/.15),fade=1-u*u*(3-2*u);
- const hold=fade*Math.min(1,span*.42/Math.max(d,.00001));
+ // A reachable stance must stay fixed even when the predicted toe moves.
+ const hold=fade;
  return {x:x+dx*hold,z:z+dz*hold,lift:Math.min(d*.28,span*.08)*Math.sin(Math.PI*u)};
 }
 export function groundCast(B,rig,gait){
@@ -53,9 +54,12 @@ export function groundCast(B,rig,gait){
    const pinned=plant&&gait.travel;
    const q=pin&&(pinned||!gait.travel)?settleStance(pin,wx,wz,len*unit,pinned?0:gait.stopAge):null;
    if(q){
-    wx=q.x;wz=q.z;target.y+=q.lift/unit;
-    target.x=rest[0].x+lateral*((wx-x)*sin-(wz-z)*cos)/unit;
-    target.z=rest[0].z+((wx-x)*cos+(wz-z)*sin)/unit;
+    const tx=rest[0].x+lateral*((q.x-x)*sin-(q.z-z)*cos)/unit;
+    const tz=rest[0].z+((q.x-x)*cos+(q.z-z)*sin)/unit;
+    // Leave vertical reach for knee flexion. Never stretch a bone to hold a pin.
+    if((tx-hip.x)**2+(tz-hip.z)**2<=(.85*len)**2){
+     wx=q.x;wz=q.z;target.y+=q.lift/unit;target.x=tx;target.z=tz;
+    }else anchors.delete(index);
    }else if(pinned)anchors.set(index,{x:wx,z:wz});
    else anchors.delete(index);
   }else if(plant&&gait.travel){
