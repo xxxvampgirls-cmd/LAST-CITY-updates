@@ -23,7 +23,7 @@
     "previousFullNative": 53200599888,
     "currentCommon": 53205215528,
     "scope": "Exact 190.0 current terrain reference PNG and strict same-profile replay, no cross-device acceptance.",
-    "reviewScope": "QA-only, exact current test branch; do not merge runtime or publish; no repeated aim gates"
+    "reviewScope": "QA-only, base laboratory permits existing native target; actual pinned runtime exact delivered190.0; no runtime merge"
   },
   "query": "hero=3&gpu=0&quality=Ultra&native=1&startupDetail=1&worldAudit=1&premiumArchitectureQA=1&natureVertexUploadQA=1&mineralGlowQA=1&renderCategories=1&audioLifecycle=0&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1",
   "routes": {
