@@ -34,7 +34,7 @@ export const PREMIUM_CATALOG=Object.freeze({
  sakuraBladeBloom:candidate('critical','Sakura style0 exact R reach148/.18/.75; same stock ring, post-impact petals and ink ribbons only'),
  shield:candidate('critical','visible alive hero personality.blocked, opt-in shared shield geometry; legacy gameplay remains authoritative'),
  dash:candidate('critical','exact local player burstAt dash 42/.26; legacy visual samples only, actual dashMotion unchanged'),
- slow:old('critical','legacy pet/frost/boon state'),
+ slow:candidate('critical','opt-in bounded visible pet/frost movement status; existing two streaks, no targeting zone'),
  heal:candidate('critical','actual positive local heal spell, opt-in shared upward restoration accent; pet/boon legacy unaffected'),
  death:old('critical','drawHeroDeathFX/deathVisual, preserve visibility/death pose'),
  zone:old('critical','legacy radius and readability cone/range/duration'),
@@ -48,9 +48,9 @@ export const PREMIUM_CATALOG=Object.freeze({
  pet:old('critical','pet contact/skills/recall/heal/slow existing source'),
  environment:old('normal','PR226 west bridge lantern/haze/dust; no replacement'),
 });
-export function planPremiumFrame(v,w,height,{contactAccents=false,sakuraBloom=false,duelArrival=false,oniWave=false,liveShield=false,liveHeal=false,solarGround=false,solarCache=null}={}){
- const projectiles=new Set(),respawns=new Set(),impacts=new Set(),dashes=new Set(),recalls=new Set(),guards=new Set(),heavies=new Set(),blooms=new Set(),duelArrivals=new Set(),oniWaves=new Set(),shields=new Set(),heals=new Set(),effects=[];
- if(w?.index!==0||v?.quietLight===true||!Array.isArray(v?.combatFx)||![0,1].includes(v?.player?.team)||typeof height!=='function')return {projectiles,respawns,impacts,dashes,recalls,guards,heavies,blooms,duelArrivals,oniWaves,shields,heals,effects,expected:0};
+export function planPremiumFrame(v,w,height,{contactAccents=false,sakuraBloom=false,duelArrival=false,oniWave=false,liveShield=false,liveHeal=false,liveSlow=false,solarGround=false,solarCache=null}={}){
+ const projectiles=new Set(),respawns=new Set(),impacts=new Set(),dashes=new Set(),recalls=new Set(),guards=new Set(),heavies=new Set(),blooms=new Set(),duelArrivals=new Set(),oniWaves=new Set(),shields=new Set(),heals=new Set(),slows=new Set(),effects=[];
+ if(w?.index!==0||v?.quietLight===true||!Array.isArray(v?.combatFx)||![0,1].includes(v?.player?.team)||typeof height!=='function')return {projectiles,respawns,impacts,dashes,recalls,guards,heavies,blooms,duelArrivals,oniWaves,shields,heals,slows,effects,expected:0};
  const p=planClassicProjectiles(v,w,height,{maxEvents:8});for(const f of p.handled)projectiles.add(f);effects.push(...p.effects);
  for(const f of v.combatFx){
   if(respawns.size>=4)break;
@@ -173,8 +173,22 @@ export function planPremiumFrame(v,w,height,{contactAccents=false,sakuraBloom=fa
   let y;try{y=height(f.a.x,f.a.y)}catch{continue}if(!finite(y))continue;
   oniWaves.add(f);
  }
+ // Read-only movement status from the existing authoritative hero render snapshot.
+ // Two visible living recipients at most; no AoE warning, no concealed enemy reveal.
+ if(liveSlow&&Array.isArray(v.heroes)&&Number.isInteger(v.player.i)){
+  const local=v.player.team*5+v.player.i;
+  const visible=v.heroes.filter(h=>Number.isInteger(h?.id)&&h.id>=0&&h.id<10&&h.stealthAlpha===1&&h.personality?.hpRatio>0&&h.personality?.intent!=='death'&&!h.dash&&[h.x,h.y,h.angle].every(finite)&&finite(h.slowStatus?.remaining)&&h.slowStatus.remaining>0&&h.slowStatus.remaining<=10&&[.7,.82].includes(h.slowStatus.scale)).sort((a,b)=>(a.id!==local)-(b.id!==local)||a.id-b.id);
+  for(const h of visible){
+   if(slows.size>=2||effects.length>=16)break;
+   if(slows.has(h.id))continue;
+   let y;try{y=height(h.x,h.y)}catch{continue}if(!finite(y))continue;
+   const remaining=h.slowStatus.remaining,duration=1+remaining;
+   effects.push({kind:'slow',variant:'classic-live-slow',position:[h.x,y,h.y],team:4,age:1,duration,progress:1/duration,rotation:h.angle,seed:h.id,particleBudget:0});
+   slows.add(h.id);
+  }
+ }
  const solar=effects.length<16?planSolarGroundTrace(v,w,height,{enabled:solarGround,cache:solarCache}):null;if(solar)effects.push(solar);
- return {projectiles,respawns,impacts,dashes,recalls,guards,heavies,blooms,duelArrivals,oniWaves,shields,heals,effects,solarGroundInstances:solar?.samples.length||0,expected:projectiles.size*5+respawns.size*3+impacts.size*3+dashes.size*3+shields.size*3+heals.size*3+(solar?.samples.length||0)};
+ return {projectiles,respawns,impacts,dashes,recalls,guards,heavies,blooms,duelArrivals,oniWaves,shields,heals,slows,effects,solarGroundInstances:solar?.samples.length||0,expected:projectiles.size*5+respawns.size*3+impacts.size*3+dashes.size*3+shields.size*3+heals.size*3+slows.size*2+(solar?.samples.length||0)};
 }
 export function createPremiumEffectFactory(B,scene){
  const art=createEffectVisuals(B,scene,{maxEffects:16,maxParticles:0});
@@ -182,6 +196,7 @@ export function createPremiumEffectFactory(B,scene){
  const solarGroundRequested=typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('premiumSolarGround')==='1';
  const shieldRequested=typeof window!=='undefined'&&premiumCombatFlag(window.location?.search,'premiumLiveShield');
  const healRequested=typeof window!=='undefined'&&premiumCombatFlag(window.location?.search,'premiumLiveHeal');
+ const slowRequested=typeof window!=='undefined'&&premiumCombatFlag(window.location?.search,'premiumLiveSlow');
  const contactRequested=typeof window!=='undefined'&&premiumCombatFlag(window.location?.search,'premiumContactAccent');
  let contactAccentPreview=contactRequested;
  const duelArrivalRequested=typeof window!=='undefined'&&premiumCombatFlag(window.location?.search,'premiumDuelArrival');
@@ -196,9 +211,9 @@ export function createPremiumEffectFactory(B,scene){
  const contactQA=contactRequested&&new URLSearchParams(window.location?.search).get('premiumContactAccentQA')==='1';
  if(contactQA)window.setPremiumContactAccentPreview=on=>{contactAccentPreview=on===true;return contactAccentPreview};
  if(typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('recallAccentQA')==='1')window.setPremiumRecallAccentPreview=on=>{recallAccentPreview=on===true;return recallAccentPreview;};
- let ready=false,enabled=false,disposed=false,state={projectiles:0,respawns:0,impacts:0,dashes:0,recalls:0,guards:0,heavies:0,blooms:0,duelArrivals:0,oniWaves:0,shields:0,shieldOwners:[],heals:0,solarGroundInstances:0,expectedInstances:0};
- const empty=()=>({projectiles:new Set(),respawns:new Set(),impacts:new Set(),dashes:new Set(),recalls:new Set(),guards:new Set(),heavies:new Set(),blooms:new Set(),duelArrivals:new Set(),oniWaves:new Set(),shields:new Set(),heals:new Set(),effects:[],expected:0});
- function clear(){art.update({effects:[]});state={projectiles:0,respawns:0,impacts:0,dashes:0,recalls:0,guards:0,heavies:0,blooms:0,duelArrivals:0,oniWaves:0,shields:0,shieldOwners:[],heals:0,solarGroundInstances:0,expectedInstances:0}}
+ let ready=false,enabled=false,disposed=false,state={projectiles:0,respawns:0,impacts:0,dashes:0,recalls:0,guards:0,heavies:0,blooms:0,duelArrivals:0,oniWaves:0,shields:0,shieldOwners:[],heals:0,slows:0,slowOwners:[],solarGroundInstances:0,expectedInstances:0};
+ const empty=()=>({projectiles:new Set(),respawns:new Set(),impacts:new Set(),dashes:new Set(),recalls:new Set(),guards:new Set(),heavies:new Set(),blooms:new Set(),duelArrivals:new Set(),oniWaves:new Set(),shields:new Set(),heals:new Set(),slows:new Set(),effects:[],expected:0});
+ function clear(){art.update({effects:[]});state={projectiles:0,respawns:0,impacts:0,dashes:0,recalls:0,guards:0,heavies:0,blooms:0,duelArrivals:0,oniWaves:0,shields:0,shieldOwners:[],heals:0,slows:0,slowOwners:[],solarGroundInstances:0,expectedInstances:0}}
  async function prepare(){if(disposed)return false;ready=await art.prepareCatalog();return ready}
  function setEnabled(on){
   enabled=on===true&&ready&&!disposed;
@@ -213,11 +228,11 @@ export function createPremiumEffectFactory(B,scene){
   // same control lazily. Never creates another history or material owner.
   if(typeof window!=='undefined'){const blade=window.sakuraPremiumBladeInspect?.(),on=w?.index===0&&v?.quietLight!==true;if(blade?.ready&&blade.enabled!==on)window.setSakuraPremiumBlade?.(on);}
   try{
-  const p=planPremiumFrame(v,w,height,{contactAccents:contactAccentPreview,sakuraBloom:bloomPreview,duelArrival:duelArrivalRequested,oniWave:oniWavePreview,liveShield:shieldRequested,liveHeal:healRequested,solarGround:solarGroundRequested,solarCache});if(!recallAccentPreview)p.recalls.clear();
+  const p=planPremiumFrame(v,w,height,{contactAccents:contactAccentPreview,sakuraBloom:bloomPreview,duelArrival:duelArrivalRequested,oniWave:oniWavePreview,liveShield:shieldRequested,liveHeal:healRequested,liveSlow:slowRequested,solarGround:solarGroundRequested,solarCache});if(!recallAccentPreview)p.recalls.clear();
    if(art.update({effects:p.effects})!==true||art.info().instances!==p.expected)throw Error('exact replacement count guard');
-   state={projectiles:p.projectiles.size,respawns:p.respawns.size,impacts:p.impacts.size,dashes:p.dashes.size,recalls:p.recalls.size,guards:p.guards.size,heavies:p.heavies.size,blooms:p.blooms.size,duelArrivals:p.duelArrivals.size,oniWaves:p.oniWaves.size,shields:p.shields.size,shieldOwners:[...p.shields],heals:p.heals.size,solarGroundInstances:p.solarGroundInstances||0,expectedInstances:p.expected};return p;
+   state={projectiles:p.projectiles.size,respawns:p.respawns.size,impacts:p.impacts.size,dashes:p.dashes.size,recalls:p.recalls.size,guards:p.guards.size,heavies:p.heavies.size,blooms:p.blooms.size,duelArrivals:p.duelArrivals.size,oniWaves:p.oniWaves.size,shields:p.shields.size,shieldOwners:[...p.shields],heals:p.heals.size,slows:p.slows.size,slowOwners:[...p.slows],solarGroundInstances:p.solarGroundInstances||0,expectedInstances:p.expected};return p;
   }catch{try{clear()}catch{art.dispose();disposed=true;ready=enabled=false}return empty();}
  }
  function dispose(){if(oniWaveQA)delete window.setPremiumOniWavePreview;if(bloomQA)delete window.setPremiumSakuraBloomPreview;if(contactQA)delete window.setPremiumContactAccentPreview;if(disposed)return;setEnabled(false);disposed=true;ready=false;art.dispose()}
- return {prepare,setEnabled,frame,dispose,info:()=>({ready,enabled,disposed,contactRequested,contactAccentPreview,bloomRequested,bloomPreview,duelArrivalRequested,oniWaveRequested,oniWavePreview,shieldRequested,healRequested,solarGroundRequested,...state,visuals:art.info(),blade:typeof window!=='undefined'?window.sakuraPremiumBladeInspect?.()??null:null})};
+ return {prepare,setEnabled,frame,dispose,info:()=>({ready,enabled,disposed,contactRequested,contactAccentPreview,bloomRequested,bloomPreview,duelArrivalRequested,oniWaveRequested,oniWavePreview,shieldRequested,healRequested,slowRequested,solarGroundRequested,...state,visuals:art.info(),blade:typeof window!=='undefined'?window.sakuraPremiumBladeInspect?.()??null:null})};
 }
