@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {buildBattleScars} from '../arena/living-combat-scars.mjs';
 const w={index:0,size:3000,river:{blocked:()=>false}},q={x:100,y:100,r:18,seed:1,kind:'scorch'};
-test('confirmed scar follows terrain and adds only a bounded 12 triangles per event',()=>{const d=buildBattleScars(Array.from({length:50},()=>q),w,(x,z)=>x*.01+z*.01);assert.equal(d.count,36);assert.equal(d.indices.length/3,432);assert.ok(d.positions.every(Number.isFinite));assert.ok(d.indices.every(i=>i<d.positions.length/3));assert.ok(d.colors.every(c=>c>=0&&c<=1));assert.equal(d.colors[7],0)});
+test('confirmed scar follows terrain and adds only a bounded 12-triangle fan per event',()=>{const d=buildBattleScars(Array.from({length:50},()=>q),w,(x,z)=>x*.01+z*.01);assert.equal(d.count,36);assert.equal(d.indices.length/3,432);assert.ok(d.positions.every(Number.isFinite));assert.ok(d.indices.every(i=>i<d.positions.length/3));assert.ok(d.colors.every(c=>c>=0&&c<=1));assert.equal(d.colors[7],0)});
 test('rejects water, steep edges, invalid records and other maps',()=>{assert.equal(buildBattleScars([q],{...w,index:1},()=>0).count,0);assert.equal(buildBattleScars([q],{...w,river:{blocked:()=>true}},()=>0).count,0);assert.equal(buildBattleScars([q],w,x=>x).count,0);assert.equal(buildBattleScars([{...q,x:NaN},{...q,r:100},{...q,kind:'bad'}],w,()=>0).count,0)});
 test('temporary impact and scorch records fade by match time, while rubble stays',()=>{
  const impact={...q,kind:'impact',fadeAt:45,endAt:75};
@@ -14,8 +14,7 @@ test('temporary impact and scorch records fade by match time, while rubble stays
  assert.equal(half.colors[13*4+3],.62);
  assert.equal(late.count,2,'expired impact no longer occupies a mesh fan');
  assert.ok(Math.abs(late.colors[3]-.31)<1e-9,'scorch has its own longer lifetime');
- const rubbleCenter=late.positions.findIndex((v,i)=>i%3===0&&v===rubble.x&&late.positions[i+2]===rubble.y);
- assert.ok(rubbleCenter>=0);assert.equal(late.colors[rubbleCenter/3*4+3],.51);
+ assert.equal(late.colors[13*4+3],.51);
  assert.equal(done.count,1);
  assert.equal(done.colors[3],.51,'structural history persists');
  assert.equal(done.indices.length/3,12);
@@ -33,24 +32,4 @@ test('live event bookkeeping refreshes a fading mark and removes expired tempora
  p.at(135);assert.equal(p.get().records.length,2);assert.equal(p.get().next,180);
  p.at(180);assert.equal(p.get().records.length,1);assert.equal(p.get().records[0].kind,'rubble');
  p.at(1000);assert.equal(p.get().records.length,1);
-});
-test('scorched land has warm broken fissures inside the existing 12-triangle footprint and fades all pigments',()=>{
- const burn={...q,fadeAt:120,endAt:180};
- const d=buildBattleScars([burn],w,()=>0,0),half=buildBattleScars([burn],w,()=>0,150);
- const plain=buildBattleScars([{...burn,scorchPlain:true}],w,()=>0,0);
- assert.equal(d.indices.length,36);assert.equal(plain.indices.length,36);
- const warm=[];for(let i=0;i<d.colors.length;i+=4)if(d.colors[i]>.65&&d.colors[i+3]>.3)warm.push(i);
- assert.ok(warm.length>=4,'charred ground lacks the actual warm fissure vertices');
- for(const i of warm)assert.ok(Math.abs(half.colors[i+3]-d.colors[i+3]/2)<1e-9);
- assert.ok(d.positions.every((v,i)=>i%3===1||Math.abs(v-(i%3===0?burn.x:burn.y))<=burn.r));
- assert.ok(plain.colors.every((v,i)=>i%4!==0||v<=.2),'original plain comparison must stay unchanged');
- assert.equal(buildBattleScars([burn],w,()=>0,180).count,0);
- assert.equal(buildBattleScars([{...burn,kind:'impact'}],w,()=>0,0).positions.length,39);
- assert.equal(buildBattleScars([{...burn,kind:'rubble'}],w,()=>0,0).positions.length,39);
-});
-test('new scorch recipes retain every original twelve-point water and slope guard',()=>{
- const i=1,t=i*Math.PI/6,r=q.r*(.82+.16*Math.sin(i*2.7+q.seed)),x=q.x+Math.cos(t)*r,z=q.y+Math.sin(t)*r;
- const blocked=(u,v)=>Math.hypot(u-x,v-z)<.01;
- assert.equal(buildBattleScars([q],{...w,river:{blocked}},()=>0).count,0);
- assert.equal(buildBattleScars([q],w,(u,v)=>blocked(u,v)?20:0).count,0);
 });

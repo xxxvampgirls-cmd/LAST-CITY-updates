@@ -148,8 +148,16 @@ const server=http.createServer((req,res)=>{
     assert.ok(await shown.isVisible());
     const offerHit=await offer.evaluate(e=>{const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return e.contains(t)});
     assert.ok(offerHit,'HUD offer blocked by another control');
+    // Exercise the actual dynamic HUD geometry with a larger objective
+    // (localization/accessibility/font fallback), not a hardcoded screen offset.
+    if(width===667||width===832)await page.addStyleTag({content:'#classicHUD #lcLordObjective{width:calc(clamp(148px,21vw,186px) + 18px)}'});
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
     const clearLord=await offer.evaluate(e=>{const a=e.getBoundingClientRect(),lord=document.querySelector('#lcLordObjective');if(!lord||lord.hidden)return true;const b=lord.getBoundingClientRect();return a.right<=b.left+1||a.left>=b.right-1||a.bottom<=b.top+1||a.top>=b.bottom-1});
+    if(!clearLord)console.log('quick layout diagnostic',await page.evaluate(()=>Object.fromEntries(['classicQuickOffer','edgeControls','lcLordObjective','lcScores','stage'].map(id=>{const e=document.getElementById(id);return [id,{rect:e.getBoundingClientRect().toJSON(),inline:e.style.cssText,computedRight:getComputedStyle(e).right,hidden:e.hidden}]}))));
     assert.ok(clearLord,'quick-purchase HUD overlaps the Lord objective');
+    const overlap=await offer.evaluate(e=>{const a=e.getBoundingClientRect();return ['lcScores','quickShop','quickMenu','matchClose','cameraControls','petBattleHud'].filter(id=>{const el=document.getElementById(id);if(!el||el.hidden||getComputedStyle(el).display==='none')return false;const b=el.getBoundingClientRect();return b.width&&b.height&&a.right>b.left+1&&a.left<b.right-1&&a.bottom>b.top+1&&a.top<b.bottom-1})});
+    assert.deepEqual(overlap,[],'quick-purchase HUD must not obscure other HUD controls');
+
 
     if(process.env.SHOP_SHOTS)await page.screenshot({path:process.env.SHOP_SHOTS+'/quick-offer-'+width+'.png'});
     if(touch)await offer.tap();else await offer.click();

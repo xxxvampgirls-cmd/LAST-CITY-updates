@@ -723,16 +723,15 @@ body.inmatch #shop:has([data-buy]){max-height:min(56%,318px)}
 [data-evolution-ready="true"]::after{content:"";position:absolute;right:2px;top:2px;width:7px;height:7px;border-radius:50%;background:#ffd875;box-shadow:0 0 0 1px #39230e,0 0 5px #ffd875a0;pointer-events:none}
 </style><style id="lc-quick-progress-style">
 #classicQuickOffer[hidden],#classicQuickEvolution[hidden]{display:none!important}
-body.inmatch #stage #edgeControls #classicQuickOffer{position:absolute;right:calc(100% + 6px);top:0;width:clamp(94px,14vw,120px);min-height:44px;padding:4px;display:grid;grid-template-columns:29px minmax(0,1fr);gap:4px;align-items:center;text-align:left;background:#1a383dec;border:1px solid #d8bd7e;border-radius:9px;color:#ffe6a9;pointer-events:auto;touch-action:manipulation;font:700 10px/1.1 system-ui}
+body.inmatch #stage #lcStatus #classicQuickOffer{position:absolute;right:calc(100% + 8px);top:0;width:clamp(94px,14vw,120px);min-height:44px;padding:4px;display:grid;grid-template-columns:29px minmax(0,1fr);gap:4px;align-items:center;text-align:left;background:#1a383dec;border:1px solid #d8bd7e;border-radius:9px;color:#ffe6a9;pointer-events:auto;touch-action:manipulation;font:700 10px/1.1 system-ui}
 #classicQuickOffer .lc-shop-item-icon{display:block;width:29px;height:29px;pointer-events:none}
 #classicQuickOffer .lc-quick-offer-copy{display:grid;gap:2px;min-width:0;pointer-events:none}
 #classicQuickOffer .lc-quick-offer-copy b{white-space:normal;overflow-wrap:anywhere}
 #classicQuickOffer .lc-quick-offer-copy span{color:#bdf0c9;font:800 11px/1.1 system-ui}
 #classicQuickOffer .lc-quick-offer-copy .lc-quick-offer-stats{color:#e6d5ab;font:650 10px/1.12 system-ui;overflow-wrap:anywhere}
-@media(orientation:landscape) and (min-width:900px){body.inmatch #stage #edgeControls #classicQuickOffer{right:calc(100% + 32px)}}
-@media(orientation:landscape) and (min-width:640px) and (max-width:899px){body.inmatch #stage #edgeControls #classicQuickOffer{width:108px;grid-template-columns:25px minmax(0,1fr)}#classicQuickOffer .lc-shop-item-icon{width:25px;height:25px}}
-@media(orientation:landscape) and (min-width:760px) and (max-width:899px){body.inmatch #stage #edgeControls #classicQuickOffer{right:calc(100% + 43px)}}
-@media(orientation:portrait){body.inmatch #stage #edgeControls #classicQuickOffer{right:0;top:218px;width:112px;grid-template-columns:25px minmax(0,1fr)}#classicQuickOffer .lc-shop-item-icon{width:25px;height:25px}}
+@media(orientation:landscape) and (min-width:640px) and (max-width:899px){body.inmatch #stage #lcStatus #classicQuickOffer{width:108px;grid-template-columns:25px minmax(0,1fr)}#classicQuickOffer .lc-shop-item-icon{width:25px;height:25px}}
+@media(orientation:landscape) and (max-width:759px){body.inmatch #stage #lcStatus #classicQuickOffer{top:calc(100% + 6px)}}
+@media(orientation:portrait){body.inmatch #stage #lcStatus #classicQuickOffer{top:calc(100% + 8px);width:112px;grid-template-columns:25px minmax(0,1fr)}#classicQuickOffer .lc-shop-item-icon{width:25px;height:25px}}
 
 body.inmatch #stage .skills #classicQuickEvolution{position:absolute;right:calc(100% + 5px);bottom:calc(2.3 * var(--diam));width:48px;height:44px;min-width:48px;min-height:44px;display:grid;place-items:center;border:1px solid #f6d48c;border-radius:8px;background:#342746ec;color:#ffdf8a;font:750 11px/1.1 system-ui;padding:3px;pointer-events:auto;touch-action:manipulation;aspect-ratio:auto}
 body.inmatch #stage .skills #classicQuickEvolution::before,body.inmatch #stage .skills #classicQuickEvolution::after{display:none!important}

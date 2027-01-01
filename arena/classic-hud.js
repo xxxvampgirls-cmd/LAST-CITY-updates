@@ -32,6 +32,8 @@
     <div id="lcRevive" hidden></div>
   `;
   stage.append(hud);
+  // Keep the existing quick offer anchored to the true objective panel width.
+  const quickOffer=el("classicQuickOffer");if(quickOffer)el("lcStatus").append(quickOffer);
   const version = window.LAST_CITY_TEST?.version || '136.0';
   el('lcVersion').textContent = 'CLASSIC · ' + version;
   el('battleNotice').setAttribute('role', 'status');
