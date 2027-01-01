@@ -743,6 +743,8 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
             }
           }
         }
+        let sakuraGroundAccents=null;
+        if(w.index===0&&params.get('sakuraGroundAccents')==='1'){const mod=await import('./sakura-ground-accents.mjs?v=1');sakuraGroundAccents=mod.paintSakuraGroundAccents(canvas,w,v,layout);}
         if(v.battleground)paintCleanSakuraCrests(canvas,w);
         if(requestedPrecinctPaint&&precinctStoneAtlas){
           // Check the immutable source asset bytes before any added pigment. Keep
@@ -814,6 +816,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         if(startupDetail){startupDetail.totalNatureMs=performance.now()-start;startupDetail.status='complete';}
         natureStatus={enabled:true,...(startupDetail?{startupDetail}:{}),westGarden:westGarden?{version:westGarden.version,bounds:westGarden.bounds,doors:westGarden.doors,routes:westGarden.routes,counts:westGarden.counts,moved:westGarden.moved,changes:westGarden.changes,groups:westGarden.groups.map(g=>({recipe:g.recipe,points:g.points.length})),planMs:westGarden.planMs,added:westGarden.added,donorCount:westGarden.donorCount,paint:village.paint}:null,architectureTerrain:ruinCandidate?.report||null,architecturePaint,treeGround:treePaint,treeRootReports:[],prepareMs:performance.now()-start,assets:Object.keys(art).length,worker:bake,horizon,worldArt:natureArt.compositionStats||null,precinct:natureArt.precinctStats||null,naturalRiverbank:natureArt.naturalRiverbank||null,focalGround:natureArt.focalGround||null,quarryApron:natureArt.quarryApron||null,quarryTerrace:natureArt.quarryTerrace||null,quarryLightPlans:natureArt.quarryLightPlans||[],meadowPatches:natureArt.meadowPatches,shorePoints:natureArt.shorePoints,meadowDecorations:decor.length,meadowFlowers:decor.filter(a=>a.asset==='flower').length,villagePrecinct:village?{version:village.version,focus:village.focus,moved:village.moved,routeCount:village.routes.length,groups:village.groups.map(g=>({x:g.x,y:g.y,points:g.points.length,anchor:g.anchor})),stones:village.stones,groundPatches:village.groundPatches,paint:village.paint||null}:null,integratedNature:integrated?{version:integrated.version,moved:integrated.moved,foundationCount:integrated.foundationCount||0,gardenGround:integrated.ground||null,gardenChanges:integrated.changes||null,focus:integrated.focus,hierarchy:hierarchyLayout.filter(a=>a.integratedRole).map(a=>({x:a.x,y:a.y,asset:a.asset,role:a.integratedRole,scale:a.integratedHeightScale})),groups:integrated.groups.map(g=>({id:g.id,x:g.x,y:g.y,anchor:g.anchor,points:g.points.length,flowers:g.points.filter(p=>p.asset==='flower').length}))}:null};
         if(precinctPaintResult)natureStatus.westPrecinctPaint=precinctPaintResult;
+        if(sakuraGroundAccents)natureStatus.sakuraGroundAccents=sakuraGroundAccents;
       }catch(e){for(const t of made)t.dispose();naturePrepared=null;natureStatus={enabled:false,error:String(e.message||e)};console.warn('Nature preview fallback',e);}
     }
   }

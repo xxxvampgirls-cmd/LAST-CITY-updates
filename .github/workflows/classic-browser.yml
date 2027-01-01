@@ -20,6 +20,8 @@ on:
       - 'tests/classic-character-package.test.mjs'
       - 'arena/premium-architecture.mjs'
       - 'tests/classic-aged-architecture.test.mjs'
+      - 'arena/sakura-ground-accents.mjs'
+      - 'tests/classic-sakura-ground.test.mjs'
       - 'arena/classic-*'
       - 'arena/classic/**'
       - 'tests/classic-browser.cjs'
@@ -121,7 +123,7 @@ jobs:
         run: |
           git cat-file -e 1d053c68431cbe978305767bbcbf58ea2fc68cea^{commit} 2>/dev/null || git fetch --no-tags --depth=1 origin 1d053c68431cbe978305767bbcbf58ea2fc68cea || true
           git cat-file -e a71a22d0096f517f996798521b1166415fde208f^{commit} 2>/dev/null || git fetch --no-tags --depth=1 origin a71a22d0096f517f996798521b1166415fde208f || true
-          node --test tests/classic-ci-scope.test.cjs tests/premium-sakura-runtime.test.mjs tests/premium-combat-profile.test.mjs tests/classic-character-package.test.mjs tests/classic-aged-architecture.test.mjs
+          node --test tests/classic-ci-scope.test.cjs tests/premium-sakura-runtime.test.mjs tests/premium-combat-profile.test.mjs tests/classic-character-package.test.mjs tests/classic-aged-architecture.test.mjs tests/classic-sakura-ground.test.mjs
           node scripts/classic-ci-scope.cjs
   browser:
     needs: qa-scope
