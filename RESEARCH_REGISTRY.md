@@ -230,3 +230,16 @@ Original terrain detail, seamless cloud noise and render-only cliff shell; exist
 
 ## Dynamic Destruction / Starglade (2026-12-30)
 Primary: https://www.spawn.co/@mattshumer/aftershock ; https://www.spawn.co/about/spawn-7 describes live fracture, convex decomposition, 120Hz solver, GPU WGSL and local visual debris; exact Aftershock implementation not available. Decision: mobile WebGL bounded authored chunks + support graph + batched debris + adaptive CPU fixed step first, 141 exact parts, 12 paired measurements 35.48→24.05ms/600 steps, real lab render video; no dynamic voxel/GPU rewrite. Babylon physics docs https://doc.babylonjs.com/features/featuresDeepDive/physics and Havok only compare if measured benefit. Branch fe3ffc00. Starglade https://github.com/kevintngo/starglade-astra/tree/e1ea604b9cfb2d5527c40c93f9ec77d96e8e8964 public release, no root license; read-only, no copying. Three0.187.0, typed batch/LOD, conditional shadows, resource budgets; own dense grass opt-in candidate3/3 exact membership, modeled33% CPU decrease dense (sparse slower), own named sole validator6 tests on actual55 minion samples. Native comparative metrics pending. Source networking test10/10 local; server-authoritative 60Hz/20Hz, interpolation not prediction. Defer network implementation until deterministic same-core parity. No stable/Render changes.
+
+
+### 01 Jan 2027 — preserved original Codex #234 handoff (source 835aec06)
+Exact Codex documentation preserved here before resolving documentation-only test PR merge conflicts. Claims are Codex-reported unless separately verified by Dot; current runtime and QA gates remain in TASK_QUEUE/PROJECT_MEMORY. No authority change.
+
+## 2027-01-01 · NEXT GENERATION · #234 Phase 2
+
+[Starglade Astra](https://github.com/kevintngo/starglade-astra) — по исходнику проверены разделение контактов стика и способности, захват конкретного pointerId, ограничение радиуса. Код, музыка и художественные ресурсы не переносились. Субъективное сравнение на телефоне открыто.
+
+В LAB параметр nextControls=1 вместе с productionPreview=1. В classic-combat.mjs внутри исходного кольца работают десять профилей. Дистанция фронта пропорциональна u(2−u), подъём sin(πu), углы конуса ограничены acos(0.2). Сакура и Они чередуют исходные акценты EffectFactory с новыми. Материалы и количество слотов те же. Динамическое освещение сцены не добавлялось. В classic-motion.mjs поворот зависит от угловой ошибки, фаза шага исключает скачки координат. Правка не подтверждает полное устранение скольжения.
+
+Локально Chrome CDP 640×320, 844×390, 915×412 — выбор ветви одним жестом, одновременное управление и ульта. Обе серии hero tests 7/7. Babylon NullEngine 240 кадров, контроль десяти траекторий, русла и лимита экземпляров. Проверка реальных кадров, физического телефона, контакта стоп и читаемости остаётся у Dot / PLAYER SPY / GPT. Цены и параметры боя не изменены.
+
