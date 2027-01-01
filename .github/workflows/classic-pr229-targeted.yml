@@ -35,6 +35,10 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=plasma-natural-growth" >> "$GITHUB_OUTPUT"
             echo "base=0b94fdeff6cbc54ef0104933f2feccbbb13832fd" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase3-Ring-Audit-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase3-ring-audit" >> "$GITHUB_OUTPUT"
+            echo "base=34cb053de20a0402a35ac08f4a298875cf3b607d" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Phase3-Combat-View-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=phase3-combat-view-native" >> "$GITHUB_OUTPUT"
