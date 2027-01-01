@@ -35,6 +35,10 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=plasma-natural-growth" >> "$GITHUB_OUTPUT"
             echo "base=0b94fdeff6cbc54ef0104933f2feccbbb13832fd" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next235-Shader-Owners-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next235-shader-owners" >> "$GITHUB_OUTPUT"
+            echo "base=3fac37739fd76e2b84d2a9f2954fbc9bb7dbb2cc" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Next235-Oni-Match-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next235-oni-match" >> "$GITHUB_OUTPUT"
