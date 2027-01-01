@@ -155,18 +155,28 @@ export function floorContact(mesh,root,height,limit){
   const key=Math.floor(10*(p[i]-lo.x)/(hi.x-lo.x))*32+Math.floor(8*(p[i+2]-lo.z)/(hi.z-lo.z));
   if(!grid.has(key)||p[i+1]<p[grid.get(key)+1])grid.set(key,i);
  }
- const probes=Array.from(grid.values());
+ // Cache nonzero skin influences at bind time; support the GPU's extra four slots.
+ const extra=mesh.numBoneInfluencers>4,ix2=extra?mesh.getVerticesData('matricesIndicesExtra'):null,w2=extra?mesh.getVerticesData('matricesWeightsExtra'):null;
+ if(extra&&(!ix2||!w2||ix2.length!==idx.length||w2.length!==weights.length))return ()=>{};
+ const count=Math.max(0,Math.min(8,mesh.numBoneInfluencers??4));
+ const probes=Array.from(grid.values(),i=>{
+  const offsets=[],factors=[],j=i/3*4;
+  for(let k=0;k<count;k++){
+   const q=j+k%4,f=(k<4?weights:w2)[q];if(!f)continue;
+   offsets.push((k<4?idx:ix2)[q]*16);factors.push(f);
+  }
+  return {i,offsets,factors};
+ });
  return ()=>{
   if(!probes.length)return;
   const sk=mesh.skeleton;
   sk.prepare(true);
   const matrices=sk.getTransformMatrices(mesh),w=mesh.computeWorldMatrix(true).m;
   let gap=Infinity;
-  for(const i of probes){
+  for(const {i,offsets,factors} of probes){
    let x=0,y=0,z=0;
-   for(let j=i/3*4;j<i/3*4+4;j++){
-    const f=weights[j];if(!f)continue;
-    const n=idx[j]*16;
+   for(let j=0;j<offsets.length;j++){
+    const f=factors[j],n=offsets[j];
     x+=f*(p[i]*matrices[n]+p[i+1]*matrices[n+4]+p[i+2]*matrices[n+8]+matrices[n+12]);
     y+=f*(p[i]*matrices[n+1]+p[i+1]*matrices[n+5]+p[i+2]*matrices[n+9]+matrices[n+13]);
     z+=f*(p[i]*matrices[n+2]+p[i+1]*matrices[n+6]+p[i+2]*matrices[n+10]+matrices[n+14]);
