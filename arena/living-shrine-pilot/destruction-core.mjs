@@ -5,6 +5,8 @@ const v=(a)=>Array.from(a);
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
 const side=(a,b)=>a[0]*b[0]+a[2]*b[2];
 const hash=(s)=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+// Center-ground sample, exact yaw/pitch/roll vertical box projection.
+function floorFor(p,ground){const [w,h,d]=p.bounds,[rx,,rz]=p.rotation,c=Math.cos(rx);return ground(p.position[0],p.position[2])+Math.max(.018,(Math.abs(c*Math.sin(rz))*w+Math.abs(c*Math.cos(rz))*h+Math.abs(Math.sin(rx))*d)*.5);}
 export class Destruction {
   constructor({parts,mode='adaptive',maxBodies=48,ground=()=>0,maxPairs=180,gravity=9.81}){
     if(!Array.isArray(parts)||!parts.length||!['adaptive','full'].includes(mode)||!Number.isInteger(maxBodies)||maxBodies<1)throw Error('invalid destruction configuration');
@@ -35,8 +37,7 @@ export class Destruction {
     p.velocity=[dir[0]*f,forced?.75:0,dir[1]*f];
     p.spin=[((rnd&255)/255-.5)*3,(((rnd>>>8)&255)/255-.5)*2,(((rnd>>>16)&255)/255-.5)*3];
     if(p.status==='culled'){ // no invisible gameplay collider; cheap settled rubble instead
-      p.position[1]=this.ground(p.position[0],p.position[2])+Math.max(.025,Math.min(...p.bounds)*.5);
-      p.rotation=[.75,((rnd>>>12)&255)/255*Math.PI,.15];p.velocity=[0,0,0];p.spin=[0,0,0];
+      p.rotation=[.75,((rnd>>>12)&255)/255*Math.PI,.15];p.position[1]=floorFor(p,this.ground);p.velocity=[0,0,0];p.spin=[0,0,0];
     }
     this.maxActive=Math.max(this.maxActive,active+(p.status==='dynamic'));
     return true;
@@ -65,8 +66,7 @@ export class Destruction {
       for(let i=0;i<3;i++){p.position[i]+=p.velocity[i]*dt;p.rotation[i]+=p.spin[i]*dt;}
       p.velocity[0]*=.997;p.velocity[2]*=.997;p.spin=p.spin.map(x=>x*.995);
       // Conservative rotated box support height. Real terrain sampled per visual chunk.
-      const [w,h,d]=p.bounds;const rx=p.rotation[0],rz=p.rotation[2];
-      const floor=this.ground(p.position[0],p.position[2])+Math.max(.018,Math.abs(Math.sin(rz))*w*.5+Math.abs(Math.cos(rx)*Math.cos(rz))*h*.5+Math.abs(Math.sin(rx))*d*.5);
+      const floor=floorFor(p,this.ground);
       if(p.position[1]<floor){p.position[1]=floor;p.velocity[1]=Math.max(0,-p.velocity[1]*.20);p.velocity[0]*=.62;p.velocity[2]*=.62;p.spin=p.spin.map(x=>x*.55);if(Math.hypot(...p.velocity)<.14&&Math.hypot(...p.spin)<.18)p.sleep+=dt;else p.sleep=0;
         if(p.sleep>.3||p.age>5){p.status='settled';p.velocity=[0,0,0];p.spin=[0,0,0]}
       }

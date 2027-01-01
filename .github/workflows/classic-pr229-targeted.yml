@@ -4,6 +4,7 @@ on:
     paths:
       - 'tests/factory-real-production*/**'
       - 'tests/smart-combat-ui/**'
+      - 'tests/classic-mayk-reach*'
       - '.github/workflows/classic-pr229-targeted.yml'
 permissions:
   contents: read
@@ -15,43 +16,46 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - package: final-preview
-            path: tests/smart-combat-ui/character-combat-package
-            entry: run-final-preview.cjs
-          - package: final-shrine
-            path: tests/factory-real-production-living-shrine
-            entry: run-integrated-ground.cjs
+        package: [rubble-contact, mayk-reach]
     env:
       QA_REPO_ROOT: ${{ github.workspace }}
-      QA_ECONOMY_OUT: qa-sync-evidence
       QA_SHRINE_OUT: qa-sync-evidence
+      NINJA_GRIP_SHOTS: qa-sync-evidence
+      CLASSIC_VENDOR: /tmp/classic-vendor
+      BABYLON_CJS: /tmp/classic-vendor/babylon.cjs
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only unified production preview acceptance
+      - name: Only targeted inherited GPT polish
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Unified-Preview-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Final-Polish-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
           node-version: '22'
-      - name: Exact integrated source preflight
+      - name: Exact source and numerical regression
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          git fetch --no-tags --depth=1 origin 802f0f71773c1309e3ae41f07ece44623aa239b2
-          node --test tests/classic-production-preview.test.mjs
-          node ${{ matrix.path }}/${{ matrix.entry }} --verify-routes
+          git fetch --no-tags --depth=1 origin 7a66b416716d8cf265cdddd42b771b09e7b51a40
+          mkdir -p /tmp/classic-vendor qa-sync-evidence
+          curl -fsSL https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js -o /tmp/classic-vendor/babylon.js
+          curl -fsSL https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js -o /tmp/classic-vendor/babylonjs.loaders.min.js
+          echo 'afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea  /tmp/classic-vendor/babylon.js' | sha256sum -c -
+          echo 'e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c  /tmp/classic-vendor/babylonjs.loaders.min.js' | sha256sum -c -
+          cp /tmp/classic-vendor/babylon.js /tmp/classic-vendor/babylon.cjs
+          node --test tests/classic-mayk-reach.test.mjs tests/factory-real-production-living-shrine/debris-contact.test.mjs tests/factory-real-production-living-shrine/solar-ground-conform.test.mjs
+          if [ "${{ matrix.package }}" = "rubble-contact" ]; then node tests/factory-real-production-living-shrine/run-integrated-ground.cjs --verify-routes; fi
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npx playwright-core install --with-deps chromium
-      - name: Native full package / controlled environmental interaction
+      - name: Actual native rubble / existing Mayk rig A-B
         if: steps.fixture_scope.outputs.run == 'true'
-        run: node ${{ matrix.path }}/${{ matrix.entry }}
+        run: |
+          if [ "${{ matrix.package }}" = "rubble-contact" ]; then node tests/factory-real-production-living-shrine/run-integrated-ground.cjs; else node tests/classic-mayk-reach-browser.cjs; fi
       - uses: actions/upload-artifact@v4
         if: always() && steps.fixture_scope.outputs.run == 'true'
         with:

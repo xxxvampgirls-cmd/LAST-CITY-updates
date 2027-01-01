@@ -47,9 +47,22 @@ export async function bindLiveShrine({B,scene,batch,bytes,manifest,captureWitnes
  const r=createShrineRenderer({B,scene,batch,prepared,shadow}),v=createAcceptedShrineVisual(prepared,{authoritySHA:AUTHORITY_SHA,isSiteVisible:()=>r.status().mode==='opaque'});r.setMode('opaque');
  const init=v.consume(initialSnapshot);if(!init.ok){r.dispose();throw Error(init.reason)}
  let active=false,disabled=false,lastTime=null;
+ const contactAudit=new URLSearchParams(globalThis.location?.search||'').get('ordinaryShrineNativeAudit')==='1';
+ // Read-only native inspection, using the actual solver and renderer rotation,
+ // local center terrain sample; not a claim about every irregular surface point.
+ function rubbleContact(){
+  if(!contactAudit)return null;const rows=[];
+  for(const p of prepared.solver.parts){if(!['culled','settled'].includes(p.status))continue;
+   const M=B.Matrix.RotationYawPitchRoll(p.rotation[1],p.rotation[0],p.rotation[2]).m;
+   const [w,h,d]=p.bounds,extent=(Math.abs(M[1])*w+Math.abs(M[5])*h+Math.abs(M[9])*d)*.5;
+   const floor=prepared.solver.ground(p.position[0],p.position[2]),gap=p.position[1]-extent-floor;rows.push({id:p.id,status:p.status,gap});
+  }
+  return {count:rows.length,culled:rows.filter(q=>q.status==='culled').length,settled:rows.filter(q=>q.status==='settled').length,min:rows.length?Math.min(...rows.map(q=>q.gap)):null,max:rows.length?Math.max(...rows.map(q=>q.gap)):null,rows};
+ }
+
  function rollback(reason){active=false;disabled=true;r.dispose();v.reset();return {ok:false,restoreOriginal:true,reason};}
  return {site,active:()=>active,dispose(){r.dispose();v.reset();active=false;disabled=true},setMode(next){if(disabled)return;try{r.setMode(next)}catch(e){return rollback(e.message)}},consume(snapshot,currentOrigin){
   if(disabled)return {ok:false};let out;
   try{out=v.consume(snapshot,currentOrigin);if(out.restoreOriginal)return rollback(out.reason);if(out.ok&&out.changed){r.sync(v.snapshot());active=true;}return out;}catch(e){return rollback(e.message)}
- },step(t){if(disabled||!active||!Number.isFinite(t))return;if(lastTime===null){lastTime=t;return}const dt=Math.max(0,Math.min(.1,t-lastTime));lastTime=t;if(dt===0)return;try{const state=v.step(dt);if(state?.restoreOriginal)return rollback(state.reason);if(state)r.sync(state);}catch(e){return rollback(e.message)}},status(){return {...r.status(),active,disabled,site:[site.x,site.y]}}};
+ },step(t){if(disabled||!active||!Number.isFinite(t))return;if(lastTime===null){lastTime=t;return}const dt=Math.max(0,Math.min(.1,t-lastTime));lastTime=t;if(dt===0)return;try{const state=v.step(dt);if(state?.restoreOriginal)return rollback(state.reason);if(state)r.sync(state);}catch(e){return rollback(e.message)}},status(){return {...r.status(),active,disabled,site:[site.x,site.y],...(contactAudit?{rubbleContact:rubbleContact()}:{})}}};
 }

@@ -1,6 +1,6 @@
 {
-  "base": "802f0f71773c1309e3ae41f07ece44623aa239b2",
-  "tree": "a8643df914f064b6f81f4d15186cd7d7bdbea7ad",
+  "base": "7a66b416716d8cf265cdddd42b771b09e7b51a40",
+  "tree": "c2474000439411d2d473436180dc10afec613f1d",
   "external": {
     "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
       "bytes": 901729,
@@ -51,9 +51,9 @@
       "bytes": 3565
     },
     "/living-shrine-pilot/destruction-core.mjs": {
-      "sha256": "ab13d5ead70dd0f72fca063b5d978795d1a87e2527cf45062f970213b3a9bd8f",
-      "blob": "ba701373828d20c647a956e5593b44fee6c10e87",
-      "bytes": 7002
+      "sha256": "3c50393cbf2373c13505de436d99011b5953ed363d5cc2167714741297340ef0",
+      "blob": "d9b47e5407967352a76b235dcb369986b160651e",
+      "bytes": 7040
     },
     "/living-shrine-pilot/shrine-authority-visual.mjs": {
       "sha256": "a1972ed7f999557c5ac138f15c8b51627b9bc449f3465bcbc6840559571d8948",
@@ -66,9 +66,9 @@
       "bytes": 10032
     },
     "/living-shrine-pilot/shrine-render-binding.mjs": {
-      "sha256": "8d9ded9b43b865209e5f4ddbbf13772e69d389b15ff429f2d24cc74855e9e745",
-      "blob": "c84e2fc7ec4a86447be9e2d2700e5de22ac53b9c",
-      "bytes": 6369
+      "sha256": "cd3467eac329e9399be4fceb95ee9a637188c6aa5106bcb7d3ab6aa0dc146245",
+      "blob": "132dc32a0fe1c34742eb9b4a0a51d88ec4816c6a",
+      "bytes": 7432
     },
     "/living-shrine-pilot/shrine-segment-loader.mjs": {
       "sha256": "4325d1bc0a06e9a348f988e0fe18cbf7b3580a8f21204afb714d5a639d9f690f",
@@ -99,6 +99,11 @@
       "sha256": "da464dc96589933e727947876a9869d6507a80da9ca81ccc4a1bea49da65844b",
       "blob": "07206bd2e7cead3662044b0f9f7b9fac4c269218",
       "bytes": 4769
+    },
+    "/classic-motion.mjs": {
+      "sha256": "bb7a283054d38c18c8d6a76d3998b80fad394a81a02a946560186eac73cab7c0",
+      "blob": "460402cd6634e91e724213a477b856fb0ad599e7",
+      "bytes": 46307
     }
   },
   "candidateIndex": {
@@ -111,10 +116,13 @@
   "files": {
     "run-integrated-ground.cjs": "4e412f92e15611c9fda5a195011e758a563517b54beec43c94ad4116e9affbde",
     "capture-ground-classic.mjs": "2532d474ac277b7c25dc5ba88791377146fa57077e3a6e609c352de09e8bde28",
-    "capture-integrated-ground.mjs": "919ba51d2d848e879a04b634e21823d24da00489c01a7e1b75bacdee9b747e24",
-    "solar-ground-conform.test.mjs": "ad785f71bf6f1ae857651e9aa2ab66c42531c2805a66434d6fe569bd5fee6c5b"
+    "capture-integrated-ground.mjs": "13d7c0134bd5913699cfa45b0aef20eed62b53ab91ff3bfd87cf584d38c3666c",
+    "solar-ground-conform.test.mjs": "ad785f71bf6f1ae857651e9aa2ab66c42531c2805a66434d6fe569bd5fee6c5b",
+    "debris-contact.test.mjs": "05e321738fd74180c76371ba986e4092a8494fa19efb11ca7b6b7f8a09b09ad9"
   },
   "changedRoutes": [
-    "arena/index.html"
+    "arena/classic-motion.mjs",
+    "arena/living-shrine-pilot/destruction-core.mjs",
+    "arena/living-shrine-pilot/shrine-render-binding.mjs"
   ]
 }
