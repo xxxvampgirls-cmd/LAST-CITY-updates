@@ -6,7 +6,7 @@ function setup(search=""){
  vm.runInContext(html.match(/const tacticsEnabled=.*?;/)?.[0],ctx);
  // The isolated VM must evaluate the same opt-in declarations as the browser,
  // not assume a different default or skip the actual heroUltimate branch.
- for(const flag of ['smartCombatUI','smartCombatAim']){
+ for(const flag of ['nextControls','castDurations','smartCombatUI','smartCombatAim']){
   const declaration=html.match(new RegExp('^const '+flag+'=.*?;','m'))?.[0];
   assert.ok(declaration,'missing arena declaration '+flag);
   vm.runInContext(declaration,ctx);
@@ -65,4 +65,19 @@ test('directional Oni is explicit opt-in, preserves the original cone, damage an
  const other=hero(6);c.heroes=[other,east,west];c.player=other;
  assert.equal(c.heroUltimate(other,[east,west],Math.PI),true);close(other.angle,0);
  assert.equal(c.pendingHits[1].b,east);
+});
+
+test('nextControls preserves each kit and aims only the local cone on both teams',()=>{
+ for(let i=0;i<10;i++){
+  const c=setup('?nextControls=1'),h=hero(i),east=hero(i<5?5:0),west=hero(i<5?6:1);
+  east.x=80;west.x=-80;c.player=h;c.heroes=[h,east,west];
+  const preview=c.heroEvolutionPreview(h,'normal'),cone=[3,6,8].includes(i);
+  assert.equal(c.heroUltimate(h,[east,west],Math.PI),true);
+  close(h.angle,cone?Math.PI:0);
+  assert.equal(c.pendingHits.length,cone?1:2);
+  assert.equal(c.pendingHits[0].b,cone?west:east);
+  close(c.pendingHits[0].amount,preview.damage);
+  close(vm.runInContext('castDurations.get(player)',c),preview.cooldown);
+  assert.equal(c.heroUltimate(h,[east,west],0),false);
+ }
 });
