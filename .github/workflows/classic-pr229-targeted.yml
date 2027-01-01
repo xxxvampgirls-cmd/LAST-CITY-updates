@@ -35,6 +35,18 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=plasma-natural-growth" >> "$GITHUB_OUTPUT"
             echo "base=0b94fdeff6cbc54ef0104933f2feccbbb13832fd" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Oni-Cover-Pass-Owner-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=oni-cover-pass-owner" >> "$GITHUB_OUTPUT"
+            echo "base=462edbdf00d4e4b5cc0c8a3cf23e9c6e26c9698a" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Oni-Cover-Alpha-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=oni-cover-alpha" >> "$GITHUB_OUTPUT"
+            echo "base=7e68ff9ff2df1ce156fd30636b1f351309e1933b" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Oni-Night-Owner-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=oni-night-owner" >> "$GITHUB_OUTPUT"
+            echo "base=6fe451759849b1e694d5e1a80f85a32f113ec30f" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Startup-Engine-Stages-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=startup-engine-stages" >> "$GITHUB_OUTPUT"
