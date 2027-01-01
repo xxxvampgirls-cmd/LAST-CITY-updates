@@ -118,6 +118,19 @@ void main(){
    // Stable telegraphs keep the visible outline through active lifetime.
    switch(e.kind){
     case 'impact':
+      // Terrain-following solar mark uses the existing prewarmed streak
+      // slot. Affine vertical basis maps the real source footprint;
+      // no new geometry/material/texture, particles or shader variant.
+      if(e.variant==='solar-ground-trace'){
+       const rows=e.samples;
+       if(!Array.isArray(rows)||rows.length<1||rows.length>8||!rows.every(q=>Array.isArray(q)&&q.length===13&&q.every(finite)&&q[3]>0&&q[4]>0&&q[5]>0&&q[7]>.003&&q[7]<=1&&q.slice(8,11).every(v=>v>=0&&v<=1)&&Math.hypot(q[11]/q[3],q[12]/q[5])<=.95))break;
+       for(const s of rows){const q=slots.streak,o=q.count*16,j=q.count*4;
+        if(put('streak',s[0]/unitScale,s[1]/unitScale,s[2]/unitScale,s[3]/unitScale,s[4]/unitScale,s[5]/unitScale,s[6],2,s[7])){
+         q.matrices[o+1]=s[11];q.matrices[o+9]=s[12];q.colors[j]=s[8];q.colors[j+1]=s[9];q.colors[j+2]=s[10];
+        }
+       }
+       break;
+      }
       if(e.variant==='classic-normal-impact'&&finite(e.reach)&&e.reach>0){
        // Existing contact point and lifetime; radius never beyond authored
        // reach, no damage/crit inference or extra decorative particles.

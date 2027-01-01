@@ -89,6 +89,7 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
   const light=v.quietLight?.38:1;
   const cam=v.cam;
   for(const f of v.combatFx||[]){
+   if(f?.mode==='surface-reaction'&&f.surfaceReaction==='tanuki-solar')continue;
    const {a,mode,style=1,reach:r=24,angle=0}=f;
    const p=1-f.life,life=f.life,x=a.x,z=a.y,y=height(x,z),age=p*f.max;
    if(!mode&&!f.slash&&!f.destruction)continue;

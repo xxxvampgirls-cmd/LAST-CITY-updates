@@ -1944,7 +1944,7 @@ function resolveHits(){
  let n=0;dueHits.length=0;
  for(const p of pendingHits)if(p.at<=time)dueHits.push(p);else pendingHits[n++]=p;
  pendingHits.length=n;
- for(const p of dueHits){if(!alive(p.a)||!alive(p.b)||!strikeInRange(p.a,p.b,p.range))continue;if(p.wolfLane&&(!ClassicCyberwolf.laneHit(p.wolfLane,p.b)||crossesWater(p.a,p.b)))continue;if(p.scarabLane&&(!ClassicScarab.inside(p.scarabLane,p.b)||crossesWater(p.a,p.b)))continue;if(p.siegePulse&&!towerProtected(p.b)){wolfEvent("impact",p.a);fx.push({a:{x:p.a.x,y:p.a.y},b:{x:p.b.x,y:p.b.y},col:colors[p.a.team],w:6,team:p.a.team,projectile:true,life:.20,max:.20},{a:{x:p.b.x,y:p.b.y},radius:37,col:colors[p.a.team],life:.37,max:.37});}hit(p.a,p.b,p.amount,p.a,p.basicRanged,p.ultimateCast);
+ for(const p of dueHits){if(p.livingShrinePilot){resolveLivingShrineHit(p);continue;}if(!alive(p.a)||!alive(p.b)||!strikeInRange(p.a,p.b,p.range))continue;if(p.wolfLane&&(!ClassicCyberwolf.laneHit(p.wolfLane,p.b)||crossesWater(p.a,p.b)))continue;if(p.scarabLane&&(!ClassicScarab.inside(p.scarabLane,p.b)||crossesWater(p.a,p.b)))continue;if(p.siegePulse&&!towerProtected(p.b)){wolfEvent("impact",p.a);fx.push({a:{x:p.a.x,y:p.a.y},b:{x:p.b.x,y:p.b.y},col:colors[p.a.team],w:6,team:p.a.team,projectile:true,life:.20,max:.20},{a:{x:p.b.x,y:p.b.y},radius:37,col:colors[p.a.team],life:.37,max:.37});}hit(p.a,p.b,p.amount,p.a,p.basicRanged,p.ultimateCast);
  if(p.crescent){
   const point={x:p.b.x,y:p.b.y};
   fx.push({a:point,radius:49,col:'#6beaff',life:.32,max:.32});
@@ -2022,6 +2022,85 @@ function heroEvolutionPreview(h,choice){
  const a=ULTIMATES[h.team*5+h.i],f=heroEvolutionScales(h,choice);
  return {damage:(a.damage+(h.lv-1)*3)*f.damage,cooldown:campCooldown(h,16*f.cooldown),shield:(a.shield||0)*f.shield,teamShield:a.team?2.5*f.teamShield:0,reach:a.r*f.reach};
 }
+// Living Shrine: isolated fictional combat pilot; never a navigation or global LOS rule.
+const LIVING_SHRINE_ENABLED=new URLSearchParams(location.search).get('livingShrinePilot')==='1';
+const LIVING_SHRINE_SITE=Object.freeze({x:724.1256185494964,y:551.4446459656789,r:32,zone:'ruins'});
+const LIVING_SHRINE_CAPACITY=240; // test-only authored magic endurance in existing game damage units
+let livingShrineState=null;
+const LIVING_SHRINE_SOLAR_FX=LIVING_SHRINE_ENABLED&&new URLSearchParams(location.search).get('premiumEffectFactory')==='1'&&new URLSearchParams(location.search).get('premiumSolarGround')==='1';
+let livingShrineFXConsumer=null;
+const LIVING_SHRINE_VISUAL=LIVING_SHRINE_ENABLED&&new URLSearchParams(location.search).get('livingShrineVisual')==='1'&&new URLSearchParams(location.search).get('ordinaryShrineGround')==='1';
+let livingShrineAutoSerial=null;
+let livingShrineVisualReadySerial=null,livingShrineVisualAttempt=null,livingShrineVisualLastId=0,livingShrineVisualCalls=0,livingShrineVisualLast=null;
+function livingShrineVisualSceneReady(){return LIVING_SHRINE_VISUAL&&inMatch&&!over&&!assetLoading&&active3D&&modernBackend==='babylon'&&preparedSerial===modernSerial&&modernRenderer?.riggedHeroes&&modernRenderer.renderedFrames>0}
+function livingShrineVisualOpaqueInitial(){const q=window.livingShrineVisualStatus?.();return q?.active===false&&q.disabled===false&&q.mode==='opaque'&&q.site?.[0]===LIVING_SHRINE_SITE.x&&q.site?.[1]===LIVING_SHRINE_SITE.y}
+if(LIVING_SHRINE_VISUAL){
+ window.prepareLivingShrineVisualFromAuthority=async()=>{
+  const state=livingShrineStateForMatch(),serial=modernSerial;
+  if(!livingShrineVisualSceneReady()||!state||state.serial!==serial||state.accepted!==0||state.last!==null||state.pending.size!==0||typeof window.prepareLivingShrineVisual!=='function')return {ok:false,reason:'initial actual rendered accepted0 shrine unavailable'};
+  if(livingShrineVisualReadySerial===serial&&livingShrineVisualOpaqueInitial())return {ok:true,already:true,status:window.livingShrineVisualStatus()};
+  if(livingShrineVisualAttempt!==null)return {ok:false,reason:'visual preflight already running'};
+  const token={serial};livingShrineVisualAttempt=token;livingShrineVisualReadySerial=null;livingShrineVisualLastId=0;livingShrineVisualCalls=0;livingShrineVisualLast=null;
+  try{
+   const result=await window.prepareLivingShrineVisual(window.LAST_CITY_LIVING_SHRINE_PILOT.snapshot());
+   if(livingShrineVisualAttempt!==token||!result?.ok||!livingShrineVisualSceneReady()||modernSerial!==serial||livingShrineState!==state||state.accepted!==0||state.last!==null||state.pending.size!==0||!livingShrineVisualOpaqueInitial())return {ok:false,reason:result?.reason||'initial scene/receipt changed or not opaque',status:window.livingShrineVisualStatus?.()};
+   livingShrineVisualReadySerial=serial;return {ok:true,status:window.livingShrineVisualStatus()};
+  }catch(e){return {ok:false,reason:String(e.message||e)}}finally{if(livingShrineVisualAttempt===token)livingShrineVisualAttempt=null;}
+ };
+ window.livingShrineVisualIntegrationStatus=()=>({ready:livingShrineVisualReadySerial===modernSerial&&livingShrineVisualSceneReady(),serial:livingShrineVisualReadySerial,calls:livingShrineVisualCalls,last:livingShrineVisualLast,preparing:livingShrineVisualAttempt!==null});
+}
+function livingShrineVisualAcceptedReceipt(state,event){
+ // Read-only renderer callback after accepted authoritative receipt; the
+ // existing residual hit below is never gated by rendering or its failures.
+ if(!LIVING_SHRINE_VISUAL||livingShrineVisualReadySerial!==state.serial||state.serial!==modernSerial||!livingShrineVisualSceneReady()||state.last?.id!==event.shrineId||event.shrineId<=livingShrineVisualLastId||typeof window.consumeLivingShrineReceipt!=='function')return;
+ const origin={x:event.a.x,y:event.a.y}; // actual resolved public caster position, no target coordinates
+ livingShrineVisualLastId=event.shrineId;livingShrineVisualCalls++;
+ try{
+  if(![origin.x,origin.y].every(Number.isFinite))throw Error('resolved caster origin invalid');
+  const receipt=window.LAST_CITY_LIVING_SHRINE_PILOT.snapshot(),r=window.consumeLivingShrineReceipt(receipt,origin);
+  livingShrineVisualLast={serial:state.serial,id:event.shrineId,origin,result:r??null};
+  if(!r?.ok)livingShrineVisualReadySerial=null;
+ }catch(e){livingShrineVisualLast={serial:state.serial,id:event.shrineId,origin,error:String(e.message||e)};livingShrineVisualReadySerial=null;}
+}
+function livingShrineStateForMatch(){
+ if(!LIVING_SHRINE_ENABLED||!inMatch||over||idx!==0||mode!=='classic'||side!==0||player?.team!==0||player.i!==4)return null;
+ const matches=rocks.filter(r=>r.zone===LIVING_SHRINE_SITE.zone&&r.r===LIVING_SHRINE_SITE.r&&r.x===LIVING_SHRINE_SITE.x&&r.y===LIVING_SHRINE_SITE.y);
+ if(matches.length!==1)return null;
+ const rock=matches[0];
+ if(!livingShrineState||livingShrineState.serial!==modernSerial||livingShrineState.rock!==rock)livingShrineState={serial:modernSerial,rock,remaining:LIVING_SHRINE_CAPACITY,nextId:0,accepted:0,pending:new Map(),last:null};
+ return livingShrineState;
+}
+function livingShrineTargetEligible(h,z,reach,state,atCast){
+ if(!state||h!==player||h.team!==0||h.i!==4||duelSession||!alive(h)||!alive(z)||z.kind!=='hero'||z.team!==1||hidden(z)||!targetLegal(z)||!duelSameSpace(h,z)||!Number.isFinite(reach)||reach<=0||!free(h.x,h.y,heroRadius(h))||!free(z.x,z.y,heroRadius(z)))return false;
+ const d=D(h,z);if(!Number.isFinite(d)||(atCast?d>=reach:d>reach))return false;
+ // Only the sole exact authored rock is exempt for this pilot event.
+ if(!(segmentDist(state.rock,h,z)<state.rock.r*.82)||lineClear(h,z))return false;
+ return !rocks.some(r=>r!==state.rock&&segmentDist(r,h,z)<r.r*.82);
+}
+function queueLivingShrineHit(h,es,p,delay,ultimateCast){
+ if(!LIVING_SHRINE_ENABLED||h!==player||ultimateCast.index!==4||!Number.isFinite(p.damage)||p.damage<=0||!Number.isFinite(delay)||delay<0)return;
+ const state=livingShrineStateForMatch();if(!state||state.pending.size!==0)return;
+ const z=es.find(z=>livingShrineTargetEligible(h,z,p.reach,state,true));if(!z)return;
+ const id=++state.nextId,event={a:h,b:z,range:p.reach,at:time+delay,amount:p.damage,ultimateCast,livingShrinePilot:true,shrineSerial:state.serial,shrineId:id};
+ // Visual proof only: exact radial AoE cast origin at the accepted queue,
+ // not the later caster position, not target coordinates or shrine impact.
+ if(LIVING_SHRINE_SOLAR_FX&&[h.x,h.y,h.angle,time].every(Number.isFinite)&&!hidden(h))event.castOrigin=Object.freeze({contactKind:'cast-origin',source:'living-shrine-accepted-cast',serial:state.serial,id,x:h.x,y:h.y,angle:h.angle,castTime:time,impactAt:time+delay,publicVisible:true});
+ state.pending.set(id,event);pendingHits.push(event);
+}
+function resolveLivingShrineHit(event){
+ const state=livingShrineStateForMatch();
+ if(!state||event.shrineSerial!==state.serial||state.pending.get(event.shrineId)!==event||event.at>time)return;
+ state.pending.delete(event.shrineId); // consume once even when impact is no longer legal
+ if(!Number.isFinite(event.amount)||event.amount<=0||event.ultimateCast?.index!==4||!livingShrineTargetEligible(event.a,event.b,event.range,state,false))return;
+ const before=state.remaining,absorbed=Math.min(before,event.amount),residual=event.amount-absorbed;
+ state.remaining=before-absorbed;state.accepted++;
+ state.last=Object.freeze({id:event.shrineId,time,incoming:event.amount,absorbed,residual,remaining:state.remaining,broke:before>0&&state.remaining===0,stockHit:residual>0,...(event.castOrigin?{castOrigin:event.castOrigin}:{})});
+ livingShrineVisualAcceptedReceipt(state,event);
+ if(residual>0)hit(event.a,event.b,residual,event.a,null,event.ultimateCast); // unchanged ordinary authority
+}
+if(LIVING_SHRINE_ENABLED)window.LAST_CITY_LIVING_SHRINE_PILOT=Object.freeze({snapshot(){
+ const s=livingShrineStateForMatch();return s?{serial:s.serial,site:{...LIVING_SHRINE_SITE},capacity:LIVING_SHRINE_CAPACITY,remaining:s.remaining,accepted:s.accepted,last:s.last?{...s.last}:null}:null;
+}});
 function heroUltimate(h,es,ultimateDirection=null){if(h.petStunUntil>time||!alive(h)||h.ult>time)return false;const index=h.team*5+h.i,a=ULTIMATES[index],ultimateCast={index:index===1&&!window.axeNinja?10:index},p=heroEvolutionPreview(h,h===player&&tacticsEnabled()?h.heroEvolution:'normal'),reach=p.reach;
  // Local directional preview commits facing only at the original legal cast.
  // This does not change the stock cone, target list, range, damage or cooldown.
@@ -2031,7 +2110,7 @@ function heroUltimate(h,es,ultimateDirection=null){if(h.petStunUntil>time||!aliv
  fx.push({a:{x:h.x,y:h.y},mode:'ultimate',style:heroStyle(h),angle:h.angle,cone:a.cone,reach:reach,windup:delay,life:length,max:length});
  if(!ultimateAudio?.cast(ultimateCast,h,{local:h===player})){quietAudio?.cue(0,12,h);playTone(265+heroStyle(h)*37,delay,h);}motion(h,'SpinAttack',.85);if(h.spec.name===window.classicLead)h.cd=Math.max(h.cd||0,time+.85);h.ult=time+p.cooldown;h.swing=time+.34;h.castUntil=time+.5;h.revealUntil=time+2;let ang=h.angle||0;if(a.shield)h.shield=Math.max(h.shield??0,time+p.shield);if(a.team)for(let ally of heroes)if(duelSameSpace(h,ally)&&ally!==h&&ally.team===h.team&&alive(ally)&&D(h,ally)<200)ally.shield=Math.max(ally.shield??0,time+p.teamShield);
  if(sakuraReadability()){fx.push({a:{x:h.x,y:h.y},readability:{x:h.x,y:h.y,reach:reach,angle:ang,cone:!!a.cone,team:h.team,casterId:index,born:time,impact:time+delay,end:time+.75,duel:!!duelIn(h)},life:.75,max:.75});}else fx.push({a:{x:h.x,y:h.y},radius:reach,col:h.spec.color,life:.75,max:.75});
- for(let z of es){if(!duelSameSpace(h,z)||!alive(z)||D(h,z)>=reach||!lineClear(h,z)||towerProtected(z))continue;if(a.cone){let dx=z.x-h.x,dy=z.y-h.y,L=Math.hypot(dx,dy)||1;if((dx*Math.cos(ang)+dy*Math.sin(ang))/L<.2)continue}pendingHits.push({a:h,b:z,range:reach,at:time+delay,amount:p.damage,ultimateCast});if(a.cone)fx.push({a:{x:h.x,y:h.y},b:{x:z.x,y:z.y},col:h.spec.color,team:h.team,projectile:true,life:.4,max:.4,w:4})}return true}
+ for(let z of es){if(!duelSameSpace(h,z)||!alive(z)||D(h,z)>=reach||!lineClear(h,z)||towerProtected(z))continue;if(a.cone){let dx=z.x-h.x,dy=z.y-h.y,L=Math.hypot(dx,dy)||1;if((dx*Math.cos(ang)+dy*Math.sin(ang))/L<.2)continue}pendingHits.push({a:h,b:z,range:reach,at:time+delay,amount:p.damage,ultimateCast});if(a.cone)fx.push({a:{x:h.x,y:h.y},b:{x:z.x,y:z.y},col:h.spec.color,team:h.team,projectile:true,life:.4,max:.4,w:4})}if(LIVING_SHRINE_ENABLED)queueLivingShrineHit(h,es,p,delay,ultimateCast);return true}
 const waveCells=new Map();
 function separateWave(dt){
  waveCells.clear();
@@ -3027,6 +3106,7 @@ async function prepareMatch(){let serial=modernSerial,token=++loadingToken;if(mo
  if(modernRenderer&&(modernBackend!=='babylon'||modernRenderer.final04Scope!==final04Scope)){modernRenderer.dispose();modernRenderer=null;const old=$('artScene'),fresh=old.cloneNode(false);fresh.hidden=true;old.replaceWith(fresh)}
  owner=loadingOwner={canvas:$('artScene'),engine:modernRenderer};
  if(!owner.engine){modernBackend='babylon';owner.engine=await window.LCBabylon.createAsync(owner.canvas,!webgpuFailed);if(token!==loadingToken||!inMatch)return;modernRenderer=owner.engine;modernRenderer.final04Scope=final04Scope}
+ if(LIVING_SHRINE_SOLAR_FX&&!livingShrineFXConsumer){try{const m=await import('./living-shrine-fx-receipt.mjs');if(token!==loadingToken||!inMatch)return;livingShrineFXConsumer=m.createLivingShrineFXReceiptConsumer()}catch(e){console.warn('Living shrine solar visual unavailable',e)}}
  phase('renderer-create-or-reuse');let world=worldForRender(),templates=poseTemplates();phase('world-and-template-payload');await owner.engine.prepare(world,templates,(p,msg)=>{if(token===loadingToken)loadProgress(p,msg)},ROSTER,timing);phase('renderer-prepare');
  if(token!==loadingToken||!inMatch)return;
  loadProgress(100,'Арена готова');await paint();if(token===loadingToken){preparedSerial=serial;if(timing)timing.prepareOutcome='ready'}phase('ready-ui-yield');
@@ -3111,6 +3191,18 @@ function renderModern3D(detail){
    const heroView=rigHeroes.find(h=>h.player);
    if(heroView&&moment.owner){heroView.ownerMoment=moment.owner;heroView.angle=moment.owner.angle;}
   }
+ }
+ // Real game preflight: one attempt when the exact ordinary shrine is
+ // rendered opaque, never a hidden object or external QA command.
+ if(LIVING_SHRINE_VISUAL&&livingShrineVisualSceneReady()&&livingShrineAutoSerial!==modernSerial&&livingShrineVisualReadySerial!==modernSerial&&window.canPrepareLivingShrineVisual?.()){
+  const initial=livingShrineStateForMatch();if(initial?.accepted===0&&initial.pending.size===0){livingShrineAutoSerial=modernSerial;void window.prepareLivingShrineVisualFromAuthority?.();}
+ }
+ // Consume the exact accepted receipt once through the existing FX queue.
+ // The fallback stock renderer must never see an unprepared synthetic effect.
+ if(LIVING_SHRINE_SOLAR_FX&&livingShrineFXConsumer){
+  const factory=window.premiumEffectFactoryInspect?.(),snapshot=window.LAST_CITY_LIVING_SHRINE_PILOT?.snapshot();
+  const q=livingShrineFXConsumer.consume(snapshot,{enabled:true,factoryReady:modernBackend==='babylon'&&factory?.ready===true&&factory.enabled===true&&factory.solarGroundRequested===true,currentSerial:modernSerial,now:time,v:{player,quietLight:window.classicHUD?.quietLight},w:modernWorld,height:(x,z)=>modernRenderer.height(x,z)});
+  if(q.status==='READY_EVENT')fx.push(q.event);
  }
  // Gather both lists with one visibility check; preserve effect order and the 48 newest combat events.
  const combatFx=[],effects=[],towerDust=[];
