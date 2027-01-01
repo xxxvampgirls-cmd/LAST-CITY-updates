@@ -39,7 +39,7 @@ test('source invokes neutral owned mode before any prepare await or shader warm,
  const {readFile}=await import('node:fs/promises'),s=await readFile(new URL('../arena/babylon-engine.mjs',import.meta.url),'utf8');
  assert.ok(s.includes("settings.get('stableFog')==='1'?createStableFarFog"));
  assert.ok(s.includes("function setup(w,readyGround=null){clearWorld();stableFog?.prepare(stableFogFor(w));"));
- assert.ok(s.includes("async function prepare(w,templates,progress,specs){\n  stableFog?.prepare(stableFogFor(w));\n  const tick"));
+ assert.ok(s.includes("async function prepare(w,templates,progress,specs,timing){\n  const markStartup=createStartupStageTrace(timing);\n  stableFog?.prepare(stableFogFor(w));\n  const tick"));
  assert.ok(s.includes("if(!stableFog?.apply(view,sky?.sky||[.58,.68,.71],camera))"));
  assert.ok(s.includes("dispose(){stableFog?.release();"));
 });
