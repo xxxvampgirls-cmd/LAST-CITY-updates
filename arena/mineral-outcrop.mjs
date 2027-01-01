@@ -1,3 +1,4 @@
+import {copyStaticVertexData} from './vertex-data-safe.mjs';
 // Original natural ore at existing decorative camp-marker sites. This is
 // render-only: no collision, reward, camp, resource, navigation or light code.
 // The old asset extent and triangle budget are hard limits.
@@ -70,4 +71,10 @@ export function appendMineralGlowPools(layout,valley,P,C,N,I){
   for(let r=0;r<2;r++)for(let j=0;j<sides;j++){const A=base+r*sides+j,B=base+r*sides+(j+1)%sides,D=base+(r+1)*sides+j,E=base+(r+1)*sides+(j+1)%sides;I.push(A,D,B,B,D,E);}
  }
  return {count:centers.length,centers,vertexStart:start,vertices:P.length/3-start};
+}
+
+// Do not copy Babylon VertexData's enumerable bound _applyTo closure.
+export function createMineralGlowVertexData(B,source,emission){
+ if(!emission?.uvs||emission.uvs.length!==source.positions.length/3*2||!emission.uvs.every(Number.isFinite))throw Error('invalid mineral emission UV mask');
+ return copyStaticVertexData(B,source,{uvs:Float32Array.from(emission.uvs)});
 }

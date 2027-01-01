@@ -1103,7 +1103,7 @@ if(g){
   const prepareShaders=async()=>{
   const first=poses.values().next().value;if(first){first.mesh.setEnabled(true);first.mesh.thinInstanceCount=1;try{await dynamic.material.forceCompilationAsync(first.mesh,{useInstances:true})}finally{first.mesh.setEnabled(false);first.mesh.thinInstanceCount=0}}
   const variants=new Map();for(let o of objects){if(!o.material)continue;let key=o.material.uniqueId+':'+!!o.hasThinInstances+':'+o.isVerticesDataPresent(K.ColorKind);if(!variants.has(key))variants.set(key,o)}await Promise.all([...variants.values()].map(o=>o.material.forceCompilationAsync(o,{useInstances:!!o.hasThinInstances})));await shadowMat.forceCompilationAsync(shadow,{useInstances:true});await fxMat.forceCompilationAsync(fxRing,{useInstances:true});await classic.preflightPremiumArchitecture?.();await atmosphere.prepare(w.index===0);
-  if(shaderRetention)try{await warmPbrVariants(B,scene);if(w.index===0&&w.nightLairs?.length)await nightHuntView.preflight();await shaderRetention.withStandard(async()=>{await warmTowerShardVariants(B,scene);await classic.preflightBridgeFragments();await classic.preflightMineralGlow?.()})}catch(error){console.warn('PBR preflight unavailable',error)}
+  if(shaderRetention)try{await warmPbrVariants(B,scene);if(w.index===0&&w.nightLairs?.length)await nightHuntView.preflight();await shaderRetention.withStandard(async()=>{await warmTowerShardVariants(B,scene);await classic.preflightBridgeFragments()})}catch(error){console.warn('PBR preflight unavailable',error)}
   await scene.whenReadyAsync();
   };if(shaderRetention&&settings.get('resetShaderReuse')==='1')await shaderRetention.withWorldStandard(prepareShaders);else await prepareShaders();
   if(minionLighting){
@@ -1124,6 +1124,8 @@ if(g){
    }else{shaderRetention?.clearExact?.();shaderOwnerWarmupReport={active:false,reason:'unvalidated world/profile'};}
    console.log('SHADER_OWNER_WARMUP '+JSON.stringify(shaderOwnerWarmupReport));
   }
+  // Mineral material keys depend on final light membership and the actual camera pass.
+  if(shaderRetention&&settings.get('mineralGlow')==='1')try{await shaderRetention.withStandard(()=>classic.preflightMineralGlow?.());}catch(error){console.warn('Mineral glow preflight unavailable',error);}
   progress(97,'Буферы подготовлены');await tick();last=0;frame=0;samples=[];p95=p99=fps1low=0;avg=mobile?22:16.7;
  }
  return {name:'Babylon.js',mobile,renderCategories:(from,to)=>categoryProbe?summarizeRenderCategories(categoryProbe.between(from,to)):null,legacyUnits:true,cachedUnits:true,cancelJungleLoading:()=>jungleRequest.abort(),get riggedHeroes(){return rigEnabled},get renderedFrames(){return frame},height:classic.height,disableRigs,prepare,render,heroClips,

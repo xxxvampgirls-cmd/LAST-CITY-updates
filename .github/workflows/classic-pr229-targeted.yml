@@ -19,7 +19,7 @@ jobs:
         include:
           - package: mineral-glow
             path: tests/smart-combat-ui/character-combat-package
-            base: 3f2e119d7ab06783f026cc1a8a5f384e138a39d0
+            base: 2fb86c2aa99eb6cb92cfcd1ddcdbe23cdcca18ab
             entry: run-mineral-glow.cjs
     env:
       QA_REPO_ROOT: ${{ github.workspace }}
@@ -48,7 +48,9 @@ jobs:
         run: |
           node --check arena/terrain-prebake.mjs
           node --check ${{ matrix.path }}/${{ matrix.entry }}
-          node --test ${{ matrix.path }}/mineral-outcrop.test.mjs
+          curl -fsSL --max-time 90 https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js -o /tmp/lc-babylon-939.js
+          echo "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea  /tmp/lc-babylon-939.js" | sha256sum -c -
+          QA_BABYLON_PATH=/tmp/lc-babylon-939.js node --test ${{ matrix.path }}/mineral-outcrop.test.mjs ${{ matrix.path }}/mineral-glow-upload.test.mjs
           node ${{ matrix.path }}/${{ matrix.entry }} --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1

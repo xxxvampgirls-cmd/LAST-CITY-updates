@@ -1,6 +1,6 @@
 {
-  "base": "3f2e119d7ab06783f026cc1a8a5f384e138a39d0",
-  "tree": "5ae3ea32c130aaba42bcbfc07b502cf8ca85cc54",
+  "base": "2fb86c2aa99eb6cb92cfcd1ddcdbe23cdcca18ab",
+  "tree": "c1b932e2e117cb872156f45a9708662ce82a163b",
   "indexSha256": "fbe892db6f3ab3368e33d9335988ab743a79c056e08c3569e42213272f3ab875",
   "query": "farview=1&farflora=1&resetCampLifecycle=1&stableFog=1&quality=Ultra&gpu=0&bridges=1&premiumRails=1&lanternTorou=1&lanternDedup=1&garden1100=0&bridgeAssembly=1&shaderOwnerWarmup=1&kickoffOwnerWarmup=1&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&nature2=1&minionLit=1&lightingAudit=0&westBridgeLampPilot=1&livingNightCover=2&shrineRoofGlow=1&startupDetail=1&integratedNature=F&localContact=1&outletFlowPreview=1&outletNativeAudit=0&westPrecinctRuin=1&westPrecinctPaint=1&heroLampAudit=0&heroCameraBinding=1&wetShoreContact=1&focalBridge=B&horizonCapIntegration=1&wetShoreNativeAudit=0&mirrorRuinContactAudit=0&wetReedAnchor=1&legacyRuinContact=1&legacyRuinNativeAudit=0&heroLampPilot=1&audioLifecycle=0&lairArtReview=1&outletPoolLip=1&plasmaStoneBase=1&reactorEnsemble=1&plasmaStoneGround=1&heroCoverAlpha=1&plasmaCrystalSilhouette=1&plasmaCrystalPigment=1&flowerRootAudit=0&flowerRootFit=1&ordinaryShrineNativeAudit=0&lairArtPreview=1&ordinaryShrineGround=1&terrainBoxCulling=1&minionTexture=1&minionNeutralPigment=1&livingNightWest=1&codex228House=1&native=1&renderCategories=1&premiumEffectFactory=1&premiumDuelArrival=1&premiumContactAccent=1&premiumSakuraBloom=1&livingNightWestThird=0&premiumOniWave=1&smartCombatUI=1&smartCombatAim=1&hero=0&premiumArchitecture=1&premiumArchitectureQA=1&natureVertexUpload=1&natureVertexUploadQA=1&premiumLiveShield=1&premiumLiveHeal=1&mineralOutcrops=1&mineralOutcropQA=1&mineralGlow=1&mineralGlowQA=1",
   "external": {
@@ -15,14 +15,15 @@
   },
   "files": {
     "run-mineral-glow.cjs": "e5b58b9138e58a186cad07076b433b0856e23ab1d68852317d35edded6be3d28",
-    "capture-mineral-glow.mjs": "5381677bba3cc987165027007617f2b734659ffd273de879324a7512f8d0cb98",
+    "capture-mineral-glow.mjs": "749d95b7a0ad0d87c63d5da9beca5135435989aa3dfa99827dfa8279410ed3a4",
     "capture-west-checkpoints.mjs": "ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68",
     "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551",
-    "mineral-outcrop.test.mjs": "fb51b7f6deccc6070c95210b6c67be14cf60102c5c42625d7edca4c0c7717e13"
+    "mineral-outcrop.test.mjs": "fb51b7f6deccc6070c95210b6c67be14cf60102c5c42625d7edca4c0c7717e13",
+    "mineral-glow-upload.test.mjs": "cda1a24d7df1b71f5803eaa5aa998ed7c8c8c861eb7a16d74bdc9033d9b36466"
   },
   "indexBlob": "874db552f0c72f8c8bc395bef2926eb7ddb2ed84",
   "provenance": {
-    "scope": "Opt-in same native render with selective 128-byte emission mask and shared existing night terrain pool. Controlled same-scene switch only, no competing lights or engine. No art/device claim."
+    "scope": "Opt-in same native render with selective 128-byte emission mask and shared existing night terrain pool. Controlled same-scene switch only, no competing lights or engine. No art/device claim. Exact native UV correction with existing safe vertex helper. Real Babylon NullEngine reproduces bound clone closure and verifies both authored masks; actual shader warmup after final light membership/pass; unchanged gates."
   },
   "priorNative": {
     "archiveSHA256": "00d50cd9163e37e9da417c7ea7e222b47a58eac97a1d9f18ee375d7921e2aa28",
@@ -85,15 +86,15 @@
     },
     "classic-world.mjs": {
       "file": "classic-world.mjs",
-      "sha256": "9740cf65781673ab9b427cc77213c7d694c419730dcfb5e2dd39969478acc9b7",
-      "blob": "fe5c338cf9ac1cebaa2508b968f740ca4b593013",
-      "bytes": 161531
+      "sha256": "0ce3077806d06e12eaf421501ff4046c7a4bc3550f593fde4d620f81957c3c8d",
+      "blob": "51b6e7c2e11ab40b0fdb47c580a841175b36dc2a",
+      "bytes": 162078
     },
     "babylon-engine.mjs": {
       "file": "babylon-engine.mjs",
-      "sha256": "f457ccd12d7113d2ae7665be5bcb3c3752d9055841b42d6da8284d0085e60b70",
-      "blob": "2e43e5573d1df98be98f12531f8f37ce6ae7d224",
-      "bytes": 149076
+      "sha256": "351ea776c1fa3bf5eabb7e5de79f84fea966c67d1637adef0e747e53c21ef13a",
+      "blob": "70f67f3388c2df20a52f837f4e25e5e10662d78d",
+      "bytes": 149331
     },
     "premium-architecture.mjs": {
       "file": "premium-architecture.mjs",
@@ -132,9 +133,9 @@
     },
     "mineral-outcrop.mjs": {
       "file": "mineral-outcrop.mjs",
-      "sha256": "f146cfda3c2ae1a784fad01ea58fe57a480ced5620f822285fbc8277c40ceb6b",
-      "blob": "9bc2d69e6781fab88009c1382e121853cc8f620c",
-      "bytes": 7324
+      "sha256": "5a2cc29ba8cffbbe86611a9d42a67c0423f5589bcd15723782ede43b0ec4f589",
+      "blob": "4e2fdc83a3851d1d7cdfe0995ba8bdfe364245cf",
+      "bytes": 7758
     },
     "nature-night-garden-cover-v2.mjs": {
       "file": "nature-night-garden-cover-v2.mjs",
@@ -146,8 +147,7 @@
   "changedRoutes": [
     "babylon-engine.mjs",
     "classic-world.mjs",
-    "mineral-outcrop.mjs",
-    "nature-night-garden-cover-v2.mjs"
+    "mineral-outcrop.mjs"
   ],
   "cache": {
     "run": 53038123296,

@@ -1,4 +1,4 @@
-import {buildMineralOutcrop,mineralGlowPixels,mineralGlowLevel} from './mineral-outcrop.mjs';
+import {buildMineralOutcrop,mineralGlowPixels,mineralGlowLevel,createMineralGlowVertexData} from './mineral-outcrop.mjs';
 import {planArchitectureUV,createArchitectureSurface,applyArchitectureUV} from './premium-architecture.mjs';
 import {copyStaticVertexData} from './vertex-data-safe.mjs';
 import {captureMirrorRuinContact} from './mirror-contact-audit.mjs';
@@ -1293,7 +1293,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     // Exact opt-in only for the two already-authorized visual-only ore batches
     // and the existing v2 night pool. Shared wood/stone materials are untouched.
     if(worldIndex===0&&params.get('mineralOutcrops')==='1'&&params.get('mineralGlow')==='1'&&params.get('livingNightCover')==='2'&&livingNightCoverActive&&['jade','amethyst'].every(k=>buildMineralOutcrop(k,library.get(k)?.data).ok)){
-      const material=wood.clone('Living Night / mineral internal glow');
+      const material=wood.clone('Living Night / mineral internal glow');material.maxSimultaneousLights=wood.maxSimultaneousLights;
       const tex=B.RawTexture.CreateRGBATexture(mineralGlowPixels(),16,2,scene,false,false,B.Texture.BILINEAR_SAMPLINGMODE);
       tex.name='Living Night / mineral emission ramp';tex.wrapU=tex.wrapV=B.Texture.CLAMP_ADDRESSMODE;tex.level=0;
       material.emissiveTexture=tex;material.emissiveColor=rgb(0,0,0);materials.push(material);textures.push(tex);
@@ -1394,8 +1394,9 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
            archPlan=plan;chosenMat=premiumArchitecture.material;
          }
        }
-       if(mineral&&mineralGlow){data=Object.assign(new B.VertexData(),data,{uvs:mineral.emission.uvs});chosenMat=mineralGlow.material;}
+       if(mineral&&mineralGlow){data=createMineralGlowVertexData(B,data,mineral.emission);chosenMat=mineralGlow.material;}
        const mesh=geometry('classic / '+groupKey,data,chosenMat);
+       if(mineral&&mineralGlow){const actual=mesh.getVerticesData(B.VertexBuffer.UVKind);if(!actual||actual.length!==data.uvs.length||actual.some((v,i)=>Math.fround(v)!==data.uvs[i]))throw Error('mineral actual UV upload mismatch '+groupKey);}
        if(archPlan)applyArchitectureUV(B,mesh,archPlan);
        let uploadWitness=null;
        if(uploadSource&&uploadKind){const channels=uploadKind==='pigment'?['colors']:['positions','normals'];
@@ -1876,6 +1877,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
   // extra meshes/materials or change to gameplay/layout. Default is candidate.
   if(typeof window!=='undefined'&&new URLSearchParams(location.search).get('mineralOutcropQA')==='1'){
     window.setMineralOutcropQA=on=>{
+      if(mineralGlow)return 0;
       const rows=batches.filter(b=>b.mineral);
       for(const b of rows){const next=on?b.mineral.candidate:b.mineral.original;next.applyToMesh(b.mesh);b.mesh.thinInstanceRefreshBoundingInfo(true);b.mineral.active=!!on;}
       return rows.length;
@@ -1888,8 +1890,8 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
   }
   async function preflightMineralGlow(){
     if(!mineralGlow)return;
-    const cam=scene.activeCamera,old=cam.mode,owned=batches.filter(b=>b.mineralGlow);
-    try{for(const mode of [B.Camera.ORTHOGRAPHIC_CAMERA,B.Camera.PERSPECTIVE_CAMERA]){cam.mode=mode;for(const b of owned){const n=b.mesh.thinInstanceCount;try{if(!n)b.mesh.thinInstanceCount=1;await b.mesh.material.forceCompilationAsync(b.mesh,{useInstances:true});mineralGlow.warmup.push({key:b.key,mode});}finally{b.mesh.thinInstanceCount=n;}}}}finally{cam.mode=old;}
+    const cam=scene.activeCamera,old=cam.mode,engine=scene.getEngine(),oldPass=engine.currentRenderPassId,owned=batches.filter(b=>b.mineralGlow);
+    try{for(const mode of [B.Camera.ORTHOGRAPHIC_CAMERA,B.Camera.PERSPECTIVE_CAMERA]){cam.mode=mode;cam.getProjectionMatrix(true);engine.currentRenderPassId=cam.renderPassId;for(const b of owned){const n=b.mesh.thinInstanceCount;try{if(!n)b.mesh.thinInstanceCount=1;await b.mesh.material.forceCompilationAsync(b.mesh,{useInstances:true});mineralGlow.warmup.push({key:b.key,mode});}finally{b.mesh.thinInstanceCount=n;}}}}finally{engine.currentRenderPassId=oldPass;cam.mode=old;cam.getProjectionMatrix(true);}
   }
   async function preflightPremiumArchitecture(){if(!premiumArchitecture)return;for(const b of batches)if(b.premiumArchitecture)for(const mesh of [b.mesh,b.ghost].filter(Boolean)){await mesh.material.forceCompilationAsync(mesh,{useInstances:true});}}
   return {prepare,setup,update,clear,preflightBridgeFragments,preflightPremiumArchitecture,preflightMineralGlow,westBridgeLampAnchor:()=>valley&&natureActive?selectWestBridgeLamp(valley.bridges[0],batches,B.VertexBuffer.PositionKind):null,bindVillageRuinTrim:tex=>{if(villageRuinMat&&tex){villageRuinMat.diffuseTexture=tex;for(const b of batches)if(b.precinctRuin&&b.ghost)b.ghost.material.diffuseTexture=tex;}},shadowCasters:()=>batches.filter(b=>/^(sakura|maple|sakura-rich|maple-rich|sakura-landmark|pine|bamboo|house|merchant|inn|villa|forge|castle|shrine|wall|gate|crag|limestone|basalt|peak|ruin|ruin-smart|ruin-architect|lantern)$/.test(b.key)).map(b=>b.mesh).concat(bridgeCasters,nightLairCasters),minionDeckOffset,minionSurfaceAt,get terrainActive(){return !!valley},height:(x,y)=>duelGround&&(x-duelGround.x)**2+(y-duelGround.y)**2<=(duelGround.radius+8)**2?.65:bridgeState?.bridges.some(b=>!bridgeState.isPassable(b)&&bridgeState.onDeck(b,{x,y}))?valley.land(x,y):valley?.height(x,y)||0,
