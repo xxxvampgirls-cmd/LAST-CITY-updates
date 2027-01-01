@@ -10,7 +10,7 @@ assert.equal(groveWake(a,{combatFx:[{...f,life:.9}]}),0);
 assert.equal(groveWake(a,{player:{x:20,y:0,hp:1}}),1);
 assert.equal(groveWings(assert.fail,{n:17,max:18},a,0,1,1),false);
 assert.equal(groveWings(assert.fail,{n:0,max:18},a,0,1,0),false);
-globalThis.location={search:'?nextControls=1&phase3=1&phase4=1'};
+globalThis.location={search:'?nextControls=1&phase3=1&phase4=1&productionPreview=1&phase5=1'};
 const art=createAtmosphere(B,scene,true,false),w={index:0,groves:Array(16).fill(a)},v={cam:{x:0,y:0},player:{hp:1,x:0,y:0},time:1,cw:640,ch:320,scale:1,combatFx:[]};
 const mesh=scene.getMeshByName('sakura flakes');
 for(let i=0;i<240;i++){
@@ -18,6 +18,20 @@ for(let i=0;i<240;i++){
  assert.equal(mesh.thinInstanceCount,18);
  assert(mesh.thinInstanceGetWorldMatrices().every(m=>m.m.every(Number.isFinite)));
 }
+v.time=3;v.battleScars=[{structure:true,kind:'rubble',x:50,y:90,born:0,r:29,seed:.5}];
+art.update(v,w,()=>0);
+for(const [key,count] of [['split cedar',4],['curved tile',7],['fragments',3]]){
+ const m=scene.getMeshByName(key);assert.equal(m.thinInstanceCount,count,key);
+ assert(m.thinInstanceGetWorldMatrices().every(mat=>mat.m.every(Number.isFinite)));
+ if(key==='curved tile'){
+  const ys=m.getVerticesData('position').filter((x,i)=>i%3===1);
+  assert(Math.min(...ys)<-.49&&Math.max(...ys)>.49);
+ }
+}
+const drops=[];
+riverImpact(f,{stream:t=>({x:t,y:t}),blocked:()=>true},(b,x,y)=>{drops.push(y);b.n++},{n:0,max:10},true,true);
+assert.equal(drops.length,10);assert.equal(drops.filter(y=>y>4).length,5);
+console.log('jade: posts, tiles, masonry and splash PASS');
 v.scale=.1;art.update(v,w,()=>0);assert(!mesh.isEnabled());
 console.log('240 day/night frames, 18 mobile slots, overview off');art.dispose();engine.dispose();
 const shapes=new Set();

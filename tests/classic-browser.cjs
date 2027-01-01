@@ -180,18 +180,32 @@ const server=require('http').createServer((req,res)=>{
   await p.close();assert.deepEqual(errors,[]);
  }
  // Run the new LAB path after both unmodified baseline gates.
- if(process.env.CI||process.env.NEXT_CONTROLS)for(const phase of [3,4]){
+ if(process.env.CI||process.env.NEXT_CONTROLS)for(const phase of [4,5]){
   const p=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(new URL('?ronin=1&productionPreview=1&nextControls=1&phase3=1&phase4='+(phase===4?1:0),process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
+  await p.goto(new URL('?ronin=1&productionPreview=1&nextControls=1&phase3=1&phase4=1&phase5='+(phase===5?1:0),process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
   await p.evaluate(()=>{document.getElementById('classicQuality').value='Low';selected=3;begin('classic',1)});
   await p.waitForFunction(()=>time>1&&nextControls&&phase3&&ultimateAimReady(),null,{timeout:120000});
   const info=await p.evaluate(()=>({heroes:heroes.length,hero:player.spec.name,cone:ultimateAimDirectional(),time}));
   console.log('[next-controls] ready',info);assert.equal(info.heroes,10);
   const b=p.locator('[data-skill="ult"]').first();
   const shot=async label=>p.screenshot({path:'sakura-p'+phase+'-'+label+'.jpg',quality:91});
-  assert.equal(await p.evaluate(()=>phase4),phase===4);
+  assert.equal(await p.evaluate(()=>phase4),true);
   await shot('day');
+  const riverView=await p.evaluate(()=>{
+   const river=window.BABYLON?.EngineStore.LastCreatedScene?.getMeshByName('river of lanterns');
+   if(!river)return null;
+   const pos=river.getVerticesData('position'),i=Math.floor(pos.length/3*.42)*3;
+   cameraFree=true;cameraFocus={x:pos[i],y:pos[i+2]};Object.assign(cam,cameraFocus);
+   return {jade:!!river.metadata?.nextTide,x:cam.x,y:cam.y};
+  });
+  console.log('[river view]',phase,riverView);
+  if(riverView){
+   assert.equal(riverView.jade,phase===5);
+   await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
+   await shot('river');
+   await p.evaluate(()=>{cameraFree=false;cam.x=player.x;cam.y=player.y});
+  }
   const layout=await p.evaluate(()=>Array.from(document.querySelectorAll('button[data-skill]'),b=>{
    const r=b.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
    return {skill:b.dataset.skill,x,y,width:r.width,height:r.height,enabled:!b.disabled,clear:b.contains(document.elementFromPoint(x,y))};
@@ -208,7 +222,7 @@ const server=require('http').createServer((req,res)=>{
   await p.waitForFunction(()=>window.classicHUD.dayNight==='night',null,{timeout:5000});
   await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
   await shot('night');
-  if(phase===3){await p.close();assert.deepEqual(errors,[]);continue}
+  if(phase===4){await p.close();assert.deepEqual(errors,[]);continue}
   for(const item of layout.filter(x=>x.enabled&&x.clear&&x.skill!=='ult')){
    const button=p.locator('button[data-skill="'+item.skill+'"]').first();
    if(await button.isEnabled())await button.tap({timeout:5000});

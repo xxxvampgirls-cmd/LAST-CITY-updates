@@ -297,11 +297,13 @@ function layoutWorld(w,valley,library,settings) {
     if(quarryMarks.has(z))items.length=before;
   }
   // Thin cover preserves silhouettes of concealed heroes.
+  const clusters=w.index===0&&nextRiver5();
   for(let i=0;i<w.bush.length;i++){
     const q=w.bush[i],angle=i*2.39996;
     for(let j=0;j<5;j++){
-      const a=angle+j*TAU/5,d=q.r*.53;
-      put(j%2?'grass':'bush',q.x+d*Math.cos(a),q.y+d*Math.sin(a),q.r*.41,13+j*.9,a);
+      const variation=clusters?Math.sin(q.x*.31+q.y*.19+j*4.72):0;
+      const a=angle+j*TAU/5+.25*variation,d=q.r*(.46+.07*variation+(clusters?0:.07));
+      put(j%2?'grass':'bush',q.x+d*Math.cos(a),q.y+d*Math.sin(a),q.r*(.41-.045*variation),13+j*.9+1.7*variation,a+.43*variation);
     }
     if(i%3===0) put('bamboo',q.x+q.r*.34,q.y-q.r*.52,14,43,angle);
   }

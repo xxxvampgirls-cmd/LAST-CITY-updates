@@ -55,7 +55,7 @@ export function shoalFrame(v,w,t,put,blue,sparks,mobile){
  }
 }
 // Distant swifts circle a fixed tree, never the camera. Three existing instances.
-export function riverImpact(f,river,put,b,flow=false){
+export function riverImpact(f,river,put,b,flow=false,spray=false){
  if(!f.a||!river?.stream||!river.blocked)return;
  const age=(1-f.life)*f.max-f.windup;
  if(!(age>0&&age<.5))return;
@@ -68,6 +68,11 @@ export function riverImpact(f,river,put,b,flow=false){
   const radius=inner?r*(.42+.32*u):r;
   const x=center.x+radius*Math.cos(a)+drift,z=center.y+radius*Math.sin(a)+drift;
   if(!river.blocked(x,z)||river.bridges?.some(p=>Math.hypot(p.x-x,p.y-z)<90))continue;
+  if(spray&&inner){
+   const rise=4*u*(1-u),h=6+5*Math.sin(i*2.2)**2;
+   put(b,x,.45+h*rise,z,.65*(1-u),.45+1.75*rise,.65*(1-u),.28*(1-2*u),-a,0);
+   continue;
+  }
   put(b,x,.6+Math.sin(Math.PI*u)*(inner?.55:1.2),z,(inner?.5:.8)*(1-u),.4,radius*(flow?.45:.29),0,-a,0);
  }
 }
@@ -86,12 +91,13 @@ export function swiftFrame(a,t,wake,put,b,living=false){
 }
 // A single deterministic trajectory is used for the fall and the resting pose.
 // No bridge or collision changes. Keep the existing mobile debris budget.
-export function collapsePieces(put,b,site,seconds,height,river,limit=14){
+export function collapsePieces(put,b,site,seconds,height,river,limit=14,parts=null){
  const span=site.r,seed=site.seed;
  let count=0;
  for(let i=0;i<14&&count<limit&&b.n<b.max;i++){
   const beam=i%4===0,tile=!beam&&i%2===1;
-  const a=seed+i*2.399963,dx=Math.cos(a),dz=Math.sin(a);
+  // Sample adjacent eaves in pairs and four corner posts in plan.
+  const a=parts?seed+(beam?i/4:Math.floor(i/4)+.5)*Math.PI/2+(tile?(i%4-2)*.21:0):seed+i*2.399963,dx=Math.cos(a),dz=Math.sin(a);
   const delay=(tile?.02:beam?.22:.36)+.17*(.5+.5*Math.sin(a*7));
   const t=Math.min(1,Math.max(0,(seconds-delay)/.86));
   if(!t)continue;
@@ -101,7 +107,7 @@ export function collapsePieces(put,b,site,seconds,height,river,limit=14){
   if(river?.blocked?.(x,z))continue;
   let floor=height(x,z);if(!Number.isFinite(floor))continue;
   const l=beam?span*.59:tile?5.5:7,w=beam?2.6:tile?4:5,h=beam?2.2:tile?1.1:4;
-  const yaw=-a+.35*Math.sin(i+seed);
+  const yaw=parts?-a+(beam?0:Math.PI/2)+.17*Math.sin(i+seed):-a+.35*Math.sin(i+seed);
   if(beam&&t>.68){
    const ex=Math.cos(yaw)*l*.46,ez=-Math.sin(yaw)*l*.46;
    const ends=Math.max(height(x-ex,z-ez),height(x+ex,z+ez));
@@ -111,7 +117,7 @@ export function collapsePieces(put,b,site,seconds,height,river,limit=14){
   const lift=(tile?43:beam?32:21)*(span/29)*(1-u*u)+4*bounce*(1-bounce)*(tile?2:4);
   const pitch=(1-t)*Math.sin(a+t*5)*.84,roll=(1-t)*Math.cos(a+t*4)*.81;
   const half=(Math.abs(Math.cos(pitch)*Math.sin(roll))*l+Math.abs(Math.cos(pitch)*Math.cos(roll))*h+Math.abs(Math.sin(pitch))*w)*.5;
-  put(b,x,floor+half+lift,z,l,h,w,pitch,yaw,roll);
+  put(parts?(beam?parts.wood:tile?parts.roof:b):b,x,floor+half+lift,z,l,h,w,pitch,yaw,roll);
   count++;
  }
  return count;
@@ -121,6 +127,7 @@ export function createAtmosphere(B,scene,mobile,fast){
  const polish=reactive&&new URLSearchParams(globalThis.location?.search).get('phase3')==='1';
  const living=polish&&new URLSearchParams(globalThis.location?.search).get('phase4')==='1';
  const pulses=[],nearby={combatFx:pulses};
+ const jade=living&&['phase5','productionPreview'].every(k=>new URLSearchParams(globalThis.location?.search).get(k)==='1');
  const livingNight=new URLSearchParams(globalThis.location?.search).get('livingNightWest')==='1';
  const scarLayer=new URLSearchParams(globalThis.location?.search).get('livingCombatScars')==='1'?createBattleScarRenderer(B,scene):null;
  const westThirdEnabled=livingNight&&new URLSearchParams(globalThis.location?.search).get('livingNightWestThird')==='1';
@@ -170,6 +177,26 @@ export function createAtmosphere(B,scene,mobile,fast){
  function releaseMist(){if(!mist)return;const i=groups.indexOf(mist);if(i>=0)groups.splice(i,1);mist.mesh.dispose();mist.mat.dispose();mistTexture.dispose();mist=mistTexture=null}
 
  function put(b,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0){if(b.n>=b.max)return;sc.set(sx,sy,sz);pos.set(x,y,z);B.Quaternion.RotationYawPitchRollToRef(ry,rx,rz,rot);B.Matrix.ComposeToRef(sc,rot,pos,matrix);matrix.copyToArray(b.data,b.n++*16)}
+ let wreck=null;
+ function brokenHouse(){
+  if(wreck)return wreck;
+  const wood=batch('cedar posts',B.MeshBuilder.CreateBox('split cedar',{size:1},scene),'#765039',56);
+  const roof=batch('slate eaves',B.MeshBuilder.CreateCylinder('curved tile',{arc:.5,height:1,diameter:1,tessellation:10,cap:B.Mesh.NO_CAP},scene),'#526270',56);
+  // Cylinder axis along X, positive Z half of circle becomes the arch.
+  const p=roof.mesh.getVerticesData('position');
+  for(let i=0;i<p.length;i+=3){
+   const x=p[i],y=p[i+1],z=p[i+2];
+   p[i]=y;p[i+1]=Math.abs(z)*2-.5;p[i+2]=x*(1-.22*(y+.5));
+  }
+  roof.mesh.setVerticesData('position',p);
+  const normals=[];B.VertexData.ComputeNormals(p,roof.mesh.getIndices(),normals);
+  roof.mesh.setVerticesData('normal',normals);
+  for(const b of [wood,roof]){
+   b.mat.disableLighting=false;b.mat.diffuseColor=b.mat.emissiveColor.scale(.78);
+   b.mat.emissiveColor.scaleInPlace(.22);b.mat.specularColor.set(.05,.05,.05);
+  }
+  return wreck={wood,roof};
+ }
  const battle=combat(B,scene,batch,put,sparks,debris,mobile);
  const money=treasury(B,scene,batch,put,mobile);
  function makeWindMist(){if(windMist)return windMist;windMist=batch('night blizzard ribbons',B.MeshBuilder.CreatePlane('wind ribbons',{size:1},scene),'#dceef6',mobile?28:44,.75);windTexture=new B.DynamicTexture('wind-ribbon-alpha',{width:128,height:48},scene,false);const c=windTexture.getContext();c.clearRect(0,0,128,48);for(let i=0;i<5;i++){const x=20+i*22,y=24+Math.sin(i*1.8)*6;c.save();c.translate(x,y);c.scale(1,.37);const g=c.createRadialGradient(0,0,0,0,0,27);g.addColorStop(0,'rgba(230,247,255,.55)');g.addColorStop(.45,'rgba(212,237,248,.26)');g.addColorStop(1,'rgba(212,237,248,0)');c.fillStyle=g;c.fillRect(-27,-27,54,54);c.restore()}windTexture.hasAlpha=true;windTexture.update(false);windMist.mat.diffuseTexture=windTexture;windMist.mat.emissiveTexture=windTexture;windMist.mat.emissiveColor=B.Color3.White();windMist.mat.useAlphaFromDiffuseTexture=true;return windMist;}
@@ -271,7 +298,7 @@ export function createAtmosphere(B,scene,mobile,fast){
   for(let i=v.battleScars.length-1;i>=0&&left;i--){
    const q=v.battleScars[i];
    if(!q.structure||q.kind!=='rubble'||!Number.isFinite(q.born)||Math.hypot(q.x-cam.x,q.y-cam.y)>Math.min(620,v.cw/v.scale*.75+80))continue;
-   left-=collapsePieces(put,debris,q,t-q.born,height,w.river,left);
+   left-=collapsePieces(put,debris,q,t-q.born,height,w.river,left,jade?brokenHouse():null);
   }
  }
  // Keep room for combat effects. No world particles on the tactical overview.
@@ -281,7 +308,7 @@ export function createAtmosphere(B,scene,mobile,fast){
    pulses.length=0;nearby.player=v.player;
    for(const f of v.combatFx||[])if(f.mode==='ultimate'&&f.a&&f.reach>0){
     pulses.push(f);
-    if(w.index===0&&Math.hypot(f.a.x-v.cam.x,f.a.y-v.cam.y)<radius)riverImpact(f,w.river,put,blue,living);
+    if(w.index===0&&Math.hypot(f.a.x-v.cam.x,f.a.y-v.cam.y)<radius)riverImpact(f,w.river,put,blue,living,jade);
    }
   }
   if(reactive&&w.index===0&&!(sky?.firefly>.5))shoalFrame(v,w,t,put,blue,sparks,mobile);
