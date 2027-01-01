@@ -84,7 +84,29 @@ export function planShrineFractureAccent(f,height,density){
  }
  return out;
 }
+// LAB. Rows: rays, angular drift, lift, width, delayed bands, contact flare.
+// Petal, cyclone, aegis, raven, sun, shadow, sting, fortress, cascade, dragon.
+const accents=[
+ [5,.72,18,1.3,2,.72],[4,-2.3,28,.86,3,.91],[8,.28,35,1.1,2,.62],
+ [3,0,17,.8,3,.8],[12,.36,30,1,2,1],[6,-1.55,14,1.38,3,.67],
+ [2,0,9,.63,3,.92],[4,-.38,41,1.15,2,.65],[5,0,26,.95,4,.78],[7,1.47,46,1.02,3,1]
+];
+export function castAccent(put,b,f,j,n,k,light,height){
+ const spec=accents[f.style];if(!spec||!(k>=0&&k<=1))return false;
+ const [rays,drift,lift,scale,bands]=spec,i=j/3,lag=(i%bands)*.052;
+ const u=Math.max(0,(k-lag)/(1-lag)),beat=Math.sin(Math.PI*u),a=f.angle||0;
+ const side=j/n-.5,fan=f.cone?2*Math.acos(.2)*side:tauFull*side;
+ const theta=a+fan+(f.cone?0:drift*u),lobe=.5+.5*Math.cos(rays*fan);
+ const radius=f.reach*(.12+.79*u*(2-u))*(.68+.32*lobe);
+ const X=f.a.x+radius*Math.cos(theta),Z=f.a.y+radius*Math.sin(theta),floor=height(X,Z);
+ if(!Number.isFinite(floor))return false;
+ const size=(.75+1.85*beat)*scale*(1-u),tail=(6+lift*(.23+.37*lobe))*light*(1-u);
+ put(b,X,floor+4+lift*beat*(.45+.55*lobe),Z,size,tail,size,0,-theta,(f.cone?1.24:drift*.46)*beat);
+ return true;
+}
+const tauFull=2*Math.PI;
 export function combat(B,scene,batch,put,sparks,debris,mobile){
+ const next=new URLSearchParams(globalThis.location?.search).get('nextControls')==='1';
  const colors=['#ff7fa2','#56eaff','#ffbc62','#c4fc8c','#ffcf5c','#c19aff','#ef68ce','#66ffcd','#51a6ff','#ff6748','#ffd67e'];
  const arcs=new Map(),bits=new Map();
  function pool(style,cut=false){
@@ -153,6 +175,7 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
       const d=r*(charging?.22+.68*(1-k):Math.sqrt(k));
       // After the original exact windup, the same inner shard instances
       // form a five-petal wave. Outer range ring and charging phase untouched.
+      if(next&&!charging&&(!(bloom||oniWave)||j%6===3)&&castAccent(put,b,f,j,n,k,light,height))continue;
       if(bloom){
        const turn=t+k*.78,petal=(1+Math.cos(5*(turn-angle)))*.5;
        const rr=r*(.22+.53*Math.sqrt(k))*(.62+.38*petal);
@@ -223,7 +246,7 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
      }else put(pool(style,true),x,y+3,z,d,7*life*light,d,0,j*tau/3,0);
     }
     if(p<.38&&!rising){
-     const shine=light*(1-p/.38);
+     const shine=light*(1-p/.38)*(next?(accents[style]?.[5]??1):1);
      put(b,x,base,z,15*shine,1,1,0,-angle,.62);
      put(b,x,base,z,1,12*shine,1,0,-angle,.62);
     }
@@ -232,8 +255,8 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
   for(const tower of v.towers||[]){
    if(tower.hp<=0||tower.hp>tower.max*.4||Math.hypot(cam.x-tower.x,cam.y-tower.y)>650)continue;
    for(let j=0;j<3;j++){
-    const u=(v.time*.52+j/3+tower.x)%1,s=3+u*5;
-    put(smoke,tower.x+7*u,height(tower.x,tower.y)+48+u*38,tower.y,s,s*1.35,s,0,u,0);
+    const u=(v.time*.52+j/3+tower.x)%1,s=(3+u*5)*(next?1-.45*tower.hp/tower.max:1);
+    put(smoke,tower.x+7*u+(next?u*u*14:0),height(tower.x,tower.y)+48+u*38,tower.y,s,s*1.35,s,0,u,0);
    }
   }
  };

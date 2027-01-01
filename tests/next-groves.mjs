@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {groveWake,groveWings,createAtmosphere} from '../arena/atmosphere.mjs';
+import {castAccent} from '../arena/classic-combat.mjs';
+import {swiftFrame,shoalFrame,groveWake,groveWings,createAtmosphere} from '../arena/atmosphere.mjs';
 const B=createRequire(import.meta.url)('babylonjs'),engine=new B.NullEngine(),scene=new B.Scene(engine);
 const a={x:20,z:0,y:0,seed:1,pink:true,height:30},f={mode:'ultimate',life:.5,max:1,windup:.25,a:{x:0,y:0},reach:100,angle:0,cone:true};
 assert.equal(groveWake(a,{combatFx:[f]}),.8);
@@ -19,3 +20,29 @@ for(let i=0;i<240;i++){
 }
 v.scale=.1;art.update(v,w,()=>0);assert(!mesh.isEnabled());
 console.log('240 day/night frames, 18 mobile slots, overview off');art.dispose();engine.dispose();
+const shapes=new Set();
+for(let style=0;style<10;style++){
+ const pts=[];
+ for(let j=0;j<30;j+=3){
+  const cone=[3,6,8].includes(style);
+  assert(castAccent((b,x,y,z,...rest)=>{
+   assert([x,y,z,...rest].every(Number.isFinite));
+   assert(Math.hypot(x,z)<=100);
+   if(cone)assert(x>=.2*Math.hypot(x,z)-1e-6);
+   pts.push([x,y,z]);
+  },{}, {...f,style,cone},j,30,.45,1,()=>0));
+ }
+ shapes.add(JSON.stringify(pts));
+}
+assert.equal(shapes.size,10);
+const river={stream:t=>({x:t,y:t}),blocked:()=>true,bridges:[]},fish={n:0,max:10},spray={n:0,max:4};
+const frame={...v,scale:1,cam:{x:90,y:90},player:{x:90,y:90,hp:1}};
+shoalFrame(frame,{river,size:1000},0,(b,...args)=>{assert(args.every(Number.isFinite));b.n++},fish,spray,true);
+assert(fish.n>0&&fish.n<=10&&spray.n===4);
+river.blocked=()=>false;
+shoalFrame(frame,{river,size:1000},0,assert.fail,{n:0,max:10},{n:0,max:4},true);
+console.log('10 distinct casts, channel and dry ground PASS');
+
+const bird={n:0,max:3};
+assert(swiftFrame(a,1,0,(b,...args)=>{assert(args.every(Number.isFinite));b.n++},bird));
+assert.equal(bird.n,3);assert(!swiftFrame(a,1,0,assert.fail,bird));

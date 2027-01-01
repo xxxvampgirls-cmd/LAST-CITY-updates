@@ -28,6 +28,43 @@ export function groveWings(put,b,a,t,wake,day){
  }
  return true;
 }
+// Sample the actual channel. Never use enemy positions or draw on bridge decks.
+export function shoalFrame(v,w,t,put,blue,sparks,mobile){
+ const river=w.river;if(!river?.stream||!river.blocked||!w.size)return;
+ const focus=(v.cam.x+v.cam.y)*.5;
+ for(let i=Math.floor(focus/180)-1;i<=Math.floor(focus/180)+1;i++){
+  const u=i*180+90+38*Math.sin(.54*t+i);
+  if(u<35||u>w.size-35)continue;
+  const p=river.stream(u);
+  if(Math.hypot(p.x-v.cam.x,p.y-v.cam.y)>Math.min(410,v.cw/v.scale*.62))continue;
+  if(river.bridges?.some(b=>Math.hypot(b.x-p.x,b.y-p.y)<92))continue;
+  const wake=groveWake({x:p.x,z:p.y},v);
+  for(let j=0;j<(mobile?2:3)&&blue.n+2<=blue.max;j++){
+   const q=river.stream(u+j*8),r=river.stream(u+j*8+1),sway=(j-1)*6+Math.sin(t*2+i+j)*(3+10*wake);
+   const x=q.x+sway,z=q.y-sway;if(!river.blocked(x,z))continue;
+   const yaw=-Math.atan2(r.y-q.y,r.x-q.x)+.16*Math.sin(t*6+j);
+   put(blue,x,.32,z,3.1,.25,.79,0,yaw,0);
+   put(blue,x+2,.3,z-2,1.6,.21,.38,0,yaw+.45*Math.sin(9*t+j),0);
+  }
+  if(wake>.04)for(let j=0;j<4&&sparks.n<sparks.max;j++){
+   const phase=(t*1.7+j*.25)%1,x=p.x+12*Math.cos(j*2.4),z=p.y+12*Math.sin(j*2.4);
+   if(river.blocked(x,z))put(sparks,x,.5+8*wake*Math.sin(phase*Math.PI),z,.45,.6+2*wake,.45);
+  }
+ }
+}
+// Distant swifts circle a fixed tree, never the camera. Three existing instances.
+export function swiftFrame(a,t,wake,put,b){
+ if(b.n+3>b.max)return false;
+ const yaw=t*.48+a.seed,s=Math.sin(yaw),c=Math.cos(yaw);
+ const x=a.x+s*58,z=a.z+c*58,y=a.y+a.height+26+6*Math.sin(yaw*2)+wake*18;
+ const flap=.23+.52*Math.sin(t*14+a.seed)*Math.max(0,Math.cos(yaw*3));
+ put(b,x,y,z,5,.96,1.4,0,yaw,.08);
+ for(let j=-1;j<=1;j+=2){
+  const d=2.6*j*Math.cos(flap);
+  put(b,x+s*d-.8*c,y+2.6*Math.sin(flap),z+c*d+.8*s,1.65,.45,5.4,-flap*j,yaw-.25*j,0);
+ }
+ return true;
+}
 export function createAtmosphere(B,scene,mobile,fast){
  const reactive=new URLSearchParams(globalThis.location?.search).get('nextControls')==='1';
  const livingNight=new URLSearchParams(globalThis.location?.search).get('livingNightWest')==='1';
@@ -178,11 +215,13 @@ export function createAtmosphere(B,scene,mobile,fast){
  // Keep room for combat effects. No world particles on the tactical overview.
  if(!fast&&w.groves&&v.cw/v.scale<1250){
   const radius=Math.min(560,v.cw/v.scale*.64);
-  let lights=0,wings=0;
+  if(reactive&&w.index===0&&!(sky?.firefly>.5))shoalFrame(v,w,t,put,blue,sparks,mobile);
+  let lights=0,wings=0,birds=0;
   for(const a of w.groves){
    if(Math.abs(a.x-cam.x)>radius||Math.abs(a.z-cam.y)>radius)continue;
    if(a.pink){
     const live=reactive&&w.index===0,wake=live?groveWake(a,v):0;
+    if(live&&birds<(mobile?1:2)&&!(sky?.firefly>.15)&&Math.sin(a.seed*18)>.72&&swiftFrame(a,t,wake,put,debris))birds++;
     const pair=live&&wings<(mobile?2:4)&&groveWings(put,petals,a,t,wake,1-Math.min(1,(sky?.firefly||0)*2));
     if(pair)wings++;
     for(let k=0;k<(pair?2:4)&&petals.n<petals.max;k++){

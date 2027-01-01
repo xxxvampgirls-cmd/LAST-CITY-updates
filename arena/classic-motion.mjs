@@ -210,6 +210,7 @@ const channelPoses=[
  ['Idle_Shield_Loop','Crouch_Idle_Loop'],['Pistol_Idle_Loop','Pistol_Aim_Loop'],
  ['Spell_Simple_Idle_Loop','Yes'],
 ];
+const responsiveGait=new URLSearchParams(globalThis.location?.search).get('nextControls')==='1';
 export function playCast(u,h,t,height){
  const p=profiles[h.id];
  if(!p)return;
@@ -218,10 +219,11 @@ export function playCast(u,h,t,height){
  u.x=h.x;u.y=h.y;u.time=t;
  const angle=Math.PI/2-(h.angle||0),delta=angle-u.root.rotation.y;
  const yaw=Math.atan2(Math.sin(delta),Math.cos(delta));
- u.root.rotation.y+=u.active?yaw*(1-Math.exp(-dt*(h.attack?32:18))):yaw;
+ const turnRate=h.attack?32:responsiveGait?19+9*Math.abs(yaw)/Math.PI:18;
+ u.root.rotation.y+=u.active?yaw*(1-Math.exp(-dt*turnRate)):yaw;
  const pace=Number.isFinite(h.speed)?Math.max(0,h.speed):dt?Math.min(270,d/dt):0;
  if(dt){
-  const old=u.speed??pace;u.speed=old+(pace-old)*(1-Math.exp(-dt*(pace>old?18:14)));
+  const old=u.speed??pace;u.speed=old+(pace-old)*(1-Math.exp(-dt*(pace>old?(responsiveGait?23:18):(responsiveGait?24:14))));
  }
  const moving=!!h.walk&&((u.speed??pace)>4||d>.15)&&d<45;
  if(moving)u.running=(u.speed??pace)>(p.jog+(u.running?-7:3));
@@ -295,6 +297,8 @@ export function playCast(u,h,t,height){
  const length=ref?ref.bones[9].position.length()+ref.bones[10].position.length():24;
  const authored=h.id===0?({Walk_Fwd_Loop:.76,Walk_Formal_Loop:.59,Jog_Fwd_Loop:1.015,Sprint_Loop:1.2})[g.name]:0;
  const cycle=authored?authored*u.root.scaling.x:Math.max(1,length*(p.strideWalk+(p.strideRun-p.strideWalk)*weight)*(ref?.unit??1));
+ // Preserve phase on crossfades. Exclude warps, respawn and stationary jitter.
+ const strideDelta=responsiveGait?(!dt||h.spawn||h.dead||h.dash||d>Math.max(12,dt*420)||d<.002?0:d/Math.max(.001,Math.abs(cycle))):d/cycle;
  const scrub=Number.isFinite(h.devClipPhase)&&forced;
  const timed=!loop&&!forced;
  let contactPhase=0;
@@ -312,14 +316,14 @@ export function playCast(u,h,t,height){
   contactPhase=phase;g.pause();g.goToFrame(g.from+phase*(g.to-g.from));u.sampled=g;
  }else if(travel){
   // One distance-driven phase across travel clips, preserved on jog/stride swaps.
-  u.phase=((u.phase||0)+d/cycle)%1;
+  u.phase=((u.phase||0)+strideDelta)%1;
   for(const track of [g,u.previous]){
    if(!track||!locomotion.test(track.name))continue;
    track.pause();track.goToFrame(track.from+u.phase*(track.to-track.from));
   }
   u.sampled=g;
  }else if(u.sampled===g){g.restart();u.sampled=null}
- if(travelStrike)u.phase=((u.phase||0)+d/cycle)%1;
+ if(travelStrike)u.phase=((u.phase||0)+strideDelta)%1;
  const forward=Math.PI/2-u.root.rotation.y;
  const movingBySpeed=Number.isFinite(h.speedX)&&Number.isFinite(h.speedY)&&Math.hypot(h.speedX,h.speedY)>3;
  if(movingBySpeed||d>.03){

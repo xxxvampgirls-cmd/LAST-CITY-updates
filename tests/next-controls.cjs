@@ -24,7 +24,7 @@ for(const hz of [30,60,90,120]){
  part('function ultimateAimScope','if(smartCombatUI){const b=').replace("$('shop')","joyShop"),
  part('const evolutionLabels=','\n'),part('const evolutionNumber=','\n'),part('function evolutionDetails','function evolutionItems'),
  part('var quickBranchPanel;','function installQuickProgressControls'),
- "bindUltimateAim($('ult'));$('classicQuickEvolution').onclick=quickEvolutionClicked;"
+ "bindUltimateAim($('ult'));bindBranchDrag($('classicQuickEvolution'));$('classicQuickEvolution').onclick=quickEvolutionClicked;"
  ].join('\n')});
  assert.deepEqual(errors,[]);
  const c=await p.context().newCDPSession(p),touch=(type,...touchPoints)=>c.send('Input.dispatchTouchEvent',{type,touchPoints});
@@ -37,6 +37,13 @@ for(const hz of [30,60,90,120]){
  assert.deepEqual(await p.evaluate(()=>[joy.x,casts.length]),[0,2]);
  await p.locator('#classicQuickEvolution').tap({timeout:1500});assert.equal(await p.locator('#quickBranches button').count(),4);
  await p.locator('#quickBranches button').nth(2).tap({timeout:1500});assert.equal(await p.evaluate(()=>player.heroEvolution),'burst');
+ await p.evaluate(()=>player.heroEvolution=null);
+ const start={id:3,x:15,y:15};
+ await touch('touchStart',start);await touch('touchMove',{...start,x:100,y:70});
+ const target=await p.locator('#quickBranches button').nth(1).boundingBox({timeout:2000});
+ const end={...start,x:target.x+18,y:target.y+17};
+ await touch('touchMove',end);await touch('touchEnd',end);
+ assert.equal(await p.evaluate(()=>player.heroEvolution),'frequent');
  assert.deepEqual(errors,[]);console.log(width,height,'PASS');await p.close();
  }}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
