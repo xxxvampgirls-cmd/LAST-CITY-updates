@@ -2,7 +2,34 @@ import {createBattleScarRenderer} from './living-combat-scars.mjs?v=1';
 import {premiumCombatFlag} from './premium-combat-profile.mjs?v=1';
 import {treasury,combat} from './classic-combat.mjs?v=1810';
 // Original reusable GPU batches for combat and atmosphere. No mesh creation during combat.
+// Visual response only. Read the local hero and the already visible combat frame.
+export function groveWake(a,v){
+ const p=v.player,dx=a.x-p?.x,dz=a.z-p?.y;
+ let wake=p?.hp>0?Math.max(0,1-(dx*dx+dz*dz)/6400):0;
+ if(!Number.isFinite(wake))wake=0;
+ for(const f of v.combatFx||[]){
+  if(f.mode!=='ultimate'||!f.a||!(f.reach>0))continue;
+  const age=(1-f.life)*f.max-f.windup;
+  if(!(age>=0&&age<.5))continue;
+  const x=a.x-f.a.x,z=a.z-f.a.y,d=Math.hypot(x,z);
+  if(!(d<f.reach)||f.cone&&x*Math.cos(f.angle)+z*Math.sin(f.angle)<.2*d)continue;
+  wake=Math.max(wake,Math.sin(Math.PI*age/.5)*(1-d/f.reach));
+ }
+ return wake;
+}
+// Both wing roots share a hinge in the existing double-sided petal batch.
+export function groveWings(put,b,a,t,wake,day){
+ if(b.n+2>b.max||day<=.05)return false;
+ const phase=t*.93+a.seed,yaw=phase+.35*Math.sin(phase*2);
+ const x=a.x+19*Math.sin(phase),z=a.z+16*Math.cos(phase),y=a.y+9+3*Math.sin(phase*2.7)+wake*16;
+ const flap=.74+.66*Math.sin(t*39+a.seed),span=2.4*day,offset=.5*span*Math.cos(flap);
+ for(let side=-1;side<=1;side+=2){
+  put(b,x+side*offset*Math.cos(yaw),y+.5*span*Math.sin(flap),z-side*offset*Math.sin(yaw),1.6*day,span,1,side*(Math.PI/2-flap),yaw+Math.PI/2,0);
+ }
+ return true;
+}
 export function createAtmosphere(B,scene,mobile,fast){
+ const reactive=new URLSearchParams(globalThis.location?.search).get('nextControls')==='1';
  const livingNight=new URLSearchParams(globalThis.location?.search).get('livingNightWest')==='1';
  const scarLayer=new URLSearchParams(globalThis.location?.search).get('livingCombatScars')==='1'?createBattleScarRenderer(B,scene):null;
  const westThirdEnabled=livingNight&&new URLSearchParams(globalThis.location?.search).get('livingNightWestThird')==='1';
@@ -151,18 +178,21 @@ export function createAtmosphere(B,scene,mobile,fast){
  // Keep room for combat effects. No world particles on the tactical overview.
  if(!fast&&w.groves&&v.cw/v.scale<1250){
   const radius=Math.min(560,v.cw/v.scale*.64);
-  let lights=0;
+  let lights=0,wings=0;
   for(const a of w.groves){
    if(Math.abs(a.x-cam.x)>radius||Math.abs(a.z-cam.y)>radius)continue;
    if(a.pink){
-    for(let k=0;k<4&&petals.n<petals.max;k++){
+    const live=reactive&&w.index===0,wake=live?groveWake(a,v):0;
+    const pair=live&&wings<(mobile?2:4)&&groveWings(put,petals,a,t,wake,1-Math.min(1,(sky?.firefly||0)*2));
+    if(pair)wings++;
+    for(let k=0;k<(pair?2:4)&&petals.n<petals.max;k++){
      const phase=t*.23+a.seed+k*.25,u=phase-Math.floor(phase);
      const x=a.x+u*26+12*Math.cos(phase*5+k),z=a.z+18*Math.sin(a.seed+k+u*3);
-     put(petals,x,a.y+2+a.height*.73*(1-u),z,2.4,1.4,1,phase*4,k+u*5,phase*2);
+     put(petals,x+wake*12*Math.cos(a.seed+k),a.y+2+a.height*.73*(1-u)+wake*9,z+wake*12*Math.sin(a.seed+k),2.4,1.4,1,phase*4,k+u*5,phase*2);
     }
     if(sky?.firefly>.25&&lights<20&&sparks.n<sparks.max){
      const g=t*.75+a.seed,size=(.65+.30*Math.sin(g*2))*sky.firefly;
-     put(sparks,a.x+17*Math.cos(g*.7),a.y+8+4*Math.sin(g),a.z+15*Math.sin(g*.58),size,size,size);lights++;
+     put(sparks,a.x+17*Math.cos(g*.7),a.y+8+4*Math.sin(g)+wake*11,a.z+15*Math.sin(g*.58),size,size,size);lights++;
     }
    }else if(lights<12+Math.round((sky?.firefly||0)*10)&&sparks.n<sparks.max){
     const g=t+a.seed,size=(.49+.27*Math.sin(g*2))*(1+(sky?.firefly||0)*.8);

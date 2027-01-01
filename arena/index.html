@@ -2808,7 +2808,9 @@ for(let z of bosses){if(z.species==='lord'&&window.ClassicMechanicalLord)continu
  if(!(z.kind==='guardian'&&neutralFoley?.play('guardian','warning',z,{local:z.attacker===player}))){quietAudio?.cue(0,12,z);playTone(lord?72:113,.38,z);}
  }}}
 simPacingProbe?.mark("neutral");separateHeroes(dt);separateWave(dt);let m=0;for(const u of minions)if(alive(u))minions[m++]=u;minions.length=m;
- let e=0;for(const f of fx)if((f.life-=dt)>0)fx[e++]=f;fx.length=e;cameraZoom+=(cameraGoal-cameraZoom)*Math.min(1,dt*11);let focus=cameraFree?cameraFocus:player,cx=focus.x,cy=focus.y;cam.x+=(cx-cam.x)*Math.min(1,dt*12);cam.y+=(cy-cam.y)*Math.min(1,dt*12);if(!cameraFree&&!overview){let maxLag=35,d=Math.hypot(player.x-cam.x,player.y-cam.y);if(d>maxLag){cam.x=player.x+(cam.x-player.x)*maxLag/d;cam.y=player.y+(cam.y-player.y)*maxLag/d}}}
+ let e=0;for(const f of fx)if((f.life-=dt)>0)fx[e++]=f;fx.length=e;const zoomBlend=nextControls?-Math.expm1(-12*dt):Math.min(1,dt*11);
+ const followBlend=nextControls?-Math.expm1(-14*dt):Math.min(1,dt*12);
+ cameraZoom+=(cameraGoal-cameraZoom)*zoomBlend;let focus=cameraFree?cameraFocus:player,cx=focus.x,cy=focus.y;cam.x+=(cx-cam.x)*followBlend;cam.y+=(cy-cam.y)*followBlend;if(!cameraFree&&!overview){let maxLag=35,d=Math.hypot(player.x-cam.x,player.y-cam.y);if(d>maxLag){cam.x=player.x+(cam.x-player.x)*maxLag/d;cam.y=player.y+(cam.y-player.y)*maxLag/d}}}
 function circle(x,y,r,fill,stroke,w=1){g.beginPath();g.arc(x,y,r,0,Math.PI*2);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke()}}
 function text(s,x,y,size=13,col='#fff',align='center'){g.font='600 '+size+'px system-ui';g.fillStyle=col;g.textAlign=align;g.fillText(window.classicLocale?.text(s)??s,x,y)}
 function trace(p,col,w){g.beginPath();let pen=false;for(const q of p){if(thirdPose&&!ClassicThirdCamera.lineVisible(q)){pen=false;continue;}pen?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y);pen=true;}g.lineJoin='round';g.lineCap='round';g.strokeStyle=col;g.lineWidth=w;g.stroke()}
@@ -4707,7 +4709,7 @@ function ultimateAimDirection(q){
   for(const z of attackTargets()){
    const d=D(player,z);
    if(!(d>0&&d<reach)||!lineClear(player,z))continue;
-   if(z===lockedTarget){best=z;break}
+   if(z===(lockedTarget??q.lock)){best=z;break}
    if(z.kind==='hero'&&d<distance){distance=d;best=z}
   }
   return best?Math.atan2(best.y-player.y,best.x-player.x):player.angle;
@@ -4744,7 +4746,7 @@ function bindUltimateAim(b){
   if(!ultimateAimScope()){ultimateAimSuppressClick=false;return;}
   e.preventDefault();ultimateAimSuppressClick=true;
   const ready=ultimateAimReady(),directional=ready&&ultimateAimDirectional()&&ultimateAimShowCancel(b);
-  ultimateAimGesture={id:e.pointerId,owner:player,cancelled:!ready,directional,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,dragged:false};
+  ultimateAimGesture={id:e.pointerId,owner:player,lock:nextControls?lockedTarget:null,cancelled:!ready,directional,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,dragged:false};
   try{b.setPointerCapture(e.pointerId)}catch{clearUltimateAim()}
  });
  b.addEventListener('pointermove',e=>{

@@ -103,6 +103,7 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  assert.ok(maxSeconds>0&&maxSeconds<=2400);
  assert.ok(['start','pet-scout'].includes(scenario));
  const teamCombo=process.env.QA_TEAM_COMBO||"auto";assert.ok(["auto","0","1"].includes(teamCombo));
+ const nextControls=process.env.QA_NEXT_CONTROLS==='1';
  const productionPreview=process.env.QA_PRODUCTION_PREVIEW??'0';
  assert.ok(['0','1'].includes(productionPreview),'invalid QA_PRODUCTION_PREVIEW');
  const evolutionChoice=process.env.QA_EVOLUTION||null;assert.ok(evolutionChoice===null||['normal','frequent','burst','signature'].includes(evolutionChoice));
@@ -117,12 +118,13 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  await page.addInitScript(()=>{window.requestAnimationFrame=()=>0;Object.defineProperty(performance,'now',{value:()=>0});let seed=137;Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);});
  if(process.env.CLASSIC_VENDOR_DIR)await page.route(/^https:\/\/cdn\.jsdelivr\.net\/npm\/(?:babylonjs|babylonjs-loaders)@9\.39\.0\//,r=>r.fulfill({path:path.resolve(process.env.CLASSIC_VENDOR_DIR||path.resolve(__dirname,'../../p95/vendor'),new URL(r.request().url()).pathname.split('/').pop()),contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}}));
  await page.addInitScript({content: 'window.__classicQaNightSample='+sampleNightHunt.toString()+';window.__classicQaNightDamage='+recordNightDamage.toString()+';'});
- const res=await page.goto(origin+'/?v=fast-auto-qa&gpu=0'+(nightOption==='auto'?'':'&nightHunt='+nightOption)+(final04Option==='auto'?'':'&final04='+final04Option)+(teamCombo==='auto'?'':'&teamCombo='+teamCombo)+(productionPreview==='1'?'&productionPreview=1':''),{waitUntil:'domcontentloaded',timeout:55000});
+ const res=await page.goto(origin+'/?v=fast-auto-qa&gpu=0'+(nextControls?'&nextControls=1':'')+(nightOption==='auto'?'':'&nightHunt='+nightOption)+(final04Option==='auto'?'':'&final04='+final04Option)+(teamCombo==='auto'?'':'&teamCombo='+teamCombo)+(productionPreview==='1'?'&productionPreview=1':''),{waitUntil:'domcontentloaded',timeout:55000});
  const response=await res.body(), hash=crypto.createHash('sha1').update('blob '+response.length+'\0').update(response).digest('hex');
  console.log('HTML',hash);if(process.env.EXPECT_INDEX)assert.equal(hash,process.env.EXPECT_INDEX,'deployment changed');
  await page.waitForFunction(()=> typeof update==='function'&&typeof bot==='function'&&typeof window.ClassicHeroDrive?.reset==='function'&&!!document.querySelector('#lobby button'),null,{timeout:35000});
  if(productionPreview==='1'){
-  const expected={"premiumCombat":"1","premiumCharacters":"1","premiumArchitecture":"1","premiumArchitectureDetail":"1","sakuraGroundAccents":"1","livingNightPalette":"1","mineralOutcrops":"1","mineralGlow":"1","livingNightCover":"2","livingNightWest":"1","livingCombatScars":"1","smartCombatUI":"1","smartCombatAim":"1","minionTexture":"1","minionNeutralPigment":"1","natureVertexUpload":"1","bridges":"1","bridgeAssembly":"1","premiumRails":"1","lanternTorou":"1","lanternDedup":"1","ordinaryShrineGround":"1","legacyRuinContact":"1","westPrecinctRuin":"1","heroCoverAlpha":"1","heroCameraBinding":"1","flowerRootFit":"1","nature2":"1","integratedNature":"F","natureComposition":"1","productionPreview":"1","companionByteCache":"1","companionParsedCache":"1","maykReachGuard":"1","livingShrinePilot":"1","livingShrineVisual":"1","premiumSolarGround":"1"};
+  const expected={"premiumCombat":"1","premiumCharacters":"1","premiumArchitecture":"1","premiumArchitectureDetail":"1","sakuraGroundAccents":"1","livingNightPalette":"1","mineralOutcrops":"1","mineralGlow":"1","livingNightCover":"2","livingNightWest":"1","livingCombatScars":"1","smartCombatUI":"1","smartCombatAim":"1","minionTexture":"1","minionNeutralPigment":"0","minionLit":"1","natureVertexUpload":"1","bridges":"1","bridgeAssembly":"1","premiumRails":"1","lanternTorou":"1","lanternDedup":"1","ordinaryShrineGround":"1","legacyRuinContact":"1","westPrecinctRuin":"1","heroCoverAlpha":"1","heroCameraBinding":"1","flowerRootFit":"1","nature2":"1","integratedNature":"F","natureComposition":"1","productionPreview":"1","companionByteCache":"1","companionParsedCache":"1","maykReachGuard":"1","livingShrinePilot":"1","livingShrineVisual":"1","premiumSolarGround":"1"};
+  if(nextControls)expected.nextControls='1';
   const actual=await page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,new URLSearchParams(location.search).get(k)])),Object.keys(expected));
   assert.deepEqual(actual,expected,'production preview profile not applied');
   console.log('PRODUCTION_PROFILE',JSON.stringify(actual));
