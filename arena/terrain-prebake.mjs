@@ -1,6 +1,6 @@
 // Static pre-bake for the existing Sakura base terrain; never owns gameplay or later overlays.
 // Opt-in only. No artifact is accepted without exact source/input/profile/decoded-pixel identity.
-const controls=new Set(['terrainPrebake','terrainPrebakeCapture','groundTilesEarly','groundTilesAudit']);
+const controls=new Set(['terrainPrebake','terrainPrebakeCapture','terrainLocalCache','groundTilesEarly','groundTilesAudit']);
 const MAX_BYTES=24*1024*1024,MAX_TEXT=5*1024*1024;
 const SOURCE_PATHS=Object.freeze([
  'index.html','classic-world.mjs?v=lab046101','classic-layout.js?v=sakura-world1','classic-river.js?v=sakura-bridges1','classic-battleground.mjs?v=1','classic-terrain.mjs?v=sakura-river-depth1-nature3','classic-premium-terrain.mjs?v=1',
@@ -51,7 +51,7 @@ export async function sourceIdentity({base=import.meta.url,fetcher=fetch}={}){
  // Fixed local source closure, never fetch sound/media or a manifest-supplied URL.
  for(let offset=0;offset<SOURCE_PATHS.length;offset+=6){
   const rows=await Promise.all(SOURCE_PATHS.slice(offset,offset+6).map(async path=>{
-   const url=new URL('./'+path,base),r=await fetcher(url,{cache:'force-cache'});if(!r.ok||r.redirected||new URL(r.url||url).origin!==url.origin)throw Error('source unavailable '+path);
+   const url=new URL(path==='index.html'?'./':'./'+path,base),r=await fetcher(url,{cache:'force-cache'});if(!r.ok||r.redirected||new URL(r.url||url).origin!==url.origin)throw Error('source unavailable '+path);
    const b=await r.arrayBuffer();if(b.byteLength<1||b.byteLength>2*1024*1024)throw Error('source size '+path);return {path,bytes:b.byteLength,sha256:await digest(b)};
   }));for(const row of rows){total+=row.bytes;if(total>MAX_BYTES)throw Error('source closure too large');out.push(row)}
  }return out;
@@ -84,5 +84,58 @@ export async function loadPrebake({identity,base=import.meta.url,fetcher=fetch,d
   const decoded=await decoder(new Blob([png],{type:'image/png'}),m.W,m.H);
   if(decoded.rgba.length!==m.W*m.H*4||await digest(decoded.rgba)!==m.rgbaSHA)return fail('decoded pixel mismatch');
   return {ok:true,canvas:decoded.canvas,paint:m.paint,rgbaSHA:m.rgbaSHA,pngSHA:m.pngSHA,bytes:png.byteLength,identitySHA:m.identitySHA};
+ }catch(e){return fail(String(e.message||e))}
+}
+
+
+// Existing canonical pre-bake identity extended to one device-local cache slot.
+// No cross-device or cross-input replay, no alternate paint algorithm.
+const LOCAL_DB='last-city-terrain-prebake-v1',LOCAL_STORE='canonical',LOCAL_KEY='active';
+async function localTransaction(mode,action){
+ if(!globalThis.indexedDB)throw Error('local cache unavailable');
+ let db;
+ try{
+  db=await new Promise((resolve,reject)=>{
+   const req=indexedDB.open(LOCAL_DB,1);let done=false;
+   const stop=()=>{if(!done){done=true;clearTimeout(timer);reject(Error('local cache open timeout'));}};
+   const timer=setTimeout(stop,1500);
+   req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(LOCAL_STORE))req.result.createObjectStore(LOCAL_STORE)};
+   req.onsuccess=()=>{if(done){req.result.close();return}done=true;clearTimeout(timer);resolve(req.result)};
+   req.onerror=()=>{if(!done){done=true;clearTimeout(timer);reject(req.error||Error('local cache open'))}};
+   req.onblocked=stop;
+  });
+  return await new Promise((resolve,reject)=>{
+   const tx=db.transaction(LOCAL_STORE,mode),store=tx.objectStore(LOCAL_STORE);let req,done=false;
+   const timer=setTimeout(()=>{if(done)return;done=true;try{tx.abort()}catch{}reject(Error('local cache transaction timeout'))},2000);
+   const fail=()=>{if(!done){done=true;clearTimeout(timer);reject(tx.error||req?.error||Error('local cache transaction'))}};
+   tx.onabort=tx.onerror=fail;tx.oncomplete=()=>{if(!done){done=true;clearTimeout(timer);resolve(req.result)}};
+   try{req=action(store)}catch(e){done=true;clearTimeout(timer);try{tx.abort()}catch{}reject(e)}
+  });
+ }finally{db?.close()}
+}
+const readLocal=()=>localTransaction('readonly',s=>s.get(LOCAL_KEY));
+const writeLocal=record=>localTransaction('readwrite',s=>s.put(record,LOCAL_KEY));
+export async function createLocalPrebakeRecord(identity,rgba,W,H,paint){
+ const a=bytes(rgba);if(W!==2048||H!==2048||a.length!==W*H*4)throw Error('capture dimensions');
+ for(let i=3;i<a.length;i+=4)if(a[i]!==255)throw Error('nonopaque terrain');
+ const safe=JSON.parse(JSON.stringify(paint));return {version:1,origin:'canonical-native-worker-local',identitySHA:identity.sha256,identityCanonical:identity.identityCanonical,paintSHA:await digest(canonical(safe)),paint:safe,W,H,rgbaSHA:await digest(a),rgba:a};
+}
+export async function saveLocalPrebake(record,{write=writeLocal}={}){
+ try{await write(record);return true}catch{return false}
+}
+export async function decodeLocalGround(raw,W,H){
+ const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+ const ctx=canvas.getContext('2d',{alpha:false});ctx.putImageData(new ImageData(new Uint8ClampedArray(raw),W,H),0,0);
+ return {canvas,rgba:ctx.getImageData(0,0,W,H).data};
+}
+export async function loadLocalPrebake({identity,read=readLocal,decoder=decodeLocalGround}){
+ try{
+  const m=await read();if(!m)return fail('local cache miss');
+  if(m.version!==1||m.origin!=='canonical-native-worker-local'||m.identitySHA!==identity.sha256||m.identityCanonical!==identity.identityCanonical||await digest(m.identityCanonical)!==identity.sha256||m.W!==2048||m.H!==2048)return fail('local identity mismatch');
+  if(typeof m.paintSHA!=='string'||await digest(canonical(m.paint))!==m.paintSHA)return fail('local paint mismatch');
+  if(!ArrayBuffer.isView(m.rgba)||m.rgba.byteLength!==m.W*m.H*4||typeof m.rgbaSHA!=='string'||await digest(m.rgba)!==m.rgbaSHA)return fail('local RGBA mismatch');
+  const decoded=await decoder(m.rgba,m.W,m.H);
+  if(decoded.rgba.length!==m.W*m.H*4||await digest(decoded.rgba)!==m.rgbaSHA)return fail('local decoded pixel mismatch');
+  return {ok:true,canvas:decoded.canvas,paint:m.paint,rgbaSHA:m.rgbaSHA,identitySHA:m.identitySHA,bytes:m.rgba.byteLength,localPrebake:true};
  }catch(e){return fail(String(e.message||e))}
 }

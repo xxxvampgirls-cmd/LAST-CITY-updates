@@ -677,20 +677,21 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
         }
         const riverProfile=params.get('riverArt');if(worldArt&&['A','B','C'].includes(riverProfile))natureArt.paintChannel=(g,v)=>paintRiverbed(g,v,riverProfile);
         if(turboTreeFade)window.__turboPrep.phase="terrain-atlas";
-        const startupDetail=(params.get('startupDetail')==='1'||params.get('terrainPrebakeCapture')==='1'||params.get('terrainPrebake')==='1')?{prePaintMs:performance.now()-start}:null;
+        const startupDetail=(params.get('startupDetail')==='1'||params.get('terrainPrebakeCapture')==='1'||params.get('terrainPrebake')==='1'||params.get('terrainLocalCache')==='1')?{prePaintMs:performance.now()-start}:null;
         const meanLuma=[0.40882, 0.33733, 0.52188, 0.54992, 0.36856, 0.65224],chroma=worldArt?worldArt.VARIANTS[worldProfile].chroma:0;
         // Rejected atlas-order pilot is disabled. Static full canonical base image
         // is a separate capture/use experiment, before untouched postbake overlays.
         const prebakeScope=w.index===0&&mobile&&window.classicHUD?.quality==='Ultra'&&res===2048&&w.size===3000;
-        const requestCapture=prebakeScope&&params.get('terrainPrebakeCapture')==='1',requestPrebake=prebakeScope&&!requestCapture&&params.get('terrainPrebake')==='1';
+        const requestCapture=prebakeScope&&params.get('terrainPrebakeCapture')==='1',requestPrebake=prebakeScope&&!requestCapture&&params.get('terrainPrebake')==='1',requestLocal=prebakeScope&&!requestCapture&&params.get('terrainLocalCache')==='1';
         let pre=null,identity=null,capturedRGBA=null,prebaked=null;
-        if(requestCapture||requestPrebake){const preStart=performance.now();try{
+        if(requestCapture||requestPrebake||requestLocal){const preStart=performance.now();try{
           pre=await import('./terrain-prebake.mjs?v=1');const sourceRows=await pre.sourceIdentity({base:import.meta.url});
           identity=await pre.buildInputIdentity({w,v,layout,originalLayout,hierarchyLayout,decor,patches,integrated,params,res,meanLuma,chroma,mobile,fast,quality:window.classicHUD?.quality,profile:await pre.browserProfile(scene.getEngine()),sourceRows});
-          if(requestPrebake){const loaded=await pre.loadPrebake({identity,base:import.meta.url});if(loaded.ok){pre.restorePaintMetadata(loaded.paint,natureArt,integrated);prebaked=loaded;}
+          if(requestLocal){const loaded=await pre.loadLocalPrebake({identity});if(loaded.ok){pre.restorePaintMetadata(loaded.paint,natureArt,integrated);prebaked=loaded;}else if(startupDetail)startupDetail.localCacheReject=loaded.reason;}
+          if(requestPrebake&&!prebaked){const loaded=await pre.loadPrebake({identity,base:import.meta.url});if(loaded.ok){pre.restorePaintMetadata(loaded.paint,natureArt,integrated);prebaked=loaded;}
             else if(startupDetail)startupDetail.prebakeReject=loaded.reason;}
         }catch(e){if(startupDetail)startupDetail.prebakeReject=String(e.message||e);prebaked=null;}
-        if(startupDetail){startupDetail.prebakeCheckMs=performance.now()-preStart;startupDetail.prebakeRequested=!!requestPrebake;startupDetail.prebakeCaptureRequested=!!requestCapture;startupDetail.prebakeIdentity=identity?.sha256??null;}}
+        if(startupDetail){startupDetail.prebakeCheckMs=performance.now()-preStart;startupDetail.prebakeRequested=!!requestPrebake;startupDetail.prebakeCaptureRequested=!!requestCapture;startupDetail.localCacheRequested=!!requestLocal;startupDetail.prebakeIdentity=identity?.sha256??null;}}
         const paintStart=startupDetail?performance.now():0;if(startupDetail)startupDetail.prePaintMs=paintStart-start;
         const canvas=prebaked?.canvas||paintGroundCanvas(w,v,layout,res,natureArt),img=new Image();
         if(startupDetail)startupDetail.paintCanvasCallMs=performance.now()-paintStart;
@@ -701,8 +702,16 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
           startupDetail.atlasResource=entry?{startTime:entry.startTime,duration:entry.duration,responseStart:entry.responseStart,responseEnd:entry.responseEnd,transferSize:entry.transferSize,encodedBodySize:entry.encodedBodySize}:null;
         }
         const groundBakeStart=startupDetail?performance.now():0;
-        const bake=prebaked?{applied:true,staticPrebake:true,identitySHA:prebaked.identitySHA,rgbaSHA:prebaked.rgbaSHA,pngSHA:prebaked.pngSHA,bytes:prebaked.bytes}:await ground.prepareNatureGround(canvas,img,{S:w.size,meanLuma,strength:.82,chroma,trace:!!startupDetail,captureRGBA:requestCapture&&identity?(rgba,W,H)=>{if(W===2048&&H===2048)capturedRGBA=new Uint8Array(rgba).slice()}:null});
+        const bake=prebaked?{applied:true,staticPrebake:!prebaked.localPrebake,localPrebake:!!prebaked.localPrebake,identitySHA:prebaked.identitySHA,rgbaSHA:prebaked.rgbaSHA,pngSHA:prebaked.pngSHA,bytes:prebaked.bytes}:await ground.prepareNatureGround(canvas,img,{S:w.size,meanLuma,strength:.82,chroma,trace:!!startupDetail,captureRGBA:(requestCapture||requestLocal)&&identity?(rgba,W,H)=>{if(W===2048&&H===2048)capturedRGBA=new Uint8Array(rgba).slice()}:null});
         if(requestCapture&&identity&&capturedRGBA&&bake.applied){try{window.__lcTerrainPrebakeCapture=await pre.createCapture(identity,capturedRGBA,2048,2048,pre.paintMetadata(natureArt,integrated));if(startupDetail)startupDetail.prebakeCaptureReady=true;}catch(e){if(startupDetail)startupDetail.prebakeCaptureError=String(e.message||e);}}
+        if(requestLocal&&!prebaked&&identity&&capturedRGBA&&bake.applied){
+          // Defer persistent cache I/O out of the normal terrain/ready critical path.
+          // Old captured bytes have their own exact identity; all later overlays still execute.
+          const localRGBA=capturedRGBA,localPaint=JSON.parse(JSON.stringify(pre.paintMetadata(natureArt,integrated)));
+          if(startupDetail)startupDetail.localCacheSaveStatus='pending';
+          const persist=async()=>{try{const record=await pre.createLocalPrebakeRecord(identity,localRGBA,2048,2048,localPaint),saved=await pre.saveLocalPrebake(record);if(startupDetail)startupDetail.localCacheSaveStatus=saved?'saved':'unavailable';}catch(e){if(startupDetail){startupDetail.localCacheSaveStatus='unavailable';startupDetail.localCacheSaveError=String(e.message||e);}}};
+          if(typeof requestIdleCallback==='function')requestIdleCallback(persist,{timeout:5000});else setTimeout(persist,1000);
+        }
         const postBakeStart=startupDetail?performance.now():0;if(startupDetail){startupDetail.groundBakeAwaitMs=postBakeStart-groundBakeStart;startupDetail.groundBake=bake;}
 
         if(['E','F'].includes(params.get('integratedNature'))&&integrated?.groups?.length){
