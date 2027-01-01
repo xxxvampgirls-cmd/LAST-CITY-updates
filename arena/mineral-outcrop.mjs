@@ -7,7 +7,10 @@ const finite=Number.isFinite,TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,
 const reject=reason=>({ok:false,reason});
 const profiles={
  jade:{seed:1941,rocks:[[-.28,.06,.68,.45,.49,.43],[.37,-.18,.39,.37,.50,-.41],[-.03,.38,.36,.30,.30,.7]],shards:[[-.36,.04,.31,.85,.19,-.19,.13],[-.02,-.10,.31,.67,.23,.15,-.14],[.33,-.18,.20,.56,.16,.24,-.05],[-.26,.31,.18,.48,.12,-.12,.21]],ore:[.26,.78,.51],light:[.75,.96,.54]},
- amethyst:{seed:8831,rocks:[[.13,-.16,.62,.47,.50,-.38],[-.42,.14,.41,.35,.43,.71],[.39,.35,.30,.27,.30,-.89]],shards:[[.08,-.19,.32,1.14,.25,.12,-.17],[-.24,.03,.29,.87,.19,-.23,.06],[.39,.08,.22,.63,.17,.22,.20],[-.37,.28,.19,.50,.13,-.20,.16]],ore:[.60,.34,.79],light:[.94,.70,.91]}
+ amethyst:{seed:8831,rocks:[[.13,-.16,.62,.47,.50,-.38],[-.42,.14,.41,.35,.43,.71],[.39,.35,.30,.27,.30,-.89]],shards:[[.08,-.19,.32,1.14,.25,.12,-.17],[-.24,.03,.29,.87,.19,-.23,.06],[.39,.08,.22,.63,.17,.22,.20],[-.37,.28,.19,.50,.13,-.20,.16]],ore:[.60,.34,.79],light:[.94,.70,.91]},
+ // Quarry-specific amber mineral grows from three irregular moss-bearing stones.
+ // Unlike the jade/amethyst markers, use three five-sided unequal leaning shoots.
+ quarry:{seed:7741,facets:5,rocks:[[-.43,.09,.64,.42,.36,.49],[.24,-.22,.51,.40,.48,-.37],[.32,.29,.28,.24,.21,.81]],shards:[[-.24,-.08,.26,1.03,.27,-.27,.13],[.19,-.19,.32,.64,.19,.19,-.08],[.31,.24,.17,.37,.10,-.04,.17]],ore:[.78,.50,.24],light:[1,.86,.53]}
 };
 export function buildMineralOutcrop(kind,source){
  const p=profiles[kind];if(!p||!source?.positions||!source?.indices||source.positions.length!==338*3||source.indices.length!==180*3||!Array.from(source.positions).every(finite))return reject('not exact 338-vertex/180-triangle decorative mineral source');
@@ -30,7 +33,7 @@ export function buildMineralOutcrop(kind,source){
   for(let i=0;i<n;i++){const k=(i+1)%n;face(bottom,rings[0][k],rings[0][i],center);face(top,rings[2][i],rings[2][k],center);}
  }
  for(const [x,z,y,h,r,dx,dz] of p.shards){
-  const n=4,angle=rnd()*TAU,lower=[],upper=[],tip=[x+dx,y+h,z+dz],center=[x+dx*.35,y+h*.43,z+dz*.35];
+  const n=p.facets??4,angle=rnd()*TAU,lower=[],upper=[],tip=[x+dx,y+h,z+dz],center=[x+dx*.35,y+h*.43,z+dz*.35];
   for(let i=0;i<n;i++){const a=angle+i*TAU/n,rr=r*(.8+.2*rnd());lower.push([x+Math.cos(a)*rr,y,z+Math.sin(a)*rr]);upper.push([x+dx*.7+Math.cos(a)*rr*.72,y+h*(.64+.10*rnd()),z+dz*.7+Math.sin(a)*rr*.72]);}
   for(let i=0;i<n;i++){
    const k=(i+1)%n,f=.68+.3*rnd(),base=p.ore.map(v=>v*f*.54),mid=p.ore.map(v=>v*f),rim=p.light.map(v=>v*(.78+.18*rnd()));
@@ -46,7 +49,7 @@ export function buildMineralOutcrop(kind,source){
  for(let j=0;j<idx.length;j+=3){const a=idx[j]*3,b=idx[j+1]*3,c=idx[j+2]*3,u=[pos[b]-pos[a],pos[b+1]-pos[a+1],pos[b+2]-pos[a+2]],v=[pos[c]-pos[a],pos[c+1]-pos[a+1],pos[c+2]-pos[a+2]],n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];if(Math.hypot(...n)<1e-9)return reject('degenerate face');for(const q of [a,b,c])for(let k=0;k<3;k++)normals[q+k]+=n[k];}
  for(let i=0;i<normals.length;i+=3){const n=Math.hypot(normals[i],normals[i+1],normals[i+2]);if(!finite(n)||n<1e-9)return reject('invalid normal');for(let k=0;k<3;k++)normals[i+k]/=n;}
  if(idx.length>source.indices.length||pos.length>source.positions.length)return reject('source budget exceeded');
- return {ok:true,data:{positions:pos,normals,colors:col,indices:idx},emission:{uvs,rockVertices:60,oreVertices:pos.length/3-60},report:{rocks:3,shards:4,flatPedestals:0,groundContacts,mossVertices,sourceTriangles:source.indices.length/3,triangles:idx.length/3,sourceVertices:source.positions.length/3,vertices:pos.length/3}};
+ return {ok:true,data:{positions:pos,normals,colors:col,indices:idx},emission:{uvs,rockVertices:60,oreVertices:pos.length/3-60},report:{rocks:p.rocks.length,shards:p.shards.length,...(p.facets?{facets:p.facets}:{}),flatPedestals:0,groundContacts,mossVertices,sourceTriangles:source.indices.length/3,triangles:idx.length/3,sourceVertices:source.positions.length/3,vertices:pos.length/3}};
 }
 
 // 128 bytes, two distinct bilinear ramps. Black first texel protects moss and

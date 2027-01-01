@@ -1,0 +1,129 @@
+{
+  "base": "d5bfa8f1106522fa2143801cc9330adf57264c48",
+  "changedRoutes": [
+    "classic-living-camps.mjs",
+    "mineral-outcrop.mjs",
+    "quarry-landmark-kit.mjs"
+  ],
+  "external": {
+    "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
+      "bytes": 901729,
+      "sha256": "e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c"
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js": {
+      "bytes": 9083440,
+      "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea"
+    }
+  },
+  "files": {
+    "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551",
+    "capture-west-checkpoints.mjs": "ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68",
+    "capture-quarry-natural-ore.mjs": "9b72f7c939edb5725277a5ca12d0ac58b93b97cca81dd8baa90339e37baef9d0",
+    "run-quarry-natural-ore.cjs": "404386663778f6ee864748cfae480219a44953d201adc11ddfbb3eaa046bd165"
+  },
+  "indexBlob": "a771904a26e6dd52e45be8e5a780d7fbd301d937",
+  "indexSha256": "b6b7d73214d4fff8f63e6de129ccaab9fa24f168808efc46c6d682a06b6820f9",
+  "profileFlags": {
+    "bridgeAssembly": "1",
+    "bridges": "1",
+    "companionByteCache": "1",
+    "companionParsedCache": "1",
+    "farview": "1",
+    "flowerRootFit": "1",
+    "focalBridge": "B",
+    "heroCameraBinding": "1",
+    "heroCoverAlpha": "1",
+    "integratedNature": "F",
+    "kickoffWallClock": "1",
+    "lanternDedup": "1",
+    "lanternTorou": "1",
+    "legacyRuinContact": "1",
+    "livingCombatScars": "1",
+    "livingNightCover": "2",
+    "livingNightPalette": "1",
+    "livingNightWest": "1",
+    "livingShrinePilot": "1",
+    "livingShrineVisual": "1",
+    "maykReachGuard": "1",
+    "mineralGlow": "1",
+    "mineralOutcrops": "1",
+    "minionLit": "1",
+    "minionNeutralPigment": "0",
+    "minionTexture": "1",
+    "nature2": "1",
+    "natureComposition": "1",
+    "natureVertexUpload": "1",
+    "nextControls": "1",
+    "oniCoverAlpha": "1",
+    "oniPerimeterContrast": "1",
+    "ordinaryShrineGround": "1",
+    "phase3": "1",
+    "phase4": "1",
+    "phase5": "1",
+    "premiumArchitecture": "1",
+    "premiumArchitectureDetail": "1",
+    "premiumCharacters": "1",
+    "premiumCombat": "1",
+    "premiumRails": "1",
+    "premiumSakuraBlade": "1",
+    "premiumSolarGround": "1",
+    "productionPreview": "1",
+    "sakuraGroundAccents": "1",
+    "shoalSurface": "1",
+    "smartCombatAim": "1",
+    "smartCombatUI": "1",
+    "smartRiver": "B",
+    "stableFog": "1",
+    "terrainLocalCache": "1",
+    "towerRubbleLit": "1",
+    "westPrecinctRuin": "1"
+  },
+  "provenance": {
+    "runtimeBase": "d5bfa8f1106522fa2143801cc9330adf57264c48",
+    "scope": "Controlled quarry art pilot: only three arena modules changed; ordinary profile remains off; same-scene A/B/A2, exact source and real frames."
+  },
+  "query": "hero=3&gpu=0&quality=Ultra&native=1&startupDetail=1&worldAudit=1&premiumArchitectureQA=1&natureVertexUploadQA=1&mineralGlowQA=1&renderCategories=1&audioLifecycle=0&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&quarryNaturalOreQA=1&quarryNaturalOre=0",
+  "routes": {
+    "index.html": {
+      "blob": "a771904a26e6dd52e45be8e5a780d7fbd301d937",
+      "bytes": 628858,
+      "sha256": "b6b7d73214d4fff8f63e6de129ccaab9fa24f168808efc46c6d682a06b6820f9"
+    },
+    "babylon-engine.mjs": {
+      "blob": "06ae03df4efb9f3cc6fed28129f169aa01918921",
+      "bytes": 153719,
+      "sha256": "20c3ee26b4381684e0592dad90019969c46778b8d21525425d410c1f43473fd2"
+    },
+    "minion-lit.mjs": {
+      "blob": "204f4c599b447f885b8e9b4ee9affa81e14ed9d3",
+      "bytes": 8632,
+      "sha256": "2bddcfc5532d91f39f2aec7c45838454264324e627a1018453b6ce2865723843"
+    },
+    "classic-living-camps.mjs": {
+      "blob": "f1b336d79543e160a4c56726a7582688723db9f2",
+      "bytes": 27581,
+      "sha256": "73758b226516135a0c54f9af190add3e1dacc4478a44d6e78f0fd9c662dc2eb8"
+    },
+    "mineral-outcrop.mjs": {
+      "blob": "8b5e807afedb42464cb2e9433fed25051b6781ee",
+      "bytes": 8448,
+      "sha256": "2b27a613c295145ae1bc2f4360409ff30240693a1d555d133b2d08af8c1630eb"
+    },
+    "quarry-landmark-kit.mjs": {
+      "blob": "555cde7a12b1471799690b4e36ebad2b6dab2de3",
+      "bytes": 7435,
+      "sha256": "f6c39c873a2d5c2f4c5962bd78e10d40f75bce0763da40f31debcbc11ef5c6de"
+    },
+    "quarry-world-kit.mjs": {
+      "blob": "d0836fbab2bc106c69a8b44badfe4f0de7255726",
+      "bytes": 8598,
+      "sha256": "bc3faacd9bb98261a58d50af28e2610b7bf343f4b85a84d90c5f52833fe65908"
+    },
+    "river-shoal-kit.mjs": {
+      "blob": "bb59107d15c904b0d1677bab19d9dc7821c59c2d",
+      "bytes": 3700,
+      "sha256": "2057fb6fc0b9c5ee723b001a5efcf81a6884b094488e0c7ed3dbcf9f64585665"
+    }
+  },
+  "tree": "bad45e86e0694ecd21cadc6830540ad93b130221"
+}
