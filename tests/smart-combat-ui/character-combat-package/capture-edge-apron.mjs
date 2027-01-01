@@ -17,8 +17,10 @@ export async function captureEdgeApron(p,dir,report,save){
  try{
  old=await p.evaluate(()=>{
   const scene=BABYLON.Engine.Instances.flatMap(e=>e.scenes).find(s=>!s.isDisposed&&s.getEngine().getRenderingCanvas()===$('artScene'));
-  const q={time,paused,freezeUntil,cameraFree,focus:{...cameraFocus},cam:{x:cam.x,y:cam.y},zoom:cameraZoom,goal:cameraGoal,third:thirdPerson,animations:scene.animationsEnabled};
-  paused=true;freezeUntil=Number.MAX_SAFE_INTEGER;setThirdPerson(false);cameraFree=true;cameraFocus.x=2272.8;cameraFocus.y=2655.6;Object.assign(cam,{x:2272.8,y:2655.6});rememberPose(cam);cameraZoom=cameraGoal=.78;scene.animationsEnabled=false;return q;
+  const q={time,paused,freezeUntil,cameraFree,focus:{...cameraFocus},cam:{x:cam.x,y:cam.y},zoom:cameraZoom,goal:cameraGoal,third:thirdPerson,animations:scene.animationsEnabled,orbit,yaw,ca,sa,tilt,tiltGoal};
+  paused=true;freezeUntil=Number.MAX_SAFE_INTEGER;setThirdPerson(false);
+  // turnView(dt) executes even in paused frames. Snap its existing target before the actual stock draw, so no raw camera drift.
+  yaw=orbit;ca=Math.cos(yaw);sa=Math.sin(yaw);tilt=tiltGoal=clamp(tiltGoal,29-pitches[pitchChoice],73-pitches[pitchChoice]);cameraFree=true;cameraFocus.x=2272.8;cameraFocus.y=2655.6;Object.assign(cam,{x:2272.8,y:2655.6});rememberPose(cam);cameraZoom=cameraGoal=.78;scene.animationsEnabled=false;return q;
  });
  for(const [phase,clock] of [['day',150],['night',390]]){
   await p.evaluate(clock=>{time=clock;drawFrame({});if(Math.abs(renderClock-time)>1e-6)throw Error('stock edge clock mismatch')},clock);
@@ -35,6 +37,6 @@ export async function captureEdgeApron(p,dir,report,save){
   sameContext:groups.every(g=>g.every(f=>['camera','light','resolution','time','phase','zoom'].every(k=>same(f[k],g[0][k]))&&same(f.edge.authority,g[0].edge.authority)&&same(f.edge.nav,g[0].edge.nav))),
   restored:groups.every(([a,,c])=>a.sha256===c.sha256),noError:true};
  }catch(e){r.errors.push(String(e.stack||e));r.gates={...(r.gates||{}),noError:false}}
- finally{if(old)await p.evaluate(q=>{window.terrainEdgeApronQA.apply(false);time=q.time;setThirdPerson(q.third);cameraFree=q.cameraFree;Object.assign(cameraFocus,q.focus);Object.assign(cam,q.cam);rememberPose(cam);cameraZoom=q.zoom;cameraGoal=q.goal;const scene=BABYLON.Engine.Instances.flatMap(e=>e.scenes).find(s=>!s.isDisposed&&s.getEngine().getRenderingCanvas()===$('artScene'));scene.animationsEnabled=q.animations;freezeUntil=q.freezeUntil;paused=q.paused},old).catch(e=>r.errors.push(e.message))}
+ finally{if(old)await p.evaluate(q=>{window.terrainEdgeApronQA.apply(false);time=q.time;setThirdPerson(q.third);orbit=q.orbit;yaw=q.yaw;ca=q.ca;sa=q.sa;tilt=q.tilt;tiltGoal=q.tiltGoal;cameraFree=q.cameraFree;Object.assign(cameraFocus,q.focus);Object.assign(cam,q.cam);rememberPose(cam);cameraZoom=q.zoom;cameraGoal=q.goal;const scene=BABYLON.Engine.Instances.flatMap(e=>e.scenes).find(s=>!s.isDisposed&&s.getEngine().getRenderingCanvas()===$('artScene'));scene.animationsEnabled=q.animations;freezeUntil=q.freezeUntil;paused=q.paused},old).catch(e=>r.errors.push(e.message))}
  r.status=Object.values(r.gates??{}).every(Boolean)&&!r.errors.length?'NATIVE_EDGE_APRON_PASS_ART_DEVICE_PENDING':'HOLD';save();return r;
 }
