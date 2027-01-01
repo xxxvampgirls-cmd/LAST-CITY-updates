@@ -31,6 +31,10 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=shrine-first-hit-accent" >> "$GITHUB_OUTPUT"
             echo "base=ee03f58adabe494b3be5fc92ad604a499c74d8d2" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Plasma-Natural-Growth-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=plasma-natural-growth" >> "$GITHUB_OUTPUT"
+            echo "base=fffdaac76514f9f7b0c62307df95a95ab4a2e12e" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Phase3-Combat-View-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=phase3-combat-view-native" >> "$GITHUB_OUTPUT"
@@ -100,6 +104,9 @@ jobs:
           if [ "${{ steps.fixture_scope.outputs.package }}" = "shrine-first-hit-accent" ]; then
             node --test tests/factory-real-production-living-shrine/first-hit-accent.test.mjs tests/factory-real-production-living-shrine/debris-contact.test.mjs
             node tests/factory-real-production-living-shrine/run-shrine-first-hit-accent.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "plasma-natural-growth" ]; then
+            node --test tests/classic-plasma-reactor.mjs tests/smart-combat-ui/mineral-combat-package/reactor-natural-growth.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-plasma-natural-growth.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase3-final-match" ]; then
             node --test tests/classic-living-combat-scars.test.mjs tests/smart-combat-ui/character-combat-package/phase3-compact-branches.test.mjs tests/smart-combat-ui/character-combat-package/phase3-existing-systems.test.mjs tests/smart-combat-ui/character-combat-package/quick-offer-contact.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-phase3-final-match.cjs --verify-routes
