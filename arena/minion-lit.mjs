@@ -3,12 +3,16 @@ import {prepareMinionTexture} from './minion-texture.mjs';
 // Isolated mobile Sakura minion material. Existing baked pigments, mesh and
 // thin-instance buffers stay identical. No new lights, shadows or draws.
 export const isCachedMinionKey=k=>/^m[01]:(idle|walk|run|attack):\d+$/.test(k);
+export const isCachedTowerWreckKey=k=>/^tower:[01]:0:0$/.test(k);
 const flags=d=>new Set(String(d||'').split('\n').map(l=>l.trim().replace(/^#define\s+/,'')));
 export function minionLitDefines(d,perspective,budget=3,textured=false){
  const f=flags(d);return ['NORMAL','INSTANCES','THIN_INSTANCES','MAXLIGHTCOUNT '+budget,'HEMILIGHT0','DIRLIGHT1'].every(k=>f.has(k))&&(textured?['UV1','ALBEDO','EMISSIVE'].every(k=>f.has(k))&&!f.has('VERTEXCOLOR'):f.has('VERTEXCOLOR'))&&!f.has('UNLIT')&&!f.has('SHADOWS')&&f.has('CAMERA_PERSPECTIVE')===perspective&&(budget===4?f.has('LIGHTCOUNT 4')&&f.has('POINTLIGHT3')&&f.has('LIGHT_FALLOFF_GLTF3'):[2,3].some(n=>f.has('LIGHTCOUNT '+n)));
 }
 const pause=()=>new Promise(r=>setTimeout(r,16));
-export function createMinionLighting(B,scene,camera,source,{neutralPigment=false,textureRequested=false}={}){
+export function createMinionLighting(B,scene,camera,source,{neutralPigment=false,textureRequested=false,poseKind='minion'}={}){
+ // Reuse the exact same pre-ready vertex-colour camera binding only for the two non-living tower poses.
+ const rubble=poseKind==='tower-wreck',poseFilter=rubble?isCachedTowerWreckKey:isCachedMinionKey;
+ if(rubble&&(neutralPigment||textureRequested))throw Error('tower wreck cannot use minion texture or pigment');
  const pigment=neutralPigment?createNeutralMinionPigment(B,scene,source):null;
  let material=null,held=[],assigned=[],lastMode=null,lightBudget=3,textureControl=null,textureActive=false,textureReport=null,report={active:false,reason:'disabled'};
  function disposeHeld(h){const owned=h.effect&&h.temp?._drawWrappers?.some(w=>w?.effect===h.effect);h.temp?.resetDrawCache?.(undefined,true);if(h.effect&&!owned)h.effect.dispose?.();}
@@ -18,9 +22,9 @@ export function createMinionLighting(B,scene,camera,source,{neutralPigment=false
   const engine=scene.getEngine(),K=B.VertexBuffer,pass=camera.renderPassId;
   if(!enabled)return report;
   if(scene.isDisposed||B.Engine.Version!=='9.39.0'||engine.isWebGPU||scene.activeCamera!==camera||engine.getRenderPassNames?.()?.[pass]!=='Camera MOBA camera'||source?.name!=='painted-battle'||source.getClassName?.()!=='PBRMaterial'||source.unlit!==true||source.albedoTexture||source.emissiveTexture||Math.max(source.emissiveColor?.r??0,source.emissiveColor?.g??0,source.emissiveColor?.b??0)>0)return fail('unsupported exact profile/material');
-  const entries=[...poses].filter(([k])=>isCachedMinionKey(k)).map(([k,v])=>[k,v.mesh]);
-  if(!entries.length||entries.some(([k,m])=>!m||m.name!=='cached-'+k||m.material!==source||m.receiveShadows||m.hasVertexAlpha||!m.useVertexColors||!Number.isInteger(m.thinInstanceCount)||m.thinInstanceCount<0||!m._thinInstanceDataStorage?.matrixBuffer||m._thinInstanceDataStorage?.matrixData?.length<Math.max(16,m.thinInstanceCount*16)||m.subMeshes?.length!==1||![K.PositionKind,K.NormalKind,K.ColorKind].every(a=>m.isVerticesDataPresent?.(a))))return fail('actual cached minion ownership or vertex flags differ');
-  try{material=source.clone('painted-battle-minion-lit')}catch(e){return fail('PBR clone unavailable: '+String(e?.message||e))}if(!material)return fail('PBR clone unavailable');
+  const entries=[...poses].filter(([k])=>poseFilter(k)).map(([k,v])=>[k,v.mesh]);
+  if(!entries.length||rubble&&entries.length!==2||entries.some(([k,m])=>!m||m.name!=='cached-'+k||m.material!==source||m.receiveShadows||m.hasVertexAlpha||!m.useVertexColors||!Number.isInteger(m.thinInstanceCount)||m.thinInstanceCount<0||!m._thinInstanceDataStorage?.matrixBuffer||m._thinInstanceDataStorage?.matrixData?.length<Math.max(16,m.thinInstanceCount*16)||m.subMeshes?.length!==1||![K.PositionKind,K.NormalKind,K.ColorKind].every(a=>m.isVerticesDataPresent?.(a))))return fail('actual cached minion ownership or vertex flags differ');
+  try{material=source.clone(rubble?'painted-battle-tower-rubble-lit':'painted-battle-minion-lit')}catch(e){return fail('PBR clone unavailable: '+String(e?.message||e))}if(!material)return fail('PBR clone unavailable');
   material.unlit=false;material.disableLighting=false;material.maxSimultaneousLights=lightBudget;
   if(textureRequested&&!skipTexture){textureControl=prepareMinionTexture(B,scene,entries,material);textureActive=textureControl.active;textureReport=textureControl.info();}
   else if(textureRequested&&textureHold)textureReport={active:false,reason:textureHold};
