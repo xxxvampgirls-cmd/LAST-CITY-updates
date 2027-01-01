@@ -42,9 +42,10 @@ export function shoalFrame(v,w,t,put,blue,sparks,mobile){
   for(let j=0;j<(mobile?2:3)&&blue.n+2<=blue.max;j++){
    const q=river.stream(u+j*8),r=river.stream(u+j*8+1),sway=(j-1)*6+Math.sin(t*2+i+j)*(3+10*wake);
    const x=q.x+sway,z=q.y-sway;if(!river.blocked(x,z))continue;
-   const yaw=-Math.atan2(r.y-q.y,r.x-q.x)+.16*Math.sin(t*6+j);
+   const yaw=-Math.atan2(r.y-q.y,r.x-q.x)+Math.PI*(.5-.5*Math.tanh(6*Math.cos(.54*t+i)))+.16*Math.sin(t*6+j);
    put(blue,x,.32,z,3.1,.25,.79,0,yaw,0);
-   put(blue,x+2,.3,z-2,1.6,.21,.38,0,yaw+.45*Math.sin(9*t+j),0);
+   const tailX=x-2.9*Math.cos(yaw),tailZ=z+2.9*Math.sin(yaw);
+   if(river.blocked(tailX,tailZ))put(blue,tailX,.3,tailZ,1.6,.21,.38,0,yaw+.45*Math.sin(9*t+j),0);
   }
   if(wake>.04)for(let j=0;j<4&&sparks.n<sparks.max;j++){
    const phase=(t*1.7+j*.25)%1,x=p.x+12*Math.cos(j*2.4),z=p.y+12*Math.sin(j*2.4);

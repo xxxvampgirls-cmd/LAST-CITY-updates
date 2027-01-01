@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {castAccent} from '../arena/classic-combat.mjs';
+import {fragmentLift,castAccent} from '../arena/classic-combat.mjs';
 import {riverImpact,swiftFrame,shoalFrame,groveWake,groveWings,createAtmosphere} from '../arena/atmosphere.mjs';
 const B=createRequire(import.meta.url)('babylonjs'),engine=new B.NullEngine(),scene=new B.Scene(engine);
 const a={x:20,z:0,y:0,seed:1,pink:true,height:30},f={mode:'ultimate',life:.5,max:1,windup:.25,a:{x:0,y:0},reach:100,angle:0,cone:true};
@@ -65,3 +65,7 @@ for(const hz of [30,60,120]){
  assert.equal(settleStance(pin,6,4,12,.15),null);
  assert.equal(settleStance(pin,30,40,12,0),null);
 }
+
+for(const t of [0,.56,.8,1])assert.equal(fragmentLift(t),0);
+assert(fragmentLift(.28)>fragmentLift(.68)&&fragmentLift(.68)>0);
+for(let i=0;i<=120;i++)assert(fragmentLift(i/120)>=0);

@@ -35,6 +35,10 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=plasma-natural-growth" >> "$GITHUB_OUTPUT"
             echo "base=0b94fdeff6cbc54ef0104933f2feccbbb13832fd" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next235-Oni-Match-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next235-oni-match" >> "$GITHUB_OUTPUT"
+            echo "base=241695a8ce2b5c4eccc19142cd1bf0f130c831ae" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Oni-Cover-World-Resources-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=oni-cover-world-resources" >> "$GITHUB_OUTPUT"
