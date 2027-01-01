@@ -1,12 +1,13 @@
+import {premiumCombatFlag} from './premium-combat-profile.mjs?v=1';
 import {treasury,combat} from './classic-combat.mjs?v=1810';
 // Original reusable GPU batches for combat and atmosphere. No mesh creation during combat.
 export function createAtmosphere(B,scene,mobile,fast){
  const livingNight=new URLSearchParams(globalThis.location?.search).get('livingNightWest')==='1';
  const westThirdEnabled=livingNight&&new URLSearchParams(globalThis.location?.search).get('livingNightWestThird')==='1';
  let westBridge=null,westCover=null,westWorld=null,westCount=0;
- const premiumRequested=new URLSearchParams(globalThis.location?.search).get('premiumEffectFactory')==='1';
+ const premiumRequested=premiumCombatFlag(globalThis.location?.search,'premiumEffectFactory');
  let premiumFactory=null,premiumFrameStats=null;const emptyPremium={projectiles:new Set(),respawns:new Set(),impacts:new Set(),dashes:new Set(),recalls:new Set(),guards:new Set(),heavies:new Set(),blooms:new Set(),duelArrivals:new Set(),oniWaves:new Set()};
- async function preparePremiumFactory(){if(!premiumRequested||premiumFactory)return;let f=null;try{const m=await import('./premium-effect-factory.mjs');f=m.createPremiumEffectFactory(B,scene);if(!await f.prepare()||!f.setEnabled(true)){f.dispose();return;}premiumFactory=f;
+ async function preparePremiumFactory(){if(!premiumRequested||premiumFactory)return;let f=null;try{const m=await import('./premium-effect-factory.mjs?v=combat-profile1');f=m.createPremiumEffectFactory(B,scene);if(!await f.prepare()||!f.setEnabled(true)){f.dispose();return;}premiumFactory=f;
   if(typeof window!=='undefined'){window.setPremiumEffectFactory=on=>premiumFactory?.setEnabled(on)??false;window.premiumEffectFactoryInspect=()=>({...premiumFactory?.info(),legacy:premiumFrameStats});}
  }catch{f?.dispose();premiumFactory=null;}}
  function releasePremiumFactory(){premiumFactory?.dispose();premiumFactory=null;premiumFrameStats=null;if(premiumRequested&&typeof window!=='undefined'){delete window.setPremiumEffectFactory;delete window.premiumEffectFactoryInspect;}}

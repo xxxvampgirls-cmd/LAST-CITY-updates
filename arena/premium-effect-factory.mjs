@@ -1,3 +1,4 @@
+import {premiumCombatFlag} from './premium-combat-profile.mjs?v=1';
 // Unified PR229 runtime adapter. One render snapshot, no second scheduler.
 // Existing classic combat/particle pools remain authoritative fallback.
 import {createEffectVisuals} from './effect-visuals-catalog.mjs';
@@ -99,6 +100,18 @@ export function planPremiumFrame(v,w,height,{contactAccents=false,sakuraBloom=fa
   let y;try{y=height(f.a.x,f.a.y)}catch{continue}if(!finite(y))continue;
   duelArrivals.add(f);
  }
+ // Positive healing from the legal local cast only. Preserve the original
+ // floating gain, and never reveal a hidden/dead owner or infer healing.
+ if(liveHeal&&Array.isArray(v.heroes)&&effects.length<16&&Number.isInteger(v.player.i)){
+  const id=v.player.team*5+v.player.i,h=v.heroes.find(h=>h.id===id&&h.stealthAlpha===1&&finite(h.personality?.hpRatio)&&h.personality.hpRatio>0&&h.personality.intent!=='death'&&finite(h.x)&&finite(h.y));
+  if(h)for(const f of v.combatFx){
+   const q=f?.healCue;
+   if(!q||q.owner!==id||!finite(q.amount)||q.amount<=0||q.amount>90+1e-7||f.max!==1||typeof f.float!=='string'||f.radius||f.projectile||f.mode||f.readability||!finite(f.life)||f.life<=0||f.life>1||![f.a?.x,f.a?.y,h.angle].every(finite))continue;
+   let y;try{y=height(h.x,h.y)}catch{continue}if(!finite(y))continue;
+   effects.push({kind:'heal',variant:'classic-live-heal',position:[h.x,y,h.y],team:3,age:1-f.life,duration:1,progress:1-f.life,rotation:h.angle,seed:id,particleBudget:0});
+   heals.add(f);break;
+  }
+ }
  // Shield status already comes from the visibility-filtered, actual rig snapshot.
  // Never infer damage, see through concealment, read hidden heroes, or add a timer.
  // Prioritize the player's existing shield, then at most two other visible owners.
@@ -113,18 +126,6 @@ export function planPremiumFrame(v,w,height,{contactAccents=false,sakuraBloom=fa
    let y;try{y=height(h.x,h.y)}catch{continue}if(!finite(y))continue;
    effects.push({kind:'shield',variant:'classic-live-shield',position:[h.x,y,h.y],team:Math.floor(h.id/5)===v.player.team?0:1,age:phase*1.6,duration:1.6,progress:phase,rotation:h.angle,seed:h.id,particleBudget:0});
    shields.add(h.id);
-  }
- }
- // Positive healing from the legal local cast only. Preserve the original
- // floating gain, and never reveal a hidden/dead owner or infer healing.
- if(liveHeal&&Array.isArray(v.heroes)&&effects.length<16&&Number.isInteger(v.player.i)){
-  const id=v.player.team*5+v.player.i,h=v.heroes.find(h=>h.id===id&&h.stealthAlpha===1&&finite(h.personality?.hpRatio)&&h.personality.hpRatio>0&&h.personality.intent!=='death'&&finite(h.x)&&finite(h.y));
-  if(h)for(const f of v.combatFx){
-   const q=f?.healCue;
-   if(!q||q.owner!==id||!finite(q.amount)||q.amount<=0||q.amount>90+1e-7||f.max!==1||typeof f.float!=='string'||f.radius||f.projectile||f.mode||f.readability||!finite(f.life)||f.life<=0||f.life>1||![f.a?.x,f.a?.y,h.angle].every(finite))continue;
-   let y;try{y=height(h.x,h.y)}catch{continue}if(!finite(y))continue;
-   effects.push({kind:'heal',variant:'classic-live-heal',position:[h.x,y,h.y],team:3,age:1-f.life,duration:1,progress:1-f.life,rotation:h.angle,seed:id,particleBudget:0});
-   heals.add(f);break;
   }
  }
  // Shared effect capacity is 16. Critical exact dash retains a slot
@@ -176,16 +177,16 @@ export function planPremiumFrame(v,w,height,{contactAccents=false,sakuraBloom=fa
 export function createPremiumEffectFactory(B,scene){
  const art=createEffectVisuals(B,scene,{maxEffects:16,maxParticles:0});
  let recallAccentPreview=true;
- const shieldRequested=typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('premiumLiveShield')==='1';
- const healRequested=typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('premiumLiveHeal')==='1';
- const contactRequested=typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('premiumContactAccent')==='1';
+ const shieldRequested=typeof window!=='undefined'&&premiumCombatFlag(window.location?.search,'premiumLiveShield');
+ const healRequested=typeof window!=='undefined'&&premiumCombatFlag(window.location?.search,'premiumLiveHeal');
+ const contactRequested=typeof window!=='undefined'&&premiumCombatFlag(window.location?.search,'premiumContactAccent');
  let contactAccentPreview=contactRequested;
- const duelArrivalRequested=typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('premiumDuelArrival')==='1';
- const oniWaveRequested=typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('premiumOniWave')==='1';
+ const duelArrivalRequested=typeof window!=='undefined'&&premiumCombatFlag(window.location?.search,'premiumDuelArrival');
+ const oniWaveRequested=typeof window!=='undefined'&&premiumCombatFlag(window.location?.search,'premiumOniWave');
  let oniWavePreview=oniWaveRequested;
  const oniWaveQA=oniWaveRequested&&new URLSearchParams(window.location?.search).get('premiumOniWaveQA')==='1';
  if(oniWaveQA)window.setPremiumOniWavePreview=on=>{oniWavePreview=on===true;return oniWavePreview};
- const bloomRequested=typeof window!=='undefined'&&new URLSearchParams(window.location?.search).get('premiumSakuraBloom')==='1';
+ const bloomRequested=typeof window!=='undefined'&&premiumCombatFlag(window.location?.search,'premiumSakuraBloom');
  let bloomPreview=bloomRequested;
  const bloomQA=bloomRequested&&new URLSearchParams(window.location?.search).get('premiumSakuraBloomQA')==='1';
  if(bloomQA)window.setPremiumSakuraBloomPreview=on=>{bloomPreview=on===true;return bloomPreview};
@@ -208,8 +209,8 @@ export function createPremiumEffectFactory(B,scene){
   // If actor assets finished later than the atmosphere compile, attach the
   // same control lazily. Never creates another history or material owner.
   if(typeof window!=='undefined'){const blade=window.sakuraPremiumBladeInspect?.(),on=w?.index===0&&v?.quietLight!==true;if(blade?.ready&&blade.enabled!==on)window.setSakuraPremiumBlade?.(on);}
-  const p=planPremiumFrame(v,w,height,{contactAccents:contactAccentPreview,sakuraBloom:bloomPreview,duelArrival:duelArrivalRequested,oniWave:oniWavePreview,liveShield:shieldRequested,liveHeal:healRequested});if(!recallAccentPreview)p.recalls.clear();
   try{
+  const p=planPremiumFrame(v,w,height,{contactAccents:contactAccentPreview,sakuraBloom:bloomPreview,duelArrival:duelArrivalRequested,oniWave:oniWavePreview,liveShield:shieldRequested,liveHeal:healRequested});if(!recallAccentPreview)p.recalls.clear();
    if(art.update({effects:p.effects})!==true||art.info().instances!==p.expected)throw Error('exact replacement count guard');
    state={projectiles:p.projectiles.size,respawns:p.respawns.size,impacts:p.impacts.size,dashes:p.dashes.size,recalls:p.recalls.size,guards:p.guards.size,heavies:p.heavies.size,blooms:p.blooms.size,duelArrivals:p.duelArrivals.size,oniWaves:p.oniWaves.size,shields:p.shields.size,shieldOwners:[...p.shields],heals:p.heals.size,expectedInstances:p.expected};return p;
   }catch{try{clear()}catch{art.dispose();disposed=true;ready=enabled=false}return empty();}

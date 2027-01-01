@@ -1,3 +1,4 @@
+import {premiumCombatFlag} from './premium-combat-profile.mjs?v=1';
 import {installPremiumSakuraTrail,preparePremiumTrail} from './premium-sakura-blade.mjs?v=2';
 import {installPhoneShaderOwners} from './phone-shader-owners.mjs?v=1';
 import {createHeroCameraBinding} from './hero-camera-binding.mjs?v=1';
@@ -69,7 +70,7 @@ window.ClassicDayNight=Object.freeze({sample:dayNightAt});
 
 import {createPaintKit} from './paint-engine.mjs?v=100';
 import {loadReferenceHero} from './ftm-reference.mjs?v=100';
-import {createAtmosphere} from './atmosphere.mjs?v=ice1799-preflight1810';
+import {createAtmosphere} from './atmosphere.mjs?v=combat-profile1';
 import {makeStudioMaterials} from './studio-materials.mjs?v=91';
 import {makeRoninPrototype} from './ronin-prototype.mjs?v=101';
 import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=fox-shelter1';
@@ -278,7 +279,7 @@ function create(canvas,providedEngine=null){
   const top=find('GlaiveTip'),base=find('GlaiveHeel'),blade=a.meshes.find(m=>m.name.includes('SakuraGlaive')&&m.getTotalVertices());
   if(top&&base&&blade){
    const weapon={mesh:blade,spec:{id:'sakura',accent:'#ff8dc0'},endpoints:{top,base}};
-   if(settings.get('premiumSakuraBlade')==='1'){
+   if(premiumCombatFlag(settings,'premiumSakuraBlade')){
      const trail=installPremiumSakuraTrail(B,scene,weapon,root);
      if(await preparePremiumTrail(trail,4000))u.nativeTrail=trail;
      else if(!scene.isDisposed&&!root.isDisposed())u.nativeTrail=installClassicWeaponTrail(B,scene,weapon,root);
