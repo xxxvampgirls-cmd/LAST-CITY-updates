@@ -35,6 +35,10 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=plasma-natural-growth" >> "$GITHUB_OUTPUT"
             echo "base=0b94fdeff6cbc54ef0104933f2feccbbb13832fd" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Oni-Cover-Runtime-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=oni-cover-runtime" >> "$GITHUB_OUTPUT"
+            echo "base=11dd84f5e314810b532d31fc44d4f7aac2ff6e66" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Oni-Cover-Pass-Owner-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=oni-cover-pass-owner" >> "$GITHUB_OUTPUT"
@@ -131,6 +135,9 @@ jobs:
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "plasma-natural-growth" ]; then
             node --test tests/classic-plasma-reactor.mjs tests/smart-combat-ui/mineral-combat-package/reactor-natural-growth.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-plasma-natural-growth.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "oni-cover-runtime" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/oni-cover-runtime.test.mjs tests/classic-shader-retention.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-oni-cover-runtime.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "startup-engine-stages" ]; then
             node --test tests/smart-combat-ui/character-combat-package/startup-engine-stage-trace.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-startup-engine-stages.cjs --verify-routes

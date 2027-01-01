@@ -45,7 +45,9 @@ export function retainPbrEffects(engine,maxEntries=64,{retainPerspectiveFoliage=
   // The exact private manifest uses a separate bounded pool. No ordinary
   // LRU eviction from attempts; normal future use of an exact-pinned effect
   // also bypasses ordinary retention. One held reference per effect.
-  withExactAttempt(fn){if(!exactPerspectivePins)throw Error('exact pin pool disabled');exactAttempt++;try{return fn()}finally{exactAttempt--}},
+  // A validated actor binding owns its detached submesh references locally;
+  // ownerLocal suppresses ordinary retention only, never enables the global pool.
+  withExactAttempt(fn,{ownerLocal=false}={}){if(!active||(!exactPerspectivePins&&ownerLocal!==true))throw Error('exact pin pool disabled');exactAttempt++;try{return fn()}finally{exactAttempt--}},
   canPinExact(key,family){if(!active||!exactPerspectivePins||!['pbr','default'].includes(family))return false;return [...exactHolds].some(([e])=>e.key===key)||[...exactHolds.values()].filter(v=>v===family).length<(family==='pbr'?3:5)},
   pinExact(effect,args,family,key){
    if(!effect||effect.key!==key||!this.canPinExact(key,family)||engine._compiledEffects?.[key]!==effect)return false;
