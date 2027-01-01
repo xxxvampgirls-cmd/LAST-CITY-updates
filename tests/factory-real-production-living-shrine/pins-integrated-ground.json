@@ -1,6 +1,6 @@
 {
-  "base": "5428f68f07c56432a2c5a320113b65a10728e389",
-  "tree": "333c53746597f5d8648121f05ba3b2efd2552f21",
+  "base": "802f0f71773c1309e3ae41f07ece44623aa239b2",
+  "tree": "a8643df914f064b6f81f4d15186cd7d7bdbea7ad",
   "external": {
     "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
       "bytes": 901729,
@@ -18,12 +18,12 @@
       "repoPath": "arena/assets/world/Buildings/Temple1.glb"
     }
   },
-  "query": "farview=1&farflora=1&resetCampLifecycle=1&stableFog=1&quality=Ultra&gpu=0&bridges=1&premiumRails=1&lanternTorou=1&lanternDedup=1&garden1100=0&bridgeAssembly=1&shaderOwnerWarmup=1&kickoffOwnerWarmup=1&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&nature2=1&minionLit=1&lightingAudit=0&westBridgeLampPilot=1&livingNightCover=2&shrineRoofGlow=1&startupDetail=1&integratedNature=F&localContact=1&outletFlowPreview=1&outletNativeAudit=0&westPrecinctRuin=1&westPrecinctPaint=1&heroLampAudit=0&heroCameraBinding=1&wetShoreContact=1&focalBridge=B&horizonCapIntegration=1&wetShoreNativeAudit=0&mirrorRuinContactAudit=0&wetReedAnchor=1&legacyRuinContact=1&legacyRuinNativeAudit=0&heroLampPilot=1&audioLifecycle=0&lairArtReview=1&outletPoolLip=1&plasmaStoneBase=1&reactorEnsemble=1&plasmaStoneGround=1&heroCoverAlpha=1&plasmaCrystalSilhouette=1&plasmaCrystalPigment=1&flowerRootAudit=0&flowerRootFit=1&ordinaryShrineNativeAudit=1&lairArtPreview=1&ordinaryShrineGround=1&terrainBoxCulling=1&minionTexture=1&minionNeutralPigment=1&livingNightWest=1&codex228House=1&native=1&renderCategories=1&premiumEffectFactory=1&premiumDuelArrival=1&premiumContactAccent=1&premiumSakuraBloom=1&livingNightWestThird=0&premiumOniWave=1&smartCombatUI=1&smartCombatAim=1&hero=4&premiumArchitecture=1&premiumArchitectureQA=1&natureVertexUpload=1&natureVertexUploadQA=1&premiumLiveShield=1&premiumLiveHeal=1&mineralOutcrops=1&mineralOutcropQA=1&companionByteCache=1&livingShrinePilot=1&livingShrineVisual=1&premiumSolarGround=1&worldAudit=1",
+  "query": "farview=1&farflora=1&resetCampLifecycle=1&stableFog=1&quality=Ultra&gpu=0&bridges=1&premiumRails=1&lanternTorou=1&lanternDedup=1&garden1100=0&bridgeAssembly=1&shaderOwnerWarmup=1&kickoffOwnerWarmup=1&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&nature2=1&minionLit=1&lightingAudit=0&westBridgeLampPilot=1&livingNightCover=2&shrineRoofGlow=1&startupDetail=1&integratedNature=F&localContact=1&outletFlowPreview=1&outletNativeAudit=0&westPrecinctRuin=1&westPrecinctPaint=1&heroLampAudit=0&heroCameraBinding=1&wetShoreContact=1&focalBridge=B&horizonCapIntegration=1&wetShoreNativeAudit=0&mirrorRuinContactAudit=0&wetReedAnchor=1&legacyRuinContact=1&legacyRuinNativeAudit=0&heroLampPilot=1&audioLifecycle=0&lairArtReview=1&outletPoolLip=1&plasmaStoneBase=1&reactorEnsemble=1&plasmaStoneGround=1&heroCoverAlpha=1&plasmaCrystalSilhouette=1&plasmaCrystalPigment=1&flowerRootAudit=0&flowerRootFit=1&ordinaryShrineNativeAudit=1&lairArtPreview=1&ordinaryShrineGround=1&terrainBoxCulling=1&minionTexture=1&minionNeutralPigment=1&livingNightWest=1&codex228House=1&native=1&renderCategories=1&premiumEffectFactory=1&premiumDuelArrival=1&premiumContactAccent=1&premiumSakuraBloom=1&livingNightWestThird=0&premiumOniWave=1&smartCombatUI=1&smartCombatAim=1&hero=4&premiumArchitecture=1&premiumArchitectureQA=1&natureVertexUpload=1&natureVertexUploadQA=1&premiumLiveShield=1&premiumLiveHeal=1&mineralOutcrops=1&mineralOutcropQA=1&companionByteCache=1&livingShrinePilot=1&livingShrineVisual=1&premiumSolarGround=1&worldAudit=1&productionPreview=1&premiumArchitectureDetail=1",
   "routePins": {
     "/atmosphere.mjs": {
-      "sha256": "b1ed865aba9452fce3a203fa967cd945e5a5982dcb1cf75078bfc547b21c727b",
-      "blob": "98521efaddb6579e91d454001119959265197a76",
-      "bytes": 19234
+      "sha256": "56a788b1c96676243a2468810b2eb497445b14c339df38bb3e9f2a55d67dfdc2",
+      "blob": "62c354c85add50df91c63e8efd5f0cc1335ce914",
+      "bytes": 19606
     },
     "/classic-combat.mjs": {
       "sha256": "1eec440f58348034bd0b53a65b9964cf943be27f28e7fa20f238dfbfc78ae337",
@@ -31,9 +31,9 @@
       "bytes": 11898
     },
     "/classic-world.mjs": {
-      "sha256": "d91279b566821cae681119df5097cf9d818bc6903ddfc154cbbeb6b2458dde09",
-      "blob": "95af5d45e065c892efc21b2bb174729f3878c789",
-      "bytes": 165767
+      "sha256": "a8aef42647d8d31ad8b54bd6679a402239bcae085a67b16373e1a2cef6228a9f",
+      "blob": "f998643c93fcf66d689de981cf72b812dcf14eca",
+      "bytes": 166474
     },
     "/effect-visuals-catalog.mjs": {
       "sha256": "a872a1a46f9b0de11a5092641895c1c540a7adc1806a33fb20c96c30ac7d6d04",
@@ -41,9 +41,9 @@
       "bytes": 15411
     },
     "/": {
-      "sha256": "64de6f0ecdc94755b8484f1b66e0bb35bca1c73c73375f9bba3c4c5af2e7c466",
-      "blob": "adcd0b9721e880f08408c49b273f6d909ac07157",
-      "bytes": 605736
+      "sha256": "aad5d32d9aa2f9f0409a7f2af804767756039d1c7124f74b588a1f4163beab4a",
+      "blob": "081889072d514a3dae15b95c295c31424ad36272",
+      "bytes": 607681
     },
     "/living-shrine-fx-receipt.mjs": {
       "sha256": "51b74063ac95daac6b19c1a4a6a7522111db21861c64891362aaf36222ea00ec",
@@ -86,9 +86,9 @@
       "bytes": 8353
     },
     "/premium-effect-factory.mjs": {
-      "sha256": "33cb6bf8b232d652a2dfddc6f19501f1f868544d39d804507e8036ed7e164c28",
-      "blob": "a1d777417f7ec213c4ad67c18d8328600176cdd7",
-      "bytes": 19590
+      "sha256": "e9b724880b1a26e20bc9194d14e1f6c1afefe38760b44535026f2f741a7e720f",
+      "blob": "13bb1a4b3fffd2417f589000c09f7bae35e1385f",
+      "bytes": 19580
     },
     "/projectile-adapter.mjs": {
       "sha256": "f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b",
@@ -102,32 +102,19 @@
     }
   },
   "candidateIndex": {
-    "sha256": "64de6f0ecdc94755b8484f1b66e0bb35bca1c73c73375f9bba3c4c5af2e7c466",
-    "blob": "adcd0b9721e880f08408c49b273f6d909ac07157",
-    "bytes": 605736
+    "sha256": "aad5d32d9aa2f9f0409a7f2af804767756039d1c7124f74b588a1f4163beab4a",
+    "blob": "081889072d514a3dae15b95c295c31424ad36272",
+    "bytes": 607681
   },
-  "indexSha256": "64de6f0ecdc94755b8484f1b66e0bb35bca1c73c73375f9bba3c4c5af2e7c466",
-  "indexBlob": "adcd0b9721e880f08408c49b273f6d909ac07157",
+  "indexSha256": "aad5d32d9aa2f9f0409a7f2af804767756039d1c7124f74b588a1f4163beab4a",
+  "indexBlob": "081889072d514a3dae15b95c295c31424ad36272",
   "files": {
     "run-integrated-ground.cjs": "4e412f92e15611c9fda5a195011e758a563517b54beec43c94ad4116e9affbde",
-    "capture-ground-classic.mjs": "3b787e19834ac1364ea007f03466b170842272b50cdbfdebf908e0b2e2f87d7c",
+    "capture-ground-classic.mjs": "2532d474ac277b7c25dc5ba88791377146fa57077e3a6e609c352de09e8bde28",
     "capture-integrated-ground.mjs": "919ba51d2d848e879a04b634e21823d24da00489c01a7e1b75bacdee9b747e24",
     "solar-ground-conform.test.mjs": "ad785f71bf6f1ae857651e9aa2ab66c42531c2805a66434d6fe569bd5fee6c5b"
   },
   "changedRoutes": [
-    "arena/classic-combat.mjs",
-    "arena/classic-world.mjs",
-    "arena/effect-visuals-catalog.mjs",
-    "arena/index.html",
-    "arena/living-shrine-fx-receipt.mjs",
-    "arena/living-shrine-pilot/destruction-core.mjs",
-    "arena/living-shrine-pilot/shrine-authority-visual.mjs",
-    "arena/living-shrine-pilot/shrine-combat-pilot.mjs",
-    "arena/living-shrine-pilot/shrine-render-binding.mjs",
-    "arena/living-shrine-pilot/shrine-segment-loader.mjs",
-    "arena/living-shrine-pilot/shrine-segment-manifest.json",
-    "arena/living-shrine-pilot/shrine-wall-fracture.mjs",
-    "arena/premium-effect-factory.mjs",
-    "arena/solar-ground-trace.mjs"
+    "arena/index.html"
   ]
 }

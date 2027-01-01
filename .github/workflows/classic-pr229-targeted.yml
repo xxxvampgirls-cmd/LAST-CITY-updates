@@ -12,18 +12,29 @@ jobs:
     if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: final-preview
+            path: tests/smart-combat-ui/character-combat-package
+            entry: run-final-preview.cjs
+          - package: final-shrine
+            path: tests/factory-real-production-living-shrine
+            entry: run-integrated-ground.cjs
     env:
       QA_REPO_ROOT: ${{ github.workspace }}
+      QA_ECONOMY_OUT: qa-sync-evidence
       QA_SHRINE_OUT: qa-sync-evidence
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only integrated Living Combat
+      - name: Only unified production preview acceptance
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Living-Combat-Ground-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          if git log -1 --format=%s | grep -Fq '[Unified-Preview-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -31,21 +42,19 @@ jobs:
       - name: Exact integrated source preflight
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          git fetch --no-tags --depth=1 origin 5428f68f07c56432a2c5a320113b65a10728e389
-          curl -fsSL https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js -o /tmp/babylon.cjs
-          echo 'afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea  /tmp/babylon.cjs' | sha256sum -c -
-          node --test tests/factory-real-production-living-shrine/solar-ground-conform.test.mjs tests/smart-combat-ui/character-combat-package/premium-live-heal.test.mjs tests/smart-combat-ui/character-combat-package/premium-live-shield.test.mjs
-          node tests/factory-real-production-living-shrine/run-integrated-ground.cjs --verify-routes
+          git fetch --no-tags --depth=1 origin 802f0f71773c1309e3ae41f07ece44623aa239b2
+          node --test tests/classic-production-preview.test.mjs
+          node ${{ matrix.path }}/${{ matrix.entry }} --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npx playwright-core install --with-deps chromium
-      - name: Actual integrated shrine combat and terrain-conforming mark
+      - name: Native full package / controlled environmental interaction
         if: steps.fixture_scope.outputs.run == 'true'
-        run: node tests/factory-real-production-living-shrine/run-integrated-ground.cjs
+        run: node ${{ matrix.path }}/${{ matrix.entry }}
       - uses: actions/upload-artifact@v4
         if: always() && steps.fixture_scope.outputs.run == 'true'
         with:
-          name: qa-living-combat-ground
+          name: qa-${{ matrix.package }}
           path: qa-sync-evidence/
           if-no-files-found: warn

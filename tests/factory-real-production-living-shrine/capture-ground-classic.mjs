@@ -34,12 +34,12 @@ export async function captureClassic(page,dir,label,checkpoint,commit){
           const shaderRows=[];const active=scene.getActiveMeshes();for(let i=0;i<active.length;i++){const m=active.data[i];for(const sub of m.subMeshes||[]){const e=sub.effect||sub._drawWrapper?.effect;if(!e||typeof e.defines!=='string')continue;const d=e.defines;shaderRows.push([m.material?.getClassName()||null,e.name||null,d]);}}const shaderSet=[...new Set(shaderRows.map(r=>JSON.stringify(r)))].sort();
           const surface=fx.filter(f=>f.surfaceReaction==='tanuki-solar').map(f=>({...f,life:f.life/f.max}));
           const planned=planSolarGroundTrace({player,quietLight:window.classicHUD?.quietLight,combatFx:surface},modernWorld,(x,z)=>modernRenderer.height(x,z),{enabled:true});
-          const streak=scene.meshes.find(m=>m.name==='LAST CITY / VFX /streak'),matrices=streak?._thinInstanceDataStorage?.matrixData??[],colors=streak?._userThinInstanceBuffersStorage?.data?.color??[];
+          const streak=scene.meshes.find(m=>m.name==='LAST CITY / VFX /streak'),matrices=streak?._thinInstanceDataStorage?.matrixData??[],colors=streak?._userThinInstanceBuffersStorage?.data?.instanceColor??[];
           const trace=(planned?.samples??[]).map(q=>{const [X,Y,Z,sx,sy,sz,ang,alpha,r,g,b,dyX,dyZ]=q,c=Math.cos(ang),s=Math.sin(ang);
             const expected=[c*sx,dyX,-s*sx,0,0,sy,0,0,s*sz,dyZ,c*sz,0,X,Y,Z,1];let match=-1;
             for(let i=0;i<(streak?.thinInstanceCount??0);i++)if(expected.every((n,j)=>Math.abs(matrices[i*16+j]-n)<.006)&&[r,g,b,alpha].every((n,j)=>Math.abs(colors[i*4+j]-n)<.0002)){match=i;break;}
             let min=Infinity,max=-Infinity;if(match>=0){const m=matrices.slice(match*16,match*16+16);for(const u of [-.12,-.06,0,.06,.12])for(const t of [-1,-.5,0,.5,1]){const x=m[0]*u+m[8]*t+m[12],z=m[2]*u+m[10]*t+m[14],delta=m[1]*u+m[9]*t+m[13]-modernRenderer.height(x,z);min=Math.min(min,delta);max=Math.max(max,delta);}}
-            return {match,min:Number.isFinite(min)?min:null,max:Number.isFinite(max)?max:null,dyX,dyZ};});
+            return {match,min:Number.isFinite(min)?min:null,max:Number.isFinite(max)?max:null,dyX,dyZ,expected,expectedColor:[r,g,b,alpha],actualCount:streak?.thinInstanceCount??0,actualColors:Array.from(colors).slice(0,(streak?.thinInstanceCount??0)*4)};});
           resolve({image:canvas.toDataURL('image/png').split(',')[1],native:true,shrine:{trace,
 
             authority:window.LAST_CITY_LIVING_SHRINE_PILOT?.snapshot(),
