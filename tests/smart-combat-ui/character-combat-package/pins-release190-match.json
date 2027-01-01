@@ -18,10 +18,10 @@
   "files": {
     "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551",
     "capture-release190-match.mjs": "65b65994bcf4b25fbceb7a773fbec986bab29957f4753b0f5c87a3b4bf50f151",
-    "run-release190-match.cjs": "bccdfcddee953f8812db14f54e244b23b34a7a545d5f1d074676f1791b99aa26"
+    "run-release190-match.cjs": "67950ec5d5e3fec18a26ac4b5636071bbd5c1ffefe9b820459396887ca9812ae"
   },
-  "indexBlob": "d61d72a16c661bcbfeca15832fcbd77681ce1cef",
-  "indexSha256": "a73aff0e07cef748acff94e9f3aad100508bc44820d9891effe9e504d3998041",
+  "indexBlob": "ab0b84a88f721f63098cb3d523c882ba93d20610",
+  "indexSha256": "279348d772443168e09e7e3b0b7998a934f0fdfd4939ccaa12107ce9e63fef89",
   "profileFlags": {
     "bridgeAssembly": "1",
     "bridges": "1",
@@ -75,14 +75,13 @@
     "stableFog": "1",
     "terrainLocalCache": "1",
     "towerRubbleLit": "1",
-    "v": "190",
     "westPrecinctRuin": "1"
   },
   "provenance": {
     "base": "ed186c52f13551f4da40d36985b53e5649ff76d8",
-    "purpose": "User requested unified version190, explicit single v=190 alias enables proven NEXT5 features, productionPreview legacy preserved. Includes verified PR252 tower rubble light. Stable main preserved."
+    "purpose": "Owner requests ordinary root no parameters, full 190.0 default profile with old explicit opt-outs; actual root lobby and natural 5v5 with diagnostics only"
   },
-  "query": "v=190&hero=3&gpu=0&quality=Ultra&native=1&startupDetail=1&worldAudit=1&premiumArchitectureQA=1&natureVertexUploadQA=1&mineralGlowQA=1&renderCategories=1&audioLifecycle=0&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1",
+  "query": "hero=3&gpu=0&quality=Ultra&native=1&startupDetail=1&worldAudit=1&premiumArchitectureQA=1&natureVertexUploadQA=1&mineralGlowQA=1&renderCategories=1&audioLifecycle=0&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1",
   "routes": {
     "architect-west-shrine.mjs": {
       "blob": "c61ec1a49a2bcb9ec22fc7b422792014edb1fca0",
@@ -200,9 +199,9 @@
       "sha256": "16ec7f2e8c5363ca4396995f7246c106aa1be05142c7c7aabb7bae9f982004d7"
     },
     "index.html": {
-      "blob": "d61d72a16c661bcbfeca15832fcbd77681ce1cef",
-      "bytes": 628447,
-      "sha256": "a73aff0e07cef748acff94e9f3aad100508bc44820d9891effe9e504d3998041"
+      "blob": "ab0b84a88f721f63098cb3d523c882ba93d20610",
+      "bytes": 628408,
+      "sha256": "279348d772443168e09e7e3b0b7998a934f0fdfd4939ccaa12107ce9e63fef89"
     },
     "living-combat-scars.mjs": {
       "blob": "15205e14999f22442196fbe6e56a4aa6aff8a67c",
