@@ -77,6 +77,41 @@ const server=http.createServer((req,res)=>{
    const bought=await page.evaluate(()=>({coins:profile.coins,gold:player.gold,n:inventory.length,max:player.max,atk:extraAtk}));
    assert.deepEqual(bought,{coins:before.coins,gold:0,n:before.n+1,max:before.max+100,atk:before.atk});
    assert.match(await shop.locator('[role=status]').innerText(),/Куплено: Броня Сёгуна/);
+   // The actual equipped inventory needs the original icon and real stats for each bought item.
+   const loadout=shop.locator('#classicShopLoadout');
+   await loadout.locator('summary').click();
+   const owned=loadout.locator('[data-owned-item="1"]');
+   assert.equal(await owned.locator('svg[data-item-art="armor"]').count(),1,'equipped item lacks original icon');
+   assert.match(await owned.innerText(),/Броня Сёгуна/);
+   assert.match(await owned.innerText(),/Здоровье \+100/);
+   assert.equal(await owned.locator('svg').evaluate(e=>e.getBoundingClientRect().width>=20),true);
+   assert.match(await loadout.locator('.lc-owned-stats').innerText(),/Здоровье \+100/);
+   assert.equal(await page.evaluate(()=>paused),false);
+   await loadout.locator('summary').click();
+   if(width===844){
+    // Real purchase controls fill all six slots (gold is fixture-supplied).
+    await page.evaluate(()=>{player.gold=5000;syncShop()});
+    for(const id of [0,2,0])await shop.locator('[data-buy="'+id+'"]').tap();
+    await shop.locator('[data-action="counterTab"]').tap();
+    for(const id of [3,4])await shop.locator('[data-buy="'+id+'"]').tap();
+    const full=await page.evaluate(()=>({ids:inventory.map(x=>ITEMS.indexOf(x)),gold:player.gold,expected:5000-inventory.slice(1).reduce((s,x)=>s+x.price,0),paused}));
+    assert.deepEqual(full.ids,[1,0,2,0,3,4]);assert.equal(full.gold,full.expected);assert.equal(full.paused,false);
+    await loadout.locator('summary').tap();
+    const list=loadout.locator('.lc-owned-list'),tiles=list.locator('[data-owned-item]');
+    assert.equal(await tiles.count(),6);
+    const actual=await tiles.evaluateAll(els=>els.map(el=>({id:+el.dataset.ownedItem,icon:el.querySelector('svg')?.dataset.itemArt,name:el.querySelector('b')?.textContent,stats:el.querySelector('.lc-owned-item-stats')?.textContent})));
+    assert.deepEqual(actual.map(x=>x.icon),['armor','katana','reactor','katana','ward','pierce']);
+    assert.ok(actual.every(x=>x.name&&x.stats),'all actual inventory items show name and true stats');
+    const expanded=await shop.boundingBox();assert.ok(expanded.height<height*.57&&expanded.width<=bounds.width+1);
+    assert.ok(await list.evaluate(e=>e.scrollHeight>e.clientHeight),'six slots must stay scrollable');
+    await tiles.last().scrollIntoViewIfNeeded();
+    const hit=await tiles.last().evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+Math.min(r.height/2,12)))});
+    if(!hit){console.log('inventory-scroll-diagnostic',await tiles.last().evaluate(e=>{const r=e.getBoundingClientRect(),l=e.parentElement,k=document.elementFromPoint(r.x+r.width/2,r.y+Math.min(r.height/2,12));return{tile:r.toJSON(),list:l.getBoundingClientRect().toJSON(),scroll:[l.scrollTop,l.scrollHeight,l.clientHeight],hit:k?.outerHTML?.slice(0,240),shop:document.querySelector('#shop').getBoundingClientRect().toJSON()}}));if(process.env.SHOP_SHOTS)await page.screenshot({path:process.env.SHOP_SHOTS+'/inventory-six-debug.png'});}
+    assert.ok(hit,'last inventory item can be exposed without expanding the tray');
+    if(process.env.SHOP_SHOTS)await page.screenshot({path:process.env.SHOP_SHOTS+"/inventory-six-844.png"});
+    await loadout.locator('summary').tap();
+    assert.equal(await page.evaluate(()=>paused),false);
+   }
    if(!touch){
     await page.keyboard.press('Escape');
     await shop.waitFor({state:'hidden'});

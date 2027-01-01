@@ -711,8 +711,15 @@ body.inmatch #shop:has([data-buy]){max-height:min(56%,318px)}
 #classicShopLoadout .lc-owned-count::after{content:" ▾"}
 #classicShopLoadout[open] .lc-owned-count::after{content:" ▴"}
 #classicShopLoadout .lc-owned-stats{font-size:10px;color:#d8e8e3;margin-top:3px}
-#classicShopLoadout .lc-owned-list{display:flex;gap:3px;flex-wrap:wrap;padding:3px 0}
-#classicShopLoadout [data-owned-item]{font-size:10px;background:#193446;border:1px solid #436071;border-radius:4px;padding:3px 4px;color:#eef7fa}
+/* Owned equipment reuses the actual purchase artwork; the expanded list
+   scrolls inside the existing tray instead of growing over battle controls. */
+#classicShopLoadout .lc-owned-list{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:3px 0;max-block-size:clamp(58px,18vh,96px);overflow:auto;overscroll-behavior:contain}
+#classicShopLoadout [data-owned-item]{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:4px;min-width:0;font-size:10px;background:#193446;border:1px solid #436071;border-radius:4px;padding:3px 4px;color:#eef7fa}
+#classicShopLoadout [data-owned-item]>.lc-shop-item-icon{width:24px;height:24px;display:block;pointer-events:none}
+#classicShopLoadout .lc-owned-copy{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+#classicShopLoadout .lc-owned-copy b{font:700 10px/1.2 system-ui}
+#classicShopLoadout .lc-owned-item-stats{font:600 10px/1.15 system-ui;color:#d2e8da}
+#classicShopLoadout .lc-owned-copy small{font:600 10px/1.15 system-ui;color:#e6c887}
 [data-evolution-ready="true"]::after{content:"";position:absolute;right:2px;top:2px;width:7px;height:7px;border-radius:50%;background:#ffd875;box-shadow:0 0 0 1px #39230e,0 0 5px #ffd875a0;pointer-events:none}
 </style><style id="lc-quick-progress-style">
 #classicQuickOffer[hidden],#classicQuickEvolution[hidden]{display:none!important}
@@ -4161,15 +4168,23 @@ function syncEvolutionShop(panel){
 }
 function syncShopLoadout(){
  const view=$('classicShopLoadout');if(!view)return;
- const en=document.documentElement.lang==='en',label=(en?'Equipped ':'Снаряжено ')+inventory.length+'/6 · ATK +'+extraAtk+' · HP +'+extraHp;
+ const en=document.documentElement.lang==='en',v=(en?'Attack +':'Атака +')+extraAtk+' · '+(en?'Health +':'Здоровье +')+extraHp,label=(en?'Equipped ':'Снаряжено ')+inventory.length+'/6 · '+v;
  const summary=view.querySelector('summary'),count=view.querySelector('.lc-owned-count'),stats=view.querySelector('.lc-owned-stats');
- const n=inventory.length+'/6',v='ATK +'+extraAtk+' · HP +'+extraHp;
+ const n=inventory.length+'/6';
  if(count.textContent!==n)count.textContent=n;if(stats.textContent!==v)stats.textContent=v;
  if(summary.getAttribute('aria-label')!==label)summary.setAttribute('aria-label',label);
  const key=inventory.map(x=>ITEMS.indexOf(x)).join(',')+'|'+(en?'en':'ru');
  if(view.dataset.key===key)return;view.dataset.key=key;
  const list=view.querySelector('.lc-owned-list');list.replaceChildren();
- for(const item of inventory){const el=document.createElement('span');el.dataset.ownedItem=String(ITEMS.indexOf(item));el.textContent=item.name;list.appendChild(el)}
+ for(const item of inventory){
+  const i=ITEMS.indexOf(item),el=document.createElement('div');el.dataset.ownedItem=String(i);
+  if(i>=0&&SHOP_ITEM_ART[i])el.innerHTML=shopItemIcon(i);
+  const copy=document.createElement('span'),name=document.createElement('b'),stats=document.createElement('span');
+  copy.className='lc-owned-copy';name.textContent=i>=0?shopItemName(item,en):item.name;
+  stats.className='lc-owned-item-stats';stats.textContent=shopItemStats(item,en);
+  const passive=shopItemPassive(item,en);if(passive){const info=document.createElement('small');info.textContent=item.counter==='ward'?(en?'Enemy ult damage −20%':'Урон вражеских ульт −20%'):(en?'Shield: 50% instead of 38%':'Щит: 50% вместо 38%');info.title=passive;info.setAttribute('aria-label',passive);copy.append(name,stats,info)}else copy.append(name,stats);
+  el.append(copy);list.appendChild(el);
+ }
  if(!inventory.length){const empty=document.createElement('span');empty.textContent=en?'No items yet':'Пока нет предметов';list.appendChild(empty)}
 }
 // The advice describes the existing selected item; it never authorizes a purchase.
