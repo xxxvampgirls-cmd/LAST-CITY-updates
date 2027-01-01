@@ -128,12 +128,113 @@ function decide({git,event,eventName,mergeSha,base=BASE}){
   return {run_full:false,reason:'Only scoped test fixtures changed; exact prior generic QA source reused, NOT newly run',baselineRun:base.run,baselineHead:base.head,baselineMerge:base.merge,actualHead:head,actualMerge:mergeSha,arenaTree:arena,identity,changed:rows};
  }catch(e){return full('unverifiable Git evidence: '+String(e.message).slice(0,180));}
 }
-function main(){
- let result={run_full:true,reason:'scope initialization failed',baselineRun:BASE.run};
- try{const event=JSON.parse(fs.readFileSync(process.env.QA_EVENT_PATH,'utf8'));const git=(...args)=>{try{return execFileSync('git',args,{encoding:'utf8',maxBuffer:16*1024*1024});}catch(e){if(args[0]==='grep'&&e.status===1&&String(e.stdout||'')==='')return '';throw e;}};result=decide({git,event,eventName:process.env.QA_EVENT_NAME,mergeSha:process.env.QA_MERGE_SHA});}catch(e){result.reason='scope initialization failed: '+e.message;}
+// Same existing guard, but a moving exact baseline instead of a pinned old
+// runtime. A previous complete run is reusable only with its own CI receipt
+// and seven genuinely executed successful generic jobs. Unknown => full.
+const REPO='xxxvampgirls-cmd/LAST-CITY-updates',HEAD_REF='dot/classic-1811-lab046-playable';
+const sha256=s=>/^[a-f0-9]{64}$/.test(s||'');
+const allGuardFiles=new Set([...guardFiles,'tests/classic-ci-reuse.test.cjs']);
+const REQUIRED_REAL_STEPS=Object.freeze({
+ 'qa-scope':['Exact generic CI scope (fail closed to full)'],
+ 'browser':['Run node tests/classic-browser.cjs'],
+ 'classic-stage (audio)':['Combat and economy audio'],
+ 'classic-stage (lobby)':['Real lobby choreography','Bilingual mobile UI, gameplay and development status'],
+ 'classic-stage (behavior)':['Companions and neutral encounters','Grounded hero death regression','Final04 Sakura model preview'],
+ 'classic-stage (frame-pacing)':['Night Hunt and squirrel presentation','Foreground frame timing'],
+ 'classic-stage (minion-readability)':['Readable minions in mobile Sakura combat','Actual shader lifetime and preflight','Third-person camera and MOBA default','Recorded 3D match footage','Earned companion cosmetic showcase','Unified progression and legacy reward presentation']
+});
+function scopeFingerprint(git,merge){
+ if(!sha(merge))throw Error('invalid exact merge for fingerprint');
+ const data=git('ls-tree','-r','-z',merge),rows=data.split('\0');if(rows.pop()!=='')throw Error('incomplete generic tree');
+ const entries=[];for(const row of rows){const i=row.indexOf('\t'),p=row.slice(i+1),m=row.slice(0,i);if(i<1||!p||p.includes('\\')||p.startsWith('/')||p.split('/').includes('..')||!/^\d{6} (?:blob|commit) [a-f0-9]{40}$/.test(m))throw Error('invalid fingerprint tree entry');if(!historicalFixture(p)&&!docs.has(p))entries.push(row);}
+ // The excluded paths are only test-only families and known coordination
+ // notes. If any generic input references them, we cannot assume isolation.
+ const findRefs=needles=>git('grep','-I','-l','-z','-F',...needles.flatMap(q=>['-e',q]),merge,'--','scripts','tests','.github/workflows',':(glob)arena/**/*.js',':(glob)arena/**/*.mjs',':(glob)arena/**/*.html',':(glob)arena/**/*.css').split('\0').filter(Boolean).map(x=>x.slice(x.indexOf(':')+1)).filter(p=>!historicalFixture(p)&&!allGuardFiles.has(p)&&!docs.has(p));
+ if(findRefs(['smart-combat-ui','factory-real-production','.github/workflows/classic-pr229-targeted.yml',...[...docs].filter(p=>p!=='TASK_QUEUE.md')]).length)throw Error('generic input references fixture or coordination note');
+ // TASK_QUEUE is an external hyperlink in the exact viewer, and an input
+ // only to the unused status generation utility. Never exempt other sources
+ // or changes to these exact reviewed content hashes.
+ const linkRefs=findRefs(['TASK_QUEUE.md']),linkOnly={
+  'arena/classic-development-status.js':'11b572e9c32ee90bec97b49915d2acd147e1be22',
+  'scripts/generate-development-status.cjs':'3c3ba42246c9e4dc43cbd27213369455e981e1f1'
+ };
+ if(linkRefs.some(p=>!Object.hasOwn(linkOnly,p)||git('rev-parse',merge+':'+p).trim()!==linkOnly[p]))throw Error('generic input references mutable coordination note');
+ if(linkRefs.length&&/generate-development-status(?:\.cjs|\s)|classic-development-status-snapshot/.test(git('show',merge+':'+WORKFLOW)))throw Error('generic build runs mutable queue generator');
+ const arena=git('rev-parse',merge+':arena').trim(),workflow=git('rev-parse',merge+':'+WORKFLOW).trim();
+ if(!sha(arena)||!sha(workflow)||entries.length<4)throw Error('generic fingerprint identity missing');
+ return {fingerprint:require('node:crypto').createHash('sha256').update(entries.join('\0')+'\0').digest('hex'),arena,workflow,entries:entries.length};
+}
+function validateFullJobs(jobs){
+ if(!Array.isArray(jobs)||jobs.length!==Object.keys(REQUIRED_REAL_STEPS).length)return false;
+ return Object.entries(REQUIRED_REAL_STEPS).every(([name,steps])=>{
+  const j=jobs.filter(q=>q.name===name);return j.length===1&&Number.isSafeInteger(j[0].id)&&j[0].status==='completed'&&j[0].conclusion==='success'&&steps.every(n=>j[0].steps?.some(s=>s.name===n&&s.status==='completed'&&s.conclusion==='success'));
+ });
+}
+function readReuseReceipt(log,run,fp){
+ try{
+  const rows=log.split('\n').filter(l=>l.includes('QA_REUSE_RECEIPT '));if(rows.length!==1)return null;
+  const q=JSON.parse(rows[0].slice(rows[0].indexOf('QA_REUSE_RECEIPT ')+17).trim());
+  return q.schema===2&&q.mode==='full'&&q.runId===run.id&&q.head===run.head_sha&&sha(q.head)&&sha(q.merge)&&sha256(q.fingerprint)&&q.fingerprint===fp.fingerprint&&q.arena===fp.arena&&q.workflow===fp.workflow?q:null;
+ }catch{return null;}
+}
+async function findRecentGenericReceipt(api,fp,runId){
+ if(!api)return null;
+ try{
+  const deadline=Date.now()+45000,list=await api('/actions/workflows/classic-browser.yml/runs?branch='+encodeURIComponent(HEAD_REF)+'&event=pull_request&status=success&per_page=8');
+  for(const run of (list.workflow_runs??[]).slice(0,8)){
+   if(Date.now()>deadline)return null;
+   if(!Number.isSafeInteger(run.id)||run.id===runId||run.status!=='completed'||run.conclusion!=='success'||run.event!=='pull_request'||run.name!=='Classic browser match'||run.path!==WORKFLOW||run.head_branch!==HEAD_REF||run.repository?.full_name!==REPO||run.head_repository?.full_name!==REPO||!sha(run.head_sha))continue;
+   try{const r=await api('/actions/runs/'+run.id+'/jobs?filter=latest');if(!validateFullJobs(r.jobs))continue;
+    const j=r.jobs.find(x=>x.name==='qa-scope'),log=await api('/actions/jobs/'+j.id+'/logs','text'),receipt=readReuseReceipt(log,run,fp);if(receipt)return receipt;
+   }catch{/* missing/old/expired jobs or logs cannot be reused */}
+  }
+ }catch{/* fail closed */}
+ return null;
+}
+function actionsReader(token){
+ if(!token)return null;
+ return async function api(path,mode='json'){
+  if(!path.startsWith('/actions/')&&!path.startsWith('/compare/'))throw Error('outside read-only QA endpoints');
+  const u='https://api.github.com/repos/'+REPO+path,r=await fetch(u,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},signal:AbortSignal.timeout(12000)});
+  if(!r.ok)throw Error('GitHub QA evidence unavailable '+r.status);return mode==='text'?r.text():r.json();
+ };
+}
+async function exactCurrentScope({git,event,eventName,mergeSha,api}){
+ const pr=event?.pull_request;
+ if(eventName!=='pull_request'||event?.number!==223||pr?.number!==223||pr.head?.repo?.full_name!==REPO||pr.base?.repo?.full_name!==REPO||pr.head.ref!==HEAD_REF||pr.base.ref!=='main')throw Error('not authorized exact PR223 scope');
+ const head=pr.head.sha,eventBase=pr.base.sha;if(![head,eventBase,mergeSha].every(sha)||git('rev-parse','HEAD').trim()!==mergeSha)throw Error('invalid exact merge identity');
+ const parents=rawParents(git,mergeSha);if(parents.length!==2||parents[1]!==head)throw Error('actual merge head mismatch');
+ const actualBase=parents[0],main=verifiedMain(git,actualBase);
+ let relation;try{relation=verifiedEventBase(git,eventBase,actualBase,main)}catch(e){
+  if(!api)throw e;
+  const q=await api('/compare/'+eventBase+'...'+actualBase);
+  if(q.merge_base_commit?.sha!==eventBase||q.base_commit?.sha!==eventBase||q.behind_by!==0||!['ahead','identical'].includes(q.status))throw Error('GitHub compare does not establish event base ancestry');
+  relation='exact authenticated GitHub compare';
+ }
+ const fp=scopeFingerprint(git,mergeSha),hp=rawParents(git,head),note=git('show','-s','--format=%B',head);
+ const mainDelta=parseDiff(git('diff','--name-status','-z','--no-renames',head,mergeSha,'--'));
+ const rows=hp.length===1?parseDiff(git('diff','--name-status','-z','--no-renames',hp[0],head,'--')):[];
+ const eligible=hp.length===1&&!releaseMarker(note)&&!releaseMarker(pr.title)&&!releaseMarker(pr.body)&&/\[CF-Pages-Skip\]/i.test(note)&&/\[skip render\]/i.test(note)&&rows.length>0&&rows.every(r=>['A','M'].includes(r.status)&&targeted(r.path))&&mainDelta.every(r=>['A','M'].includes(r.status)&&docs.has(r.path));
+ return {head,merge:mergeSha,...fp,eligible,relation};
+}
+async function main(){
+ let result={run_full:true,reason:'scope initialization failed',baselineRun:BASE.run},current=null;
+ try{
+  const event=JSON.parse(fs.readFileSync(process.env.QA_EVENT_PATH,'utf8'));const git=(...args)=>{try{return execFileSync('git',args,{encoding:'utf8',maxBuffer:64*1024*1024});}catch(e){if(args[0]==='grep'&&e.status===1&&String(e.stdout||'')==='')return '';throw e;}};
+  const context={git,event,eventName:process.env.QA_EVENT_NAME,mergeSha:process.env.QA_MERGE_SHA},api=actionsReader(process.env.QA_ACTIONS_TOKEN),id=Number(process.env.QA_RUN_ID);
+  result=decide(context);
+  try{
+   current=await exactCurrentScope({...context,api});
+   if(current.eligible&&Number.isSafeInteger(id)){
+    const prior=await findRecentGenericReceipt(api,current,id);
+    if(prior)result={run_full:false,reason:'Exact immutable generic input fingerprint and all seven executed prior jobs verified; fixture only, NOT newly run',baselineRun:prior.runId,baselineHead:prior.head,baselineMerge:prior.merge,actualHead:current.head,actualMerge:current.merge,arenaTree:current.arena,identity:{relation:current.relation},fingerprint:current.fingerprint};
+   }
+   if(Number.isSafeInteger(id))console.log('QA_REUSE_RECEIPT '+JSON.stringify({schema:2,mode:result.run_full?'full':'reused',runId:id,head:current.head,merge:current.merge,fingerprint:current.fingerprint,arena:current.arena,workflow:current.workflow}));
+  }catch(e){console.log('QA exact moving receipt unavailable; existing fail-closed guard retained: '+String(e.message).slice(0,200));}
+ }catch(e){result.reason='scope initialization failed: '+e.message;}
  console.log(JSON.stringify(result));
  fs.appendFileSync(process.env.GITHUB_OUTPUT,'run_full='+String(result.run_full)+'\n');
- if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### Generic Classic QA scope\n'+(result.run_full?'FULL RUN REQUIRED':'REUSED PRIOR 6/6; generic tests not rerun')+'\n\n'+result.reason+'\n\nPrior evidence: https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/actions/runs/'+BASE.run+'\n');
+ if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### Generic Classic QA scope\n'+(result.run_full?'FULL RUN REQUIRED':'REUSED PRIOR VERIFIED GENERIC QA; tests not rerun')+'\n\n'+result.reason+'\n\nPrior evidence: https://github.com/'+REPO+'/actions/runs/'+result.baselineRun+'\n');
 }
-if(require.main===module)main();
-module.exports={BASE,WORKFLOW,buildWorkflow,parseDiff,decide,targeted,releaseMarker,rawParents,verifiedMain,verifiedEventBase,EVENT_BASE_WITNESS};
+if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1});
+module.exports={BASE,WORKFLOW,buildWorkflow,parseDiff,decide,targeted,releaseMarker,rawParents,verifiedMain,verifiedEventBase,EVENT_BASE_WITNESS,scopeFingerprint,validateFullJobs,readReuseReceipt,findRecentGenericReceipt,exactCurrentScope};

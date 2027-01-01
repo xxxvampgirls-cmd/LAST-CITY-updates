@@ -346,10 +346,15 @@ export function playCast(u,h,t,height){
  for(const rig of u.rigs){
   rig.personality=personal;rig.personalityId=h.id;
   if(rig.scarf)rig.scarfMotion={time:t,speed:clamp01((u.speed||0)/135),turn:Math.max(-1,Math.min(1,yaw/.5)),strike:!!(strike||h.cast||/^Attack0[123]/.test(h.motion||'')),strikePhase:contactPhase,dead:!!h.dead};
-  if((!loop&&!travelStrike)||h.dash||d>=45||!u.mix||forced)rig.anchors=null;
+  // Keep the final support through the whole 150 ms release, even when the
+  // faster jog crossfade has already reached zero. Do not allocate per idle frame.
+  const settling=stanceLock&&u.plantStop!=null&&t-u.plantStop<.15;
+  if((!loop&&!travelStrike)||h.dash||d>=45||(!u.mix&&!settling)||forced){
+   if(stanceLock)rig.anchors?.clear();else rig.anchors=null;
+  }
   rig.groundedStrike=!forced&&!h.dead&&!h.dash&&!h.spawn&&(strike||airSwing||/^Attack[0-9]/.test(h.motion||'')||h.id===1&&/^(SpinAttack|Block)$/.test(h.motion||''))&&h.motion!=='JumpAttack';
   rig.slashing=h.id===1&&(forced?/Attack|Sword_|GroundPound/.test(g.name):!h.dead&&(strike||h.cast||/^Attack|SpinAttack|JumpAttack/.test(h.motion||'')));
-  if(stanceLock&&(!loop&&!travelStrike||h.dash||forced||channel||celebrate||h.spawn||h.dead||d>=45))rig.anchors?.clear();
+  if(stanceLock&&(channel||celebrate||h.spawn||h.dead))rig.anchors?.clear();
   rig.gait=(loop||travelStrike)&&!h.dash&&!forced&&!channel&&!celebrate?{phase:u.phase||0,stride:cycle/rig.unit,run:weight,mix:u.mix,
     height,x:h.x,z:h.y,angle:forward,travel:locomoting,stanceLock,stopAge:u.plantStop==null?Infinity:t-u.plantStop,direction:u.direction,duty:p.duty,personalityId:h.id}:null;
  }

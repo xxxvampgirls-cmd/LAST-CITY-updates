@@ -11,7 +11,7 @@ import {createLateOwnerLifecycle} from './late-owner-life.mjs?v=2';
 import {createKickoffOwnerWarmup,warmKickoffOwner,createKickoffLifecycleDriver,eligibleKickoff} from './kickoff-exact-owner.mjs?v=1';
 import {warmExactPerspectiveOwners} from './shader-owner-warmup.mjs?v=046102-owner1';
 import {createStableFarFog,stableFogScope} from './stable-fog.mjs?v=0468-fog1';
-import {observeShaderCompile} from './classic-render-detail.mjs?v=0467detail1';
+import {observeShaderCompile,createStartupStageTrace} from './classic-render-detail.mjs?v=0467detail1';
 import {makeRenderCategoryProbe,summarizeRenderCategories} from './render-category-probe.mjs';
 import {replaceFortLabelTexture} from './fort-label-texture-attribution.mjs';
 import {createShadowInstanceClip} from './classic-shadow-instance-clip.mjs?v=lab04610';
@@ -128,7 +128,7 @@ function create(canvas,providedEngine=null){
   }
   return skySample;
  }
- const campArt=createLivingCampArchitecture(B,scene,{height:classic.height,sanctuary:w=>sanctuaryOn(w,settings),scarab:w=>scarabRuinsOn(w,settings),foundry:w=>foundryOn(w,settings),reactor:w=>reactorOn(w,settings),reactorNormals:w=>w.index===0&&settings.get('nature2')==='1',quarryPalette:w=>w.index===0&&settings.get('nature2')==='1'&&settings.get('natureComposition')==='1',quarry:w=>energyQuarryOn(w,settings),sanctuaryTrim:w=>w.index===0&&settings.get('nature2')==='1'?fortArt:null});
+ const campArt=createLivingCampArchitecture(B,scene,{height:classic.height,sanctuary:w=>sanctuaryOn(w,settings),scarab:w=>scarabRuinsOn(w,settings),foundry:w=>foundryOn(w,settings),reactor:w=>reactorOn(w,settings),reactorNormals:w=>w.index===0&&settings.get('nature2')==='1',quarryPalette:w=>w.index===0&&settings.get('nature2')==='1'&&settings.get('natureComposition')==='1',quarry:w=>energyQuarryOn(w,settings),sanctuaryTrim:w=>w.index===0&&settings.get('nature2')==='1'?fortArt:null,reactorEmission:()=>classic.mineralGlowTexture?.()});
  const campOutlines=new WeakMap();
  scene.onDisposeObservable.addOnce(()=>campArt.dispose());
  const nightHuntView=createNightHuntView(B,scene,(x,y)=>classic.height(x,y),()=>shadowGen);
@@ -1098,7 +1098,8 @@ if(g){
   try{if(categorySample&&categoryProbe)categoryProbe.end({cameraMode:camera.mode===B.Camera.PERSPECTIVE_CAMERA?'third-person':'overhead',simulationSpeed:Number(document.getElementById('speed')?.value),quality:window.classicHUD?.quality,resolution:canvas.width+'×'+canvas.height,renderScale:Math.round(canvas.width/Math.max(1,canvas.clientWidth||canvas.width)*100),frameCap:window.classicHUD?.limit,shadows:!!shadowGen&&scene.shadowsEnabled,zoom:v.zoom,activeIndices:scene.getActiveIndices(),meterDraws:meter.drawCallsCounter?.current,rigTriangles,poseTriangles,rawTriangles,sceneWallMs:performance.now()-sceneStart})}catch{categoryProbe=null}finally{engine.endFrame()}
  }cpu=cpu*.9+(performance.now()-now)*.1;frame++;if(detail)detail.engineEnd=performance.now();return true
  }
- async function prepare(w,templates,progress,specs){
+ async function prepare(w,templates,progress,specs,timing){
+  const markStartup=createStartupStageTrace(timing);
   stableFog?.prepare(stableFogFor(w));
   const tick=()=>new Promise(r=>setTimeout(r,0));
   if(phoneOwnerTrace)stopPhoneOwners();
@@ -1118,21 +1119,27 @@ if(g){
   final04Current=final04Tier?final04Cache.get(final04Tier):null;
   const range=!final04On&&!jungleReady&&mobile&&settings.get('classicJungleAssets')!=='original'&&typeof DecompressionStream==='function'?
    fetchJungleRange(headers=>fetch('./LAST_CITY_anatomy_v2.zip',{headers,priority:'low',signal:archive.signal})):null;
+  markStartup('reset-and-archive-init');
   progress(18,'Карта и текстуры');await tick();if(w.index===0&&!engine.isWebGPU){shaderRetention??=retainPbrEffects(engine,64,{retainPerspectiveFoliage:settings.get('perspectiveRetention')==='1',maxWorldStandardEntries:settings.get('resetShaderReuse')==='1'?24:0,exactPerspectivePins:settings.get('shaderOwnerWarmup')==='1'});}else if(shaderRetention){shaderRetention.dispose();shaderRetention=null;}if(settings.get('thirdperson')!=='0'&&w.index===0&&!thirdHorizon&&B.Layer)thirdHorizon=createThirdHorizon(B,scene);if(worldId!==w.id){if(settings.get('legacyWorld')!=='1'&&w.index===0){await classic.prepare(w);setup(w)}else{if(w.index===0||w.ice||w.index===4)await prepareScenery(w);let asset=await preparedTerrain(w,neoMode(w,settings));terrainSource=asset.source;setup(w,asset.canvas)}}
+  markStartup('world-terrain-textures-and-scene-setup');
   if(w.index===0&&settings.get('nature2')==='1'&&!fortArt){try{fortArtModule=await import('./nature-fortress-art.mjs?v=1');fortArt=await fortArtModule.prepareNatureFortress(B,scene)}catch(e){console.warn('Nature fortress fallback',e)}}
   prepareDistantBases(w);
   if(w.index===0&&settings.get('premiumPrecinct')==='1'&&fortArt?.trim)classic.bindVillageRuinTrim?.(fortArt.trim);
   // World-owned camp atlases are now live; instantiate current borrowers before the readiness gate.
-  if(w.index===0&&settings.get('resetCampLifecycle')==='1')campArt.sync(w,ice?w.bosses:undefined);
+  if(w.index===0&&(settings.get('resetCampLifecycle')==='1'||settings.get('plasmaNaturalGrowth')==='1'&&classic.mineralGlowTexture?.()))campArt.sync(w,ice?w.bosses:undefined);
+  markStartup('fortress-camp-resources');
   progress(35,'Модели и кадры анимации');await tick();
   for(let i=0;i<templates.length;i++){let t=templates[i];if(!poses.has(t.key))addPose(t.key,t.build());if(i%3===0||i===templates.length-1){progress(35+Math.round(48*(i+1)/templates.length),'GPU-модели '+(i+1)+' / '+templates.length);await tick()}}
+  markStartup('pose-template-creation');
   const nativeLord=lordView.prepare();
-  await Promise.all([withJungleArchiveBudget(archive,signal=>final04On?prepareFinal04Jungle(nativeLord,signal):prepareJungle(range,nativeLord,signal)),prepareEnergyGolem(w),wolfView.prepare(),scarabView.prepare(),nativeLord,plasmaView.prepare(),droneView.prepare()]);if(jungleCanceled())return;progress(83,'Подготовка скелетов героев');await tick();await prepareRigs(specs);await prepareCustomHeroes(w);if(rigEnabled&&!customHeroes.has(1)&&!roninAttempt){roninAttempt=true;try{progress(84,'Ronin v109');await loadClassicRonin(B,scene).catch(e=>{console.warn('v109',e);return loadRoninGLB(B,scene)}).then(model=>{if(scene.isDisposed)model.dispose();else roninGLB=model}).catch(e=>console.warn('Ronin GLB fallback',e))}catch(e){console.warn('Ronin GLB fallback',e)}}if(settings.get('ftmhero')==='1'&&rigEnabled&&!referenceHero&&referenceStatus==='off'){referenceStatus='loading';progress(85,'FTM: загрузка оригинального героя');let expired=false,timer;try{let task=loadReferenceHero(B,scene).then(x=>{if(expired){x.dispose();throw Error('FTM timeout')}return x});referenceHero=await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('FTM timeout')),20000)})]);referenceStatus='loaded'}catch(e){expired=true;referenceStatus='fallback';console.warn('FTM hero unavailable',e)}finally{clearTimeout(timer)}}progress(87,'Компиляция материалов и шейдеров');await tick();
+  await Promise.all([withJungleArchiveBudget(archive,signal=>final04On?prepareFinal04Jungle(nativeLord,signal):prepareJungle(range,nativeLord,signal)),prepareEnergyGolem(w),wolfView.prepare(),scarabView.prepare(),nativeLord,plasmaView.prepare(),droneView.prepare()]);markStartup('parallel-neutral-model-load-prepare');if(jungleCanceled())return;progress(83,'Подготовка скелетов героев');await tick();await prepareRigs(specs);markStartup('base-hero-rigs');await prepareCustomHeroes(w);markStartup('custom-hero-model-load-decode-setup');if(rigEnabled&&!customHeroes.has(1)&&!roninAttempt){roninAttempt=true;try{progress(84,'Ronin v109');await loadClassicRonin(B,scene).catch(e=>{console.warn('v109',e);return loadRoninGLB(B,scene)}).then(model=>{if(scene.isDisposed)model.dispose();else roninGLB=model}).catch(e=>console.warn('Ronin GLB fallback',e))}catch(e){console.warn('Ronin GLB fallback',e)}}if(settings.get('ftmhero')==='1'&&rigEnabled&&!referenceHero&&referenceStatus==='off'){referenceStatus='loading';progress(85,'FTM: загрузка оригинального героя');let expired=false,timer;try{let task=loadReferenceHero(B,scene).then(x=>{if(expired){x.dispose();throw Error('FTM timeout')}return x});referenceHero=await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('FTM timeout')),20000)})]);referenceStatus='loaded'}catch(e){expired=true;referenceStatus='fallback';console.warn('FTM hero unavailable',e)}finally{clearTimeout(timer)}}markStartup('optional-hero-fallbacks');progress(87,'Компиляция материалов и шейдеров');await tick();
   const prepareShaders=async()=>{
   const first=poses.values().next().value;if(first){first.mesh.setEnabled(true);first.mesh.thinInstanceCount=1;try{await dynamic.material.forceCompilationAsync(first.mesh,{useInstances:true})}finally{first.mesh.setEnabled(false);first.mesh.thinInstanceCount=0}}
-  const variants=new Map();for(let o of objects){if(!o.material)continue;let key=o.material.uniqueId+':'+!!o.hasThinInstances+':'+o.isVerticesDataPresent(K.ColorKind);if(!variants.has(key))variants.set(key,o)}await Promise.all([...variants.values()].map(o=>o.material.forceCompilationAsync(o,{useInstances:!!o.hasThinInstances})));await shadowMat.forceCompilationAsync(shadow,{useInstances:true});await fxMat.forceCompilationAsync(fxRing,{useInstances:true});await classic.preflightPremiumArchitecture?.();await atmosphere.prepare(w.index===0);
+  const variants=new Map();for(let o of objects){if(!o.material)continue;let key=o.material.uniqueId+':'+!!o.hasThinInstances+':'+o.isVerticesDataPresent(K.ColorKind);if(!variants.has(key))variants.set(key,o)}await Promise.all([...variants.values()].map(o=>o.material.forceCompilationAsync(o,{useInstances:!!o.hasThinInstances})));await shadowMat.forceCompilationAsync(shadow,{useInstances:true});await fxMat.forceCompilationAsync(fxRing,{useInstances:true});await classic.preflightPremiumArchitecture?.();await campArt.preflightNaturalGrowth?.();await atmosphere.prepare(w.index===0);
   if(shaderRetention)try{await warmPbrVariants(B,scene);if(w.index===0&&w.nightLairs?.length)await nightHuntView.preflight();await shaderRetention.withStandard(async()=>{await warmTowerShardVariants(B,scene);await classic.preflightBridgeFragments()})}catch(error){console.warn('PBR preflight unavailable',error)}
+  markStartup('material-shader-preflight');
   await scene.whenReadyAsync();
+  markStartup('scene-ready-wait');
   };if(shaderRetention&&settings.get('resetShaderReuse')==='1')await shaderRetention.withWorldStandard(prepareShaders);else await prepareShaders();
   if(minionLighting){
    const scope=w.index===0&&w.size===3000&&mobile&&window.classicHUD?.quality==='Ultra'&&settings.get('nature2')==='1'&&stableFogFor(w)&&scene.fogMode===B.Scene.FOGMODE_LINEAR&&!engine.isWebGPU;
@@ -1141,10 +1148,12 @@ if(g){
    if(!r.active&&lampPilot){lampPilot.dispose();lampPilot=null;lampPilotStatus={active:false,reason:'four-light material readiness failed: '+r.reason};r=await minionLighting.prepare(poses,scope);}
    console.log('MINION_LIT '+JSON.stringify(r));
   }
+  markStartup('minion-lighting-preflight');
   if(heroCameraBinding){const scope=w.index===0&&w.size===3000&&mobile&&window.classicHUD?.quality==='Ultra'&&settings.get('nature2')==='1'&&stableFogFor(w)&&scene.fogMode===B.Scene.FOGMODE_LINEAR&&!engine.isWebGPU;const attempted=!!lampPilot?.heroBodyIncluded?.();let r=await heroCameraBinding.prepare(customHeroes,scope,{lampPilot:attempted?lampPilot:null});
    if(attempted&&!r.active){heroLampStatus={active:false,reason:'four-light body readiness failed: '+r.reason};if(!lampPilot.dropHeroBeforeReady()){lampPilot.dispose();lampPilot=null;lampPilotStatus={active:false,reason:'body membership rollback failed'};if(minionLighting)await minionLighting.prepare(poses,scope);}r=await heroCameraBinding.prepare(customHeroes,scope);}
    else if(attempted&&r.active&&r.localLamp)heroLampStatus={active:true,hero:1,mesh:'Mesh_0',lightBudget:4};
    console.log('HERO_CAMERA_BINDING '+JSON.stringify(r));}
+  markStartup('hero-lighting-preflight');
   lampPilot?.seal?.();
   if(settings.get('shaderOwnerWarmup')==='1'){
    if(w.index===0&&w.size===3000&&mobile&&window.classicHUD?.quality==='Ultra'&&settings.get('nature2')==='1'&&settings.get('farview')==='1'&&settings.get('farflora')==='1'&&settings.get('stableFog')==='1'&&scene.fogMode===B.Scene.FOGMODE_LINEAR&&shaderRetention&&!engine.isWebGPU&&!scene.isDisposed){
@@ -1154,7 +1163,8 @@ if(g){
   }
   // Mineral material keys depend on final light membership and the actual camera pass.
   if(shaderRetention&&settings.get('mineralGlow')==='1')try{await shaderRetention.withStandard(()=>classic.preflightMineralGlow?.());}catch(error){console.warn('Mineral glow preflight unavailable',error);}
-  progress(97,'Буферы подготовлены');await tick();last=0;frame=0;samples=[];p95=p99=fps1low=0;avg=mobile?22:16.7;
+  markStartup('owner-and-mineral-preflight');
+  progress(97,'Буферы подготовлены');await tick();last=0;frame=0;samples=[];p95=p99=fps1low=0;avg=mobile?22:16.7;markStartup('finalize-renderer-ready');
  }
  return {name:'Babylon.js',mobile,renderCategories:(from,to)=>categoryProbe?summarizeRenderCategories(categoryProbe.between(from,to)):null,legacyUnits:true,cachedUnits:true,cancelJungleLoading:()=>jungleRequest.abort(),get riggedHeroes(){return rigEnabled},get renderedFrames(){return frame},height:classic.height,disableRigs,prepare,render,heroClips,
  emberShotOrigin(x,z){

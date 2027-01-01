@@ -219,9 +219,10 @@ export function buildLivingCampGeometry(z,{height=()=>0,entryAngle=0,river=null}
   return {style,center:{x,y},entryAngle:a0,floor,details};
 }
 
-export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=>false,scarab=()=>false,foundry=()=>false,reactor=()=>false,reactorNormals=()=>false,quarryPalette=()=>false,quarry=()=>false,sanctuaryTrim=()=>null}={}){
+export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=>false,scarab=()=>false,foundry=()=>false,reactor=()=>false,reactorNormals=()=>false,quarryPalette=()=>false,quarry=()=>false,sanctuaryTrim=()=>null,reactorEmission=()=>null}={}){
   const sites=[];
-  let material=null,quarryMaterial=null,shrineMaterial=null,worldId,worldRef,disposed=false,visible=0;
+  const labNaturalQA=()=>typeof location!=='undefined'&&new URLSearchParams(location.search).get('plasmaNaturalGrowthQA')==='1';
+  let material=null,quarryMaterial=null,shrineMaterial=null,reactorMaterial=null,worldId,worldRef,disposed=false,visible=0;
   function ensureMaterial(){
     if(material)return material;
     material=new B.StandardMaterial('living-camps • single palette',scene);
@@ -240,6 +241,27 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
   function shrineKitMaterial(texture,emission=null){
     if(!shrineMaterial){shrineMaterial=ensureMaterial().clone('Sunken Sun • shared fortress trim');shrineMaterial.specularColor=new B.Color3(.012,.014,.016);}
     shrineMaterial.diffuseTexture=texture;shrineMaterial.emissiveTexture=emission;return shrineMaterial;
+  }
+  function naturalReactorMaterial(texture){
+    if(!reactorMaterial){reactorMaterial=ensureMaterial().clone('Living Night / natural plasma ore');reactorMaterial.emissiveColor=B.Color3.Black();}
+    reactorMaterial.emissiveTexture=texture;return reactorMaterial;
+  }
+  function naturalRows(){return sites.filter(s=>s.naturalGrowth);}
+  function switchNatural(row,lane){
+    if(!row?.naturalGrowth||!['A','B'].includes(lane))return false;
+    const n=row.naturalGrowth,m=row.details,d=lane==='B'?n.candidate:n.original;
+    if(lane!==n.lane){
+      if(lane==='A'&&m.isVerticesDataPresent(B.VertexBuffer.UVKind))m.removeVerticesData(B.VertexBuffer.UVKind);
+      Object.assign(new B.VertexData(),d).applyToMesh(m);m.material=lane==='B'?reactorMaterial:ensureMaterial();m.refreshBoundingInfo(true);n.lane=lane;
+    }
+    return true;
+  }
+  function inspectNatural(){
+    return naturalRows().map(row=>{
+      const n=row.naturalGrowth,m=row.details,d=n.lane==='B'?n.candidate:n.original,keys={positions:B.VertexBuffer.PositionKind,normals:B.VertexBuffer.NormalKind,colors:B.VertexBuffer.ColorKind,uvs:B.VertexBuffer.UVKind};
+      const exact=Object.entries(keys).every(([k,v])=>{const observed=m.getVerticesData(v),want=d[k];return want?!!observed&&observed.length===want.length&&Array.from(observed).every((x,i)=>Math.fround(x)===Math.fround(want[i])):!observed;})&&m.getIndices().length===d.indices.length&&Array.from(m.getIndices()).every((x,i)=>x===d.indices[i]);
+      return {center:[row.x,row.y],anchor:[row.crystal.x,row.crystal.y],lane:n.lane,report:n.report,mesh:m.name,id:m.uniqueId,vertices:m.getTotalVertices(),indices:m.getTotalIndices(),originalVertices:n.original.positions.length/3,originalIndices:n.original.indices.length,enabled:m.isEnabled(),visibility:m.visibility,material:m.material.name,lit:!m.material.disableLighting,emission:m.material.emissiveTexture?.name??null,level:m.material.emissiveTexture?.level??0,floorId:row.floor.uniqueId,floorIndices:row.floor.getTotalIndices(),pickable:m.isPickable,collisions:m.checkCollisions,exact,world:Array.from(m.getWorldMatrix().m),warmup:n.warmup.slice()};
+    });
   }
   function mesh(name,g,customMaterial=null){
     const m=new B.Mesh(name,scene),d=new B.VertexData();
@@ -280,7 +302,9 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
         const machine=foundries.get(z);
         const foundryArt=machine?buildFoundry(z,{...params,anchor:machine}):null;
         const crystal=reactors.get(z);
-        const reactorArt=style.id==='plasmabeast'&&reactor(w)?buildReactor(z,{...params,anchor:crystal,outwardNormals:reactorNormals(w),stoneBase:w.index===0&&lab?.get('plasmaStoneBase')==='1',stoneGround:w.index===0&&lab?.get('plasmaStoneGround')==='1',crystalSilhouette:w.index===0&&lab?.get('plasmaCrystalSilhouette')==='1',crystalPigment:w.index===0&&lab?.get('plasmaCrystalSilhouette')==='1'&&lab?.get('plasmaCrystalPigment')==='1'?applyCrystalPigment:null}):null;
+        const emitTexture=w.index===0&&lab?.get('plasmaNaturalGrowth')==='1'?reactorEmission():null;
+        const reactorOptions={...params,anchor:crystal,outwardNormals:reactorNormals(w),stoneBase:w.index===0&&lab?.get('plasmaStoneBase')==='1',stoneGround:w.index===0&&lab?.get('plasmaStoneGround')==='1',crystalSilhouette:w.index===0&&lab?.get('plasmaCrystalSilhouette')==='1',crystalPigment:w.index===0&&lab?.get('plasmaCrystalSilhouette')==='1'&&lab?.get('plasmaCrystalPigment')==='1'?applyCrystalPigment:null};
+        const reactorArt=style.id==='plasmabeast'&&reactor(w)?buildReactor(z,{...reactorOptions,naturalGrowth:!!emitTexture}):null;
         const quarryRock=quarryRocks.get(z),v=pin(z);
         const quarryArt=quarryActive&&energyQuarryCamp(z)?buildEnergyQuarry(z,{...params,anchor:quarryRock,naturalPalette:quarryPalette(w),clip:(x,y)=>clipToBank(v,x,y,params.river)}):null;
         const special=shrine||scarabArt||foundryArt||reactorArt||quarryArt;
@@ -304,9 +328,19 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
           }
           kitInfo={...kitInfo,profile:mode,atlas:kit.atlas.name,anchor:quarryRock?{x:quarryRock.x,y:quarryRock.y,r:quarryRock.r}:null,site:{x:v.x,y:v.y},floorTriangles:g.floor.indices.length/3,trimTriangles:g.details.indices.length/3};
         }
+        let naturalGrowth=null;
+        if(reactorArt?.naturalGrowth?.active&&emitTexture){
+          const original=buildReactor(z,reactorOptions).details;
+          naturalGrowth={report:reactorArt.naturalGrowth,original,candidate:g.details,lane:'B',warmup:[]};
+          trimMat=naturalReactorMaterial(emitTexture);
+        }
         const id=g.style.id+' '+sites.length;
         sites.push({...g.center,radius:quarryRock?distTo(g.center,quarryRock)+quarryRock.r:crystal?distTo(g.center,crystal)+crystal.r:machine?distTo(g.center,machine)+machine.r:scarabArt?255:shrine?165:g.style.radius,shrine:shrine?.anchor,ruin:anchor,machine,crystal,reactor:Boolean(reactorArt),quarry:Boolean(quarryArt),quarryRock,opacity:1,visible:true,detailed:true,triangles:(g.floor.indices.length+g.details.indices.length)/3,
-          kitInfo,floor:mesh('camp floor '+id,g.floor,floorMat),details:mesh('camp trim '+id,g.details,trimMat)});
+          kitInfo,naturalGrowth,floor:mesh('camp floor '+id,g.floor,floorMat),details:mesh('camp trim '+id,g.details,trimMat)});
+      }
+      if(typeof window!=='undefined'&&labNaturalQA()){
+        window.plasmaNaturalGrowthInspect=inspectNatural;
+        window.setPlasmaNaturalGrowthQA=lane=>naturalRows().length===2&&naturalRows().every(row=>switchNatural(row,lane));
       }
       visible=sites.length;if(typeof window!=='undefined'&&new URLSearchParams(location.search).get('quarryKit'))window.quarryKitInspect=()=>sites.filter(x=>x.kitInfo).map(x=>({...x.kitInfo,material:x.floor.material.name,trimMaterial:x.details.material.name,texture:x.floor.material.diffuseTexture?.name,pickable:x.floor.isPickable||x.details.isPickable,collision:x.floor.checkCollisions||x.details.checkCollisions}));return sites.length;
     },
@@ -330,7 +364,17 @@ export function createLivingCampArchitecture(B,scene,{height=()=>0,sanctuary=()=
       }
     },
     stats(){return {sites:sites.length,visible,sanctuaries:sites.filter(s=>s.shrine).length,batches:sites.length*2,materials:Number(Boolean(material)),scarabRuins:sites.filter(s=>s.ruin).length,plasmaReactors:sites.filter(s=>s.reactor).length,plasmaCrystals:sites.filter(s=>s.crystal).length,cyberwolfFoundries:sites.filter(s=>s.machine).length,energyQuarries:sites.filter(s=>s.quarry).length,energyQuarryRocks:sites.filter(s=>s.quarryRock).length,triangles:sites.reduce((t,s)=>t+s.triangles,0)};},
+    async preflightNaturalGrowth(){
+      const rows=naturalRows();if(!rows.length)return;
+      const cam=scene.activeCamera,old=cam.mode,engine=scene.getEngine(),oldPass=engine.currentRenderPassId;
+      try{for(const mode of [B.Camera.ORTHOGRAPHIC_CAMERA,B.Camera.PERSPECTIVE_CAMERA]){
+        cam.mode=mode;cam.getProjectionMatrix(true);engine.currentRenderPassId=cam.renderPassId;
+        for(const row of rows)for(const lane of labNaturalQA()?['A','B']:['B']){
+          switchNatural(row,lane);const m=row.details;await m.material.forceCompilationAsync(m,{useInstances:false});row.naturalGrowth.warmup.push({mode,lane});
+        }
+      }}finally{for(const row of rows)switchNatural(row,'B');engine.currentRenderPassId=oldPass;cam.mode=old;cam.getProjectionMatrix(true);}
+    },
     clear,
-    dispose(){if(disposed)return;disposed=true;clear();quarryMaterial?.dispose();quarryMaterial=null;shrineMaterial?.dispose();shrineMaterial=null;material?.dispose();material=null;}
+    dispose(){if(disposed)return;disposed=true;clear();quarryMaterial?.dispose();quarryMaterial=null;shrineMaterial?.dispose();shrineMaterial=null;reactorMaterial?.dispose();reactorMaterial=null;material?.dispose();material=null;}
   };
 }

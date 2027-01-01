@@ -31,6 +31,42 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=shrine-first-hit-accent" >> "$GITHUB_OUTPUT"
             echo "base=ee03f58adabe494b3be5fc92ad604a499c74d8d2" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Plasma-Natural-Growth-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=plasma-natural-growth" >> "$GITHUB_OUTPUT"
+            echo "base=0b94fdeff6cbc54ef0104933f2feccbbb13832fd" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Startup-Engine-Stages-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=startup-engine-stages" >> "$GITHUB_OUTPUT"
+            echo "base=b7073527f639d8b5f8456a8171eac7de76c9b902" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase3-Rim-Contrast-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase3-rim-contrast" >> "$GITHUB_OUTPUT"
+            echo "base=c9747a5d0372d42b471e257ba4be45970ab3d60b" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase3-Ring-Audit-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase3-ring-audit" >> "$GITHUB_OUTPUT"
+            echo "base=34cb053de20a0402a35ac08f4a298875cf3b607d" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase3-Combat-View-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase3-combat-view-native" >> "$GITHUB_OUTPUT"
+            echo "base=9bab5a8f75f418821598f8ca96d873a47743070a" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase3-Combat-View]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase3-combat-view" >> "$GITHUB_OUTPUT"
+            echo "base=6d58d875b6eed6b91c491ab989af1f89abf60e1f" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase3-Followup-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase3-followup" >> "$GITHUB_OUTPUT"
+            echo "base=a1a69bdefe4257e4c8422f6b97c1f78d4d9b0669" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase3-Final-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase3-final-match" >> "$GITHUB_OUTPUT"
+            echo "base=d18c9e1845a94a4d1436822e05f4a03a16bef24f" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Quick-Contact-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=quick-contact-native" >> "$GITHUB_OUTPUT"
+            echo "base=2d0dce66555d8813305b7e29ce16ad7e63f9b4ff" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Next-Controls-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next-controls-native" >> "$GITHUB_OUTPUT"
@@ -80,6 +116,21 @@ jobs:
           if [ "${{ steps.fixture_scope.outputs.package }}" = "shrine-first-hit-accent" ]; then
             node --test tests/factory-real-production-living-shrine/first-hit-accent.test.mjs tests/factory-real-production-living-shrine/debris-contact.test.mjs
             node tests/factory-real-production-living-shrine/run-shrine-first-hit-accent.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "plasma-natural-growth" ]; then
+            node --test tests/classic-plasma-reactor.mjs tests/smart-combat-ui/mineral-combat-package/reactor-natural-growth.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-plasma-natural-growth.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "startup-engine-stages" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/startup-engine-stage-trace.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-startup-engine-stages.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase3-rim-contrast" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/oni-perimeter-contrast.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-phase3-rim-contrast.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase3-final-match" ]; then
+            node --test tests/classic-living-combat-scars.test.mjs tests/smart-combat-ui/character-combat-package/phase3-compact-branches.test.mjs tests/smart-combat-ui/character-combat-package/phase3-existing-systems.test.mjs tests/smart-combat-ui/character-combat-package/quick-offer-contact.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-phase3-final-match.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "quick-contact-native" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/quick-offer-contact.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-quick-contact-native.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "next-controls-native" ]; then
             node --test tests/classic-hero-evolution.test.cjs tests/classic-hero-signature.test.cjs
             node tests/smart-combat-ui/character-combat-package/run-next-controls-native.cjs --verify-routes

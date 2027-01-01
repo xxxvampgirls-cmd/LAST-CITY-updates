@@ -105,9 +105,17 @@ export function castAccent(put,b,f,j,n,k,light,height){
  return true;
 }
 const tauFull=2*Math.PI;
+// Two contact-bounded ballistic arcs. After the first bounce restitution
+// shortens the flight and reduces height; the last fifth settles on the floor.
+export function fragmentLift(t){
+ if(t<=0||t>=.8)return 0;
+ const u=t<.56?t/.56:(t-.56)/.24;
+ return (t<.56?18:3.3)*4*u*(1-u);
+}
 export function combat(B,scene,batch,put,sparks,debris,mobile){
  const next=new URLSearchParams(globalThis.location?.search).get('nextControls')==='1';
  const polish=next&&new URLSearchParams(globalThis.location?.search).get('phase3')==='1';
+ const oniRimPolish=polish&&new URLSearchParams(globalThis.location?.search).get('oniPerimeterContrast')==='1';
  const colors=['#ff7fa2','#56eaff','#ffbc62','#c4fc8c','#ffcf5c','#c19aff','#ef68ce','#66ffcd','#51a6ff','#ff6748','#ffd67e'];
  const arcs=new Map(),bits=new Map();
  function pool(style,cut=false){
@@ -167,6 +175,9 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
     const width=f.cone?Math.acos(.2)*2:tau;
     const bloom=!charging&&v.premiumSakuraBlooms?.has(f);
     const oniWave=!charging&&v.premiumOniWaves?.has(f);
+    // Post-impact cosmetic emphasis only. Preserve the original charging warning,
+    // authoritative cone, radius, lifetime, material and interior energy front.
+    const softRim=oniRimPolish&&oniWave&&style===3&&f.cone===true;
     // Codex PR230's existing live wave: capped cosmetic radius and eased
     // outward phase. The true full stock cone and warning remain untouched.
     const waveT=oniWave?Math.max(0,Math.min(1,k)):0;
@@ -175,7 +186,7 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
     for(let j=0;j<=n;j++){
      const t=angle+width*(j/n-.5),dx=Math.cos(t),dz=Math.sin(t);
      const R=charging?r:r*(1+.04*k);
-     put(b,x+R*dx,height(x+R*dx,z+R*dz)+3,z+R*dz,1.1,charging?1+k:3.5*(1-k),R*width/n*.34,0,-t);
+     put(b,x+R*dx,height(x+R*dx,z+R*dz)+3,z+R*dz,1.1,(charging?1+k:3.5*(1-k))*(softRim?.5:1),R*width/n*.34*(softRim?.6:1),0,-t);
      if(j%3===0){
       const d=r*(charging?.22+.68*(1-k):Math.sqrt(k));
       // After the original exact windup, the same inner shard instances
@@ -223,7 +234,9 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
     const recallAccent=mode==='rise'&&(r===36&&f.max===.72&&v.premiumRecallAccents?.has(f)||r===38&&f.max===.7&&v.premiumDuelArrivals?.has(f));
     const base=y+(rising?1:mode==='short'?12:19);
     for(let j=0;j<count;j++){
-     const t=j*2.39996+angle,d=r*(.32+j/count*.6)*(1-life*life);
+     const t=j*2.39996+angle;
+     const span=polish&&heavy?Math.max(0,1-p/.8):life;
+     const d=r*(.32+j/count*.6)*(1-span*span);
      const X=x+Math.cos(t)*d,Z=z+Math.sin(t)*d;
      const Y=rising?base+p*(35+j*3):base+Math.sin(Math.PI*p)*(9+j*1.2)-p*13;
      if(recallAccent){
@@ -236,8 +249,10 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
      }else put(j%4?b:sparks,X,Y,Z,(1+life*6)*light,life*1.5,life*1.3,0,-t,rising?1.45:.65-p);
      if(heavy&&j%3===0){
       const size=3+life*4;
-      put(smoke,X,y+3+p*13,Z,size*(1+p),size,size,0,t,p);
-      put(debris,X,height(X,Z)+2+Math.abs(Math.sin(p*5))*life*22,Z,2*life,3*life,4*life,t,p*8,p*5);
+      const floor=height(X,Z);
+      put(smoke,X+(polish?p*p*6:0),(polish?floor:y)+3+p*13,Z,size*(1+p),size,size,0,t,p);
+      const roll=polish?Math.min(p,.8):p;
+      put(debris,X,floor+2+(polish?fragmentLift(p):Math.abs(Math.sin(p*5))*life*22),Z,2*life,3*life,4*life,t,roll*8,roll*5);
      }
     }
     if(heavy)for(let j=0;j<3;j++){
@@ -259,9 +274,10 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
   }
   for(const tower of v.towers||[]){
    if(tower.hp<=0||tower.hp>tower.max*.4||Math.hypot(cam.x-tower.x,cam.y-tower.y)>650)continue;
+   const ground=height(tower.x,tower.y);
    for(let j=0;j<3;j++){
     const u=(v.time*.52+j/3+tower.x)%1,s=(3+u*5)*(next?1-.45*tower.hp/tower.max:1);
-    put(smoke,tower.x+7*u+(next?u*u*14:0),height(tower.x,tower.y)+48+u*38,tower.y,s,s*1.35,s,0,u,0);
+    put(smoke,tower.x+7*u+(next?u*u*14:0),ground+48+u*38,tower.y,s,s*1.35,s,0,u,0);
    }
   }
  };

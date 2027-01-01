@@ -24,3 +24,19 @@ export function observeShaderCompile(engine,clock=()=>performance.now()){
     return invalid||first!==null?unavailable():{shaderCompiles:count,shaderCompileMs:total};
   };
 }
+
+// The index already supplies its own startup timing object as prepare's fifth
+// argument. These are exclusive CPU wall intervals, never GPU execution or
+// added to their parent index renderer-prepare duration.
+export function createStartupStageTrace(timing,clock=()=>performance.now()){
+  if(!Array.isArray(timing?.engineStages))return ()=>{};
+  timing.engineStageScope='Exclusive CPU wall stage boundaries within renderer-prepare; concurrent resource work is not additive; not GPU time';
+  let last=clock(),invalid=!Number.isFinite(last);
+  if(invalid)timing.engineStageInvalid=true;
+  return name=>{
+    if(invalid)return;
+    const at=clock();
+    if(!Number.isFinite(at)||at<last){invalid=true;timing.engineStageInvalid=true;return;}
+    timing.engineStages.push({name,ms:at-last});last=at;
+  };
+}

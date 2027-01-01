@@ -744,7 +744,7 @@ body.inmatch #stage .skills [data-skill="ult"]:is([data-ult-state="blocked"],[da
 </style><style id="lc-third-camera-style">body.inmatch #stage #combatUtility #thirdPersonCamera[hidden]{display:none!important}body.inmatch #stage #combatUtility #thirdPersonCamera.active{--medal-edge:#ffdc93;--medal-bg:#304e56b0}body.inmatch #stage #combatUtility #thirdPersonCamera.active::before{box-shadow:0 0 8px #ffdb8b88}@media(orientation:landscape) and (max-width:685px){body.inmatch #stage:has(#thirdPersonCamera:not([hidden])) #combatUtility{left:42%;bottom:calc(var(--bottom) + 2px);gap:1px}body.inmatch #stage:has(#thirdPersonCamera:not([hidden])) #combatUtility button{width:44px;min-width:44px!important;height:44px;min-height:44px}}</style><script>(()=>{const u=new URL(location.href),features={"gpu":"0","nature2":"1","natureDetail":"1","natureComposition":"1","worldArt":"B","riverArt":"C","shoreArt":"1","smartShore":"1","smartRiver":"B","precinctArt":"C","bridgeNormals":"1","naturalRiverbank":"B","focalBridge":"B","quarryKit":"C","quarryLights":"off","perspectiveRetention":"1","groundDetail":"B","shrineArt":"C","cinematicNight":"1","integratedNature":"F","towerPavilion":"Q","premiumPrecinct":"1","architectRuin":"1","architectureTerrainCandidate":"1","treeGroundCandidate":"1","shrinePrecinctFinal":"1","turboPrecinct044":"1","artArchPr222":"1"};if(u.searchParams.get('productionPreview')==='1')Object.assign(features,{"premiumCombat":"1","premiumCharacters":"1","premiumArchitecture":"1","premiumArchitectureDetail":"1","sakuraGroundAccents":"1","livingNightPalette":"1","mineralOutcrops":"1","mineralGlow":"1","livingNightCover":"2","livingNightWest":"1","livingCombatScars":"1","smartCombatUI":"1","smartCombatAim":"1","minionLit":"1","minionTexture":"1","minionNeutralPigment":"0","farview":"1","stableFog":"1","natureVertexUpload":"1","bridges":"1","bridgeAssembly":"1","premiumRails":"1","lanternTorou":"1","lanternDedup":"1","ordinaryShrineGround":"1","legacyRuinContact":"1","westPrecinctRuin":"1","heroCoverAlpha":"1","heroCameraBinding":"1","flowerRootFit":"1","companionByteCache":"1","companionParsedCache":"1","maykReachGuard":"1","livingShrinePilot":"1","livingShrineVisual":"1","premiumSolarGround":"1"});if(u.searchParams.get('nextControls')==='1')Object.assign(features,{premiumSakuraBlade:'1'});for(const [k,v] of Object.entries(features))if(!u.searchParams.has(k))u.searchParams.set(k,v);history.replaceState(history.state,'',u);})();</script><style>
 #quickBranches{position:fixed;z-index:114;top:50%;right:clamp(160px,26vw,246px);transform:translateY(-50%);width:min(225px,40vw);max-height:80vh;overflow:auto;background:#16182af5;color:#eee3cb;box-shadow:0 4px 18px #0008;border:1px solid #ad9166;border-radius:12px;padding:5px;font:12px/1.3 system-ui}
 #quickBranches div{padding:4px}
-#quickBranches.compact{box-sizing:border-box;right:max(8px,env(safe-area-inset-right));top:max(5px,env(safe-area-inset-top));transform:none;display:grid;grid-template-columns:1fr 1fr;width:clamp(244px,32vw,310px);gap:3px;max-height:54vh}
+#quickBranches.compact{box-sizing:border-box;right:max(8px,env(safe-area-inset-right));top:max(5px,env(safe-area-inset-top));transform:none;display:grid;grid-template-columns:1fr 1fr;width:clamp(232px,28vw,270px);gap:3px;max-height:54vh}
 #quickBranches.compact div{grid-column:1/-1;padding:1px 2px}
 #quickBranches.compact button{font-size:11px;line-height:1.13;margin:0;padding:4px;min-height:46px}
 #quickBranches button{display:block;width:100%;min-height:44px;background:#2a2d40;color:#eeeaff;text-align:left;font:inherit;border:1px solid #ffffff20;border-radius:6px;margin-top:3px;touch-action:manipulation}
@@ -3399,7 +3399,17 @@ function drawUltimateAimPreview(){
  if(phase3&&a.cone&&!thirdPose){
   const center=readabilityGroundPoint({x:player.x,y:player.y}),tip=readabilityGroundPoint({x:player.x+p.reach*Math.cos(angle),y:player.y+p.reach*Math.sin(angle)});
   if([center?.x,center?.y,tip?.x,tip?.y].every(Number.isFinite)){
-   g.setLineDash([]);g.beginPath();g.moveTo(center.x,center.y);g.lineTo(tip.x,tip.y);g.strokeStyle='#fbf5b7';g.stroke();
+   g.setLineDash([]);g.beginPath();g.moveTo(center.x,center.y);g.lineTo(tip.x,tip.y);
+   g.strokeStyle='rgba(19,24,38,.8)';g.lineWidth=4;g.stroke();
+   g.strokeStyle='#fbf5b7';g.lineWidth=2;g.stroke();
+   const z=ultimateAimGesture.tracked;
+   if(z&&!ultimateAimGesture.dragged){
+    const at=readabilityGroundPoint({x:z.x,y:z.y});
+    if(Number.isFinite(at?.x)&&Number.isFinite(at?.y)){
+     g.beginPath();g.ellipse(at.x,at.y,11,6,0,0,Math.PI*2);
+     g.strokeStyle='#20192d';g.lineWidth=4;g.stroke();g.strokeStyle='#ffe286';g.lineWidth=2;g.stroke();
+    }
+   }
    g.beginPath();g.arc(tip.x,tip.y,5,0,Math.PI*2);g.fillStyle='#fff3a8';g.fill();g.strokeStyle='#332d32';g.stroke();
   }
  }
@@ -4341,26 +4351,72 @@ function syncQuickProgress(){
  const label=en?'Choose free ultimate specialization':'Выбрать бесплатное развитие ульты';
  if(upgrade.getAttribute('aria-label')!==label){upgrade.setAttribute('aria-label',label);upgrade.title=label;upgrade.textContent=en?'+ ULT':'+ Ульта'}
 }
+// A secondary touch often emits pointerup but no browser click. Complete
+// the exact offered purchase on a valid release, not on a later click.
+function quickOfferInside(event){
+ const r=event.currentTarget?.getBoundingClientRect();
+ return !!r&&Number.isFinite(event.clientX)&&Number.isFinite(event.clientY)&&event.clientX>=r.left&&event.clientX<=r.right&&event.clientY>=r.top&&event.clientY<=r.bottom;
+}
 function quickOfferDown(event){
- event.stopPropagation();if(!quickOfferShown||!quickProgressAllowed())return;
+ event.stopPropagation();
+ if(event.button!==0||!quickOfferShown||!quickProgressAllowed()||!quickOfferInside(event))return;
  if(quickOfferPointer&&quickOfferPointer.pointerId!==event.pointerId){quickOfferPointer=null;return}
- quickOfferPointer={x:event.clientX,y:event.clientY,pointerId:event.pointerId,id:quickOfferShown.id,epoch:quickOfferEpoch,serial:quickOfferShown.serial,released:false};
+ quickOfferPointer={pointerId:event.pointerId,id:quickOfferShown.id,epoch:quickOfferEpoch,serial:quickOfferShown.serial,x:event.clientX,y:event.clientY};
+ try{event.currentTarget.setPointerCapture?.(event.pointerId)}catch{}
+}
+function quickOfferMove(event){
+ const p=quickOfferPointer;if(p?.pointerId!==event.pointerId)return;
+ event.stopPropagation();
+ if(!quickOfferInside(event)||Math.hypot(event.clientX-p.x,event.clientY-p.y)>18)quickOfferPointer=null;
 }
 function quickOfferUp(event){
- event.stopPropagation();if(quickOfferPointer?.pointerId===event.pointerId)quickOfferPointer.released=!phase3||Math.hypot(event.clientX-quickOfferPointer.x,event.clientY-quickOfferPointer.y)<16;
+ event.stopPropagation();const p=quickOfferPointer;
+ if(p?.pointerId!==event.pointerId)return false;
+ quickOfferPointer=null;
+ if(!quickOfferShown||p.id!==quickOfferShown.id||p.epoch!==quickOfferEpoch||p.serial!==modernSerial||!quickOfferInside(event)||Math.hypot(event.clientX-p.x,event.clientY-p.y)>18)return false;
+ return quickOfferCommit();
 }
 function quickOfferCancel(event){event.stopPropagation();if(quickOfferPointer?.pointerId===event.pointerId)quickOfferPointer=null}
 function quickOfferClicked(event){
- event.stopPropagation();const pointer=quickOfferPointer;quickOfferPointer=null;
- const keyboard=event.detail===0;
+ event.stopPropagation();
+ // Physical click follows pointerup on some browsers and is absent on others.
+ // Never let it spend again; keyboard/assistive activation has no pointer type.
+ if(event.detail!==0||event.pointerType||quickOfferPointer)return false;
+ return quickOfferCommit();
+}
+function quickOfferCommit(){
  if(!quickOfferShown||!quickProgressAllowed())return false;
- if(!keyboard&&(!pointer?.released||pointer.id!==quickOfferShown.id||pointer.epoch!==quickOfferEpoch||pointer.serial!==modernSerial||(typeof event.pointerId==='number'&&pointer.pointerId!==event.pointerId)))return false;
  const id=quickOfferShown.id;
  const decision=quickOfferDecision();if(!decision||decision.id!==id||decision.preferred!==quickOfferShown.preferred||decision.fallback!==quickOfferShown.fallback){quickOfferCacheKey='';syncQuickProgress();return false}
  const result=purchaseMatchItem(ITEMS[id]),ok=finishMatchPurchase(result);
  quickOfferCacheKey='';syncQuickProgress();return ok;
 }
 var quickBranchPanel;
+// Compact grid stays out of the real HUD instead of blindly covering the
+// objective and quick purchase in the upper-right corner.
+function compactBranchPosition(w,h,pw,ph,boxes,anchor){
+ const pad=8,maxX=Math.max(pad,w-pw-pad),maxY=Math.max(pad,h-ph-pad),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const desiredX=clamp(anchor.left-pw-pad,pad,maxX),desiredY=clamp(anchor.top-ph-pad,pad,maxY);
+ // The camera-centered player and immediate combat must not disappear when
+ // another collision-free spot exists. HUD controls retain first priority.
+ const cx=w*.5,cy=h*.5,rx=Math.min(50,w*.08),ry=Math.min(48,h*.14),combat={left:cx-rx,right:cx+rx,top:cy-ry,bottom:cy+ry};
+ const xs=[desiredX,pad,maxX],ys=[desiredY,pad,maxY];
+ for(const b of [...boxes,combat]){xs.push(clamp(b.left-pw-pad,pad,maxX),clamp(b.right+pad,pad,maxX));ys.push(clamp(b.top-ph-pad,pad,maxY),clamp(b.bottom+pad,pad,maxY))}
+ let best={x:desiredX,y:desiredY},score=Infinity;
+ const overlap=(x,y,b)=>Math.max(0,Math.min(x+pw,b.right)-Math.max(x,b.left))*Math.max(0,Math.min(y+ph,b.bottom)-Math.max(y,b.top));
+ for(const x of xs)for(const y of ys){
+  let area=0;for(const b of boxes)area+=overlap(x,y,b);
+  const cost=area*10000+overlap(x,y,combat)*1000+(x-desiredX)**2+(y-desiredY)**2;
+  if(cost<score){score=cost;best={x,y}}
+ }
+ return best;
+}
+function positionCompactQuickBranches(panel,trigger){
+ const selectors=['#lcStatus','#classicQuickOffer','#classicQuickEvolution','#combatUtility','#stick','#stage .skills','#quickShop','#quickMenu','#lordstat','#lcCartography','#lcHero','#lcScores','#petBattleHud','#cameraControls','#lcCompass','#lcFlip'];
+ const boxes=selectors.flatMap(sel=>[...document.querySelectorAll(sel)]).filter(e=>e!==panel&&!e.hidden&&e.getClientRects().length).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0);
+ const r=panel.getBoundingClientRect(),a=trigger.getBoundingClientRect(),q=compactBranchPosition(innerWidth,innerHeight,r.width,r.height,boxes,a);
+ panel.style.right='auto';panel.style.left=q.x+'px';panel.style.top=q.y+'px';
+}
 function closeQuickBranches(){
  if(!quickBranchPanel)return;
  quickBranchPanel.remove();quickBranchPanel=null;
@@ -4386,7 +4442,7 @@ function toggleQuickBranches(trigger){
   };
   panel.append(b);
  }
- quickBranchPanel=panel;document.body.append(panel);trigger.setAttribute('aria-expanded','true');
+ quickBranchPanel=panel;document.body.append(panel);if(phase3)positionCompactQuickBranches(panel,trigger);trigger.setAttribute('aria-expanded','true');
 }
 function quickEvolutionClicked(event){
  event.stopPropagation();if(!quickProgressAllowed()||!evolutionReady())return false;
@@ -4431,7 +4487,7 @@ function bindBranchDrag(b){
 }
 function installQuickProgressControls(){
  const offer=$('classicQuickOffer'),upgrade=$('classicQuickEvolution');if(!offer||!upgrade)return;
- offer.addEventListener('pointerdown',quickOfferDown);offer.addEventListener('pointerup',quickOfferUp);offer.addEventListener('pointercancel',quickOfferCancel);offer.addEventListener('click',quickOfferClicked);
+ offer.addEventListener('pointerdown',quickOfferDown);offer.addEventListener('pointermove',quickOfferMove);offer.addEventListener('pointerup',quickOfferUp);offer.addEventListener('pointercancel',quickOfferCancel);offer.addEventListener('lostpointercapture',quickOfferCancel);offer.addEventListener('click',quickOfferClicked);
  if(nextControls){upgrade.style.touchAction='none';bindBranchDrag(upgrade)}
  upgrade.addEventListener('click',quickEvolutionClicked);
  for(const name of ['pointerdown','pointerup','pointercancel'])upgrade.addEventListener(name,e=>e.stopPropagation());
@@ -4778,13 +4834,18 @@ function ultimateAimDirection(q){
  if(!q.dragged){
   if(!nextControls)return player.angle;
   const reach=heroEvolutionPreview(player,tacticsEnabled()?player.heroEvolution:'normal').reach;
-  let best=null,distance=reach;
+  // Prefer the explicit target. A small hysteresis avoids oscillating between
+  // equally distant visible heroes while the other thumb keeps moving.
+  let best=null,distance=reach,previous=null,oldDistance=Infinity;
   for(const z of attackTargets()){
    const d=D(player,z);
    if(!(d>0&&d<reach)||!lineClear(player,z))continue;
-   if(z===(lockedTarget??q.lock)){best=z;break}
+   if(z===(lockedTarget??q.lock)){best=z;previous=null;break}
+   if(phase3&&z===q.tracked&&z.kind==='hero'){previous=z;oldDistance=d}
    if(z.kind==='hero'&&d<distance){distance=d;best=z}
   }
+  if(previous&&oldDistance<=distance+Math.min(12,reach*.05))best=previous;
+  if(phase3)q.tracked=best;
   return best?Math.atan2(best.y-player.y,best.x-player.x):player.angle;
  }
  const dx=q.x-q.sx,dy=q.y-q.sy;

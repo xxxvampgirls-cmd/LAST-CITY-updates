@@ -9,6 +9,8 @@ on:
       - 'tests/classic-archive-exclusion.test.cjs'
       - 'tests/classic-hero-cache-browser.cjs'
       - '.github/workflows/classic-browser.yml'
+      - 'scripts/classic-ci-scope.cjs'
+      - 'tests/classic-ci-reuse.test.cjs'
       - 'arena/babylon-engine.mjs'
       - 'arena/premium-sakura-blade.mjs'
       - 'tests/premium-sakura-runtime.test.mjs'
@@ -108,6 +110,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   qa-scope:
     runs-on: ubuntu-24.04
@@ -127,10 +130,12 @@ jobs:
           QA_EVENT_PATH: ${{ github.event_path }}
           QA_EVENT_NAME: ${{ github.event_name }}
           QA_MERGE_SHA: ${{ github.sha }}
+          QA_RUN_ID: ${{ github.run_id }}
+          QA_ACTIONS_TOKEN: ${{ github.token }}
         run: |
           git cat-file -e 1d053c68431cbe978305767bbcbf58ea2fc68cea^{commit} 2>/dev/null || git fetch --no-tags --depth=1 origin 1d053c68431cbe978305767bbcbf58ea2fc68cea || true
           git cat-file -e a71a22d0096f517f996798521b1166415fde208f^{commit} 2>/dev/null || git fetch --no-tags --depth=1 origin a71a22d0096f517f996798521b1166415fde208f || true
-          node --test tests/classic-ci-scope.test.cjs tests/premium-sakura-runtime.test.mjs tests/premium-combat-profile.test.mjs tests/classic-character-package.test.mjs tests/classic-aged-architecture.test.mjs tests/classic-sakura-ground.test.mjs tests/classic-living-night-palette.test.mjs tests/classic-living-combat-scars.test.mjs tests/classic-production-preview.test.mjs
+          node --test tests/classic-ci-scope.test.cjs tests/classic-ci-reuse.test.cjs tests/premium-sakura-runtime.test.mjs tests/premium-combat-profile.test.mjs tests/classic-character-package.test.mjs tests/classic-aged-architecture.test.mjs tests/classic-sakura-ground.test.mjs tests/classic-living-night-palette.test.mjs tests/classic-living-combat-scars.test.mjs tests/classic-production-preview.test.mjs
           node scripts/classic-ci-scope.cjs
   browser:
     needs: qa-scope
