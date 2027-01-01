@@ -19,16 +19,16 @@ export async function captureFirstCollapse(p,output,head){
   function tick(){const dt=tickDuration;if(kickoffActive()){update(dt);return;}
    for(const h of heroes)rememberPose(h);for(const u of minions)rememberPose(u);for(const b of camps.concat(bosses))if(b.species){rememberPose(b);b.lastTravel=b.travel;}rememberPose(cam);if(pet.summoned)rememberPose(pet);
    if(alive(player)){bot(player,dt);if(ticks%15===0&&player.petCd<=time&&heroes.some(a=>a.team!==side&&alive(a)&&D(player,a)<200&&lineClear(player,a)))act('pet');if(ticks%15===0&&player.petBattleLevel===7&&!(pet.flameReadyAt>time))act('petUlt');}
-   update(dt);ticks++;
+   const before=time;update(dt);ticks++;if(!(time>before))throw Error('stock tick did not advance: paused='+paused+' time='+time+' ticks='+ticks);
   }
   function capture(name,scar){
    setThirdPerson(false);cameraFree=true;cameraFocus.x=scar.x;cameraFocus.y=scar.y;Object.assign(cam,{x:scar.x,y:scar.y});rememberPose(cam);cameraZoom=cameraGoal=.78;
    let got;const observer=scene.onAfterRenderObservable.addOnce(()=>{const i=modernRenderer.info();got={name,image:canvas.toDataURL('image/png').split(',')[1],resolution:[canvas.width,canvas.height],native:true,backend:engine.isWebGPU?'WebGPU':'WebGL',time,age:time-scar.born,scar:{...scar},wood:pool('cedar posts',scar),roof:pool('slate eaves',scar),draws:engine._drawCalls?.current??null,resources:[scene.meshes.length,scene.materials.length,scene.textures.length,scene.lights.length],actor:{x:player.x,y:player.y,hp:player.hp,gold:player.gold},view:{x:cam.x,y:cam.y,zoom:cameraZoom,phase:i.dayNight?.phase},cameraMode:i.cameraMode};});
-   try{draw({})}finally{scene.onAfterRenderObservable.remove(observer)}if(!got)throw Error('no genuine render '+name);frames.push(got);
+   const was=paused;paused=true;try{draw({})}finally{paused=was;scene.onAfterRenderObservable.remove(observer)}if(!got)throw Error('no genuine render '+name);frames.push(got);
   }
-  try{paused=true;freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;scene.animationsEnabled=false;if(!pet.summoned)act('pet');
+  try{paused=false;freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;scene.animationsEnabled=false;if(!pet.summoned)act('pet');
    while(!over&&time<300&&ticks<18000){tick();const q=battleScars.find(q=>q.structure&&q.kind==='rubble'&&Number.isFinite(q.born)&&deaths.some(d=>Math.hypot(d.x-q.x,d.y-q.y)<.01&&Math.abs(d.time-q.born)<.1));if(q){first={...q};break;}}
-   if(!first)throw Error('no natural structural destruction witness under stock match');
+   if(!first)throw Error('no natural structural destruction witness under stock match: time='+time+' ticks='+ticks+' deaths='+deaths.length+' scars='+battleScars.filter(q=>q.structure&&q.kind==='rubble').length);
    capture('next5-first-collapse-born',first);
    for(const [name,age] of [['next5-first-collapse-fall',.48],['next5-first-collapse-late',.82],['next5-first-collapse-rest',1.5]]){while(!over&&time<first.born+age&&ticks<18000)tick();capture(name,first);}
   }finally{hit=realHit;paused=prev.paused;freezeUntil=prev.freezeUntil;accumulator=prev.accumulator;scene.animationsEnabled=prev.animations;setThirdPerson(prev.third);cameraFree=prev.cameraFree;Object.assign(cameraFocus,prev.cameraFocus);Object.assign(cam,prev.cam);rememberPose(cam);cameraZoom=prev.zoom;cameraGoal=prev.goal;}
