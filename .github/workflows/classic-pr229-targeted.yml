@@ -11,7 +11,7 @@ permissions:
   actions: read
 jobs:
   targeted:
-    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-wreck-preflight' || github.event.pull_request.head.ref == 'dot/qa-next5-compact-rail' || github.event.pull_request.head.ref == 'dot/qa-next5-nav-goal' || github.event.pull_request.head.ref == 'dot/qa-next5-tower-rubble-lit' || github.event.pull_request.head.ref == 'dot/release-190-unified') && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-wreck-preflight' || github.event.pull_request.head.ref == 'dot/qa-next5-compact-rail' || github.event.pull_request.head.ref == 'dot/qa-next5-nav-goal' || github.event.pull_request.head.ref == 'dot/qa-next5-tower-rubble-lit' || github.event.pull_request.head.ref == 'dot/release-190-unified' || github.event.pull_request.head.ref == 'dot/release-190-terrain-reference') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -27,7 +27,15 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Release190-Unified]' <<< "$subject"; then
+          if grep -Fq '[Release190-Terrain-Encoding]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=terrain-encoding-verify" >> "$GITHUB_OUTPUT"
+            echo "base=d5bfa8f1106522fa2143801cc9330adf57264c48" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Release190-Terrain-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=unified-prebake" >> "$GITHUB_OUTPUT"
+            echo "base=d5bfa8f1106522fa2143801cc9330adf57264c48" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Release190-Unified]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=release190-match" >> "$GITHUB_OUTPUT"
             echo "base=ed186c52f13551f4da40d36985b53e5649ff76d8" >> "$GITHUB_OUTPUT"
@@ -234,6 +242,19 @@ jobs:
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npx playwright-core install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        if: steps.fixture_scope.outputs.package == 'terrain-encoding-verify'
+        with:
+          name: qa-unified-prebake
+          run-id: 53207521836
+          github-token: ${{ github.token }}
+          path: qa-terrain-reference
+      - name: Prepare pinned lossless image encoder
+        if: steps.fixture_scope.outputs.package == 'terrain-encoding-verify'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/terrain-encoding-venv"
+          "$RUNNER_TEMP/terrain-encoding-venv/bin/pip" install --disable-pip-version-check 'Pillow==13.0.0'
+          echo "TERRAIN_PYTHON=$RUNNER_TEMP/terrain-encoding-venv/bin/python" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v4
         if: steps.fixture_scope.outputs.package == 'final-aim-replay'
         with:

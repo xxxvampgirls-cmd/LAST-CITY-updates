@@ -12,7 +12,7 @@ function verifyInputs(){for(const [route,b] of committed){const p=cfg.routes[rou
 verifyInputs();
 if(process.argv.includes('--verify-inputs')){console.log(JSON.stringify({sourceOnly:true,routes:cfg.routes}));process.exit(0);}
 fs.mkdirSync(output,{recursive:true});
-const report={scope:'Release preparation: exact current committed runtime, canonical worker capture and verified replay, normal unaccelerated kickoff; two fresh contexts, no phone FPS claim',status:'HOLD',base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
+const report={scope:'190.0 terrain reference capture and strict same-profile static replay, two fresh contexts; no full match or physical phone FPS claim',status:'HOLD',base:cfg.base,tree:cfg.tree,cycles:[],terminalChunks:[],errors:[],blockedMedia:[],blockedExternal:[],sourceRows:{},externalRows:{},routeTiming:[],externalTiming:[]};
 const save=()=>{fs.writeFileSync(path.join(output,'receipt.json.tmp'),JSON.stringify(report,null,2));fs.renameSync(path.join(output,'receipt.json.tmp'),path.join(output,'receipt.json'))};
 let browser,server,p;const generated=new Map();
 (async()=>{try{
@@ -55,10 +55,10 @@ let browser,server,p;const generated=new Map();
  const target=url+'&'+flag+'=1';await p.goto(target,{waitUntil:'domcontentloaded',timeout:90000});await p.waitForFunction(()=>window.BABYLON&&window.LAST_CITY_TEST&&document.querySelector('#lobby [data-action=play]'),null,{timeout:90000});if(await p.locator('#skipIntro').isVisible())await p.locator('#skipIntro').tap();
  const start=Date.now();await p.locator('#lobby [data-action="play"]:visible').first().click({timeout:45000});await p.waitForFunction(()=>inMatch&&active3D&&!assetLoading&&time>.25&&modernRenderer?.info().riggedHeroes===10&&!$('artScene').hidden,null,{timeout:300000});
  const readyMs=Date.now()-start;
- const observed=await p.evaluate(()=>{const n=window.naturePreviewInspect?.()?.status,t=window.__lcMobileTerrainTiming,nav=[];for(let x=100;x<=2900;x+=100)for(let y=100;y<=2900;y+=100)nav.push([free(x,y,heroRadius(player)),!!inCover({x,y})]);const a=window.premiumArchitectureInspect?.(),v=window.natureVertexUploadInspect?.();return {lab:CLASSIC_LAB_BUILD,backend:modernRenderer.info().api,rigs:modernRenderer.info().riggedHeroes,quality:classicHUD.quality,terrain:n?.startupDetail??null,timing:t??null,nav,world:{architecture:a?.groups.map(g=>[g.key,g.items.length,g.actualUVLength,g.expectedUVLength]),nature:v?.groups.map(g=>[g.key,g.items.length,g.witness]),surface:a?.surface?.active},factory:window.premiumEffectFactoryInspect?.()?.enabled??false,profile:{hero:player.i,side,map:idx,initialBases:bases.map(b=>b.hp),speed:Number($('speed').value),kickoff:kickoffActive()}}});
+ const observed=await p.evaluate(()=>{const n=window.naturePreviewInspect?.()?.status,t=window.__lcMobileTerrainTiming,nav=[];for(let x=100;x<=2900;x+=100)for(let y=100;y<=2900;y+=100)nav.push([free(x,y,heroRadius(player)),!!inCover({x,y})]);const a=window.premiumArchitectureInspect?.(),v=window.natureVertexUploadInspect?.();return {release:CLASSIC_RELEASE,lab:CLASSIC_LAB_BUILD,backend:modernRenderer.info().api,rigs:modernRenderer.info().riggedHeroes,quality:classicHUD.quality,terrain:n?.startupDetail??null,timing:t??null,nav,world:{architecture:a?.groups.map(g=>[g.key,g.items.length,g.actualUVLength,g.expectedUVLength]),nature:v?.groups.map(g=>[g.key,g.items.length,g.witness]),surface:a?.surface?.active},factory:window.premiumEffectFactoryInspect?.()?.enabled??false,profile:{hero:player.i,side,map:idx,initialBases:bases.map(b=>b.hp),speed:Number($('speed').value),kickoff:kickoffActive()}}});
  const r={id,readyMs,...observed};report.cycles.push(r);save();
  if(!r.terrain)throw Error('actual terrain startup detail missing');
- assert.equal(r.lab,'046.11.6');assert.equal(r.rigs,10);assert.equal(r.backend,'WebGL');assert.equal(r.quality,'Ultra');assert.equal(r.factory,true);
+ assert.equal(r.release,'190.0');assert.equal(r.lab,'046.11.6');assert.equal(r.rigs,10);assert.equal(r.backend,'WebGL');assert.equal(r.quality,'Ultra');assert.equal(r.factory,true);
  return r;
  }
  report.status='LOADING';save();const A=await boot('terrainPrebakeCapture','A-source');
@@ -82,9 +82,8 @@ let browser,server,p;const generated=new Map();
  report.comparison={aReadyMs:A.readyMs,bReadyMs:B.readyMs,aGroundMs:sourceGround,bGroundWithCheckMs:prebakeGround,stageDeltaMs:sourceGround-prebakeGround,readyDeltaMs:A.readyMs-B.readyMs,scope:'one fresh-context pair, capture A includes diagnostic identity/copy, separately count B verification cost; raw pixel parity is the exact terrain input, not full frame parity'};
  report.gates={exactRoutes,exactExternal,pageAndRoutesNoError:!report.errors.length,nativeFrames,canonicalCapture:a.prebakeCaptureReady===true&&meta.identitySHA===a.prebakeIdentity,actualReplay:b.groundBake?.staticPrebake===true&&b.groundBake?.identitySHA===meta.identitySHA&&b.groundBake?.rgbaSHA===meta.rgbaSHA&&b.groundBake?.pngSHA===m.pngSHA,worldAndNav:equal(A.world,B.world)&&equal(A.nav,B.nav)&&A.nav.length===841,gameProfile:equal(A.profile,B.profile)&&A.rigs===10&&B.rigs===10&&A.profile.speed===1&&B.profile.speed===1&&A.profile.kickoff===false&&B.profile.kickoff===false,noOverrides:Object.values(report.sourceRows).every(r=>r.override===false),stageGain:prebakeGround<sourceGround,strictReady90s:B.readyMs<=90000};
  // The new UI witness is on the same already-loaded replay scene, after terrain A/B comparison.
- const {captureAimMultitouch}=await import('./capture-aim-multitouch.mjs');report.aim=await captureAimMultitouch(p,output,report.integratedHead);report.gates.actualAim=Object.values(report.aim.gates).every(Boolean)&&!report.aim.errors.length;
- report.gates.aimFrames=report.aim.frames.every(f=>sha(fs.readFileSync(path.join(output,f.name)))===f.sha256);
- report.status=Object.values(report.gates).every(Boolean)?'PREBAKE_CI_TECH_PASS_ART_DEVICE_PENDING':'HOLD';save();console.log(JSON.stringify(report.gates),JSON.stringify(report.comparison),JSON.stringify(report.aim.gates));if(report.status==='HOLD')process.exitCode=1;
+ // Terrain-only package: completed aim checks are not repeated; full 190.0 CI is separate.
+ report.status=Object.values(report.gates).every(Boolean)?'PREBAKE_CI_TECH_PASS_ART_DEVICE_PENDING':'HOLD';save();console.log(JSON.stringify(report.gates),JSON.stringify(report.comparison));if(report.status==='HOLD')process.exitCode=1;
  }catch(e){report.status='HOLD';report.error=e.stack;save();console.error(e.stack);process.exitCode=1}
  finally{await browser?.close();if(server)await new Promise(r=>server.close(r))}
 })()
