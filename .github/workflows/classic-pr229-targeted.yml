@@ -11,7 +11,7 @@ permissions:
   actions: read
 jobs:
   targeted:
-    if: github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-shoal-motion') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Shrine-First-Hit-Accent-Native]' <<< "$subject"; then
+          if grep -Fq '[Next5-Shoal-Motion-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next5-shoal-motion" >> "$GITHUB_OUTPUT"
+            echo "base=4a8d426498ccc4558f3a4110b129269f7bc4c461" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Shrine-First-Hit-Accent-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=shrine-first-hit-accent" >> "$GITHUB_OUTPUT"
             echo "base=ee03f58adabe494b3be5fc92ad604a499c74d8d2" >> "$GITHUB_OUTPUT"
