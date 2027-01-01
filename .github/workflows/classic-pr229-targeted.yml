@@ -35,6 +35,10 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=plasma-natural-growth" >> "$GITHUB_OUTPUT"
             echo "base=0b94fdeff6cbc54ef0104933f2feccbbb13832fd" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next235-Shoal-Surface-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next235-shoal-surface" >> "$GITHUB_OUTPUT"
+            echo "base=e73ad995ada9353fccdca4e70ad9e32c4ac04fd9" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Next235-River-Fauna-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next235-river-fauna" >> "$GITHUB_OUTPUT"
@@ -163,6 +167,9 @@ jobs:
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "plasma-natural-growth" ]; then
             node --test tests/classic-plasma-reactor.mjs tests/smart-combat-ui/mineral-combat-package/reactor-natural-growth.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-plasma-natural-growth.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next235-shoal-surface" ]; then
+            node --test tests/river-shoal-surface.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-next235-shoal-surface.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "oni-cover-runtime" ]; then
             node --test tests/smart-combat-ui/character-combat-package/oni-cover-runtime.test.mjs tests/classic-shader-retention.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-oni-cover-runtime.cjs --verify-routes
