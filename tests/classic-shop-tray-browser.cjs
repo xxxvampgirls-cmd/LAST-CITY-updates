@@ -156,6 +156,7 @@ const server=http.createServer((req,res)=>{
     if(!clearLord)console.log('quick layout diagnostic',await page.evaluate(()=>Object.fromEntries(['classicQuickOffer','edgeControls','lcLordObjective','lcScores','stage'].map(id=>{const e=document.getElementById(id);return [id,{rect:e.getBoundingClientRect().toJSON(),inline:e.style.cssText,computedRight:getComputedStyle(e).right,hidden:e.hidden}]}))));
     assert.ok(clearLord,'quick-purchase HUD overlaps the Lord objective');
     const overlap=await offer.evaluate(e=>{const a=e.getBoundingClientRect();return ['lcScores','quickShop','quickMenu','matchClose','cameraControls','petBattleHud'].filter(id=>{const el=document.getElementById(id);if(!el||el.hidden||getComputedStyle(el).display==='none')return false;const b=el.getBoundingClientRect();return b.width&&b.height&&a.right>b.left+1&&a.left<b.right-1&&a.bottom>b.top+1&&a.top<b.bottom-1})});
+    if(overlap.length)console.log('quick-overlap diagnostic',width,height,await page.evaluate(ids=>Object.fromEntries(['classicQuickOffer',...ids].map(id=>[id,document.getElementById(id).getBoundingClientRect().toJSON()])),overlap));
     assert.deepEqual(overlap,[],'quick-purchase HUD must not obscure other HUD controls');
 
 
