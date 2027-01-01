@@ -1,0 +1,113 @@
+{
+  "base": "d5bfa8f1106522fa2143801cc9330adf57264c48",
+  "changedRoutes": [
+    "classic-world.mjs",
+    "terrain-edge-apron.mjs"
+  ],
+  "external": {
+    "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
+      "bytes": 901729,
+      "sha256": "e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c"
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js": {
+      "bytes": 9083440,
+      "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea"
+    }
+  },
+  "files": {
+    "capture-edge-apron.mjs": "68444fdf45764e261f6b9fec86f47827675a38be0968c33fb3df20a3d747b39b",
+    "capture-edge-apron-frame.mjs": "ee6130aa54609bef1d53f8ae7e65998b607d33b0cd1b6a50880f5063de573aa7",
+    "run-edge-apron.cjs": "1e6a49e70ef3f6ac6e93c52e0cbae5c6ac040968a7420ea5083c41ebc5e06ad8",
+    "terrain-edge-apron.test.mjs": "5bfadf15ba88b945d93a4d7c8e95bc240b76a103b54d53fd00bc4d4a64460fdc"
+  },
+  "indexBlob": "a771904a26e6dd52e45be8e5a780d7fbd301d937",
+  "indexSha256": "b6b7d73214d4fff8f63e6de129ccaab9fa24f168808efc46c6d682a06b6820f9",
+  "profileFlags": {
+    "bridgeAssembly": "1",
+    "bridges": "1",
+    "companionByteCache": "1",
+    "companionParsedCache": "1",
+    "farview": "1",
+    "flowerRootFit": "1",
+    "focalBridge": "B",
+    "heroCameraBinding": "1",
+    "heroCoverAlpha": "1",
+    "integratedNature": "F",
+    "kickoffWallClock": "1",
+    "lanternDedup": "1",
+    "lanternTorou": "1",
+    "legacyRuinContact": "1",
+    "livingCombatScars": "1",
+    "livingNightCover": "2",
+    "livingNightPalette": "1",
+    "livingNightWest": "1",
+    "livingShrinePilot": "1",
+    "livingShrineVisual": "1",
+    "maykReachGuard": "1",
+    "mineralGlow": "1",
+    "mineralOutcrops": "1",
+    "minionLit": "1",
+    "minionNeutralPigment": "0",
+    "minionTexture": "1",
+    "nature2": "1",
+    "natureComposition": "1",
+    "natureVertexUpload": "1",
+    "nextControls": "1",
+    "oniCoverAlpha": "1",
+    "oniPerimeterContrast": "1",
+    "ordinaryShrineGround": "1",
+    "phase3": "1",
+    "phase4": "1",
+    "phase5": "1",
+    "premiumArchitecture": "1",
+    "premiumArchitectureDetail": "1",
+    "premiumCharacters": "1",
+    "premiumCombat": "1",
+    "premiumRails": "1",
+    "premiumSakuraBlade": "1",
+    "premiumSolarGround": "1",
+    "productionPreview": "1",
+    "sakuraGroundAccents": "1",
+    "shoalSurface": "1",
+    "smartCombatAim": "1",
+    "smartCombatUI": "1",
+    "smartRiver": "B",
+    "stableFog": "1",
+    "terrainLocalCache": "1",
+    "towerRubbleLit": "1",
+    "westPrecinctRuin": "1"
+  },
+  "provenance": {
+    "runtimeBase": "d5bfa8f1106522fa2143801cc9330adf57264c48",
+    "scope": "Actual dark perimeter defect in earlier native 190 frame at world z=3000 x=2488.6. Same stock bank mesh and new candidate slope, controlled A/B/A2 day/night, exact authority/nav."
+  },
+  "query": "hero=3&gpu=0&quality=Ultra&native=1&startupDetail=1&worldAudit=1&premiumArchitectureQA=1&natureVertexUploadQA=1&mineralGlowQA=1&renderCategories=1&audioLifecycle=0&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&edgeApronQA=1&edgeApron=0",
+  "routes": {
+    "index.html": {
+      "blob": "a771904a26e6dd52e45be8e5a780d7fbd301d937",
+      "bytes": 628858,
+      "sha256": "b6b7d73214d4fff8f63e6de129ccaab9fa24f168808efc46c6d682a06b6820f9"
+    },
+    "minion-lit.mjs": {
+      "blob": "204f4c599b447f885b8e9b4ee9affa81e14ed9d3",
+      "bytes": 8632,
+      "sha256": "2bddcfc5532d91f39f2aec7c45838454264324e627a1018453b6ce2865723843"
+    },
+    "babylon-engine.mjs": {
+      "blob": "06ae03df4efb9f3cc6fed28129f169aa01918921",
+      "sha256": "20c3ee26b4381684e0592dad90019969c46778b8d21525425d410c1f43473fd2",
+      "bytes": 153719
+    },
+    "classic-world.mjs": {
+      "blob": "162c32cdd3e51ce418b1ff4000345b9d325dcd82",
+      "sha256": "74114168392acf5083d9f36913eb8385de41b9250481aa5a44b4c0bb0d610ca8",
+      "bytes": 169650
+    },
+    "terrain-edge-apron.mjs": {
+      "blob": "cf96746eb8d34c5141867ea70f6d824a71574ec7",
+      "sha256": "89ab5ba36cb5873aefe11ed2846c303fffee27641f24121906f8c9d30a8d66cf",
+      "bytes": 1180
+    }
+  },
+  "tree": "bad45e86e0694ecd21cadc6830540ad93b130221"
+}
