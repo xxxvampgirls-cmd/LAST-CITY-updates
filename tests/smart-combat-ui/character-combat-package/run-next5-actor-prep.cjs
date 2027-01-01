@@ -42,15 +42,32 @@ let browser,page;
  await page.goto(origin+'/?productionPreview=1&nextControls=1&phase3=1&phase4=1&phase5=1&shoalSurface=1&hero=0&gpu=0&quality=Ultra&native=1&startupDetail=1&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&kickoffWallClock=1&terrainLocalCache=1',{waitUntil:'domcontentloaded',timeout:90000});
  await page.waitForFunction(()=>window.BABYLON&&window.LAST_CITY_TEST&&document.querySelector('#lobby [data-action=play]'),null,{timeout:90000});if(await page.locator('#skipIntro').isVisible())await page.locator('#skipIntro').tap();const start=Date.now();await page.locator('#lobby [data-action="play"]:visible').first().click({timeout:45000});await page.waitForFunction(()=>inMatch&&active3D&&!assetLoading&&time>.25&&modernRenderer?.info().riggedHeroes===10&&!$('artScene').hidden,null,{timeout:300000});
  report.readyMs=Date.now()-start;save();
- await page.evaluate(()=>{const s=$('speed');s.value='4';if(s.value!=='4')throw Error('stock 4x unavailable');clearAttack();target=nearestFree({x:1500,y:1500});route=findRoute(player,target)});
- await page.waitForFunction(()=>time>=60&&!over,null,{timeout:90000});
- for(const [name,third] of [['overhead',false],['third',true]]){
-  const before=await page.evaluate(({name,third})=>{const s=$('speed');s.value='4';if(s.value!=='4')throw Error('stock 4x unavailable');setThirdPerson(third);if(thirdPerson!==third)throw Error('stock camera unavailable');cameraZoom=cameraGoal=.78;clearAttack();target=nearestFree({x:1500,y:1500});route=findRoute(player,target);const start={time,x:player.x,y:player.y,route:route.length,rigs:modernRenderer.info().riggedHeroes,backend:modernRenderer.info().api,quality:classicHUD.quality};window.__lcActorPrepProbe={active:true,phase:name,rows:[]};return start},{name,third});
-  // Genuine requestAnimationFrame/stock match ticks, no forced scene.render or changed simulation clock.
-  await page.waitForTimeout(15000);const after=await page.evaluate(()=>new Promise((resolve,reject)=>{const s=BABYLON.Engine.Instances.flatMap(e=>e.scenes).find(v=>!v.isDisposed&&v.getEngine().getRenderingCanvas()===$('artScene'));if(!s)return reject(Error('stock scene absent'));s.onAfterRenderObservable.addOnce(()=>{window.__lcActorPrepProbe.active=false;const p=window.__lcActorPrepProbe;resolve({time,x:player.x,y:player.y,rigs:modernRenderer.info().riggedHeroes,minions:minions.length,rows:p.rows,img:$('artScene').toDataURL('image/png').split(',')[1]})})}));
-  const {img,rows,...end}=after,b=Buffer.from(img,'base64'),file='actor-prep-'+name+'.png';fs.writeFileSync(path.join(out,file),b);report.frames.push({file,sha256:sha(b),width:b.readUInt32BE(16),height:b.readUInt32BE(20)});
-  report.phases.push({name,before,end,rows});save();
- }
+ // Cloud frame scheduling was too slow to reach 60 game seconds in the former
+ // real-time fixture; reuse stock fixed-tick natural simulation and stock drawFrame.
+ // This measures actual renderer CPU group wall, never completion pacing or FPS.
+ const sampled=await page.evaluate(()=>{
+  const B=BABYLON,canvas=$('artScene'),scene=B.Engine.Instances.flatMap(e=>e.scenes).find(s=>!s.isDisposed&&s.getEngine().getRenderingCanvas()===canvas);
+  if(!scene||kickoffActive())throw Error('stock match scene unavailable');
+  const prev={paused,freezeUntil,accumulator,renderClock,third:thirdPerson},phases=[];let ticks=0;
+  function tick(){const dt=tickDuration;if(kickoffActive()){update(dt);return}for(const h of heroes)rememberPose(h);for(const u of minions)rememberPose(u);for(const b of camps.concat(bosses))if(b.species){rememberPose(b);b.lastTravel=b.travel;}rememberPose(cam);if(pet.summoned)rememberPose(pet);if(alive(player)){bot(player,dt);if(ticks%15===0&&player.petCd<=time&&heroes.some(a=>a.team!==side&&alive(a)&&D(player,a)<200&&lineClear(player,a)))act('pet');if(ticks%15===0&&player.petBattleLevel===7&&!(pet.flameReadyAt>time))act('petUlt')}const old=time;update(dt);ticks++;if(!(time>old))throw Error('fixed stock tick stalled')}
+  function drawOne(){const was=paused;paused=true;try{drawFrame({});if(Math.abs(renderClock-time)>1e-6)throw Error('stock render clock mismatch')}finally{paused=was}}
+  try{const s=$('speed');s.value='4';if(s.value!=='4')throw Error('stock 4x unavailable');paused=false;freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;if(!pet.summoned)act('pet');
+   while(!over&&time<60&&ticks<4000)tick();if(time<60||over)throw Error('stock warmup progression missing');
+   for(const [name,third] of [['overhead',false],['third',true]]){
+    setThirdPerson(third);if(thirdPerson!==third)throw Error('stock camera unavailable');cameraZoom=cameraGoal=.78;
+    const before={time,x:player.x,y:player.y,rigs:modernRenderer.info().riggedHeroes,backend:modernRenderer.info().api,quality:classicHUD.quality};
+    window.__lcActorPrepProbe={active:true,phase:name,rows:[]};
+    for(let i=0;i<24&&!over;i++){for(let j=0;j<60&&!over;j++)tick();drawOne()}
+    const q=window.__lcActorPrepProbe;q.active=false;
+    let img=null;const observer=scene.onAfterRenderObservable.addOnce(()=>{img=canvas.toDataURL('image/png').split(',')[1]});try{drawOne()}finally{scene.onAfterRenderObservable.remove(observer)}
+    if(!img)throw Error('actual native frame unavailable');
+    phases.push({name,before,end:{time,x:player.x,y:player.y,rigs:modernRenderer.info().riggedHeroes,minions:minions.length},rows:q.rows,img});
+   }
+  }finally{if(window.__lcActorPrepProbe)window.__lcActorPrepProbe.active=false;paused=prev.paused;freezeUntil=prev.freezeUntil;accumulator=prev.accumulator;renderClock=prev.renderClock;setThirdPerson(prev.third)}
+  return{phases,ticks};
+ });
+ report.fixedTickCount=sampled.ticks;report.profile.method='stock fixed ticks; 24 actual drawFrame samples per camera; not real-time pacing';
+ for(const {img,rows,name,before,end} of sampled.phases){const b=Buffer.from(img,'base64'),file='actor-prep-'+name+'.png';fs.writeFileSync(path.join(out,file),b);report.frames.push({file,sha256:sha(b),width:b.readUInt32BE(16),height:b.readUInt32BE(20)});report.phases.push({name,before,end,rows})}save();
  const quantile=(a,q)=>a.slice().sort((x,y)=>x-y)[Math.min(a.length-1,Math.floor(a.length*q))],summary=rows=>{const keys=Object.keys(rows[0]?.stages||{});return{frames:rows.length,actorP95:quantile(rows.map(r=>r.actorMs),.95),actorMax:Math.max(...rows.map(r=>r.actorMs)),groups:Object.fromEntries(keys.map(k=>{const x=rows.map(r=>r.stages[k]);return[k,{mean:x.reduce((a,b)=>a+b,0)/x.length,p95:quantile(x,.95),max:Math.max(...x)}]})),worst:rows.slice().sort((a,b)=>b.actorMs-a.actorMs).slice(0,5)}};
  report.summary=report.phases.map(p=>({name:p.name,...summary(p.rows)}));report.gates={sourceExact:report.routes['index.html']?.original===index&&report.routes['babylon-engine.mjs']?.original===engineBlob&&report.routes['babylon-engine.mjs']?.served===blob(instrumented)&&Object.entries(report.routes).filter(([,r])=>r.override).length===1,externalExact:Object.keys(external).every(k=>report.external[k]?.sha256===external[k].sha256),native:report.phases.every(p=>p.before.rigs===10&&p.before.backend==='WebGL'&&p.before.quality==='Ultra'),realProgress:report.phases.every(p=>p.end.time>p.before.time&&p.rows.length>=20&&p.rows.every(r=>r.camera===p.name&&Object.keys(r.stages).length===8)),noErrors:!report.errors.length,strictReady90:report.readyMs<=90000};
  report.status=Object.values(report.gates).every(Boolean)?'NATIVE_ACTOR_PREP_DIAGNOSTIC_PASS':'HOLD';save();console.log('ACTOR_PREP',JSON.stringify({gates:report.gates,readyMs:report.readyMs,summary:report.summary,phases:report.phases.map(p=>({name:p.name,before:p.before,end:p.end,rows:p.rows.length})),errors:report.errors}));if(report.status==='HOLD')process.exitCode=1;
