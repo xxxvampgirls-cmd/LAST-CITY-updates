@@ -35,6 +35,10 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=plasma-natural-growth" >> "$GITHUB_OUTPUT"
             echo "base=0b94fdeff6cbc54ef0104933f2feccbbb13832fd" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Startup-Engine-Stages-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=startup-engine-stages" >> "$GITHUB_OUTPUT"
+            echo "base=b7073527f639d8b5f8456a8171eac7de76c9b902" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Phase3-Rim-Contrast-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=phase3-rim-contrast" >> "$GITHUB_OUTPUT"
@@ -115,6 +119,9 @@ jobs:
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "plasma-natural-growth" ]; then
             node --test tests/classic-plasma-reactor.mjs tests/smart-combat-ui/mineral-combat-package/reactor-natural-growth.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-plasma-natural-growth.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "startup-engine-stages" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/startup-engine-stage-trace.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-startup-engine-stages.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase3-rim-contrast" ]; then
             node --test tests/smart-combat-ui/character-combat-package/oni-perimeter-contrast.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-phase3-rim-contrast.cjs --verify-routes
