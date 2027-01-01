@@ -1,0 +1,41 @@
+// Exercise production event handlers with trusted touch input. Isolated from combat authority.
+const {chromium}=require('playwright-core'),assert=require('node:assert/strict'),fs=require('node:fs');
+const html=fs.readFileSync('arena/index.html','utf8'),drive=require('../arena/classic-hero-drive.js');
+const part=(a,b)=>{let i=html.indexOf(a),j=html.indexOf(b,i);assert(i>=0&&j>i,a);return html.slice(i,j)};
+for(const [,attrs,body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi))if(!/src=|type=/.test(attrs))new Function(body);
+for(const hz of [30,60,90,120]){
+ const h={};let n=0;do{drive.step(h,1,1,1/hz,true);assert(++n<hz)}while(Math.hypot(h.driveX,h.driveY)<189.999);
+ assert(Math.hypot(h.driveX,h.driveY)<=190.001);
+ let stop=0;while(Math.hypot(h.driveX,h.driveY)>.001){drive.step(h,0,0,1/hz,true);assert(++stop<hz)}
+ console.log({hz,startMs:n*1000/hz,stopMs:stop*1000/hz});
+}
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined});
+ try{for(const [width,height] of [[640,320],[844,390],[915,412]]){
+ const p=await browser.newPage({viewport:{width,height},hasTouch:true});
+ const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.setContent('<html lang="ru"><style>'+part('#quickBranches{','</style>')+'button,div{touch-action:none}#stick,#ult,#cancel{position:fixed;width:64px;height:64px;bottom:30px}#ult{right:20px}#cancel{width:48px;height:48px}</style><div id="stick"><div id="knob"></div></div><button id="ult"></button><div id="cancel" hidden></div><button id="classicQuickEvolution">+</button></html>');
+ await p.addScriptTag({content:[
+ "const $=id=>document.getElementById(id),joyShop={hidden:true},nextControls=true,smartCombatUI=true,smartCombatAim=true,idx=0,active3D=true,modernBackend='babylon',overview=false,thirdPerson=false,ca=1,sa=0,pv={sin:1},sakuraReadability=()=>true,kickoffActive=()=>false,cameraInputAllowed=()=>true,alive=()=>true,tacticsEnabled=()=>true,campCooldown=(_,v)=>v,lineClear=(_,z)=>!z.blocked,D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),player={team:0,i:3,angle:0,x:0,y:0,ult:0,lv:5},time=1,lockedTarget={kind:'hero',x:0,y:90},attackTargets=()=>[{kind:'hero',x:4,y:0},lockedTarget],casts=[],act=(s,a)=>casts.push(a),inMatch=true,over=false,modernSerial=1,quickProgressAllowed=()=>true,evolutionReady=()=>!player.heroEvolution,syncQuickProgress=()=>{},syncHeroEvolutionHint=()=>{};let joy={},ultimateAimGesture=null,ultimateAimSuppressClick=false,ultimateAimCancelTarget=$('cancel');",
+ part('let stick=$(\'stick\')','window.addEventListener(\'keydown\''),
+ part('function moveVector(','\n'),
+ part('const ULTIMATES=','// Living Shrine:'),
+ part('function ultimateAimScope','if(smartCombatUI){const b=').replace("$('shop')","joyShop"),
+ part('const evolutionLabels=','\n'),part('const evolutionNumber=','\n'),part('function evolutionDetails','function evolutionItems'),
+ part('var quickBranchPanel;','function installQuickProgressControls'),
+ "bindUltimateAim($('ult'));$('classicQuickEvolution').onclick=quickEvolutionClicked;"
+ ].join('\n')});
+ assert.deepEqual(errors,[]);
+ const c=await p.context().newCDPSession(p),touch=(type,...touchPoints)=>c.send('Input.dispatchTouchEvent',{type,touchPoints});
+ const a={id:1,x:58,y:height-60},b={id:2,x:width-50,y:height-60};
+ await touch('touchStart',a);await touch('touchStart',a,b);await touch('touchEnd',b);
+ assert.deepEqual(await p.evaluate(()=>[joy.x>0,...casts]),[true,Math.PI/2]);
+ await touch('touchStart',a,b);await touch('touchMove',a,{...b,x:b.x-82});await touch('touchEnd',{...b,x:b.x-82});
+ assert.equal(await p.evaluate(()=>casts[1]),Math.PI);
+ await touch('touchStart',a,b);const r=await p.locator('#cancel').boundingBox();await touch('touchMove',a,{...b,x:r.x+24,y:r.y+24});await touch('touchEnd',{...b,x:r.x+24,y:r.y+24});await touch('touchEnd');
+ assert.deepEqual(await p.evaluate(()=>[joy.x,casts.length]),[0,2]);
+ await p.locator('#classicQuickEvolution').tap({timeout:1500});assert.equal(await p.locator('#quickBranches button').count(),4);
+ await p.locator('#quickBranches button').nth(2).tap({timeout:1500});assert.equal(await p.evaluate(()=>player.heroEvolution),'burst');
+ assert.deepEqual(errors,[]);console.log(width,height,'PASS');await p.close();
+ }}finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

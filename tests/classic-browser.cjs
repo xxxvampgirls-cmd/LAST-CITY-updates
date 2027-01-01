@@ -179,6 +179,26 @@ const server=require('http').createServer((req,res)=>{
   }
   await p.close();assert.deepEqual(errors,[]);
  }
+ // Run the new LAB path after both unmodified baseline gates.
+ if(process.env.CI||process.env.NEXT_CONTROLS){
+  const p=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
+  const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  await p.goto(new URL('?ronin=1&productionPreview=1&nextControls=1',process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
+  await p.evaluate(()=>{document.getElementById('classicQuality').value='Low';selected=3;begin('classic',1)});
+  await p.waitForFunction(()=>time>1&&nextControls&&ultimateAimReady(),null,{timeout:120000});
+  const info=await p.evaluate(()=>({heroes:heroes.length,hero:player.spec.name,cone:ultimateAimDirectional(),time}));
+  console.log('[next-controls] ready',info);assert.equal(info.heroes,10);
+  const b=p.locator('[data-skill="ult"]').first();
+  await b.tap({timeout:10000});
+  await p.waitForFunction(()=>player.ult>time&&castDurations.has(player),null,{timeout:5000});
+  const result=await p.evaluate(()=>{
+   const cast=player.ult;
+   for(let i=0;i<72000&&!over;i++){update(.05);if(alive(player)&&!over)bot(player,.05)}
+   return {time,over,score,cast,bases:bases.map(b=>b.hp),heroes:heroes.length}
+  });
+  console.log('[next-controls] match',result);assert.ok(result.over);assert.deepEqual(errors,[]);
+  await p.close();
+ }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
 
