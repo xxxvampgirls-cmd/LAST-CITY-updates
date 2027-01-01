@@ -40,3 +40,21 @@ test('190.0 default profile has explicit diagnostic opt-outs, while old test URL
  const alias=expand('v=190');for(const k of release190Flags)assert.equal(alias.get(k),'1',k);
 });
 
+test('portrait quick-buy uses the live compact HUD solver and clears measured camera/pet overlaps',()=>{
+ const source=html.slice(html.indexOf('function compactBranchPosition('),html.indexOf('// Responsive alternative uses the same four choices'));
+ const placement=html.slice(html.indexOf('function layoutPortraitQuickOffer('),html.indexOf('function watchPortraitQuickOffer('));
+ assert.ok(source.includes('function compactBranchPosition')&&placement.includes('compactBranchPosition'));
+ const rect=(x,y,width,height)=>({left:x,top:y,right:x+width,bottom:y+height,width,height});
+ const cases=[{w:320,h:568,status:rect(164,127,148,92.3125),pet:rect(164,282.84375,148,38),camera:rect(8,160,120,62),height:59.28125},{w:390,h:720,status:rect(198,127,184,92),pet:rect(234,380,148,48),camera:rect(8,160,120,62),height:78}];
+ for(const x of cases){
+  const style={removeProperty(k){delete this[k]}};const element=(r)=>({hidden:false,getClientRects:()=>[r],getBoundingClientRect:()=>r});
+  const status=element(x.status),pet=element(x.pet),camera=element(x.camera),button={...element(rect(x.status.right-112,x.status.bottom+8,112,x.height)),style};
+  const all={'#lcStatus':[status],'#petBattleHud':[pet],'#cameraControls':[camera]};
+  const context={innerWidth:x.w,innerHeight:x.h,matchMedia:()=>({matches:true}),$:id=>id==='lcStatus'?status:button,document:{querySelectorAll:s=>all[s]??[]}};
+  vm.runInNewContext(source+placement+';layoutPortraitQuickOffer()',context);
+  const left=x.status.left+parseFloat(style.left),top=x.status.top+parseFloat(style.top);const a=rect(left,top,112,x.height);
+  assert.ok(a.left>=0&&a.top>=0&&a.right<=x.w&&a.bottom<=x.h);
+  for(const b of [x.status,x.pet,x.camera])assert.ok(a.right<=b.left||a.left>=b.right||a.bottom<=b.top||a.top>=b.bottom,JSON.stringify({a,b}));
+  context.matchMedia=()=>({matches:false});vm.runInNewContext('layoutPortraitQuickOffer()',context);assert.equal(style.left,undefined);assert.equal(style.right,undefined);assert.equal(style.top,undefined);
+ }
+});

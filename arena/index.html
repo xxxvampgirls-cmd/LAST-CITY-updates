@@ -4331,6 +4331,31 @@ function quickOfferKey(){
  if(!quickProgressAllowed())return '';
  return [modernSerial,player.gold,inventory.map(x=>ITEMS.indexOf(x)).join(','),player.spec.role,shopBuildMode,(player.strategyGuardUntil??-1)>time,(player.strategyWardUntil??-1)>time,(player.strategyPierceUntil??-1)>time,document.documentElement.lang==='en'].join('|');
 }
+// Reuse the existing compact-HUD collision solver for portrait offers.
+// Positions derive from measured live controls, not fixed screen offsets.
+let quickOfferLayoutObserver=null,quickOfferLayoutFrame=0;
+function layoutPortraitQuickOffer(){
+ const button=$('classicQuickOffer'),status=$('lcStatus');
+ if(!button||!status)return;
+ if(!matchMedia('(orientation: portrait)').matches){button.style.removeProperty('left');button.style.removeProperty('right');button.style.removeProperty('top');return}
+ if(button.hidden||!button.getClientRects().length)return;
+ const a=status.getBoundingClientRect(),r=button.getBoundingClientRect();
+ if(!(r.width&&r.height))return;
+ const selectors=['#lcStatus','#classicQuickEvolution','#combatUtility','#stick','#stage .skills','#quickShop','#quickMenu','#matchClose','#lordstat','#lcCartography','#lcHero','#lcScores','#petBattleHud','#cameraControls','#lcCompass','#lcFlip'];
+ const boxes=selectors.flatMap(sel=>[...document.querySelectorAll(sel)]).filter(e=>!e.hidden&&e.getClientRects().length).map(e=>e.getBoundingClientRect()).filter(b=>b.width>0&&b.height>0);
+ const desired={left:a.right+8,top:a.bottom+r.height+16};
+ const q=compactBranchPosition(innerWidth,innerHeight,r.width,r.height,boxes,desired);
+ button.style.right='auto';button.style.left=(q.x-a.left)+'px';button.style.top=(q.y-a.top)+'px';
+}
+function watchPortraitQuickOffer(button){
+ if(quickOfferLayoutObserver)return;
+ const schedule=()=>{if(!quickOfferLayoutFrame)quickOfferLayoutFrame=requestAnimationFrame(()=>{quickOfferLayoutFrame=0;layoutPortraitQuickOffer()})};
+ if(typeof ResizeObserver==='function'){
+  quickOfferLayoutObserver=new ResizeObserver(schedule);
+  for(const e of [button,...document.querySelectorAll('#lcStatus,#classicQuickEvolution,#combatUtility,#stick,#stage .skills,#quickShop,#quickMenu,#matchClose,#lordstat,#lcCartography,#lcHero,#lcScores,#petBattleHud,#cameraControls,#lcCompass,#lcFlip')])quickOfferLayoutObserver.observe(e);
+ }else quickOfferLayoutObserver={};
+ addEventListener('resize',schedule,{passive:true});
+}
 function syncQuickProgress(){
  const button=$('classicQuickOffer'),upgrade=$('classicQuickEvolution');if(!button||!upgrade)return;
  const key=quickOfferKey(),en=document.documentElement.lang==='en';
@@ -4341,6 +4366,7 @@ function syncQuickProgress(){
   button.hidden=!next;delete button.dataset.plan;
   if(next){const item=ITEMS[next.id],name=shopItemName(item,en),availability=nextControls&&!next.fallback?'★ ':next.fallback?(en?'Available · ':'Доступно · '):'',label=(next.fallback?(en?'Available: buy ':'Доступно: купить '):(en?'Buy ':'Купить '))+name+' · '+item.price+' ◈ · '+shopItemStats(item,en);button.dataset.offer=String(next.id);button.dataset.offerKind=next.fallback?'available':'recommended';button.dataset.preferred=String(next.preferred);button.innerHTML=shopItemIcon(next.id)+'<span class="lc-quick-offer-copy"><b>'+name+'</b><span>'+availability+item.price+' ◈</span><span class="lc-quick-offer-stats">'+shopItemStats(item,en)+'</span></span>';button.setAttribute('aria-label',label);button.title=label}
   else{delete button.dataset.offer;delete button.dataset.offerKind;delete button.dataset.preferred;button.replaceChildren();button.removeAttribute('aria-label');button.removeAttribute('title')}
+  if(next){watchPortraitQuickOffer(button);layoutPortraitQuickOffer()}
  }
  const ready=quickProgressAllowed()&&evolutionReady();
  if(quickBranchPanel&&(!ready||quickBranchPanel.owner!==player||quickBranchPanel.serial!==modernSerial))closeQuickBranches();
