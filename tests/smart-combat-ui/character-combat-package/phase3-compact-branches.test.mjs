@@ -12,3 +12,12 @@ for(const [w,h,pw,ph,boxes,anchor] of [
  assert.ok(r.left>=8&&r.top>=8&&r.right<=w-8&&r.bottom<=h-8);
  assert.ok(boxes.every(b=>overlap(r,b)===0),'available collision-free position must be chosen');
 });
+
+test('Phase3 keeps the player and nearby combat visible when unused side space exists',()=>{
+ const w=832,h=384,pw=Math.max(232,Math.min(270,w*.29)),ph=168,anchor=box(597,228,55,55);
+ assert.match(html,/width:clamp\(232px,29vw,270px\)/);
+ const boxes=[box(648,50,175,61),box(533,50,106,70),box(674,160,158,36),box(680,216,152,166),box(12,253,105,105),box(4,3,95,156),box(109,4,132,48),box(298,333,240,46)];
+ const center=box(366,144,100,96),p=place(w,h,pw,ph,boxes,anchor),r=box(p.x,p.y,pw,ph);
+ assert.ok(boxes.every(b=>overlap(r,b)===0),'no controls hidden');
+ assert.equal(overlap(r,center),0,'must not hide camera-centered hero in available side space');
+});
