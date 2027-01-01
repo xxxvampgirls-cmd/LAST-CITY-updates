@@ -1,5 +1,9 @@
 # LAST CITY — RESEARCH_REGISTRY
 
+## 2027-01-01 · NEXT 3 · проверка управления и анимаций
+
+[PR #235](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/pull/235) · [11bae431](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/11bae431f487ec5ef9aca9b544b300234635271a) · Dot 6fe4517 · [CI 53152748416](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/actions/runs/53152748416). [Starglade Astra](https://github.com/kevintngo/starglade-astra) — ориентир независимого управления пальцами. Сохранены собственные обработчики Dot и оригинальные игровые модели. Сравнение воспроизводится в tests/next-controls.cjs и tests/classic-stance-motion.mjs. При десяти одновременных ультах с разрушением в локальном NullEngine у Dot и итогового пакета 536 экземпляров, 29 мешей. Диапазоны p95 обновления CPU 0,116–0,129 и 0,121–0,140 мс соответственно. Ускорение этим замером не подтверждено. Методика и ограничения опоры записаны в LAST_CITY_TECH_KNOWLEDGE.md.
+
 Статус на 20.12.2026: первичный обзор источников. Ни одна новая зависимость, демо или чужой ассет не подключены. Предложения ниже не являются результатами тестирования в Classic.
 
 ## Прежде чем писать крупную систему
