@@ -1,4 +1,4 @@
-import {installPremiumSakuraTrail} from './premium-sakura-blade.mjs?v=1';
+import {installPremiumSakuraTrail,preparePremiumTrail} from './premium-sakura-blade.mjs?v=2';
 import {installPhoneShaderOwners} from './phone-shader-owners.mjs?v=1';
 import {createHeroCameraBinding} from './hero-camera-binding.mjs?v=1';
 import {inspectHeroLampOwners} from './hero-lamp-owners.mjs?v=1';
@@ -280,8 +280,8 @@ function create(canvas,providedEngine=null){
    const weapon={mesh:blade,spec:{id:'sakura',accent:'#ff8dc0'},endpoints:{top,base}};
    if(settings.get('premiumSakuraBlade')==='1'){
      const trail=installPremiumSakuraTrail(B,scene,weapon,root);
-     u.nativeTrail=trail;
-     trail.prepare().then(()=>trail.setEnabled(true)).catch(error=>console.warn('Sakura premium trail warmup failed',error));
+     if(await preparePremiumTrail(trail,4000))u.nativeTrail=trail;
+     else if(!scene.isDisposed&&!root.isDisposed())u.nativeTrail=installClassicWeaponTrail(B,scene,weapon,root);
    }else u.nativeTrail=installClassicWeaponTrail(B,scene,weapon,root);
   }
  }
@@ -1132,6 +1132,8 @@ if(g){
    }else{shaderRetention?.clearExact?.();shaderOwnerWarmupReport={active:false,reason:'unvalidated world/profile'};}
    console.log('SHADER_OWNER_WARMUP '+JSON.stringify(shaderOwnerWarmupReport));
   }
+  // Mineral material keys depend on final light membership and the actual camera pass.
+  if(shaderRetention&&settings.get('mineralGlow')==='1')try{await shaderRetention.withStandard(()=>classic.preflightMineralGlow?.());}catch(error){console.warn('Mineral glow preflight unavailable',error);}
   progress(97,'Буферы подготовлены');await tick();last=0;frame=0;samples=[];p95=p99=fps1low=0;avg=mobile?22:16.7;
  }
  return {name:'Babylon.js',mobile,renderCategories:(from,to)=>categoryProbe?summarizeRenderCategories(categoryProbe.between(from,to)):null,legacyUnits:true,cachedUnits:true,cancelJungleLoading:()=>jungleRequest.abort(),get riggedHeroes(){return rigEnabled},get renderedFrames(){return frame},height:classic.height,disableRigs,prepare,render,heroClips,

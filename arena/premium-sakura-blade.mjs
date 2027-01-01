@@ -28,7 +28,7 @@ export function installPremiumSakuraTrail(B,scene,weapon,owner){
  const color=B.Color3.FromHexString(weapon.spec.accent),accent=color.asArray(),indices=[bladeIndices(false),bladeIndices(true)];
  ribbon.setVerticesData('position',P,true);ribbon.setVerticesData('color',C,true);ribbon.setIndices(indices[0]);ribbon.hasVertexAlpha=true;ribbon.isPickable=false;ribbon.alwaysSelectAsActiveMesh=true;
  const material=new B.StandardMaterial('edge light '+weapon.spec.id,scene);material.disableLighting=true;material.emissiveColor=color;material.backFaceCulling=false;material.alphaMode=B.Engine.ALPHA_ADD;material.disableDepthWrite=true;ribbon.material=material;ribbon.setEnabled(false);
- let state=null,time=0,last=-Infinity,ready=false,enabled=false,preview=true,locked=false,mode=false,sampled=0;
+ let state=null,time=0,last=-Infinity,ready=false,enabled=false,preview=true,locked=false,mode=false,sampled=0,disposed=false;
  function draw(){const next=enabled&&preview;if(next!==mode){mode=next;ribbon.setIndices(indices[mode?1:0]);}if(!writeBladeRibbon(history,P,C,accent,mode)){ribbon.setEnabled(false);return false}ribbon.updateVerticesData('position',P);ribbon.updateVerticesData('color',C);ribbon.setEnabled(true);return true}
  const obs=scene.onBeforeRenderObservable.add(()=>{if(locked)return;
   if(!ready||!state||state.dead||Number.isFinite(state.stealthAlpha)&&state.stealthAlpha<.999||!(state.strike>0||state.cast)||!owner.isEnabled()||!weapon.mesh.isEnabled()){history.clear();ribbon.setEnabled(false);return}
@@ -36,12 +36,20 @@ export function installPremiumSakuraTrail(B,scene,weapon,owner){
   const sockets=weapon.endpoints;sockets.top.computeWorldMatrix(true);sockets.base.computeWorldMatrix(true);sockets.top.getAbsolutePosition().toArray(top);sockets.base.getAbsolutePosition().toArray(base);
   if(history.sample(base,top,time))sampled++;draw();
  });
- owner.onDisposeObservable.addOnce(()=>{scene.onBeforeRenderObservable.remove(obs);ribbon.dispose();material.dispose();ready=false});
+ const dispose=()=>{if(disposed)return;disposed=true;ready=false;state=null;history.clear();scene.onBeforeRenderObservable.remove(obs);ribbon.dispose();material.dispose();};
+ owner.onDisposeObservable.addOnce(dispose);
  const update=(h,t)=>{state=h;if(Number.isFinite(t))time=t;};
- update.prepare=async()=>{await material.forceCompilationAsync(ribbon);ready=true;return true};
+ update.prepare=async()=>{if(disposed)return false;await material.forceCompilationAsync(ribbon);if(disposed)return false;ready=true;return true};
+ update.dispose=dispose;
  update.setEnabled=on=>{enabled=on===true;if(locked)draw();return enabled};
  update.setPreview=on=>{preview=on===true;if(locked)draw();return preview};
  update.lockHistory=on=>{if(on){if(!ribbon.isEnabled()||history.count<2||history.movement()<.05)return false;locked=true;draw();return true}locked=false;history.clear();ribbon.setEnabled(false);return true};
  update.inspect=()=>({ready,enabled,preview,locked,active:ribbon.isEnabled(),count:history.count,movement:history.movement(),sampled,time,sourceSockets:[weapon.endpoints.base.name,weapon.endpoints.top.name],mesh:ribbon.name,material:material.name,indices:ribbon.getTotalIndices(),vertices:ribbon.getTotalVertices(),rows:history.snapshot()});
  return update;
+}
+
+// One bounded preparation attempt. A late compiler completion cannot re-enable a disposed trail.
+export async function preparePremiumTrail(trail,timeoutMs=4000){
+ let timer;try{const ok=await Promise.race([Promise.resolve().then(()=>trail.prepare()),new Promise(resolve=>{timer=setTimeout(()=>resolve(false),timeoutMs)})]);if(ok===true){trail.setEnabled(true);return true;}}catch(error){console.warn('Sakura premium trail warmup failed',error)}finally{clearTimeout(timer)}
+ trail.dispose();return false;
 }

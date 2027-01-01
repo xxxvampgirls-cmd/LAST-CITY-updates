@@ -1,3 +1,4 @@
+import {appendMineralGlowPools} from './mineral-outcrop.mjs';
 import {planCoverFireflies,appendCoverFireflies,tickCoverFireflies} from './living-night-cover-v2.mjs';
 // Visual-only Sakura night palette. Uses existing sun and hemisphere lights.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -45,7 +46,7 @@ export function createNatureMoon(B,scene,camera){
 }
 // One small terrain-following visual light-pool batch at existing lanterns.
 // It is not an extra dynamic point light and cannot alter gameplay.
-export function createNatureLanternPools(B,scene,layout,valley,{world=null,coverFireflies=false}={}){
+export function createNatureLanternPools(B,scene,layout,valley,{world=null,coverFireflies=false,mineralGlow=false}={}){
  const centers=[],P=[],C=[],N=[],I=[],sides=16;
  for(const a of layout){
   if(a.asset!=='lantern'||a.x<15||a.y<15||a.x>valley.S-15||a.y>valley.S-15)continue;
@@ -58,9 +59,12 @@ export function createNatureLanternPools(B,scene,layout,valley,{world=null,cover
   }
   for(let r=0;r<rings.length-1;r++)for(let j=0;j<sides;j++){let A=base+r*sides+j,B0=base+r*sides+(j+1)%sides,D=base+(r+1)*sides+j,E=base+(r+1)*sides+(j+1)%sides;I.push(A,D,B0,B0,D,E);}
  }
+ const mineral=mineralGlow?appendMineralGlowPools(layout,valley,P,C,N,I):null;
+ const mineralColors=mineral?.vertices?new Float32Array(C.slice(mineral.vertexStart*4)):null;
  const plan=planCoverFireflies(world,valley,{enabled:coverFireflies}),cover=appendCoverFireflies(plan,P,C,N,I);
- const mesh=new B.Mesh('Nature night warm lantern pools',scene),data=new B.VertexData();data.positions=P;data.normals=N;data.colors=C;data.indices=I;data.applyToMesh(mesh,!!cover);
+ const mesh=new B.Mesh('Nature night warm lantern pools',scene),data=new B.VertexData();data.positions=P;data.normals=N;data.colors=C;data.indices=I;data.applyToMesh(mesh,!!cover||!!mineralColors);
  const m=new B.StandardMaterial('Nature night warm lantern pools',scene);m.disableLighting=true;m.diffuseColor=B.Color3.White();m.emissiveColor=B.Color3.White();m.specularColor=B.Color3.Black();m.transparencyMode=B.Material.MATERIAL_ALPHABLEND;m.disableDepthWrite=true;m.backFaceCulling=false;
  mesh.material=m;mesh.useVertexColors=true;mesh.hasVertexAlpha=true;mesh.isPickable=false;mesh.setEnabled(false);
- return{mesh,material:m,update(q){const a=q?.moonStrength||0;m.alpha=a*.72;mesh.setEnabled(a>.01&&centers.length>0)},tick(q,time,wallMs){return tickCoverFireflies(B,mesh,cover,q,time,wallMs)},info(){return {count:centers.length,triangles:I.length/3,enabled:mesh.isEnabled(),alpha:m.alpha,...(coverFireflies?{coverFireflies:{version:'2',enabled:!!cover,reason:cover?null:plan.reason||'existing mesh bounds rejected',count:cover?.plan.flies.length||0,triangles:cover?.plan.triangles||0,uploads:cover?.uploads||0}}:{})}},dispose(){mesh.dispose();m.dispose()}};
+ let mineralEnabled=!!mineralColors;
+ return{mesh,material:m,setMineralGlow(on){if(!mineralColors||mineralEnabled===!!on)return;mineralEnabled=!!on;const c=mineralColors.slice();if(!on)for(let i=3;i<c.length;i+=4)c[i]=0;mesh.geometry.updateVerticesDataDirectly(B.VertexBuffer.ColorKind,c,mineral.vertexStart*4,false);},update(q){const a=q?.moonStrength||0;m.alpha=a*.72;mesh.setEnabled(a>.01&&centers.length>0)},tick(q,time,wallMs){return tickCoverFireflies(B,mesh,cover,q,time,wallMs)},info(){return {count:centers.length,triangles:I.length/3,enabled:mesh.isEnabled(),alpha:m.alpha,...(mineral?{mineralGlow:{...mineral,enabled:mineralEnabled,triangles:mineral.count*32}}:{}),...(coverFireflies?{coverFireflies:{version:'2',enabled:!!cover,reason:cover?null:plan.reason||'existing mesh bounds rejected',count:cover?.plan.flies.length||0,triangles:cover?.plan.triangles||0,uploads:cover?.uploads||0}}:{})}},dispose(){mesh.dispose();m.dispose()}};
 }
