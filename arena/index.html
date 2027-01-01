@@ -1298,8 +1298,13 @@ function point(x,y){return{x:x*S,y:y*S}}
 function segmentDist(p,a,b){let dx=b.x-a.x,dy=b.y-a.y,k=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1);return D(p,{x:a.x+dx*k,y:a.y+dy*k})}
 function pathDist(p,path){return Math.min(...path.slice(1).map((b,i)=>segmentDist(p,path[i],b)))}
 function pathlen(p){return p.len??(p.len=p.slice(1).reduce((n,z,i)=>n+D(z,p[i]),0))}
-function along(p,f){let s=clamp(f,0,1)*pathlen(p);for(let i=1;i<p.length;i++){let l=D(p[i-1],p[i]);if(s<=l){let a=p[i-1],b=p[i];return{x:a.x+(b.x-a.x)*s/l,y:a.y+(b.y-a.y)*s/l}}s-=l}return {...p.at(-1)}}
-function closestF(p,path){let best=0,d=Infinity,travel=0;for(let i=1;i<path.length;i++){let a=path[i-1],b=path[i],dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(!L)continue;let t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(L*L),0,1),dd=(p.x-a.x-dx*t)**2+(p.y-a.y-dy*t)**2;if(dd<d){d=dd;best=travel+L*t}travel+=L}return travel?best/travel:0}
+// Static Sakura lane segment lengths are prepared once after the river layout.
+ // The coordinates are checked before each reuse; every other path/changed segment retains the old calculation.
+let laneGeometry=new WeakMap();
+function prepareLaneGeometry(map,lanes){laneGeometry=new WeakMap();if(map!==0)return;for(const p of lanes){const segments=[];for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i];segments[i]={ax:a.x,ay:a.y,bx:b.x,by:b.y,along:D(a,b),project:Math.hypot(b.x-a.x,b.y-a.y)}}laneGeometry.set(p,segments)}}
+function laneLength(segment,a,b){return segment&&segment.ax===a.x&&segment.ay===a.y&&segment.bx===b.x&&segment.by===b.y?segment:null}
+function along(p,f){let s=clamp(f,0,1)*pathlen(p),segments=laneGeometry.get(p);for(let i=1;i<p.length;i++){let l=laneLength(segments?.[i],p[i-1],p[i])?.along??D(p[i-1],p[i]);if(s<=l){let a=p[i-1],b=p[i];return{x:a.x+(b.x-a.x)*s/l,y:a.y+(b.y-a.y)*s/l}}s-=l}return {...p.at(-1)}}
+function closestF(p,path){let best=0,d=Infinity,travel=0,segments=laneGeometry.get(path);for(let i=1;i<path.length;i++){let a=path[i-1],b=path[i],dx=b.x-a.x,dy=b.y-a.y,L=laneLength(segments?.[i],a,b)?.project??Math.hypot(dx,dy);if(!L)continue;let t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(L*L),0,1),dd=(p.x-a.x-dx*t)**2+(p.y-a.y-dy*t)**2;if(dd<d){d=dd;best=travel+L*t}travel+=L}return travel?best/travel:0}
 function obj(p,kind,team,hp,extra={}){return{...p,kind,team,hp,max:hp,cd:0,...extra}}
 const stableFoxOwners=Array.from({length:10},(_,id)=>({id}));
 const visiblePartyFoxes=[];
@@ -1455,7 +1460,7 @@ function reset(n=idx){setThirdPerson(false);iceWind.reset();windNotice=0;iceWeat
 
 let top=ARENA_TOP_PATHS[n].map(p=>point(...p));let mid=[[.1,.9],[.32,.68],[.5,.5],[.68,.32],[.9,.1]].map(p=>point(...p));paths=[top,mid,top.map(mirror).reverse()];
 const strategyArena=STRATEGIC_ARENAS[n];cross=(strategyArena?.cross??[[[.16,.59],[.30,.52],[.40,.40],[.55,.24],[.66,.13]],[[.11,.31],[.25,.33],[.39,.41],[.48,.52]],[[.29,.69],[.40,.58],[.40,.40],[.30,.28]]]).map(a=>a.map(p=>point(...p)));cross=cross.concat(cross.map(p=>p.map(mirror).reverse()));
-for(let lane of paths){lane.unshift(point(.055,.945));lane.push(point(.945,.055));}river=n===0&&!new URLSearchParams(location.search).has('legacyWorld')?riverLayout({size:S,paths,bridgeExperiment:bridgeExperimental&&mode==='classic'&&!guide}):null;
+for(let lane of paths){lane.unshift(point(.055,.945));lane.push(point(.945,.055));}river=n===0&&!new URLSearchParams(location.search).has('legacyWorld')?riverLayout({size:S,paths,bridgeExperiment:bridgeExperimental&&mode==='classic'&&!guide}):null;prepareLaneGeometry(n,paths);
 bases=[obj(point(.055,.945),'base',0,1900),obj(point(.945,.055),'base',1,1900)];towers=[];for(let lane=0;lane<3;lane++)for(let team=0;team<2;team++)for(let i=0;i<3;i++){let f=[.17,.30,.43][i];const p=along(paths[lane],team?1-f:f),next=along(paths[lane],team?1-f-.006:f+.006),angle=Math.atan2(next.y-p.y,next.x-p.x);towers.push(obj(p,'tower',team,600,{lane,rank:i,angle}))}
 // Each team has an identical set, rotated 180 degrees. Shared boss sites rotate into each other.
 let sites=[[.24,.56,'Скарабей','gold'],[.27,.24,'Плазмозверь','red'],[.51,.27,'Энергоголем','blue'],[.40,.18,'Киберволк','xp'],[.20,.42,'Дрон-охотник','xp'],[.39,.51,'Рудный жук','gold']];camps=[];for(let i=0;i<M.camps;i++){let [x,y,name,type]=sites[i],p=n===0?point(...([[750/3000,1730/3000],[830/3000,712/3000],[1490/3000,770/3000],[x,y],[x,y],[1115/3000,1515/3000]][i])):point(...strategyArena.camps[i]);for(let t=0;t<2;t++)camps.push(obj(t?mirror(p):p,'camp',2,130,{name,type,owner:t,resp:0,agg:0,species:name==='Киберволк'?'cyberwolf':name==='Скарабей'?'scarab':name==='Плазмозверь'?'plasmabeast':name==='Дрон-охотник'&&window.ClassicHunterDrone?'hunterdrone':null}))}
