@@ -1,4 +1,5 @@
-import {appendMineralGlowPools} from './mineral-outcrop.mjs';
+import {livingPoolColor} from './living-night-palette.mjs?v=1';
+import {appendMineralGlowPools} from './mineral-outcrop.mjs?v=living-night1';
 import {planCoverFireflies,appendCoverFireflies,tickCoverFireflies} from './living-night-cover-v2.mjs';
 // Visual-only Sakura night palette. Uses existing sun and hemisphere lights.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -46,7 +47,7 @@ export function createNatureMoon(B,scene,camera){
 }
 // One small terrain-following visual light-pool batch at existing lanterns.
 // It is not an extra dynamic point light and cannot alter gameplay.
-export function createNatureLanternPools(B,scene,layout,valley,{world=null,coverFireflies=false,mineralGlow=false}={}){
+export function createNatureLanternPools(B,scene,layout,valley,{world=null,coverFireflies=false,mineralGlow=false,livingPalette=false}={}){
  const centers=[],P=[],C=[],N=[],I=[],sides=16;
  for(const a of layout){
   if(a.asset!=='lantern'||a.x<15||a.y<15||a.x>valley.S-15||a.y>valley.S-15)continue;
@@ -55,11 +56,11 @@ export function createNatureLanternPools(B,scene,layout,valley,{world=null,cover
   const rings=inGarden?[0,12,26,44]:[0,11,24,39],alpha=inGarden?[.325,.275,.092,0]:[.29,.24,.085,0],base=P.length/3;
   for(let r=0;r<rings.length;r++)for(let j=0;j<sides;j++){
    const ang=j*2*Math.PI/sides,rad=Math.max(.3,rings[r]),x=a.x+rad*Math.cos(ang),z=a.y+rad*Math.sin(ang);
-   P.push(x,valley.land(x,z)+.62,z);C.push(1,.63+.11*r/3,.23+.08*r/3,alpha[r]);N.push(0,1,0);
+   P.push(x,valley.land(x,z)+.62,z);C.push(...(livingPalette?livingPoolColor(r/3):[1,.63+.11*r/3,.23+.08*r/3]),alpha[r]);N.push(0,1,0);
   }
   for(let r=0;r<rings.length-1;r++)for(let j=0;j<sides;j++){let A=base+r*sides+j,B0=base+r*sides+(j+1)%sides,D=base+(r+1)*sides+j,E=base+(r+1)*sides+(j+1)%sides;I.push(A,D,B0,B0,D,E);}
  }
- const mineral=mineralGlow?appendMineralGlowPools(layout,valley,P,C,N,I):null;
+ const mineral=mineralGlow?appendMineralGlowPools(layout,valley,P,C,N,I,livingPalette):null;
  const mineralColors=mineral?.vertices?new Float32Array(C.slice(mineral.vertexStart*4)):null;
  const plan=planCoverFireflies(world,valley,{enabled:coverFireflies}),cover=appendCoverFireflies(plan,P,C,N,I);
  const mesh=new B.Mesh('Nature night warm lantern pools',scene),data=new B.VertexData();data.positions=P;data.normals=N;data.colors=C;data.indices=I;data.applyToMesh(mesh,!!cover||!!mineralColors);

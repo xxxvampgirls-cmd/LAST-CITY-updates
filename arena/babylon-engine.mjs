@@ -1,3 +1,4 @@
+import {livingNightPalette} from './living-night-palette.mjs?v=1';
 import {premiumCombatFlag} from './premium-combat-profile.mjs?v=1';
 import {installPremiumSakuraTrail,preparePremiumTrail} from './premium-sakura-blade.mjs?v=2';
 import {installPhoneShaderOwners} from './phone-shader-owners.mjs?v=1';
@@ -64,7 +65,7 @@ import {deathVisual,makeCorpseContact} from './classic-hero-death.mjs?v=1';
 import {loadLibrary,loadFinal04MaykLibrary,bindCast,playCast,impactDelay} from './classic-motion.mjs?v=character-package1';
 window.classicImpactDelay=impactDelay;
 import {loadClassicRonin} from './classic-ronin.mjs?v=137';
-import {createClassicWorld} from './classic-world.mjs?v=sakura-ground1';
+import {createClassicWorld} from './classic-world.mjs?v=living-night1';
 import {dayNightAt} from './classic-day-night.mjs?v=1';
 window.ClassicDayNight=Object.freeze({sample:dayNightAt});
 
@@ -117,7 +118,7 @@ function create(canvas,providedEngine=null){
   const slot=mode!=='dynamic'?0:cycle>=70&&cycle<=220?'day':cycle>=370&&cycle<=430?'night':Math.floor(v.time*12);
   const key=w.id+':'+mode+':'+slot;
   if(key!==lastSkyKey){
-   const q=(cinematicNight?cinematicNightSample:natureNightSample)(dayNightAt(v.time,mode),w.index===0&&natureNightEnabled&&settings.get('nature2')==='1');lastSkyKey=key;skySample=q;
+   let q=(cinematicNight?cinematicNightSample:natureNightSample)(dayNightAt(v.time,mode),w.index===0&&natureNightEnabled&&settings.get('nature2')==='1');if(w.index===0&&settings.get('livingNightPalette')==='1')q=livingNightPalette(q);lastSkyKey=key;skySample=q;
    if(w.index!==0){const tint=[[1,1,1],[.84,.95,1],[1,.91,.78],[.94,.98,1],[.95,1,.88]][w.index]||[1,1,1];q.hemiColor=q.hemiColor.map((c,i)=>c*tint[i]);q.sunColor=q.sunColor.map((c,i)=>c*tint[i]);q.hemiIntensity=Math.max(.68,q.hemiIntensity);}
    if(fortArt)fortArt.emission.level=.06+.70*(q.audioNight||0);
    hemi.diffuse.set(...q.hemiColor);hemi.groundColor.set(...q.ground);hemi.intensity=q.hemiIntensity;

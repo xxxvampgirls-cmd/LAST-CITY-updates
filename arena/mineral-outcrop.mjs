@@ -1,3 +1,4 @@
+import {livingMineralHue} from './living-night-palette.mjs?v=1';
 import {copyStaticVertexData} from './vertex-data-safe.mjs';
 // Original natural ore at existing decorative camp-marker sites. This is
 // render-only: no collision, reward, camp, resource, navigation or light code.
@@ -51,19 +52,19 @@ export function buildMineralOutcrop(kind,source){
 // 128 bytes, two distinct bilinear ramps. Black first texel protects moss and
 // rock. No emission from stone, no point lights, no external textures.
 const mineralHue={jade:[.78,.96,.32],amethyst:[1,.48,.76]};
-export function mineralGlowPixels(){
+export function mineralGlowPixels(living=false){
  const a=new Uint8Array(16*2*4);for(const [row,key] of ['jade','amethyst'].entries())for(let x=0;x<16;x++){
-  const t=(x/15)**1.35,k=(row*16+x)*4;for(let c=0;c<3;c++)a[k+c]=Math.round(255*t*mineralHue[key][c]);a[k+3]=255;
+  const t=(x/15)**(living?1.1:1.35),k=(row*16+x)*4,hue=living?livingMineralHue(key):mineralHue[key];for(let c=0;c<3;c++)a[k+c]=Math.round(255*t*hue[c]);a[k+3]=255;
  }return a;
 }
 export function mineralGlowLevel(sky){const t=clamp(Number.isFinite(sky?.moonStrength)?sky.moonStrength:0,0,1);return .92*t*t*(3-2*t);}
 // Add subtle terrain-following colored spill into the EXISTING lamp/cover
 // pool mesh at deterministic decorative marker sites. No gameplay inputs.
-export function appendMineralGlowPools(layout,valley,P,C,N,I){
+export function appendMineralGlowPools(layout,valley,P,C,N,I,living=false){
  const start=P.length/3,centers=[],sides=8;
  for(const a of layout){
-  const color=mineralHue[a.asset];if(!color||![a.x,a.y,a.r].every(finite)||a.r<=0||a.x<35||a.y<35||a.x>valley.S-35||a.y>valley.S-35||centers.some(p=>Math.hypot(p.x-a.x,p.y-a.y)<12))continue;
-  const radius=clamp(a.r*2.35,16,32),base=P.length/3,rows=[.17,.10,0],radii=[.5,radius*.52,radius];
+  const color=living?livingMineralHue(a.asset):mineralHue[a.asset];if(!color||![a.x,a.y,a.r].every(finite)||a.r<=0||a.x<35||a.y<35||a.x>valley.S-35||a.y>valley.S-35||centers.some(p=>Math.hypot(p.x-a.x,p.y-a.y)<12))continue;
+  const radius=clamp(a.r*2.35,16,32),base=P.length/3,rows=living?[.23,.13,0]:[.17,.10,0],radii=[.5,radius*.52,radius];
   const points=[];for(let r=0;r<3;r++)for(let j=0;j<sides;j++){const angle=j*TAU/sides,x=a.x+radii[r]*Math.cos(angle),z=a.y+radii[r]*Math.sin(angle),y=valley.land(x,z)+.64;points.push([x,y,z,r]);}
   if(!points.every(p=>p.slice(0,3).every(finite)))continue;
   centers.push({x:a.x,y:a.y,key:a.asset,radius});
