@@ -1,0 +1,74 @@
+// Actual source pilot: cover entry/exit and both camera shaders. No test-side
+// material/visibility mutations. Placement and phase are fixture-controlled;
+// all presentation uses the game's existing draw and hidden/stealth rules.
+import {writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+export async function captureOniCoverWorldResources(p,output,head){
+ const r={scope:'Actual Oni runtime and exact scene resource IDs across first and repeat identical camera/site traversal; no material override, no phone FPS claim',head,frames:[],gates:{},errors:[]};
+ try{
+ const q=await p.evaluate(()=>{
+  const canvas=$('artScene'),B=BABYLON,scene=B.Engine.Instances.flatMap(e=>e.scenes).find(s=>!s.isDisposed&&s.getEngine().getRenderingCanvas()===canvas),engine=scene?.getEngine();
+  if(!scene||!active3D||player.i!==3||player.team!==0||!alive(player)||kickoffActive())throw Error('actual native Oni unavailable');
+  const root=scene.getTransformNodeByName('custom-hero-3'),mesh=root?.getChildMeshes()?.find(m=>m.name==='node0'&&m.getTotalVertices()>0),mat=mesh?.material;
+  if(!mesh||!mat||mat.getClassName()!=='PBRMaterial')throw Error('actual exact body missing');
+  const info=()=>modernRenderer.info().oniCoverBinding??null,initial=info();
+  const keys=[...(initial?.rows??[]),...(initial?.coverAlpha?.rows??[])];
+  const cache=()=>keys.map(k=>{const e=engine._compiledEffects?.[k.key];return {key:k.key,camera:k.camera,ready:e?._isReady===true&&e.key===k.key&&e.defines===k.key.slice('pbr+pbr@'.length)}});
+  const pre=cache(),timing=window.__lcMobileTerrainTiming?.engineStages??[],ready=initial?.active===true&&initial.coverAlpha?.active===true&&keys.length===4&&new Set(keys.map(k=>k.key)).size===4&&pre.every(x=>x.ready);
+  if(!ready)return {initial,pre,timing,frames:[],requests:[],ready:false};
+  const inside={x:1662.564080803029,y:2546.746190251444};
+  if(!free(inside.x,inside.y,heroRadius(player))||!inCover(inside))throw Error('archived cover not legal');
+  let outside=null;
+  for(const distance of [45,65,90,120,150])for(let i=0;i<16&&!outside;i++){const x=inside.x+distance*Math.cos(i*Math.PI/8),y=inside.y+distance*Math.sin(i*Math.PI/8);if(!inCover({x,y})&&free(x,y,heroRadius(player))&&lineClear(inside,{x,y}))outside={x,y}}
+  if(!outside)throw Error('no adjacent legal outside point');
+  const old={time,renderClock,paused,freezeUntil,accumulator,animations:scene.animationsEnabled};
+  const worldKey=x=>String(x??'').match(/^(tower|base):[01]:-?\d+(?:\.\d+)?:-?\d+(?:\.\d+)?/)?.[0]??null;
+  const ancestry=m=>{const a=[];for(let n=m;n&&a.length<30;n=n.parent)a.push(n.name);return a};
+  const snapshotResources=()=>{
+   const rows=[],matOwners=new Map(),texOwners=new Map();
+   for(const m of scene.meshes){const chain=ancestry(m);rows.push({type:'mesh',id:m.uniqueId,name:m.name,owner:chain.map(worldKey).find(Boolean)??null,heroOwner:chain.includes('custom-hero-3')});if(m.material){const a=matOwners.get(m.material)??[];a.push(...chain);matOwners.set(m.material,a)}}
+   for(const m of scene.materials){const owners=matOwners.get(m)??[];rows.push({type:'material',id:m.uniqueId,name:m.name,owner:worldKey(m.name)??owners.map(worldKey).find(Boolean)??null,heroOwner:owners.includes('custom-hero-3')});for(const t of m.getActiveTextures?.()??[]){const a=texOwners.get(t)??[];a.push(m.name,...owners);texOwners.set(t,a)}}
+   for(const t of scene.textures){const owners=texOwners.get(t)??[];rows.push({type:'texture',id:t.uniqueId,name:t.name,owner:worldKey(t.name)??owners.map(worldKey).find(Boolean)??null,heroOwner:t===mat.albedoTexture||t===mat.emissiveTexture||owners.includes('custom-hero-3')})}
+   for(const l of scene.lights)rows.push({type:'light',id:l.uniqueId,name:l.name,owner:null,heroOwner:false});
+   const map=new Map(rows.map(x=>[x.type+':'+x.id,x]));if(rows.some(x=>!Number.isFinite(x.id))||map.size!==rows.length)throw Error('actual resource identity not unique');return map;
+  };
+  let priorResources=snapshotResources();const starting=[...priorResources.keys()].sort(),heroStarting=[...priorResources].filter(([,x])=>x.heroOwner).map(([k])=>k).sort();
+  const originalCreate=engine.createEffect,requests=[],frames=[];let activeName=null,globalBefore=0,globalAfter=0;
+  const before=engine.onBeforeShaderCompilationObservable.add(()=>globalBefore++),after=engine.onAfterShaderCompilationObservable.add(()=>globalAfter++);
+  engine.createEffect=function(...args){const d=args[4]??args[1]?.defines,k=keys.find(k=>k.key==='pbr+pbr@'+d),family=args[0];if(!k||!(family==='pbr'||family?.vertex==='pbr'&&family?.fragment==='pbr'))return originalCreate.apply(this,args);const previous=engine._compiledEffects?.[k.key],wasReady=previous?._isReady===true,result=originalCreate.apply(this,args);requests.push({frame:activeName,key:k.key,cacheHit:wasReady&&result===previous&&result?.key===k.key});return result};
+  const capture=(name,at,third,clock)=>{
+   activeName=name;const compileBefore=globalBefore,compileAfter=globalAfter;time=renderClock=clock;Object.assign(player,{...at,angle:7*Math.PI/4});rememberPose(player);Object.assign(cam,at);rememberPose(cam);cameraFree=false;setThirdPerson(third);cameraZoom=cameraGoal=.78;thirdPose=null;
+   const expectedHidden=at===inside;
+   if(hidden(player)!==expectedHidden)throw Error('actual cover rule did not match location');
+   let got;const observer=scene.onAfterRenderObservable.addOnce(()=>{
+    const sub=mesh.subMeshes?.[0],effect=sub?.effect??sub?._drawWrapper?.effect,cam=scene.activeCamera,mode=cam.mode===B.Camera.PERSPECTIVE_CAMERA?'third-person':'overhead',status=info(),row=(expectedHidden?status?.coverAlpha?.rows:status?.rows)?.find(x=>x.camera===mode);
+    const current=snapshotResources(),added=[...current].filter(([k])=>!priorResources.has(k)).map(([,v])=>v),removed=[...priorResources].filter(([k])=>!current.has(k)).map(([,v])=>v);
+    const identities=[...current.keys()].sort(),heroIdentities=[...current].filter(([,x])=>x.heroOwner).map(([k])=>k).sort();priorResources=current;
+    const keepImage=['warm-night-cover-overhead','warm-night-cover-third','steady-night-cover-overhead','steady-night-cover-third'].includes(name);
+    got={name,image:keepImage?canvas.toDataURL('image/png').split(',')[1]:null,added,removed,identities,heroIdentities,compileDelta:[globalBefore-compileBefore,globalAfter-compileAfter],resolution:[canvas.width,canvas.height],phase:modernRenderer.info().dayNight?.phase,mode,third,hidden:hidden(player),expectedHidden,stealthAlpha:stealthVisual(player).alpha,visibility:mesh.visibility,materialAlpha:mat.alpha,transparency:mat.transparencyMode,needsBlend:mat.needAlphaBlendingForMesh(mesh),expectedKey:row?.key??null,actualKey:effect?.key??null,actualDefines:effect?.defines??null,cacheReady:effect?._isReady===true&&engine._compiledEffects?.[effect.key]===effect,live:status?.coverAlpha?.live??false,holdReason:status?.coverAlpha?.holdReason??status?.holdReason??null,hp:player.hp,gold:player.gold,ult:player.ult,location:[player.x,player.y],resources:[scene.meshes.length,scene.materials.length,scene.textures.length,scene.lights.length],draws:engine._drawCalls?.current??null,indices:scene.getActiveIndices()};
+   });try{draw()}finally{scene.onAfterRenderObservable.remove(observer)}if(!got)throw Error('native game frame absent '+name);frames.push(got);activeName=null;
+  };
+  try{
+   clearAttack();route=[];cameraFree=false;freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;paused=true;scene.animationsEnabled=false;
+   for(const cycle of ['warm','steady']){
+    capture(cycle+'-night-outside-overhead',outside,false,353.5166666666738);
+    capture(cycle+'-night-cover-overhead',inside,false,353.5166666666738);
+    capture(cycle+'-night-cover-third',inside,true,353.5166666666738);
+    capture(cycle+'-night-outside-third',outside,true,353.5166666666738);
+    capture(cycle+'-day-cover-third',inside,true,120);
+    capture(cycle+'-day-cover-overhead',inside,false,120);
+    capture(cycle+'-day-outside-overhead',outside,false,120);
+   }
+   return {initial,pre,timing,frames,requests,ready,globalBefore,globalAfter,post:cache(),inside,outside,final:info(),starting,heroStarting};
+  }finally{engine.createEffect=originalCreate;engine.onBeforeShaderCompilationObservable.remove(before);engine.onAfterShaderCompilationObservable.remove(after);time=old.time;renderClock=old.renderClock;paused=old.paused;freezeUntil=old.freezeUntil;accumulator=old.accumulator;scene.animationsEnabled=old.animations}
+ });
+ const {frames,...meta}=q;Object.assign(r,meta);
+ for(const f of frames){const {image,...m}=f,name=m.name+'.png';if(image){const b=Buffer.from(image,'base64');writeFileSync(join(output,name),b,{flag:'wx'});r.frames.push({...m,name,native:true,backend:'WebGL',sha256:createHash('sha256').update(b).digest('hex')})}else r.frames.push({...m,name,native:true,backend:'WebGL',sha256:null})}
+ const first=r.frames[0],warm=r.frames.slice(0,7),steady=r.frames.slice(7),added=warm.flatMap(f=>f.added),removed=warm.flatMap(f=>f.removed),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const groups={};for(const x of added){const k=x.owner??'UNKNOWN';const q=groups[k]??={mesh:0,material:0,texture:0,light:0};q[x.type]++}
+ r.resourceWitness={groups,addedCount:added.length,removedCount:removed.length,firstTraversalDrift:warm.some(f=>!eq(f.resources,first.resources)),warmEnd:warm.at(-1)?.resources,steadyEnd:steady.at(-1)?.resources,warmCompiles:warm.reduce((n,f)=>n+f.compileDelta[0],0),steadyCompiles:steady.reduce((n,f)=>n+f.compileDelta[0],0)};
+ r.gates={fourPrepared:r.ready===true,cachedBeforeAfter:r.pre.length===4&&r.pre.every(x=>x.ready)&&r.post?.length===4&&r.post.every(x=>x.ready),nativeTransitions:r.frames.length===14&&r.frames.every(f=>f.phase===f.name.split('-')[1]&&f.mode===(f.third?'third-person':'overhead')&&f.hidden===f.expectedHidden),actualVisibility:r.frames.length===14&&r.frames.every(f=>Math.abs(f.visibility-(f.expectedHidden ? .45 : 1))<1e-6&&Math.abs(f.stealthAlpha-(f.expectedHidden ? .45 : 1))<1e-6&&f.materialAlpha===1&&f.needsBlend===f.expectedHidden&&f.transparency===(f.expectedHidden?2:0)&&f.live===f.expectedHidden),exactLiveShaders:r.frames.length===14&&r.frames.every(f=>f.cacheReady&&f.actualKey===f.expectedKey&&f.actualDefines===f.expectedKey?.slice('pbr+pbr@'.length)&&!f.holdReason),noOwnerColdCompile:r.requests.length>0&&r.requests.every(x=>x.cacheHit),preservedAuthority:r.frames.length===14&&r.frames.every(f=>f.hp===first.hp&&f.gold===first.gold&&f.ult===first.ult),worldResourceAttribution:added.length>0&&removed.length===0&&added.every(x=>x.owner&&!x.heroOwner)&&Object.values(groups).every(x=>x.mesh>0&&x.material===2&&x.texture===1&&x.light===0),heroOwnershipStable:r.frames.length===14&&r.frames.every(f=>eq(f.heroIdentities,r.heroStarting)),warmedResourceIdentityStable:steady.length===7&&steady.every(f=>f.added.length===0&&f.removed.length===0&&eq(f.identities,warm.at(-1).identities)),steadyNoGlobalCompile:steady.length===7&&steady.every(f=>f.compileDelta[0]===0&&f.compileDelta[1]===0)};
+ }catch(e){r.errors.push(String(e.stack||e))}
+ return r;
+}
