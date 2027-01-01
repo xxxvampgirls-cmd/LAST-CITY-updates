@@ -11,7 +11,7 @@ permissions:
   actions: read
 jobs:
   targeted:
-    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-wreck-preflight' || github.event.pull_request.head.ref == 'dot/qa-next5-compact-rail') && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-wreck-preflight' || github.event.pull_request.head.ref == 'dot/qa-next5-compact-rail' || github.event.pull_request.head.ref == 'dot/qa-next5-nav-goal') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Next5-Compact-Rail-HUD]' <<< "$subject"; then
+          if grep -Fq '[Next5-Nav-Goal-AB]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next5-nav-goal-ab" >> "$GITHUB_OUTPUT"
+            echo "base=0c2144c5b78dbf087a9d1095335b9775d0d0e83f" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next5-Compact-Rail-HUD]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next5-compact-rail" >> "$GITHUB_OUTPUT"
             echo "base=69f023828876137831f70cc7e091e19096751154" >> "$GITHUB_OUTPUT"
@@ -169,7 +173,10 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
           node --test tests/classic-production-preview.test.mjs
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "next5-compact-rail" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next5-nav-goal-ab" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/nav-goal-reuse.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-next5-nav-goal-ab.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next5-compact-rail" ]; then
             node --test tests/smart-combat-ui/character-combat-package/phase3-compact-branches.test.mjs tests/smart-combat-ui/character-combat-package/compact-rail-real667.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-next5-compact-rail.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "next5-match" ]; then
