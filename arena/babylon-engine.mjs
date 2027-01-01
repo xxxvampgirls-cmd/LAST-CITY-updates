@@ -71,7 +71,7 @@ window.ClassicDayNight=Object.freeze({sample:dayNightAt});
 
 import {createPaintKit} from './paint-engine.mjs?v=100';
 import {loadReferenceHero} from './ftm-reference.mjs?v=100';
-import {createAtmosphere} from './atmosphere.mjs?v=combat-profile1';
+import {createAtmosphere} from './atmosphere.mjs?v=living-combat1';
 import {makeStudioMaterials} from './studio-materials.mjs?v=91';
 import {makeRoninPrototype} from './ronin-prototype.mjs?v=101';
 import {makeFoxPrototype,loadAnimatedFox} from './fox-prototype.mjs?v=fox-shelter1';
