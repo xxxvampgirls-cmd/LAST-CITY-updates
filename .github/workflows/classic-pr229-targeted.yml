@@ -35,6 +35,10 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=plasma-natural-growth" >> "$GITHUB_OUTPUT"
             echo "base=0b94fdeff6cbc54ef0104933f2feccbbb13832fd" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next235-River-Fauna-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next235-river-fauna" >> "$GITHUB_OUTPUT"
+            echo "base=bdcdc7ca4fe7ac03380a7073582b0833edad9c52" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Next235-Motion-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next235-motion-native" >> "$GITHUB_OUTPUT"
