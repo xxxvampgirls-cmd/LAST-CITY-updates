@@ -44,7 +44,7 @@ export async function bindLiveShrine({B,scene,batch,bytes,manifest,captureWitnes
  const q=batch.ordinaryShrineGround,m=batch.mesh,native={positions:m.getVerticesData(B.VertexBuffer.PositionKind),normals:m.getVerticesData(B.VertexBuffer.NormalKind),colors:m.getVerticesData(B.VertexBuffer.ColorKind),indices:m.getIndices(),uvs:m.getVerticesData(B.VertexBuffer.UVKind)},witness=captureWitness(SHRINE.id);
  const prepared=await prepareShrineVisual({bytes,manifest,native,groundResult:q,contactWitness:witness,groundWorld,material:m.material});
  if(shrineBatchIdentity(batch)!==site||!captureWitness(SHRINE.id)?.ok)throw Error('live source changed during binding');
- const r=createShrineRenderer({B,scene,batch,prepared,shadow}),v=createAcceptedShrineVisual(prepared,{authoritySHA:AUTHORITY_SHA,isSiteVisible:()=>r.status().mode==='opaque'});r.setMode('opaque');
+ const r=createShrineRenderer({B,scene,batch,prepared,shadow}),v=createAcceptedShrineVisual(prepared,{authoritySHA:AUTHORITY_SHA,isSiteVisible:()=>r.status().mode==='opaque',accentEnabled:new URLSearchParams(globalThis.location?.search||'').get('livingShrineDust')==='1'});r.setMode('opaque');
  const init=v.consume(initialSnapshot);if(!init.ok){r.dispose();throw Error(init.reason)}
  let active=false,disabled=false,lastTime=null;
  const contactAudit=new URLSearchParams(globalThis.location?.search||'').get('ordinaryShrineNativeAudit')==='1';

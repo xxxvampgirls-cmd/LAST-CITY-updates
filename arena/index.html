@@ -2030,6 +2030,7 @@ let livingShrineState=null;
 const LIVING_SHRINE_SOLAR_FX=LIVING_SHRINE_ENABLED&&(combatProfileQuery.has('premiumEffectFactory')?combatProfileQuery.get('premiumEffectFactory')==='1':combatProfileOn)&&combatProfileQuery.get('premiumSolarGround')==='1';
 let livingShrineFXConsumer=null;
 const LIVING_SHRINE_VISUAL=LIVING_SHRINE_ENABLED&&new URLSearchParams(location.search).get('livingShrineVisual')==='1'&&new URLSearchParams(location.search).get('ordinaryShrineGround')==='1';
+const LIVING_SHRINE_DUST=LIVING_SHRINE_VISUAL&&new URLSearchParams(location.search).get('livingShrineDust')==='1';
 let livingShrineAutoSerial=null;
 let livingShrineVisualReadySerial=null,livingShrineVisualAttempt=null,livingShrineVisualLastId=0,livingShrineVisualCalls=0,livingShrineVisualLast=null;
 function livingShrineVisualSceneReady(){return LIVING_SHRINE_VISUAL&&inMatch&&!over&&!assetLoading&&active3D&&modernBackend==='babylon'&&preparedSerial===modernSerial&&modernRenderer?.riggedHeroes&&modernRenderer.renderedFrames>0}
@@ -2059,6 +2060,9 @@ function livingShrineVisualAcceptedReceipt(state,event){
   if(![origin.x,origin.y].every(Number.isFinite))throw Error('resolved caster origin invalid');
   const receipt=window.LAST_CITY_LIVING_SHRINE_PILOT.snapshot(),r=window.consumeLivingShrineReceipt(receipt,origin);
   livingShrineVisualLast={serial:state.serial,id:event.shrineId,origin,result:r??null};
+  if(r?.ok&&r.changed&&LIVING_SHRINE_DUST&&r.accent&&r.accent.id===event.shrineId&&window.livingShrineVisualStatus?.()?.mode==='opaque'){
+   const a=r.accent;fx.push({a:{x:a.x,y:a.z},mode:'shrine-fracture-accent',fracture:a,life:.46,max:.46});
+  }
   if(!r?.ok)livingShrineVisualReadySerial=null;
  }catch(e){livingShrineVisualLast={serial:state.serial,id:event.shrineId,origin,error:String(e.message||e)};livingShrineVisualReadySerial=null;}
 }
@@ -3208,6 +3212,7 @@ function renderModern3D(detail){
  const combatFx=[],effects=[],towerDust=[];
  for(let i=fx.length-1;i>=0;i--){
   const f=fx[i];
+  if(f.mode==='shrine-fracture-accent'&&window.livingShrineVisualStatus?.()?.mode!=='opaque')continue;
   if(f.towerDust){if(towerDust.length<4&&nearScreen(f.a))towerDust.push(f);continue}
   const combat=(!f.float||f.healCue)&&!f.readability&&combatFx.length<48;
   if((combat||f.radius)&&nearScreen(f.a)){

@@ -69,6 +69,21 @@ function ribbon(B,scene){
  v.positions=p;v.colors=c;v.indices=ix;v.normals=[];B.VertexData.ComputeNormals(p,ix,v.normals);
  v.applyToMesh(m);m.hasVertexAlpha=true;return m;
 }
+// First accepted shrine panel fracture only. Reuse the existing ash/debris
+// thin-instance pools, no new material, ring, light, texture or geometry.
+export function planShrineFractureAccent(f,height,density){
+ const a=f?.fracture,life=f?.life;if(f?.mode!=='shrine-fracture-accent'||!a||!Number.isSafeInteger(a.id)||typeof a.panel!=='string'||typeof height!=='function'||![a.x,a.z,a.height,a.dx,a.dz,f.a?.x,f.a?.y,life,density].every(Number.isFinite)||life<=0||life>1||f.max!==.46||Math.abs(Math.hypot(a.dx,a.dz)-1)>1e-5||Math.abs(f.a?.x-a.x)>1e-6||Math.abs(f.a?.y-a.z)>1e-6)return null;
+ const p=1-life,pulse=Math.sin(p*Math.PI),quality=Math.max(0,Math.min(1,density)),out=[];
+ for(const [kind,count] of [['smoke',Math.max(2,Math.ceil(4*quality))],['debris',Math.max(1,Math.ceil(3*quality))]]){
+  for(let i=0;i<count;i++){
+   const side=(i-(count-1)/2)*(kind==='smoke'?2.2:2.7),forward=1+p*(5+i*1.7),x=a.x+a.dx*forward-a.dz*side,z=a.z+a.dz*forward+a.dx*side,floor=height(x,z);
+   if(!Number.isFinite(floor))continue;
+   if(kind==='smoke'){const size=(1.8+4.6*pulse)*life;out.push({kind,values:[x,Math.max(floor+size,a.height+p*(6+i*1.2)),z,size,size*1.25,size,0,.4*i,p]});}
+   else {const size=(1.2+i*.3)*life,y=Math.max(floor+size,a.height+pulse*(5+i*2)-p*p*17);out.push({kind,values:[x,y,z,size,size*.8,size*1.35,p*3+i,.7*i,p*2]});}
+  }
+ }
+ return out;
+}
 export function combat(B,scene,batch,put,sparks,debris,mobile){
  const colors=['#ff7fa2','#56eaff','#ffbc62','#c4fc8c','#ffcf5c','#c19aff','#ef68ce','#66ffcd','#51a6ff','#ff6748','#ffd67e'];
  const arcs=new Map(),bits=new Map();
@@ -90,6 +105,7 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
   const cam=v.cam;
   for(const f of v.combatFx||[]){
    if(f?.mode==='surface-reaction'&&f.surfaceReaction==='tanuki-solar')continue;
+   if(f?.mode==='shrine-fracture-accent'){const shapes=planShrineFractureAccent(f,height,density);for(const q of shapes||[])put(q.kind==='smoke'?smoke:debris,...q.values);continue;}
    const {a,mode,style=1,reach:r=24,angle=0}=f;
    const p=1-f.life,life=f.life,x=a.x,z=a.y,y=height(x,z),age=p*f.max;
    if(!mode&&!f.slash&&!f.destruction)continue;
