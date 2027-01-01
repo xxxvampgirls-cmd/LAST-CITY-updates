@@ -75,8 +75,7 @@ let browser,server,p;const generated=new Map();
  report.status='LOADING';save();const B=await boot(null,'plasma-natural-growth');
  report.readyMs=B.readyMs;report.strictReady90s=B.readyMs<=90000;
  await p.evaluate(()=>{window.__finalBuranParse?.restore();delete window.__finalBuranParse;});
- const {captureClassic}=await import('./capture-classic.mjs');
- const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b),state=()=>p.evaluate(()=>{
+  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b),state=()=>p.evaluate(()=>{
   const s=BABYLON.Engine.Instances.flatMap(e=>e.scenes).find(x=>!x.isDisposed&&x.getEngine().getRenderingCanvas()===$('artScene'));
   const nav=[];for(let x=100;x<=2900;x+=100)for(let y=100;y<=2900;y+=100)nav.push([free(x,y,heroRadius(player)),!!inCover({x,y})]);
   return {rows:window.plasmaNaturalGrowthInspect?.(),resources:[s.meshes.length,s.materials.length,s.textures.length,s.lights.length],shared:window.mineralGlowInspect?.()?.material,glow:window.mineralGlowInspect?.()?.level,nav,actors:camps.filter(c=>c.species==='plasmabeast'||c.name==='Плазмозверь').map(c=>({name:c.name,owner:c.owner,x:c.home?.x??c.x,y:c.home?.y??c.y,hp:c.hp,kind:c.kind,r:c.r}))};
@@ -96,12 +95,30 @@ let browser,server,p;const generated=new Map();
     if(!selected)throw Error('no legal existing actor station');const yaw=Math.atan2(az-selected.y,ax-selected.x);time=clock;Object.assign(player,selected,{angle:yaw});rememberPose(player);Object.assign(cam,selected);rememberPose(cam);cameraFree=false;setThirdPerson(third);thirdYaw=thirdYawGoal=yaw;thirdPitch=8;thirdPose=null;cameraZoom=cameraGoal=.78;return {...selected,yaw};
    },{ax,az,cx,cz,clock,third});
    await p.waitForFunction(({phase,third})=>modernRenderer.info().dayNight?.phase===phase&&modernRenderer.info().cameraMode===(third?0:1),{phase,third},{timeout:90000});
-   const frames=[];
-   for(const lane of ['A','B','A2']){
-    await switchLane(lane==='B'?'B':'A');
-    const f=await captureClassic(p,output,['reactor',id,phase,third?'third':'overhead',lane].join('-'),{site,phase,third,lane,anchor:[ax,az]},report.integratedHead);
-    const meta=await state();f.plasma=meta;frames.push(f);
-   }
+   // In the previous real scene A/B/A2, paused gameplay still ran the
+   // external actor preparation on each browser RAF, drifting unrelated
+   // skeleton matrices. Here all three samples render the same native scene
+   // synchronously in one browser task, with no gameplay/update/camera tick.
+   const raw=await p.evaluate(()=>{
+    const canvas=$('artScene'),scene=BABYLON.Engine.Instances.flatMap(e=>e.scenes).find(x=>!x.isDisposed&&x.getEngine().getRenderingCanvas()===canvas);
+    if(!scene||!scene.isReady()||!paused||scene.animationsEnabled!==false||!active3D)throw Error('locked actual native scene unavailable');
+    const engine=scene.getEngine(),cam=scene.activeCamera,rows=[];
+    const pose=()=>scene.meshes.filter(m=>m.skeleton&&m.isEnabled()&&m.isVisible&&m.getTotalVertices()>0).map(m=>[m.name,Array.from(m.getWorldMatrix().m),Array.from(m.skeleton.getTransformMatrices(m))]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
+    for(const lane of ['A','B','A2']){
+     if(!window.setPlasmaNaturalGrowthQA(lane==='B'?'B':'A'))throw Error('actual lane switch rejected');
+     engine.beginFrame();
+     try{
+      scene.render(false,true);
+      const actual=modernRenderer.info(),lights=scene.lights.map(l=>[l.name,l.isEnabled(),l.intensity,l.diffuse?.asArray(),l.specular?.asArray(),l.direction?.asArray(),l.position?.asArray(),l.range,l.radius]);
+      rows.push({image:canvas.toDataURL('image/png').split(',')[1],native:true,phase:actual.dayNight.phase,dayNight:actual.dayNight,dpr:devicePixelRatio,quality:actual.quality,time,actor:{x:player.x,y:player.y,team:player.team},zoom:cameraZoom,viewport:[innerWidth,innerHeight],camera:{position:cam.position.asArray(),mode:cam.mode,view:Array.from(cam.getViewMatrix().m),projection:Array.from(cam.getProjectionMatrix().m)},light:{lights,environment:scene.environmentIntensity,fog:[scene.fogMode,scene.fogDensity,scene.fogColor.asArray()],exposure:scene.imageProcessingConfiguration.exposure},backend:engine.isWebGPU?'WebGPU':'WebGL',resolution:[canvas.width,canvas.height],draws:engine._drawCalls?.current??null,indices:scene.getActiveIndices(),poseRows:pose(),animationsEnabled:scene.animationsEnabled,plasma:{rows:window.plasmaNaturalGrowthInspect(),resources:[scene.meshes.length,scene.materials.length,scene.textures.length,scene.lights.length]}})
+     }finally{engine.endFrame()}
+    }
+    return rows;
+   });
+   const frames=raw.map((f,i)=>{const lane=['A','B','A2'][i],name=['reactor',id,phase,third?'third':'overhead',lane].join('-')+'.png',b=Buffer.from(f.image,'base64'),{image,poseRows,...meta}=f;
+    const frame={...meta,poseSemanticSha256:sha(Buffer.from(JSON.stringify(poseRows))),poseMeshCount:poseRows.length,name,checkpoint:{site,phase,third,lane,anchor:[ax,az],scope:'synchronous actual locked native scene'},commit:report.integratedHead,sha256:sha(b)};
+    fs.writeFileSync(path.join(output,name),b);fs.writeFileSync(path.join(output,name.replace('.png','.json')),JSON.stringify(frame,null,2));return frame;
+   });
    report.groups.push({id,phase,third,anchor:[ax,az],frames});save();
   }
  }finally{await switchLane('B');await p.evaluate(q=>{const s=BABYLON.Engine.Instances.flatMap(e=>e.scenes).find(x=>!x.isDisposed&&x.getEngine().getRenderingCanvas()===$('artScene'));time=q.time;Object.assign(player,q.player);rememberPose(player);Object.assign(cam,q.cam);rememberPose(cam);setThirdPerson(q.third);cameraFree=q.cameraFree;thirdYaw=q.thirdYaw;thirdYawGoal=q.thirdYawGoal;thirdPitch=q.thirdPitch;thirdPose=q.thirdPose;cameraZoom=q.cameraZoom;cameraGoal=q.cameraGoal;freezeUntil=q.freezeUntil;accumulator=q.accumulator;paused=q.paused;s.animationsEnabled=q.animations;},previous)}

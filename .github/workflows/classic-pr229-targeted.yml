@@ -34,7 +34,7 @@ jobs:
           elif grep -Fq '[Plasma-Natural-Growth-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=plasma-natural-growth" >> "$GITHUB_OUTPUT"
-            echo "base=fffdaac76514f9f7b0c62307df95a95ab4a2e12e" >> "$GITHUB_OUTPUT"
+            echo "base=0b94fdeff6cbc54ef0104933f2feccbbb13832fd" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Phase3-Combat-View-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=phase3-combat-view-native" >> "$GITHUB_OUTPUT"

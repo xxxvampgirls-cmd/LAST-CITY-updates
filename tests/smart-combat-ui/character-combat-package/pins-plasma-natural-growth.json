@@ -1,11 +1,6 @@
 {
-  "base": "fffdaac76514f9f7b0c62307df95a95ab4a2e12e",
-  "changedRoutes": [
-    "babylon-engine.mjs",
-    "classic-living-camps.mjs",
-    "classic-plasma-reactor.mjs",
-    "classic-world.mjs"
-  ],
+  "base": "0b94fdeff6cbc54ef0104933f2feccbbb13832fd",
+  "changedRoutes": [],
   "external": {
     "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
       "bytes": 901729,
@@ -17,8 +12,7 @@
     }
   },
   "files": {
-    "run-plasma-natural-growth.cjs": "4e6bccd11bc6e1b9a361e7fd6bb874d225bddc8f106b541cefda6783f2cc7151",
-    "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551"
+    "run-plasma-natural-growth.cjs": "335e71fe020ad79be55c2546cf971226bab54e2a1c07db4404497a7144c40590"
   },
   "indexBlob": "9babf04cda47fb43a8125a4d9467426daef19ffc",
   "indexSha256": "e40999c5e5a356336dd3aa9a70b5e9ab5ff3b096cffbc2985285e409997daf72",
@@ -70,7 +64,7 @@
     "westPrecinctRuin": "1"
   },
   "provenance": {
-    "scope": "Distinct full replacement of verified live mirrored plasma pedestal (not old Jade/Amethyst, rings or color-only), exact stock floor/anchor authority, shared emissive ramp, current opt-in source actual 6 native A/B/A2 groups, no new lab."
+    "scope": "Prior six real groups changed, exact native geometry and budget, but external RAF unrelated pose drift. Same live scene one synchronous native A/B/A2 triple with no simulation or camera tick, no gameplay/runtime changes. Strict gates not weakened."
   },
   "query": "productionPreview=1&hero=3&gpu=0&quality=Ultra&native=1&startupDetail=1&worldAudit=1&premiumArchitectureQA=1&natureVertexUploadQA=1&mineralGlowQA=1&renderCategories=1&audioLifecycle=0&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&kickoffWallClock=1&terrainLocalCache=1&nextControls=1&phase3=1&plasmaNaturalGrowth=1&plasmaNaturalGrowthQA=1",
   "routes": {
@@ -260,5 +254,5 @@
       "sha256": "2e3ec4ddd52dcd49d261c9e60b43f9c1b7d5517e465dc00b6dc3d522b007eb8f"
     }
   },
-  "tree": "5612ca80a62250fb9b94ed92495298af9091c6a3"
+  "tree": "25b585cad8a54837290d9357ef72737ff0f3f68e"
 }
