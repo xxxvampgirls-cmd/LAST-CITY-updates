@@ -136,6 +136,24 @@ const server=http.createServer((req,res)=>{
     await close.tap();await shop.waitFor({state:'hidden'});
    }
    assert.equal(await launcher.getAttribute('aria-expanded'),'false');
+   if(width!==844){
+    await page.evaluate(()=>{player.gold=5000;syncQuickProgress()});
+    const offer=page.locator('#classicQuickOffer');
+    await offer.waitFor();
+    const expected=await page.evaluate(()=>{const id=+document.querySelector('#classicQuickOffer').dataset.offer,item=ITEMS[id];return {id,stat:shopItemStats(item,false),price:item.price,gold:player.gold,count:inventory.length}});
+    assert.ok(expected.stat);
+    const shown=offer.locator('.lc-quick-offer-stats');
+    assert.equal(await shown.count(),1,'HUD offer missing visible item stat line');
+    assert.equal(await shown.innerText(),expected.stat);
+    assert.ok(await shown.isVisible());
+    const offerHit=await offer.evaluate(e=>{const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return e.contains(t)});
+    assert.ok(offerHit,'HUD offer blocked by another control');
+    if(process.env.SHOP_SHOTS)await page.screenshot({path:process.env.SHOP_SHOTS+'/quick-offer-'+width+'.png'});
+    if(touch)await offer.tap();else await offer.click();
+    const quick=await page.evaluate(()=>({gold:player.gold,count:inventory.length,id:ITEMS.indexOf(inventory.at(-1)),paused}));
+    assert.deepEqual(quick,{gold:expected.gold-expected.price,count:expected.count+1,id:expected.id,paused:false});
+   }
+
    assert.deepEqual(errors,[]);
    console.log(width,height,'shop bounds',Math.round(bounds.width),Math.round(bounds.height),'reject + valid armor + running match + focus');
    await page.close();
