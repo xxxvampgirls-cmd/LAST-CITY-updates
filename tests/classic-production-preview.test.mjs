@@ -21,3 +21,24 @@ test('the textured minion package has its exact mobile lighting prerequisites an
  for(const k of ['minionLit','farview','stableFog','minionTexture'])assert.equal(off.get(k),'0',k);
  assert.equal(off.get('minionNeutralPigment'),'1');
 });
+
+const release190Flags=['productionPreview','nextControls','phase3','phase4','phase5','shoalSurface','kickoffWallClock','terrainLocalCache','oniCoverAlpha','oniPerimeterContrast','towerRubbleLit','premiumSakuraBlade'];
+test('single 190 URL enables the exact combined tested profile and version',()=>{
+ const p=expand('v=190');
+ for(const k of release190Flags)assert.equal(p.get(k),'1',k);
+ for(const k of features)assert.equal(p.get(k),'1',k);
+ assert.equal(p.get('minionNeutralPigment'),'0');
+ for(const k of ['westBridgeLampPilot','heroLampPilot','minionIvory','premiumLiveSlow','premiumArchitectureQA','lightingAudit','framebench'])assert.equal(p.has(k),false,k);
+ const release=html.match(/const CLASSIC_RELEASE=([^;]+);/)?.[1];assert.ok(release);
+ assert.equal(vm.runInNewContext(release,{URLSearchParams,location:{search:'?v=190'}}),'190');
+ assert.equal(vm.runInNewContext(release,{URLSearchParams,location:{search:'?v=181.1'}}),'181.1');
+});
+test('version 190 keeps explicit diagnostic opt-outs; old productionPreview and stable profiles do not implicitly enable it',()=>{
+ const off=expand('v=190&phase5=0&towerRubbleLit=0&nextControls=0');
+ for(const k of ['phase5','towerRubbleLit','nextControls'])assert.equal(off.get(k),'0',k);
+ const disabled=expand('v=190&productionPreview=0');
+ assert.equal(disabled.has('phase5'),false);assert.equal(disabled.has('towerRubbleLit'),false);
+ const old=expand('productionPreview=1');assert.equal(old.has('phase5'),false);assert.equal(old.has('towerRubbleLit'),false);
+ const stable=expand('v=181.1');for(const k of release190Flags)assert.equal(stable.has(k),false,k);
+});
+
