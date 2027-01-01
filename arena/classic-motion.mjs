@@ -434,7 +434,10 @@ function bindNinjaScarf(B,sk,bones,pts,p,ids,weights,moreIds,moreWeights){
  m.setVerticesData(B.VertexBuffer.MatricesIndicesKind,ids,false,4);m.setVerticesData(B.VertexBuffer.MatricesWeightsKind,weights,false,4);m.setVerticesData(B.VertexBuffer.MatricesIndicesExtraKind,moreIds,false,4);
  m.setVerticesData(B.VertexBuffer.MatricesWeightsExtraKind,moreWeights,false,4);
  m.numBoneInfluencers=8;m.skeleton=sk;if(oldSkeleton){const i=a.skeletons.indexOf(oldSkeleton);if(i>=0)a.skeletons.splice(i,1);oldSkeleton.dispose()}const clearance=({krayn:.39,voron:.14,'magnific_image-to-3d_WD4HkERcXe':.49,'magnific_image-to-3d_lJQ0Xsfgv9':.42})[file]||0;
- const rig={bones,sk,scarf,clearance,rest:pts,legs:[[8,.5],[14,0]],unit:48/H};
+ // The glTF root can reflect local X before the actor yaw is applied.
+ // Use the bind transform, never infer handedness from a running turn.
+ const lateralSign=world.m[0]<0&&Math.abs(world.m[0])>Math.abs(world.m[2])?-1:1;
+ const rig={bones,sk,scarf,clearance,lateralSign,rest:pts,legs:[[8,.5],[14,0]],unit:48/H};
  // Cache actual weighted palm centroids and per-bone first moments once.
  // Runtime attachment requires no per-frame vertex scan.
  if(imported&&file==='mayk'){

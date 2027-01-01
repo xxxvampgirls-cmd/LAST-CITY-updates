@@ -36,6 +36,7 @@ export function groundCast(B,rig,gait){
  const direction=gait.direction??{fore:1,side:0};
  const [liftScale,offsetStyle]=soleStyle[gait.personalityId]??[1,0];
  const duty=Math.max(.30,Math.min(.65,.55-.19*run+(gait.duty??0)));
+ const lateral=gait.stanceLock?(rig.lateralSign??1):1;
  const rootFloor=height(x,z),goals=[];
  const cos=Math.cos(angle),sin=Math.sin(angle);
  const anchors=rig.anchors??=new Map();
@@ -44,8 +45,8 @@ export function groundCast(B,rig,gait){
   const a=bones[index+1].position.length(),b=bones[index+2].position.length(),len=a+b;
   const [fore,lift,plant]=footPath((phase+offset+(offset?offsetStyle:0)+1)%1,stride,run,len,duty);
   const target=ankle.clone();target.z+=fore*mix*direction.fore;
-  target.x+=fore*mix*direction.side;target.y+=lift*mix*liftScale;
-  const across=(target.x-rest[0].x)*unit,along=(target.z-rest[0].z)*unit;
+  target.x+=fore*mix*direction.side*lateral;target.y+=lift*mix*liftScale;
+  const across=(target.x-rest[0].x)*unit*lateral,along=(target.z-rest[0].z)*unit;
   let wx=x+cos*along+sin*across,wz=z+sin*along-cos*across;
   const pin=anchors.get(index);
   if(gait.stanceLock){
@@ -53,7 +54,7 @@ export function groundCast(B,rig,gait){
    const q=pin&&(pinned||!gait.travel)?settleStance(pin,wx,wz,len*unit,pinned?0:gait.stopAge):null;
    if(q){
     wx=q.x;wz=q.z;target.y+=q.lift/unit;
-    target.x=rest[0].x+((wx-x)*sin-(wz-z)*cos)/unit;
+    target.x=rest[0].x+lateral*((wx-x)*sin-(wz-z)*cos)/unit;
     target.z=rest[0].z+((wx-x)*cos+(wz-z)*sin)/unit;
    }else if(pinned)anchors.set(index,{x:wx,z:wz});
    else anchors.delete(index);
