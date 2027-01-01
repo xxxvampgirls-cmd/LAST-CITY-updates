@@ -160,7 +160,61 @@ export function makeClassicWeapon(B,scene,heroSpec,{heroMesh,handBone,material,r
 
 // Runs only on drawn melee rigs during a close swing. Aim the free arm using
 // the same skull/body-safe pole as the animated elbow, not a second prop.
+// Compose a two-hand guard in skeleton space. Only rotations change; the
+// grip separation comes from the mounted prop, not a guessed arm extension.
+function pairedStrike(B,rig,input,secondary){
+ const V=B.Vector3,Q=B.Quaternion,W=B.Space.WORLD,sk=rig.sk;
+ const arms=[rig.bones.slice(11,14),rig.bones.slice(5,8)];
+ if(arms[0][2]?.name!=='hand1'||arms[1][2]?.name!=='hand-1')return;
+ const [main,off]=arms.map(a=>a[0].getAbsolutePosition());
+ const span=off.subtract(main),width=span.length(),across=span.normalizeToNew();
+ const handle=secondary.subtract(arms[0][2].getAbsolutePosition()),gap=handle.length();
+ if(!(gap>0&&width>gap))return;
+ const up=V.Up(),forward=V.Cross(across,up);
+ if(forward.lengthSquared()<.01)return;
+ forward.normalize();
+ const phase=Math.min(1,Math.max(0,1-input.strike/(input.period||.68)));
+ const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+ const blend=ease(phase/.18)*ease((1-phase)/.19);
+ const sweep=2*ease((phase-.15)/.56)-1;
+ const axis=across.add(up.scale(.46*sweep)).add(forward.scale(-.22)).normalize();
+ const reach=Math.min(...arms.map(([a,b,c])=>b.position.length()+c.position.length()));
+ const mid=V.Center(main,off).add(across.scale(.08*reach*sweep));
+ const lift=up.scale(-.16-.30*sweep).add(forward.scale(.70));
+ const targets=arms.map((_,i)=>mid.add(axis.scale((i-.5)*gap)));
+ // Bound both targets together to preserve the rigid handle.
+ let scale=1;
+ for(let i=0;i<2;i++){
+  const d=targets[i].subtract(i?off:main).scale(1/reach),s=V.Dot(d,lift);
+  const disc=s*s+lift.lengthSquared()*(.96*.96-d.lengthSquared());
+  if(!(disc>0))return;
+  scale=Math.min(scale,(Math.sqrt(disc)-s)/lift.lengthSquared());
+ }
+ if(!(scale>0))return;
+ const turn=Q.Identity();Q.FromUnitVectorsToRef(handle.normalize(),axis,turn);
+ for(const [i,[a,b,c]] of arms.entries()){
+  const start=a.getAbsolutePosition(),target=targets[i].add(lift.scale(scale*reach)),dir=target.subtract(start);
+  const len=dir.length(),l=b.position.length(),r=c.position.length();
+  if(!(len>Math.abs(l-r)&&len<l+r))return;
+  dir.normalize();
+  const pole=across.scale(i?1:-1).subtract(up);
+  const bend=pole.subtract(dir.scale(V.Dot(dir,pole))).normalize();
+  const along=(l*l-r*r+len*len)/(2*len);
+  const joint=start.add(dir.scale(along)).add(bend.scale(Math.sqrt(Math.max(0,l*l-along*along))));
+  const wrist=c.getRotationQuaternion(W);
+  for(const [bone,child,goal] of [[a,b,joint],[b,c,target]]){
+   const origin=bone.getAbsolutePosition(),rot=Q.Identity(),prev=bone.getRotationQuaternion(W);
+   Q.FromUnitVectorsToRef(child.getAbsolutePosition().subtract(origin).normalize(),goal.subtract(origin).normalize(),rot);
+   bone.setRotationQuaternion(Q.Slerp(prev,rot.multiply(prev),blend),W);
+   sk.computeAbsoluteMatrices(true);
+  }
+  if(!i)c.setRotationQuaternion(Q.Slerp(wrist,turn.multiply(wrist),blend),W);
+  sk.computeAbsoluteMatrices(true);
+ }
+ sk.prepare(true);
+}
 export function supportClassicGrip(B,scene,weapon,rig,owner,id){
+ const paired=new URLSearchParams(globalThis.location?.search).get('phase6')==='1';
  const chain=rig.bones.slice(5,8),sk=rig.sk,V=B.Vector3,Q=B.Quaternion;
  const target=V.Zero(),local=V.Zero(),inv=B.Matrix.Identity();
  let input=null;
@@ -169,9 +223,11 @@ export function supportClassicGrip(B,scene,weapon,rig,owner,id){
   const n=((input.sequence||1)-1)%3;
   if(id===5&&n>1||id===6&&n!==0)return;
   sk.computeAbsoluteMatrices(true);sk.prepare(true);
+  if(paired)owner.computeWorldMatrix(true);
   if(!weapon.getGripToRef('secondary',target))return;
   owner.computeWorldMatrix(true).invertToRef(inv);
   V.TransformCoordinatesToRef(target,inv,local);
+  if(paired)return pairedStrike(B,rig,input,local);
   const [a,b,c]=chain,origin=a.getAbsolutePosition(),elbow=b.getAbsolutePosition(),wrist=c.getAbsolutePosition();
   const arm=b.position.length(),fore=c.position.length(),dir=local.subtract(origin),distance=dir.length();
   if(distance<.0001||distance>(arm+fore)*.98||V.DistanceSquared(local,wrist)>(arm+fore)**2*.7)return;
