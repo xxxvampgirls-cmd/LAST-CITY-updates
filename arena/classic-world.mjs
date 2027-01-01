@@ -1,5 +1,5 @@
 import {buildMineralOutcrop,mineralGlowPixels,mineralGlowLevel,createMineralGlowVertexData} from './mineral-outcrop.mjs';
-import {planArchitectureUV,createArchitectureSurface,applyArchitectureUV} from './premium-architecture.mjs';
+import {planArchitectureUV,createArchitectureSurface,applyArchitectureUV} from './premium-architecture.mjs?v=aged1';
 import {copyStaticVertexData} from './vertex-data-safe.mjs';
 import {captureMirrorRuinContact} from './mirror-contact-audit.mjs';
 import {ordinaryShrineSite,ordinaryShrineMatrix,buildOrdinaryShrinePair,captureOrdinaryShrineGround} from './ordinary-shrine-ground.mjs';
@@ -1390,7 +1390,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       if(outletData)data=createOutletVertexData(B,outletData);
       let archPlan=null;
        if(worldIndex===0&&params.get('premiumArchitecture')==='1'&&['house','inn','shrine','forge'].includes(groupKey)&&chosenMat===wood&&!chosenMat.diffuseTexture&&!outletData&&!pairedRuin&&!fittedShrine){
-         const plan=planArchitectureUV(data);if(plan.ok){if(!premiumArchitecture){premiumArchitecture=createArchitectureSurface(B,scene,wood);materials.push(premiumArchitecture.material);textures.push(...premiumArchitecture.textures);}
+         const plan=planArchitectureUV(data);if(plan.ok){if(!premiumArchitecture){premiumArchitecture=createArchitectureSurface(B,scene,wood,{detailed:params.get('premiumArchitectureDetail')==='1'});materials.push(premiumArchitecture.material);textures.push(...premiumArchitecture.textures);}
            archPlan=plan;chosenMat=premiumArchitecture.material;
          }
        }
