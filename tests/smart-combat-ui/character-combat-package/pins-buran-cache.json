@@ -1,6 +1,6 @@
 {
-  "base": "c150f6582ac9af103214d9d04d6137ae58c56b90",
-  "tree": "77595f6e77c4c92dbd2721c21fdda25729a581be",
+  "base": "0a830a8305ac0bb0e20b5ade8ffa3a183b35e17b",
+  "tree": "d8a9f37fdc3cbc959099094e6e951d219226c747",
   "indexSha256": "fbe892db6f3ab3368e33d9335988ab743a79c056e08c3569e42213272f3ab875",
   "query": "farview=1&farflora=1&resetCampLifecycle=1&stableFog=1&quality=Ultra&gpu=0&bridges=1&premiumRails=1&lanternTorou=1&lanternDedup=1&garden1100=0&bridgeAssembly=1&shaderOwnerWarmup=1&kickoffOwnerWarmup=1&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&nature2=1&minionLit=1&lightingAudit=0&westBridgeLampPilot=1&livingNightCover=2&shrineRoofGlow=1&startupDetail=1&integratedNature=F&localContact=1&outletFlowPreview=1&outletNativeAudit=0&westPrecinctRuin=1&westPrecinctPaint=1&heroLampAudit=0&heroCameraBinding=1&wetShoreContact=1&focalBridge=B&horizonCapIntegration=1&wetShoreNativeAudit=0&mirrorRuinContactAudit=0&wetReedAnchor=1&legacyRuinContact=1&legacyRuinNativeAudit=0&heroLampPilot=1&audioLifecycle=0&lairArtReview=1&outletPoolLip=1&plasmaStoneBase=1&reactorEnsemble=1&plasmaStoneGround=1&heroCoverAlpha=1&plasmaCrystalSilhouette=1&plasmaCrystalPigment=1&flowerRootAudit=0&flowerRootFit=1&ordinaryShrineNativeAudit=0&lairArtPreview=1&ordinaryShrineGround=1&terrainBoxCulling=1&minionTexture=1&minionNeutralPigment=1&livingNightWest=1&codex228House=1&native=1&renderCategories=1&premiumEffectFactory=1&premiumDuelArrival=1&premiumContactAccent=1&premiumSakuraBloom=1&livingNightWestThird=0&premiumOniWave=1&smartCombatUI=1&smartCombatAim=1&hero=0&premiumArchitecture=1&premiumArchitectureQA=1&natureVertexUpload=1&natureVertexUploadQA=1&premiumLiveShield=1&premiumLiveHeal=1&mineralOutcrops=1&mineralOutcropQA=1&companionByteCache=1",
   "external": {
@@ -14,27 +14,17 @@
     }
   },
   "files": {
-    "run-buran-cache.cjs": "66645d39e38d54185bf7c456128641c0c729798ef7d06ef8955813380e1bd68a",
-    "capture-buran-cache.mjs": "9762dee904fdc9b4855fe6c692897b30be04966b8b5161194179f54f8a12ad43",
+    "run-buran-cache.cjs": "92f041fb2686aacaa26994c8ef42373ac1cc9245f5f6e977c5d009a590f73c24",
+    "capture-buran-cache.mjs": "fadafd87f2671481c852894a17658421e4eaa4ccd06d948350fea661b3805f94",
     "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551",
-    "buran-byte-cache.test.mjs": "d9d103a1eca22f6007eb87233ff3baa96e913662e0377a55bc9f02acaed053e1"
+    "buran-byte-cache.test.mjs": "d9d103a1eca22f6007eb87233ff3baa96e913662e0377a55bc9f02acaed053e1",
+    "buran-parsed-cache.test.mjs": "4863262ab9ef2cd751b4a2b7992e464384b846a8940eda2b1249efbb4907d80a"
   },
   "indexBlob": "874db552f0c72f8c8bc395bef2926eb7ddb2ed84",
   "provenance": {
-    "scope": "Existing native Sakura match, verified exact Buran source from observed 5 network loads, one scene-local byte cache, fresh independent Babylon containers, actual five controlled loads without game authority mutation. No FPS or decode-time claim."
+    "scope": "Exact existing byte-cache native success; add opt-in one parsed Buran template in same scene, compare five stock parses to five independent clones without full scene reload or changed game authority. No overall device speed claim."
   },
-  "priorNative": {
-    "archiveSHA256": "00d50cd9163e37e9da417c7ea7e222b47a58eac97a1d9f18ee375d7921e2aa28",
-    "receiptSHA256": "97932e5ba0c361737e0ebdef07315836f4c8a0ebaa9f922fe6785a8f198a02c5",
-    "passedExistingChecks": 16,
-    "missing": [
-      "purchaseGold",
-      "exactPurchaseDebit",
-      "level5Readiness",
-      "evolutionChoiceFree"
-    ],
-    "scope": "Prior actual input preserved; only absent economy observations targeted. Timing and physical profile remain HOLD."
-  },
+  "priorNative": 53060039692,
   "shopVisual": {
     "previousCandidateSHA": "30cab7c865bf8dbe37cb85d41debd9d844614059f3c23aa5af1fa6a052f74984",
     "scope": "Five original SVG icons, full name/price/numeric stats, both passive detail lines, mobile 320 CSS-pixel panel, no clipping or combat-control overlap. Explicit exact new candidate only."
@@ -143,9 +133,9 @@
     },
     "classic-companion-rig.mjs": {
       "file": "classic-companion-rig.mjs",
-      "sha256": "48219f9dd8d2365a32d36267e52f34518b0602cb7a471359285318abf7886eb4",
-      "blob": "0c17a4852380f5bf28ae2c42e2b035618280e8f2",
-      "bytes": 9208
+      "sha256": "bfcb319151665db49d5bb1415ff078e2a6619e33d94bb8999fb3525eab8d67fb",
+      "blob": "fcc8732b210ebcaa8f2ec31f427c15671b5fce01",
+      "bytes": 12306
     },
     "classic/companions/buran.glb": {
       "file": "classic/companions/buran.glb",

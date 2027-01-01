@@ -28,13 +28,62 @@ export function createBuranByteLoader({request=globalThis.fetch?.bind(globalThis
  };
 }
 const loadBuranBytes=createBuranByteLoader();
+// Separate opt-in for decoded resources. One detached, verified template per
+// scene; individual skeletons, morph targets, materials and animation groups.
+// Only immutable geometry and embedded texture data are borrowed from it.
+const buranTemplates=new WeakMap();
+async function loadParsedBuran(B,scene,path,direct){
+ if(scene.isDisposed)return direct();
+ let record=buranTemplates.get(scene);
+ if(!record||record.path!==path){
+  record={path,template:null,promise:null};
+  record.promise=loadBuranBytes(scene,path,(url,verified)=>{
+   if(!verified)throw Error('Buran template requires verified bytes');
+   return B.SceneLoader.LoadAssetContainerAsync('',url,scene,undefined,'.glb');
+  }).then(a=>{
+   if(scene.isDisposed){a.dispose();throw Error('Buran template scene disposed');}
+   record.template=a;return a;
+  }).catch(e=>{if(buranTemplates.get(scene)===record)buranTemplates.delete(scene);throw e});
+  buranTemplates.set(scene,record);
+  scene.onDisposeObservable?.addOnce(()=>{
+   if(buranTemplates.get(scene)===record)buranTemplates.delete(scene);
+   record.template?.dispose();record.template=null;
+  });
+ }
+ let entries,materials=[],textures=[];
+ const cleanup=()=>{entries?.dispose();for(const m of materials)m.dispose(false,false);for(const t of textures)t.dispose();};
+ try{
+  const source=await record.promise;if(scene.isDisposed)throw Error('Buran template scene disposed');
+  entries=source.instantiateModelsToScene(n=>n,true,{doNotInstantiate:true});
+  const meshes=[...new Set(entries.rootNodes.flatMap(n=>[...(n.getTotalVertices?[n]:[]),...n.getChildMeshes(false)]))];
+  materials=[...new Set(meshes.map(m=>m.material).filter(Boolean))].filter(m=>!source.materials.includes(m));
+  // Babylon clones material texture wrappers; release only wrappers owned by
+  // this instance, never the template or another live clone's wrapper.
+  const sourceTextures=new Set([...source.textures,...source.materials.flatMap(m=>m.getActiveTextures())]);
+  textures=[...new Set(materials.flatMap(m=>m.getActiveTextures()))].filter(t=>!sourceTextures.has(t));
+  const originalMeshes=source.meshes.filter(m=>m.getTotalVertices());
+  const clonedMeshes=meshes.filter(m=>m.getTotalVertices());
+  if(entries.skeletons.length!==source.skeletons.length||entries.animationGroups.length!==source.animationGroups.length||
+     clonedMeshes.length!==originalMeshes.length||clonedMeshes.some(m=>!m.skeleton||source.skeletons.includes(m.skeleton)||
+       !m.material||source.materials.includes(m.material)||originalMeshes.some(a=>a.morphTargetManager&&a.morphTargetManager===m.morphTargetManager)))
+   throw Error('Buran clone ownership mismatch');
+  let disposed=false;
+  return {meshes,rootNodes:entries.rootNodes,animationGroups:entries.animationGroups,addAllToScene(){},
+    dispose(){if(disposed)return;disposed=true;cleanup();}};
+ }catch(e){
+  cleanup();
+  if(scene.isDisposed)throw e;
+  return direct();
+ }
+}
 export async function loadCompanionRig(B,scene,species,{lod1=true}={}){
  const file=modelFiles[species];
  if(!file)throw new RangeError('Unknown companion model: '+species);
  const baseURL=new URL('./classic/companions/',import.meta.url).href;
  const direct=()=>B.SceneLoader.LoadAssetContainerAsync(baseURL,species==='oreshek'?file+'?v=ore1795':file,scene,undefined,species==='oreshek'?'.glb':undefined);
  const useBuranBytes=species==='buran'&&new URLSearchParams(globalThis.location?.search||'').get('companionByteCache')==='1';
- const a=await (useBuranBytes?loadBuranBytes(scene,new URL(file,baseURL).href,(url,blob)=>blob?B.SceneLoader.LoadAssetContainerAsync('',url,scene,undefined,'.glb'):direct()):direct());
+ const useParsed=useBuranBytes&&new URLSearchParams(globalThis.location?.search||'').get('companionParsedCache')==='1';
+ const a=await (useParsed?loadParsedBuran(B,scene,new URL(file,baseURL).href,direct):useBuranBytes?loadBuranBytes(scene,new URL(file,baseURL).href,(url,blob)=>blob?B.SceneLoader.LoadAssetContainerAsync('',url,scene,undefined,'.glb'):direct()):direct());
  const root=new B.TransformNode('companion-'+species,scene),offset=new B.TransformNode('companion-offset-'+species,scene);
  try{
   a.addAllToScene();offset.parent=root;
