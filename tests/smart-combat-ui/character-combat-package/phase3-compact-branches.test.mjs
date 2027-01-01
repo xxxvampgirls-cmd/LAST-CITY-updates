@@ -14,10 +14,19 @@ for(const [w,h,pw,ph,boxes,anchor] of [
 });
 
 test('Phase3 keeps the player and nearby combat visible when unused side space exists',()=>{
- const w=832,h=384,pw=Math.max(232,Math.min(270,w*.29)),ph=168,anchor=box(597,228,55,55);
- assert.match(html,/width:clamp\(232px,29vw,270px\)/);
+ const w=832,h=384,pw=Math.max(232,Math.min(270,w*.28)),ph=168,anchor=box(597,228,55,55);
+ assert.match(html,/width:clamp\(232px,28vw,270px\)/);
  const boxes=[box(648,50,175,61),box(533,50,106,70),box(674,160,158,36),box(680,216,152,166),box(12,253,105,105),box(4,3,95,156),box(109,4,132,48),box(298,333,240,46)];
  const center=box(366,144,100,96),p=place(w,h,pw,ph,boxes,anchor),r=box(p.x,p.y,pw,ph);
  assert.ok(boxes.every(b=>overlap(r,b)===0),'no controls hidden');
  assert.equal(overlap(r,center),0,'must not hide camera-centered hero in available side space');
+});
+
+test('center-safe panel leaves zoom, reset, and camera flip reachable on owner viewport',()=>{
+ const w=832,h=384,pw=Math.max(232,Math.min(270,w*.28)),ph=155,anchor=box(600,230,48,44),camera=[box(9,103,120,56),box(125,65,43,26),box(190,65,47,26)];
+ const boxes=[box(648,50,175,78),box(532,50,108,60),box(674,160,148,38),box(680,216,152,166),box(24,263,94,94),box(9,7,89,89),box(110,7,137,51),box(343,329,146,46),box(337,7,158,34),...camera];
+ for(const id of ['cameraControls','lcCompass','lcFlip'])assert.ok(html.includes("'#"+id+"'"));
+ const p=place(w,h,pw,ph,boxes,anchor),r=box(p.x,p.y,pw,ph);
+ assert.equal(overlap(r,box(366,144,100,96)),0,'central combat stays clear');
+ assert.ok(camera.every(b=>overlap(r,b)===0),'real camera controls cannot be covered');
 });

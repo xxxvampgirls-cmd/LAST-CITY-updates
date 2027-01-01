@@ -4,7 +4,7 @@ const repo=path.resolve(process.env.QA_REPO_ROOT||path.join(__dirname,'../../..'
 const base='6d58d875b6eed6b91c491ab989af1f89abf60e1f',hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const git=(...a)=>execFileSync('git',a,{cwd:repo,maxBuffer:16*1024*1024}),old=git('show',base+':arena/index.html'),current=fs.readFileSync(path.join(root,'index.html'));
 assert.equal(hash(old),'c3bcb7b4d79ca9b18e9a66d1c0082037a3d2e1544b80328ccda46306d9d63364');
-assert.equal(hash(current),'644a0a5f9a7e6d1a3268293c0f7e3151dfef683b07b7c0c7e17c1180c7d0a2d1');
+assert.equal(hash(current),'e40999c5e5a356336dd3aa9a70b5e9ab5ff3b096cffbc2985285e409997daf72');
 assert.equal(git('diff','--name-only',base,'--','arena').toString().trim(),'arena/index.html');
 if(process.argv.includes('--verify-routes')){console.log('exact UI A/B source preflight only');process.exit(0)}
 fs.mkdirSync(out,{recursive:true});const results=[];
@@ -18,14 +18,14 @@ try{for(const [w,h,lang] of [[832,384,'ru'],[667,375,'ru'],[915,412,'en']])for(c
  await p.goto('https://last-city-classic.pages.dev/?gpu=0&productionPreview=1&nextControls=1&phase3=1',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>!!window.LAST_CITY_TEST);
  await p.evaluate(()=>{want3D=false;selected=3;mapPick=0;begin('classic',1,false,true);while(kickoffActive())update(1/60);time=100;player.lv=5;player.xp=280;player.gold=199;returnCamera();paused=false;rotateBlocked=false;nextHudUpdate=0;draw();syncQuickProgress()});
  await p.locator('#classicQuickEvolution').tap();
- const got=await p.evaluate(()=>{const rec=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}};const p=$('quickBranches'),pr=rec(p),rect={left:innerWidth*.5-Math.min(50,innerWidth*.08),right:innerWidth*.5+Math.min(50,innerWidth*.08),top:innerHeight*.5-Math.min(48,innerHeight*.14),bottom:innerHeight*.5+Math.min(48,innerHeight*.14)};const overlap=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));return {pr,center:overlap(pr,rect),hud:['lcStatus','classicQuickOffer','classicQuickEvolution','stick','combatUtility','quickShop','lcHero','lcCartography','lcScores','petBattleHud'].map(k=>({id:k,rect:$(k)&&!$(k).hidden?rec($(k)):null,area:$(k)&&!$(k).hidden?overlap(pr,rec($(k))):0})),rows:[...p.querySelectorAll('button')].map(b=>{const r=rec(b);return {name:b.textContent,contained:r.bottom<=pr.bottom+1&&r.right<=pr.right+1,topmost:b.contains(document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2)),height:r.height}}),shopHidden:$('shop').hidden,scroll:[p.scrollHeight,p.clientHeight]}});
+ const got=await p.evaluate(()=>{const rec=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}};const p=$('quickBranches'),pr=rec(p),rect={left:innerWidth*.5-Math.min(50,innerWidth*.08),right:innerWidth*.5+Math.min(50,innerWidth*.08),top:innerHeight*.5-Math.min(48,innerHeight*.14),bottom:innerHeight*.5+Math.min(48,innerHeight*.14)};const overlap=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));return {pr,center:overlap(pr,rect),hud:['lcStatus','classicQuickOffer','classicQuickEvolution','stick','combatUtility','quickShop','lcHero','lcCartography','lcScores','petBattleHud','cameraControls','lcCompass','lcFlip'].map(k=>({id:k,rect:$(k)&&!$(k).hidden?rec($(k)):null,area:$(k)&&!$(k).hidden?overlap(pr,rec($(k))):0})),rows:[...p.querySelectorAll('button')].map(b=>{const r=rec(b);return {name:b.textContent,contained:r.bottom<=pr.bottom+1&&r.right<=pr.right+1,topmost:b.contains(document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2)),height:r.height}}),shopHidden:$('shop').hidden,scroll:[p.scrollHeight,p.clientHeight]}});
  const row={w,h,lang,version:id,...got};results.push(row);console.log(JSON.stringify(row));
  const frame=await p.screenshot({path:out+'/'+id+'-'+w+'-'+lang+'.png'});row.sha256=hash(frame);
  assert.equal(got.rows.length,4);assert.equal(got.shopHidden,true);
  if(id==='B'){
   const a=results.at(-2);
   assert.ok(got.center<=a.center,'must not obscure more combat than exact A');
-  assert.ok(got.hud.filter(q=>['lcStatus','classicQuickOffer','classicQuickEvolution','stick','combatUtility','quickShop'].includes(q.id)).every(q=>q.area===0),'must not obstruct actual combat controls');
+  assert.ok(got.hud.every(q=>q.area===0),'must not obstruct actual combat controls');
   if(w===832)assert.equal(got.center,0,'clear central battlefield on owner phone viewport');
   for(const b of await p.locator('#quickBranches button').all()){
    await b.scrollIntoViewIfNeeded();assert.equal(await b.evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2))}),true);
