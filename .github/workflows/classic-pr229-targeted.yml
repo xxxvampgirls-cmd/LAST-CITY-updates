@@ -26,7 +26,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Local-Terrain-Cache-Native]' <<< "$subject"; then
+          if grep -Fq '[Kickoff-Cache-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=kickoff-cache-native" >> "$GITHUB_OUTPUT"
+            echo "base=51c2a1b4885e1b9dbd378bb644751fa70e2b5cc3" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Local-Terrain-Cache-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=local-cache-native" >> "$GITHUB_OUTPUT"
             echo "base=d7ef287d45451002182977dd2696bd65a0f51ec2" >> "$GITHUB_OUTPUT"
@@ -69,6 +73,9 @@ jobs:
         run: |
           node --test tests/classic-terrain-local-cache.test.mjs
           node tests/classic-terrain-local-cache-browser.cjs
+      - name: Kickoff fixed-clock and local cache source regression
+        if: steps.fixture_scope.outputs.package == 'kickoff-cache-native'
+        run: node --test tests/classic-kickoff.test.cjs tests/classic-kickoff-wall-clock.test.cjs tests/classic-terrain-local-cache.test.mjs
       - name: Execute selected exact native test
         if: steps.fixture_scope.outputs.run == 'true'
         run: node tests/smart-combat-ui/character-combat-package/run-${{ steps.fixture_scope.outputs.package }}.cjs
