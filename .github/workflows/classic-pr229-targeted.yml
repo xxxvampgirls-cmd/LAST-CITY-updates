@@ -26,7 +26,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Final-Aim-Replay-Native]' <<< "$subject"; then
+          if grep -Fq '[Local-Terrain-Cache-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=local-cache-native" >> "$GITHUB_OUTPUT"
+            echo "base=d7ef287d45451002182977dd2696bd65a0f51ec2" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Final-Aim-Replay-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=final-aim-replay" >> "$GITHUB_OUTPUT"
             echo "base=69af88a61cf82ae8807d0f25082e9e022337b0a9" >> "$GITHUB_OUTPUT"
@@ -60,6 +64,11 @@ jobs:
           run-id: 53071973163
           github-token: ${{ github.token }}
           path: qa-prior-prebake
+      - name: Browser persistence and exact cache regressions
+        if: steps.fixture_scope.outputs.package == 'local-cache-native'
+        run: |
+          node --test tests/classic-terrain-local-cache.test.mjs
+          node tests/classic-terrain-local-cache-browser.cjs
       - name: Execute selected exact native test
         if: steps.fixture_scope.outputs.run == 'true'
         run: node tests/smart-combat-ui/character-combat-package/run-${{ steps.fixture_scope.outputs.package }}.cjs

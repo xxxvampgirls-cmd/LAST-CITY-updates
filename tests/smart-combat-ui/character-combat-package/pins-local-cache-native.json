@@ -1,0 +1,111 @@
+{
+  "base": "d7ef287d45451002182977dd2696bd65a0f51ec2",
+  "changedRoutes": [],
+  "external": {
+    "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
+      "bytes": 901729,
+      "sha256": "e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c"
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js": {
+      "bytes": 9083440,
+      "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea"
+    }
+  },
+  "files": {
+    "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551",
+    "run-local-cache-native.cjs": "68fc10608b86d3400d89bd562e4abb9b3946ba882d52bbedc52e01cbbb8d6afc"
+  },
+  "indexBlob": "1b7ea1349efc4895b757f0b1f8d1c91613db9dd8",
+  "indexSha256": "731ef124aab5c8fa8330390b07a13da88487901a1568f3a37946f7420f3c7cf7",
+  "provenance": {
+    "scope": "Native canonical cache local to a real browser identity; first worker then repeat same context, actual hash gates and strict90. No cloud cache distribution and no phone FPS claim."
+  },
+  "query": "productionPreview=1&hero=3&gpu=0&quality=Ultra&native=1&startupDetail=1&worldAudit=1&premiumArchitectureQA=1&natureVertexUploadQA=1&mineralGlowQA=1&renderCategories=1&audioLifecycle=0&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1",
+  "routes": {
+    "atmosphere.mjs": {
+      "blob": "62c354c85add50df91c63e8efd5f0cc1335ce914",
+      "bytes": 19606,
+      "sha256": "56a788b1c96676243a2468810b2eb497445b14c339df38bb3e9f2a55d67dfdc2"
+    },
+    "babylon-engine.mjs": {
+      "blob": "0b23ba75d006282ef45793f6f3bdca38a7f64a53",
+      "bytes": 150041,
+      "sha256": "34c51a62a05099b1e2bc8037f5f40e5871a0c0a8723d5ac5ae041ae8d4a61352"
+    },
+    "classic-combat.mjs": {
+      "blob": "90c3ff02152616cc3ebc8bef1c4fae083927d494",
+      "bytes": 11898,
+      "sha256": "1eec440f58348034bd0b53a65b9964cf943be27f28e7fa20f238dfbfc78ae337"
+    },
+    "classic-localization.js": {
+      "blob": "14df78875ee52a38c1ed02b664a42e5861f08f47",
+      "bytes": 63036,
+      "sha256": "f551c4131cb460bb3a8ec37f6b2df5333e9741090117fc357aea0e631ddad63c"
+    },
+    "classic-motion.mjs": {
+      "blob": "460402cd6634e91e724213a477b856fb0ad599e7",
+      "bytes": 46307,
+      "sha256": "bb7a283054d38c18c8d6a76d3998b80fad394a81a02a946560186eac73cab7c0"
+    },
+    "classic-world.mjs": {
+      "blob": "9efd20dc637b36cb9c85358935dc5cd5753e168d",
+      "bytes": 167953,
+      "sha256": "b3ac0bf31a60c25e0c8fd75e5b5f610659a61f012be3cf33092d33043634128a"
+    },
+    "effect-visuals-catalog.mjs": {
+      "blob": "8e67968db74e7961d414cb3cc7b9903cbc3d9629",
+      "bytes": 15411,
+      "sha256": "a872a1a46f9b0de11a5092641895c1c540a7adc1806a33fb20c96c30ac7d6d04"
+    },
+    "index.html": {
+      "blob": "1b7ea1349efc4895b757f0b1f8d1c91613db9dd8",
+      "bytes": 607805,
+      "sha256": "731ef124aab5c8fa8330390b07a13da88487901a1568f3a37946f7420f3c7cf7"
+    },
+    "minion-ivory-pigment.mjs": {
+      "blob": "0a51d6fb4136e098321fb6b4b7a1f8b4ecfc0cfb",
+      "bytes": 1665,
+      "sha256": "bbd4ed4f2168f16c4168751a451b0e0fc7a31740032dd2cdd65f221d851d1865"
+    },
+    "minion-texture.mjs": {
+      "blob": "bfc16ade8b7d6e315d004c53345e2b969375d868",
+      "bytes": 6547,
+      "sha256": "b80f2e60f3fd9b3a0e5ff3602de8bdd6a048093c8e44937c31fa4bd47eedf16e"
+    },
+    "premium-architecture.mjs": {
+      "blob": "5c7e0bfc2245c464a2a8c02e03bbb32f5b9adaa0",
+      "bytes": 6312,
+      "sha256": "86488d6e6ba2b3014f0402a1ca0c1b1e50ca9ca9608e87cc89914820799e4abc"
+    },
+    "premium-combat-profile.mjs": {
+      "blob": "caa790c31275243b847b74878b237c21d62f7ace",
+      "bytes": 614,
+      "sha256": "e58069a5e9e75bbd0ae3ca6f44e88e15425b519ccd34524cd1f5f50f9d5653b4"
+    },
+    "premium-effect-factory.mjs": {
+      "blob": "13bb1a4b3fffd2417f589000c09f7bae35e1385f",
+      "bytes": 19580,
+      "sha256": "e9b724880b1a26e20bc9194d14e1f6c1afefe38760b44535026f2f741a7e720f"
+    },
+    "projectile-adapter.mjs": {
+      "blob": "12b11b81473011c41b25b4f809e5f9ba8c3a7d88",
+      "bytes": 2675,
+      "sha256": "f82863d269ffc825567df32f32288ce812335286c5ac3fe31513543df566af5b"
+    },
+    "terrain-prebake.mjs": {
+      "blob": "43136a9b355a05d59a8db005a3078d4abb70f817",
+      "bytes": 15319,
+      "sha256": "cbf884bc476454f9755617ec978db93d7d8c3745b796e91332480e891e312b4c"
+    },
+    "vertex-data-safe.mjs": {
+      "blob": "e1d95d7728e41d23744a2323d123ffd70246343c",
+      "bytes": 963,
+      "sha256": "41932de3de1cb09868417fb10fd031dc207fe49364e3f934620359f41a917510"
+    }
+  },
+  "shopVisual": {
+    "previousCandidateSHA": "30cab7c865bf8dbe37cb85d41debd9d844614059f3c23aa5af1fa6a052f74984",
+    "scope": "Five original SVG icons, full name/price/numeric stats, both passive detail lines, mobile 320 CSS-pixel panel, no clipping or combat-control overlap. Explicit exact new candidate only."
+  },
+  "tree": "98ffefb5d649d0202862200a0b0d794284fbfb42"
+}
