@@ -17,7 +17,17 @@ export function createShrinePrecinct(v,a,info,source=info.data){
  function kind(i,c){if(i>=48&&i<60||i>=3162&&i<3174)return 'plaster';if(i>=964&&i<1442||i>=4078&&i<4556)return 'roof';if(i>=2978&&i<3002||i>=6092&&i<6116)return 'roof';if(gold(i,c))return 'gold';if(i>=1442&&i<2978||i>=4556&&i<6092)return c[2]>c[0]*1.12?'roof':'wood';if(c[2]>c[0]*1.2&&c[1]<.55)return 'dark';return 'wood'}
  const clamp=x=>Math.max(.023,Math.min(.977,x)),atlas=(slot,u,v)=>[slot%2*.5+.012+clamp(u)*.476,1-(Math.floor(slot/2)*.5+.012+clamp(v)*.476)];
  function bodyUV(p,n,k,roofZone){if(k==='gold')return [.994,.006];if(k==='roof'){let x=roofZone,axis=x?2:0,long=x?0:2;return atlas(0,.5+p[axis]/(axis===0?5.45:5.0),.08+.84*Math.abs(p[long])/(long===0?2.725:2.26073))}const axis=Math.abs(n[1])>=Math.max(Math.abs(n[0]),Math.abs(n[2]))?[0,2]:Math.abs(n[0])>Math.abs(n[2])?[2,1]:[0,1],u=.5+p[axis[0]]/5.45,v=axis[1]===1?.06+.88*(p[1]+1.2)/9.2:.5+p[axis[1]]/5.36;return atlas(k==='plaster'?3:1,u,v)}
- function pigment(p,k,c){const red=c[0]>c[1]*1.22&&c[0]>c[2]*1.25,base=k==='roof'?[.30,.37,.47]:k==='plaster'?[.78,.72,.58]:k==='gold'?[.77,.57,.28]:k==='dark'?[.15,.19,.22]:red?[.52,.25,.16]:[.36,.25,.16];const noise=.94+.06*Math.sin(p[0]*4.1+p[2]*3.7+p[1]*1.8),ao=k==='plaster'?.94+.06*Math.min(1,Math.max(0,p[1]-.44)):.86+.14*Math.min(1,Math.max(0,p[1]/1.5));return [...base.map(x=>Math.max(.06,Math.min(.95,x*noise*ao))),1]}
+ const weathered=new URLSearchParams(globalThis.location?.search).get('phase4')==='1';
+ function pigment(p,k,c){const red=c[0]>c[1]*1.22&&c[0]>c[2]*1.25,base=k==='roof'?[.30,.37,.47]:k==='plaster'?[.78,.72,.58]:k==='gold'?[.77,.57,.28]:k==='dark'?[.15,.19,.22]:red?[.52,.25,.16]:[.36,.25,.16];const noise=.94+.06*Math.sin(p[0]*4.1+p[2]*3.7+p[1]*1.8),ao=k==='plaster'?.94+.06*Math.min(1,Math.max(0,p[1]-.44)):.86+.14*Math.min(1,Math.max(0,p[1]/1.5));if(weathered){
+  const [x,y,z]=p;
+  const drip=.5+.5*Math.sin(7.8*x+5.3*z+.32*Math.sin(3*y));
+  const damp=Math.max(0,1-Math.max(0,y)/1.6)*(.55+.45*drip);
+  const timber=k==='wood'||k==='dark',tile=k==='roof';
+  const stripe=tile?Math.cos(8.2*(Math.abs(x)+Math.abs(z))):Math.sin(28*(x+z)+.8*Math.sin(4*y));
+  const value=tile?.99+.08*stripe:timber?1+.055*stripe-.28*damp:k==='gold'?1.04-.12*drip:1-.17*damp;
+  base[0]*=value*(1-.1*damp);base[1]*=value;base[2]*=value*(tile?1.04:1+.05*damp);
+ }
+ return [...base.map(x=>Math.max(.06,Math.min(.95,x*noise*ao))),1]}
  function vert(p,n,c,u){const key=[...p,...n,...c,...u].map(Math.fround).join('|');if(map.has(key))return map.get(key);const j=pos.length/3;map.set(key,j);pos.push(...p);norm.push(...n);col.push(...c);uv.push(...u);return j}function add(points,ns,cs,us,tag){for(let i=0;i<3;i++)idx.push(vert(points[i],ns[i],cs[i],us[i]));faceCounts[tag]=(faceCounts[tag]||0)+1}
  const post=i=>i>=6452&&i<6464||i>=6652&&i<6664;let postModified=0,retained=0;
  for(let i=48;i<6676;i++){if(removed.some(j=>i>=j&&i<j+12))continue;const abc=Array.from(source.indices.slice(i*3,i*3+3)),original=abc.map(point),cs=abc.map(j=>read(j,'colors',4)),ns=abc.map(j=>read(j,'normals',3)),p=original.map(q=>q.slice()),mean=cs[0].map((_,k)=>cs.reduce((s,q)=>s+q[k],0)/3),k=kind(i,mean);if(post(i)){let changed=false;for(const q of p)if(Math.abs(q[1])<1e-6){q[1]=land(q[0],q[2])+.10;changed=true;postModified++}if(changed){const c=cross(...p),len=Math.hypot(...c),sign=dot(c,ns[0])<0?-1:1;if(len<1e-8)return fail('degenerate post');for(let j=0;j<3;j++)ns[j]=c.map(q=>q*sign/len)}}add(p,ns,p.map((q,j)=>pigment(q,k,cs[j])),p.map((q,j)=>bodyUV(q,ns[j],k,Math.abs(p.reduce((s,q)=>s+q[0],0)/3)/2.5>Math.abs(p.reduce((s,q)=>s+q[2],0)/3)/2.2)),k);retained++}

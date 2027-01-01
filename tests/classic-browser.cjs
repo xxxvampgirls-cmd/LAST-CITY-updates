@@ -180,16 +180,17 @@ const server=require('http').createServer((req,res)=>{
   await p.close();assert.deepEqual(errors,[]);
  }
  // Run the new LAB path after both unmodified baseline gates.
- if(process.env.CI||process.env.NEXT_CONTROLS)for(const phase of [2,3]){
+ if(process.env.CI||process.env.NEXT_CONTROLS)for(const phase of [3,4]){
   const p=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(new URL('?ronin=1&productionPreview=1&nextControls=1&phase3='+(phase===3?1:0),process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
+  await p.goto(new URL('?ronin=1&productionPreview=1&nextControls=1&phase3=1&phase4='+(phase===4?1:0),process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
   await p.evaluate(()=>{document.getElementById('classicQuality').value='Low';selected=3;begin('classic',1)});
-  await p.waitForFunction(()=>time>1&&nextControls&&ultimateAimReady(),null,{timeout:120000});
+  await p.waitForFunction(()=>time>1&&nextControls&&phase3&&ultimateAimReady(),null,{timeout:120000});
   const info=await p.evaluate(()=>({heroes:heroes.length,hero:player.spec.name,cone:ultimateAimDirectional(),time}));
   console.log('[next-controls] ready',info);assert.equal(info.heroes,10);
   const b=p.locator('[data-skill="ult"]').first();
   const shot=async label=>p.screenshot({path:'sakura-p'+phase+'-'+label+'.jpg',quality:91});
+  assert.equal(await p.evaluate(()=>phase4),phase===4);
   await shot('day');
   const layout=await p.evaluate(()=>Array.from(document.querySelectorAll('button[data-skill]'),b=>{
    const r=b.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
@@ -207,7 +208,7 @@ const server=require('http').createServer((req,res)=>{
   await p.waitForFunction(()=>window.classicHUD.dayNight==='night',null,{timeout:5000});
   await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
   await shot('night');
-  if(phase===2){await p.close();assert.deepEqual(errors,[]);continue}
+  if(phase===3){await p.close();assert.deepEqual(errors,[]);continue}
   for(const item of layout.filter(x=>x.enabled&&x.clear&&x.skill!=='ult')){
    const button=p.locator('button[data-skill="'+item.skill+'"]').first();
    if(await button.isEnabled())await button.tap({timeout:5000});

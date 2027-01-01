@@ -18,10 +18,11 @@ export function groveWake(a,v){
  return wake;
 }
 // Both wing roots share a hinge in the existing double-sided petal batch.
-export function groveWings(put,b,a,t,wake,day){
+export function groveWings(put,b,a,t,wake,day,living=false){
  if(b.n+2>b.max||day<=.05)return false;
  const phase=t*.93+a.seed,yaw=phase+.35*Math.sin(phase*2);
- const x=a.x+19*Math.sin(phase),z=a.z+16*Math.cos(phase),y=a.y+9+3*Math.sin(phase*2.7)+wake*16;
+ const flight=living?6*Math.sin(.65*phase+a.seed)+wake*12:0;
+ const x=a.x+(19+flight)*Math.sin(phase),z=a.z+(16-flight*.45)*Math.cos(phase),y=a.y+9+3*Math.sin(phase*2.7)+wake*16;
  const flap=.74+.66*Math.sin(t*39+a.seed),span=2.4*day,offset=.5*span*Math.cos(flap);
  for(let side=-1;side<=1;side+=2){
   put(b,x+side*offset*Math.cos(yaw),y+.5*span*Math.sin(flap),z-side*offset*Math.sin(yaw),1.6*day,span,1,side*(Math.PI/2-flap),yaw+Math.PI/2,0);
@@ -42,9 +43,10 @@ export function shoalFrame(v,w,t,put,blue,sparks,mobile){
   for(let j=0;j<(mobile?2:3)&&blue.n+2<=blue.max;j++){
    const q=river.stream(u+j*8),r=river.stream(u+j*8+1),sway=(j-1)*6+Math.sin(t*2+i+j)*(3+10*wake);
    const x=q.x+sway,z=q.y-sway;if(!river.blocked(x,z))continue;
-   const yaw=-Math.atan2(r.y-q.y,r.x-q.x)+.16*Math.sin(t*6+j);
+   const yaw=-Math.atan2(r.y-q.y,r.x-q.x)+Math.PI*(.5-.5*Math.tanh(6*Math.cos(.54*t+i)))+.16*Math.sin(t*6+j);
    put(blue,x,.32,z,3.1,.25,.79,0,yaw,0);
-   put(blue,x+2,.3,z-2,1.6,.21,.38,0,yaw+.45*Math.sin(9*t+j),0);
+   const tailX=x-2.9*Math.cos(yaw),tailZ=z+2.9*Math.sin(yaw);
+   if(river.blocked(tailX,tailZ))put(blue,tailX,.3,tailZ,1.6,.21,.38,0,yaw+.45*Math.sin(9*t+j),0);
   }
   if(wake>.04)for(let j=0;j<4&&sparks.n<sparks.max;j++){
    const phase=(t*1.7+j*.25)%1,x=p.x+12*Math.cos(j*2.4),z=p.y+12*Math.sin(j*2.4);
@@ -53,23 +55,27 @@ export function shoalFrame(v,w,t,put,blue,sparks,mobile){
  }
 }
 // Distant swifts circle a fixed tree, never the camera. Three existing instances.
-export function riverImpact(f,river,put,b){
+export function riverImpact(f,river,put,b,flow=false){
  if(!f.a||!river?.stream||!river.blocked)return;
  const age=(1-f.life)*f.max-f.windup;
  if(!(age>0&&age<.5))return;
  const center=river.stream((f.a.x+f.a.y)*.5),dx=center.x-f.a.x,dz=center.y-f.a.y,d=Math.hypot(dx,dz);
  if(d>=f.reach||f.cone&&dx*Math.cos(f.angle)+dz*Math.sin(f.angle)<.2*d)return;
  const u=age*2,r=3+24*Math.sqrt(u);
+ const drift=flow?u*6:0;
  for(let i=0;i<10&&b.n<b.max;i++){
-  const a=i*Math.PI*.2,x=center.x+r*Math.cos(a),z=center.y+r*Math.sin(a);
+  const a=i*Math.PI*.2,inner=flow&&i%2===1;
+  const radius=inner?r*(.42+.32*u):r;
+  const x=center.x+radius*Math.cos(a)+drift,z=center.y+radius*Math.sin(a)+drift;
   if(!river.blocked(x,z)||river.bridges?.some(p=>Math.hypot(p.x-x,p.y-z)<90))continue;
-  put(b,x,.6+Math.sin(Math.PI*u)*1.2,z,.8*(1-u),.4,r*.29,0,-a,0);
+  put(b,x,.6+Math.sin(Math.PI*u)*(inner?.55:1.2),z,(inner?.5:.8)*(1-u),.4,radius*(flow?.45:.29),0,-a,0);
  }
 }
-export function swiftFrame(a,t,wake,put,b){
+export function swiftFrame(a,t,wake,put,b,living=false){
  if(b.n+3>b.max)return false;
  const yaw=t*.48+a.seed,s=Math.sin(yaw),c=Math.cos(yaw);
- const x=a.x+s*58,z=a.z+c*58,y=a.y+a.height+26+6*Math.sin(yaw*2)+wake*18;
+ const arc=living?Math.sin(yaw*2.1+a.seed)*8+wake*24:0;
+ const x=a.x+s*(58+arc),z=a.z+c*(58+arc*.7),y=a.y+a.height+26+6*Math.sin(yaw*2)+wake*18;
  const flap=.23+.52*Math.sin(t*14+a.seed)*Math.max(0,Math.cos(yaw*3));
  put(b,x,y,z,5,.96,1.4,0,yaw,.08);
  for(let j=-1;j<=1;j+=2){
@@ -78,9 +84,42 @@ export function swiftFrame(a,t,wake,put,b){
  }
  return true;
 }
+// A single deterministic trajectory is used for the fall and the resting pose.
+// No bridge or collision changes. Keep the existing mobile debris budget.
+export function collapsePieces(put,b,site,seconds,height,river,limit=14){
+ const span=site.r,seed=site.seed;
+ let count=0;
+ for(let i=0;i<14&&count<limit&&b.n<b.max;i++){
+  const beam=i%4===0,tile=!beam&&i%2===1;
+  const a=seed+i*2.399963,dx=Math.cos(a),dz=Math.sin(a);
+  const delay=(tile?.02:beam?.22:.36)+.17*(.5+.5*Math.sin(a*7));
+  const t=Math.min(1,Math.max(0,(seconds-delay)/.86));
+  if(!t)continue;
+  const reach=span*(.49+.48*(.5+.5*Math.cos(a*3.6)));
+  const radius=reach*(.24+.76*t*(2-t));
+  const x=site.x+radius*dx,z=site.y+radius*dz;
+  if(river?.blocked?.(x,z))continue;
+  let floor=height(x,z);if(!Number.isFinite(floor))continue;
+  const l=beam?span*.59:tile?5.5:7,w=beam?2.6:tile?4:5,h=beam?2.2:tile?1.1:4;
+  const yaw=-a+.35*Math.sin(i+seed);
+  if(beam&&t>.68){
+   const ex=Math.cos(yaw)*l*.46,ez=-Math.sin(yaw)*l*.46;
+   const ends=Math.max(height(x-ex,z-ez),height(x+ex,z+ez));
+   if(Number.isFinite(ends))floor+=Math.min(2,Math.max(0,ends-floor))*Math.min(1,(t-.68)*5);
+  }
+  const u=Math.min(1,t/.69),bounce=Math.max(0,(t-.69)/.31);
+  const lift=(tile?43:beam?32:21)*(span/29)*(1-u*u)+4*bounce*(1-bounce)*(tile?2:4);
+  const pitch=(1-t)*Math.sin(a+t*5)*.84,roll=(1-t)*Math.cos(a+t*4)*.81;
+  const half=(Math.abs(Math.cos(pitch)*Math.sin(roll))*l+Math.abs(Math.cos(pitch)*Math.cos(roll))*h+Math.abs(Math.sin(pitch))*w)*.5;
+  put(b,x,floor+half+lift,z,l,h,w,pitch,yaw,roll);
+  count++;
+ }
+ return count;
+}
 export function createAtmosphere(B,scene,mobile,fast){
  const reactive=new URLSearchParams(globalThis.location?.search).get('nextControls')==='1';
  const polish=reactive&&new URLSearchParams(globalThis.location?.search).get('phase3')==='1';
+ const living=polish&&new URLSearchParams(globalThis.location?.search).get('phase4')==='1';
  const pulses=[],nearby={combatFx:pulses};
  const livingNight=new URLSearchParams(globalThis.location?.search).get('livingNightWest')==='1';
  const scarLayer=new URLSearchParams(globalThis.location?.search).get('livingCombatScars')==='1'?createBattleScarRenderer(B,scene):null;
@@ -225,7 +264,15 @@ export function createAtmosphere(B,scene,mobile,fast){
  for(let f of v.combatFx||[]){let life=Math.max(0,Math.min(1,f.life)),p=1-life,a=f.a,b=f.b;
  if(f.projectile&&b&&!premiumFrame.projectiles.has(f)){let k=Math.min(1,f.windup?p*f.max/f.windup:p*1.7),pool=f.team===1?red:blue,dx=b.x-a.x,dz=b.y-a.y;for(let j=0;j<5&&pool.n<pool.max;j++){let u=Math.max(0,k-j*.035);put(pool,a.x+dx*u,height(a.x+dx*u,a.y+dz*u)+22+Math.sin(u*Math.PI)*8,a.y+dz*u,3.1-j*.48,3.1-j*.48,3.1-j*.48)}}
  if(f.radius&&sparks.n<sparks.max){let r=f.radius,number=fast?5:10,lift=3+Math.sin(p*Math.PI)*16;for(let j=0;j<number&&sparks.n<sparks.max;j++){let angle=j*Math.PI*2/number+r*.01,dist=r*p*.73;put(sparks,a.x+Math.cos(angle)*dist,lift,a.y+Math.sin(angle)*dist,1.2+life*1.8,3+life*4,1.2+life*1.8,p*3,angle,p*4)}}
- if(f.destruction&&debris.n<debris.max){let lift=Math.max(1,Math.sin(p*Math.PI)*35);for(let j=0;j<14&&debris.n<debris.max;j++){let angle=j*2.39996,dist=p*(15+j*3);put(debris,a.x+Math.cos(angle)*dist,lift,a.y+Math.sin(angle)*dist,3+j%3,4+j%4,3+j%2,p*7,angle,p*4)}}
+ if(f.destruction&&!(living&&f.structure)&&debris.n<debris.max){let lift=Math.max(1,Math.sin(p*Math.PI)*35);for(let j=0;j<14&&debris.n<debris.max;j++){let angle=j*2.39996,dist=p*(15+j*3);put(debris,a.x+Math.cos(angle)*dist,lift,a.y+Math.sin(angle)*dist,3+j%3,4+j%4,3+j%2,p*7,angle,p*4)}}
+ }
+ if(living&&w.index===0&&v.battleScars?.length&&v.cw/v.scale<1250){
+  let left=mobile?28:56;
+  for(let i=v.battleScars.length-1;i>=0&&left;i--){
+   const q=v.battleScars[i];
+   if(!q.structure||q.kind!=='rubble'||!Number.isFinite(q.born)||Math.hypot(q.x-cam.x,q.y-cam.y)>Math.min(620,v.cw/v.scale*.75+80))continue;
+   left-=collapsePieces(put,debris,q,t-q.born,height,w.river,left);
+  }
  }
  // Keep room for combat effects. No world particles on the tactical overview.
  if(!fast&&w.groves&&v.cw/v.scale<1250){
@@ -234,7 +281,7 @@ export function createAtmosphere(B,scene,mobile,fast){
    pulses.length=0;nearby.player=v.player;
    for(const f of v.combatFx||[])if(f.mode==='ultimate'&&f.a&&f.reach>0){
     pulses.push(f);
-    if(w.index===0&&Math.hypot(f.a.x-v.cam.x,f.a.y-v.cam.y)<radius)riverImpact(f,w.river,put,blue);
+    if(w.index===0&&Math.hypot(f.a.x-v.cam.x,f.a.y-v.cam.y)<radius)riverImpact(f,w.river,put,blue,living);
    }
   }
   if(reactive&&w.index===0&&!(sky?.firefly>.5))shoalFrame(v,w,t,put,blue,sparks,mobile);
@@ -243,17 +290,18 @@ export function createAtmosphere(B,scene,mobile,fast){
    if(Math.abs(a.x-cam.x)>radius||Math.abs(a.z-cam.y)>radius)continue;
    if(a.pink){
     const live=reactive&&w.index===0,wake=live?groveWake(a,polish?nearby:v):0;
-    if(live&&birds<(mobile?1:2)&&!(sky?.firefly>.15)&&Math.sin(a.seed*18)>.72&&swiftFrame(a,t,wake,put,debris))birds++;
-    const pair=live&&wings<(mobile?2:4)&&groveWings(put,petals,a,t,wake,1-Math.min(1,(sky?.firefly||0)*2));
+    if(live&&birds<(mobile?1:2)&&!(sky?.firefly>.15)&&Math.sin(a.seed*18)>.72&&swiftFrame(a,t,wake,put,debris,living))birds++;
+    const pair=live&&wings<(mobile?2:4)&&groveWings(put,petals,a,t,wake,1-Math.min(1,(sky?.firefly||0)*2),living);
     if(pair)wings++;
     for(let k=0;k<(pair?2:4)&&petals.n<petals.max;k++){
-     const phase=t*.23+a.seed+k*.25,u=phase-Math.floor(phase);
+     const phase=t*(living?.19+.045*Math.sin(a.seed+2*k):.23)+a.seed+k*.25,u=phase-Math.floor(phase);
      const gust=polish?wake*Math.sin(phase*9+k)*9:0;
-     const x=a.x+u*26+12*Math.cos(phase*5+k)+gust,z=a.z+18*Math.sin(a.seed+k+u*3)-gust;
+     const wind=living?Math.sin(t*1.35+a.x*.018+a.z*.012)*6*Math.sin(Math.PI*u):0;
+     const x=a.x+u*26+12*Math.cos(phase*5+k)+gust+wind,z=a.z+18*Math.sin(a.seed+k+u*3)-gust;
      put(petals,x+wake*12*Math.cos(a.seed+k),a.y+2+a.height*.73*(1-u)+wake*9,z+wake*12*Math.sin(a.seed+k),2.4,1.4,1,phase*4,k+u*5,phase*2);
     }
     if(sky?.firefly>.25&&lights<20&&sparks.n<sparks.max){
-     const g=t*.75+a.seed,size=(.65+.30*Math.sin(g*2))*sky.firefly;
+     const g=t*.75+a.seed,size=(.65+.30*Math.sin(g*2))*sky.firefly*(living?1-.44*wake:1);
      put(sparks,a.x+17*Math.cos(g*.7),a.y+8+4*Math.sin(g)+wake*11,a.z+15*Math.sin(g*.58),size,size,size);lights++;
     }
    }else if(lights<12+Math.round((sky?.firefly||0)*10)&&sparks.n<sparks.max){

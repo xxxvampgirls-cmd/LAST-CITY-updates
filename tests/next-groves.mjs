@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {castAccent} from '../arena/classic-combat.mjs';
-import {riverImpact,swiftFrame,shoalFrame,groveWake,groveWings,createAtmosphere} from '../arena/atmosphere.mjs';
+import {fragmentLift,castAccent} from '../arena/classic-combat.mjs';
+import {collapsePieces,riverImpact,swiftFrame,shoalFrame,groveWake,groveWings,createAtmosphere} from '../arena/atmosphere.mjs';
 const B=createRequire(import.meta.url)('babylonjs'),engine=new B.NullEngine(),scene=new B.Scene(engine);
 const a={x:20,z:0,y:0,seed:1,pink:true,height:30},f={mode:'ultimate',life:.5,max:1,windup:.25,a:{x:0,y:0},reach:100,angle:0,cone:true};
 assert.equal(groveWake(a,{combatFx:[f]}),.8);
@@ -10,7 +10,7 @@ assert.equal(groveWake(a,{combatFx:[{...f,life:.9}]}),0);
 assert.equal(groveWake(a,{player:{x:20,y:0,hp:1}}),1);
 assert.equal(groveWings(assert.fail,{n:17,max:18},a,0,1,1),false);
 assert.equal(groveWings(assert.fail,{n:0,max:18},a,0,1,0),false);
-globalThis.location={search:'?nextControls=1&phase3=1'};
+globalThis.location={search:'?nextControls=1&phase3=1&phase4=1'};
 const art=createAtmosphere(B,scene,true,false),w={index:0,groves:Array(16).fill(a)},v={cam:{x:0,y:0},player:{hp:1,x:0,y:0},time:1,cw:640,ch:320,scale:1,combatFx:[]};
 const mesh=scene.getMeshByName('sakura flakes');
 for(let i=0;i<240;i++){
@@ -65,3 +65,20 @@ for(const hz of [30,60,120]){
  assert.equal(settleStance(pin,6,4,12,.15),null);
  assert.equal(settleStance(pin,30,40,12,0),null);
 }
+
+for(const t of [0,.56,.8,1])assert.equal(fragmentLift(t),0);
+assert(fragmentLift(.28)>fragmentLift(.68)&&fragmentLift(.68)>0);
+for(let i=0;i<=120;i++)assert(fragmentLift(i/120)>=0);
+
+const site={x:150,y:120,r:29,seed:.5};
+function collapse(t,blocked=false){
+ const b={n:0,max:14},parts=[];
+ const count=collapsePieces((b,...p)=>{b.n++;parts.push(p)},b,site,t,()=>18,{blocked:()=>blocked});
+ assert.equal(count,parts.length);assert(parts.flat().every(Number.isFinite));return parts;
+}
+assert.equal(collapse(0).length,0);
+assert(collapse(.21).length>0&&collapse(.21).length<14);
+assert.equal(collapse(2).length,14);assert.equal(collapse(2,true).length,0);
+assert.deepEqual(collapse(2),collapse(800));
+for(const [,y,,,h] of collapse(2))assert(Math.abs(y-h*.5-18)<.001);
+console.log('staged fragments: wet exclusion, ground contact and persistent rest PASS');
