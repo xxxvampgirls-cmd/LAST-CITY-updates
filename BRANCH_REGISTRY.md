@@ -1,4 +1,8 @@
 # LAST CITY — реестр веток
+
+## 2027-01-01 · codex/next3-sakura → dot/classic-1811-lab046-playable
+
+[PR #235](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/pull/235) · [11bae431](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/commit/11bae431f487ec5ef9aca9b544b300234635271a) · Dot 6fe4517 · [CI 53152748416](https://github.com/xxxvampgirls-cmd/LAST-CITY-updates/actions/runs/53152748416). Tree 174bed380e06d840122d608088fb2682525387c6. Только игровой тест. Отдельная ветка документации codex/phase3-handoff-235 позволяет вести очередь main без возврата конфликта документации в #223.
 Снимок 2026-12-20; список имён получен через GitHub, назначение по названию не равно проверке содержимого. Ветки могут создаваться во время работы. Перед изменениями сверить список и diff.
 
 ## Навигация
