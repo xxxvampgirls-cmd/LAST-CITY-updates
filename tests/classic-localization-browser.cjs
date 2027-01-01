@@ -51,6 +51,14 @@ const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http:
    assert.equal(battle.lang,'en');assert.equal(battle.locale,'en');assert.equal(battle.rigs,10);assert.ok(battle.mayk?.candidate&&battle.mayk.bones===21,'must load actual approved Final04');
    await p.evaluate(()=>{window.lcPaintedText.clear();draw();});
    const canvas=await p.evaluate(()=>[...window.lcPaintedText]);
+   // The default production camera can start with only heroes on screen.
+   // Check an actual alive monster with the same stock label draw at its world
+   // position; do not change its name, position, health or gameplay.
+   if(!canvas.some(x=>x==='Ore Beetle'||x==='Scarab')){
+    const focused=await p.evaluate(()=>{const z=camps.concat(bosses).find(m=>alive(m)&&(m.name==='Рудный жук'||m.name==='Скарабей'));if(!z)throw Error('Missing real beetle/scarab');const old={cameraFree,focus:{...cameraFocus},cam:{x:cam.x,y:cam.y}};cameraFree=true;cameraFocus.x=z.x;cameraFocus.y=z.y;cam.x=z.x;cam.y=z.y;rememberPose(cam);window.lcPaintedText.clear();draw();return {old,name:z.name,labels:[...window.lcPaintedText]}});
+    try{await p.waitForFunction(()=>{window.lcPaintedText.clear();draw();return [...window.lcPaintedText].some(x=>x==='Ore Beetle'||x==='Scarab')},null,{timeout:20000});canvas.push(...await p.evaluate(()=>[...window.lcPaintedText]));}
+    finally{await p.evaluate(old=>{cameraFree=old.cameraFree;Object.assign(cameraFocus,old.focus);Object.assign(cam,old.cam);rememberPose(cam);draw()},focused.old)}
+   }
    console.log('EN actual canvas labels:',JSON.stringify(canvas));
    assert.ok(canvas.some(x=>x==='Ore Beetle'||x==='Scarab'),'real English monster labels missing');
    untranslated.push(...canvas.filter(x=>/[А-Яа-яЁё]/u.test(x)));
