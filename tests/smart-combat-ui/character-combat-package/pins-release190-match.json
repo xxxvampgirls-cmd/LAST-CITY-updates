@@ -20,8 +20,8 @@
     "capture-release190-match.mjs": "65b65994bcf4b25fbceb7a773fbec986bab29957f4753b0f5c87a3b4bf50f151",
     "run-release190-match.cjs": "67950ec5d5e3fec18a26ac4b5636071bbd5c1ffefe9b820459396887ca9812ae"
   },
-  "indexBlob": "f7dfa11d66a442266e291b974abfc133fcbfe20f",
-  "indexSha256": "06afcc784813a187677b31f5e0fd44f690b4ee37ae1303fab55c6515065f0276",
+  "indexBlob": "a771904a26e6dd52e45be8e5a780d7fbd301d937",
+  "indexSha256": "b6b7d73214d4fff8f63e6de129ccaab9fa24f168808efc46c6d682a06b6820f9",
   "profileFlags": {
     "bridgeAssembly": "1",
     "bridges": "1",
@@ -199,9 +199,9 @@
       "sha256": "16ec7f2e8c5363ca4396995f7246c106aa1be05142c7c7aabb7bae9f982004d7"
     },
     "index.html": {
-      "blob": "f7dfa11d66a442266e291b974abfc133fcbfe20f",
-      "bytes": 630544,
-      "sha256": "06afcc784813a187677b31f5e0fd44f690b4ee37ae1303fab55c6515065f0276"
+      "blob": "a771904a26e6dd52e45be8e5a780d7fbd301d937",
+      "bytes": 628858,
+      "sha256": "b6b7d73214d4fff8f63e6de129ccaab9fa24f168808efc46c6d682a06b6820f9"
     },
     "living-combat-scars.mjs": {
       "blob": "15205e14999f22442196fbe6e56a4aa6aff8a67c",

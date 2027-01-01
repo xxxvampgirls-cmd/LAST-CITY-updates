@@ -137,7 +137,10 @@ const server=http.createServer((req,res)=>{
    }
    assert.equal(await launcher.getAttribute('aria-expanded'),'false');
    if(width!==844){
-    await page.evaluate(()=>{player.gold=5000;syncQuickProgress()});
+    await page.evaluate(()=>{player.gold=5000;syncQuickProgress();syncPetBattleHud()});
+    // Exercise the real pet panel after closing the shop, rather than relying
+    // on the next timed HUD update to make it visible.
+    if(await page.evaluate(()=>petBattlePilotFor(player)))assert.ok(await page.locator('#petBattleHud').isVisible(),'active pet HUD must be visible before measuring quick purchase');
     const offer=page.locator('#classicQuickOffer');
     await offer.waitFor();
     const expected=await page.evaluate(()=>{const id=+document.querySelector('#classicQuickOffer').dataset.offer,item=ITEMS[id];return {id,stat:shopItemStats(item,false),price:item.price,gold:player.gold,count:inventory.length}});
