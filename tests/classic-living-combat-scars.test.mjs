@@ -23,7 +23,7 @@ test('live event bookkeeping refreshes a fading mark and removes expired tempora
  const {readFileSync}=await import('node:fs'),{runInNewContext}=await import('node:vm');
  const html=readFileSync(new URL('../arena/index.html',import.meta.url),'utf8');
  const source=html.slice(html.indexOf('let battleScars='),html.indexOf('let ultimateAimGesture='));
- const sandbox={};runInNewContext('let time=0,idx=0,livingCombatScars=true;'+source+';globalThis.probe={at:t=>{time=t;pruneBattleScars(time)},hit:(x,y,kind)=>rememberBattleScar(x,y,18,kind),get:()=>({records:battleScars.map(q=>({...q})),revision:battleScarRevision,next:nextBattleScarExpiry})};',sandbox);
+ const sandbox={};runInNewContext('let time=0,idx=0,livingCombatScars=true,phase3=false;'+source+';globalThis.probe={at:t=>{time=t;pruneBattleScars(time)},hit:(x,y,kind)=>rememberBattleScar(x,y,18,kind),get:()=>({records:battleScars.map(q=>({...q})),revision:battleScarRevision,next:nextBattleScarExpiry})};',sandbox);
  const p=sandbox.probe;
  p.hit(100,100,'impact');p.hit(150,150,'scorch');p.hit(200,200,'rubble');
  assert.equal(p.get().records.length,3);const rev=p.get().revision;
@@ -32,4 +32,16 @@ test('live event bookkeeping refreshes a fading mark and removes expired tempora
  p.at(135);assert.equal(p.get().records.length,2);assert.equal(p.get().next,180);
  p.at(180);assert.equal(p.get().records.length,1);assert.equal(p.get().records[0].kind,'rubble');
  p.at(1000);assert.equal(p.get().records.length,1);
+});
+
+test('phase3 refreshes repeated impacts after ten seconds and prioritizes rubble within the same cap',async()=>{
+ const {readFileSync}=await import('node:fs'),{runInNewContext}=await import('node:vm');
+ const html=readFileSync(new URL('../arena/index.html',import.meta.url),'utf8');
+ const source=html.slice(html.indexOf('let battleScars='),html.indexOf('let ultimateAimGesture='));
+ const box={};runInNewContext('let time=0,idx=0,livingCombatScars=true,phase3=true;'+source+';globalThis.p={at:t=>{time=t;pruneBattleScars(time)},hit:(x,y,kind)=>rememberBattleScar(x,y,18,kind),get:()=>battleScars.map(q=>({...q}))};',box);
+ const p=box.p;p.hit(100,100,'rubble');p.hit(150,150,'impact');p.at(11);p.hit(151,150,'impact');
+ assert.equal(p.get().find(q=>q.kind==='impact').endAt,86);
+ for(let i=0;i<36;i++)p.hit(300+i*40,300,'impact');
+ assert.equal(p.get().length,36);assert.equal(p.get()[0].kind,'rubble');
+ p.at(1000);assert.equal(p.get().length,1);assert.equal(p.get()[0].kind,'rubble');
 });

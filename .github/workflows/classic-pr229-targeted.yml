@@ -31,6 +31,10 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=shrine-first-hit-accent" >> "$GITHUB_OUTPUT"
             echo "base=ee03f58adabe494b3be5fc92ad604a499c74d8d2" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase3-Final-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase3-final-match" >> "$GITHUB_OUTPUT"
+            echo "base=d18c9e1845a94a4d1436822e05f4a03a16bef24f" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Quick-Contact-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=quick-contact-native" >> "$GITHUB_OUTPUT"
@@ -84,6 +88,9 @@ jobs:
           if [ "${{ steps.fixture_scope.outputs.package }}" = "shrine-first-hit-accent" ]; then
             node --test tests/factory-real-production-living-shrine/first-hit-accent.test.mjs tests/factory-real-production-living-shrine/debris-contact.test.mjs
             node tests/factory-real-production-living-shrine/run-shrine-first-hit-accent.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase3-final-match" ]; then
+            node --test tests/classic-living-combat-scars.test.mjs tests/smart-combat-ui/character-combat-package/phase3-compact-branches.test.mjs tests/smart-combat-ui/character-combat-package/phase3-existing-systems.test.mjs tests/smart-combat-ui/character-combat-package/quick-offer-contact.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-phase3-final-match.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "quick-contact-native" ]; then
             node --test tests/smart-combat-ui/character-combat-package/quick-offer-contact.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-quick-contact-native.cjs --verify-routes

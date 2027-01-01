@@ -17,6 +17,15 @@ export function strideMotion({dx,dz,angle}){
  return {fore:(dx*cos+dz*sin)/n,side:(dx*sin-dz*cos)/n};
 }
 
+// Release the planted ankle in world space only while the foot is lifted.
+// Limit the residual on sharp turns instead of snapping back to the rest pose.
+export function settleStance(pin,x,z,span,age){
+ const dx=pin.x-x,dz=pin.z-z,d=Math.hypot(dx,dz);
+ if(!(span>0)||d>span*.8||age>=.15)return null;
+ const u=Math.max(0,age/.15),fade=1-u*u*(3-2*u);
+ const hold=fade*Math.min(1,span*.42/Math.max(d,.00001));
+ return {x:x+dx*hold,z:z+dz*hold,lift:Math.min(d*.28,span*.08)*Math.sin(Math.PI*u)};
+}
 export function groundCast(B,rig,gait){
  const {sk,bones,legs,rest,unit}=rig,{phase,stride,run,mix,height,x,z,angle}=gait;
  const V=B.Vector3,Q=B.Quaternion;
@@ -27,7 +36,7 @@ export function groundCast(B,rig,gait){
  const direction=gait.direction??{fore:1,side:0};
  const [liftScale,offsetStyle]=soleStyle[gait.personalityId]??[1,0];
  const duty=Math.max(.30,Math.min(.65,.55-.19*run+(gait.duty??0)));
- const goals=[];
+ const rootFloor=height(x,z),goals=[];
  for(const [index,offset] of legs){
   const hip=abs(index),ankle=rest[index+2];
   const a=bones[index+1].position.length(),b=bones[index+2].position.length(),len=a+b;
@@ -39,7 +48,16 @@ export function groundCast(B,rig,gait){
   let wx=x+cos*along+sin*across,wz=z+sin*along-cos*across;
   const anchors=rig.anchors??=new Map();
   const pin=anchors.get(index);
-  if(plant&&gait.travel){
+  if(gait.stanceLock){
+   const pinned=plant&&gait.travel;
+   const q=pin&&(pinned||!gait.travel)?settleStance(pin,wx,wz,len*unit,pinned?0:gait.stopAge):null;
+   if(q){
+    wx=q.x;wz=q.z;target.y+=q.lift/unit;
+    target.x=rest[0].x+((wx-x)*sin-(wz-z)*cos)/unit;
+    target.z=rest[0].z+((wx-x)*cos+(wz-z)*sin)/unit;
+   }else if(pinned)anchors.set(index,{x:wx,z:wz});
+   else anchors.delete(index);
+  }else if(plant&&gait.travel){
    if(pin&&Math.hypot(pin.x-wx,pin.z-wz)<len*unit*.42){
     wx=pin.x;wz=pin.z;
     target.x=rest[0].x+((wx-x)*sin-(wz-z)*cos)/unit;
@@ -47,7 +65,7 @@ export function groundCast(B,rig,gait){
    }else anchors.set(index,{x:wx,z:wz});
   }else anchors.delete(index);
   const floor=height(wx,wz);
-  const slope=Math.min(3,Math.max(-3,floor-height(x,z)))/unit;
+  const slope=Math.min(3,Math.max(-3,floor-rootFloor))/unit;
   target.y+=slope+rig.clearance/unit;
   const horizontal=(target.x-hip.x)**2+(target.z-hip.z)**2;
   const reach=Math.sqrt(Math.max(.01*len*len,(len*.998)**2-horizontal));

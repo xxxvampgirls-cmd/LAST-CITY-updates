@@ -53,6 +53,19 @@ export function shoalFrame(v,w,t,put,blue,sparks,mobile){
  }
 }
 // Distant swifts circle a fixed tree, never the camera. Three existing instances.
+export function riverImpact(f,river,put,b){
+ if(!f.a||!river?.stream||!river.blocked)return;
+ const age=(1-f.life)*f.max-f.windup;
+ if(!(age>0&&age<.5))return;
+ const center=river.stream((f.a.x+f.a.y)*.5),dx=center.x-f.a.x,dz=center.y-f.a.y,d=Math.hypot(dx,dz);
+ if(d>=f.reach||f.cone&&dx*Math.cos(f.angle)+dz*Math.sin(f.angle)<.2*d)return;
+ const u=age*2,r=3+24*Math.sqrt(u);
+ for(let i=0;i<10&&b.n<b.max;i++){
+  const a=i*Math.PI*.2,x=center.x+r*Math.cos(a),z=center.y+r*Math.sin(a);
+  if(!river.blocked(x,z)||river.bridges?.some(p=>Math.hypot(p.x-x,p.y-z)<90))continue;
+  put(b,x,.6+Math.sin(Math.PI*u)*1.2,z,.8*(1-u),.4,r*.29,0,-a,0);
+ }
+}
 export function swiftFrame(a,t,wake,put,b){
  if(b.n+3>b.max)return false;
  const yaw=t*.48+a.seed,s=Math.sin(yaw),c=Math.cos(yaw);
@@ -67,6 +80,8 @@ export function swiftFrame(a,t,wake,put,b){
 }
 export function createAtmosphere(B,scene,mobile,fast){
  const reactive=new URLSearchParams(globalThis.location?.search).get('nextControls')==='1';
+ const polish=reactive&&new URLSearchParams(globalThis.location?.search).get('phase3')==='1';
+ const pulses=[],nearby={combatFx:pulses};
  const livingNight=new URLSearchParams(globalThis.location?.search).get('livingNightWest')==='1';
  const scarLayer=new URLSearchParams(globalThis.location?.search).get('livingCombatScars')==='1'?createBattleScarRenderer(B,scene):null;
  const westThirdEnabled=livingNight&&new URLSearchParams(globalThis.location?.search).get('livingNightWestThird')==='1';
@@ -215,18 +230,26 @@ export function createAtmosphere(B,scene,mobile,fast){
  // Keep room for combat effects. No world particles on the tactical overview.
  if(!fast&&w.groves&&v.cw/v.scale<1250){
   const radius=Math.min(560,v.cw/v.scale*.64);
+  if(polish){
+   pulses.length=0;nearby.player=v.player;
+   for(const f of v.combatFx||[])if(f.mode==='ultimate'&&f.a&&f.reach>0){
+    pulses.push(f);
+    if(w.index===0&&Math.hypot(f.a.x-v.cam.x,f.a.y-v.cam.y)<radius)riverImpact(f,w.river,put,blue);
+   }
+  }
   if(reactive&&w.index===0&&!(sky?.firefly>.5))shoalFrame(v,w,t,put,blue,sparks,mobile);
   let lights=0,wings=0,birds=0;
   for(const a of w.groves){
    if(Math.abs(a.x-cam.x)>radius||Math.abs(a.z-cam.y)>radius)continue;
    if(a.pink){
-    const live=reactive&&w.index===0,wake=live?groveWake(a,v):0;
+    const live=reactive&&w.index===0,wake=live?groveWake(a,polish?nearby:v):0;
     if(live&&birds<(mobile?1:2)&&!(sky?.firefly>.15)&&Math.sin(a.seed*18)>.72&&swiftFrame(a,t,wake,put,debris))birds++;
     const pair=live&&wings<(mobile?2:4)&&groveWings(put,petals,a,t,wake,1-Math.min(1,(sky?.firefly||0)*2));
     if(pair)wings++;
     for(let k=0;k<(pair?2:4)&&petals.n<petals.max;k++){
      const phase=t*.23+a.seed+k*.25,u=phase-Math.floor(phase);
-     const x=a.x+u*26+12*Math.cos(phase*5+k),z=a.z+18*Math.sin(a.seed+k+u*3);
+     const gust=polish?wake*Math.sin(phase*9+k)*9:0;
+     const x=a.x+u*26+12*Math.cos(phase*5+k)+gust,z=a.z+18*Math.sin(a.seed+k+u*3)-gust;
      put(petals,x+wake*12*Math.cos(a.seed+k),a.y+2+a.height*.73*(1-u)+wake*9,z+wake*12*Math.sin(a.seed+k),2.4,1.4,1,phase*4,k+u*5,phase*2);
     }
     if(sky?.firefly>.25&&lights<20&&sparks.n<sparks.max){
@@ -234,7 +257,7 @@ export function createAtmosphere(B,scene,mobile,fast){
      put(sparks,a.x+17*Math.cos(g*.7),a.y+8+4*Math.sin(g)+wake*11,a.z+15*Math.sin(g*.58),size,size,size);lights++;
     }
    }else if(lights<12+Math.round((sky?.firefly||0)*10)&&sparks.n<sparks.max){
-    const g=t+a.seed,size=(.49+.27*Math.sin(g*2))*(1+(sky?.firefly||0)*.8);
+    const g=t+a.seed+(polish&&pulses.length?groveWake(a,nearby)*1.4:0),size=(.49+.27*Math.sin(g*2))*(1+(sky?.firefly||0)*.8);
     put(sparks,a.x+13*Math.cos(g*.7),a.y+11+4*Math.sin(g),a.z+11*Math.sin(g*.58),size,size,size);
     lights++;
    }
