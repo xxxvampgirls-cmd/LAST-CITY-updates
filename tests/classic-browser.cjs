@@ -183,7 +183,7 @@ const server=require('http').createServer((req,res)=>{
  if(process.env.CI||process.env.NEXT_CONTROLS)for(const phase of [4,5]){
   const p=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(new URL('?ronin=1&productionPreview=1&nextControls=1&phase3=1&phase4=1&phase5='+(phase===5?1:0),process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
+  await p.goto(new URL('?ronin=1&productionPreview=1&nextControls=1&phase3=1&phase4=1&shoalSurface=1&phase5='+(phase===5?1:0),process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
   await p.evaluate(()=>{document.getElementById('classicQuality').value='Low';selected=3;begin('classic',1)});
   await p.waitForFunction(()=>time>1&&nextControls&&phase3&&ultimateAimReady(),null,{timeout:120000});
   const info=await p.evaluate(()=>({heroes:heroes.length,hero:player.spec.name,cone:ultimateAimDirectional(),time}));

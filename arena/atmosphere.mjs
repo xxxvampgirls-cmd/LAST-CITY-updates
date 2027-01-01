@@ -29,8 +29,35 @@ export function groveWings(put,b,a,t,wake,day,living=false){
  }
  return true;
 }
+// Build once from the actual rendered water triangles. Local cell lookup avoids per-frame mesh scans.
+export function createRiverSurfaceLookup(positions,indices,cell=32){
+ if(!positions||!indices||!(cell>0)||positions.length%3||indices.length%3)return ()=>null;
+ const bins=new Map(),triangles=[];
+ for(let i=0;i<indices.length;i+=3){
+  const a=indices[i]*3,b=indices[i+1]*3,c=indices[i+2]*3;
+  if(![a,b,c].every(k=>Number.isInteger(k)&&k>=0&&k+2<positions.length))continue;
+  const ax=positions[a],ay=positions[a+1],az=positions[a+2],bx=positions[b],by=positions[b+1],bz=positions[b+2],cx=positions[c],cy=positions[c+1],cz=positions[c+2];
+  if(![ax,ay,az,bx,by,bz,cx,cy,cz].every(Number.isFinite))continue;
+  const den=(bz-cz)*(ax-cx)+(cx-bx)*(az-cz);if(Math.abs(den)<1e-9)continue;
+  const minX=Math.floor(Math.min(ax,bx,cx)/cell),maxX=Math.floor(Math.max(ax,bx,cx)/cell),minZ=Math.floor(Math.min(az,bz,cz)/cell),maxZ=Math.floor(Math.max(az,bz,cz)/cell);
+  if((maxX-minX+1)*(maxZ-minZ+1)>256)continue;
+  const triangle=[ax,ay,az,bx,by,bz,cx,cy,cz,den],index=triangles.push(triangle)-1;
+  for(let x=minX;x<=maxX;x++)for(let z=minZ;z<=maxZ;z++){const key=x+':'+z;let list=bins.get(key);if(!list)bins.set(key,list=[]);list.push(index);}
+ }
+ return (x,z)=>{
+  if(!Number.isFinite(x)||!Number.isFinite(z))return null;
+  const list=bins.get(Math.floor(x/cell)+':'+Math.floor(z/cell));if(!list)return null;
+  for(const index of list){const [ax,ay,az,bx,by,bz,cx,cy,cz,den]=triangles[index],u=((bz-cz)*(x-cx)+(cx-bx)*(z-cz))/den,v=((cz-az)*(x-cx)+(ax-cx)*(z-cz))/den,w=1-u-v;
+   if(Math.min(u,v,w)>=-1e-6)return ay*u+by*v+cy*w;
+  }return null;
+ };
+}
+export function refinedShoalView(v){
+ const p=v.player;
+ return v.thirdPerson&&p?.hp>0&&Number.isFinite(p.x)&&Number.isFinite(p.y)?{cam:{x:p.x,y:p.y},player:p,combatFx:v.combatFx,cw:v.cw,scale:v.scale}:v;
+}
 // Sample the actual channel. Never use enemy positions or draw on bridge decks.
-export function shoalFrame(v,w,t,put,blue,sparks,mobile){
+export function shoalFrame(v,w,t,put,blue,sparks,mobile,surfaceAt=null){
  const river=w.river;if(!river?.stream||!river.blocked||!w.size)return;
  const focus=(v.cam.x+v.cam.y)*.5;
  for(let i=Math.floor(focus/180)-1;i<=Math.floor(focus/180)+1;i++){
@@ -44,9 +71,11 @@ export function shoalFrame(v,w,t,put,blue,sparks,mobile){
    const q=river.stream(u+j*8),r=river.stream(u+j*8+1),sway=(j-1)*6+Math.sin(t*2+i+j)*(3+10*wake);
    const x=q.x+sway,z=q.y-sway;if(!river.blocked(x,z))continue;
    const yaw=-Math.atan2(r.y-q.y,r.x-q.x)+Math.PI*(.5-.5*Math.tanh(6*Math.cos(.54*t+i)))+.16*Math.sin(t*6+j);
-   put(blue,x,.32,z,3.1,.25,.79,0,yaw,0);
+   const surface=surfaceAt?surfaceAt(x,z):null;if(surfaceAt&&!Number.isFinite(surface))continue;
+   put(blue,x,surfaceAt?surface+.04:.32,z,3.1,.25,.79,0,yaw,0);
    const tailX=x-2.9*Math.cos(yaw),tailZ=z+2.9*Math.sin(yaw);
-   if(river.blocked(tailX,tailZ))put(blue,tailX,.3,tailZ,1.6,.21,.38,0,yaw+.45*Math.sin(9*t+j),0);
+   const tailSurface=surfaceAt?surfaceAt(tailX,tailZ):null;
+   if(river.blocked(tailX,tailZ)&&(!surfaceAt||Number.isFinite(tailSurface)))put(blue,tailX,surfaceAt?tailSurface+.02:.3,tailZ,1.6,.21,.38,0,yaw+.45*Math.sin(9*t+j),0);
   }
   if(wake>.04)for(let j=0;j<4&&sparks.n<sparks.max;j++){
    const phase=(t*1.7+j*.25)%1,x=p.x+12*Math.cos(j*2.4),z=p.y+12*Math.sin(j*2.4);
@@ -55,7 +84,7 @@ export function shoalFrame(v,w,t,put,blue,sparks,mobile){
  }
 }
 // Distant swifts circle a fixed tree, never the camera. Three existing instances.
-export function riverImpact(f,river,put,b,flow=false,spray=false){
+export function riverImpact(f,river,put,b,flow=false,spray=false,surfaceAt=null){
  if(!f.a||!river?.stream||!river.blocked)return;
  const age=(1-f.life)*f.max-f.windup;
  if(!(age>0&&age<.5))return;
@@ -68,12 +97,14 @@ export function riverImpact(f,river,put,b,flow=false,spray=false){
   const radius=inner?r*(.42+.32*u):r;
   const x=center.x+radius*Math.cos(a)+drift,z=center.y+radius*Math.sin(a)+drift;
   if(!river.blocked(x,z)||river.bridges?.some(p=>Math.hypot(p.x-x,p.y-z)<90))continue;
+  const level=surfaceAt?surfaceAt(x,z):0;
+  if(!Number.isFinite(level))continue;
   if(spray&&inner){
    const rise=4*u*(1-u),h=6+5*Math.sin(i*2.2)**2;
-   put(b,x,.45+h*rise,z,.65*(1-u),.45+1.75*rise,.65*(1-u),.28*(1-2*u),-a,0);
+   put(b,x,level+.45+h*rise,z,.65*(1-u),.45+1.75*rise,.65*(1-u),.28*(1-2*u),-a,0);
    continue;
   }
-  put(b,x,.6+Math.sin(Math.PI*u)*(inner?.55:1.2),z,(inner?.5:.8)*(1-u),.4,radius*(flow?.45:.29),0,-a,0);
+  put(b,x,level+.6+Math.sin(Math.PI*u)*(inner?.55:1.2),z,(inner?.5:.8)*(1-u),.4,radius*(flow?.45:.29),0,-a,0);
  }
 }
 export function swiftFrame(a,t,wake,put,b,living=false){
@@ -126,6 +157,16 @@ export function createAtmosphere(B,scene,mobile,fast){
  const reactive=new URLSearchParams(globalThis.location?.search).get('nextControls')==='1';
  const polish=reactive&&new URLSearchParams(globalThis.location?.search).get('phase3')==='1';
  const living=polish&&new URLSearchParams(globalThis.location?.search).get('phase4')==='1';
+ const shoalSurfaceEnabled=polish&&new URLSearchParams(globalThis.location?.search).get('productionPreview')==='1'&&new URLSearchParams(globalThis.location?.search).get('shoalSurface')==='1';
+ let shoalSurface=null,shoalWater=null;
+ function prepareShoalSurface(sakura){
+  shoalSurface=null;shoalWater=null;if(!sakura||!shoalSurfaceEnabled)return;
+  const mesh=scene.getMeshByName('river of lanterns'),p=mesh?.getVerticesData('position'),idx=mesh?.getIndices();
+  if(!p?.length||!idx?.length||mesh.isDisposed?.())return;
+  const wm=mesh.computeWorldMatrix(true),local=new B.Vector3(),world=new B.Vector3(),positions=new Float32Array(p.length);
+  for(let i=0;i<p.length;i+=3){local.set(p[i],p[i+1],p[i+2]);B.Vector3.TransformCoordinatesToRef(local,wm,world);positions[i]=world.x;positions[i+1]=world.y;positions[i+2]=world.z;}
+  shoalSurface=createRiverSurfaceLookup(positions,idx);shoalWater=mesh;
+ }
  const pulses=[],nearby={combatFx:pulses};
  const jade=living&&['phase5','productionPreview'].every(k=>new URLSearchParams(globalThis.location?.search).get(k)==='1');
  const livingNight=new URLSearchParams(globalThis.location?.search).get('livingNightWest')==='1';
@@ -302,16 +343,18 @@ export function createAtmosphere(B,scene,mobile,fast){
   }
  }
  // Keep room for combat effects. No world particles on the tactical overview.
- if(!fast&&w.groves&&v.cw/v.scale<1250){
+ const gardenRange=!fast&&w.groves&&v.cw/v.scale<1250;
+ const shoalReady=shoalSurfaceEnabled&&shoalSurface&&shoalWater&&!shoalWater.isDisposed?.();
+ if(gardenRange){
   const radius=Math.min(560,v.cw/v.scale*.64);
   if(polish){
    pulses.length=0;nearby.player=v.player;
    for(const f of v.combatFx||[])if(f.mode==='ultimate'&&f.a&&f.reach>0){
     pulses.push(f);
-    if(w.index===0&&Math.hypot(f.a.x-v.cam.x,f.a.y-v.cam.y)<radius)riverImpact(f,w.river,put,blue,living,jade);
+    if(w.index===0&&Math.hypot(f.a.x-v.cam.x,f.a.y-v.cam.y)<radius)riverImpact(f,w.river,put,blue,living,jade,jade&&shoalReady?shoalSurface:null);
    }
   }
-  if(reactive&&w.index===0&&!(sky?.firefly>.5))shoalFrame(v,w,t,put,blue,sparks,mobile);
+  if(reactive&&w.index===0&&!(sky?.firefly>.5)&&(!shoalSurfaceEnabled||shoalReady))shoalFrame(shoalReady?refinedShoalView(v):v,w,t,put,blue,sparks,mobile,shoalReady?shoalSurface:null);
   let lights=0,wings=0,birds=0;
   for(const a of w.groves){
    if(Math.abs(a.x-cam.x)>radius||Math.abs(a.z-cam.y)>radius)continue;
@@ -338,6 +381,8 @@ export function createAtmosphere(B,scene,mobile,fast){
    }
   }
  }
+ // Third-person uses the same bounded fish batch near the public local hero, independently of tactical range.
+ if(!gardenRange&&!fast&&v.thirdPerson&&w.groves&&w.index===0&&shoalReady&&!(sky?.firefly>.5))shoalFrame(refinedShoalView(v),w,t,put,blue,sparks,mobile,shoalSurface);
  // Broad soft ribbons reveal the actual moving funnel rather than only isolated snow dots.
 
  // Local tornado funnels: transparent flakes circle the real warning zone, one bounded batch.
@@ -350,6 +395,6 @@ export function createAtmosphere(B,scene,mobile,fast){
  if(w.ice&&!fast&&v.fxBudget!=='Low'&&v.cw/v.scale<1250){for(const p of w.ice.icePatches){if(blue.n>=blue.max-24||Math.hypot(p.x-cam.x,p.y-cam.y)>400)continue;let u=(t*.55+p.id*.27)%1;if(u>.17)continue;const x=p.x+Math.cos(p.angle)*p.rx*.24,z=p.y+Math.sin(p.angle)*p.rx*.24;put(blue,x,height(x,z)+.9,z,.65,.65,.65)}}
  if(premiumFactory)premiumFrameStats={projectileInstances:blue.n+red.n,projectileBatches:Number(blue.n>0)+Number(red.n>0),totalProjectileRecords:(v.combatFx||[]).filter(f=>f.projectile&&f.b).length,acceptedProjectileRecords:premiumFrame.projectiles.size,acceptedRespawnRecords:premiumFrame.respawns.size,acceptedImpactRecords:premiumFrame.impacts.size,acceptedDashRecords:premiumFrame.dashes.size,acceptedRecallRecords:premiumFrame.recalls.size,acceptedGuardRecords:premiumFrame.guards.size,acceptedHeavyRecords:premiumFrame.heavies.size,acceptedBloomRecords:premiumFrame.blooms.size,acceptedDuelArrivalRecords:premiumFrame.duelArrivals.size,acceptedOniWaveRecords:premiumFrame.oniWaves.size};
  for(let b of groups){b.mesh.setEnabled(b.n>0);b.mesh.thinInstanceCount=b.n;if(b.n)b.mesh.thinInstanceBufferUpdated('matrix')}}
- return {update,scarInfo:()=>scarLayer?.info()??null,westCount:()=>westCount,dustCount:()=>towerDustCount,mistCount:()=>mistCount,count:()=>groups.reduce((n,b)=>n+b.n,0),async prepare(sakura=false){if(sakura){makeDust();if(!fast)makeMist();battle.prepare()}else {releaseDust();releaseMist();releasePremiumFactory()}for(let b of groups){b.mesh.setEnabled(true);b.mesh.thinInstanceCount=1;await b.mat.forceCompilationAsync(b.mesh,{useInstances:true});if(b===sparks||b===blue||b===red||b===debris||b===petals||b===dust)b.mat.freeze();b.mesh.thinInstanceCount=0;b.mesh.setEnabled(false)}if(sakura&&premiumRequested)await preparePremiumFactory()},dispose(){scarLayer?.dispose();releasePremiumFactory();releaseDust();releaseMist();windTexture?.dispose();for(let b of groups){b.mesh.dispose();b.mat.dispose()}}}
+ return {update,scarInfo:()=>scarLayer?.info()??null,westCount:()=>westCount,dustCount:()=>towerDustCount,mistCount:()=>mistCount,count:()=>groups.reduce((n,b)=>n+b.n,0),async prepare(sakura=false){prepareShoalSurface(sakura);if(sakura){makeDust();if(!fast)makeMist();battle.prepare()}else {releaseDust();releaseMist();releasePremiumFactory()}for(let b of groups){b.mesh.setEnabled(true);b.mesh.thinInstanceCount=1;await b.mat.forceCompilationAsync(b.mesh,{useInstances:true});if(b===sparks||b===blue||b===red||b===debris||b===petals||b===dust)b.mat.freeze();b.mesh.thinInstanceCount=0;b.mesh.setEnabled(false)}if(sakura&&premiumRequested)await preparePremiumFactory()},dispose(){scarLayer?.dispose();releasePremiumFactory();releaseDust();releaseMist();windTexture?.dispose();for(let b of groups){b.mesh.dispose();b.mat.dispose()}}}
 }
 
