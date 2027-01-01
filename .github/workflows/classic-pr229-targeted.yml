@@ -21,10 +21,19 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 2
-      - name: Only targeted unified loading and aiming
+      - name: Only selected independent native target
         id: fixture_scope
         run: |
-          if git log -1 --format=%s | grep -Fq '[Unified-Load-Aim-Native]'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          subject=$(git log -1 --format=%s)
+          if grep -Fq '[Final-Sakura-Live-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=final-sakura-live" >> "$GITHUB_OUTPUT"
+            echo "base=f7c3e350be98aa53e66a99ffefda5d7b10133fc7" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Unified-Load-Aim-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=unified-prebake" >> "$GITHUB_OUTPUT"
+            echo "base=8bde25cb13079c14ce9a208ada927167749ea74a" >> "$GITHUB_OUTPUT"
+          else echo "run=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.fixture_scope.outputs.run == 'true'
         with:
@@ -32,19 +41,19 @@ jobs:
       - name: Exact source and preview regression
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          git fetch --no-tags --depth=1 origin 8bde25cb13079c14ce9a208ada927167749ea74a
+          git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
           node --test tests/classic-production-preview.test.mjs
-          node tests/smart-combat-ui/character-combat-package/run-unified-prebake.cjs --verify-routes
+          node tests/smart-combat-ui/character-combat-package/run-${{ steps.fixture_scope.outputs.package }}.cjs --verify-routes
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npm install --no-save playwright-core@1.55.1
       - if: steps.fixture_scope.outputs.run == 'true'
         run: npx playwright-core install --with-deps chromium
-      - name: Exact fresh terrain capture and replay; trusted live aim
+      - name: Execute selected exact native test
         if: steps.fixture_scope.outputs.run == 'true'
-        run: node tests/smart-combat-ui/character-combat-package/run-unified-prebake.cjs
+        run: node tests/smart-combat-ui/character-combat-package/run-${{ steps.fixture_scope.outputs.package }}.cjs
       - uses: actions/upload-artifact@v4
         if: always() && steps.fixture_scope.outputs.run == 'true'
         with:
-          name: qa-unified-prebake-aim
+          name: qa-${{ steps.fixture_scope.outputs.package }}
           path: qa-sync-evidence/
           if-no-files-found: warn
