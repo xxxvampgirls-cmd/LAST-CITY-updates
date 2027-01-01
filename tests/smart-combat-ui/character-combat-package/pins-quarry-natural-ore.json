@@ -18,7 +18,7 @@
   "files": {
     "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551",
     "capture-west-checkpoints.mjs": "ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68",
-    "capture-quarry-natural-ore.mjs": "6ac6bc57374eeaf343108d1baaf2927d4f041a2dbf21d6c778043b86fd511a88",
+    "capture-quarry-natural-ore.mjs": "9a28642adb21e720a3b503d756cadd3bf01cc99d698e5645ae141bd259d3a361",
     "run-quarry-natural-ore.cjs": "404386663778f6ee864748cfae480219a44953d201adc11ddfbb3eaa046bd165"
   },
   "indexBlob": "a771904a26e6dd52e45be8e5a780d7fbd301d937",
@@ -80,7 +80,7 @@
   },
   "provenance": {
     "runtimeBase": "d5bfa8f1106522fa2143801cc9330adf57264c48",
-    "scope": "Controlled quarry art pilot: only three arena modules changed; ordinary profile remains off; same-scene A/B/A2, exact source and real frames."
+    "scope": "Controlled static Babylon-scene art isolation after stock camera/phase; exact same runtime, direct scene render under frozen stock draw, not normal game-frame performance. Strict context and raw restore retained."
   },
   "query": "hero=3&gpu=0&quality=Ultra&native=1&startupDetail=1&worldAudit=1&premiumArchitectureQA=1&natureVertexUploadQA=1&mineralGlowQA=1&renderCategories=1&audioLifecycle=0&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&quarryNaturalOreQA=1&quarryNaturalOre=0",
   "routes": {
