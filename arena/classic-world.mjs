@@ -152,6 +152,10 @@ const BRIDGE_DECK_TRIANGLES=704;
 const BRIDGE_RAIL_ORDER=[13,51,18,46,14,52,19,47,12,50,17,45,11,49,16,44,8,56,23,41];
 export function bridgeWearRailGroups(level){return BRIDGE_RAIL_ORDER.slice(0,Math.max(0,Math.min(20,level*2)));}
 
+function nextRiver5(){
+ const q=new URLSearchParams(globalThis.location?.search);
+ return ['productionPreview','nextControls','phase3','phase4','phase5'].every(k=>q.get(k)==='1');
+}
 function layoutWorld(w,valley,library,settings) {
   const scarabMarks=new Set(scarabRuinAnchors(w).values());
   const ruins=new Set(scarabRuinsOn(w,settings)?scarabMarks:[]);
@@ -353,7 +357,7 @@ function layoutWorld(w,valley,library,settings) {
           if(!w.river.blocked(u,v))continue;
           if(settings.get('nature2')==='1'&&settings.get('worldArt')==='B'&&settings.get('shoreArt')==='1'){
             const a=shoreMotifVariation(f,sign,j);
-            const enabled=settings.get('smartShore')==='1',q=enabled?smartShorePoint(w,valley,f,sign,j,{x:u,y:v},a.r,(b,r)=>safeShore(b,r)&&!shoreUsed.some(p=>Math.hypot(b.x-p.x,b.y-p.y)<Math.max(5,(p.r+r)*.45))):{x:u,y:v,moved:false};
+            const enabled=settings.get('smartShore')==='1'||nextRiver5(),q=enabled?smartShorePoint(w,valley,f,sign,j,{x:u,y:v},a.r,(b,r)=>safeShore(b,r)&&!shoreUsed.some(p=>Math.hypot(b.x-p.x,b.y-p.y)<Math.max(5,(p.r+r)*.45))):{x:u,y:v,moved:false};
             shoreUsed.push({...q,r:a.r});shoreEntries.push({a,q,f,sign,j,enabled});
           }else put(j===0?'crag':'grass',u,v,j===0?13:7,j===0?9:12+j*2,.9*j,{base:-1});
         }
@@ -1076,7 +1080,10 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     Object.assign(d,smoothShore?shorelineRiverGeometry(valley):{positions:p,indices:idx,normals,uvs:uv});
     const riverMesh=geometry('river of lanterns',d,mat);riverMesh.freezeWorldMatrix();
     const smartProfile=new URLSearchParams(location.search).get('smartRiver');
-    if(natureActive&&recessed&&['A','B'].includes(smartProfile)){
+    if(smoothShore&&nextRiver5()&&!smartProfile){
+      const tide=installSmartRiverShader(B,mat,'B',true);
+      if(tide.active)riverMesh.metadata={...riverMesh.metadata,nextTide:true};
+    }else if(natureActive&&recessed&&['A','B'].includes(smartProfile)){
       const focal=new URLSearchParams(location.search).get('focalBridge');if(['A','B'].includes(focal)){const bridge=valley.bridges[1],rocks=(natureActive?.layout||[]).filter(a=>a.shoreToken&&a.asset==='crag'&&Math.hypot(a.x-bridge.x,a.y-bridge.y)<450);riverMesh.setVerticesData('lcRiverField',buildFocalField(d.positions,valley,bridge,rocks),false,4);}
       const smart=['A','B'].includes(focal)?installFocalRiverShader(B,mat,smartProfile):installSmartRiverShader(B,mat,smartProfile);
       if(smart.active&&new URLSearchParams(location.search).get('smartRiverLab')==='1'){

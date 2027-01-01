@@ -17,7 +17,7 @@ export function smartRiverReference(u,x,z,phase,profile='B'){
  const glint=profile==='B'?.043*smooth(.78,.98,1-Math.abs(fract(phase*2.1+u*3.5+n*.52)*2-1))*smooth(.08,.28,d)*(1-.48*smooth(.55,1,d)):0;
  return {depth:d,alphaScale,glint,color}
 }
-export function smartRiverCode(profile){
+export function smartRiverCode(profile,tide=false){
  if(!['A','B','switch'].includes(profile))throw Error('Unknown shader profile');
  const switching=profile==='switch';
  const amount=profile==='A'?'.12':'.20',blend=profile==='A'?'.35':'.58';
@@ -48,11 +48,26 @@ float lcRiverNoise(float v){float i=floor(v),f=fract(v);return mix(lcRiverHash(i
   ${switching?'#ifdef LC_SMART_RIVER_RICH':''}
   ${profile==='B'||switching?`float lcWave=smoothstep(.78,.98,1.0-abs(fract(vDiffuseUV.y*2.1+lcU*3.5+lcN*.52)*2.0-1.0));
   float lcGlint=.043*lcWave*smoothstep(.08,.28,lcDepth)*(1.0-.48*smoothstep(.55,1.0,lcDepth));
-  baseColor.rgb+=vec3(.75,.94,1.0)*lcGlint;`:''}
+  baseColor.rgb+=vec3(.75,.94,1.0)*lcGlint;
+  ${tide?`
+  // Cross-current capillary waves. Reflect a sky gradient in the lit albedo
+  // so day/night lighting still owns brightness. No scene colour fetch.
+  float lcFlow=vDiffuseUV.y*37.699112+lcN*4.0;
+  vec2 lcSlope=vec2(sin(lcFlow+lcU*13.0),cos(lcFlow*1.5-lcU*23.0));
+  vec3 lcEye=normalize(vEyePosition.xyz-vPositionW);
+  vec3 lcNormal=normalize(vec3(lcSlope.x*.092,1.,lcSlope.y*.064));
+  float lcRim=1.-clamp(dot(lcEye,lcNormal),0.,1.);
+  float lcReflection=lcRim*lcRim;
+  vec3 lcSky=mix(vec3(.74,.82,.83),vec3(.35,.62,.76),clamp(reflect(-lcEye,lcNormal).y,0.,1.));
+  float lcChannel=smoothstep(.04,.68,lcDepth);
+  baseColor.rgb=mix(baseColor.rgb*mix(vec3(1.05,1.02,.97),vec3(.81,.95,1.02),lcChannel),
+                    lcSky,(.055+.42*lcReflection)*lcChannel);
+  alpha*=mix(.78,1.,smoothstep(.04,.46,lcDepth));
+  `:''}`:''}
   ${switching?'#endif':''}
 #endif`};
 }
-export function installSmartRiverShader(B,material,profile){
+export function installSmartRiverShader(B,material,profile,tide=false){
  if(!B?.MaterialPluginBase||!material||!['A','B'].includes(profile)||material.getScene().getEngine().isWebGPU)return {active:false,reason:'unsupported native GLSL backend'};
  class SmartRiverPlugin extends B.MaterialPluginBase{
   constructor(m){super(m,'LCSmartRiver',210,{LC_SMART_RIVER:false,LC_SMART_RIVER_RICH:false});this.mode=profile;this._enable(true)}
@@ -60,7 +75,7 @@ export function installSmartRiverShader(B,material,profile){
   isCompatible(shaderLanguage){return shaderLanguage===(B.ShaderLanguage?.GLSL??0)}
   prepareDefines(defines){defines.LC_SMART_RIVER=this.mode!=='off';defines.LC_SMART_RIVER_RICH=this.mode==='B'}
   select(mode){if(!['off','A','B'].includes(mode))throw Error('Invalid smart river mode');if(this.mode!==mode){this.mode=mode;this.markAllDefinesAsDirty()}}
-  getCustomCode(shaderType){return shaderType==='fragment'?smartRiverCode('switch'):null}
+  getCustomCode(shaderType){return shaderType==='fragment'?smartRiverCode('switch',tide):null}
  }
  const plugin=new SmartRiverPlugin(material);
  return {active:true,profile,version:SMART_RIVER_VERSION,plugin};
