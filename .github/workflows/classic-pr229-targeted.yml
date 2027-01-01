@@ -31,6 +31,10 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=shrine-first-hit-accent" >> "$GITHUB_OUTPUT"
             echo "base=ee03f58adabe494b3be5fc92ad604a499c74d8d2" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next-Controls-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next-controls-native" >> "$GITHUB_OUTPUT"
+            echo "base=835aec06ee585900e2a7a7deadcbacc775fb0df6" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Live-Slow-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=live-slow" >> "$GITHUB_OUTPUT"
@@ -76,6 +80,9 @@ jobs:
           if [ "${{ steps.fixture_scope.outputs.package }}" = "shrine-first-hit-accent" ]; then
             node --test tests/factory-real-production-living-shrine/first-hit-accent.test.mjs tests/factory-real-production-living-shrine/debris-contact.test.mjs
             node tests/factory-real-production-living-shrine/run-shrine-first-hit-accent.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next-controls-native" ]; then
+            node --test tests/classic-hero-evolution.test.cjs tests/classic-hero-signature.test.cjs
+            node tests/smart-combat-ui/character-combat-package/run-next-controls-native.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "live-slow" ]; then
             node --test tests/smart-combat-ui/character-combat-package/premium-live-slow.test.mjs tests/smart-combat-ui/character-combat-package/premium-live-heal.test.mjs tests/smart-combat-ui/character-combat-package/premium-live-shield.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-live-slow.cjs --verify-routes
