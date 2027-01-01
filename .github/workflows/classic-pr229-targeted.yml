@@ -34,7 +34,7 @@ jobs:
           elif grep -Fq '[Release-Final-Match-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=release-final-match" >> "$GITHUB_OUTPUT"
-            echo "base=305234be5736391b1504d611791805eab19c59f1" >> "$GITHUB_OUTPUT"
+            echo "base=2e91a8cb322966b897b2fa0f052afda30eb59374" >> "$GITHUB_OUTPUT"
           elif grep -Fq '[Kickoff-Cache-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=kickoff-cache-native" >> "$GITHUB_OUTPUT"

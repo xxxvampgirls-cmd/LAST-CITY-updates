@@ -1,6 +1,8 @@
 {
-  "base": "305234be5736391b1504d611791805eab19c59f1",
-  "changedRoutes": [],
+  "base": "2e91a8cb322966b897b2fa0f052afda30eb59374",
+  "changedRoutes": [
+    "index.html"
+  ],
   "external": {
     "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
       "bytes": 901729,
@@ -13,16 +15,17 @@
   },
   "files": {
     "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551",
-    "capture-release-final-match.mjs": "4443f1c96b1b7d34b628666d9d164f7bc871e9d25efc92bb751c168fc8f4cd1e",
-    "run-release-final-match.cjs": "0ee635a31231e6705b8cb369f9a4cc3eab113f0280d6cbaf8ce452a4df2ecf46"
+    "capture-release-final-match.mjs": "0bf3d13fa1165d50da954bff87f45159ff2fccdee90205e998066ac01a757af2",
+    "run-release-final-match.cjs": "39f1b017ab7f48ec4855c443e7982cecca7e96431fcc01436072ecc87d391e36"
   },
-  "indexBlob": "d0e89d2a981b25e402068ec3987168f3f6a3a691",
-  "indexSha256": "c0c22a77cb37dd4a3360af846c24f2a8abee6dfdde4e7eb08cf1ca9da0819f2f",
+  "indexBlob": "fb02c0deca6b1de1c265e04e664cca8ca7d8f496",
+  "indexSha256": "a604f029036b9c7ab473387c51feef375dcc0b6cd5875f70ec834a988a23e543",
   "profileFlags": {
     "bridgeAssembly": "1",
     "bridges": "1",
     "companionByteCache": "1",
     "companionParsedCache": "1",
+    "farview": "1",
     "flowerRootFit": "1",
     "heroCameraBinding": "1",
     "heroCoverAlpha": "1",
@@ -40,7 +43,8 @@
     "maykReachGuard": "1",
     "mineralGlow": "1",
     "mineralOutcrops": "1",
-    "minionNeutralPigment": "1",
+    "minionLit": "1",
+    "minionNeutralPigment": "0",
     "minionTexture": "1",
     "nature2": "1",
     "natureComposition": "1",
@@ -56,11 +60,12 @@
     "sakuraGroundAccents": "1",
     "smartCombatAim": "1",
     "smartCombatUI": "1",
+    "stableFog": "1",
     "terrainLocalCache": "1",
     "westPrecinctRuin": "1"
   },
   "provenance": {
-    "scope": "Final exact native natural fixed-tick 5x5 after verified integrated activation/startup updates. One cold actual scene; strict90 unchanged, prior independent repeated cache strict37s, no physical phone FPS. Actual per-native-scene Buran parse, corrected trusted cancel release, no unchanged repeated target probes."
+    "scope": "Exact unified test profile integrates previously dormant owner-approved physically lit base texture, both camera variants pre-ready; one actual natural 5x5 with strict90 and actual sampled minion material/warmed defines gates. No held neutral/ivory recolor or physical FPS claim."
   },
   "query": "productionPreview=1&hero=3&gpu=0&quality=Ultra&native=1&startupDetail=1&worldAudit=1&premiumArchitectureQA=1&natureVertexUploadQA=1&mineralGlowQA=1&renderCategories=1&audioLifecycle=0&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&kickoffWallClock=1&terrainLocalCache=1",
   "routes": {
@@ -75,9 +80,9 @@
       "sha256": "34c51a62a05099b1e2bc8037f5f40e5871a0c0a8723d5ac5ae041ae8d4a61352"
     },
     "classic-combat.mjs": {
-      "blob": "90c3ff02152616cc3ebc8bef1c4fae083927d494",
-      "bytes": 11898,
-      "sha256": "1eec440f58348034bd0b53a65b9964cf943be27f28e7fa20f238dfbfc78ae337"
+      "blob": "7bade1ee0b7263737c0e91221a7ffeba2fadaf37",
+      "bytes": 13455,
+      "sha256": "fa07b2670fa15839d6850744ac64f5ebc78ee222b16f4ec94f392556ec09809d"
     },
     "classic-companion-rig.mjs": {
       "blob": "fcc8732b210ebcaa8f2ec31f427c15671b5fce01",
@@ -88,6 +93,11 @@
       "blob": "caf40ca385ff21c36d6436b5b47c899514d9d762",
       "bytes": 9907,
       "sha256": "b66e972288843fcaa9e09a42ffa1e8f5355f0882e2b52c20ea2635fc25c95ad1"
+    },
+    "classic-hud.js": {
+      "blob": "0a1d1448678b974147da01663b900d5cc55e895b",
+      "bytes": 26030,
+      "sha256": "8b75f1aaec54039cf14aab75c77eaa09b0739d62c768fac904a8b2a58345eef9"
     },
     "classic-kickoff.js": {
       "blob": "8becb50d7bc40953ca6bfb85a9a768d34a5be2be",
@@ -119,15 +129,20 @@
       "bytes": 15411,
       "sha256": "a872a1a46f9b0de11a5092641895c1c540a7adc1806a33fb20c96c30ac7d6d04"
     },
+    "hero-camera-binding.mjs": {
+      "blob": "96d335d27ed5859c03f9c290bfa452136eed8857",
+      "bytes": 10837,
+      "sha256": "dfe266e11949c4f556bfde7a2abfef9c28e58e4bbbdbf9a88aaf516af436046b"
+    },
     "index.html": {
-      "blob": "d0e89d2a981b25e402068ec3987168f3f6a3a691",
-      "bytes": 608565,
-      "sha256": "c0c22a77cb37dd4a3360af846c24f2a8abee6dfdde4e7eb08cf1ca9da0819f2f"
+      "blob": "fb02c0deca6b1de1c265e04e664cca8ca7d8f496",
+      "bytes": 612261,
+      "sha256": "a604f029036b9c7ab473387c51feef375dcc0b6cd5875f70ec834a988a23e543"
     },
     "living-combat-scars.mjs": {
-      "blob": "05d5ffa87e7c7ea9ebad9e9d53f7a28b9c47a1a1",
-      "bytes": 2580,
-      "sha256": "8201713eecd5e63a739d4b62a683264764e0f77fd1a387e3f4796b8a9158a705"
+      "blob": "15205e14999f22442196fbe6e56a4aa6aff8a67c",
+      "bytes": 3483,
+      "sha256": "9f1ffe774de29cf9a8113f1fb2e5b9650eec329dd63eb265cf61cc9a521b00db"
     },
     "living-night-palette.mjs": {
       "blob": "63d7fc5f86dee808d12802736fa3a0c35cba4cc0",
@@ -138,6 +153,31 @@
       "blob": "f7f7c9aea36b0c9d3ae7bac491a5f80734766271",
       "bytes": 7950,
       "sha256": "af0fe18e5088e3f014fc9247e1ae1ec269d91d8736e376ebf6215d385b435183"
+    },
+    "minion-ivory-pigment.mjs": {
+      "blob": "0a51d6fb4136e098321fb6b4b7a1f8b4ecfc0cfb",
+      "bytes": 1665,
+      "sha256": "bbd4ed4f2168f16c4168751a451b0e0fc7a31740032dd2cdd65f221d851d1865"
+    },
+    "minion-lit.mjs": {
+      "blob": "76b4249cbd712af8873a0b0e0cc609ab60a3ee45",
+      "bytes": 8171,
+      "sha256": "517385257eeffdc39f19b87d103295ecd2ec72c224cb2ea0de9dc02b6fe49108"
+    },
+    "minion-neutral-pigment.mjs": {
+      "blob": "ed2398f858b239f3b556c669ee5179728ca06358",
+      "bytes": 7229,
+      "sha256": "16fd27ce2ca3ab8c4164c3a3775d5236d1ffd65b35a526d1981c452a5cf580c5"
+    },
+    "minion-surface-data.mjs": {
+      "blob": "7a98bfffc134753b286583dd4add5675382525b0",
+      "bytes": 806757,
+      "sha256": "b14e1f0c6b760df9f093ebca8b8df5a6588e67ba55397f9b5f3cd1e62510dfeb"
+    },
+    "minion-texture.mjs": {
+      "blob": "bfc16ade8b7d6e315d004c53345e2b969375d868",
+      "bytes": 6547,
+      "sha256": "b80f2e60f3fd9b3a0e5ff3602de8bdd6a048093c8e44937c31fa4bd47eedf16e"
     },
     "nature-night-garden-cover-v2.mjs": {
       "blob": "26dad735054646e26cb9fda9cdf28b97b694942a",
@@ -179,11 +219,16 @@
       "bytes": 4769,
       "sha256": "da464dc96589933e727947876a9869d6507a80da9ca81ccc4a1bea49da65844b"
     },
+    "stable-fog.mjs": {
+      "blob": "a8d683fdbe02bb4653f9f4a75c6fb9a2fb0f3750",
+      "bytes": 1572,
+      "sha256": "02d2f07d2955f9396e1d84d4f3ae870cec193dfddca5171b6b3ac837cfef229e"
+    },
     "terrain-prebake.mjs": {
       "blob": "43136a9b355a05d59a8db005a3078d4abb70f817",
       "bytes": 15319,
       "sha256": "cbf884bc476454f9755617ec978db93d7d8c3745b796e91332480e891e312b4c"
     }
   },
-  "tree": "4522e248c71283ad1e08bc1e51ce02231a43005f"
+  "tree": "9f78dcb918d10feef51a166fb43b43e65c4f5b8f"
 }
