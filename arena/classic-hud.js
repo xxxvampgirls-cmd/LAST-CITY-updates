@@ -431,7 +431,7 @@
     const progress=player.lv>=15?70:player.xp%70;
     el('lcXp').setAttribute('aria-valuenow',progress);
     el('lcXp').firstElementChild.style.width=(progress*100/70)+'%';
-    put('lcGold',Math.round(shownGold));
+    put('lcGold',Math.round(player.gold));
     el('lcGold').style.textShadow=player.gold-shownGold>.4?'0 0 8px #ffe376':'';
     el('lcGold').style.color=player.gold-shownGold>.4?'#fff6b9':'';put('lcBlue',score[0]);put('lcRed',score[1]);
     put('lcClock',Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0'));
