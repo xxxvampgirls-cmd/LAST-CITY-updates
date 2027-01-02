@@ -135,6 +135,7 @@ function create(canvas,providedEngine=null){
  const nightHuntView=createNightHuntView(B,scene,(x,y)=>classic.height(x,y),()=>shadowGen);
  const wolfView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y)),scarabView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'scarab'),lordView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'lord'),plasmaView=createCyberwolfView(B,scene,(x,y)=>classic.height(x,y),'plasmabeast'),droneView=createCyberwolfView(B,scene,classic.height,'hunterdrone');
  const pulseEnabled=settings.get('nextControls')==='1'&&settings.get('phase3')==='1';
+ const cineLight=settings.get('phase8')!=='0';
  const groundPulse=pulseEnabled&&settings.get('phase4')==='1';
  const castColors=pulseEnabled?['#ff94b3','#75eaff','#ffbe65','#bbfa80','#ffc651','#c8a3ff','#fc76df','#6affdc','#64baff','#ff8451'].map(hex=>B.Color3.FromHexString(hex)):null;
  let shadowGen=null,localLight=null,sakuraExtraShadow=false,sakuraExtraShadowUltra=false,sakuraExtraLight=false,sakuraPresetActive=false,sakuraPresetShadows=false,sakuraPresetUltra=false,sakuraPresetTier='Low';
@@ -1087,16 +1088,21 @@ if(g){
   }if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y);
    if(pulseEnabled){
     localLight.diffuse.set(.4,.7,1);
-    let peak=0;
+    let peak=0,winner=null,winnerPhase=0;
     for(const f of v.combatFx||[]){
      if(f.mode!=='ultimate'||!castColors[f.style]||!f.a)continue;
      const dt=(1-f.life)*f.max-f.windup;
      if(!(dt>0&&dt<.36))continue;
      const u=dt/.36;
-     const power=(groundPulse?Math.min(1,u/.12)*(1-u)*(1-u)*1.15:Math.sin(Math.PI*Math.sqrt(u)))*(v.quietLight?.22:.72);
+     const envelope=cineLight&&groundPulse?Math.sin(Math.PI*Math.sqrt(u))*(1-.44*u):null;
+     const power=(envelope??(groundPulse?Math.min(1,u/.12)*(1-u)*(1-u)*1.15:Math.sin(Math.PI*Math.sqrt(u))))*(v.quietLight?.22:.72);
      if(power<=peak)continue;
-     peak=power;localLight.diffuse.copyFrom(castColors[f.style]);
-     const d=f.cone?Math.min(85,f.reach*.36)*dt/.36:0;
+     peak=power;winner=f;winnerPhase=u;
+    }
+    if(winner){
+     const f=winner,u=winnerPhase,dt=u*.36;
+     localLight.diffuse.copyFrom(castColors[f.style]);
+     const d=f.cone?Math.min(85,f.reach*.36)*(cineLight?u*(2-u):u):0;
      const lx=f.a.x+d*Math.cos(f.angle||0),lz=f.a.y+d*Math.sin(f.angle||0);
      const ground=groundPulse&&w.index===0&&classic?.height?classic.height(lx,lz):0;
      localLight.position.set(lx,Number.isFinite(ground)?ground+36:36,lz);

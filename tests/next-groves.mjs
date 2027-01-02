@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {fragmentLift,castAccent} from '../arena/classic-combat.mjs';
-import {collapsePieces,riverImpact,swiftFrame,shoalFrame,groveWake,groveWings,createAtmosphere} from '../arena/atmosphere.mjs';
+import {fragmentLift,castAccent,waveFacet} from '../arena/classic-combat.mjs';
+import {putCombatInstance,collapsePieces,riverImpact,swiftFrame,shoalFrame,groveWake,groveWings,createAtmosphere} from '../arena/atmosphere.mjs';
 const B=createRequire(import.meta.url)('babylonjs'),engine=new B.NullEngine(),scene=new B.Scene(engine);
 const a={x:20,z:0,y:0,seed:1,pink:true,height:30},f={mode:'ultimate',life:.5,max:1,windup:.25,a:{x:0,y:0},reach:100,angle:0,cone:true};
 assert.equal(groveWake(a,{combatFx:[f]}),.8);
@@ -96,3 +96,28 @@ assert.equal(collapse(2).length,14);assert.equal(collapse(2,true).length,0);
 assert.deepEqual(collapse(2),collapse(800));
 for(const [,y,,,h] of collapse(2))assert(Math.abs(y-h*.5-18)<.001);
 console.log('staged fragments: wet exclusion, ground contact and persistent rest PASS');
+
+const fronts=new Set();
+for(let style=0;style<10;style++){
+ const cone=[3,6,8].includes(style),profile=[];
+ for(let k=0;k<=60;k++)for(let j=1;j<32;j+=2){
+  waveFacet((b,x,y,z,...args)=>{
+   assert([x,y,z,...args].every(Number.isFinite));
+   const d=Math.hypot(x,z);
+   assert(k>0&&k<60&&d<100&&y>=10&&(!cone||x>=.2*d));
+   if(k===26)profile.push([d,y]);
+  },{}, {...f,style,cone},j,32,k/60,1,()=>10);
+ }
+ fronts.add(JSON.stringify(profile));
+}
+assert.equal(fronts.size,10);
+console.log('ten distinct wave fronts, range, cone and fade PASS');
+
+for(let i=0;i<1024;i++){
+ const b={n:0,max:1,data:new Float32Array(16)},x=i%3?Math.cos(i):0,z=i%3?Math.sin(i*2):0,y=i*.19;
+ putCombatInstance(b,9,-2,25,1.2,4,70,x,y,z);
+ const expected=B.Matrix.Compose(new B.Vector3(1.2,4,70),B.Quaternion.RotationYawPitchRoll(y,x,z),new B.Vector3(9,-2,25));
+ assert(b.data.every((v,j)=>Math.abs(v-expected.m[j])<.00002));
+ putCombatInstance(b,0,0,0,0,0,0);assert.equal(b.n,1);
+}
+console.log('1024 direct instance transforms match Babylon YXZ');

@@ -153,6 +153,23 @@ export function collapsePieces(put,b,site,seconds,height,river,limit=14,parts=nu
  }
  return count;
 }
+// Column vectors of Ry * Rx * Rz, scaled in local space. Direct writes
+// avoid quaternion composition, a temporary matrix and a second copy.
+export function putCombatInstance(b,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0){
+ if(b.n>=b.max)return;
+ const i=b.n++*16,m=b.data,cy=Math.cos(ry),ny=Math.sin(ry);
+ if(rx===0&&rz===0){
+  m[i]=cy*sx;m[i+1]=0;m[i+2]=-ny*sx;
+  m[i+4]=0;m[i+5]=sy;m[i+6]=0;
+  m[i+8]=ny*sz;m[i+9]=0;m[i+10]=cy*sz;
+ }else{
+  const cx=Math.cos(rx),nx=Math.sin(rx),cz=Math.cos(rz),nz=Math.sin(rz);
+  m[i]=(cy*cz+ny*nx*nz)*sx;m[i+1]=cx*nz*sx;m[i+2]=(cy*nx*nz-ny*cz)*sx;
+  m[i+4]=(ny*nx*cz-cy*nz)*sy;m[i+5]=cx*cz*sy;m[i+6]=(ny*nz+cy*nx*cz)*sy;
+  m[i+8]=ny*cx*sz;m[i+9]=-nx*sz;m[i+10]=cy*cx*sz;
+ }
+ m[i+3]=m[i+7]=m[i+11]=0;m[i+12]=x;m[i+13]=y;m[i+14]=z;m[i+15]=1;
+}
 export function createAtmosphere(B,scene,mobile,fast){
  const reactive=new URLSearchParams(globalThis.location?.search).get('nextControls')==='1';
  const polish=reactive&&new URLSearchParams(globalThis.location?.search).get('phase3')==='1';
@@ -168,6 +185,9 @@ export function createAtmosphere(B,scene,mobile,fast){
   shoalSurface=createRiverSurfaceLookup(positions,idx);shoalWater=mesh;
  }
  const pulses=[],nearby={combatFx:pulses};
+ let lastBankX=NaN,lastBankZ=NaN,lastBankTime=0;
+ const bankWake=living&&new URLSearchParams(globalThis.location?.search).get('phase9')!=='0';
+ const cinema=living&&new URLSearchParams(globalThis.location?.search).get('phase8')!=='0';
  const jade=living&&['phase5','productionPreview'].every(k=>new URLSearchParams(globalThis.location?.search).get(k)==='1');
  const livingNight=new URLSearchParams(globalThis.location?.search).get('livingNightWest')==='1';
  const scarLayer=new URLSearchParams(globalThis.location?.search).get('livingCombatScars')==='1'?createBattleScarRenderer(B,scene):null;
@@ -179,7 +199,7 @@ export function createAtmosphere(B,scene,mobile,fast){
   if(typeof window!=='undefined'){window.setPremiumEffectFactory=on=>premiumFactory?.setEnabled(on)??false;window.premiumEffectFactoryInspect=()=>({...premiumFactory?.info(),legacy:premiumFrameStats});}
  }catch{f?.dispose();premiumFactory=null;}}
  function releasePremiumFactory(){premiumFactory?.dispose();premiumFactory=null;premiumFrameStats=null;if(premiumRequested&&typeof window!=='undefined'){delete window.setPremiumEffectFactory;delete window.premiumEffectFactoryInspect;}}
- const limit=mobile?120:240,groups=[],matrix=B.Matrix.Identity(),sc=new B.Vector3(),pos=new B.Vector3(),rot=new B.Quaternion();
+ const limit=mobile?120:240,groups=[];
  function batch(name,geometry,hex,count,alpha=1){const mat=new B.StandardMaterial(name,scene);mat.disableLighting=true;mat.emissiveColor=B.Color3.FromHexString(hex);mat.diffuseColor=B.Color3.Black();mat.alpha=alpha;mat.backFaceCulling=false;mat.disableDepthWrite=alpha<1;geometry.material=mat;geometry.isPickable=false;geometry.alwaysSelectAsActiveMesh=true;const data=new Float32Array(count*16);geometry.thinInstanceSetBuffer('matrix',data,16,false);geometry.thinInstanceCount=0;geometry.setEnabled(false);let b={mesh:geometry,mat,data,n:0,max:count};groups.push(b);return b}
  const sparks=batch('impact-sparks',B.MeshBuilder.CreatePolyhedron('sparks',{type:1,size:1},scene),'#ffcb7d',160,.88);
  const blue=batch('blue-bolts',B.MeshBuilder.CreateSphere('bolt',{diameter:2,segments:5},scene),'#8fe6ff',64,.9);
@@ -217,7 +237,7 @@ export function createAtmosphere(B,scene,mobile,fast){
  }
  function releaseMist(){if(!mist)return;const i=groups.indexOf(mist);if(i>=0)groups.splice(i,1);mist.mesh.dispose();mist.mat.dispose();mistTexture.dispose();mist=mistTexture=null}
 
- function put(b,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0){if(b.n>=b.max)return;sc.set(sx,sy,sz);pos.set(x,y,z);B.Quaternion.RotationYawPitchRollToRef(ry,rx,rz,rot);B.Matrix.ComposeToRef(sc,rot,pos,matrix);matrix.copyToArray(b.data,b.n++*16)}
+ const put=putCombatInstance;
  let wreck=null;
  function brokenHouse(){
   if(wreck)return wreck;
@@ -345,6 +365,23 @@ export function createAtmosphere(B,scene,mobile,fast){
  // Keep room for combat effects. No world particles on the tactical overview.
  const gardenRange=!fast&&w.groves&&v.cw/v.scale<1250;
  const shoalReady=shoalSurfaceEnabled&&shoalSurface&&shoalWater&&!shoalWater.isDisposed?.();
+ if(bankWake&&gardenRange&&shoalReady&&w.index===0&&v.player?.hp>0&&w.river?.stream&&w.river.blocked){
+  const {x,y:z}=v.player,dt=t-lastBankTime,dx=x-lastBankX,dz=z-lastBankZ,d=Math.hypot(dx,dz);
+  lastBankTime=t;lastBankX=x;lastBankZ=z;
+  if(dt>0&&dt<.25&&d>dt*12&&d<dt*320&&Math.abs(x-cam.x)<v.cw/v.scale*.65&&Math.abs(z-cam.y)<v.cw/v.scale*.65){
+   const q=w.river.stream((x+z)*.5),span=Math.hypot(q.x-x,q.y-z);
+   if(span>1&&span<74&&!w.river.bridges?.some(b=>Math.hypot(b.x-x,b.y-z)<94)){
+    const nx=(q.x-x)/span,nz=(q.y-z)/span;
+    for(let j=0;j<4&&blue.n<blue.max*.75;j++){
+     const u=(t*1.9+j*.25)%1,h=span*.53+u*10;
+     const X=x+nx*h-dx/d*u*13,Z=z+nz*h-dz/d*u*13;
+     if(!w.river.blocked(X,Z))continue;
+     const surface=shoalSurface(X,Z);if(!Number.isFinite(surface))continue;
+     put(blue,X,surface+.21+.75*Math.sin(u*Math.PI),Z,.36*(1-u),.18,1.8+u*3,0,-Math.atan2(nz,nx),0);
+    }
+   }
+  }
+ }else lastBankX=NaN;
  if(gardenRange){
   const radius=Math.min(560,v.cw/v.scale*.64);
   if(polish){
@@ -363,12 +400,19 @@ export function createAtmosphere(B,scene,mobile,fast){
     if(live&&birds<(mobile?1:2)&&!(sky?.firefly>.15)&&Math.sin(a.seed*18)>.72&&swiftFrame(a,t,wake,put,debris,living))birds++;
     const pair=live&&wings<(mobile?2:4)&&groveWings(put,petals,a,t,wake,1-Math.min(1,(sky?.firefly||0)*2),living);
     if(pair)wings++;
+    let pushX=0,pushZ=0,lift=0;
+    if(cinema&&wake>0)for(const f of pulses){
+     const age=(1-f.life)*f.max-f.windup,dx=a.x-f.a.x,dz=a.z-f.a.y,d=Math.hypot(dx,dz);
+     if(!(age>0&&age<.5&&d>0&&d<f.reach)||f.cone&&dx*Math.cos(f.angle)+dz*Math.sin(f.angle)<d*.2)continue;
+     const u=age*2,force=Math.sin(u*Math.PI)*Math.max(0,1-Math.abs(d/f.reach-u*(2-u))/.36);
+     if(force>lift){lift=force;pushX=dx*force*21/d;pushZ=dz*force*21/d}
+    }
     for(let k=0;k<(pair?2:4)&&petals.n<petals.max;k++){
      const phase=t*(living?.19+.045*Math.sin(a.seed+2*k):.23)+a.seed+k*.25,u=phase-Math.floor(phase);
      const gust=polish?wake*Math.sin(phase*9+k)*9:0;
      const wind=living?Math.sin(t*1.35+a.x*.018+a.z*.012)*6*Math.sin(Math.PI*u):0;
      const x=a.x+u*26+12*Math.cos(phase*5+k)+gust+wind,z=a.z+18*Math.sin(a.seed+k+u*3)-gust;
-     put(petals,x+wake*12*Math.cos(a.seed+k),a.y+2+a.height*.73*(1-u)+wake*9,z+wake*12*Math.sin(a.seed+k),2.4,1.4,1,phase*4,k+u*5,phase*2);
+     put(petals,x+pushX+wake*12*Math.cos(a.seed+k),a.y+2+a.height*.73*(1-u)+wake*9+lift*14,z+pushZ+wake*12*Math.sin(a.seed+k),2.4,1.4,1,phase*4,k+u*5,phase*2);
     }
     if(sky?.firefly>.25&&lights<20&&sparks.n<sparks.max){
      const g=t*.75+a.seed,size=(.65+.30*Math.sin(g*2))*sky.firefly*(living?1-.44*wake:1);

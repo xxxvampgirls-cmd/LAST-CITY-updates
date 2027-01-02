@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Next6-Oni-Default]' <<< "$subject"; then
+          if grep -Fq '[Phase9-Terrain-Revalidate]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase9-terrain-revalidate" >> "$GITHUB_OUTPUT"
+            echo "base=40678f01b14dfa01db6bca3dfc840f6168acb3a5" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next6-Oni-Default]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next6-oni-default" >> "$GITHUB_OUTPUT"
             echo "base=40678f01b14dfa01db6bca3dfc840f6168acb3a5" >> "$GITHUB_OUTPUT"
@@ -209,7 +213,10 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
           node --test tests/classic-production-preview.test.mjs
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "next6-oni-default" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-revalidate" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/oni-default.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-phase9-terrain-revalidate.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next6-oni-default" ]; then
             node --test tests/smart-combat-ui/character-combat-package/oni-default.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-next6-oni-default.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "next6-scoped-match" ]; then
