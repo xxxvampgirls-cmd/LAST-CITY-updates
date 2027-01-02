@@ -308,6 +308,7 @@
   }
   const lordObjective=el('lcLordObjective');
   const clock=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+  const lordCompactTitle=window.matchMedia('(orientation:landscape) and (max-width:780px)');
   function objectiveTarget(boss){
     return !alive(boss)&&lordSiege&&alive(lordSiege)?lordSiege:boss.home||boss;
   }
@@ -334,7 +335,7 @@
     const detail=state==='waiting'?'Осадная волна за захват':
       state==='available'?(typeof battlefieldCampEnabled==='function'&&battlefieldCampEnabled()?['I · Захватите с союзниками','II · Броня +8%','III · Броня +16%'][ClassicMechanicalLord.stageAt(time)]:'Захватите с союзниками'):botName?botName+duty:ally?'Сопровождайте по центру':'Защитите центр';
     const action=siege?'Показать осаду на карте':'Показать логово Лорда';
-    put('lcLordTitle',title);put('lcLordDetail',detail);
+    put('lcLordTitle',state==='waiting'&&lordCompactTitle.matches?'Лорд · '+clock(wait):title);put('lcLordDetail',detail);
     const label=title+'. '+detail+'. '+action+'.';
     if(lordObjective.getAttribute('aria-label')!==label)lordObjective.setAttribute('aria-label',label);
     if(lordObjective.title!==action)lordObjective.title=action;
