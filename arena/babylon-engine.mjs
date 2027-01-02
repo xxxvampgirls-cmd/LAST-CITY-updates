@@ -508,6 +508,36 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
      flashes:src.flashes.map(get),lt,label,lastLevel:0,parts:[],
      upgrades:src.upgrades.map(({group,l})=>({group:get(group),l})),banners:src.banners.map(get)}
  }
+ // Rigid sections stay attached to the original fort. breakFort inherits
+ // their last pose. Keep tower templates and shared vertex buffers untouched.
+ function siegePose(model,hp,time){
+  if(!model.siege){
+   if(hp>.86)return;
+   model.siege=model.root.getChildMeshes().filter(m=>/ section [1-4]$/.test(m.name)).map(m=>{
+    const i=Number(m.name.slice(-1)),side=i===3?-1:1;
+    return {m,i,side,p:m.position.clone(),r:m.rotation.clone(),fall:0};
+   });
+  }
+  const dt=Math.min(.1,Math.max(0,time-(model.siegeTime??time)));
+  model.siegeTime=time;
+  for(const q of model.siege){
+   const {m,i,side,p,r}=q;
+   const threshold=[0,.46,.28,.69,.16][i];
+   const split=Math.min(1,Math.max(0,(.86-hp)*6));
+   const target=hp<threshold?1:0;
+   q.fall+=Math.sign(target-q.fall)*Math.min(Math.abs(target-q.fall),dt*(i===2?1.1:1.55));
+   const u=q.fall,d=u*u*(3-2*u),shake=Math.sin(u*Math.PI*3)*u*(1-u);
+   m.position.copyFrom(p);m.rotation.copyFrom(r);
+   if(i===1){
+    m.position.z+=split*.7+5*d;m.position.y-=8*d;
+    m.rotation.x+=.28*d;
+   }else{
+    m.position.x+=side*(split*.55+(i===2?4:7)*d);
+    m.position.y-=(i===2?19:8)*d;
+    m.rotation.z-=side*(split*.01+(i===2?.22:.36)*d+.1*shake);
+   }
+  }
+ }
  function breakFort(model,age){
    if(!model.debris){
      model.gem.setEnabled(false);model.label.setEnabled(false);
@@ -666,6 +696,7 @@ for(let x of [-29,29])for(let z of [-29,29]){box('corner'+x+z,x,25,z,15,29,15,st
  if(!model.root.isEnabled())model.root.setEnabled(true);
  if(!model.placed){model.root.position.set(p.x,classic.height(p.x,p.y),p.y);model.root.freezeWorldMatrix();model.placed=true}
  if(model.lastLevel!==(p.tier||1))for(const u of model.upgrades)u.group.setEnabled(u.l<=(p.tier||1));model.gem.rotation.y=t;let hp=Math.max(0,Math.min(1,p.hp??1));
+ if(model.fortress&&!model.alpine&&!ice&&settings.get('phase6')==='1')siegePose(model,hp,t);
  for(let i=0;i<model.banners.length;i++)model.banners[i].setEnabled(hp>(i%2?.22:.4));let c=hp>.5?B.Color3.Lerp(new B.Color3(1,.65,.08),new B.Color3(.12,.85,1),(hp-.5)*2):B.Color3.Lerp(new B.Color3(1,.05,.03),new B.Color3(1,.65,.08),hp*2);model.crystal.diffuseColor=c;model.crystal.emissiveColor=c.scale((hp<.28?.75+.25*Math.sin(t*10):.65)*(1+(skySample?.lamp||0)*.34));for(let banner of model.banners)banner.rotation.y=Math.sin(t*3)*.13;if(!model.alpine)model.energy.emissiveColor=model.energy.diffuseColor.scale(.65+.25*Math.sin(t*3));if(model.windowMat){const lamp=skySample?.lamp||0;model.windowMat.emissiveColor.set(.14+.69*lamp,.07+.42*lamp,.025+.12*lamp);const c=.52-.30*lamp;model.snowMat?.emissiveColor.set(c,c*1.08,c*1.16)}if(!model.base){const yaw=Math.PI/2-(p.angle||0);
  model.pivot.rotation.y=yaw;model.lastFrame=t;
  const tier=p.tier||1;

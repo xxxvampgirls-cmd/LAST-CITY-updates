@@ -44,7 +44,7 @@ import {installSmartGround as installGardenGround} from './smart-ground-detail-g
 import {paintQuarryTerrace,quarryLandmarkPlan} from './quarry-landmark-kit.mjs?v=1';
 import {registerQuarryKit,paintQuarryApron} from './quarry-world-kit.mjs?v=1';
 import {buildFocalField,woodDeckArt,reedSilhouette,paintFocalBridgeGround} from './focal-bridge-art.mjs?v=1';
-import {installFocalRiverShader} from './focal-river-shader.mjs?v=1';
+import {installFocalRiverShader,bankEcho} from './focal-river-shader.mjs?v=1';
 import {paintNaturalRiverbed,selectNaturalShorePoint,riverbedProfile} from './riverbank-natural-v1.1.mjs?v=1';
 import {correctBridgeSideNormals} from './bridge-normal-audit.mjs?v=1';
 import {installSmartRiverShader,smartShorePoint} from './smart-river-shader-v1.1.mjs?v=1';
@@ -1014,7 +1014,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     if(natureActive){mesh.receiveShadows=false;natureRidgeMaterial=mesh.material;natureRidgeMaterial.specularColor=rgb(.005,.007,.009);natureRidgeMaterial.emissiveColor=rgb(.019,.026,.029);}
     mesh.useVertexColors=true;mesh.freezeWorldMatrix()
   }
-  function makeRiver(smoothShore=false) {
+  function makeRiver(smoothShore=false,layout=[]) {
     const rand=seedGen(5438);
     water=dynamic('river reflection',256,512);
     let g=water.getContext();
@@ -1088,7 +1088,9 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     }else if(natureActive&&recessed&&['A','B'].includes(smartProfile)){
       const focal=new URLSearchParams(location.search).get('focalBridge');if(['A','B'].includes(focal)){const bridge=valley.bridges[1],rocks=(natureActive?.layout||[]).filter(a=>a.shoreToken&&a.asset==='crag'&&Math.hypot(a.x-bridge.x,a.y-bridge.y)<450);riverMesh.setVerticesData('lcRiverField',buildFocalField(d.positions,valley,bridge,rocks),false,4);}
       const tide=smoothShore&&nextRiver5();
-      const smart=['A','B'].includes(focal)?installFocalRiverShader(B,mat,smartProfile,tide):installSmartRiverShader(B,mat,smartProfile,tide);
+      const echo=tide&&focal==='B'&&new URLSearchParams(location.search).get('phase6')==='1';
+      if(echo)riverMesh.setVerticesData('lcEcho',bankEcho(d.positions,layout,valley),false,3);
+      const smart=['A','B'].includes(focal)?installFocalRiverShader(B,mat,smartProfile,tide,echo):installSmartRiverShader(B,mat,smartProfile,tide);
       if(tide&&smart.active)riverMesh.metadata={...riverMesh.metadata,nextTide:true};
       if(smart.active&&new URLSearchParams(location.search).get('smartRiverLab')==='1'){
         window.smartRiverSelect=mode=>smart.plugin.select(mode);
@@ -1279,6 +1281,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     return accepted?revised:before;
   }
   function populate(layout,worldIndex,w,params){
+    const canopy6=worldIndex===0&&params.get('phase6')==='1';
     const stone=surface('painted basalt'),wood=surface('cedar and lacquer'),leaf=surface('garden foliage');
     stone.specularColor=rgb(.035,.036,.049);wood.specularColor=rgb(.092,.056,.04);wood.specularPower=36;
     leaf.specularColor=rgb(.022,.03,.018);leaf.emissiveColor=rgb(.012,.019,.01);
@@ -1476,7 +1479,8 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       for(const a of items){
         const wetAnchor=reedAnchor?.ok&&reedAnchor.applied&&reedAnchor.tokens.includes(a.shoreToken)?reedAnchor:null;
         const scale=Math.min(a.height/info.h,a.r*2.08/info.span);
-        const sx=(a.sx||scale)*(a.gardenNarrowX||1)*(wetAnchor?.factor??1),sy=(a.sy||Math.min(a.height/info.h,scale*1.34))*(a.integratedHeightScale||1),sz=(a.sz||scale)*(a.gardenNarrowZ||1)*(wetAnchor?.factor??1);
+        const lean=canopy6&&/^(maple|sakura|pine)$/.test(a.asset)&&!a.gardenSink&&!a.shoreToken ? Math.sin(a.x*.21+a.y*.37):0;
+        const sx=(1-.13*Math.max(0,lean))*(a.sx||scale)*(a.gardenNarrowX||1)*(wetAnchor?.factor??1),sy=(1+.08*lean)*(a.sy||Math.min(a.height/info.h,scale*1.34))*(a.integratedHeightScale||1),sz=(1+.13*Math.min(0,lean))*(a.sz||scale)*(a.gardenNarrowZ||1)*(wetAnchor?.factor??1);
         if(wetAnchor)a.wetReedPivotY=wetAnchor.pivotY;
         const angle=a.angle,co=Math.cos(angle),si=Math.sin(angle);
         const centerX=info.cx*sx,centerZ=info.cz*sz;
@@ -1687,7 +1691,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
       const ctx=c.getContext('2d');ctx.drawImage(natureActive.canvas,0,0,96,96);
       auditPalette={width:96,rgba:Array.from(ctx.getImageData(0,0,96,96).data)};
     }
-    makeLand(w,baseLayout);makeRidges(baseLayout);makeRiver(w.index===0);makeBattlegroundBridges(w.index);
+    makeLand(w,baseLayout);makeRidges(baseLayout);makeRiver(w.index===0,layout);makeBattlegroundBridges(w.index);
     if(w.index===0&&w.duelPocket)makeDuelShrine(w.duelPocket,layout);
     const outletPlan=populate(layout,w.index,w,p);
     if(w.index===0&&p.get('livingShrinePilot')==='1'&&p.get('livingShrineVisual')==='1'&&p.get('ordinaryShrineGround')==='1'&&livingShrineResources){
