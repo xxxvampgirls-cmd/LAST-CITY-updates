@@ -49,3 +49,53 @@ export function createPoseBatches(poses, height, bufferGrew) {
     return totals;
   };
 }
+
+// Native jungle fragments use the existing renderer resources. Unit geometry
+// is shared, materials are keyed by the exact stock species palette, and
+// each visual instance retains independent transform/lifetime authority.
+export function createJungleDebrisPool(B,scene,limit=80){
+ const free=[],used=new Set(),all=new Set(),materials=new Map();let template=null,disposed=false;
+ function material(type,rgb){if(!materials.has(type)){const m=new B.StandardMaterial('fragment',scene);m.diffuseColor=new B.Color3(...rgb);materials.set(type,m)}return materials.get(type)}
+ function take(type,rgb,size,position){
+  if(disposed||used.size>=limit||!Array.isArray(rgb)||rgb.length!==3||!Number.isFinite(size)||size<=0)return null;
+  let m=free.pop();if(!m){if(!template){template=B.MeshBuilder.CreateBox('jungle-fragment-source',{size:1},scene);template.setEnabled(false)}m=template.clone('jungle-fragment');if(!m)return null;all.add(m)}
+  const mat=material(type,rgb);m.material=mat;m.position.set(...position);m.rotation.set(0,0,0);m.scaling.setAll(size);m.setEnabled(true);used.add(m);return {m,material:mat,size};
+ }
+ function release(m){if(!used.delete(m))return false;m.setEnabled(false);free.push(m);return true;}
+ function reset(){for(const m of [...used])release(m)}
+ function dispose(){if(disposed)return;disposed=true;for(const m of all)m.dispose(false,false);template?.dispose(false,false);for(const m of materials.values())m.dispose();all.clear();used.clear();materials.clear();free.length=0;template=null;}
+ return {take,release,reset,dispose,info:()=>({active:used.size,free:free.length,meshes:all.size,materials:materials.size,template:!!template})};
+}
+
+// Draw all visual samples up-front with an isolated deterministic seed.
+// Babylon constructors may consume Math.random; pool reuse must not change
+// the already selected size and impulse of any fragment.
+export function sampleJungleFragments(seed,count=10){
+ let state=seed>>>0;const rng=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
+ return Array.from({length:Math.max(0,Math.min(80,Math.floor(count)))},()=>({size:3+rng()*5,vx:(rng()-.5)*85,vz:(rng()-.5)*85,vy:35+rng()*55}));
+}
+
+// Optional decorative ground support; no collision or gameplay authority.
+// The boxes have no yaw, and Babylon composes roll then pitch.
+export function jungleFragmentGroundSupport(x,z,rx,rz,half,height){
+ const cx=Math.cos(rx),sx=Math.sin(rx),cz=Math.cos(rz),sz=Math.sin(rz);
+ let floor=-Infinity;
+ for(let i=-1;i<=1;i+=2)for(let j=-1;j<=1;j+=2)for(let k=-1;k<=1;k+=2){
+  const lx=i*half,ly=j*half,lz=k*half,px=cz*lx-sz*ly,py=sz*lx+cz*ly;
+  const oy=cx*py-sx*lz,oz=sx*py+cx*lz;
+  floor=Math.max(floor,height(x+px,z+oz)-oy);
+ }
+ return floor;
+}
+export function stepJungleFragmentContact(d,dt,height){
+ const m=d.m,p=m.position,r=m.rotation;
+ d.life-=dt;
+ const fade=d.life<.4?Math.max(.01,d.life/.4):1;
+ if(d.life<.4)m.scaling.setAll((d.size??1)*fade);
+ if(!d.grounded){d.vy-=dt*130;p.x+=d.vx*dt;p.z+=d.vz*dt;p.y+=d.vy*dt;r.x+=dt*4;r.z+=dt*3;}
+ const floor=jungleFragmentGroundSupport(p.x,p.z,r.x,r.z,d.contactSize*fade/2,height)+.02;
+ if(d.grounded||p.y<=floor){
+  p.y=floor;
+  if(d.grounded||d.vy<=0){d.grounded=true;d.vx=d.vy=d.vz=0;}
+ }
+}

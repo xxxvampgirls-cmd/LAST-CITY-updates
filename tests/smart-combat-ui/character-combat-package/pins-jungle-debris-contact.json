@@ -1,0 +1,108 @@
+{
+  "base": "d5bfa8f1106522fa2143801cc9330adf57264c48",
+  "changedRoutes": [
+    "babylon-engine.mjs",
+    "classic-pose-batch.mjs"
+  ],
+  "external": {
+    "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
+      "bytes": 901729,
+      "sha256": "e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c"
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js": {
+      "bytes": 9083440,
+      "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea"
+    }
+  },
+  "files": {
+    "capture-classic.mjs": "65c72e971203ca73c86740c8e1eb4316513277856a46865ddccbcfe374b94551",
+    "capture-west-checkpoints.mjs": "ed36f3fbe92c5e21fc3901afdec63ba2afd51d227626f9d375fcdc84df819b68",
+    "capture-jungle-debris-contact.mjs": "9808268b28531ebf5f796b7e319147a31d16b39d6e961c516f1a7c6558e1820e",
+    "run-jungle-debris-contact.cjs": "55e8bd58923444af432a3ffc677f4e8a81a627b3a22a62925c117a9945155e86"
+  },
+  "indexBlob": "a771904a26e6dd52e45be8e5a780d7fbd301d937",
+  "indexSha256": "b6b7d73214d4fff8f63e6de129ccaab9fa24f168808efc46c6d682a06b6820f9",
+  "profileFlags": {
+    "bridgeAssembly": "1",
+    "bridges": "1",
+    "companionByteCache": "1",
+    "companionParsedCache": "1",
+    "farview": "1",
+    "flowerRootFit": "1",
+    "focalBridge": "B",
+    "heroCameraBinding": "1",
+    "heroCoverAlpha": "1",
+    "integratedNature": "F",
+    "kickoffWallClock": "1",
+    "lanternDedup": "1",
+    "lanternTorou": "1",
+    "legacyRuinContact": "1",
+    "livingCombatScars": "1",
+    "livingNightCover": "2",
+    "livingNightPalette": "1",
+    "livingNightWest": "1",
+    "livingShrinePilot": "1",
+    "livingShrineVisual": "1",
+    "maykReachGuard": "1",
+    "mineralGlow": "1",
+    "mineralOutcrops": "1",
+    "minionLit": "1",
+    "minionNeutralPigment": "0",
+    "minionTexture": "1",
+    "nature2": "1",
+    "natureComposition": "1",
+    "natureVertexUpload": "1",
+    "nextControls": "1",
+    "oniCoverAlpha": "1",
+    "oniPerimeterContrast": "1",
+    "ordinaryShrineGround": "1",
+    "phase3": "1",
+    "phase4": "1",
+    "phase5": "1",
+    "premiumArchitecture": "1",
+    "premiumArchitectureDetail": "1",
+    "premiumCharacters": "1",
+    "premiumCombat": "1",
+    "premiumRails": "1",
+    "premiumSakuraBlade": "1",
+    "premiumSolarGround": "1",
+    "productionPreview": "1",
+    "sakuraGroundAccents": "1",
+    "shoalSurface": "1",
+    "smartCombatAim": "1",
+    "smartCombatUI": "1",
+    "smartRiver": "B",
+    "stableFog": "1",
+    "terrainLocalCache": "1",
+    "towerRubbleLit": "1",
+    "westPrecinctRuin": "1"
+  },
+  "provenance": {
+    "runtimeBase": "d5bfa8f1106522fa2143801cc9330adf57264c48",
+    "scope": "Native stock jungle fragment resource/pose A/B/B2/A2 controlled visual fixture, no full match."
+  },
+  "query": "hero=3&gpu=0&quality=Ultra&native=1&startupDetail=1&worldAudit=1&premiumArchitectureQA=1&natureVertexUploadQA=1&mineralGlowQA=1&renderCategories=1&audioLifecycle=0&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&jungleDebrisPoolQA=1&jungleDebrisPool=0",
+  "routes": {
+    "index.html": {
+      "blob": "a771904a26e6dd52e45be8e5a780d7fbd301d937",
+      "bytes": 628858,
+      "sha256": "b6b7d73214d4fff8f63e6de129ccaab9fa24f168808efc46c6d682a06b6820f9"
+    },
+    "minion-lit.mjs": {
+      "blob": "204f4c599b447f885b8e9b4ee9affa81e14ed9d3",
+      "bytes": 8632,
+      "sha256": "2bddcfc5532d91f39f2aec7c45838454264324e627a1018453b6ce2865723843"
+    },
+    "babylon-engine.mjs": {
+      "blob": "8889d03152f7f61578cda2001f3fb5a19e14e7ad",
+      "sha256": "c2ea232b0729869077064facabe037c36680f8212fc23c6cb910f4d9114fd33a",
+      "bytes": 156423
+    },
+    "classic-pose-batch.mjs": {
+      "blob": "bda987f62ae783e724a8677ed4dfe5e1a1511d54",
+      "sha256": "44bb506c1da600b33882faeaec96f90babc39ab869aa18cbf63e7a2f92036859",
+      "bytes": 5346
+    }
+  },
+  "tree": "bad45e86e0694ecd21cadc6830540ad93b130221"
+}
