@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Phase9-Terrain-Diagnostic]' <<< "$subject"; then
+          if grep -Fq '[Phase9-All-Ults-HUD]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase9-all-ults" >> "$GITHUB_OUTPUT"
+            echo "base=dcf2e39d13e5f6f13f022d7b3ce58e9958fbe0a5" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase9-Terrain-Diagnostic]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=phase9-terrain-diagnostic" >> "$GITHUB_OUTPUT"
             echo "base=40678f01b14dfa01db6bca3dfc840f6168acb3a5" >> "$GITHUB_OUTPUT"
@@ -299,7 +303,16 @@ jobs:
       - name: Execute selected exact native test
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "shrine-first-hit-accent" ]; then node tests/factory-real-production-living-shrine/run-shrine-first-hit-accent.cjs
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-all-ults" ]; then
+            set +e
+            QA_UI_OUT="$QA_ECONOMY_OUT/hud-layout" node tests/smart-combat-ui/character-combat-package/battle-notice-layout.cjs
+            ui_status=$?
+            node tests/smart-combat-ui/character-combat-package/run-phase9-all-ults.cjs
+            ult_status=$?
+            set -e
+            echo "Independent HUD status=$ui_status; actual all-ten status=$ult_status"
+            test "$ui_status" -eq 0 && test "$ult_status" -eq 0
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "shrine-first-hit-accent" ]; then node tests/factory-real-production-living-shrine/run-shrine-first-hit-accent.cjs
           else node tests/smart-combat-ui/character-combat-package/run-${{ steps.fixture_scope.outputs.package }}.cjs; fi
       - uses: actions/upload-artifact@v4
         if: always() && steps.fixture_scope.outputs.run == 'true'
