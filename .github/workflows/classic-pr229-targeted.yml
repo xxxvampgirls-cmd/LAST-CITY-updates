@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Next6-River-Owner]' <<< "$subject"; then
+          if grep -Fq '[Next6-Oni-Default]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next6-oni-default" >> "$GITHUB_OUTPUT"
+            echo "base=40678f01b14dfa01db6bca3dfc840f6168acb3a5" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next6-River-Owner]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next6-river-owner" >> "$GITHUB_OUTPUT"
             echo "base=b499f3b1bcff3f0549286dacd842782bd1390385" >> "$GITHUB_OUTPUT"
@@ -205,7 +209,10 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
           node --test tests/classic-production-preview.test.mjs
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "next6-scoped-match" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next6-oni-default" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/oni-default.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-next6-oni-default.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next6-scoped-match" ]; then
             node --test tests/smart-combat-ui/character-combat-package/jungle-debris-contact.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-next6-scoped-match.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "release190-match" ]; then

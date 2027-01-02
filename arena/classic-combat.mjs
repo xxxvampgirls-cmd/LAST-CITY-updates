@@ -116,7 +116,9 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
  const next=new URLSearchParams(globalThis.location?.search).get('nextControls')==='1';
  const polish=next&&new URLSearchParams(globalThis.location?.search).get('phase3')==='1';
  const oniRimPolish=polish&&new URLSearchParams(globalThis.location?.search).get('oniPerimeterContrast')==='1';
- const oniImpactPigment=polish&&new URLSearchParams(globalThis.location?.search).get('oniImpactPigment')==='1';
+ const pigmentProfile=new URLSearchParams(globalThis.location?.search);
+ // Accepted post-hit Oni pigment is default in unified 190; explicit 0 keeps the A/B baseline.
+ const oniImpactPigment=polish&&(pigmentProfile.has('oniImpactPigment')?pigmentProfile.get('oniImpactPigment')==='1':pigmentProfile.get('productionPreview')==='1');
  let oniShardBlendMode=B.Engine.ALPHA_ADD;
  const layered=polish&&new URLSearchParams(globalThis.location?.search).get('phase4')==='1';
  const colors=['#ff7fa2','#56eaff','#ffbc62','#c4fc8c','#ffcf5c','#c19aff','#ef68ce','#66ffcd','#51a6ff','#ff6748','#ffd67e'];
