@@ -74,3 +74,28 @@ export function sampleJungleFragments(seed,count=10){
  let state=seed>>>0;const rng=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
  return Array.from({length:Math.max(0,Math.min(80,Math.floor(count)))},()=>({size:3+rng()*5,vx:(rng()-.5)*85,vz:(rng()-.5)*85,vy:35+rng()*55}));
 }
+
+// Optional decorative ground support; no collision or gameplay authority.
+// The boxes have no yaw, and Babylon composes roll then pitch.
+export function jungleFragmentGroundSupport(x,z,rx,rz,half,height){
+ const cx=Math.cos(rx),sx=Math.sin(rx),cz=Math.cos(rz),sz=Math.sin(rz);
+ let floor=-Infinity;
+ for(let i=-1;i<=1;i+=2)for(let j=-1;j<=1;j+=2)for(let k=-1;k<=1;k+=2){
+  const lx=i*half,ly=j*half,lz=k*half,px=cz*lx-sz*ly,py=sz*lx+cz*ly;
+  const oy=cx*py-sx*lz,oz=sx*py+cx*lz;
+  floor=Math.max(floor,height(x+px,z+oz)-oy);
+ }
+ return floor;
+}
+export function stepJungleFragmentContact(d,dt,height){
+ const m=d.m,p=m.position,r=m.rotation;
+ d.life-=dt;
+ const fade=d.life<.4?Math.max(.01,d.life/.4):1;
+ if(d.life<.4)m.scaling.setAll((d.size??1)*fade);
+ if(!d.grounded){d.vy-=dt*130;p.x+=d.vx*dt;p.z+=d.vz*dt;p.y+=d.vy*dt;r.x+=dt*4;r.z+=dt*3;}
+ const floor=jungleFragmentGroundSupport(p.x,p.z,r.x,r.z,d.contactSize*fade/2,height)+.02;
+ if(d.grounded||p.y<=floor){
+  p.y=floor;
+  if(d.grounded||d.vy<=0){d.grounded=true;d.vx=d.vy=d.vz=0;}
+ }
+}

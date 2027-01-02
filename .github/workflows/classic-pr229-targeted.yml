@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Next6-Default-Smoke]' <<< "$subject"; then
+          if grep -Fq '[Next6-Scoped-Match]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next6-scoped-match" >> "$GITHUB_OUTPUT"
+            echo "base=d5bfa8f1106522fa2143801cc9330adf57264c48" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next6-Default-Smoke]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next6-default-smoke" >> "$GITHUB_OUTPUT"
             echo "base=d5bfa8f1106522fa2143801cc9330adf57264c48" >> "$GITHUB_OUTPUT"
@@ -189,7 +193,10 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
           node --test tests/classic-production-preview.test.mjs
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "release190-match" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next6-scoped-match" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/jungle-debris-contact.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-next6-scoped-match.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "release190-match" ]; then
             node --test tests/smart-combat-ui/character-combat-package/tower-rubble-lit.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-release190-match.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "next5-tower-rubble-lit" ]; then
