@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Next190-World-Halo-Replay]' <<< "$subject"; then
+          if grep -Fq '[Next190-Wallet-World-Replay]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next190-wallet-world-replay" >> "$GITHUB_OUTPUT"
+            echo "base=4f9ace71f66702596b8fd9115d39abde7a2ba948" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next190-World-Halo-Replay]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next190-world-halo-replay" >> "$GITHUB_OUTPUT"
             echo "base=4f9ace71f66702596b8fd9115d39abde7a2ba948" >> "$GITHUB_OUTPUT"
@@ -259,8 +263,31 @@ jobs:
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
-          if [ "${{ steps.fixture_scope.outputs.package }}" != "next190-hud-counter-dom" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-hud-owned-dom" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-night-lord-diagnostics" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-world-aria-diagnostics" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-aria-only" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-world-halo-replay" ]; then node --test tests/classic-production-preview.test.mjs; fi
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-world-halo-replay" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" != "next190-hud-counter-dom" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-hud-owned-dom" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-night-lord-diagnostics" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-world-aria-diagnostics" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-aria-only" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-world-halo-replay" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-wallet-world-replay" ]; then node --test tests/classic-production-preview.test.mjs; fi
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-wallet-world-replay" ]; then
+            set +e
+            git fetch --no-tags --depth=1 origin bbce6f29549444f8a0fa3cb6e592e2325bbfee79 1cfef98341d985477bdaf7abc575125de8d317d2 &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-wallet" bbce6f29549444f8a0fa3cb6e592e2325bbfee79 &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-wallet-fixture" 1cfef98341d985477bdaf7abc575125de8d317d2 &&
+              d="$RUNNER_TEMP/lc-190-wallet-fixture/tests/smart-combat-ui/character-combat-package" &&
+              node --check "$d/run-hud-wallet-normal.cjs" &&
+              node --check "$d/capture-hud-wallet-normal.mjs" &&
+              QA_FIXTURE_HEAD=1cfef98341d985477bdaf7abc575125de8d317d2 QA_REPO_ROOT="$RUNNER_TEMP/lc-190-wallet" QA_ECONOMY_OUT="$QA_ECONOMY_OUT/wallet-preflight" node "$d/run-hud-wallet-normal.cjs" --verify-routes
+            wallet_status=$?
+            echo "$wallet_status" > "$RUNNER_TEMP/lc-wallet-status"
+            git fetch --no-tags --depth=1 origin 4f9ace71f66702596b8fd9115d39abde7a2ba948 1912addefe8aba613f945729b3ba5e5cbbc56a9d 8d3beb918675edec93fe419ba18bd06600170728 &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-world-replay" 1912addefe8aba613f945729b3ba5e5cbbc56a9d &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-world-replay-fixture" 8d3beb918675edec93fe419ba18bd06600170728 &&
+              d="$RUNNER_TEMP/lc-190-world-replay-fixture/tests/smart-combat-ui/character-combat-package" &&
+              node --check "$d/run-next190-world-halo-replay.cjs" &&
+              node --test "$d/world-halo-replay-source.test.cjs" &&
+              QA_REPO_ROOT="$RUNNER_TEMP/lc-190-world-replay" QA_ECONOMY_OUT="$QA_ECONOMY_OUT/world-preflight" node "$d/run-next190-world-halo-replay.cjs" --verify-routes
+            world_status=$?
+            echo "$world_status" > "$RUNNER_TEMP/lc-world-status"
+            set -e
+            echo "Independent preflight wallet=$wallet_status world=$world_status"
+            test "$wallet_status" -eq 0 || test "$world_status" -eq 0
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-world-halo-replay" ]; then
             git fetch --no-tags --depth=1 origin 4f9ace71f66702596b8fd9115d39abde7a2ba948 1912addefe8aba613f945729b3ba5e5cbbc56a9d e093143e9d21507537629708208d2abf0da4984b
             git worktree add --detach "$RUNNER_TEMP/lc-190-world-replay" 1912addefe8aba613f945729b3ba5e5cbbc56a9d
             git worktree add --detach "$RUNNER_TEMP/lc-190-world-replay-fixture" e093143e9d21507537629708208d2abf0da4984b
@@ -412,7 +439,24 @@ jobs:
       - name: Execute selected exact native test
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-world-halo-replay" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-wallet-world-replay" ]; then
+            set +e
+            wallet_status=$(cat "$RUNNER_TEMP/lc-wallet-status")
+            if [ "$wallet_status" -eq 0 ]; then
+              NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_FIXTURE_HEAD=1cfef98341d985477bdaf7abc575125de8d317d2 QA_REPO_ROOT="$RUNNER_TEMP/lc-190-wallet" QA_ECONOMY_OUT="$QA_ECONOMY_OUT/wallet" node "$RUNNER_TEMP/lc-190-wallet-fixture/tests/smart-combat-ui/character-combat-package/run-hud-wallet-normal.cjs"
+              wallet_status=$?
+            fi
+            world_status=$(cat "$RUNNER_TEMP/lc-world-status")
+            if [ "$world_status" -eq 0 ]; then
+              NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_REPO_ROOT="$RUNNER_TEMP/lc-190-world-replay" QA_ECONOMY_OUT="$QA_ECONOMY_OUT/world" node "$RUNNER_TEMP/lc-190-world-replay-fixture/tests/smart-combat-ui/character-combat-package/run-next190-world-halo-replay.cjs"
+              world_status=$?
+            fi
+            mkdir -p "$QA_ECONOMY_OUT"
+            printf 'wallet=%s\nworld=%s\n' "$wallet_status" "$world_status" > "$QA_ECONOMY_OUT/independent-status.txt"
+            set -e
+            echo "Independent native wallet=$wallet_status world=$world_status"
+            test "$wallet_status" -eq 0 && test "$world_status" -eq 0
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-world-halo-replay" ]; then
             NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_REPO_ROOT="$RUNNER_TEMP/lc-190-world-replay" QA_ECONOMY_OUT="$QA_ECONOMY_OUT" node "$RUNNER_TEMP/lc-190-world-replay-fixture/tests/smart-combat-ui/character-combat-package/run-next190-world-halo-replay.cjs"
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-aria-only" ]; then
             NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_REPO_ROOT="$RUNNER_TEMP/lc-190-aria" QA_UI_OUT="$QA_ECONOMY_OUT" node "$RUNNER_TEMP/lc-190-aria-fixture/tests/smart-combat-ui/character-combat-package/run-lord-aria-dom.cjs"
