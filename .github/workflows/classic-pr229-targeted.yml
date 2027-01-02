@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Next6-Scoped-Match]' <<< "$subject"; then
+          if grep -Fq '[Next6-Prebake-Root]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next6-prebake-root" >> "$GITHUB_OUTPUT"
+            echo "base=e755eadfa4010ff19da3b8f9ab33017557808eac" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next6-Scoped-Match]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next6-scoped-match" >> "$GITHUB_OUTPUT"
             echo "base=d5bfa8f1106522fa2143801cc9330adf57264c48" >> "$GITHUB_OUTPUT"

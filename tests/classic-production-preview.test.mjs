@@ -71,3 +71,10 @@ test('NEXT6 scope is Sakura only and fails closed for unknown map or explicit op
  assert.ok(engine.includes("next6SakuraFlag(settings,'jungleDebrisContact',w.index)"));
  assert.equal(on.has("oniImpactPigment"),false);assert.equal(expand("oniImpactPigment=1").get("oniImpactPigment"),"1");
 });
+
+test('prospective exact-profile static terrain is selected by the ordinary entry, never forced when explicitly off',()=>{
+ assert.equal(expand('').get('terrainPrebake'),'1');
+ assert.equal(expand('terrainPrebake=0').get('terrainPrebake'),'0');
+ assert.equal(expand('productionPreview=0').has('terrainPrebake'),false);
+ for(const k of ['terrainPrebakeCapture','groundTilesEarly','groundTilesAudit','oniImpactPigment','native'])assert.equal(expand('').has(k),false,k);
+});
