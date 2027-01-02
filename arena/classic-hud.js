@@ -394,7 +394,7 @@
     }
     if(!shopRefresh||shopEvolutionTab||!tacticsEnabled()){counterOwnedToken=null;return;}
     const en=document.documentElement.lang==='en',old=counterOwnedToken;
-    if(old&&old.refresh===shopRefresh&&old.counterTab===shopCounterTab&&old.inventory===inventory&&old.count===inventory.length&&old.en===en)return;
+    if(old&&old.refresh===shopRefresh&&old.counterTab===shopCounterTab&&old.inventory===inventory&&old.count===inventory.length&&old.en===en&&(!old.view||old.view.isConnected))return;
     const token={refresh:shopRefresh,counterTab:shopCounterTab,inventory,count:inventory.length,en};
     const item=inventory.find(x=>x.counter==='pierce');if(!item){counterOwnedToken=token;return;}
     const view=el('classicShopLoadout'),key=inventory.map(x=>ITEMS.indexOf(x)).join(',')+'|'+(en?'en':'ru');
@@ -403,7 +403,7 @@
     if(!info||!full||info.title!==full||info.getAttribute('aria-label')!==full)return;
     const compact=compactCounterPassive(item,en);
     if(info.textContent!==compact)info.textContent=compact;
-    counterOwnedToken=token;
+    token.view=view;counterOwnedToken=token;
   }
   let last=0,hero;
   function tick() {
