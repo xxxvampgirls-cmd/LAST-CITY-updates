@@ -191,7 +191,15 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
     // outward phase. The true full stock cone and warning remain untouched.
     const waveT=oniWave?Math.max(0,Math.min(1,k)):0;
     const waveR=oniWave?Math.min(225,r)*(.34+.66*waveT*(2-waveT)):0;
-    const n=Math.ceil(22+density*19);
+    // Keep all telegraphs and both endpoints. Thin only overlapping
+    // post-impact arcs, without allocating a per-frame candidate list.
+    let overlap=0;
+    if(layered&&!charging)for(const other of v.combatFx){
+     if(other===f||other.mode!=='ultimate'||!other.a||!((1-other.life)*other.max>=other.windup))continue;
+     const dx=x-other.a.x,dz=z-other.a.y,span=r+other.reach;
+     if(dx*dx+dz*dz<span*span&&++overlap===3)break;
+    }
+    const n=Math.ceil((22+density*19)/(1+.19*overlap));
     for(let j=0;j<=n;j++){
      const t=angle+width*(j/n-.5),dx=Math.cos(t),dz=Math.sin(t);
      // Reuse alternate perimeter slots only after impact. No deformation of warning.

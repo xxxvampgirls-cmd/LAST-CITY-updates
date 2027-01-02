@@ -402,6 +402,6 @@ body.inmatch #stage .skills [data-command=ult]{--high:var(--aura,#b474dc);--flar
  body.inmatch #stage #cameraControls :is(#lcCompass,#lcFlip){position:static;margin:0;grid-column:1/-1}
  body.inmatch #stage #cameraControls.expanded #lcCompass{grid-column:1/3}
  body.inmatch #stage #cameraControls.expanded #lcFlip{grid-column:3}
- body.inmatch #stage .skills #classicQuickEvolution{right:calc(2.65 * var(--diam));bottom:calc(2.37 * var(--diam))}
+ body.inmatch #stage .skills #classicQuickEvolution{right:calc(1.47 * var(--diam))!important;bottom:calc(2.98 * var(--diam))!important;min-width:42px!important;width:42px!important;outline:1px solid #ffcb62;background:#302239!important;color:#ffdf92!important}
 }
 @media(orientation:portrait){#cameraToggle{display:none!important}}
