@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Phase9-Natural-Match]' <<< "$subject"; then
+          if grep -Fq '[Phase9-Player-Spy]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase9-player-spy" >> "$GITHUB_OUTPUT"
+            echo "base=96130ea8a7105e4d3115a05e5610b6b4a65b502b" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase9-Natural-Match]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=phase9-natural-match" >> "$GITHUB_OUTPUT"
             echo "base=0b0ef2821201b0bee0fda9f9f32f912c35fbde4c" >> "$GITHUB_OUTPUT"
@@ -225,7 +229,10 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
           node --test tests/classic-production-preview.test.mjs
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-diagnostic" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-player-spy" ]; then
+            node --test scripts/player-spy.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-phase9-player-spy.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-diagnostic" ]; then
             node tests/smart-combat-ui/character-combat-package/run-phase9-terrain-diagnostic.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-revalidate" ]; then
             node --test tests/smart-combat-ui/character-combat-package/oni-default.test.mjs
