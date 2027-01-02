@@ -6,7 +6,6 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
-import {createNativeTerrainHeight} from '../../arena/natural-world-final-structural-probe.mjs';
 import {parseShrineSegments} from '../../arena/living-shrine-pilot/shrine-segment-loader.mjs';
 import {splitShrineWalls} from '../../arena/living-shrine-pilot/shrine-wall-fracture.mjs';
 import {captureClassic} from './capture-ground-classic.mjs';
@@ -133,13 +132,15 @@ async function nativeRead(page,{terrain=false,frame=null}={}){
   });
  },{terrain,frame:frame?{time:frame.time,camera:frame.camera}:null});
 }
-async function nativeOracle(page,repo,detachedTotal){
+async function nativeOracle(page,repo,detachedTotal,oracleFactory){
+ if(typeof oracleFactory!=='function')throw Error('exact pinned native terrain oracle required');
  const bytes=readFileSync(join(repo,'arena/assets/world/Buildings/Temple1.glb')),manifest=JSON.parse(readFileSync(join(repo,'arena/living-shrine-pilot/shrine-segment-manifest.json')));
  assert.equal(createHash('sha256').update(bytes).digest('hex'),'24f8bf8db690b266922bdc0763abe562458e946f029300fc961089e7c741e75b');
  const p=splitShrineWalls(await parseShrineSegments(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),manifest)).parts,parts=new Map(p.map(q=>[q.id,q]));assert.equal(parts.size,293);
  const t=await nativeRead(page,{terrain:true}),terrainSHA=hash(t.terrain),B={VertexBuffer:{PositionKind:'position'}};
  const scene={meshes:t.terrain.map(q=>({name:q.name,getTotalIndices:()=>q.indices.length,getVerticesData:()=>q.positions,getIndices:()=>q.indices,computeWorldMatrix(){},getWorldMatrix(){return {m:q.matrix}}}))};
- const terrain=createNativeTerrainHeight(B,scene,{x:SITE.x,z:SITE.y,radius:130});
+ const terrain=oracleFactory(B,scene,{x:SITE.x,z:SITE.y,radius:130});
+ if(typeof terrain.support!=='function')throw Error('pinned native terrain oracle missing triangle support capability');
  const I=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],matrixPoint=(M,x,y,z)=>[M[0]*x+M[4]*y+M[8]*z+M[12],M[1]*x+M[5]*y+M[9]*z+M[13],M[2]*x+M[6]*y+M[10]*z+M[14]];
  function summarize(row,V,ix,frame){
   const support=terrain.support(V,ix);let minSample=Infinity,sampleCount=0,missing=0;
@@ -171,7 +172,7 @@ async function nativeOracle(page,repo,detachedTotal){
   return {count:rows.length,culled:rows.filter(q=>q.status==='culled').length,settled:rows.filter(q=>q.status==='settled').length,moving,complete,penetrating:gaps.filter(v=>v<-.3).length,floating:gaps.filter(v=>v>.3).length,maxAbs:gaps.length?Math.max(...gaps.map(Math.abs)):null,sampleMin:Math.min(...rows.map(q=>q.minSample)),poseSHA:hash([raw.positions,raw.indices,raw.matrix]),movingPoseSHA:raw.movingGeometry.length?hash(raw.movingGeometry):null,rows};
  }};
 }
-export async function capturePhase9ShrineSurface(page,dir,base,report,save,{arm,repo}){
+export async function capturePhase9ShrineSurface(page,dir,base,report,save,{arm,repo,oracleFactory}){
  report.shrine={scope:'Controlled actual Tanuki built-in ability; simulation held, normal resolveHits authority, no HP/capacity writes or natural game claim',frames:[],casts:[],arm,stockSteps:[],settleFrames:[]};const r=report.shrine;
  try{
   const start=await page.evaluate(({ORIGIN,TARGET,SITE})=>{
@@ -216,7 +217,7 @@ export async function capturePhase9ShrineSurface(page,dir,base,report,save,{arm,
   // Last controlled actor/camera pose. From here on, only stock update(dt)
   // and the stock drawFrame path advance the game and visual solver.
   await pose(page,{clock:b.impactAt,third:false});
-  const oracle=await nativeOracle(page,repo,r.casts.reduce((n,c)=>n+(c.after.integration?.last?.result?.detached?.length||0),0));
+  const oracle=await nativeOracle(page,repo,r.casts.reduce((n,c)=>n+(c.after.integration?.last?.result?.detached?.length||0),0),oracleFactory);
   r.terrainNativeSHA=oracle.terrainSHA;r.sourcePartCount=oracle.parts.size;
   const collapseFrame=await capture(page,dir,base,'SHRINE-SURFACE-00-collapse-day',{stage:'collapse-mesh'});
   collapseFrame.surface=await oracle.sample(page,collapseFrame);r.settleFrames.push(collapseFrame);save();

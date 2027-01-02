@@ -10,6 +10,21 @@ const ARM=process.env.QA_SHRINE_ARM;if(!['baseline','candidate'].includes(ARM))t
 const BASE='dcf2e39d13e5f6f13f022d7b3ce58e9958fbe0a5',CANDIDATE='8333f989d1d065fa86c26c79b78e1844e01f45af',expectedArm=ARM==='baseline'?BASE:CANDIDATE;
 const fixtureRepo=path.resolve(__dirname,'../..'),fixtureGit=(...a)=>execFileSync('git',a,{cwd:fixtureRepo,maxBuffer:32*1024*1024});
 const armBytes=rel=>execFileSync('git',['show',expectedArm+':arena/'+rel],{cwd:repo,maxBuffer:32*1024*1024});
+// The Node fixture may deliberately run from a baseline-derived checkout
+// even when serving a candidate target worktree. Never import its arena
+// probe by relative path: both arms use the same immutable candidate oracle.
+const oraclePin={ref:CANDIDATE,path:'arena/natural-world-final-structural-probe.mjs',blob:'c6ed8b21524ec18ec64742a94a35dd51a14fda55',sha256:'00bd5fd5b2f30eb33af93dfb01ab80ca8a28148916481f87d38e926b6598a8c2',bytes:6509};
+const oracleBytes=execFileSync('git',['show',oraclePin.ref+':'+oraclePin.path],{cwd:repo,maxBuffer:1024*1024});
+assert.equal(oracleBytes.length,oraclePin.bytes,'oracle bytes drift');assert.equal(blob(oracleBytes),oraclePin.blob,'oracle blob drift');assert.equal(sha(oracleBytes),oraclePin.sha256,'oracle SHA drift');
+async function verifyOracle(){
+ const m=await import('data:text/javascript;base64,'+oracleBytes.toString('base64'));
+ assert.equal(typeof m.createNativeTerrainHeight,'function');
+ const B={VertexBuffer:{PositionKind:'position'}},scene={meshes:[{name:'garden paths',getTotalIndices:()=>3,getVerticesData:()=>[0,1,0,2,1,0,0,1,2],getIndices:()=>[0,1,2],computeWorldMatrix(){},getWorldMatrix(){return {m:[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]}}}]};
+ const p=m.createNativeTerrainHeight(B,scene,{x:0,z:0,radius:4});
+ assert.equal(typeof p.support,'function','pinned triangle oracle capability missing');
+ assert.equal(p.support([0,0,0,2,0,0,0,0,2],[0,1,2])?.height,1,'pinned triangle oracle capability test failed');
+ return m.createNativeTerrainHeight;
+}
 const routeNames=[...new Set([...Object.keys(historicalPins.routePins),'/babylon-engine.mjs','/natural-world-final-structural-probe.mjs'])];
 const routePins=Object.fromEntries(routeNames.map(url=>{const b=armBytes(url==='/'?'index.html':url.slice(1));return [url,{bytes:b.length,sha256:sha(b),blob:blob(b)}]}));
 const cfg={...historicalPins,base:BASE,tree:'d0494dd7603957d820b648d3a48aa8fd412c813b',routePins,candidateIndex:routePins['/'],indexSha256:routePins['/'].sha256,indexBlob:routePins['/'].blob,query:'quality=Ultra&gpu=0&native=1&hero=4&ordinaryShrineNativeAudit=1&worldAudit=1&renderCategories=1&startupDetail=1&audioLifecycle=0',changedRoutes:ARM==='baseline'?[]:git('diff','--name-only',BASE,expectedArm,'--','arena').trim().split(/\r?\n/).filter(Boolean)};
@@ -23,6 +38,7 @@ const report={scope:'Exact P9 controlled stock Tanuki authority and actual stock
 const save=()=>{fs.writeFileSync(path.join(output,'receipt.json.tmp'),JSON.stringify(report,null,2));fs.renameSync(path.join(output,'receipt.json.tmp'),path.join(output,'receipt.json'))};
 let browser,server,p;
 (async()=>{try{
+ const oracleFactory=await verifyOracle();report.oracle={...oraclePin,capabilityVerified:true};
  assert.equal(git('rev-parse',cfg.base+'^{tree}').trim(),cfg.tree);
  assert.deepEqual(git('diff','--name-only',cfg.base,'--','arena').trim().split(/\r?\n/).filter(Boolean).sort(),cfg.changedRoutes.slice().sort(),'exact integrated runtime changes only');
  assert.equal(git('ls-files','--others','--exclude-standard','--','arena').trim(),'','untracked arena files');
@@ -72,7 +88,7 @@ let browser,server,p;
  const quality=()=>p.evaluate(()=>{const s=modernRenderer.info(),c=$('artScene'),opts=$('classicQuality'),u=new URLSearchParams(location.search);return {requested:u.get('quality'),hud:classicHUD.quality,dom:opts?.value,stored:localStorage.getItem('last-city.classic.quality'),enginePreset:s.quality,engineReportedResolution:s.resolution,engineScale:s.scale,mobile:s.mobile,shadows:s.shadows,longShadows:classicHUD.longShadows,frameCap:classicHUD.limit,viewport:[innerWidth,innerHeight],dpr:devicePixelRatio,canvasClient:[c.clientWidth,c.clientHeight],raw:[c.width,c.height],expectedNative:[Math.max(1,Math.round(c.clientWidth*devicePixelRatio/2)*2),Math.max(1,Math.round(c.clientHeight*devicePixelRatio/2)*2)],nativeFlag:u.get('native')}});
  report.qualityInitial=await quality();save();
 
- const {capturePhase9ShrineSurface}=await import('./capture-phase9-shrine-surface.mjs');report.shrine=await capturePhase9ShrineSurface(p,output,report.integratedHead,report,save,{arm:ARM,repo});save();
+ const {capturePhase9ShrineSurface}=await import('./capture-phase9-shrine-surface.mjs');report.shrine=await capturePhase9ShrineSurface(p,output,report.integratedHead,report,save,{arm:ARM,repo,oracleFactory});save();
  const exactRoutes=Object.entries(routeSpec.routePins).every(([k,v])=>Object.entries(report.sourceRows).some(([url,row])=>url.split('?')[0]===(k==='/'?'/index.html':k)&&row.override===false&&row.blob===v.blob&&row.sha256===v.sha256&&row.bytes===v.bytes));
  const exactExternal=Object.entries(cfg.external).every(([k,v])=>report.externalRows[k]?.sha256===v.sha256&&report.externalRows[k]?.bytes===v.bytes);
  const frames=[...new Map([...(report.shrine.frames||[]),...(report.shrine.mirrorFrame?[report.shrine.mirrorFrame]:[]),...(report.shrine.expiredFrame?[report.shrine.expiredFrame]:[]),...(report.shrine.settleFrames||[]),...(report.shrine.dayClose?[report.shrine.dayClose]:[]),...(report.shrine.nightClose?[report.shrine.nightClose]:[])].map(f=>[f.name,f])).values()];
