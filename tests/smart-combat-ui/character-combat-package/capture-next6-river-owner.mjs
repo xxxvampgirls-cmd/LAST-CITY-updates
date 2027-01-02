@@ -122,20 +122,55 @@ async function accentPair(p,dir,source,observed,frameName,save){
  return {eligible:true,style:source.style,ownerSlots:owned.length,isolated:true,originalAlpha:a.target.targetAlpha,candidateAlpha:.32,restoredAlpha:a2?.target.targetAlpha,exactB:sameState(b,.32),exactA2:sameState(a2,.52),bImage,a2Image,counts:{before:a.draws,after:b.draws,restored:a2.draws,resources:a.resources},note:'Only exact isolated post-impact shard material alpha changed in test; actual arena source unchanged, no geometry/material/lighting/draw additions.'};
 }
 export async function captureRiverOwner(p,dir,report,save){
- const r=report.riverOwner={scope:'Visual A/B/A2: alpha .52→.32 only for exact isolated post-impact Sakura/energy-golem shard pool, no source change or extra draw. Concurrent shared writes are a hard exclusion; real stock gameplay, normal HUD.',frames:[],errors:[],gates:{}};
+ const r=report.riverOwner={scope:'Controlled legal style0 player cast near real water, actual stock scheduled neutral hit HP drop and isolated shader alpha A/B/A2; normal HUD; no arena source edit, no new resources. Not natural match movement.',frames:[],errors:[],gates:{}};
  let before,trace;
  try{
   trace=await attachBatchTrace(p);r.traceLocations=trace.locations;
   before=await p.evaluate(()=>{const q={paused,freezeUntil};freezeUntil=Number.MAX_SAFE_INTEGER;paused=false;window.__riverOwnerProbe={seen:new WeakSet(),styles:new Set(),ticks:0};return q});
-  for(let chunk=0;chunk<40&&r.frames.length<3;chunk++){
-   const candidate=await p.evaluate(()=>{const q=window.__riverOwnerProbe,dt=tickDuration;for(let i=0;i<600&&!over&&time<300;i++){
-    for(const h of heroes)rememberPose(h);for(const m of minions)rememberPose(m);for(const b of camps.concat(bosses))if(b.species){rememberPose(b);b.lastTravel=b.travel;}rememberPose(cam);if(pet.summoned)rememberPose(pet);
-    if(alive(player))bot(player,dt);update(dt);freezeUntil=Number.MAX_SAFE_INTEGER;q.ticks++;
-    for(const f of fx){if(f.mode!=='ultimate'||!f.a||!f.reach||q.seen.has(f)||q.styles.has(f.style)||![0,8,9].includes(f.style))continue;const age=f.max-f.life-f.windup;if(!(age>.12&&age<.24))continue;const p=river.stream((f.a.x+f.a.y)*.5),dx=p.x-f.a.x,dz=p.y-f.a.y,d=Math.hypot(dx,dz);if(d>=f.reach||f.cone&&dx*Math.cos(f.angle)+dz*Math.sin(f.angle)<.2*d||!river.blocked(p.x,p.y)||river.bridges.some(b=>Math.hypot(b.x-p.x,b.y-p.y)<110))continue;
-     q.seen.add(f);q.styles.add(f.style);return {found:true,x:f.a.x,z:f.a.y,reach:f.reach,angle:f.angle,cone:!!f.cone,style:f.style,age,waterX:p.x,waterZ:p.y,time,ticks:q.ticks};
+  // Controlled QA station, not a natural movement or randomly selected cast.
+  // Choose a legal stock position in range of both a neutral target and real water.
+  // No damage, cooldown, FX, or navigation state is forged.
+  for(let chunk=0;chunk<1;chunk++){
+   const prepared=await p.evaluate(()=>{
+    if(!active3D||!inMatch||over||kickoffActive()||paused||player.ult>time||!alive(player)||heroStyle(player)!==0)throw Error('stock local style0 ultimate unavailable');
+    const reach=heroEvolutionPreview(player,tacticsEnabled()?player.heroEvolution:'normal').reach,targets=camps.concat(bosses).filter(z=>alive(z)&&!z.returning&&!towerProtected(z));
+    let station=null,targetUnit=null;
+    for(const z of targets){for(const d of [60,85,110,130]){if(d>=reach-8)continue;for(let i=0;i<32;i++){
+     const a=i*Math.PI/16,x=z.x+Math.cos(a)*d,y=z.y+Math.sin(a)*d,water=river.stream((x+y)*.5);
+     if(!free(x,y,heroRadius(player))||inCover({x,y})||!lineClear({x,y},z)||heroes.some(h=>h!==player&&alive(h)&&D(h,z)<320)||Math.hypot(water.x-x,water.y-y)>=reach-8||!river.blocked(water.x,water.y)||river.bridges.some(b=>Math.hypot(b.x-water.x,b.y-water.y)<130))continue;
+     station={x,y,yaw:Math.atan2(z.y-y,z.x-x),waterX:water.x,waterZ:water.y};targetUnit=z;break;
+    }if(station)break;}if(station)break;}
+    if(!station)throw Error('no legal near-water neutral station');
+    clearAttack();route=[];target=null;Object.assign(player,{x:station.x,y:station.y,angle:station.yaw});rememberPose(player);Object.assign(cam,{x:station.x,y:station.y});rememberPose(cam);cameraFree=false;setThirdPerson(false);cameraZoom=cameraGoal=.78;freezeUntil=Number.MAX_SAFE_INTEGER;accumulator=0;
+    const initialHP=targetUnit.hp,originTime=time,prior=new Set(fx),priorHits=new Set(pendingHits);
+    act('ult',station.yaw);
+    const cast=fx.find(f=>!prior.has(f)&&f.mode==='ultimate'&&f.style===0),pending=pendingHits.find(f=>!priorHits.has(f)&&f.a===player&&f.b===targetUnit&&f.ultimateCast?.index===0);
+    if(!cast||!pending||player.ult<=time)throw Error('stock cast or scheduled hit absent');
+    window.__riverOwnerProbe.controlled={station,targetUnit,initialHP,originTime,cast,pending,reach,hero:player.spec.name};
+    return {station,initialHP,originTime,reach,hero:player.spec.name,target:targetUnit.name,hitAt:pending.at,warning:fx.some(f=>f.readability?.casterId===0),cooldown:player.ult};
+   });r.controlled=prepared;save();
+   const warning=await p.evaluate(()=>{
+    const q=window.__riverOwnerProbe,c=q.controlled,dt=tickDuration;
+    for(let i=0;i<5;i++){
+     for(const h of heroes)rememberPose(h);for(const m of minions)rememberPose(m);for(const b of camps.concat(bosses))if(b.species){rememberPose(b);b.lastTravel=b.travel;}rememberPose(cam);if(pet.summoned)rememberPose(pet);
+     update(dt);freezeUntil=Number.MAX_SAFE_INTEGER;q.ticks++;
     }
-   }return {found:false,time,over,ticks:q.ticks};});
-   r.latest=candidate;save();if(!candidate.found){if(candidate.over||candidate.time>=300)break;continue;}
+    const f=c.cast;cameraFree=true;cameraFocus.x=(f.a.x+c.station.waterX)/2;cameraFocus.y=(f.a.y+c.station.waterZ)/2;Object.assign(cam,{x:cameraFocus.x,y:cameraFocus.y});rememberPose(cam);cameraZoom=cameraGoal=.78;accumulator=tickDuration-1e-9;drawFrame({});
+    const age=f.max-f.life,scene=BABYLON.Engine.Instances.flatMap(e=>e.scenes).find(s=>!s.isDisposed&&s.getEngine().getRenderingCanvas()===$('artScene')),batch=scene.meshes.filter(m=>m.material?.name==='fx 0'&&m.thinInstanceCount>0).map(m=>({name:m.name,count:m.thinInstanceCount,alpha:m.material.alpha,mode:m.material.alphaMode}));
+    return {age,windup:f.windup,time,clock:renderClock,paused,initialHP:c.initialHP,targetHP:c.targetUnit.hp,stock:fx.includes(f)&&age>0&&age<f.windup&&pendingHits.includes(c.pending)&&fx.some(f=>f.readability?.casterId===0),batch};
+   });
+   const warningName='river-control-warning.png';await p.screenshot({path:join(dir,warningName)});const warningBytes=await import('node:fs').then(fs=>fs.readFileSync(join(dir,warningName)));r.warning={...warning,name:warningName,sha256:createHash('sha256').update(warningBytes).digest('hex')};save();
+   const candidate=await p.evaluate(()=>{
+    const q=window.__riverOwnerProbe,c=q.controlled,dt=tickDuration;
+    for(let i=0;i<55&&!over;i++){
+     for(const h of heroes)rememberPose(h);for(const m of minions)rememberPose(m);for(const b of camps.concat(bosses))if(b.species){rememberPose(b);b.lastTravel=b.travel;}rememberPose(cam);if(pet.summoned)rememberPose(pet);
+     update(dt);freezeUntil=Number.MAX_SAFE_INTEGER;q.ticks++;
+     const f=c.cast,age=f.max-f.life-f.windup;
+     if(fx.includes(f)&&age>.12&&age<.24&&c.targetUnit.hp<c.initialHP&&!pendingHits.includes(c.pending)&&time>=c.pending.at)return {found:true,controlled:true,confirmedHit:true,x:f.a.x,z:f.a.y,reach:f.reach,angle:f.angle,cone:!!f.cone,style:f.style,age,waterX:c.station.waterX,waterZ:c.station.waterZ,time,ticks:q.ticks,initialHP:c.initialHP,targetHP:c.targetUnit.hp,hitAt:c.pending.at};
+    }
+    return {found:false,time,over,ticks:q.ticks,targetHP:c.targetUnit.hp,initialHP:c.initialHP,hitAt:c.pending.at,castPresent:fx.includes(c.cast)};
+   });
+   r.latest=candidate;save();if(!candidate.found)break;
    const restore=await p.evaluate(q=>{const old={paused,third:thirdPerson,free:cameraFree,focus:{...cameraFocus},cam:{x:cam.x,y:cam.y},zoom:cameraZoom,goal:cameraGoal,yaw:thirdYaw,yawGoal:thirdYawGoal,pitch:thirdPitch};old.acc=accumulator;paused=false;accumulator=tickDuration-1e-9;setThirdPerson(false);cameraFree=true;cameraFocus.x=(q.x+q.waterX)/2;cameraFocus.y=(q.z+q.waterZ)/2;Object.assign(cam,{x:cameraFocus.x,y:cameraFocus.y});rememberPose(cam);cameraZoom=cameraGoal=.78;drawFrame({});if(Math.abs(renderClock-time)>1e-6)throw Error('natural owner camera clock drift');return old},candidate);
    try{
     const w=await riverWitness(p),wave=w.waves.filter(v=>Math.hypot(v.source[0]-candidate.x,v.source[1]-candidate.z)<.01),spray=w.sprays.filter(v=>Math.hypot(v.source[0]-candidate.x,v.source[1]-candidate.z)<.01);
@@ -145,12 +180,12 @@ export async function captureRiverOwner(p,dir,report,save){
     const exactCombat=observed.rows.filter(q=>q.event.kind==='combat'&&same(q)),exactWater=observed.rows.filter(q=>q.event.kind==='water'&&same(q));
     const matrixWater=exactWater.filter(q=>[...wave,...spray].some(a=>Math.hypot(a.x-q.raw[12],a.y-q.raw[13],a.z-q.raw[14])<.15));
     const o=await readOwners(p,candidate,wave,spray),name='river-owner-'+(r.frames.length+1)+'.png';await p.screenshot({path:join(dir,name)});const bytes=await import('node:fs').then(fs=>fs.readFileSync(join(dir,name)));
-    const accent=([0,9].includes(candidate.style)&&observed.parity&&!observed.errors.length&&Math.abs(candidate.age-.12)<.15)?await accentPair(p,dir,candidate,observed,name,save):{eligible:false,reason:'style8 deliberate unchanged control or trace unavailable'};
+    const accent=([0,9].includes(candidate.style)&&observed.parity&&!observed.errors.length&&Math.abs(candidate.age-.12)<.15)?await accentPair(p,dir,candidate,observed,name,save):{eligible:false,reason:'trace unavailable or outside eligible post-impact phase'};
     const authorityAfter=await p.evaluate(()=>({time,score:[...score],bases:bases.map(b=>b.hp),heroHP:heroes.map(h=>h.hp)}));
     const frame={name,sha256:createHash('sha256').update(bytes).digest('hex'),resolution:[bytes.readUInt32BE(16),bytes.readUInt32BE(20)],time:o.time,source:candidate,activeStyles:[...new Set(o.events.map(q=>q.style))],water:{...w.water,waves:wave.length,sprays:spray.length},batchSummary:o.overlap,ownerEvidence:o.ownerEvidence,actualAuthorityUnchanged:JSON.stringify(authorityAfter)===JSON.stringify(o.authority),trace:{combat:exactCombat.length,water:exactWater.length,waterMatrixMatches:matrixWater.length,ordinaryHUD:!observed.paused,observed},details:o,accent};r.frames.push(frame);save();
    }finally{await p.evaluate(s=>{setThirdPerson(s.third);cameraFree=s.free;Object.assign(cameraFocus,s.focus);Object.assign(cam,s.cam);rememberPose(cam);cameraZoom=s.zoom;cameraGoal=s.goal;thirdYaw=s.yaw;thirdYawGoal=s.yawGoal;thirdPitch=s.pitch;accumulator=s.acc;paused=s.paused;freezeUntil=Number.MAX_SAFE_INTEGER},restore);}
   }
-  r.gates={actualNatural:r.frames.length>0&&r.frames.every(f=>f.source.found&&f.ownerEvidence.matchingUltimate===1&&f.actualAuthorityUnchanged),actualWater:r.frames.length>0&&r.frames.every(f=>f.water.waves>0&&f.water.sprays>0&&f.water.ready),actualBatches:r.frames.length>0&&r.frames.every(f=>f.trace.combat>0&&f.trace.water===f.water.waves+f.water.sprays&&f.trace.waterMatrixMatches===f.trace.water&&f.trace.ordinaryHUD&&f.trace.observed.parity&&!f.trace.observed.overflow&&!f.trace.observed.errors.length&&Math.abs(f.trace.observed.drawClock-f.time)<1e-6),shortOnly:r.latest?.time<=300.02,actualAccent:r.frames.some(f=>f.accent?.eligible)&&r.frames.filter(f=>f.accent?.eligible).every(f=>f.accent.exactB&&f.accent.exactA2),noError:trace.pauses.length===0};r.unexpectedPauses=trace.pauses;
+  r.gates={stockWarning:r.warning?.stock&&!r.warning.paused&&r.warning.targetHP===r.warning.initialHP&&Math.abs(r.warning.clock-r.warning.time)<1e-6&&r.warning.batch.length>0&&r.warning.batch.every(b=>b.alpha===(b.name==='cut'?.73:.52)),actualLegal:r.frames.length>0&&r.frames.every(f=>f.source.found&&f.source.controlled&&f.source.confirmedHit&&f.source.targetHP<f.source.initialHP&&f.ownerEvidence.matchingUltimate===1&&f.actualAuthorityUnchanged),actualWater:r.frames.length>0&&r.frames.every(f=>f.water.waves>0&&f.water.sprays>0&&f.water.ready),actualBatches:r.frames.length>0&&r.frames.every(f=>f.trace.combat>0&&f.trace.water===f.water.waves+f.water.sprays&&f.trace.waterMatrixMatches===f.trace.water&&f.trace.ordinaryHUD&&f.trace.observed.parity&&!f.trace.observed.overflow&&!f.trace.observed.errors.length&&Math.abs(f.trace.observed.drawClock-f.time)<1e-6),shortOnly:r.latest?.ticks<=60,actualAccent:r.frames.some(f=>f.accent?.eligible)&&r.frames.filter(f=>f.accent?.eligible).every(f=>f.accent.exactB&&f.accent.exactA2),noError:trace.pauses.length===0};r.unexpectedPauses=trace.pauses;
  }catch(e){r.errors.push(String(e.stack||e));r.gates={...(r.gates||{}),noError:false}}finally{if(trace)try{await trace.close()}catch(e){r.errors.push(String(e.stack||e));r.gates.noError=false}if(before)try{await p.evaluate(b=>{delete window.__riverOwnerProbe;paused=b.paused;freezeUntil=b.freezeUntil},before)}catch(e){r.errors.push(String(e.stack||e));r.gates.noError=false}}
  r.status=r.gates&&Object.values(r.gates).every(Boolean)&&!r.errors.length?'NATIVE_RIVER_OWNER_DIAGNOSTIC_COMPLETE':'HOLD';save();return r;
 }
