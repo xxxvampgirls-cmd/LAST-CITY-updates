@@ -1,0 +1,113 @@
+{
+  "base": "d5bfa8f1106522fa2143801cc9330adf57264c48",
+  "changedRoutes": [],
+  "external": {
+    "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
+      "bytes": 901729,
+      "sha256": "e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c"
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js": {
+      "bytes": 9083440,
+      "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea"
+    }
+  },
+  "files": {
+    "capture-fx-blend.mjs": "b9b293afb452236fa671a7344adee0fa6c683915d33279d71786f4f16b1dfedb",
+    "run-fx-blend.cjs": "73f8bbfe99ce7a6191155a2fda518b28ffbcc0929d10a1bb3424095d9c0ec32c"
+  },
+  "indexBlob": "a771904a26e6dd52e45be8e5a780d7fbd301d937",
+  "indexSha256": "b6b7d73214d4fff8f63e6de129ccaab9fa24f168808efc46c6d682a06b6820f9",
+  "profileFlags": {
+    "bridgeAssembly": "1",
+    "bridges": "1",
+    "companionByteCache": "1",
+    "companionParsedCache": "1",
+    "farview": "1",
+    "flowerRootFit": "1",
+    "focalBridge": "B",
+    "heroCameraBinding": "1",
+    "heroCoverAlpha": "1",
+    "integratedNature": "F",
+    "kickoffWallClock": "1",
+    "lanternDedup": "1",
+    "lanternTorou": "1",
+    "legacyRuinContact": "1",
+    "livingCombatScars": "1",
+    "livingNightCover": "2",
+    "livingNightPalette": "1",
+    "livingNightWest": "1",
+    "livingShrinePilot": "1",
+    "livingShrineVisual": "1",
+    "maykReachGuard": "1",
+    "mineralGlow": "1",
+    "mineralOutcrops": "1",
+    "minionLit": "1",
+    "minionNeutralPigment": "0",
+    "minionTexture": "1",
+    "nature2": "1",
+    "natureComposition": "1",
+    "natureVertexUpload": "1",
+    "nextControls": "1",
+    "oniCoverAlpha": "1",
+    "oniPerimeterContrast": "1",
+    "ordinaryShrineGround": "1",
+    "phase3": "1",
+    "phase4": "1",
+    "phase5": "1",
+    "premiumArchitecture": "1",
+    "premiumArchitectureDetail": "1",
+    "premiumCharacters": "1",
+    "premiumCombat": "1",
+    "premiumRails": "1",
+    "premiumSakuraBlade": "1",
+    "premiumSolarGround": "1",
+    "productionPreview": "1",
+    "sakuraGroundAccents": "1",
+    "shoalSurface": "1",
+    "smartCombatAim": "1",
+    "smartCombatUI": "1",
+    "smartRiver": "B",
+    "stableFog": "1",
+    "terrainLocalCache": "1",
+    "towerRubbleLit": "1",
+    "westPrecinctRuin": "1"
+  },
+  "provenance": {
+    "runtimeBase": "d5bfa8f1106522fa2143801cc9330adf57264c48",
+    "scope": "Actual Oni stock R FX blend diagnostic, exact delivered 190.0 source and actual native stock render; no arena changes."
+  },
+  "query": "hero=3&gpu=0&quality=Ultra&native=1&startupDetail=1&worldAudit=1&premiumArchitectureQA=1&natureVertexUploadQA=1&mineralGlowQA=1&renderCategories=1&audioLifecycle=0&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1",
+  "routes": {
+    "index.html": {
+      "blob": "a771904a26e6dd52e45be8e5a780d7fbd301d937",
+      "bytes": 628858,
+      "sha256": "b6b7d73214d4fff8f63e6de129ccaab9fa24f168808efc46c6d682a06b6820f9"
+    },
+    "minion-lit.mjs": {
+      "blob": "204f4c599b447f885b8e9b4ee9affa81e14ed9d3",
+      "bytes": 8632,
+      "sha256": "2bddcfc5532d91f39f2aec7c45838454264324e627a1018453b6ce2865723843"
+    },
+    "babylon-engine.mjs": {
+      "blob": "06ae03df4efb9f3cc6fed28129f169aa01918921",
+      "sha256": "20c3ee26b4381684e0592dad90019969c46778b8d21525425d410c1f43473fd2",
+      "bytes": 153719
+    },
+    "classic-world.mjs": {
+      "blob": "5a2f8aec4b41a10d281e8900952c79140e258f6b",
+      "sha256": "03987ffd6797b65d97dddb130fa9306c80ddc27398513b2d3806dd47de55cd75",
+      "bytes": 168731
+    },
+    "classic-combat.mjs": {
+      "blob": "b1e0f1aa53c150c6c4cd3a5864f19fdd992213c6",
+      "sha256": "31342018ed80755440eb4b1f4dc9bc847a251a22cb52a9a6a691656c3f941142",
+      "bytes": 16873
+    },
+    "premium-effect-factory.mjs": {
+      "blob": "c1cbb5c3ec22790e9b50ffa0d2774206acdbd256",
+      "sha256": "53f84f621208ea33cfda6720267948838b8d37c56b16a6a6bc962429beb853cc",
+      "bytes": 21052
+    }
+  },
+  "tree": "bad45e86e0694ecd21cadc6830540ad93b130221"
+}

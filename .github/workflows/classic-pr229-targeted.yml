@@ -11,7 +11,7 @@ permissions:
   actions: read
 jobs:
   targeted:
-    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-wreck-preflight' || github.event.pull_request.head.ref == 'dot/qa-next5-compact-rail' || github.event.pull_request.head.ref == 'dot/qa-next5-nav-goal' || github.event.pull_request.head.ref == 'dot/qa-next5-tower-rubble-lit' || github.event.pull_request.head.ref == 'dot/release-190-unified') && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-wreck-preflight' || github.event.pull_request.head.ref == 'dot/qa-next5-compact-rail' || github.event.pull_request.head.ref == 'dot/qa-next5-nav-goal' || github.event.pull_request.head.ref == 'dot/qa-next5-tower-rubble-lit' || github.event.pull_request.head.ref == 'dot/release-190-unified' || github.event.pull_request.head.ref == 'dot/qa-190-fx-blend') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -27,7 +27,15 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Release190-Unified]' <<< "$subject"; then
+          if grep -Fq '[Oni-Impact-Pigment-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=oni-impact-pigment" >> "$GITHUB_OUTPUT"
+            echo "base=d5bfa8f1106522fa2143801cc9330adf57264c48" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Fx-Blend-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=fx-blend" >> "$GITHUB_OUTPUT"
+            echo "base=d5bfa8f1106522fa2143801cc9330adf57264c48" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Release190-Unified]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=release190-match" >> "$GITHUB_OUTPUT"
             echo "base=ed186c52f13551f4da40d36985b53e5649ff76d8" >> "$GITHUB_OUTPUT"
@@ -181,7 +189,10 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
           node --test tests/classic-production-preview.test.mjs
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "release190-match" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "oni-impact-pigment" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/oni-impact-pigment.test.mjs tests/smart-combat-ui/character-combat-package/oni-perimeter-contrast.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-oni-impact-pigment.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "release190-match" ]; then
             node --test tests/smart-combat-ui/character-combat-package/tower-rubble-lit.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-release190-match.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "next5-tower-rubble-lit" ]; then
