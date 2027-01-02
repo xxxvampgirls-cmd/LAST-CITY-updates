@@ -4396,6 +4396,10 @@ function quickOfferCommit(){
  const id=quickOfferShown.id;
  const decision=quickOfferDecision();if(!decision||decision.id!==id||decision.preferred!==quickOfferShown.preferred||decision.fallback!==quickOfferShown.fallback){quickOfferCacheKey='';syncQuickProgress();return false}
  const result=purchaseMatchItem(ITEMS[id]),ok=finishMatchPurchase(result);
+ if(ok&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const cart=$('quickShop');
+  cart?.animate?.([{boxShadow:'0 0 0 2px #85f7cf',color:'#96fadb'},{boxShadow:'0 0 0 8px transparent'}],{duration:360});
+ }
  quickOfferCacheKey='';syncQuickProgress();return ok;
 }
 var quickBranchPanel;
@@ -4905,7 +4909,11 @@ function paintAimThumb(q,dx,dy){
 }
 function ultimateAimUpdate(b,q,e){
  if(!ultimateAimReady()||q.owner!==player||q.invalid){q.cancelled=q.invalid=true;return}
- if(!q.directional){if(!ultimateAimInside(b,e))q.cancelled=true;return}
+ if(!q.directional){
+  q.cancelled=!ultimateAimInside(b,e)||ultimateAimCancelAt(e);
+  ultimateAimCancelTarget?.classList.toggle('cancelled',q.cancelled);
+  return;
+ }
  if(![e.clientX,e.clientY].every(Number.isFinite)){q.cancelled=q.invalid=true;return}
  q.x=e.clientX;q.y=e.clientY;q.dragged=q.dragged||Math.hypot(q.x-q.sx,q.y-q.sy)>=10;
  if(phase4){
@@ -4920,7 +4928,7 @@ function bindUltimateAim(b){
   if(ultimateAimGesture){e.preventDefault();return;}
   if(!ultimateAimScope()){ultimateAimSuppressClick=false;return;}
   e.preventDefault();ultimateAimSuppressClick=true;
-  const ready=ultimateAimReady(),directional=ready&&ultimateAimDirectional()&&ultimateAimShowCancel(b);
+  const ready=ultimateAimReady(),cancelVisible=ready&&ultimateAimShowCancel(b),directional=cancelVisible&&ultimateAimDirectional();
   ultimateAimGesture={id:e.pointerId,owner:player,lock:nextControls?lockedTarget:null,cancelled:!ready,directional,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,dragged:false};
   try{b.setPointerCapture(e.pointerId)}catch{clearUltimateAim()}
  });
