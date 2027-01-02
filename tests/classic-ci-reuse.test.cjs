@@ -116,3 +116,33 @@ test('PR260 receipt requires exact branch, PR identity, run metadata, full real 
  assert.equal(await findRecentGenericReceipt(fn(),{...fp,parent:Y,base:MAIN},999,'pr260'),null);
  assert.equal(await findRecentGenericReceipt(fn(),{...fp,parent:H,base:STALE},999,'pr260'),null);
 });
+
+test('PR260 diagnostics distinguish exact rejection stages without raw API data or widening predicates',async()=>{
+ const pr={number:260,head:{ref:HEAD260,sha:H,repo:{full_name:repo}},base:{ref:BASE260,sha:MAIN,repo:{full_name:repo}}};
+ const r={...run,head_branch:HEAD260,pull_requests:[pr]},q={...receipt,scope:'pr260',base:MAIN},f={...fp,parent:H,base:MAIN};
+ const secret='PRIVATE_TOKEN_SHOULD_NEVER_APPEAR',normalLog='QA_REUSE_RECEIPT '+JSON.stringify(q);
+ const mk=(list=[r],jobRows=jobs,log=normalLog,stage='')=>async(path,mode)=>{
+  if(path.includes('/runs?')){if(stage==='list')throw Error(secret);return {workflow_runs:list};}
+  if(path.endsWith('/jobs?filter=latest')){if(stage==='jobs')throw Error(secret);return {jobs:jobRows};}
+  if(mode==='text'){if(stage==='logs')throw Error(secret);return log;}throw Error(secret);
+ };
+ const check=async(code,api,fp0=f,id=999)=>{const d={events:[]};assert.equal(await findRecentGenericReceipt(api,fp0,id,'pr260',d),null);assert.ok(d.events.some(x=>x.code===code),JSON.stringify(d));assert.ok(!JSON.stringify(d).includes(secret));assert.ok(d.events.every(x=>Object.keys(x).every(k=>['code','runId'].includes(k))));};
+ await check('api-unavailable',null);await check('run-list-request-failed',mk([r],jobs,normalLog,'list'));await check('run-list-shape',async()=>({workflow_runs:{secret}}));await check('run-list-empty',mk([]));await check('run-shape-error',mk([null,r]));
+ await check('self-run',mk(),f,123);await check('run-id',mk([{...r,id:secret}]));
+ for(const [key,value,code] of [['status','queued','run-not-success'],['event','push','run-event'],['name','unknown','run-workflow-name'],['path',secret,'run-workflow-path'],['head_branch','main','run-head-branch'],['repository',{full_name:secret},'run-repository'],['head_repository',null,'run-head-repository'],['head_sha','bad','run-head-sha']])await check(code,mk([{...r,[key]:value}]));
+ await check('pr-count-or-shape',mk([{...r,pull_requests:[]}]));
+ for(const [p0,code] of [[{...pr,number:223},'pr-number'],[{...pr,head:{...pr.head,ref:'main'}},'pr-head-ref'],[{...pr,head:{...pr.head,sha:Y}},'pr-head-sha'],[{...pr,base:{...pr.base,ref:'main'}},'pr-base-ref'],[{...pr,base:{...pr.base,sha:'bad'}},'pr-base-sha'],[{...pr,head:{...pr.head,repo:{url:secret}}},'pr-head-repo'],[{...pr,base:{...pr.base,repo:null}},'pr-base-repo']])await check(code,mk([{...r,pull_requests:[p0]}]));
+ await check('receipt-not-direct-parent',mk(),{...f,parent:Y});await check('receipt-different-base',mk(),{...f,base:STALE});
+ await check('jobs-request-failed',mk([r],jobs,normalLog,'jobs'));await check('jobs-count-or-shape',mk([r],jobs.slice(0,-1)));
+ await check('jobs-required-step',mk([r],jobs.map((j,i)=>i===0?{...j,steps:[]}:j)));
+ await check('jobs-not-success',mk([r],jobs.map((j,i)=>i===0?{...j,conclusion:'skipped'}:j)));
+ await check('logs-request-failed',mk([r],jobs,normalLog,'logs'));await check('receipt-line-count',mk([r],jobs,secret));await check('receipt-parse',mk([r],jobs,'QA_REUSE_RECEIPT '+secret));await check('receipt-log-shape',mk([r],jobs,{secret}));
+ for(const [key,value,code] of [['mode','reused','receipt-schema-or-mode'],['runId',124,'receipt-run-id'],['head',Y,'receipt-head'],['merge','bad','receipt-merge'],['fingerprint','2'.repeat(64),'receipt-fingerprint'],['arena',Y,'receipt-arena'],['workflow',Y,'receipt-workflow'],['scope','pr223','receipt-scope'],['base',STALE,'receipt-base']])await check(code,mk([r],jobs,'QA_REUSE_RECEIPT '+JSON.stringify({...q,[key]:value})));
+ const yes={events:[]};assert.equal((await findRecentGenericReceipt(mk(),f,999,'pr260',yes)).runId,123);assert.deepEqual(yes.events,[{code:'accepted',runId:123}]);
+});
+test('recognized PR260 eligibility diagnostics do not relax scope or release checks',async()=>{
+ for(const [opts,why] of [[{note:'unmarked'},'missing-skip-markers'],[{note:'[release] [CF-Pages-Skip] [skip render]'},'release-marker'],[{changes:''},'empty-head-diff'],[{changes:'M\0arena/index.html\0'},'outside-fixture-scope']]){
+  const q=await exactCurrentScope(exact260(opts));assert.equal(q.eligible,false);assert.equal(q.ineligibleReason,why);
+ }
+ const a=await exactCurrentScope(exact260());assert.equal(a.eligible,true);assert.equal(a.ineligibleReason,null);
+});
