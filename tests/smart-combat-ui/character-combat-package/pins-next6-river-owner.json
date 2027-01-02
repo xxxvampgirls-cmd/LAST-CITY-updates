@@ -12,8 +12,8 @@
     }
   },
   "files": {
-    "run-next6-river-owner.cjs": "623c85572f66c64cfe1d940b78e53725e01a3bbea5311d919dca85f4f28a1551",
-    "capture-next6-river-owner.mjs": "479dcf5832f0d6b736684dba4f34f4fb636d178725b7dad6069e51bcff247a66"
+    "run-next6-river-owner.cjs": "1749c3c763dbd075926fbc46d072785d0c15f5717f86cbab9b953aab11844905",
+    "capture-next6-river-owner.mjs": "4ce639a363e5584d190167356514d9d9a62e8194c0ec1b030704bb2e87cbcd3e"
   },
   "indexBlob": "fb4bf0d582b238a0c0ce2dab8d0c4db16bad0192",
   "indexSha256": "8651de0061884e1aaf6dd8d2c1613a559cb678b0239f1d406d80d48344bf1fce",
@@ -77,7 +77,7 @@
     "terrainPrebake": "1"
   },
   "provenance": {
-    "scope": "Actual short natural river owner attribution on unchanged committed ordinary 190.0; no gameplay code or new visuals, no full match"
+    "scope": "Current released candidate exact runtime source, no route overrides: conditional CDP breakpoints read event-local accepted put slots and verify actual thin buffer matrix. Debugger timings are not FPS; normal HUD unpaused frozen simulation with restored accumulator. Prior centre-overlap HOLD not repeated."
   },
   "query": "",
   "routes": {

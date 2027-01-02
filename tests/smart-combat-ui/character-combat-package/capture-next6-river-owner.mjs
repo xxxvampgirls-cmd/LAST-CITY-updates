@@ -41,10 +41,68 @@ const readOwners=async(p,source,waves,sprays)=>p.evaluate(({source,waves,sprays}
  const overlap=batches.filter(b=>b.nearWater>0).map(b=>({name:b.name,material:b.material,style:b.style,count:b.count,nearWater:b.nearWater,alphaMode:b.alphaMode,possibleLocalEvents:b.style===null?null:events.filter(e=>e.style===b.style).length}));
  return {time,events,batches,overlap,bounds,sourceMatch:matched.length===1,ownerEvidence:{heroName:actor?.spec?.name??null,team:actor?.team??null,style:source.style,matchingUltimate:matched.length,scope:'Shared style batches are not unique per-event ownership; projected centres only, not pixel occlusion.'},authority:{time,score:[...score],bases:bases.map(b=>b.hp),heroHP:heroes.map(h=>h.hp)},draws:modernRenderer.info().drawCalls};
  },{source,waves,sprays});
+// Use conditional DevTools breakpoints on the exact served modules. No source override,
+// no extra meshes or material revisions; the trace records actual accepted put slots.
+async function attachBatchTrace(p){
+ const c=await p.context().newCDPSession(p),scripts=new Map(),pauses=[];
+ c.on('Debugger.scriptParsed',e=>scripts.set(e.url,e.scriptId));
+ c.on('Debugger.paused',e=>{pauses.push(e.reason);void c.send('Debugger.resume').catch(()=>{})});
+ await c.send('Debugger.enable');
+ const specs=[
+  ['classic-combat.mjs',160,'globalThis.__riverBatchTrace.mark(f,"combat")'],
+  ['atmosphere.mjs',247,'globalThis.__riverBatchTrace.current=null'],
+  ['atmosphere.mjs',87,'globalThis.__riverBatchTrace.mark(f,"water")'],
+  ['atmosphere.mjs',356,'globalThis.__riverBatchTrace.current=null'],
+  ['atmosphere.mjs',219,'globalThis.__riverBatchTrace.capture(b,x,y,z,sx,sy,sz,rx,ry,rz)']
+ ];
+ const ids=[],locations=[];
+ for(const [name,line,expr] of specs){
+  const url=[...scripts.keys()].find(k=>k.split('?')[0].endsWith('/'+name));
+  if(!url)throw Error('exact trace module not parsed: '+name);
+  const scriptId=scripts.get(url);
+  const {locations:possible}=await c.send('Debugger.getPossibleBreakpoints',{start:{scriptId,lineNumber:line,columnNumber:0},end:{scriptId,lineNumber:line+1,columnNumber:0}});
+  // For one-line put(), column zero may be the declaration; select the first
+  // executable body location after its opening brace, not a declaration/return.
+  const min=name==='atmosphere.mjs'&&line===219?68:0;
+  const location=possible.find(x=>x.lineNumber===line&&x.columnNumber>=min&&x.type!=='return')??null;
+  if(!location)throw Error('no precise trace location '+name+':'+(line+1));
+  const condition='(globalThis.__riverBatchTrace?.active && ('+expr+'),false)';
+  const r=await c.send('Debugger.setBreakpoint',{location,condition});
+  if(r.actualLocation.lineNumber!==line)throw Error('trace breakpoint relocated: '+name);
+  ids.push(r.breakpointId);locations.push({name,line:line+1,column:r.actualLocation.columnNumber,type:location.type??null});
+ }
+ await p.evaluate(()=>{window.__riverBatchTrace={active:false,current:null,rows:[],events:[],overflow:0,
+  mark(f,kind){if(!f?.a){this.current=null;return}const event={kind,mode:f.mode??null,style:f.style??1,team:f.team??null,x:f.a.x,z:f.a.y,reach:f.reach??null,age:(1-f.life)*f.max-(f.windup||0),life:f.life,max:f.max,windup:f.windup??null,cone:!!f.cone,angle:f.angle??null,serial:this.events.length};this.events.push(event);this.current=event;},
+  capture(b,x,y,z,sx,sy,sz,rx,ry,rz){if(!this.current||!b||b.n>=b.max)return;if(this.rows.length>=2500){this.overflow++;return}this.rows.push({event:this.current,mesh:b.mesh.uniqueId,material:b.mat.name,name:b.mesh.name,slot:b.n,values:[x,y,z,sx,sy,sz,rx,ry,rz]});}
+ }});
+ return {locations,pauses,async close(){await p.evaluate(()=>{delete window.__riverBatchTrace});for(const id of ids)await c.send('Debugger.removeBreakpoint',{breakpointId:id});await c.detach();}};
+}
+const traceNativeFrame=async(p)=>p.evaluate(()=>{
+ const t=window.__riverBatchTrace,touch=new Set();
+ const scene=BABYLON.Engine.Instances.flatMap(e=>e.scenes).find(s=>!s.isDisposed&&s.getEngine().getRenderingCanvas()===$('artScene'));
+ const snap=()=>new Map(scene.meshes.filter(m=>m.thinInstanceCount>0&&/^fx |blue-bolts|impact-sparks/.test(m.material?.name||'')).map(m=>[m.uniqueId,{n:m.thinInstanceCount,bytes:Array.from(m._thinInstanceDataStorage.matrixData.slice(0,m.thinInstanceCount*16))}]));
+ drawFrame({});const baseline=snap();
+ t.current=null;t.rows=[];t.events=[];t.overflow=0;t.active=true;
+ try{drawFrame({})}finally{t.active=false;t.current=null}
+ const traced=snap(),parity=baseline.size===traced.size&&[...baseline].every(([id,v])=>{const b=traced.get(id);return b?.n===v.n&&v.bytes.every((x,i)=>Object.is(x,b.bytes[i]))});
+ const B=BABYLON,errors=[],matches=[];
+ for(const q of t.rows){
+  const m=scene.meshes.find(m=>m.uniqueId===q.mesh),v=q.values,key=q.mesh+':'+q.slot;
+  if(touch.has(key)){errors.push('duplicate slot '+key);continue}touch.add(key);
+  if(!m||q.slot>=m.thinInstanceCount){errors.push('missing real slot '+key);continue}
+  const raw=Array.from(m._thinInstanceDataStorage.matrixData.slice(q.slot*16,q.slot*16+16));
+  const expected=B.Matrix.Compose(new B.Vector3(...v.slice(3,6)),B.Quaternion.RotationYawPitchRoll(v[7],v[6],v[8]),new B.Vector3(...v.slice(0,3))).asArray();
+  const delta=Math.max(...raw.map((x,i)=>Math.abs(x-expected[i])));
+  if(!Number.isFinite(delta)||delta>.003){errors.push('matrix mismatch '+key+' '+delta);continue}
+  matches.push({...q,delta,raw});
+ }
+ return {events:t.events,rows:matches,errors,parity,overflow:t.overflow,drawClock:renderClock,time,paused,draws:modernRenderer.info().drawCalls};
+});
 export async function captureRiverOwner(p,dir,report,save){
- const r=report.riverOwner={scope:'Actual stock short 5v5 river combat: existing water matrices, simultaneous event style/source and projected existing batch centres. No runtime source changes, no fake attacks or global dimming; shared style not exact per-particle ownership.',frames:[],errors:[],gates:{}};
- let before;
+ const r=report.riverOwner={scope:'Exact source event-local combat/river put-slot tracing with real matrix verification. Debugger conditions are read-only observations of stock runtime; no source edits or overrides, no forced casts, ordinary unpaused HUD.',frames:[],errors:[],gates:{}};
+ let before,trace;
  try{
+  trace=await attachBatchTrace(p);r.traceLocations=trace.locations;
   before=await p.evaluate(()=>{const q={paused,freezeUntil};freezeUntil=Number.MAX_SAFE_INTEGER;paused=false;window.__riverOwnerProbe={seen:new WeakSet(),styles:new Set(),ticks:0};return q});
   for(let chunk=0;chunk<40&&r.frames.length<3;chunk++){
    const candidate=await p.evaluate(()=>{const q=window.__riverOwnerProbe,dt=tickDuration;for(let i=0;i<600&&!over&&time<300;i++){
@@ -55,17 +113,21 @@ export async function captureRiverOwner(p,dir,report,save){
     }
    }return {found:false,time,over,ticks:q.ticks};});
    r.latest=candidate;save();if(!candidate.found){if(candidate.over||candidate.time>=300)break;continue;}
-   const restore=await p.evaluate(q=>{const old={paused,third:thirdPerson,free:cameraFree,focus:{...cameraFocus},cam:{x:cam.x,y:cam.y},zoom:cameraZoom,goal:cameraGoal,yaw:thirdYaw,yawGoal:thirdYawGoal,pitch:thirdPitch};paused=true;setThirdPerson(false);cameraFree=true;cameraFocus.x=(q.x+q.waterX)/2;cameraFocus.y=(q.z+q.waterZ)/2;Object.assign(cam,{x:cameraFocus.x,y:cameraFocus.y});rememberPose(cam);cameraZoom=cameraGoal=.78;drawFrame({});if(Math.abs(renderClock-time)>1e-6)throw Error('natural owner camera clock drift');return old},candidate);
+   const restore=await p.evaluate(q=>{const old={paused,third:thirdPerson,free:cameraFree,focus:{...cameraFocus},cam:{x:cam.x,y:cam.y},zoom:cameraZoom,goal:cameraGoal,yaw:thirdYaw,yawGoal:thirdYawGoal,pitch:thirdPitch};old.acc=accumulator;paused=false;accumulator=tickDuration-1e-9;setThirdPerson(false);cameraFree=true;cameraFocus.x=(q.x+q.waterX)/2;cameraFocus.y=(q.z+q.waterZ)/2;Object.assign(cam,{x:cameraFocus.x,y:cameraFocus.y});rememberPose(cam);cameraZoom=cameraGoal=.78;drawFrame({});if(Math.abs(renderClock-time)>1e-6)throw Error('natural owner camera clock drift');return old},candidate);
    try{
     const w=await riverWitness(p),wave=w.waves.filter(v=>Math.hypot(v.source[0]-candidate.x,v.source[1]-candidate.z)<.01),spray=w.sprays.filter(v=>Math.hypot(v.source[0]-candidate.x,v.source[1]-candidate.z)<.01);
     if(!wave.length||!spray.length){r.rejected??=[];r.rejected.push({candidate,waves:wave.length,sprays:spray.length});save();continue;}
+    const observed=await traceNativeFrame(p);
+    const same=q=>q.event.mode==='ultimate'&&q.event.style===candidate.style&&Math.hypot(q.event.x-candidate.x,q.event.z-candidate.z)<.01;
+    const exactCombat=observed.rows.filter(q=>q.event.kind==='combat'&&same(q)),exactWater=observed.rows.filter(q=>q.event.kind==='water'&&same(q));
+    const matrixWater=exactWater.filter(q=>[...wave,...spray].some(a=>Math.hypot(a.x-q.raw[12],a.y-q.raw[13],a.z-q.raw[14])<.15));
     const o=await readOwners(p,candidate,wave,spray),name='river-owner-'+(r.frames.length+1)+'.png';await p.screenshot({path:join(dir,name)});const bytes=await import('node:fs').then(fs=>fs.readFileSync(join(dir,name)));
     const authorityAfter=await p.evaluate(()=>({time,score:[...score],bases:bases.map(b=>b.hp),heroHP:heroes.map(h=>h.hp)}));
-    const frame={name,sha256:createHash('sha256').update(bytes).digest('hex'),resolution:[bytes.readUInt32BE(16),bytes.readUInt32BE(20)],time:o.time,source:candidate,activeStyles:[...new Set(o.events.map(q=>q.style))],water:{...w.water,waves:wave.length,sprays:spray.length},batchSummary:o.overlap,ownerEvidence:o.ownerEvidence,actualAuthorityUnchanged:JSON.stringify(authorityAfter)===JSON.stringify(o.authority),details:o};r.frames.push(frame);save();
-   }finally{await p.evaluate(s=>{setThirdPerson(s.third);cameraFree=s.free;Object.assign(cameraFocus,s.focus);Object.assign(cam,s.cam);rememberPose(cam);cameraZoom=s.zoom;cameraGoal=s.goal;thirdYaw=s.yaw;thirdYawGoal=s.yawGoal;thirdPitch=s.pitch;paused=s.paused;freezeUntil=Number.MAX_SAFE_INTEGER},restore);}
+    const frame={name,sha256:createHash('sha256').update(bytes).digest('hex'),resolution:[bytes.readUInt32BE(16),bytes.readUInt32BE(20)],time:o.time,source:candidate,activeStyles:[...new Set(o.events.map(q=>q.style))],water:{...w.water,waves:wave.length,sprays:spray.length},batchSummary:o.overlap,ownerEvidence:o.ownerEvidence,actualAuthorityUnchanged:JSON.stringify(authorityAfter)===JSON.stringify(o.authority),trace:{combat:exactCombat.length,water:exactWater.length,waterMatrixMatches:matrixWater.length,ordinaryHUD:!observed.paused,observed},details:o};r.frames.push(frame);save();
+   }finally{await p.evaluate(s=>{setThirdPerson(s.third);cameraFree=s.free;Object.assign(cameraFocus,s.focus);Object.assign(cam,s.cam);rememberPose(cam);cameraZoom=s.zoom;cameraGoal=s.goal;thirdYaw=s.yaw;thirdYawGoal=s.yawGoal;thirdPitch=s.pitch;accumulator=s.acc;paused=s.paused;freezeUntil=Number.MAX_SAFE_INTEGER},restore);}
   }
-  r.gates={actualNatural:r.frames.length>0&&r.frames.every(f=>f.source.found&&f.ownerEvidence.matchingUltimate===1&&f.actualAuthorityUnchanged),actualWater:r.frames.length>0&&r.frames.every(f=>f.water.waves>0&&f.water.sprays>0&&f.water.ready),actualBatches:r.frames.length>0&&r.frames.every(f=>f.batchSummary.some(q=>q.style===f.source.style&&q.count>0)&&f.batchSummary.some(q=>q.material==='blue-bolts'&&q.nearWater>0)),shortOnly:r.latest?.time<=300.02,noError:true};
- }catch(e){r.errors.push(String(e.stack||e));r.gates={...(r.gates||{}),noError:false}}finally{if(before)try{await p.evaluate(b=>{delete window.__riverOwnerProbe;paused=b.paused;freezeUntil=b.freezeUntil},before)}catch(e){r.errors.push(String(e.stack||e));r.gates.noError=false}}
+  r.gates={actualNatural:r.frames.length>0&&r.frames.every(f=>f.source.found&&f.ownerEvidence.matchingUltimate===1&&f.actualAuthorityUnchanged),actualWater:r.frames.length>0&&r.frames.every(f=>f.water.waves>0&&f.water.sprays>0&&f.water.ready),actualBatches:r.frames.length>0&&r.frames.every(f=>f.trace.combat>0&&f.trace.water===f.water.waves+f.water.sprays&&f.trace.waterMatrixMatches===f.trace.water&&f.trace.ordinaryHUD&&f.trace.observed.parity&&!f.trace.observed.overflow&&!f.trace.observed.errors.length&&Math.abs(f.trace.observed.drawClock-f.time)<1e-6),shortOnly:r.latest?.time<=300.02,noError:trace.pauses.length===0};r.unexpectedPauses=trace.pauses;
+ }catch(e){r.errors.push(String(e.stack||e));r.gates={...(r.gates||{}),noError:false}}finally{if(trace)try{await trace.close()}catch(e){r.errors.push(String(e.stack||e));r.gates.noError=false}if(before)try{await p.evaluate(b=>{delete window.__riverOwnerProbe;paused=b.paused;freezeUntil=b.freezeUntil},before)}catch(e){r.errors.push(String(e.stack||e));r.gates.noError=false}}
  r.status=r.gates&&Object.values(r.gates).every(Boolean)&&!r.errors.length?'NATIVE_RIVER_OWNER_DIAGNOSTIC_COMPLETE':'HOLD';save();return r;
 }
 
