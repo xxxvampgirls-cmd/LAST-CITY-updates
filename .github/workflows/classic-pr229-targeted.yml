@@ -11,7 +11,7 @@ permissions:
   actions: read
 jobs:
   targeted:
-    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-wreck-preflight' || github.event.pull_request.head.ref == 'dot/qa-next5-compact-rail' || github.event.pull_request.head.ref == 'dot/qa-next5-nav-goal' || github.event.pull_request.head.ref == 'dot/qa-next5-tower-rubble-lit' || github.event.pull_request.head.ref == 'dot/release-190-unified' || github.event.pull_request.head.ref == 'dot/qa-190-next6-combined') && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-wreck-preflight' || github.event.pull_request.head.ref == 'dot/qa-next5-compact-rail' || github.event.pull_request.head.ref == 'dot/qa-next5-nav-goal' || github.event.pull_request.head.ref == 'dot/qa-next5-tower-rubble-lit' || github.event.pull_request.head.ref == 'dot/release-190-unified' || github.event.pull_request.head.ref == 'dot/qa-190-next6-combined' || github.event.pull_request.head.ref == 'dot/qa-190-batch-terrain') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -27,7 +27,47 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Phase9-All-Ults-HUD]' <<< "$subject"; then
+          if grep -Fq '[Next190-Aim-Terrain]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next190-aim-terrain" >> "$GITHUB_OUTPUT"
+            echo "base=bbce6f29549444f8a0fa3cb6e592e2325bbfee79" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next190-Wallet-World-Replay]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next190-wallet-world-replay" >> "$GITHUB_OUTPUT"
+            echo "base=4f9ace71f66702596b8fd9115d39abde7a2ba948" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next190-World-Halo-Replay]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next190-world-halo-replay" >> "$GITHUB_OUTPUT"
+            echo "base=4f9ace71f66702596b8fd9115d39abde7a2ba948" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next190-Aria-Only]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next190-aria-only" >> "$GITHUB_OUTPUT"
+            echo "base=521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next190-World-Aria-Diagnostics]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next190-world-aria-diagnostics" >> "$GITHUB_OUTPUT"
+            echo "base=4f9ace71f66702596b8fd9115d39abde7a2ba948" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next190-Night-Lord-Diagnostics]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next190-night-lord-diagnostics" >> "$GITHUB_OUTPUT"
+            echo "base=521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next190-Hud-Owned-DOM]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next190-hud-owned-dom" >> "$GITHUB_OUTPUT"
+            echo "base=521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next190-Hud-Counter-DOM]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next190-hud-counter-dom" >> "$GITHUB_OUTPUT"
+            echo "base=521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next190-Batch-Native-Diagnostic]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next190-batch-native-diagnostic" >> "$GITHUB_OUTPUT"
+            echo "base=d9b46bc9acf78d0790e5aa992d97c20e06791060" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next190-Batch-Terrain-Capture]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next190-batch-terrain-capture" >> "$GITHUB_OUTPUT"
+            echo "base=564c1fe94562ceeaa80b77f3eb2d8db3426b01d4" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase9-All-Ults-HUD]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=phase9-all-ults" >> "$GITHUB_OUTPUT"
             echo "base=dcf2e39d13e5f6f13f022d7b3ce58e9958fbe0a5" >> "$GITHUB_OUTPUT"
@@ -216,12 +256,118 @@ jobs:
         if: steps.fixture_scope.outputs.run == 'true'
         with:
           node-version: '22'
+      - uses: actions/download-artifact@v4
+        if: steps.fixture_scope.outputs.package == 'next190-batch-native-diagnostic'
+        with:
+          name: qa-next190-batch-terrain-capture
+          run-id: 53302539143
+          github-token: ${{ github.token }}
+          path: qa-batch-original-a
       - name: Exact source and preview regression
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
-          node --test tests/classic-production-preview.test.mjs
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-diagnostic" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" != "next190-hud-counter-dom" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-hud-owned-dom" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-night-lord-diagnostics" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-world-aria-diagnostics" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-aria-only" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-world-halo-replay" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-wallet-world-replay" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-aim-terrain" ]; then node --test tests/classic-production-preview.test.mjs; fi
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-aim-terrain" ]; then
+            git fetch --no-tags --depth=1 origin bbce6f29549444f8a0fa3cb6e592e2325bbfee79 ae7c99cefde9e8876e481ff837118dac3a9e4c83 234d81003013502db12d446be0bb941d57b76a1c
+            git worktree add --detach "$RUNNER_TEMP/lc-190-aim-terrain" 234d81003013502db12d446be0bb941d57b76a1c
+            d="$RUNNER_TEMP/lc-190-aim-terrain/tests/smart-combat-ui/character-combat-package"
+            node --check "$d/run-next190-aim-terrain.cjs"
+            QA_REPO_ROOT="$RUNNER_TEMP/lc-190-aim-terrain" QA_ECONOMY_OUT="$QA_ECONOMY_OUT/preflight" node "$d/run-next190-aim-terrain.cjs" --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-wallet-world-replay" ]; then
+            set +e
+            git fetch --no-tags --depth=1 origin bbce6f29549444f8a0fa3cb6e592e2325bbfee79 1cfef98341d985477bdaf7abc575125de8d317d2 &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-wallet" bbce6f29549444f8a0fa3cb6e592e2325bbfee79 &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-wallet-fixture" 1cfef98341d985477bdaf7abc575125de8d317d2 &&
+              d="$RUNNER_TEMP/lc-190-wallet-fixture/tests/smart-combat-ui/character-combat-package" &&
+              node --check "$d/run-hud-wallet-normal.cjs" &&
+              node --check "$d/capture-hud-wallet-normal.mjs" &&
+              QA_FIXTURE_HEAD=1cfef98341d985477bdaf7abc575125de8d317d2 QA_REPO_ROOT="$RUNNER_TEMP/lc-190-wallet" QA_ECONOMY_OUT="$QA_ECONOMY_OUT/wallet-preflight" node "$d/run-hud-wallet-normal.cjs" --verify-routes
+            wallet_status=$?
+            echo "$wallet_status" > "$RUNNER_TEMP/lc-wallet-status"
+            git fetch --no-tags --depth=1 origin 4f9ace71f66702596b8fd9115d39abde7a2ba948 1912addefe8aba613f945729b3ba5e5cbbc56a9d 8d3beb918675edec93fe419ba18bd06600170728 &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-world-replay" 1912addefe8aba613f945729b3ba5e5cbbc56a9d &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-world-replay-fixture" 8d3beb918675edec93fe419ba18bd06600170728 &&
+              d="$RUNNER_TEMP/lc-190-world-replay-fixture/tests/smart-combat-ui/character-combat-package" &&
+              node --check "$d/run-next190-world-halo-replay.cjs" &&
+              node --test "$d/world-halo-replay-source.test.cjs" &&
+              QA_REPO_ROOT="$RUNNER_TEMP/lc-190-world-replay" QA_ECONOMY_OUT="$QA_ECONOMY_OUT/world-preflight" node "$d/run-next190-world-halo-replay.cjs" --verify-routes
+            world_status=$?
+            echo "$world_status" > "$RUNNER_TEMP/lc-world-status"
+            set -e
+            echo "Independent preflight wallet=$wallet_status world=$world_status"
+            test "$wallet_status" -eq 0 || test "$world_status" -eq 0
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-world-halo-replay" ]; then
+            git fetch --no-tags --depth=1 origin 4f9ace71f66702596b8fd9115d39abde7a2ba948 1912addefe8aba613f945729b3ba5e5cbbc56a9d e093143e9d21507537629708208d2abf0da4984b
+            git worktree add --detach "$RUNNER_TEMP/lc-190-world-replay" 1912addefe8aba613f945729b3ba5e5cbbc56a9d
+            git worktree add --detach "$RUNNER_TEMP/lc-190-world-replay-fixture" e093143e9d21507537629708208d2abf0da4984b
+            d="$RUNNER_TEMP/lc-190-world-replay-fixture/tests/smart-combat-ui/character-combat-package"
+            node --check "$d/run-next190-world-halo-replay.cjs"
+            node --test "$d/world-halo-replay-source.test.cjs"
+            QA_REPO_ROOT="$RUNNER_TEMP/lc-190-world-replay" QA_ECONOMY_OUT="$QA_ECONOMY_OUT/preflight" node "$d/run-next190-world-halo-replay.cjs" --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-aria-only" ]; then
+            git fetch --no-tags --depth=1 origin 521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac 4f9ace71f66702596b8fd9115d39abde7a2ba948 6b7e0b9152ab5600765bd9c25054784c217c93fa 60ab4ad0072406b4ebd267bf671f5ade2b4fa5c8 598a6a0c0b48d4976196d0d080f455af52583eab
+            git cat-file -e 521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac^{commit}
+            git worktree add --detach "$RUNNER_TEMP/lc-190-aria" 60ab4ad0072406b4ebd267bf671f5ade2b4fa5c8
+            git worktree add --detach "$RUNNER_TEMP/lc-190-aria-fixture" 598a6a0c0b48d4976196d0d080f455af52583eab
+            QA_REPO_ROOT="$RUNNER_TEMP/lc-190-aria" node "$RUNNER_TEMP/lc-190-aria-fixture/tests/smart-combat-ui/character-combat-package/run-lord-aria-dom.cjs" --source-only
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-world-aria-diagnostics" ]; then
+            set +e
+            git fetch --no-tags --depth=1 origin 3de85f267480e0debb2639bd8dfaabaa5e3901cc bd5fdf2dc16e7e3dc39483a43394edf11a9c8886 &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-world" 3de85f267480e0debb2639bd8dfaabaa5e3901cc &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-world-fixture" bd5fdf2dc16e7e3dc39483a43394edf11a9c8886 &&
+              QA_WORLD_HALO_PRIOR_PNG="$RUNNER_TEMP/lc-190-world/arena/terrain-prebake/sakura-ultra2048.png" node --test "$RUNNER_TEMP/lc-190-world-fixture/tests/smart-combat-ui/character-combat-package/world-halo-capture-source.test.cjs" &&
+              QA_REPO_ROOT="$RUNNER_TEMP/lc-190-world" QA_ECONOMY_OUT="$QA_ECONOMY_OUT/world-preflight" node "$RUNNER_TEMP/lc-190-world-fixture/tests/smart-combat-ui/character-combat-package/run-next190-world-halo-capture.cjs" --verify-routes
+            world_status=$?
+            echo "$world_status" > "$RUNNER_TEMP/lc-world-status"
+            git fetch --no-tags --depth=1 origin 6b7e0b9152ab5600765bd9c25054784c217c93fa 60ab4ad0072406b4ebd267bf671f5ade2b4fa5c8 598a6a0c0b48d4976196d0d080f455af52583eab &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-aria" 60ab4ad0072406b4ebd267bf671f5ade2b4fa5c8 &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-aria-fixture" 598a6a0c0b48d4976196d0d080f455af52583eab &&
+              QA_REPO_ROOT="$RUNNER_TEMP/lc-190-aria" node "$RUNNER_TEMP/lc-190-aria-fixture/tests/smart-combat-ui/character-combat-package/run-lord-aria-dom.cjs" --source-only
+            aria_status=$?
+            echo "$aria_status" > "$RUNNER_TEMP/lc-aria-status"
+            set -e
+            echo "Independent preflight world=$world_status aria=$aria_status"
+            test "$world_status" -eq 0 || test "$aria_status" -eq 0
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-night-lord-diagnostics" ]; then
+            set +e
+            git fetch --no-tags --depth=1 origin 521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac ae65aa4a4b6b5de709171c87338b55e3cd3ec432 &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-night" 521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-night-fixture" ae65aa4a4b6b5de709171c87338b55e3cd3ec432 &&
+              node --test "$RUNNER_TEMP/lc-190-night-fixture/tests/smart-combat-ui/character-combat-package/source-contract-blue-minion-night.test.mjs" &&
+              QA_FIXTURE_HEAD=ae65aa4a4b6b5de709171c87338b55e3cd3ec432 QA_REPO_ROOT="$RUNNER_TEMP/lc-190-night" QA_ECONOMY_OUT="$QA_ECONOMY_OUT/night-preflight" node "$RUNNER_TEMP/lc-190-night-fixture/tests/smart-combat-ui/character-combat-package/run-phase9-blue-minion-night.cjs" --verify-routes
+            night_status=$?
+            echo "$night_status" > "$RUNNER_TEMP/lc-night-status"
+            git fetch --no-tags --depth=1 origin 4f9ace71f66702596b8fd9115d39abde7a2ba948 6b7e0b9152ab5600765bd9c25054784c217c93fa 9a6a48340ba773d1ef50d59297b6f98da431cb76 &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-lord" 6b7e0b9152ab5600765bd9c25054784c217c93fa &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-lord-fixture" 9a6a48340ba773d1ef50d59297b6f98da431cb76 &&
+              QA_REPO_ROOT="$RUNNER_TEMP/lc-190-lord" node "$RUNNER_TEMP/lc-190-lord-fixture/tests/smart-combat-ui/character-combat-package/run-lord-compact-dom.cjs" --source-only
+            lord_status=$?
+            echo "$lord_status" > "$RUNNER_TEMP/lc-lord-status"
+            set -e
+            echo "Independent preflight night=$night_status lord=$lord_status"
+            test "$night_status" -eq 0 || test "$lord_status" -eq 0
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-hud-owned-dom" ]; then
+            git fetch --no-tags --depth=1 origin 756f756b2286149d11b3cf2880213aa0c47ae13a 4f9ace71f66702596b8fd9115d39abde7a2ba948 174b6e48195d53813293adf5d580ece4ba093a64
+            git worktree add --detach "$RUNNER_TEMP/lc-190-owned" 4f9ace71f66702596b8fd9115d39abde7a2ba948
+            git worktree add --detach "$RUNNER_TEMP/lc-190-owned-fixture" 174b6e48195d53813293adf5d580ece4ba093a64
+            d="$RUNNER_TEMP/lc-190-owned-fixture/tests/smart-combat-ui/character-combat-package"
+            QA_REPO_ROOT="$RUNNER_TEMP/lc-190-owned" node "$d/run-hud-owned-cache-dom.cjs" --source-only
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-hud-counter-dom" ]; then
+            git fetch --no-tags --depth=1 origin 756f756b2286149d11b3cf2880213aa0c47ae13a e7d9f355fc7debed8ca85c17b1fcfc4376d2ec0a
+            git worktree add --detach "$RUNNER_TEMP/lc-190-hud" 756f756b2286149d11b3cf2880213aa0c47ae13a
+            git worktree add --detach "$RUNNER_TEMP/lc-190-hud-fixture" e7d9f355fc7debed8ca85c17b1fcfc4376d2ec0a
+            d="$RUNNER_TEMP/lc-190-hud-fixture/tests/smart-combat-ui/character-combat-package"
+            QA_REPO_ROOT="$RUNNER_TEMP/lc-190-hud" node --test "$d/hud-counter-source.test.cjs"
+            QA_REPO_ROOT="$RUNNER_TEMP/lc-190-hud" node "$d/run-hud-counter-dom.cjs" --source-only
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-batch-native-diagnostic" ]; then
+            node tests/smart-combat-ui/character-combat-package/run-next190-batch-diagnostic.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-batch-terrain-capture" ]; then
+            git cat-file -e 521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac^{commit} || git fetch --no-tags --depth=1 origin 521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac
+            git worktree add --detach "$RUNNER_TEMP/lc-190-batch" 564c1fe94562ceeaa80b77f3eb2d8db3426b01d4
+            node --test tests/smart-combat-ui/character-combat-package/next190-batch-capture-source.test.cjs
+            QA_REPO_ROOT="$RUNNER_TEMP/lc-190-batch" node tests/smart-combat-ui/character-combat-package/run-next190-batch-terrain-capture.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-diagnostic" ]; then
             node tests/smart-combat-ui/character-combat-package/run-phase9-terrain-diagnostic.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-revalidate" ]; then
             node --test tests/smart-combat-ui/character-combat-package/oni-default.test.mjs
@@ -303,7 +449,74 @@ jobs:
       - name: Execute selected exact native test
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-all-ults" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-aim-terrain" ]; then
+            NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_REPO_ROOT="$RUNNER_TEMP/lc-190-aim-terrain" QA_ECONOMY_OUT="$QA_ECONOMY_OUT" node "$RUNNER_TEMP/lc-190-aim-terrain/tests/smart-combat-ui/character-combat-package/run-next190-aim-terrain.cjs"
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-wallet-world-replay" ]; then
+            set +e
+            wallet_status=$(cat "$RUNNER_TEMP/lc-wallet-status")
+            if [ "$wallet_status" -eq 0 ]; then
+              NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_FIXTURE_HEAD=1cfef98341d985477bdaf7abc575125de8d317d2 QA_REPO_ROOT="$RUNNER_TEMP/lc-190-wallet" QA_ECONOMY_OUT="$QA_ECONOMY_OUT/wallet" node "$RUNNER_TEMP/lc-190-wallet-fixture/tests/smart-combat-ui/character-combat-package/run-hud-wallet-normal.cjs"
+              wallet_status=$?
+            fi
+            world_status=$(cat "$RUNNER_TEMP/lc-world-status")
+            if [ "$world_status" -eq 0 ]; then
+              NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_REPO_ROOT="$RUNNER_TEMP/lc-190-world-replay" QA_ECONOMY_OUT="$QA_ECONOMY_OUT/world" node "$RUNNER_TEMP/lc-190-world-replay-fixture/tests/smart-combat-ui/character-combat-package/run-next190-world-halo-replay.cjs"
+              world_status=$?
+            fi
+            mkdir -p "$QA_ECONOMY_OUT"
+            printf 'wallet=%s\nworld=%s\n' "$wallet_status" "$world_status" > "$QA_ECONOMY_OUT/independent-status.txt"
+            set -e
+            echo "Independent native wallet=$wallet_status world=$world_status"
+            test "$wallet_status" -eq 0 && test "$world_status" -eq 0
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-world-halo-replay" ]; then
+            NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_REPO_ROOT="$RUNNER_TEMP/lc-190-world-replay" QA_ECONOMY_OUT="$QA_ECONOMY_OUT" node "$RUNNER_TEMP/lc-190-world-replay-fixture/tests/smart-combat-ui/character-combat-package/run-next190-world-halo-replay.cjs"
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-aria-only" ]; then
+            NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_REPO_ROOT="$RUNNER_TEMP/lc-190-aria" QA_UI_OUT="$QA_ECONOMY_OUT" node "$RUNNER_TEMP/lc-190-aria-fixture/tests/smart-combat-ui/character-combat-package/run-lord-aria-dom.cjs"
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-world-aria-diagnostics" ]; then
+            set +e
+            aria_status=$(cat "$RUNNER_TEMP/lc-aria-status")
+            if [ "$aria_status" -eq 0 ]; then
+              NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_REPO_ROOT="$RUNNER_TEMP/lc-190-aria" QA_UI_OUT="$QA_ECONOMY_OUT/aria" node "$RUNNER_TEMP/lc-190-aria-fixture/tests/smart-combat-ui/character-combat-package/run-lord-aria-dom.cjs"
+              aria_status=$?
+            fi
+            world_status=$(cat "$RUNNER_TEMP/lc-world-status")
+            if [ "$world_status" -eq 0 ]; then
+              NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_REPO_ROOT="$RUNNER_TEMP/lc-190-world" QA_ECONOMY_OUT="$QA_ECONOMY_OUT/world" node "$RUNNER_TEMP/lc-190-world-fixture/tests/smart-combat-ui/character-combat-package/run-next190-world-halo-capture.cjs"
+              world_status=$?
+            fi
+            set -e
+            mkdir -p "$QA_ECONOMY_OUT"
+            printf 'world=%s\naria=%s\n' "$world_status" "$aria_status" > "$QA_ECONOMY_OUT/independent-status.txt"
+            echo "Independent native status world=$world_status aria=$aria_status"
+            test "$world_status" -eq 0 && test "$aria_status" -eq 0
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-night-lord-diagnostics" ]; then
+            set +e
+            lord_status=$(cat "$RUNNER_TEMP/lc-lord-status")
+            if [ "$lord_status" -eq 0 ]; then
+              NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_REPO_ROOT="$RUNNER_TEMP/lc-190-lord" QA_UI_OUT="$QA_ECONOMY_OUT/lord" node "$RUNNER_TEMP/lc-190-lord-fixture/tests/smart-combat-ui/character-combat-package/run-lord-compact-dom.cjs"
+              lord_status=$?
+            fi
+            night_status=$(cat "$RUNNER_TEMP/lc-night-status")
+            if [ "$night_status" -eq 0 ]; then
+              NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_FIXTURE_HEAD=ae65aa4a4b6b5de709171c87338b55e3cd3ec432 QA_REPO_ROOT="$RUNNER_TEMP/lc-190-night" QA_ECONOMY_OUT="$QA_ECONOMY_OUT/night" node "$RUNNER_TEMP/lc-190-night-fixture/tests/smart-combat-ui/character-combat-package/run-phase9-blue-minion-night.cjs"
+              night_status=$?
+            fi
+            set -e
+            mkdir -p "$QA_ECONOMY_OUT"
+            printf 'night=%s\nlord=%s\n' "$night_status" "$lord_status" > "$QA_ECONOMY_OUT/independent-status.txt"
+            echo "Independent native status night=$night_status lord=$lord_status"
+            test "$night_status" -eq 0 && test "$lord_status" -eq 0
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-hud-owned-dom" ]; then
+            d="$RUNNER_TEMP/lc-190-owned-fixture/tests/smart-combat-ui/character-combat-package"
+            NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_REPO_ROOT="$RUNNER_TEMP/lc-190-owned" QA_UI_OUT="$QA_ECONOMY_OUT" node "$d/run-hud-owned-cache-dom.cjs"
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-hud-counter-dom" ]; then
+            d="$RUNNER_TEMP/lc-190-hud-fixture/tests/smart-combat-ui/character-combat-package"
+            NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_REPO_ROOT="$RUNNER_TEMP/lc-190-hud" QA_UI_OUT="$QA_ECONOMY_OUT" node "$d/run-hud-counter-dom.cjs"
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-batch-native-diagnostic" ]; then
+            node tests/smart-combat-ui/character-combat-package/run-next190-batch-diagnostic.cjs
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-batch-terrain-capture" ]; then
+            QA_REPO_ROOT="$RUNNER_TEMP/lc-190-batch" node tests/smart-combat-ui/character-combat-package/run-next190-batch-terrain-capture.cjs
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-all-ults" ]; then
             set +e
             QA_UI_OUT="$QA_ECONOMY_OUT/hud-layout" node tests/smart-combat-ui/character-combat-package/battle-notice-layout.cjs
             ui_status=$?
