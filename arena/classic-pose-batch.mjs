@@ -49,3 +49,28 @@ export function createPoseBatches(poses, height, bufferGrew) {
     return totals;
   };
 }
+
+// Native jungle fragments use the existing renderer resources. Unit geometry
+// is shared, materials are keyed by the exact stock species palette, and
+// each visual instance retains independent transform/lifetime authority.
+export function createJungleDebrisPool(B,scene,limit=80){
+ const free=[],used=new Set(),all=new Set(),materials=new Map();let template=null,disposed=false;
+ function material(type,rgb){if(!materials.has(type)){const m=new B.StandardMaterial('fragment',scene);m.diffuseColor=new B.Color3(...rgb);materials.set(type,m)}return materials.get(type)}
+ function take(type,rgb,size,position){
+  if(disposed||used.size>=limit||!Array.isArray(rgb)||rgb.length!==3||!Number.isFinite(size)||size<=0)return null;
+  let m=free.pop();if(!m){if(!template){template=B.MeshBuilder.CreateBox('jungle-fragment-source',{size:1},scene);template.setEnabled(false)}m=template.clone('jungle-fragment');if(!m)return null;all.add(m)}
+  const mat=material(type,rgb);m.material=mat;m.position.set(...position);m.rotation.set(0,0,0);m.scaling.setAll(size);m.setEnabled(true);used.add(m);return {m,material:mat,size};
+ }
+ function release(m){if(!used.delete(m))return false;m.setEnabled(false);free.push(m);return true;}
+ function reset(){for(const m of [...used])release(m)}
+ function dispose(){if(disposed)return;disposed=true;for(const m of all)m.dispose(false,false);template?.dispose(false,false);for(const m of materials.values())m.dispose();all.clear();used.clear();materials.clear();free.length=0;template=null;}
+ return {take,release,reset,dispose,info:()=>({active:used.size,free:free.length,meshes:all.size,materials:materials.size,template:!!template})};
+}
+
+// Draw all visual samples up-front with an isolated deterministic seed.
+// Babylon constructors may consume Math.random; pool reuse must not change
+// the already selected size and impulse of any fragment.
+export function sampleJungleFragments(seed,count=10){
+ let state=seed>>>0;const rng=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
+ return Array.from({length:Math.max(0,Math.min(80,Math.floor(count)))},()=>({size:3+rng()*5,vx:(rng()-.5)*85,vz:(rng()-.5)*85,vy:35+rng()*55}));
+}
