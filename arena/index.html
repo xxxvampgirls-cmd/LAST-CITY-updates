@@ -861,6 +861,7 @@ function masteryResult(info,id){
 let lockedTarget=null,chaseUntil=0,nextChase=0,pendingHits=[],targetPref='auto',attackHeld=false,attackPointer=null,attackKeyHeld=false,noticeUntil=0;
 const nextControls=new URLSearchParams(location.search).get('nextControls')==='1';
 const phase3=nextControls&&new URLSearchParams(location.search).get('phase3')==='1';
+const combatCinema=phase3&&new URLSearchParams(location.search).get('phase8')!=='0';
 const phase4=phase3&&new URLSearchParams(location.search).get('phase4')==='1';
 const castDurations=new WeakMap();
 function trackFacing(unit,point,dt,rate){
@@ -2831,7 +2832,14 @@ for(let z of bosses){if(z.species==='lord'&&window.ClassicMechanicalLord)continu
  if(!(z.kind==='guardian'&&neutralFoley?.play('guardian','warning',z,{local:z.attacker===player}))){quietAudio?.cue(0,12,z);playTone(lord?72:113,.38,z);}
  }}}
 simPacingProbe?.mark("neutral");separateHeroes(dt);separateWave(dt);let m=0;for(const u of minions)if(alive(u))minions[m++]=u;minions.length=m;
- let e=0;for(const f of fx)if((f.life-=dt)>0)fx[e++]=f;fx.length=e;const catchUp=nextControls&&!cameraFree&&!overview?clamp((Math.hypot(player.x-cam.x,player.y-cam.y)-14)/21,0,1):0;
+ let e=0;for(const f of fx){
+  const prev=f.life;f.life-=dt;
+  if(combatCinema&&idx===0&&soundOn&&f.a&&(f.mode==='ultimate'||f.towerDust)){
+   const at=f.max-(f.towerDust?.83:f.windup);
+   if(prev>at&&f.life<=at&&D(player,f.a)<500)surfaceContactAudio(f);
+  }
+  if(f.life>0)fx[e++]=f;
+ }fx.length=e;const catchUp=nextControls&&!cameraFree&&!overview?clamp((Math.hypot(player.x-cam.x,player.y-cam.y)-14)/21,0,1):0;
  const zoomBlend=nextControls?-Math.expm1(-12*dt):Math.min(1,dt*11);
  const followBlend=nextControls?-Math.expm1(-(14+8*catchUp*catchUp)*dt):Math.min(1,dt*12);
  cameraZoom+=(cameraGoal-cameraZoom)*zoomBlend;let focus=cameraFree?cameraFocus:player,cx=focus.x,cy=focus.y;cam.x+=(cx-cam.x)*followBlend;cam.y+=(cy-cam.y)*followBlend;if(!cameraFree&&!overview){let maxLag=35,d=Math.hypot(player.x-cam.x,player.y-cam.y);if(d>maxLag){cam.x=player.x+(cam.x-player.x)*maxLag/d;cam.y=player.y+(cam.y-player.y)*maxLag/d}}}
@@ -4637,6 +4645,18 @@ function classicAudioPan(source){return player?clamp(((source.x-player.x)*ca+(so
 nightHuntAudio=window.ClassicNightHuntAudio?.create(()=>({on:nightHuntEnabled()&&soundOn&&inMatch&&!paused&&!over,ctx:audioCtx,player,output:classicAudioOutput,pan:classicAudioPan}));
 const neutralFoley=window.ClassicNeutralFoley?.create(()=>({on:soundOn&&classicVolume.fx>0,ctx:audioCtx,output:classicAudioOutput('fx'),player,pan:classicAudioPan}));
 const foxAudio=window.ClassicFoxAudio?.create(()=>({on:soundOn&&classicVolume.fx>0,ctx:audioCtx,output:classicAudioOutput('fx'),player,pan:classicAudioPan}));
+function surfaceContactAudio(f){
+ if(f.towerDust){frontlineAudio?.play('settle',f.a);return}
+ const within=p=>{
+  const dx=p.x-f.a.x,dz=p.y-f.a.y,d=Math.hypot(dx,dz);
+  return d<f.reach&&(!f.cone||dx*Math.cos(f.angle)+dz*Math.sin(f.angle)>=.2*d);
+ };
+ const wet=river?.stream?.((f.a.x+f.a.y)*.5);
+ if(wet&&within(wet)&&river.blocked(wet.x,wet.y)&&!river.bridges?.some(b=>D(b,wet)<90)){
+  frontlineAudio?.play('ford',wet);return;
+ }
+ const grass=bush.find(within);if(grass)frontlineAudio?.play('leaves',grass);
+}
 const frontlineAudio=window.ClassicFrontlineAudio?.create(()=>({on:soundOn&&classicVolume.fx>0,ctx:audioCtx,output:classicAudioOutput('fx'),player,pan:classicAudioPan}));
 const rangedAudio=window.ClassicRangedAudio?.create(()=>({on:soundOn&&classicVolume.fx>0,ctx:audioCtx,output:classicAudioOutput('fx'),player,pan:classicAudioPan}));
 const ultimateAudio=window.ClassicUltimateAudio?.create(()=>({on:soundOn&&classicVolume.fx>0,ctx:audioCtx,output:classicAudioOutput('fx'),player,pan:classicAudioPan}));

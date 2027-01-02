@@ -212,6 +212,14 @@ const channelPoses=[
 ];
 const responsiveGait=new URLSearchParams(globalThis.location?.search).get('nextControls')==='1';
 const stanceLock=responsiveGait&&new URLSearchParams(globalThis.location?.search).get('phase3')==='1';
+const cinePose=new URLSearchParams(globalThis.location?.search).get('phase8')!=='0';
+// Ease away from the endpoints and accelerate through the existing contact.
+export function strikeTiming(t,contact){
+ if(!(contact>.06&&contact<.94&&t>0&&t<1))return t;
+ const before=t<contact,u=before?t/contact:(1-t)/(1-contact);
+ const q=u*(.72+.28*u);
+ return before?contact*q:1-(1-contact)*q;
+}
 export function playCast(u,h,t,height){
  const p=profiles[h.id];
  if(!p)return;
@@ -316,7 +324,7 @@ export function playCast(u,h,t,height){
     !strikeAction&&command&&Number.isFinite(h.left)&&h.duration>0?clamp01(1-h.left/h.duration):
     strike&&!h.cast&&!h.dead&&!h.spawn&&h.period>0?clamp01(1-h.strike/h.period):
     clamp01(age/Math.max(.01,duration||.24));
-  if(strikeAction&&!scrub)phase=alignContact(phase,h.visualContact,clipContact[g.name]);
+  if(strikeAction&&!scrub)phase=alignContact(cinePose&&u.premiumMotion?strikeTiming(phase,h.visualContact):phase,h.visualContact,clipContact[g.name]);
   else if(h.cast&&!scrub&&!h.dead&&!h.spawn&&((h.id===6&&g.name==='Sword_Attack')||(h.id===8&&g.name==='Lava_Ember_Burst')))
    phase=alignContact(phase,.18/.5,clipContact[g.name]);
   contactPhase=phase;g.pause();g.goToFrame(g.from+phase*(g.to-g.from));u.sampled=g;

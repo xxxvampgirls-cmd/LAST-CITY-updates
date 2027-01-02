@@ -168,6 +168,7 @@ export function createAtmosphere(B,scene,mobile,fast){
   shoalSurface=createRiverSurfaceLookup(positions,idx);shoalWater=mesh;
  }
  const pulses=[],nearby={combatFx:pulses};
+ const cinema=living&&new URLSearchParams(globalThis.location?.search).get('phase8')!=='0';
  const jade=living&&['phase5','productionPreview'].every(k=>new URLSearchParams(globalThis.location?.search).get(k)==='1');
  const livingNight=new URLSearchParams(globalThis.location?.search).get('livingNightWest')==='1';
  const scarLayer=new URLSearchParams(globalThis.location?.search).get('livingCombatScars')==='1'?createBattleScarRenderer(B,scene):null;
@@ -363,12 +364,19 @@ export function createAtmosphere(B,scene,mobile,fast){
     if(live&&birds<(mobile?1:2)&&!(sky?.firefly>.15)&&Math.sin(a.seed*18)>.72&&swiftFrame(a,t,wake,put,debris,living))birds++;
     const pair=live&&wings<(mobile?2:4)&&groveWings(put,petals,a,t,wake,1-Math.min(1,(sky?.firefly||0)*2),living);
     if(pair)wings++;
+    let pushX=0,pushZ=0,lift=0;
+    if(cinema&&wake>0)for(const f of pulses){
+     const age=(1-f.life)*f.max-f.windup,dx=a.x-f.a.x,dz=a.z-f.a.y,d=Math.hypot(dx,dz);
+     if(!(age>0&&age<.5&&d>0&&d<f.reach)||f.cone&&dx*Math.cos(f.angle)+dz*Math.sin(f.angle)<d*.2)continue;
+     const u=age*2,force=Math.sin(u*Math.PI)*Math.max(0,1-Math.abs(d/f.reach-u*(2-u))/.36);
+     if(force>lift){lift=force;pushX=dx*force*21/d;pushZ=dz*force*21/d}
+    }
     for(let k=0;k<(pair?2:4)&&petals.n<petals.max;k++){
      const phase=t*(living?.19+.045*Math.sin(a.seed+2*k):.23)+a.seed+k*.25,u=phase-Math.floor(phase);
      const gust=polish?wake*Math.sin(phase*9+k)*9:0;
      const wind=living?Math.sin(t*1.35+a.x*.018+a.z*.012)*6*Math.sin(Math.PI*u):0;
      const x=a.x+u*26+12*Math.cos(phase*5+k)+gust+wind,z=a.z+18*Math.sin(a.seed+k+u*3)-gust;
-     put(petals,x+wake*12*Math.cos(a.seed+k),a.y+2+a.height*.73*(1-u)+wake*9,z+wake*12*Math.sin(a.seed+k),2.4,1.4,1,phase*4,k+u*5,phase*2);
+     put(petals,x+pushX+wake*12*Math.cos(a.seed+k),a.y+2+a.height*.73*(1-u)+wake*9+lift*14,z+pushZ+wake*12*Math.sin(a.seed+k),2.4,1.4,1,phase*4,k+u*5,phase*2);
     }
     if(sky?.firefly>.25&&lights<20&&sparks.n<sparks.max){
      const g=t*.75+a.seed,size=(.65+.30*Math.sin(g*2))*sky.firefly*(living?1-.44*wake:1);
