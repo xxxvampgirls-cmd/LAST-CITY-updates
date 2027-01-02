@@ -98,8 +98,31 @@ const traceNativeFrame=async(p)=>p.evaluate(()=>{
  }
  return {events:t.events,rows:matches,errors,parity,overflow:t.overflow,drawClock:renderClock,time,paused,draws:modernRenderer.info().drawCalls};
 });
+// A narrow material-only visual candidate. Only a currently isolated actual
+// post-impact shard batch can be tested. Shared warning/cut/water are untouched.
+async function accentPair(p,dir,source,observed,frameName,save){
+ const same=q=>q.event.kind==='combat'&&q.event.mode==='ultimate'&&q.event.style===source.style&&Math.hypot(q.event.x-source.x,q.event.z-source.z)<.01;
+ const owned=observed.rows.filter(q=>q.name==='shard'&&q.material==='fx '+source.style&&same(q));
+ const meshes=[...new Set(owned.map(q=>q.mesh))];
+ if(owned.length===0||meshes.length!==1)return {eligible:false,reason:'no unique actual shard mesh'};
+ const all=observed.rows.filter(q=>q.mesh===meshes[0]);
+ if(all.length!==owned.length)return {eligible:false,reason:'same-style concurrent shard writes',owned:owned.length,all:all.length};
+ if(observed.events.some(e=>e.kind==='combat'&&e.style===source.style&&e.mode==='ultimate'&&e.age<0))return {eligible:false,reason:'same-style charging warning active'};
+ const id=meshes[0],snapshot=()=>p.evaluate(id=>{
+  const scene=BABYLON.Engine.Instances.flatMap(e=>e.scenes).find(s=>!s.isDisposed&&s.getEngine().getRenderingCanvas()===$('artScene'));
+  const target=scene.meshes.find(m=>m.uniqueId===id);
+  const batches=scene.meshes.filter(m=>m.thinInstanceCount>0&&/^fx |blue-bolts|impact-sparks/.test(m.material?.name||'')).map(m=>({id:m.uniqueId,n:m.thinInstanceCount,mat:m.material.uniqueId,name:m.material.name,alpha:m.material.alpha,mode:m.material.alphaMode,raw:Array.from(m._thinInstanceDataStorage.matrixData.slice(0,m.thinInstanceCount*16))}));
+  return {target:{id,targetAlpha:target?.material?.alpha,mat:target?.material?.uniqueId,mode:target?.material?.alphaMode,n:target?.thinInstanceCount},batches,resources:[scene.meshes.length,scene.materials.length,scene.textures.length],draws:modernRenderer.info().drawCalls,authority:{time,score:[...score],bases:bases.map(b=>b.hp),heroHP:heroes.map(h=>h.hp)},clock:renderClock,paused};
+ },id);
+ const a=await snapshot();if(a.target.n!==owned.length||a.target.targetAlpha!==.52||a.paused)return {eligible:false,reason:'actual shard pool count or stock alpha not exact',observed:a.target,owned:owned.length};
+ const change=async alpha=>p.evaluate(({id,alpha})=>{const scene=BABYLON.Engine.Instances.flatMap(e=>e.scenes).find(s=>!s.isDisposed&&s.getEngine().getRenderingCanvas()===$('artScene'));const m=scene.meshes.find(m=>m.uniqueId===id);if(!m||m.name!=='shard'||!/^fx \d+$/.test(m.material?.name))throw Error('not exact shard batch');m.material.alpha=alpha;drawFrame({});},{id,alpha});
+ const grab=async suffix=>{const name=frameName.replace('.png',suffix+'.png');await p.screenshot({path:join(dir,name)});const bytes=await import('node:fs').then(fs=>fs.readFileSync(join(dir,name)));return {name,sha256:createHash('sha256').update(bytes).digest('hex'),resolution:[bytes.readUInt32BE(16),bytes.readUInt32BE(20)]}};
+ let b,bImage,a2,a2Image;try{await change(.32);b=await snapshot();bImage=await grab('-B');}finally{await change(a.target.targetAlpha);a2=await snapshot();a2Image=await grab('-A2');}
+ const sameState=(v,alpha)=>v.target.targetAlpha===alpha&&v.target.id===a.target.id&&v.target.mat===a.target.mat&&v.target.mode===a.target.mode&&v.target.n===a.target.n&&v.draws===a.draws&&!v.paused&&Math.abs(v.clock-a.clock)<1e-6&&JSON.stringify(v.authority)===JSON.stringify(a.authority)&&JSON.stringify(v.resources)===JSON.stringify(a.resources)&&v.batches.length===a.batches.length&&a.batches.every(x=>{const y=v.batches.find(q=>q.id===x.id);return y&&y.n===x.n&&y.mat===x.mat&&y.mode===x.mode&&y.name===x.name&&y.alpha===(x.id===id?alpha:x.alpha)&&x.raw.length===y.raw.length&&x.raw.every((z,i)=>Object.is(z,y.raw[i]));});
+ return {eligible:true,style:source.style,ownerSlots:owned.length,isolated:true,originalAlpha:a.target.targetAlpha,candidateAlpha:.32,restoredAlpha:a2?.target.targetAlpha,exactB:sameState(b,.32),exactA2:sameState(a2,.52),bImage,a2Image,counts:{before:a.draws,after:b.draws,restored:a2.draws,resources:a.resources},note:'Only exact isolated post-impact shard material alpha changed in test; actual arena source unchanged, no geometry/material/lighting/draw additions.'};
+}
 export async function captureRiverOwner(p,dir,report,save){
- const r=report.riverOwner={scope:'Exact source event-local combat/river put-slot tracing with real matrix verification. Debugger conditions are read-only observations of stock runtime; no source edits or overrides, no forced casts, ordinary unpaused HUD.',frames:[],errors:[],gates:{}};
+ const r=report.riverOwner={scope:'Visual A/B/A2: alpha .52→.32 only for exact isolated post-impact Sakura/energy-golem shard pool, no source change or extra draw. Concurrent shared writes are a hard exclusion; real stock gameplay, normal HUD.',frames:[],errors:[],gates:{}};
  let before,trace;
  try{
   trace=await attachBatchTrace(p);r.traceLocations=trace.locations;
@@ -108,7 +131,7 @@ export async function captureRiverOwner(p,dir,report,save){
    const candidate=await p.evaluate(()=>{const q=window.__riverOwnerProbe,dt=tickDuration;for(let i=0;i<600&&!over&&time<300;i++){
     for(const h of heroes)rememberPose(h);for(const m of minions)rememberPose(m);for(const b of camps.concat(bosses))if(b.species){rememberPose(b);b.lastTravel=b.travel;}rememberPose(cam);if(pet.summoned)rememberPose(pet);
     if(alive(player))bot(player,dt);update(dt);freezeUntil=Number.MAX_SAFE_INTEGER;q.ticks++;
-    for(const f of fx){if(f.mode!=='ultimate'||!f.a||!f.reach||q.seen.has(f)||q.styles.has(f.style))continue;const age=f.max-f.life-f.windup;if(!(age>.12&&age<.24))continue;const p=river.stream((f.a.x+f.a.y)*.5),dx=p.x-f.a.x,dz=p.y-f.a.y,d=Math.hypot(dx,dz);if(d>=f.reach||f.cone&&dx*Math.cos(f.angle)+dz*Math.sin(f.angle)<.2*d||!river.blocked(p.x,p.y)||river.bridges.some(b=>Math.hypot(b.x-p.x,b.y-p.y)<110))continue;
+    for(const f of fx){if(f.mode!=='ultimate'||!f.a||!f.reach||q.seen.has(f)||q.styles.has(f.style)||![0,8,9].includes(f.style))continue;const age=f.max-f.life-f.windup;if(!(age>.12&&age<.24))continue;const p=river.stream((f.a.x+f.a.y)*.5),dx=p.x-f.a.x,dz=p.y-f.a.y,d=Math.hypot(dx,dz);if(d>=f.reach||f.cone&&dx*Math.cos(f.angle)+dz*Math.sin(f.angle)<.2*d||!river.blocked(p.x,p.y)||river.bridges.some(b=>Math.hypot(b.x-p.x,b.y-p.y)<110))continue;
      q.seen.add(f);q.styles.add(f.style);return {found:true,x:f.a.x,z:f.a.y,reach:f.reach,angle:f.angle,cone:!!f.cone,style:f.style,age,waterX:p.x,waterZ:p.y,time,ticks:q.ticks};
     }
    }return {found:false,time,over,ticks:q.ticks};});
@@ -122,11 +145,12 @@ export async function captureRiverOwner(p,dir,report,save){
     const exactCombat=observed.rows.filter(q=>q.event.kind==='combat'&&same(q)),exactWater=observed.rows.filter(q=>q.event.kind==='water'&&same(q));
     const matrixWater=exactWater.filter(q=>[...wave,...spray].some(a=>Math.hypot(a.x-q.raw[12],a.y-q.raw[13],a.z-q.raw[14])<.15));
     const o=await readOwners(p,candidate,wave,spray),name='river-owner-'+(r.frames.length+1)+'.png';await p.screenshot({path:join(dir,name)});const bytes=await import('node:fs').then(fs=>fs.readFileSync(join(dir,name)));
+    const accent=([0,9].includes(candidate.style)&&observed.parity&&!observed.errors.length&&Math.abs(candidate.age-.12)<.15)?await accentPair(p,dir,candidate,observed,name,save):{eligible:false,reason:'style8 deliberate unchanged control or trace unavailable'};
     const authorityAfter=await p.evaluate(()=>({time,score:[...score],bases:bases.map(b=>b.hp),heroHP:heroes.map(h=>h.hp)}));
-    const frame={name,sha256:createHash('sha256').update(bytes).digest('hex'),resolution:[bytes.readUInt32BE(16),bytes.readUInt32BE(20)],time:o.time,source:candidate,activeStyles:[...new Set(o.events.map(q=>q.style))],water:{...w.water,waves:wave.length,sprays:spray.length},batchSummary:o.overlap,ownerEvidence:o.ownerEvidence,actualAuthorityUnchanged:JSON.stringify(authorityAfter)===JSON.stringify(o.authority),trace:{combat:exactCombat.length,water:exactWater.length,waterMatrixMatches:matrixWater.length,ordinaryHUD:!observed.paused,observed},details:o};r.frames.push(frame);save();
+    const frame={name,sha256:createHash('sha256').update(bytes).digest('hex'),resolution:[bytes.readUInt32BE(16),bytes.readUInt32BE(20)],time:o.time,source:candidate,activeStyles:[...new Set(o.events.map(q=>q.style))],water:{...w.water,waves:wave.length,sprays:spray.length},batchSummary:o.overlap,ownerEvidence:o.ownerEvidence,actualAuthorityUnchanged:JSON.stringify(authorityAfter)===JSON.stringify(o.authority),trace:{combat:exactCombat.length,water:exactWater.length,waterMatrixMatches:matrixWater.length,ordinaryHUD:!observed.paused,observed},details:o,accent};r.frames.push(frame);save();
    }finally{await p.evaluate(s=>{setThirdPerson(s.third);cameraFree=s.free;Object.assign(cameraFocus,s.focus);Object.assign(cam,s.cam);rememberPose(cam);cameraZoom=s.zoom;cameraGoal=s.goal;thirdYaw=s.yaw;thirdYawGoal=s.yawGoal;thirdPitch=s.pitch;accumulator=s.acc;paused=s.paused;freezeUntil=Number.MAX_SAFE_INTEGER},restore);}
   }
-  r.gates={actualNatural:r.frames.length>0&&r.frames.every(f=>f.source.found&&f.ownerEvidence.matchingUltimate===1&&f.actualAuthorityUnchanged),actualWater:r.frames.length>0&&r.frames.every(f=>f.water.waves>0&&f.water.sprays>0&&f.water.ready),actualBatches:r.frames.length>0&&r.frames.every(f=>f.trace.combat>0&&f.trace.water===f.water.waves+f.water.sprays&&f.trace.waterMatrixMatches===f.trace.water&&f.trace.ordinaryHUD&&f.trace.observed.parity&&!f.trace.observed.overflow&&!f.trace.observed.errors.length&&Math.abs(f.trace.observed.drawClock-f.time)<1e-6),shortOnly:r.latest?.time<=300.02,noError:trace.pauses.length===0};r.unexpectedPauses=trace.pauses;
+  r.gates={actualNatural:r.frames.length>0&&r.frames.every(f=>f.source.found&&f.ownerEvidence.matchingUltimate===1&&f.actualAuthorityUnchanged),actualWater:r.frames.length>0&&r.frames.every(f=>f.water.waves>0&&f.water.sprays>0&&f.water.ready),actualBatches:r.frames.length>0&&r.frames.every(f=>f.trace.combat>0&&f.trace.water===f.water.waves+f.water.sprays&&f.trace.waterMatrixMatches===f.trace.water&&f.trace.ordinaryHUD&&f.trace.observed.parity&&!f.trace.observed.overflow&&!f.trace.observed.errors.length&&Math.abs(f.trace.observed.drawClock-f.time)<1e-6),shortOnly:r.latest?.time<=300.02,actualAccent:r.frames.some(f=>f.accent?.eligible)&&r.frames.filter(f=>f.accent?.eligible).every(f=>f.accent.exactB&&f.accent.exactA2),noError:trace.pauses.length===0};r.unexpectedPauses=trace.pauses;
  }catch(e){r.errors.push(String(e.stack||e));r.gates={...(r.gates||{}),noError:false}}finally{if(trace)try{await trace.close()}catch(e){r.errors.push(String(e.stack||e));r.gates.noError=false}if(before)try{await p.evaluate(b=>{delete window.__riverOwnerProbe;paused=b.paused;freezeUntil=b.freezeUntil},before)}catch(e){r.errors.push(String(e.stack||e));r.gates.noError=false}}
  r.status=r.gates&&Object.values(r.gates).every(Boolean)&&!r.errors.length?'NATIVE_RIVER_OWNER_DIAGNOSTIC_COMPLETE':'HOLD';save();return r;
 }

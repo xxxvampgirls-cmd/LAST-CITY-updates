@@ -12,8 +12,8 @@
     }
   },
   "files": {
-    "run-next6-river-owner.cjs": "1749c3c763dbd075926fbc46d072785d0c15f5717f86cbab9b953aab11844905",
-    "capture-next6-river-owner.mjs": "4ce639a363e5584d190167356514d9d9a62e8194c0ec1b030704bb2e87cbcd3e"
+    "run-next6-river-owner.cjs": "9907c50c366703ff32a0d9b1bc005506dbcaa75aadea7a7dfc7a0e96140f0623",
+    "capture-next6-river-owner.mjs": "98648fdb690f17108077a024590e1676650ca289dbf205f54d855c9b59583b33"
   },
   "indexBlob": "fb4bf0d582b238a0c0ce2dab8d0c4db16bad0192",
   "indexSha256": "8651de0061884e1aaf6dd8d2c1613a559cb678b0239f1d406d80d48344bf1fce",
@@ -77,7 +77,7 @@
     "terrainPrebake": "1"
   },
   "provenance": {
-    "scope": "Current released candidate exact runtime source, no route overrides: conditional CDP breakpoints read event-local accepted put slots and verify actual thin buffer matrix. Debugger timings are not FPS; normal HUD unpaused frozen simulation with restored accumulator. Prior centre-overlap HOLD not repeated."
+    "scope": "Actual isolated post-impact shard opacity A/B/A2, exact event trace and observed owner exclusivity, unchanged arena source and actual matrices/authority/draws. Art candidate only, not runtime change."
   },
   "query": "",
   "routes": {
