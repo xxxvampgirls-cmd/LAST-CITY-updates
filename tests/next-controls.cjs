@@ -4,7 +4,10 @@ const html=fs.readFileSync('arena/index.html','utf8'),drive=require('../arena/cl
 const part=(a,b)=>{let i=html.indexOf(a),j=html.indexOf(b,i);assert(i>=0&&j>i,a);return html.slice(i,j)};
 for(const [,attrs,body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi))if(!/src=|type=/.test(attrs))new Function(body);
 for(const hz of [30,60,90,120]){
- const blend=new Function('dt','nextControls',part('const zoomBlend=','cameraZoom+=')+'return followBlend');assert(Math.abs((1-blend(1/hz,true))**hz-Math.exp(-14))<1e-12);
+ const blend=new Function('dt','nextControls','catchUp=0',part('const zoomBlend=','cameraZoom+=')+'return followBlend');assert(Math.abs((1-blend(1/hz,true))**hz-Math.exp(-14))<1e-12);
+ const far=1;
+ assert(Math.abs((1-blend(1/hz,true,far))**hz-Math.exp(-22))<1e-12);
+ assert(blend(1/hz,true,.5)>blend(1/hz,true));
  const h={};let n=0;do{drive.step(h,1,1,1/hz,true);assert(++n<hz)}while(Math.hypot(h.driveX,h.driveY)<189.999);
  assert(Math.hypot(h.driveX,h.driveY)<=190.001);
  let stop=0;while(Math.hypot(h.driveX,h.driveY)>.001){drive.step(h,0,0,1/hz,true);assert(++stop<hz)}
