@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {fragmentLift,castAccent,waveFacet} from '../arena/classic-combat.mjs';
-import {collapsePieces,riverImpact,swiftFrame,shoalFrame,groveWake,groveWings,createAtmosphere} from '../arena/atmosphere.mjs';
+import {putCombatInstance,collapsePieces,riverImpact,swiftFrame,shoalFrame,groveWake,groveWings,createAtmosphere} from '../arena/atmosphere.mjs';
 const B=createRequire(import.meta.url)('babylonjs'),engine=new B.NullEngine(),scene=new B.Scene(engine);
 const a={x:20,z:0,y:0,seed:1,pink:true,height:30},f={mode:'ultimate',life:.5,max:1,windup:.25,a:{x:0,y:0},reach:100,angle:0,cone:true};
 assert.equal(groveWake(a,{combatFx:[f]}),.8);
@@ -112,3 +112,12 @@ for(let style=0;style<10;style++){
 }
 assert.equal(fronts.size,10);
 console.log('ten distinct wave fronts, range, cone and fade PASS');
+
+for(let i=0;i<1024;i++){
+ const b={n:0,max:1,data:new Float32Array(16)},x=i%3?Math.cos(i):0,z=i%3?Math.sin(i*2):0,y=i*.19;
+ putCombatInstance(b,9,-2,25,1.2,4,70,x,y,z);
+ const expected=B.Matrix.Compose(new B.Vector3(1.2,4,70),B.Quaternion.RotationYawPitchRoll(y,x,z),new B.Vector3(9,-2,25));
+ assert(b.data.every((v,j)=>Math.abs(v-expected.m[j])<.00002));
+ putCombatInstance(b,0,0,0,0,0,0);assert.equal(b.n,1);
+}
+console.log('1024 direct instance transforms match Babylon YXZ');

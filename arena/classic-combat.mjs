@@ -114,10 +114,10 @@ export function fragmentLift(t){
 }
 // Reuse alternate ground slots. Each style has a distinct silhouette in
 // polar coordinates. The authoritative windup still owns the outer rim.
-export function waveFacet(put,b,f,j,n,u,light,height,crowd=0){
+export function waveFacet(put,b,f,j,n,u,light,height,crowd=0,dx,dz,crest){
  if(!(u>0&&u<1))return;
  const angle=f.angle||0,width=f.cone?2*Math.acos(.2):tauFull;
- const a=width*(j/n-.5),t=angle+a,beat=Math.sin(Math.PI*u);
+ const a=width*(j/n-.5),t=angle+a,beat=crest??Math.sin(Math.PI*u);
  const sweep=u*(2-u),turn=tauFull*u,side=Math.abs(a)*2/width;
  let r=.18+.73*sweep,h=2,roll=0,tilt=0;
  switch(f.style){
@@ -132,7 +132,7 @@ export function waveFacet(put,b,f,j,n,u,light,height,crowd=0){
   case 8: r*=.78+.20*Math.cos(9*a+turn);h+=26*(1-side);tilt=Math.sin(11*a)*.86;break;
   case 9: r*=.68+.3*Math.sin(a-turn);h+=37*sweep*(.5+.5*Math.cos(a-turn));roll=-.62;break;
  }
- const radius=f.reach*r,x=f.a.x+radius*Math.cos(t),z=f.a.y+radius*Math.sin(t),ground=height(x,z);
+ const radius=f.reach*r,x=f.a.x+radius*(dx??Math.cos(t)),z=f.a.y+radius*(dz??Math.sin(t)),ground=height(x,z);
  if(!Number.isFinite(ground))return;
  const fade=beat/(1+.24*crowd),rise=h*fade*light;
  put(b,x,ground+1+rise*.82,z,(1.2+rise*.09)*fade,.65*fade+rise*.75,radius*width/n*.84*fade,tilt*.25,-t,roll*beat);
@@ -269,12 +269,12 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
       put(ring,x,y+2+2*pulse,z,radius,3*pulse*light,radius*(.62+.38*pulse),0,arc,.035);
      }
     }
+    const u=Math.min(1,Math.max(0,k)),crest=Math.sin(Math.PI*u);
     for(let j=0;j<=n;j++){
      const t=angle+width*(j/n-.5),dx=Math.cos(t),dz=Math.sin(t);
      // Reuse alternate perimeter slots only after impact. No deformation of warning.
      if(layered&&!charging&&j%2===1&&j<n){
-      const u=Math.min(1,Math.max(0,k)),crest=Math.sin(Math.PI*u);
-      if(cinematic)waveFacet(put,b,f,j,n,u,light,height,overlap);
+      if(cinematic)waveFacet(put,b,f,j,n,u,light,height,overlap,dx,dz,crest);
       else {
       const radius=r*(.14+.84*u*(2-u)),X=x+radius*dx,Z=z+radius*dz;
       put(b,X,height(X,Z)+1.2+crest,Z,1.3+crest,.65+1.25*crest*light,radius*width/n*.74*(1-u*u),0,-t);
