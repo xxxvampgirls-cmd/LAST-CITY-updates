@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Next6-Prebake-Asset]' <<< "$subject"; then
+          if grep -Fq '[Next6-River-Owner]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next6-river-owner" >> "$GITHUB_OUTPUT"
+            echo "base=b499f3b1bcff3f0549286dacd842782bd1390385" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next6-Prebake-Asset]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next6-prebake-asset" >> "$GITHUB_OUTPUT"
             echo "base=41f1aef38fe6c9bd91dd051b37191b6099c870f1" >> "$GITHUB_OUTPUT"
