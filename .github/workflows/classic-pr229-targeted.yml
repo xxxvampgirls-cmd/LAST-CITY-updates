@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Next6-Combined-Native]' <<< "$subject"; then
+          if grep -Fq '[Next6-Default-Smoke]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next6-default-smoke" >> "$GITHUB_OUTPUT"
+            echo "base=d5bfa8f1106522fa2143801cc9330adf57264c48" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next6-Combined-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next6-match" >> "$GITHUB_OUTPUT"
             echo "base=d5bfa8f1106522fa2143801cc9330adf57264c48" >> "$GITHUB_OUTPUT"

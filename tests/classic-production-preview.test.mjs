@@ -41,3 +41,19 @@ test('190.0 default profile has explicit diagnostic opt-outs, while old test URL
 });
 
 test('portrait quick buy is a reserved in-flow status row, not absolute overlays',()=>{const a=html.indexOf('@media(orientation:portrait){body.inmatch #stage #lcStatus #classicQuickOffer{position:static');assert.ok(a>=0);const css=html.slice(a,html.indexOf('</style>',a));assert.match(css,/right:auto;top:auto/);assert.match(css,/width:156px/);assert.match(css,/lc-quick-offer-stats\{grid-column:1\/-1;grid-row:3\}/);assert.equal(html.includes('function layoutPortraitQuickOffer'),false);});
+
+test('accepted Sakura perimeter starts from the ordinary release entry without experimental pool or pigment',()=>{
+ const p=expand('');
+ assert.equal(p.get('edgeApron'),'1');
+ for(const k of ['edgeApronQA','jungleDebrisPool','jungleDebrisPoolQA','oniImpactPigment'])assert.equal(p.has(k),false,k);
+});
+test('perimeter default is reversible and does not change stock diagnostic profile',()=>{
+ assert.equal(expand('edgeApron=0').get('edgeApron'),'0');
+ assert.equal(expand('productionPreview=0').has('edgeApron'),false);
+ assert.equal(expand('productionPreview=0&edgeApron=1').get('edgeApron'),'1');
+});
+test('default perimeter with explicit remaining NEXT6 probes is exactly the previously exercised combined query',()=>{
+ const profile=expand('jungleDebrisPool=1&oniImpactPigment=1');
+ const explicit=expand('jungleDebrisPool=1&oniImpactPigment=1&edgeApron=1');
+ assert.deepEqual([...profile.entries()].sort(),[...explicit.entries()].sort());
+});
