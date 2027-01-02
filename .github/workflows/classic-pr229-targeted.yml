@@ -11,7 +11,7 @@ permissions:
   actions: read
 jobs:
   targeted:
-    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-wreck-preflight' || github.event.pull_request.head.ref == 'dot/qa-next5-compact-rail' || github.event.pull_request.head.ref == 'dot/qa-next5-nav-goal' || github.event.pull_request.head.ref == 'dot/qa-next5-tower-rubble-lit' || github.event.pull_request.head.ref == 'dot/release-190-unified' || github.event.pull_request.head.ref == 'dot/qa-190-next6-combined') && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-wreck-preflight' || github.event.pull_request.head.ref == 'dot/qa-next5-compact-rail' || github.event.pull_request.head.ref == 'dot/qa-next5-nav-goal' || github.event.pull_request.head.ref == 'dot/qa-next5-tower-rubble-lit' || github.event.pull_request.head.ref == 'dot/release-190-unified' || github.event.pull_request.head.ref == 'dot/qa-190-next6-combined' || github.event.pull_request.head.ref == 'dot/qa-190-batch-terrain') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Phase9-All-Ults-HUD]' <<< "$subject"; then
+          if grep -Fq '[Next190-Batch-Terrain-Capture]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next190-batch-terrain-capture" >> "$GITHUB_OUTPUT"
+            echo "base=564c1fe94562ceeaa80b77f3eb2d8db3426b01d4" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase9-All-Ults-HUD]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=phase9-all-ults" >> "$GITHUB_OUTPUT"
             echo "base=dcf2e39d13e5f6f13f022d7b3ce58e9958fbe0a5" >> "$GITHUB_OUTPUT"
@@ -221,7 +225,12 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
           node --test tests/classic-production-preview.test.mjs
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-diagnostic" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-batch-terrain-capture" ]; then
+            git cat-file -e 521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac^{commit} || git fetch --no-tags --depth=1 origin 521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac
+            git worktree add --detach "$RUNNER_TEMP/lc-190-batch" 564c1fe94562ceeaa80b77f3eb2d8db3426b01d4
+            node --test tests/smart-combat-ui/character-combat-package/next190-batch-capture-source.test.cjs
+            QA_REPO_ROOT="$RUNNER_TEMP/lc-190-batch" node tests/smart-combat-ui/character-combat-package/run-next190-batch-terrain-capture.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-diagnostic" ]; then
             node tests/smart-combat-ui/character-combat-package/run-phase9-terrain-diagnostic.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-revalidate" ]; then
             node --test tests/smart-combat-ui/character-combat-package/oni-default.test.mjs
@@ -303,7 +312,9 @@ jobs:
       - name: Execute selected exact native test
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-all-ults" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-batch-terrain-capture" ]; then
+            QA_REPO_ROOT="$RUNNER_TEMP/lc-190-batch" node tests/smart-combat-ui/character-combat-package/run-next190-batch-terrain-capture.cjs
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-all-ults" ]; then
             set +e
             QA_UI_OUT="$QA_ECONOMY_OUT/hud-layout" node tests/smart-combat-ui/character-combat-package/battle-notice-layout.cjs
             ui_status=$?
