@@ -364,11 +364,53 @@
     const t=el(id);
     if (t.textContent!==String(v)) t.textContent=v;
   }
+  // Stock quick-offer and owned-list identity are the only triggers. This
+  // presentation lane never changes item authority or any active gesture.
+  let counterOfferToken=null,counterOwnedToken=null;
+  function compactCounterPassive(item,en){
+    if(item.counter==='ward'){
+      const pct=Math.round(100-strategyCounterDamage(100,false,true,false,true));
+      return (en?'Enemy ult damage −':'Урон вражеских ульт −')+pct+'%';
+    }
+    if(item.counter==='pierce'){
+      const withPierce=Math.round(strategyCounterDamage(100,true,false,true,false)),withoutPierce=Math.round(strategyCounterDamage(100,true,false,false,false));
+      return en?'Through shield: '+withPierce+'% vs '+withoutPierce+'% damage':'Урон сквозь щит: '+withPierce+'% вместо '+withoutPierce+'%';
+    }
+    return '';
+  }
+  function syncCounterPresentation(){
+    const offer=quickOfferShown;
+    if(offer!==counterOfferToken&&!quickOfferPointer){
+      const item=offer?ITEMS[offer.id]:null;
+      if(!item?.counter)counterOfferToken=offer;
+      else if(offer.en===(document.documentElement.lang==='en')&&quickOffer&&!quickOffer.hidden&&Number(quickOffer.dataset.offer)===offer.id&&Number(quickOffer.dataset.preferred)===offer.preferred&&quickOffer.dataset.offerKind===(offer.fallback?'available':'recommended')){
+        const en=offer.en,full=shopItemPassive(item,en),compact=compactCounterPassive(item,en),stockStats=shopItemStats(item,en);
+        const stats=quickOffer.querySelector('.lc-quick-offer-stats'),aria=quickOffer.getAttribute('aria-label'),title=quickOffer.title;
+        if(stats&&full&&compact&&stats.textContent===stockStats&&aria?.endsWith(' · '+stockStats)&&title.startsWith(aria)){
+          const nextAria=aria+' · '+full;
+          stats.textContent=stockStats+' · '+compact;quickOffer.setAttribute('aria-label',nextAria);quickOffer.title=nextAria+title.slice(aria.length);counterOfferToken=offer;
+        }
+      }
+    }
+    if(!shopRefresh||shopEvolutionTab||!tacticsEnabled()){counterOwnedToken=null;return;}
+    const en=document.documentElement.lang==='en',old=counterOwnedToken;
+    if(old&&old.refresh===shopRefresh&&old.counterTab===shopCounterTab&&old.inventory===inventory&&old.count===inventory.length&&old.en===en)return;
+    const token={refresh:shopRefresh,counterTab:shopCounterTab,inventory,count:inventory.length,en};
+    const item=inventory.find(x=>x.counter==='pierce');if(!item){counterOwnedToken=token;return;}
+    const view=el('classicShopLoadout'),key=inventory.map(x=>ITEMS.indexOf(x)).join(',')+'|'+(en?'en':'ru');
+    if(!view||view.dataset.key!==key)return;
+    const info=view.querySelector('[data-owned-item="'+ITEMS.indexOf(item)+'"] small'),full=shopItemPassive(item,en);
+    if(!info||!full||info.title!==full||info.getAttribute('aria-label')!==full)return;
+    const compact=compactCounterPassive(item,en);
+    if(info.textContent!==compact)info.textContent=compact;
+    counterOwnedToken=token;
+  }
   let last=0,hero;
   function tick() {
     const now=performance.now();
     if (!inMatch || !player || now-last<66) return;
     last=now;
+    syncCounterPresentation();
     if (hero!==player) {
       hero=player;
       put('lcName', player.name);
