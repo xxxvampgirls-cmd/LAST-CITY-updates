@@ -1,3 +1,4 @@
+// Only the corrected Foley witness is selected in this run; retain prior independent results.
 'use strict';
 const path=require('node:path'),fs=require('node:fs'),os=require('node:os'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');
 const root=path.resolve(process.env.GITHUB_WORKSPACE||path.join(__dirname,'../../..')),out=path.resolve(process.env.QA_ECONOMY_OUT||'qa-sync-evidence'),scratch=process.env.RUNNER_TEMP||os.tmpdir(),pre=process.argv.includes('--verify-routes');
