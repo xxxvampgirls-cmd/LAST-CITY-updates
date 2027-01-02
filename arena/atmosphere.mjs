@@ -185,6 +185,8 @@ export function createAtmosphere(B,scene,mobile,fast){
   shoalSurface=createRiverSurfaceLookup(positions,idx);shoalWater=mesh;
  }
  const pulses=[],nearby={combatFx:pulses};
+ let lastBankX=NaN,lastBankZ=NaN,lastBankTime=0;
+ const bankWake=living&&new URLSearchParams(globalThis.location?.search).get('phase9')!=='0';
  const cinema=living&&new URLSearchParams(globalThis.location?.search).get('phase8')!=='0';
  const jade=living&&['phase5','productionPreview'].every(k=>new URLSearchParams(globalThis.location?.search).get(k)==='1');
  const livingNight=new URLSearchParams(globalThis.location?.search).get('livingNightWest')==='1';
@@ -363,6 +365,23 @@ export function createAtmosphere(B,scene,mobile,fast){
  // Keep room for combat effects. No world particles on the tactical overview.
  const gardenRange=!fast&&w.groves&&v.cw/v.scale<1250;
  const shoalReady=shoalSurfaceEnabled&&shoalSurface&&shoalWater&&!shoalWater.isDisposed?.();
+ if(bankWake&&gardenRange&&shoalReady&&w.index===0&&v.player?.hp>0&&w.river?.stream&&w.river.blocked){
+  const {x,y:z}=v.player,dt=t-lastBankTime,dx=x-lastBankX,dz=z-lastBankZ,d=Math.hypot(dx,dz);
+  lastBankTime=t;lastBankX=x;lastBankZ=z;
+  if(dt>0&&dt<.25&&d>dt*12&&d<dt*320&&Math.abs(x-cam.x)<v.cw/v.scale*.65&&Math.abs(z-cam.y)<v.cw/v.scale*.65){
+   const q=w.river.stream((x+z)*.5),span=Math.hypot(q.x-x,q.y-z);
+   if(span>1&&span<74&&!w.river.bridges?.some(b=>Math.hypot(b.x-x,b.y-z)<94)){
+    const nx=(q.x-x)/span,nz=(q.y-z)/span;
+    for(let j=0;j<4&&blue.n<blue.max*.75;j++){
+     const u=(t*1.9+j*.25)%1,h=span*.53+u*10;
+     const X=x+nx*h-dx/d*u*13,Z=z+nz*h-dz/d*u*13;
+     if(!w.river.blocked(X,Z))continue;
+     const surface=shoalSurface(X,Z);if(!Number.isFinite(surface))continue;
+     put(blue,X,surface+.21+.75*Math.sin(u*Math.PI),Z,.36*(1-u),.18,1.8+u*3,0,-Math.atan2(nz,nx),0);
+    }
+   }
+  }
+ }else lastBankX=NaN;
  if(gardenRange){
   const radius=Math.min(560,v.cw/v.scale*.64);
   if(polish){

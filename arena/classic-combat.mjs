@@ -144,6 +144,9 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
  const oniImpactPigment=polish&&new URLSearchParams(globalThis.location?.search).get('oniImpactPigment')==='1';
  let oniShardBlendMode=B.Engine.ALPHA_ADD;
  const layered=polish&&new URLSearchParams(globalThis.location?.search).get('phase4')==='1';
+ const signature=layered&&new URLSearchParams(globalThis.location?.search).get('phase9')!=='0';
+ // Per-hero follow-through: elevation and roll at mid-swing.
+ const sweepHeight=[5,8,2,-3,7,-5,4,10,-2,6],sweepRoll=[.20,-.32,.11,.04,-.18,.36,-.24,.44,-.06,.29];
  const cinematic=layered&&new URLSearchParams(globalThis.location?.search).get('phase8')!=='0';
  const colors=['#ff7fa2','#56eaff','#ffbc62','#c4fc8c','#ffcf5c','#c19aff','#ef68ce','#66ffcd','#51a6ff','#ff6748','#ffd67e'];
  const arcs=new Map(),bits=new Map();
@@ -227,15 +230,17 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
      const stroke=polish?s*s*(3-2*s):s;
      if(follow>0){
       const edge=pool(style,true),yaw=-angle+1.09*(1-stroke);
-      const bank=layered?.13+.22*Math.sin(stroke*Math.PI):.13;
-      put(edge,x,y+23,z,size,22*stroke*follow,size*light,0,yaw,bank);
+      const lift=signature?Math.sin(stroke*Math.PI):0;
+      const handY=y+23+(sweepHeight[style]||0)*lift;
+      const bank=(layered?.13+.22*Math.sin(stroke*Math.PI):.13)+(sweepRoll[style]||0)*lift;
+      put(edge,x,handY,z,size,22*stroke*follow,size*light,0,yaw,bank);
       if(layered&&stroke>.2&&edge.n<edge.max/2){
        const tip=.87*size;
        if(cinematic&&edge.n+1<edge.max/2){
         const lag=(1-stroke)*.38+.11,fade=follow*Math.sin(stroke*Math.PI);
-        put(edge,x,y+21,z,size*.73,11*fade*light,size*.73,lag*.3,yaw+lag,bank-.28);
+        put(edge,x,handY-2,z,size*.73,11*fade*light,size*.73,lag*.3,yaw+lag,bank-.28);
        }
-       put(edge,x,y+22,z,tip,5*follow*stroke,tip*light,0,yaw+.16,bank-.1);
+       put(edge,x,handY-1,z,tip,5*follow*stroke,tip*light,0,yaw+.16,bank-.1);
       }
      }
     }

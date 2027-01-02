@@ -1088,7 +1088,7 @@ if(g){
   }if(localLight){let e=v.effects?.[0];localLight.intensity=e?e.life*.75:0;if(e)localLight.position.set(e.x,26,e.y);
    if(pulseEnabled){
     localLight.diffuse.set(.4,.7,1);
-    let peak=0;
+    let peak=0,winner=null,winnerPhase=0;
     for(const f of v.combatFx||[]){
      if(f.mode!=='ultimate'||!castColors[f.style]||!f.a)continue;
      const dt=(1-f.life)*f.max-f.windup;
@@ -1097,7 +1097,11 @@ if(g){
      const envelope=cineLight&&groundPulse?Math.sin(Math.PI*Math.sqrt(u))*(1-.44*u):null;
      const power=(envelope??(groundPulse?Math.min(1,u/.12)*(1-u)*(1-u)*1.15:Math.sin(Math.PI*Math.sqrt(u))))*(v.quietLight?.22:.72);
      if(power<=peak)continue;
-     peak=power;localLight.diffuse.copyFrom(castColors[f.style]);
+     peak=power;winner=f;winnerPhase=u;
+    }
+    if(winner){
+     const f=winner,u=winnerPhase,dt=u*.36;
+     localLight.diffuse.copyFrom(castColors[f.style]);
      const d=f.cone?Math.min(85,f.reach*.36)*(cineLight?u*(2-u):u):0;
      const lx=f.a.x+d*Math.cos(f.angle||0),lz=f.a.y+d*Math.sin(f.angle||0);
      const ground=groundPulse&&w.index===0&&classic?.height?classic.height(lx,lz):0;

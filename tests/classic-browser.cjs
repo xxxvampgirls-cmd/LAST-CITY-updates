@@ -180,11 +180,11 @@ const server=require('http').createServer((req,res)=>{
   await p.close();assert.deepEqual(errors,[]);
  }
  // Run the new LAB path after both unmodified baseline gates.
- if(process.env.CI||process.env.NEXT_CONTROLS)for(const phase of [7,8]){
+ if(process.env.CI||process.env.NEXT_CONTROLS)for(const phase of [8,9]){
   const p=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true,recordVideo:{dir:'combat-video',size:{width:844,height:390}}});
   const video=p.video();
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(new URL(phase===8?'/' : '?phase8=0',process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
+  await p.goto(new URL(phase===9?'/' : '?phase9=0',process.env.CLASSIC_URL||'http://127.0.0.1:8721/').href,{timeout:90000});
   await p.evaluate(()=>{document.getElementById('classicQuality').value='Low';selected=3;begin('classic',1)});
   await p.waitForFunction(()=>time>1&&nextControls&&phase3&&ultimateAimReady(),null,{timeout:120000});
   const info=await p.evaluate(()=>({heroes:heroes.length,hero:player.spec.name,cone:ultimateAimDirectional(),time}));
@@ -213,7 +213,7 @@ const server=require('http').createServer((req,res)=>{
   }));
   console.log('[sakura controls]',phase,JSON.stringify(layout));
   const r=await b.boundingBox();assert(r&&r.width>0);
-  if(phase===8){
+  if(phase===9){
    await p.mouse.move(r.x+r.width/2,r.y+r.height/2);await p.mouse.down();
    const cancel=await p.evaluate(()=>{const r=ultimateAimCancelTarget.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,w:r.width}});
    assert.ok(cancel.w>0);
@@ -232,7 +232,7 @@ const server=require('http').createServer((req,res)=>{
   await p.waitForFunction(()=>window.classicHUD.dayNight==='night',null,{timeout:5000});
   await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
   await shot('night');
-  if(phase===7){await p.close();await video.saveAs('sakura-p7.webm');assert.deepEqual(errors,[]);continue}
+  if(phase===8){await p.close();await video.saveAs('sakura-p8.webm');assert.deepEqual(errors,[]);continue}
   for(const item of layout.filter(x=>x.enabled&&x.clear&&x.skill!=='ult')){
    const button=p.locator('button[data-skill="'+item.skill+'"]').first();
    if(await button.isEnabled())await button.tap({timeout:5000});
@@ -244,7 +244,7 @@ const server=require('http').createServer((req,res)=>{
    return {time,over,score,cast,bases:bases.map(b=>b.hp),heroes:heroes.length}
   });
   console.log('[next-controls] match',result);assert.ok(result.over);assert.deepEqual(errors,[]);
-  await p.close();await video.saveAs('sakura-p8.webm');
+  await p.close();await video.saveAs('sakura-p9.webm');
  }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
