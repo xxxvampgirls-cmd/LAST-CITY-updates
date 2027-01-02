@@ -14,7 +14,7 @@ function fixture(query){
  };
  try{
  const update=combat(B,{getEngine:()=>({getFps:()=>60})},batch,(s,...m)=>calls.push({name:s.name,kind:s.mesh.kind||'ribbon',m}),{name:'sparks',mesh:{}},{name:'debris',mesh:{}},true);
- return {frame(fx,recognized=fx){calls.length=0;update({combatFx:fx,cam:{x:100,y:100},time:4,fxBudget:'Ultra',premiumOniWaves:new Set(recognized)},()=>0);return structuredClone(calls)},
+ return {frame(fx,recognized=fx,heavies=[]){calls.length=0;update({combatFx:fx,cam:{x:100,y:100},time:4,fxBudget:'Ultra',premiumOniWaves:new Set(recognized),premiumHeavyAccents:new Set(heavies)},()=>0);return structuredClone(calls)},
   blend(kind,name='fx 3'){return resources.find(r=>(r.mesh.kind||'ribbon')===kind&&r.name===name)?.mat.alphaMode},
   resources,changes};
  }finally{globalThis.location=prior}
@@ -39,4 +39,14 @@ test('when no eligible cast remains restore original material id without realloc
  assert.equal(shard.mat.alphaMode,2);let n=a.changes.length;a.frame([cast]);assert.equal(a.changes.length,n);
  const len=a.resources.length;a.frame([]);assert.equal(shard.mat.alphaMode,1);assert.equal(a.resources.length,len);
  a.frame([cast]);assert.equal(shard.mat.alphaMode,2);assert.equal(a.resources.length,len);
+});
+
+test('the actual synchronized heavy hit inside the recognized cone may share pigment; unrelated contacts keep additive',()=>{
+ const a=fixture(flag),age=(1-cast.life)*cast.max-cast.windup;
+ const linked={...other,a:{x:145,y:100},life:1-age/.48,angle:0};
+ const baseline=fixture(base);assert.deepEqual(baseline.frame([cast,linked],[cast],[linked]),a.frame([cast,linked],[cast],[linked]));
+ assert.equal(a.blend('shard'),2);assert.equal(a.blend('ribbon'),1);
+ for(const bad of [{...linked,a:{x:50,y:100}},{...linked,a:{x:500,y:100}},{...linked,life:.95},{...linked,angle:Math.PI}]){a.frame([cast,bad],[cast],[bad]);assert.equal(a.blend('shard'),1)}
+ a.frame([cast,linked],[cast],[]);assert.equal(a.blend('shard'),1);
+ a.frame([cast,linked,charging],[cast],[linked]);assert.equal(a.blend('shard'),1);
 });

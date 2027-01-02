@@ -35,6 +35,7 @@ export async function captureOniImpactPigment(p,output,head){
    got={name,phase,image:canvas.toDataURL('image/png').split(',')[1],authority:snapshot(),clock:renderClock,resolution:[canvas.width,canvas.height],
     mode:cam3.mode,view:Array.from(cam3.getViewMatrix().m),projection:Array.from(cam3.getProjectionMatrix().m),position:cam3.position.asArray(),
     dayNight:modernRenderer.info().dayNight,pose:scene.meshes.filter(m=>m.skeleton&&m.isEnabled()&&m.isVisible&&m.getTotalVertices()>0).map(m=>[m.uniqueId,Array.from(m.getWorldMatrix().m),Array.from(m.skeleton.getTransformMatrices(m))]).sort((a,b)=>a[0]-b[0]),
+    actualStyle3:fx.filter(f=>f.style===3).map(f=>({mode:f.mode,reach:f.reach,max:f.max,age:f.max-f.life,angle:f.angle,at:f.a&&[f.a.x,f.a.y]})),factory:window.premiumEffectFactoryInspect?.(),
     lighting:scene.lights.map(l=>[l.id,l.isEnabled(),l.intensity,l.diffuse?.asArray(),l.position?.asArray(),l.direction?.asArray()]),exposure:scene.imageProcessingConfiguration.exposure,
     resources:[scene.meshes.length,scene.materials.length,scene.textures.length,scene.lights.length],draws:engine._drawCalls.current,indices:scene.getActiveIndices(),
     mesh:{id:mesh.uniqueId,materialId:mesh.material.uniqueId,alphaMode:mesh.material.alphaMode,alpha:mesh.material.alpha,emissive:mesh.material.emissiveColor.asArray(),geometry:mesh.geometry.uniqueId,shader:mesh.subMeshes[0]?.effect?.defines??mesh.subMeshes[0]?._drawWrapper?.effect?.defines??null,count:n,matrices:Array.from(data.slice(0,n*16))},
@@ -64,9 +65,10 @@ export async function captureOniImpactPigment(p,output,head){
   warningPreserved:w.mesh.alphaMode===r.blendModes.add&&w.mesh.count>0&&w.mesh.alpha===.52,
   impactPigment:i.mesh.alphaMode===r.blendModes.combine&&i.mesh.count>0&&i.mesh.alpha===.52&&i.ribbon?.mode===r.blendModes.add,
   cleanup:r.castExpired&&c.mesh.alphaMode===r.blendModes.add,
+  actualHeavyCue:i.actualStyle3.some(f=>f.mode==='crush'&&f.reach===38&&f.max===.48)&&i.factory?.heavies>0&&i.factory?.oniWaves>0,
   sameExistingResource:[i,c].every(f=>['id','materialId','geometry','alpha','emissive'].every(k=>eq(f.mesh[k],w.mesh[k]))),
   sameTargetShader:typeof w.mesh.shader==='string'&&w.mesh.shader===i.mesh.shader,
   authority:facts(r,w,i,c)};
  }catch(e){r.errors.push(String(e.stack||e))}
- r.status=Object.values(r.gates).length===9&&Object.values(r.gates).every(Boolean)&&!r.errors.length?'ONI_IMPACT_PIGMENT_PASS_ART_DEVICE_PENDING':'HOLD';return r;
+ r.status=Object.values(r.gates).length===10&&Object.values(r.gates).every(Boolean)&&!r.errors.length?'ONI_IMPACT_PIGMENT_PASS_ART_DEVICE_PENDING':'HOLD';return r;
 }

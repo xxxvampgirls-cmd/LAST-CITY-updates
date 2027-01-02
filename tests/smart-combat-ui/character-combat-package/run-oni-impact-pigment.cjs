@@ -65,7 +65,7 @@ let browser,server,p;const generated=new Map();
  const rawFrames=report.blend.frames.every(f=>{const b=fs.readFileSync(path.join(output,f.name));return sha(b)===f.sha256&&b.readUInt32BE(16)===f.resolution[0]&&b.readUInt32BE(20)===f.resolution[1]});
  report.gates={exactRoutes,exactExternal,noError:!report.errors.length,nativeFrames:rawFrames&&report.blend.frames.length===3,actualBlend:report.blend.status==='ONI_IMPACT_PIGMENT_PASS_ART_DEVICE_PENDING'};
  report.status=Object.values(report.gates).every(Boolean)?'ONI_IMPACT_PIGMENT_PASS_ART_DEVICE_PENDING':'HOLD';save();
- console.log(JSON.stringify({gates:report.gates,blend:report.blend.gates,readyMs:B.readyMs,errors:report.blend.errors,hits:report.blend.hits,rows:report.blend.frames.map(f=>({name:f.name,phase:f.phase,draws:f.draws,indices:f.indices,mode:f.mesh.alphaMode,count:f.mesh.count}))}));if(report.status==='HOLD')process.exitCode=1;
+ console.log(JSON.stringify({gates:report.gates,blend:report.blend.gates,readyMs:B.readyMs,errors:report.blend.errors,hits:report.blend.hits,rows:report.blend.frames.map(f=>({name:f.name,phase:f.phase,draws:f.draws,indices:f.indices,mode:f.mesh.alphaMode,count:f.mesh.count,style3:f.actualStyle3,heavies:f.factory?.heavies,oniWaves:f.factory?.oniWaves}))}));if(report.status==='HOLD')process.exitCode=1;
  }catch(e){report.status='HOLD';report.error=e.stack;save();console.error(e.stack);process.exitCode=1}
  finally{await browser?.close();if(server)await new Promise(r=>server.close(r))}
 })()

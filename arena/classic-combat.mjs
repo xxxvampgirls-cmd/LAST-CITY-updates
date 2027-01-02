@@ -134,17 +134,22 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
  const tau=Math.PI*2;
  const update=(v,height)=>{
   if(oniImpactPigment){
-   // Preserve every charging/other same-style visual: the existing shared shard
-   // material may use pigment-preserving blending only for an isolated observed
-   // post-impact Oni wave. Keep the bright ribbon, stock telegraph and all geometry.
-   let post=false,other=false;
-   for(const f of v.combatFx||[]){
-    if(f?.style!==3)continue;
-    const age=(1-f.life)*f.max;
-    if(f.mode==='ultimate'&&f.cone===true&&v.premiumOniWaves?.has(f)&&f.life>0&&age>=f.windup&&age<f.max)post=true;
-    else other=true;
+   // Preserve charging and unrelated same-style visuals. The actual Oni hit
+   // also creates a stock heavy-contact cue (reach38/.48); it may share pigment
+   // only if the factory recognized it and its time/location/direction match
+   // this actual post-impact wave. The ribbon and all geometry stay stock.
+   const events=v.combatFx||[],wave=events.find(f=>f?.style===3&&f.mode==='ultimate'&&f.cone===true&&v.premiumOniWaves?.has(f)&&f.life>0&&(1-f.life)*f.max>=f.windup&&(1-f.life)*f.max<f.max);
+   let other=false;
+   if(wave){
+    const age=(1-wave.life)*wave.max-wave.windup;
+    for(const f of events){
+     if(f===wave||f?.style!==3||!f.mode&&!f.slash&&!f.destruction)continue;
+     const dx=(f.a?.x??Infinity)-wave.a.x,dz=(f.a?.y??Infinity)-wave.a.y,d=Math.hypot(dx,dz);
+     const linked=f.mode==='crush'&&f.reach===38&&f.max===.48&&v.premiumHeavyAccents?.has(f)&&f.life>0&&Math.abs((1-f.life)*f.max-age)<=1/30+1e-7&&d>1e-6&&d<=wave.reach&&dx*Math.cos(wave.angle)+dz*Math.sin(wave.angle)>=.2*d&&Math.cos(f.angle-wave.angle)>=.2;
+     if(!linked){other=true;break}
+    }
    }
-   oniShardBlendMode=post&&!other?B.Engine.ALPHA_COMBINE:B.Engine.ALPHA_ADD;
+   oniShardBlendMode=wave&&!other?B.Engine.ALPHA_COMBINE:B.Engine.ALPHA_ADD;
    const existing=bits.get(3)?.mat;
    if(existing&&existing.alphaMode!==oniShardBlendMode)existing.alphaMode=oniShardBlendMode;
   }

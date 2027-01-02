@@ -14,9 +14,9 @@
     }
   },
   "files": {
-    "capture-oni-impact-pigment.mjs": "7a32e752ab18ce1565221d0f2e4291d3ffc05e98cefc501dabe746f14f599876",
-    "run-oni-impact-pigment.cjs": "40c5e0284b45b802ce70b226c0fe39cfb51f386f8a8a61e11026b5ad2ed09866",
-    "oni-impact-pigment.test.mjs": "1c79ac1a3eb25ad041093e09f51a80fbe4327f77309079fbe24c1f6760d3912f"
+    "capture-oni-impact-pigment.mjs": "f65650691c5733822e0c1809954e026902ed37656a309dbc032df22a2c5614ab",
+    "run-oni-impact-pigment.cjs": "e77c11db22e2c8c465fc89e311f5cb182b2ba3c868693c080ca92c4b6cd564b5",
+    "oni-impact-pigment.test.mjs": "4b6f941869a84197f04fa2d59b2d7facd79091443317b01203a85205cd8c2b3b"
   },
   "indexBlob": "a771904a26e6dd52e45be8e5a780d7fbd301d937",
   "indexSha256": "b6b7d73214d4fff8f63e6de129ccaab9fa24f168808efc46c6d682a06b6820f9",
@@ -102,9 +102,9 @@
       "bytes": 168731
     },
     "classic-combat.mjs": {
-      "bytes": 17832,
-      "sha256": "8567eb770836512a763362dcde37b0c27573bb5827146266fd400fda04c9ba8a",
-      "blob": "72fdf5cb2a97af13acd50e81b4ac2cbe1da45a53"
+      "bytes": 18403,
+      "sha256": "510253dd38719f32aa800c6a9ce24b03e75b69a229f6d86caca71f02a4ca1fc8",
+      "blob": "a2af625efea6d2cd4cb8b2824ba7985fcf979f58"
     },
     "premium-effect-factory.mjs": {
       "blob": "c1cbb5c3ec22790e9b50ffa0d2774206acdbd256",
