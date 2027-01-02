@@ -116,6 +116,8 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
  const next=new URLSearchParams(globalThis.location?.search).get('nextControls')==='1';
  const polish=next&&new URLSearchParams(globalThis.location?.search).get('phase3')==='1';
  const oniRimPolish=polish&&new URLSearchParams(globalThis.location?.search).get('oniPerimeterContrast')==='1';
+ const oniImpactPigment=polish&&new URLSearchParams(globalThis.location?.search).get('oniImpactPigment')==='1';
+ let oniShardBlendMode=B.Engine.ALPHA_ADD;
  const layered=polish&&new URLSearchParams(globalThis.location?.search).get('phase4')==='1';
  const colors=['#ff7fa2','#56eaff','#ffbc62','#c4fc8c','#ffcf5c','#c19aff','#ef68ce','#66ffcd','#51a6ff','#ff6748','#ffd67e'];
  const arcs=new Map(),bits=new Map();
@@ -124,13 +126,28 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
   if(!map.has(style)){
    const mesh=cut?ribbon(B,scene):B.MeshBuilder.CreatePolyhedron('shard',{type:1,size:1},scene);
    const b=batch('fx '+style,mesh,colors[style]||colors[1],cut?12:80,.84);
-   b.mat.alphaMode=B.Engine.ALPHA_ADD;b.mat.alpha=cut?.73:.52;map.set(style,b);
+   b.mat.alphaMode=oniImpactPigment&&!cut&&style===3?oniShardBlendMode:B.Engine.ALPHA_ADD;b.mat.alpha=cut?.73:.52;map.set(style,b);
   }
   return map.get(style);
  }
  const smoke=batch('ash',B.MeshBuilder.CreateIcoSphere('dust',{radius:1,subdivisions:1},scene),'#896f60',40,.24);
  const tau=Math.PI*2;
  const update=(v,height)=>{
+  if(oniImpactPigment){
+   // Preserve every charging/other same-style visual: the existing shared shard
+   // material may use pigment-preserving blending only for an isolated observed
+   // post-impact Oni wave. Keep the bright ribbon, stock telegraph and all geometry.
+   let post=false,other=false;
+   for(const f of v.combatFx||[]){
+    if(f?.style!==3)continue;
+    const age=(1-f.life)*f.max;
+    if(f.mode==='ultimate'&&f.cone===true&&v.premiumOniWaves?.has(f)&&f.life>0&&age>=f.windup&&age<f.max)post=true;
+    else other=true;
+   }
+   oniShardBlendMode=post&&!other?B.Engine.ALPHA_COMBINE:B.Engine.ALPHA_ADD;
+   const existing=bits.get(3)?.mat;
+   if(existing&&existing.alphaMode!==oniShardBlendMode)existing.alphaMode=oniShardBlendMode;
+  }
   const quality=({Low:.35,Medium:.57,High:.82,Ultra:1})[v.fxBudget]||.7;
   const density=quality*(mobile?.7:1)*(scene.getEngine().getFps()<43?.55:1);
   const light=v.quietLight?.38:1;

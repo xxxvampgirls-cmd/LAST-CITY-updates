@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Fx-Blend-Native]' <<< "$subject"; then
+          if grep -Fq '[Oni-Impact-Pigment-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=oni-impact-pigment" >> "$GITHUB_OUTPUT"
+            echo "base=d5bfa8f1106522fa2143801cc9330adf57264c48" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Fx-Blend-Native]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=fx-blend" >> "$GITHUB_OUTPUT"
             echo "base=d5bfa8f1106522fa2143801cc9330adf57264c48" >> "$GITHUB_OUTPUT"
@@ -185,7 +189,10 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
           node --test tests/classic-production-preview.test.mjs
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "release190-match" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "oni-impact-pigment" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/oni-impact-pigment.test.mjs tests/smart-combat-ui/character-combat-package/oni-perimeter-contrast.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-oni-impact-pigment.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "release190-match" ]; then
             node --test tests/smart-combat-ui/character-combat-package/tower-rubble-lit.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-release190-match.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "next5-tower-rubble-lit" ]; then
