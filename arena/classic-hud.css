@@ -390,9 +390,14 @@ body.inmatch #stage .skills [data-command=ult]{--high:var(--aura,#b474dc);--flar
  body.inmatch #stage #petBattleHud{position:fixed;top:var(--top);left:calc(50% + 68px);bottom:auto;right:auto;width:clamp(104px,15vw,142px);z-index:7}
  body.inmatch #stage #petBattleHud summary{padding:4px 6px;min-height:34px;font-size:10px}
  body.inmatch #stage #petBattleStages{right:0;left:auto;top:100%;bottom:auto}
- body.inmatch #stage #classicHUD #lcLordObjective{position:fixed;top:calc(var(--top) + 36px);left:calc(50% + 68px);right:auto;width:clamp(104px,15vw,142px);min-width:0;min-height:30px;height:30px;display:flex;gap:3px;padding:3px 5px}
- body.inmatch #stage #classicHUD #lcLordObjective[hidden],body.inmatch #classicHUD #lcLordDetail,body.inmatch #classicHUD .lcLordLook{display:none}
- body.inmatch #classicHUD #lcLordTitle{font-size:10px;white-space:nowrap}
+ body.inmatch #stage #classicHUD #lcLordObjective{position:fixed;top:calc(var(--top) + 36px);left:calc(50% + 68px);right:auto;width:clamp(104px,15vw,142px);min-width:0;min-height:44px;height:44px;display:flex;gap:3px;padding:3px 5px}
+ body.inmatch #stage #classicHUD #lcLordObjective[hidden],body.inmatch #classicHUD .lcLordLook,body.inmatch #classicHUD .lcLordGlyph{display:none}
+ body.inmatch #classicHUD #lcLordTitle{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.inmatch #classicHUD #lcLordDetail{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:9px;line-height:1.08}
+ body.inmatch #stage #petBattleHud details[open]{z-index:4}
+ body.inmatch #stage #petBattleHud #petBattleUltimate{margin-top:46px}
+ body.inmatch #stage #petBattleHud:has(details[open]) #petBattleUltimate{visibility:hidden}
+ body.inmatch #stage #petBattleHud #petBattleLabel{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  body.inmatch #stage #lcStatus #classicQuickOffer{position:fixed;right:var(--right);top:calc(var(--top) + 41px)}
  body.inmatch #stage #cameraControls{top:calc(var(--top) + var(--map) + 6px);z-index:10}
  body.inmatch #stage #cameraControls:not(.expanded){display:block;width:auto}
