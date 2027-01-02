@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Next190-Batch-Terrain-Capture]' <<< "$subject"; then
+          if grep -Fq '[Next190-Batch-Native-Diagnostic]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next190-batch-native-diagnostic" >> "$GITHUB_OUTPUT"
+            echo "base=d9b46bc9acf78d0790e5aa992d97c20e06791060" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next190-Batch-Terrain-Capture]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next190-batch-terrain-capture" >> "$GITHUB_OUTPUT"
             echo "base=564c1fe94562ceeaa80b77f3eb2d8db3426b01d4" >> "$GITHUB_OUTPUT"
@@ -220,12 +224,21 @@ jobs:
         if: steps.fixture_scope.outputs.run == 'true'
         with:
           node-version: '22'
+      - uses: actions/download-artifact@v4
+        if: steps.fixture_scope.outputs.package == 'next190-batch-native-diagnostic'
+        with:
+          name: qa-next190-batch-terrain-capture
+          run-id: 53302539143
+          github-token: ${{ github.token }}
+          path: qa-batch-original-a
       - name: Exact source and preview regression
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
           node --test tests/classic-production-preview.test.mjs
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-batch-terrain-capture" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-batch-native-diagnostic" ]; then
+            node tests/smart-combat-ui/character-combat-package/run-next190-batch-diagnostic.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-batch-terrain-capture" ]; then
             git cat-file -e 521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac^{commit} || git fetch --no-tags --depth=1 origin 521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac
             git worktree add --detach "$RUNNER_TEMP/lc-190-batch" 564c1fe94562ceeaa80b77f3eb2d8db3426b01d4
             node --test tests/smart-combat-ui/character-combat-package/next190-batch-capture-source.test.cjs
@@ -312,7 +325,9 @@ jobs:
       - name: Execute selected exact native test
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-batch-terrain-capture" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-batch-native-diagnostic" ]; then
+            node tests/smart-combat-ui/character-combat-package/run-next190-batch-diagnostic.cjs
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-batch-terrain-capture" ]; then
             QA_REPO_ROOT="$RUNNER_TEMP/lc-190-batch" node tests/smart-combat-ui/character-combat-package/run-next190-batch-terrain-capture.cjs
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-all-ults" ]; then
             set +e
