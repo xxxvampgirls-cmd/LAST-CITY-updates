@@ -132,6 +132,8 @@ function decide({git,event,eventName,mergeSha,base=BASE}){
 // runtime. A previous complete run is reusable only with its own CI receipt
 // and ten genuinely executed successful generic jobs. Unknown => full.
 const REPO='xxxvampgirls-cmd/LAST-CITY-updates',HEAD_REF='dot/classic-1811-lab046-playable';
+const HEAD260='dot/qa-190-next6-combined',BASE260='dot/release-190-unified';
+const fixture260=p=>/^tests\/(?:factory-real-production(?:-[A-Za-z0-9_-]+)?|smart-combat-ui)\/.+/.test(p);
 const sha256=s=>/^[a-f0-9]{64}$/.test(s||'');
 const allGuardFiles=new Set([...guardFiles,'tests/classic-ci-reuse.test.cjs']);
 const REQUIRED_REAL_STEPS=Object.freeze({
@@ -146,10 +148,10 @@ const REQUIRED_REAL_STEPS=Object.freeze({
  'classic-stage (frame-pacing)':['Night Hunt and squirrel presentation','Foreground frame timing'],
  'classic-stage (minion-readability)':['Readable minions in mobile Sakura combat','Actual shader lifetime and preflight','Third-person camera and MOBA default','Recorded 3D match footage','Earned companion cosmetic showcase','Unified progression and legacy reward presentation']
 });
-function scopeFingerprint(git,merge){
+function scopeFingerprint(git,merge,scope){
  if(!sha(merge))throw Error('invalid exact merge for fingerprint');
  const data=git('ls-tree','-r','-z',merge),rows=data.split('\0');if(rows.pop()!=='')throw Error('incomplete generic tree');
- const entries=[];for(const row of rows){const i=row.indexOf('\t'),p=row.slice(i+1),m=row.slice(0,i);if(i<1||!p||p.includes('\\')||p.startsWith('/')||p.split('/').includes('..')||!/^\d{6} (?:blob|commit) [a-f0-9]{40}$/.test(m))throw Error('invalid fingerprint tree entry');if(!historicalFixture(p)&&!docs.has(p))entries.push(row);}
+ const entries=[];for(const row of rows){const i=row.indexOf('\t'),p=row.slice(i+1),m=row.slice(0,i);if(i<1||!p||p.includes('\\')||p.startsWith('/')||p.split('/').includes('..')||!/^\d{6} (?:blob|commit) [a-f0-9]{40}$/.test(m))throw Error('invalid fingerprint tree entry');if(scope==='pr260'?!fixture260(p):!historicalFixture(p)&&!docs.has(p))entries.push(row);}
  // The excluded paths are only test-only families and known coordination
  // notes. If any generic input references them, we cannot assume isolation.
  const findRefs=needles=>git('grep','-I','-l','-z','-F',...needles.flatMap(q=>['-e',q]),merge,'--','scripts','tests','.github/workflows',':(glob)arena/**/*.js',':(glob)arena/**/*.mjs',':(glob)arena/**/*.html',':(glob)arena/**/*.css').split('\0').filter(Boolean).map(x=>x.slice(x.indexOf(':')+1)).filter(p=>!historicalFixture(p)&&!allGuardFiles.has(p)&&!docs.has(p));
@@ -180,15 +182,22 @@ function readReuseReceipt(log,run,fp){
   return q.schema===2&&q.mode==='full'&&q.runId===run.id&&q.head===run.head_sha&&sha(q.head)&&sha(q.merge)&&sha256(q.fingerprint)&&q.fingerprint===fp.fingerprint&&q.arena===fp.arena&&q.workflow===fp.workflow?q:null;
  }catch{return null;}
 }
-async function findRecentGenericReceipt(api,fp,runId){
+async function findRecentGenericReceipt(api,fp,runId,scope){
  if(!api)return null;
  try{
-  const deadline=Date.now()+45000,list=await api('/actions/workflows/classic-browser.yml/runs?branch='+encodeURIComponent(HEAD_REF)+'&event=pull_request&status=success&per_page=8');
+  const deadline=Date.now()+45000,list=await api('/actions/workflows/classic-browser.yml/runs?branch='+encodeURIComponent(scope==='pr260'?HEAD260:HEAD_REF)+'&event=pull_request&status=success&per_page=8');
   for(const run of (list.workflow_runs??[]).slice(0,8)){
    if(Date.now()>deadline)return null;
-   if(!Number.isSafeInteger(run.id)||run.id===runId||run.status!=='completed'||run.conclusion!=='success'||run.event!=='pull_request'||run.name!=='Classic browser match'||run.path!==WORKFLOW||run.head_branch!==HEAD_REF||run.repository?.full_name!==REPO||run.head_repository?.full_name!==REPO||!sha(run.head_sha))continue;
+   if(!Number.isSafeInteger(run.id)||run.id===runId||run.status!=='completed'||run.conclusion!=='success'||run.event!=='pull_request'||run.name!=='Classic browser match'||run.path!==WORKFLOW||run.head_branch!==(scope==='pr260'?HEAD260:HEAD_REF)||run.repository?.full_name!==REPO||run.head_repository?.full_name!==REPO||!sha(run.head_sha))continue;
+   if(scope==='pr260'){
+    const prs=run.pull_requests;
+    if(!Array.isArray(prs)||prs.length!==1||prs[0].number!==260||prs[0].head?.ref!==HEAD260||prs[0].head?.sha!==run.head_sha||prs[0].base?.ref!==BASE260||!sha(prs[0].base?.sha))continue;
+    if(fp.parent!==run.head_sha||fp.base!==prs[0].base.sha)continue;
+    const repoMatches=r=>r?.full_name===REPO||r?.url==='https://api.github.com/repos/'+REPO;
+    if(!repoMatches(prs[0].head.repo)||!repoMatches(prs[0].base.repo))continue;
+   }
    try{const r=await api('/actions/runs/'+run.id+'/jobs?filter=latest');if(!validateFullJobs(r.jobs))continue;
-    const j=r.jobs.find(x=>x.name==='qa-scope'),log=await api('/actions/jobs/'+j.id+'/logs','text'),receipt=readReuseReceipt(log,run,fp);if(receipt)return receipt;
+    const j=r.jobs.find(x=>x.name==='qa-scope'),log=await api('/actions/jobs/'+j.id+'/logs','text'),receipt=readReuseReceipt(log,run,fp);if(receipt&&(scope!=='pr260'||(receipt.scope==='pr260'&&receipt.base===fp.base&&sha(receipt.base))))return receipt;
    }catch{/* missing/old/expired jobs or logs cannot be reused */}
   }
  }catch{/* fail closed */}
@@ -202,8 +211,38 @@ function actionsReader(token){
   if(!r.ok)throw Error('GitHub QA evidence unavailable '+r.status);return mode==='text'?r.text():r.json();
  };
 }
+// PR260 only: a fresh full receipt under this guard is required before any
+// reuse. No workflow, guard, doc, runtime or asset deltas are excluded.
+async function exact260Scope({git,pr,mergeSha,api}){
+ const head=pr.head.sha,eventBase=pr.base.sha;
+ if(![head,eventBase,mergeSha].every(sha)||git('rev-parse','HEAD').trim()!==mergeSha)throw Error('invalid exact PR260 identity');
+ const parents=rawParents(git,mergeSha);
+ if(parents.length!==2||parents[1]!==head||parents[0]!==eventBase)throw Error('PR260 exact merge parents mismatch');
+ const actualBase=parents[0],origin=git('config','--get','remote.origin.url').trim();
+ if(!/^https:\/\/github\.com\/xxxvampgirls-cmd\/LAST-CITY-updates(?:\.git)?\/?$/i.test(origin))throw Error('unexpected PR260 origin');
+ const ls=git('ls-remote','--exit-code','origin','refs/heads/'+BASE260).trim().split(/\s+/);
+ if(ls.length!==2||ls[0]!==actualBase||ls[1]!=='refs/heads/'+BASE260)throw Error('PR260 release tip mismatch');
+ const hp=rawParents(git,head);
+ if(hp.length!==1)throw Error('PR260 requires single head parent');
+ const parent=hp[0];
+ if(parent!==actualBase){
+  try{git('merge-base','--is-ancestor',actualBase,parent);}
+  catch(e){
+   if(!api)throw e;
+   const q=await api('/compare/'+actualBase+'...'+parent);
+   if(q.merge_base_commit?.sha!==actualBase||q.base_commit?.sha!==actualBase||q.behind_by!==0||!['ahead','identical'].includes(q.status))throw Error('PR260 parent ancestry unverified');
+  }
+ }
+ if(git('rev-parse',mergeSha+'^{tree}').trim()!==git('rev-parse',head+'^{tree}').trim()||parseDiff(git('diff','--name-status','-z','--no-renames',head,mergeSha,'--')).length)throw Error('PR260 merge differs from exact head tree');
+ const fp=scopeFingerprint(git,mergeSha,'pr260'),note=git('show','-s','--format=%B',head);
+ const rows=parseDiff(git('diff','--name-status','-z','--no-renames',parent,head,'--'));
+ const eligible=!releaseMarker(note)&&!releaseMarker(pr.title)&&!releaseMarker(pr.body)&&/\[CF-Pages-Skip\]/i.test(note)&&/\[skip render\]/i.test(note)&&rows.length>0&&rows.every(r=>['A','M'].includes(r.status)&&fixture260(r.path));
+ return {head,parent,base:actualBase,merge:mergeSha,...fp,scope:'pr260',eligible,relation:'exact authenticated release parent and head tree'};
+}
 async function exactCurrentScope({git,event,eventName,mergeSha,api}){
  const pr=event?.pull_request;
+ const is260=eventName==='pull_request'&&event?.number===260&&pr?.number===260&&pr.head?.repo?.full_name===REPO&&pr.base?.repo?.full_name===REPO&&pr.head.ref===HEAD260&&pr.base.ref===BASE260;
+ if(is260)return exact260Scope({git,pr,mergeSha,api});
  if(eventName!=='pull_request'||event?.number!==223||pr?.number!==223||pr.head?.repo?.full_name!==REPO||pr.base?.repo?.full_name!==REPO||pr.head.ref!==HEAD_REF||pr.base.ref!=='main')throw Error('not authorized exact PR223 scope');
  const head=pr.head.sha,eventBase=pr.base.sha;if(![head,eventBase,mergeSha].every(sha)||git('rev-parse','HEAD').trim()!==mergeSha)throw Error('invalid exact merge identity');
  const parents=rawParents(git,mergeSha);if(parents.length!==2||parents[1]!==head)throw Error('actual merge head mismatch');
@@ -229,10 +268,10 @@ async function main(){
   try{
    current=await exactCurrentScope({...context,api});
    if(current.eligible&&Number.isSafeInteger(id)){
-    const prior=await findRecentGenericReceipt(api,current,id);
+    const prior=await findRecentGenericReceipt(api,current,id,current.scope);
     if(prior)result={run_full:false,reason:'Exact immutable generic input fingerprint and all ten executed prior jobs verified; fixture only, NOT newly run',baselineRun:prior.runId,baselineHead:prior.head,baselineMerge:prior.merge,actualHead:current.head,actualMerge:current.merge,arenaTree:current.arena,identity:{relation:current.relation},fingerprint:current.fingerprint};
    }
-   if(Number.isSafeInteger(id))console.log('QA_REUSE_RECEIPT '+JSON.stringify({schema:2,mode:result.run_full?'full':'reused',runId:id,head:current.head,merge:current.merge,fingerprint:current.fingerprint,arena:current.arena,workflow:current.workflow}));
+   if(Number.isSafeInteger(id))console.log('QA_REUSE_RECEIPT '+JSON.stringify({schema:2,mode:result.run_full?'full':'reused',runId:id,scope:current.scope,base:current.base,head:current.head,merge:current.merge,fingerprint:current.fingerprint,arena:current.arena,workflow:current.workflow}));
   }catch(e){console.log('QA exact moving receipt unavailable; existing fail-closed guard retained: '+String(e.message).slice(0,200));}
  }catch(e){result.reason='scope initialization failed: '+e.message;}
  console.log(JSON.stringify(result));
