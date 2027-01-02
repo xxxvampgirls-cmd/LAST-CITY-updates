@@ -12,8 +12,8 @@
     }
   },
   "files": {
-    "run-next6-river-owner.cjs": "9fc112b5de83b8eb11ad82387a9c3e6b32a0cdc41fee2636b82b683dec098f54",
-    "capture-next6-river-owner.mjs": "d791e74b712a907825a390ef2d033aaf0ada0e80311a3799c00716fcc34c80c6"
+    "run-next6-river-owner.cjs": "0f3670a0cc1282ebcf178aea5e5eda6e21e38bb2d3303fbe009e83fc6c72fe76",
+    "capture-next6-river-owner.mjs": "0f701c1be12298494baa021369946b51acff9da2b1c19e43c99729428ec8c4de"
   },
   "indexBlob": "fb4bf0d582b238a0c0ce2dab8d0c4db16bad0192",
   "indexSha256": "8651de0061884e1aaf6dd8d2c1613a559cb678b0239f1d406d80d48344bf1fce",
@@ -77,7 +77,7 @@
     "terrainPrebake": "1"
   },
   "provenance": {
-    "scope": "Controlled legal style0 player cast near river, stock pending hit and actual HP drop, exact post-impact batch trace, isolated alpha A/B/A2 normal HUD; source unchanged."
+    "scope": "Controlled stock style0 real hit, exact owned ultimate slot alpha buffer A0/A/B/A2/A3; unrelated contact slots untouched, one temporary 1280-byte RGBA buffer, no new mesh/material/draw; source unchanged."
   },
   "query": "",
   "routes": {
