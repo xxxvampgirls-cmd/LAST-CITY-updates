@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
-import {premiumCombatFlag} from '../arena/premium-combat-profile.mjs';
+import {premiumCombatFlag,next6SakuraFlag} from '../arena/premium-combat-profile.mjs';
 const html=fs.readFileSync(new URL('../arena/index.html',import.meta.url),'utf8');
 const script=html.match(/<script>(\(\(\)=>\{const u=new URL\(location.href\),features=[\s\S]*?)<\/script>/)?.[1];
 assert.ok(script);
@@ -41,3 +41,40 @@ test('190.0 default profile has explicit diagnostic opt-outs, while old test URL
 });
 
 test('portrait quick buy is a reserved in-flow status row, not absolute overlays',()=>{const a=html.indexOf('@media(orientation:portrait){body.inmatch #stage #lcStatus #classicQuickOffer{position:static');assert.ok(a>=0);const css=html.slice(a,html.indexOf('</style>',a));assert.match(css,/right:auto;top:auto/);assert.match(css,/width:156px/);assert.match(css,/lc-quick-offer-stats\{grid-column:1\/-1;grid-row:3\}/);assert.equal(html.includes('function layoutPortraitQuickOffer'),false);});
+
+test('prospective NEXT6 defaults are active without manual flags',()=>{
+ const p=expand('');
+ assert.equal(p.get('edgeApron'),'1');
+ for(const k of ['jungleDebrisPool','jungleDebrisContact'])assert.equal(p.get(k),'1',k);
+ for(const k of ['edgeApronQA','jungleDebrisPoolQA','oniImpactPigment'])assert.equal(p.has(k),false,k);
+});
+test('perimeter default is reversible and does not change stock diagnostic profile',()=>{
+ assert.equal(expand('edgeApron=0').get('edgeApron'),'0');
+ assert.equal(expand('productionPreview=0').has('edgeApron'),false);
+ assert.equal(expand('productionPreview=0&edgeApron=1').get('edgeApron'),'1');
+});
+test('default perimeter with explicit remaining NEXT6 probes is exactly the previously exercised combined query',()=>{
+ const profile=expand('');
+ const explicit=expand('jungleDebrisPool=1&jungleDebrisContact=1&edgeApron=1');
+ assert.deepEqual([...profile.entries()].sort(),[...explicit.entries()].sort());
+});
+
+
+test('NEXT6 scope is Sakura only and fails closed for unknown map or explicit opt-out',()=>{
+ const flags=['jungleDebrisPool','jungleDebrisContact'];
+ const on=expand('');
+ for(const k of flags){assert.equal(next6SakuraFlag(on,k,0),true,k);for(const i of [1,2,3,null,undefined,'0'])assert.equal(next6SakuraFlag(on,k,i),false,k);
+  assert.equal(next6SakuraFlag(expand(k+'=0'),k,0),false,k);assert.equal(next6SakuraFlag(expand('productionPreview=0'),k,0),false,k);}
+ assert.equal(next6SakuraFlag(on,'framebench',0),false);
+ const engine=fs.readFileSync(new URL('../arena/babylon-engine.mjs',import.meta.url),'utf8');
+ assert.ok(engine.includes("next6SakuraFlag(settings,'jungleDebrisPool',w.index)"));
+ assert.ok(engine.includes("next6SakuraFlag(settings,'jungleDebrisContact',w.index)"));
+ assert.equal(on.has("oniImpactPigment"),false);assert.equal(expand("oniImpactPigment=1").get("oniImpactPigment"),"1");
+});
+
+test('prospective exact-profile static terrain is selected by the ordinary entry, never forced when explicitly off',()=>{
+ assert.equal(expand('').get('terrainPrebake'),'1');
+ assert.equal(expand('terrainPrebake=0').get('terrainPrebake'),'0');
+ assert.equal(expand('productionPreview=0').has('terrainPrebake'),false);
+ for(const k of ['terrainPrebakeCapture','groundTilesEarly','groundTilesAudit','oniImpactPigment','native'])assert.equal(expand('').has(k),false,k);
+});

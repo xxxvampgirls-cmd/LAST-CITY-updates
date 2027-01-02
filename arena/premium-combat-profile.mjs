@@ -6,3 +6,10 @@ export function premiumCombatFlag(search,key){
  if(q.has(key))return q.get(key)==='1';
  return FLAGS.has(key)&&q.get('premiumCombat')==='1'&&q.get('premiumEffectFactory')!=='0';
 }
+
+
+// NEXT6 is validated only in Sakura. Never infer unknown maps or enable QA flags.
+const NEXT6_SAKURA=new Set(['jungleDebrisPool','jungleDebrisContact']);
+export function next6SakuraFlag(search,key,worldIndex){
+ return worldIndex===0&&NEXT6_SAKURA.has(key)&&(search instanceof URLSearchParams?search:new URLSearchParams(search)).get(key)==='1';
+}

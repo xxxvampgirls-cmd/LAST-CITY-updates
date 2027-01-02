@@ -141,6 +141,8 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
  const next=new URLSearchParams(globalThis.location?.search).get('nextControls')==='1';
  const polish=next&&new URLSearchParams(globalThis.location?.search).get('phase3')==='1';
  const oniRimPolish=polish&&new URLSearchParams(globalThis.location?.search).get('oniPerimeterContrast')==='1';
+ const oniImpactPigment=polish&&new URLSearchParams(globalThis.location?.search).get('oniImpactPigment')==='1';
+ let oniShardBlendMode=B.Engine.ALPHA_ADD;
  const layered=polish&&new URLSearchParams(globalThis.location?.search).get('phase4')==='1';
  const cinematic=layered&&new URLSearchParams(globalThis.location?.search).get('phase8')!=='0';
  const colors=['#ff7fa2','#56eaff','#ffbc62','#c4fc8c','#ffcf5c','#c19aff','#ef68ce','#66ffcd','#51a6ff','#ff6748','#ffd67e'];
@@ -150,13 +152,33 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
   if(!map.has(style)){
    const mesh=cut?ribbon(B,scene):B.MeshBuilder.CreatePolyhedron('shard',{type:1,size:1},scene);
    const b=batch('fx '+style,mesh,colors[style]||colors[1],cut?12:80,.84);
-   b.mat.alphaMode=B.Engine.ALPHA_ADD;b.mat.alpha=cut?.73:.52;map.set(style,b);
+   b.mat.alphaMode=oniImpactPigment&&!cut&&style===3?oniShardBlendMode:B.Engine.ALPHA_ADD;b.mat.alpha=cut?.73:.52;map.set(style,b);
   }
   return map.get(style);
  }
  const smoke=batch('ash',B.MeshBuilder.CreateIcoSphere('dust',{radius:1,subdivisions:1},scene),'#896f60',40,.24);
  const tau=Math.PI*2;
  const update=(v,height)=>{
+  if(oniImpactPigment){
+   // Preserve charging and unrelated same-style visuals. The actual Oni hit
+   // also creates a stock heavy-contact cue (reach38/.48); it may share pigment
+   // only if the factory recognized it and its time/location/direction match
+   // this actual post-impact wave. The ribbon and all geometry stay stock.
+   const events=v.combatFx||[],wave=events.find(f=>f?.style===3&&f.mode==='ultimate'&&f.cone===true&&v.premiumOniWaves?.has(f)&&f.life>0&&(1-f.life)*f.max>=f.windup&&(1-f.life)*f.max<f.max);
+   let other=false;
+   if(wave){
+    const age=(1-wave.life)*wave.max-wave.windup;
+    for(const f of events){
+     if(f===wave||f?.style!==3||!f.mode&&!f.slash&&!f.destruction)continue;
+     const dx=(f.a?.x??Infinity)-wave.a.x,dz=(f.a?.y??Infinity)-wave.a.y,d=Math.hypot(dx,dz);
+     const linked=f.mode==='crush'&&f.reach===38&&f.max===.48&&v.premiumHeavyAccents?.has(f)&&f.life>0&&Math.abs((1-f.life)*f.max-age)<=1/30+1e-7&&d>1e-6&&d<=wave.reach&&dx*Math.cos(wave.angle)+dz*Math.sin(wave.angle)>=.2*d&&Math.cos(f.angle-wave.angle)>=.2;
+     if(!linked){other=true;break}
+    }
+   }
+   oniShardBlendMode=wave&&!other?B.Engine.ALPHA_COMBINE:B.Engine.ALPHA_ADD;
+   const existing=bits.get(3)?.mat;
+   if(existing&&existing.alphaMode!==oniShardBlendMode)existing.alphaMode=oniShardBlendMode;
+  }
   const quality=({Low:.35,Medium:.57,High:.82,Ultra:1})[v.fxBudget]||.7;
   const density=quality*(mobile?.7:1)*(scene.getEngine().getFps()<43?.55:1);
   const light=v.quietLight?.38:1;
