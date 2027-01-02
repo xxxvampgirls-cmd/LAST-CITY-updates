@@ -27,7 +27,31 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Phase9-All-Ults-HUD]' <<< "$subject"; then
+          if grep -Fq '[Phase9-Shrine-Surface-AB]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase9-shrine-surface" >> "$GITHUB_OUTPUT"
+            echo "base=dcf2e39d13e5f6f13f022d7b3ce58e9958fbe0a5" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase9-Scoped-Followup]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase9-scoped-followup" >> "$GITHUB_OUTPUT"
+            echo "base=0b0ef2821201b0bee0fda9f9f32f912c35fbde4c" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase9-Player-Spy-Motion]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase9-player-spy-motion" >> "$GITHUB_OUTPUT"
+            echo "base=fe45659c14abf69846023aeba57712c4b0fd2ef4" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase9-Ordinary-Match]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase9-ordinary-match" >> "$GITHUB_OUTPUT"
+            echo "base=fe45659c14abf69846023aeba57712c4b0fd2ef4" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase9-Player-Spy]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase9-player-spy" >> "$GITHUB_OUTPUT"
+            echo "base=96130ea8a7105e4d3115a05e5610b6b4a65b502b" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase9-Natural-Match]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase9-natural-match" >> "$GITHUB_OUTPUT"
+            echo "base=0b0ef2821201b0bee0fda9f9f32f912c35fbde4c" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase9-All-Ults-HUD]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=phase9-all-ults" >> "$GITHUB_OUTPUT"
             echo "base=dcf2e39d13e5f6f13f022d7b3ce58e9958fbe0a5" >> "$GITHUB_OUTPUT"
@@ -221,7 +245,20 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
           node --test tests/classic-production-preview.test.mjs
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-diagnostic" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-shrine-surface" ]; then
+            git fetch --no-tags --depth=1 origin 8333f989d1d065fa86c26c79b78e1844e01f45af
+            git worktree add --detach "$RUNNER_TEMP/lc-shrine-A" dcf2e39d13e5f6f13f022d7b3ce58e9958fbe0a5
+            git worktree add --detach "$RUNNER_TEMP/lc-shrine-B" 8333f989d1d065fa86c26c79b78e1844e01f45af
+            QA_SHRINE_ARM=baseline QA_REPO_ROOT="$RUNNER_TEMP/lc-shrine-A" QA_SHRINE_OUT="$QA_ECONOMY_OUT/preflight-A" node tests/factory-real-production-living-shrine/run-phase9-shrine-surface.cjs --verify-routes
+            QA_SHRINE_ARM=candidate QA_REPO_ROOT="$RUNNER_TEMP/lc-shrine-B" QA_SHRINE_OUT="$QA_ECONOMY_OUT/preflight-B" node tests/factory-real-production-living-shrine/run-phase9-shrine-surface.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-player-spy-motion" ]; then
+            git fetch --no-tags --depth=1 origin dcf2e39d13e5f6f13f022d7b3ce58e9958fbe0a5
+            QA_ECONOMY_OUT="$QA_ECONOMY_OUT/lobby-camera" node tests/smart-combat-ui/character-combat-package/run-phase9-lobby-camera.cjs --verify-routes
+            QA_ECONOMY_OUT="$QA_ECONOMY_OUT/motion" node tests/smart-combat-ui/character-combat-package/run-phase9-motion-proof.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-player-spy" ]; then
+            node --test scripts/player-spy.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-phase9-player-spy.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-diagnostic" ]; then
             node tests/smart-combat-ui/character-combat-package/run-phase9-terrain-diagnostic.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-revalidate" ]; then
             node --test tests/smart-combat-ui/character-combat-package/oni-default.test.mjs
@@ -303,7 +340,27 @@ jobs:
       - name: Execute selected exact native test
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-all-ults" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-shrine-surface" ]; then
+            set +e
+            QA_SHRINE_ARM=baseline QA_REPO_ROOT="$RUNNER_TEMP/lc-shrine-A" QA_SHRINE_OUT="$QA_ECONOMY_OUT/baseline" node tests/factory-real-production-living-shrine/run-phase9-shrine-surface.cjs
+            a_status=$?
+            QA_SHRINE_ARM=candidate QA_REPO_ROOT="$RUNNER_TEMP/lc-shrine-B" QA_SHRINE_OUT="$QA_ECONOMY_OUT/candidate" node tests/factory-real-production-living-shrine/run-phase9-shrine-surface.cjs
+            b_status=$?
+            node tests/factory-real-production-living-shrine/compare-phase9-shrine-surface.cjs "$QA_ECONOMY_OUT/baseline/receipt.json" "$QA_ECONOMY_OUT/candidate/receipt.json"
+            compare_status=$?
+            set -e
+            echo "Actual baseline=$a_status candidate=$b_status compare=$compare_status"
+            test "$a_status" -eq 0 && test "$b_status" -eq 0 && test "$compare_status" -eq 0
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-player-spy-motion" ]; then
+            set +e
+            QA_ECONOMY_OUT="$QA_ECONOMY_OUT/lobby-camera" node tests/smart-combat-ui/character-combat-package/run-phase9-lobby-camera.cjs
+            lobby_status=$?
+            QA_ECONOMY_OUT="$QA_ECONOMY_OUT/motion" node tests/smart-combat-ui/character-combat-package/run-phase9-motion-proof.cjs
+            motion_status=$?
+            set -e
+            echo "Independent lobby/camera/notice=$lobby_status; actual motion=$motion_status"
+            test "$lobby_status" -eq 0 && test "$motion_status" -eq 0
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-all-ults" ]; then
             set +e
             QA_UI_OUT="$QA_ECONOMY_OUT/hud-layout" node tests/smart-combat-ui/character-combat-package/battle-notice-layout.cjs
             ui_status=$?
