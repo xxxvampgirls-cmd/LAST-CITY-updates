@@ -73,10 +73,10 @@ test('stale event base requires authenticated exact ancestry, not merely an asse
  const e=exactFixture();e.event.pull_request.head.repo.full_name='other/repo';await assert.rejects(()=>exactCurrentScope(e),/not authorized/);
 });
 
-const HEAD260='dot/qa-190-next6-combined',BASE260='dot/release-190-unified';
+const HEAD260='dot/qa-190-next6-combined',BASE260='dot/release-190-unified',REPO260_ID=1494990920;
 function exact260({opts={},parent=MAIN,mergeTree=A,headTree=A,remote=MAIN,base=MAIN,changes='A\0tests/smart-combat-ui/next.cjs\0',mainChanges='',note='Scoped native fixture [CF-Pages-Skip] [skip render]'}={}){
  const ctx=exactFixture({base,changes,mainChanges,note,...opts});
- const p=ctx.event.pull_request;p.number=ctx.event.number=260;p.head.ref=HEAD260;p.base.ref=BASE260;
+ const p=ctx.event.pull_request;p.number=ctx.event.number=260;p.head.ref=HEAD260;p.base.ref=BASE260;p.head.repo.id=p.base.repo.id=REPO260_ID;
  const git=ctx.git;
  ctx.git=(...a)=>{
   if(a[0]==='ls-remote')return remote+'\trefs/heads/'+BASE260;
@@ -106,8 +106,8 @@ test('PR260 fingerprint never excludes workflows, guard, or notes; excludes only
  for(const key of ['workflow','guard','doc'])assert.notEqual(a.fingerprint,make({[key]:Y}).fingerprint);
 });
 test('PR260 receipt requires exact branch, PR identity, run metadata, full real all-ten jobs and scope-specific receipt',async()=>{
- const pr={number:260,head:{ref:HEAD260,sha:H,repo:{full_name:repo}},base:{ref:BASE260,sha:MAIN,repo:{full_name:repo}}};
- const r={...run,head_branch:HEAD260,pull_requests:[pr]}, q={...receipt,scope:'pr260',base:MAIN};
+ const pr={number:260,head:{ref:HEAD260,sha:H,repo:{id:REPO260_ID,full_name:repo}},base:{ref:BASE260,sha:MAIN,repo:{id:REPO260_ID,full_name:repo}}};
+ const r={...run,head_branch:HEAD260,pull_requests:[pr],repository:{id:REPO260_ID,full_name:repo},head_repository:{id:REPO260_ID,full_name:repo}}, q={...receipt,scope:'pr260',base:MAIN};
  const fn=(r0=r,q0=q,j0=jobs)=>async(path,mode)=>{if(path.includes('/runs?')){assert.match(path,/dot%2Fqa-190-next6-combined/);return {workflow_runs:[r0]};}if(path.endsWith('/jobs?filter=latest'))return {jobs:j0};if(mode==='text')return 'QA_REUSE_RECEIPT '+JSON.stringify(q0);throw Error(path);};
  assert.equal((await findRecentGenericReceipt(fn(),{...fp,parent:H,base:MAIN},999,'pr260')).runId,123);
  for(const r0 of [{...r,pull_requests:[]},{...r,head_branch:run.head_branch},{...r,pull_requests:[{...pr,number:223}]},{...r,pull_requests:[{...pr,base:{...pr.base,ref:'main'}}]},{...r,pull_requests:[{...pr,head:{...pr.head,sha:Y}}]}])assert.equal(await findRecentGenericReceipt(fn(r0),{...fp,parent:H,base:MAIN},999,'pr260'),null);
@@ -118,8 +118,8 @@ test('PR260 receipt requires exact branch, PR identity, run metadata, full real 
 });
 
 test('PR260 diagnostics distinguish exact rejection stages without raw API data or widening predicates',async()=>{
- const pr={number:260,head:{ref:HEAD260,sha:H,repo:{full_name:repo}},base:{ref:BASE260,sha:MAIN,repo:{full_name:repo}}};
- const r={...run,head_branch:HEAD260,pull_requests:[pr]},q={...receipt,scope:'pr260',base:MAIN},f={...fp,parent:H,base:MAIN};
+ const pr={number:260,head:{ref:HEAD260,sha:H,repo:{id:REPO260_ID,full_name:repo}},base:{ref:BASE260,sha:MAIN,repo:{id:REPO260_ID,full_name:repo}}};
+ const r={...run,head_branch:HEAD260,pull_requests:[pr],repository:{id:REPO260_ID,full_name:repo},head_repository:{id:REPO260_ID,full_name:repo}},q={...receipt,scope:'pr260',base:MAIN},f={...fp,parent:H,base:MAIN};
  const secret='PRIVATE_TOKEN_SHOULD_NEVER_APPEAR',normalLog='QA_REUSE_RECEIPT '+JSON.stringify(q);
  const mk=(list=[r],jobRows=jobs,log=normalLog,stage='')=>async(path,mode)=>{
   if(path.includes('/runs?')){if(stage==='list')throw Error(secret);return {workflow_runs:list};}
@@ -145,4 +145,20 @@ test('recognized PR260 eligibility diagnostics do not relax scope or release che
   const q=await exactCurrentScope(exact260(opts));assert.equal(q.eligible,false);assert.equal(q.ineligibleReason,why);
  }
  const a=await exactCurrentScope(exact260());assert.equal(a.eligible,true);assert.equal(a.ineligibleReason,null);
+});
+
+test('PR260 actual moving associated head is accepted only as exact authenticated current head, never as the tested old run head', async()=>{
+ const current=Y, pr={number:260,head:{ref:HEAD260,sha:current,repo:{id:REPO260_ID,url:'https://api.github.com/repos/'+repo}},base:{ref:BASE260,sha:MAIN,repo:{id:REPO260_ID,url:'https://api.github.com/repos/'+repo}}};
+ const r={...run,head_branch:HEAD260,pull_requests:[pr],repository:{id:REPO260_ID,full_name:repo},head_repository:{id:REPO260_ID,full_name:repo}};
+ const q={...receipt,scope:'pr260',base:MAIN}, f={...fp,head:current,parent:H,base:MAIN};
+ const mk=(run0=r,q0=q,jobRows=jobs)=>async(path,mode)=>path.includes('/runs?')?{workflow_runs:[run0]}:path.endsWith('/jobs?filter=latest')?{jobs:jobRows}:mode==='text'?'QA_REUSE_RECEIPT '+JSON.stringify(q0):null;
+ const d={events:[]};assert.equal((await findRecentGenericReceipt(mk(),f,999,'pr260',d))?.head,H);assert.deepEqual(d.events,[{code:'pr-head-current-authenticated',runId:123},{code:'accepted',runId:123}]);
+ for(const v of [undefined,null,'bad',X,[current]])assert.equal(await findRecentGenericReceipt(mk({...r,pull_requests:[{...pr,head:{...pr.head,sha:v}}]}),f,999,'pr260'),null);
+ for(const head of [undefined,null,X])assert.equal(await findRecentGenericReceipt(mk(),{...f,head},999,'pr260'),null);
+ for(const key of ['repository','head_repository'])for(const id of [undefined,0,123])assert.equal(await findRecentGenericReceipt(mk({...r,[key]:{id,full_name:repo}}),f,999,'pr260'),null);
+ for(const key of ['head','base'])for(const id of [undefined,0,123])assert.equal(await findRecentGenericReceipt(mk({...r,pull_requests:[{...pr,[key]:{...pr[key],repo:{...pr[key].repo,id}}}]}),f,999,'pr260'),null);
+ for(const patch of [{head:current},{base:STALE},{mode:'reused'},{fingerprint:'2'.repeat(64)},{arena:X},{workflow:X}])assert.equal(await findRecentGenericReceipt(mk(r,{...q,...patch}),f,999,'pr260'),null);
+ assert.equal(await findRecentGenericReceipt(mk(),{...f,parent:X},999,'pr260'),null);
+ assert.equal(await findRecentGenericReceipt(mk(r,q,jobs.slice(0,-1)),f,999,'pr260'),null);
+ for(const key of ['head','base']){const ctx=exact260();ctx.event.pull_request[key].repo.id=123;await assert.rejects(()=>exactCurrentScope(ctx),/not authorized/);}
 });

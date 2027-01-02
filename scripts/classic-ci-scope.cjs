@@ -132,7 +132,7 @@ function decide({git,event,eventName,mergeSha,base=BASE}){
 // runtime. A previous complete run is reusable only with its own CI receipt
 // and ten genuinely executed successful generic jobs. Unknown => full.
 const REPO='xxxvampgirls-cmd/LAST-CITY-updates',HEAD_REF='dot/classic-1811-lab046-playable';
-const HEAD260='dot/qa-190-next6-combined',BASE260='dot/release-190-unified';
+const HEAD260='dot/qa-190-next6-combined',BASE260='dot/release-190-unified',REPO260_ID=1494990920;
 const fixture260=p=>/^tests\/(?:factory-real-production(?:-[A-Za-z0-9_-]+)?|smart-combat-ui)\/.+/.test(p);
 const sha256=s=>/^[a-f0-9]{64}$/.test(s||'');
 const allGuardFiles=new Set([...guardFiles,'tests/classic-ci-reuse.test.cjs']);
@@ -229,14 +229,21 @@ async function findRecentGenericReceipt(api,fp,runId,scope,diag){
     if(!Array.isArray(prs)||prs.length!==1){note('pr-count-or-shape',id);continue;}
     if(prs[0].number!==260){note('pr-number',id);continue;}
     if(prs[0].head?.ref!==HEAD260){note('pr-head-ref',id);continue;}
-    if(prs[0].head?.sha!==run.head_sha){note('pr-head-sha',id);continue;}
+    // GitHub updates the associated PR's head SHA when the PR advances, even
+    // in old immutable workflow run records (verified run 53290908165).
+    // Only allow the exact authenticated current head OR the old run head.
+    // run.head_sha and exact direct parent + full receipt remain mandatory.
+    const associationHead=prs[0].head?.sha;
+    if(typeof associationHead!=='string'||!sha(associationHead)||(associationHead!==run.head_sha&&(typeof fp.head!=='string'||!sha(fp.head)||associationHead!==fp.head))){note('pr-head-sha',id);continue;}
     if(prs[0].base?.ref!==BASE260){note('pr-base-ref',id);continue;}
     if(!sha(prs[0].base?.sha)){note('pr-base-sha',id);continue;}
     if(fp.parent!==run.head_sha){note('receipt-not-direct-parent',id);continue;}
     if(fp.base!==prs[0].base.sha){note('receipt-different-base',id);continue;}
-    const repoMatches=r=>r?.full_name===REPO||r?.url==='https://api.github.com/repos/'+REPO;
+    const repoMatches=r=>r?.id===REPO260_ID&&(r?.full_name===REPO||r?.url==='https://api.github.com/repos/'+REPO);
+    if(run.repository?.id!==REPO260_ID||run.head_repository?.id!==REPO260_ID){note('run-repo-id',id);continue;}
     if(!repoMatches(prs[0].head.repo)){note('pr-head-repo',id);continue;}
     if(!repoMatches(prs[0].base.repo)){note('pr-base-repo',id);continue;}
+    if(associationHead!==run.head_sha)note('pr-head-current-authenticated',id);
    }
    let r;try{r=await api('/actions/runs/'+id+'/jobs?filter=latest');}catch{note('jobs-request-failed',id);continue;}
    try{if(!validateFullJobs(r.jobs,code=>note(code,id)))continue;}catch{note('jobs-shape-error',id);continue;}
@@ -289,7 +296,7 @@ async function exact260Scope({git,pr,mergeSha,api}){
 }
 async function exactCurrentScope({git,event,eventName,mergeSha,api}){
  const pr=event?.pull_request;
- const is260=eventName==='pull_request'&&event?.number===260&&pr?.number===260&&pr.head?.repo?.full_name===REPO&&pr.base?.repo?.full_name===REPO&&pr.head.ref===HEAD260&&pr.base.ref===BASE260;
+ const is260=eventName==='pull_request'&&event?.number===260&&pr?.number===260&&pr.head?.repo?.full_name===REPO&&pr.base?.repo?.full_name===REPO&&pr.head.ref===HEAD260&&pr.base.ref===BASE260&&pr.head.repo.id===REPO260_ID&&pr.base.repo.id===REPO260_ID;
  if(is260)return exact260Scope({git,pr,mergeSha,api});
  if(eventName!=='pull_request'||event?.number!==223||pr?.number!==223||pr.head?.repo?.full_name!==REPO||pr.base?.repo?.full_name!==REPO||pr.head.ref!==HEAD_REF||pr.base.ref!=='main')throw Error('not authorized exact PR223 scope');
  const head=pr.head.sha,eventBase=pr.base.sha;if(![head,eventBase,mergeSha].every(sha)||git('rev-parse','HEAD').trim()!==mergeSha)throw Error('invalid exact merge identity');

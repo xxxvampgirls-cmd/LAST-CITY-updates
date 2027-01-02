@@ -1,0 +1,1324 @@
+{
+  "artifactId": 18463692176,
+  "archiveSHA": "1894c05a7e40606ec51d09c10ace3553323603ec3b912af9b3b60ad743f02613",
+  "scope": "Actual original DOM boxes, not candidate browser geometry; conservative new card uses unchanged measured height despite wider width",
+  "counters": {
+    "3": [
+      {
+        "width": 667,
+        "height": 320,
+        "offer": {
+          "left": 543,
+          "right": 651,
+          "top": 56,
+          "bottom": 148.84375,
+          "width": 108,
+          "height": 92.84375,
+          "visible": true,
+          "pointer": "auto"
+        },
+        "controls": {
+          "lcLordObjective": {
+            "left": 401.5,
+            "right": 505.5,
+            "top": 43,
+            "bottom": 87,
+            "width": 104,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "lcHero": {
+            "left": 96,
+            "right": 195,
+            "top": 7,
+            "bottom": 50,
+            "width": 99,
+            "height": 43,
+            "visible": true,
+            "pointer": "none"
+          },
+          "lcCartography": {
+            "left": 8,
+            "right": 84,
+            "top": 7,
+            "bottom": 83,
+            "width": 76,
+            "height": 76,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "lcScores": {
+            "left": 269.5,
+            "right": 397.5,
+            "top": 7,
+            "bottom": 41,
+            "width": 128,
+            "height": 34,
+            "visible": true,
+            "pointer": "none"
+          },
+          "petBattleHud": {
+            "left": 401.5,
+            "right": 505.5,
+            "top": 7,
+            "bottom": 41,
+            "width": 104,
+            "height": 34,
+            "visible": true,
+            "pointer": "none"
+          },
+          "petBattleUltimate": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0,
+            "visible": false,
+            "pointer": "auto"
+          },
+          "quickShop": {
+            "left": 518.9375,
+            "right": 583,
+            "top": 7,
+            "bottom": 39,
+            "width": 64.0625,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "quickMenu": {
+            "left": 589,
+            "right": 621,
+            "top": 7,
+            "bottom": 39,
+            "width": 32,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "matchClose": {
+            "left": 627,
+            "right": 659,
+            "top": 7,
+            "bottom": 39,
+            "width": 32,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "cameraControls": {
+            "left": 90,
+            "right": 154,
+            "top": 89,
+            "bottom": 123,
+            "width": 64,
+            "height": 34,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "combatUtility": {
+            "left": 168.125,
+            "right": 392.125,
+            "top": 265,
+            "bottom": 309,
+            "width": 224,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "stick": {
+            "left": 22,
+            "right": 104,
+            "top": 229,
+            "bottom": 311,
+            "width": 82,
+            "height": 82,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "classicQuickEvolution": {
+            "left": 552.328125,
+            "right": 594.328125,
+            "top": 135.890625,
+            "bottom": 179.890625,
+            "width": 42,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "dash": {
+            "left": 556.484375,
+            "right": 600.484375,
+            "top": 208.484375,
+            "bottom": 252.484375,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "pet": {
+            "left": 600.046875,
+            "right": 644.046875,
+            "top": 143.8125,
+            "bottom": 187.8125,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "ult": {
+            "left": 600.046875,
+            "right": 644.046875,
+            "top": 190.453125,
+            "bottom": 234.453125,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "hit": {
+            "left": 585.96875,
+            "right": 658.5625,
+            "top": 237.96875,
+            "bottom": 310.5625,
+            "width": 72.59375,
+            "height": 72.59375,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "block": {
+            "left": 491.8125,
+            "right": 535.8125,
+            "top": 252.046875,
+            "bottom": 296.046875,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "dodge": {
+            "left": 523.921875,
+            "right": 567.921875,
+            "top": 175.921875,
+            "bottom": 219.921875,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "heavy": {
+            "left": 538.453125,
+            "right": 582.453125,
+            "top": 252.046875,
+            "bottom": 296.046875,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          }
+        },
+        "colliding": [
+          "classicQuickEvolution",
+          "pet"
+        ],
+        "frameSHA": "4e74bedad95d1c8b9a157051952410b90e836c6b882c606abebf89694efb8a93"
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "offer": {
+          "left": 718.296875,
+          "right": 826.296875,
+          "top": 50,
+          "bottom": 142.84375,
+          "width": 108,
+          "height": 92.84375,
+          "visible": true,
+          "pointer": "auto"
+        },
+        "controls": {
+          "lcLordObjective": {
+            "left": 490,
+            "right": 616.59375,
+            "top": 43,
+            "bottom": 87,
+            "width": 126.59375,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "lcHero": {
+            "left": 111.390625,
+            "right": 233.65625,
+            "top": 7,
+            "bottom": 53.59375,
+            "width": 122.265625,
+            "height": 46.59375,
+            "visible": true,
+            "pointer": "none"
+          },
+          "lcCartography": {
+            "left": 9.703125,
+            "right": 99.390625,
+            "top": 7,
+            "bottom": 96.6875,
+            "width": 89.6875,
+            "height": 89.6875,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "lcScores": {
+            "left": 358,
+            "right": 486,
+            "top": 7,
+            "bottom": 41,
+            "width": 128,
+            "height": 34,
+            "visible": true,
+            "pointer": "none"
+          },
+          "petBattleHud": {
+            "left": 490,
+            "right": 616.59375,
+            "top": 7,
+            "bottom": 41,
+            "width": 126.59375,
+            "height": 34,
+            "visible": true,
+            "pointer": "none"
+          },
+          "petBattleUltimate": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0,
+            "visible": false,
+            "pointer": "auto"
+          },
+          "quickShop": {
+            "left": 694.234375,
+            "right": 758.296875,
+            "top": 7,
+            "bottom": 39,
+            "width": 64.0625,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "quickMenu": {
+            "left": 764.296875,
+            "right": 796.296875,
+            "top": 7,
+            "bottom": 39,
+            "width": 32,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "matchClose": {
+            "left": 802.296875,
+            "right": 834.296875,
+            "top": 7,
+            "bottom": 39,
+            "width": 32,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "cameraControls": {
+            "left": 9.703125,
+            "right": 73.703125,
+            "top": 102.6875,
+            "bottom": 136.6875,
+            "width": 64,
+            "height": 34,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "combatUtility": {
+            "left": 299,
+            "right": 545,
+            "top": 335,
+            "bottom": 381,
+            "width": 246,
+            "height": 46,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "stick": {
+            "left": 23.703125,
+            "right": 117.703125,
+            "top": 269,
+            "bottom": 363,
+            "width": 94,
+            "height": 94,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "classicQuickEvolution": {
+            "left": 727.625,
+            "right": 769.625,
+            "top": 205.890625,
+            "bottom": 249.890625,
+            "width": 42,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "dash": {
+            "left": 731.78125,
+            "right": 775.78125,
+            "top": 278.484375,
+            "bottom": 322.484375,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "pet": {
+            "left": 775.34375,
+            "right": 819.34375,
+            "top": 213.8125,
+            "bottom": 257.8125,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "ult": {
+            "left": 775.34375,
+            "right": 819.34375,
+            "top": 260.453125,
+            "bottom": 304.453125,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "hit": {
+            "left": 761.265625,
+            "right": 833.859375,
+            "top": 307.96875,
+            "bottom": 380.5625,
+            "width": 72.59375,
+            "height": 72.59375,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "block": {
+            "left": 667.109375,
+            "right": 711.109375,
+            "top": 322.046875,
+            "bottom": 366.046875,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "dodge": {
+            "left": 699.21875,
+            "right": 743.21875,
+            "top": 245.921875,
+            "bottom": 289.921875,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "heavy": {
+            "left": 713.75,
+            "right": 757.75,
+            "top": 322.046875,
+            "bottom": 366.046875,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          }
+        },
+        "colliding": [],
+        "frameSHA": "c9a8e0b14f3958c43c220bd273c8ca2dbfcc30c41e2d3862826544e1f3df5bbe"
+      },
+      {
+        "width": 915,
+        "height": 412,
+        "offer": {
+          "left": 776.484375,
+          "right": 896.484375,
+          "top": 50,
+          "bottom": 142.84375,
+          "width": 120,
+          "height": 92.84375,
+          "visible": true,
+          "pointer": "auto"
+        },
+        "controls": {
+          "lcLordObjective": {
+            "left": 525.5,
+            "right": 662.75,
+            "top": 43,
+            "bottom": 87,
+            "width": 137.25,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "lcHero": {
+            "left": 117.28125,
+            "right": 248.46875,
+            "top": 7,
+            "bottom": 53.59375,
+            "width": 131.1875,
+            "height": 46.59375,
+            "visible": true,
+            "pointer": "none"
+          },
+          "lcCartography": {
+            "left": 10.515625,
+            "right": 105.265625,
+            "top": 7,
+            "bottom": 101.75,
+            "width": 94.75,
+            "height": 94.75,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "lcScores": {
+            "left": 393.5,
+            "right": 521.5,
+            "top": 7,
+            "bottom": 41,
+            "width": 128,
+            "height": 34,
+            "visible": true,
+            "pointer": "none"
+          },
+          "petBattleHud": {
+            "left": 525.5,
+            "right": 662.75,
+            "top": 7,
+            "bottom": 41,
+            "width": 137.25,
+            "height": 34,
+            "visible": true,
+            "pointer": "none"
+          },
+          "petBattleUltimate": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0,
+            "visible": false,
+            "pointer": "auto"
+          },
+          "quickShop": {
+            "left": 764.421875,
+            "right": 828.484375,
+            "top": 7,
+            "bottom": 39,
+            "width": 64.0625,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "quickMenu": {
+            "left": 834.484375,
+            "right": 866.484375,
+            "top": 7,
+            "bottom": 39,
+            "width": 32,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "matchClose": {
+            "left": 872.484375,
+            "right": 904.484375,
+            "top": 7,
+            "bottom": 39,
+            "width": 32,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "cameraControls": {
+            "left": 10.515625,
+            "right": 74.515625,
+            "top": 107.75,
+            "bottom": 141.75,
+            "width": 64,
+            "height": 34,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "combatUtility": {
+            "left": 334.5,
+            "right": 580.5,
+            "top": 357,
+            "bottom": 403,
+            "width": 246,
+            "height": 46,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "stick": {
+            "left": 24.515625,
+            "right": 123.390625,
+            "top": 286.125,
+            "bottom": 385,
+            "width": 98.875,
+            "height": 98.875,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "classicQuickEvolution": {
+            "left": 797.078125,
+            "right": 839.078125,
+            "top": 226.40625,
+            "bottom": 270.40625,
+            "width": 42,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "dash": {
+            "left": 800.828125,
+            "right": 845.3125,
+            "top": 299.34375,
+            "bottom": 343.828125,
+            "width": 44.484375,
+            "height": 44.484375,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "pet": {
+            "left": 844.875,
+            "right": 889.359375,
+            "top": 233.9375,
+            "bottom": 278.421875,
+            "width": 44.484375,
+            "height": 44.484375,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "ult": {
+            "left": 844.875,
+            "right": 889.359375,
+            "top": 281.09375,
+            "bottom": 325.578125,
+            "width": 44.484375,
+            "height": 44.484375,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "hit": {
+            "left": 830.640625,
+            "right": 904.046875,
+            "top": 329.15625,
+            "bottom": 402.5625,
+            "width": 73.40625,
+            "height": 73.40625,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "block": {
+            "left": 735.421875,
+            "right": 779.90625,
+            "top": 343.390625,
+            "bottom": 387.875,
+            "width": 44.484375,
+            "height": 44.484375,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "dodge": {
+            "left": 767.90625,
+            "right": 812.390625,
+            "top": 266.421875,
+            "bottom": 310.90625,
+            "width": 44.484375,
+            "height": 44.484375,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "heavy": {
+            "left": 782.578125,
+            "right": 827.0625,
+            "top": 343.390625,
+            "bottom": 387.875,
+            "width": 44.484375,
+            "height": 44.484375,
+            "visible": true,
+            "pointer": "auto"
+          }
+        },
+        "colliding": [],
+        "frameSHA": "3a8c0fbf1e7f21aea18cc3b0b66bb0e1e15bfd40090e78b37c7c7f559e4239ee"
+      }
+    ],
+    "4": [
+      {
+        "width": 667,
+        "height": 320,
+        "offer": {
+          "left": 543,
+          "right": 651,
+          "top": 56,
+          "bottom": 160.03125,
+          "width": 108,
+          "height": 104.03125,
+          "visible": true,
+          "pointer": "auto"
+        },
+        "controls": {
+          "lcLordObjective": {
+            "left": 401.5,
+            "right": 505.5,
+            "top": 43,
+            "bottom": 87,
+            "width": 104,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "lcHero": {
+            "left": 96,
+            "right": 195,
+            "top": 7,
+            "bottom": 50,
+            "width": 99,
+            "height": 43,
+            "visible": true,
+            "pointer": "none"
+          },
+          "lcCartography": {
+            "left": 8,
+            "right": 84,
+            "top": 7,
+            "bottom": 83,
+            "width": 76,
+            "height": 76,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "lcScores": {
+            "left": 269.5,
+            "right": 397.5,
+            "top": 7,
+            "bottom": 41,
+            "width": 128,
+            "height": 34,
+            "visible": true,
+            "pointer": "none"
+          },
+          "petBattleHud": {
+            "left": 401.5,
+            "right": 505.5,
+            "top": 7,
+            "bottom": 41,
+            "width": 104,
+            "height": 34,
+            "visible": true,
+            "pointer": "none"
+          },
+          "petBattleUltimate": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0,
+            "visible": false,
+            "pointer": "auto"
+          },
+          "quickShop": {
+            "left": 527.296875,
+            "right": 583,
+            "top": 7,
+            "bottom": 39,
+            "width": 55.703125,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "quickMenu": {
+            "left": 589,
+            "right": 621,
+            "top": 7,
+            "bottom": 39,
+            "width": 32,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "matchClose": {
+            "left": 627,
+            "right": 659,
+            "top": 7,
+            "bottom": 39,
+            "width": 32,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "cameraControls": {
+            "left": 90,
+            "right": 154,
+            "top": 89,
+            "bottom": 123,
+            "width": 64,
+            "height": 34,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "combatUtility": {
+            "left": 168.125,
+            "right": 392.125,
+            "top": 265,
+            "bottom": 309,
+            "width": 224,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "stick": {
+            "left": 22,
+            "right": 104,
+            "top": 229,
+            "bottom": 311,
+            "width": 82,
+            "height": 82,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "classicQuickEvolution": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0,
+            "visible": false,
+            "pointer": "auto"
+          },
+          "dash": {
+            "left": 556.484375,
+            "right": 600.484375,
+            "top": 208.484375,
+            "bottom": 252.484375,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "pet": {
+            "left": 600.046875,
+            "right": 644.046875,
+            "top": 143.8125,
+            "bottom": 187.8125,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "ult": {
+            "left": 600.046875,
+            "right": 644.046875,
+            "top": 190.453125,
+            "bottom": 234.453125,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "hit": {
+            "left": 585.96875,
+            "right": 658.5625,
+            "top": 237.96875,
+            "bottom": 310.5625,
+            "width": 72.59375,
+            "height": 72.59375,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "block": {
+            "left": 491.8125,
+            "right": 535.8125,
+            "top": 252.046875,
+            "bottom": 296.046875,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "dodge": {
+            "left": 523.921875,
+            "right": 567.921875,
+            "top": 175.921875,
+            "bottom": 219.921875,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "heavy": {
+            "left": 538.453125,
+            "right": 582.453125,
+            "top": 252.046875,
+            "bottom": 296.046875,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          }
+        },
+        "colliding": [
+          "pet"
+        ],
+        "frameSHA": "76761e5cf068fbf850a8680da97bf7601f7e4a0c1f7dcdd50c1628667de5e6c9"
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "offer": {
+          "left": 718.296875,
+          "right": 826.296875,
+          "top": 50,
+          "bottom": 154.03125,
+          "width": 108,
+          "height": 104.03125,
+          "visible": true,
+          "pointer": "auto"
+        },
+        "controls": {
+          "lcLordObjective": {
+            "left": 490,
+            "right": 616.59375,
+            "top": 43,
+            "bottom": 87,
+            "width": 126.59375,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "lcHero": {
+            "left": 111.390625,
+            "right": 233.65625,
+            "top": 7,
+            "bottom": 53.59375,
+            "width": 122.265625,
+            "height": 46.59375,
+            "visible": true,
+            "pointer": "none"
+          },
+          "lcCartography": {
+            "left": 9.703125,
+            "right": 99.390625,
+            "top": 7,
+            "bottom": 96.6875,
+            "width": 89.6875,
+            "height": 89.6875,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "lcScores": {
+            "left": 358,
+            "right": 486,
+            "top": 7,
+            "bottom": 41,
+            "width": 128,
+            "height": 34,
+            "visible": true,
+            "pointer": "none"
+          },
+          "petBattleHud": {
+            "left": 490,
+            "right": 616.59375,
+            "top": 7,
+            "bottom": 41,
+            "width": 126.59375,
+            "height": 34,
+            "visible": true,
+            "pointer": "none"
+          },
+          "petBattleUltimate": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0,
+            "visible": false,
+            "pointer": "auto"
+          },
+          "quickShop": {
+            "left": 694.234375,
+            "right": 758.296875,
+            "top": 7,
+            "bottom": 39,
+            "width": 64.0625,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "quickMenu": {
+            "left": 764.296875,
+            "right": 796.296875,
+            "top": 7,
+            "bottom": 39,
+            "width": 32,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "matchClose": {
+            "left": 802.296875,
+            "right": 834.296875,
+            "top": 7,
+            "bottom": 39,
+            "width": 32,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "cameraControls": {
+            "left": 9.703125,
+            "right": 73.703125,
+            "top": 102.6875,
+            "bottom": 136.6875,
+            "width": 64,
+            "height": 34,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "combatUtility": {
+            "left": 299,
+            "right": 545,
+            "top": 335,
+            "bottom": 381,
+            "width": 246,
+            "height": 46,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "stick": {
+            "left": 23.703125,
+            "right": 117.703125,
+            "top": 269,
+            "bottom": 363,
+            "width": 94,
+            "height": 94,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "classicQuickEvolution": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0,
+            "visible": false,
+            "pointer": "auto"
+          },
+          "dash": {
+            "left": 731.78125,
+            "right": 775.78125,
+            "top": 278.484375,
+            "bottom": 322.484375,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "pet": {
+            "left": 775.34375,
+            "right": 819.34375,
+            "top": 213.8125,
+            "bottom": 257.8125,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "ult": {
+            "left": 775.34375,
+            "right": 819.34375,
+            "top": 260.453125,
+            "bottom": 304.453125,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "hit": {
+            "left": 761.265625,
+            "right": 833.859375,
+            "top": 307.96875,
+            "bottom": 380.5625,
+            "width": 72.59375,
+            "height": 72.59375,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "block": {
+            "left": 667.109375,
+            "right": 711.109375,
+            "top": 322.046875,
+            "bottom": 366.046875,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "dodge": {
+            "left": 699.21875,
+            "right": 743.21875,
+            "top": 245.921875,
+            "bottom": 289.921875,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "heavy": {
+            "left": 713.75,
+            "right": 757.75,
+            "top": 322.046875,
+            "bottom": 366.046875,
+            "width": 44,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          }
+        },
+        "colliding": [],
+        "frameSHA": "12c9ae7ec60f68d1bd5122dd90fefd1292825015bc711d6edd204115e0011366"
+      },
+      {
+        "width": 915,
+        "height": 412,
+        "offer": {
+          "left": 776.484375,
+          "right": 896.484375,
+          "top": 50,
+          "bottom": 142.84375,
+          "width": 120,
+          "height": 92.84375,
+          "visible": true,
+          "pointer": "auto"
+        },
+        "controls": {
+          "lcLordObjective": {
+            "left": 525.5,
+            "right": 662.75,
+            "top": 43,
+            "bottom": 87,
+            "width": 137.25,
+            "height": 44,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "lcHero": {
+            "left": 117.28125,
+            "right": 248.46875,
+            "top": 7,
+            "bottom": 53.59375,
+            "width": 131.1875,
+            "height": 46.59375,
+            "visible": true,
+            "pointer": "none"
+          },
+          "lcCartography": {
+            "left": 10.515625,
+            "right": 105.265625,
+            "top": 7,
+            "bottom": 101.75,
+            "width": 94.75,
+            "height": 94.75,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "lcScores": {
+            "left": 393.5,
+            "right": 521.5,
+            "top": 7,
+            "bottom": 41,
+            "width": 128,
+            "height": 34,
+            "visible": true,
+            "pointer": "none"
+          },
+          "petBattleHud": {
+            "left": 525.5,
+            "right": 662.75,
+            "top": 7,
+            "bottom": 41,
+            "width": 137.25,
+            "height": 34,
+            "visible": true,
+            "pointer": "none"
+          },
+          "petBattleUltimate": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0,
+            "visible": false,
+            "pointer": "auto"
+          },
+          "quickShop": {
+            "left": 764.421875,
+            "right": 828.484375,
+            "top": 7,
+            "bottom": 39,
+            "width": 64.0625,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "quickMenu": {
+            "left": 834.484375,
+            "right": 866.484375,
+            "top": 7,
+            "bottom": 39,
+            "width": 32,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "matchClose": {
+            "left": 872.484375,
+            "right": 904.484375,
+            "top": 7,
+            "bottom": 39,
+            "width": 32,
+            "height": 32,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "cameraControls": {
+            "left": 10.515625,
+            "right": 74.515625,
+            "top": 107.75,
+            "bottom": 141.75,
+            "width": 64,
+            "height": 34,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "combatUtility": {
+            "left": 334.5,
+            "right": 580.5,
+            "top": 357,
+            "bottom": 403,
+            "width": 246,
+            "height": 46,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "stick": {
+            "left": 24.515625,
+            "right": 123.390625,
+            "top": 286.125,
+            "bottom": 385,
+            "width": 98.875,
+            "height": 98.875,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "classicQuickEvolution": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0,
+            "visible": false,
+            "pointer": "auto"
+          },
+          "dash": {
+            "left": 800.828125,
+            "right": 845.3125,
+            "top": 299.34375,
+            "bottom": 343.828125,
+            "width": 44.484375,
+            "height": 44.484375,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "pet": {
+            "left": 844.875,
+            "right": 889.359375,
+            "top": 233.9375,
+            "bottom": 278.421875,
+            "width": 44.484375,
+            "height": 44.484375,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "ult": {
+            "left": 844.875,
+            "right": 889.359375,
+            "top": 281.09375,
+            "bottom": 325.578125,
+            "width": 44.484375,
+            "height": 44.484375,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "hit": {
+            "left": 830.640625,
+            "right": 904.046875,
+            "top": 329.15625,
+            "bottom": 402.5625,
+            "width": 73.40625,
+            "height": 73.40625,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "block": {
+            "left": 735.421875,
+            "right": 779.90625,
+            "top": 343.390625,
+            "bottom": 387.875,
+            "width": 44.484375,
+            "height": 44.484375,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "dodge": {
+            "left": 767.90625,
+            "right": 812.390625,
+            "top": 266.421875,
+            "bottom": 310.90625,
+            "width": 44.484375,
+            "height": 44.484375,
+            "visible": true,
+            "pointer": "auto"
+          },
+          "heavy": {
+            "left": 782.578125,
+            "right": 827.0625,
+            "top": 343.390625,
+            "bottom": 387.875,
+            "width": 44.484375,
+            "height": 44.484375,
+            "visible": true,
+            "pointer": "auto"
+          }
+        },
+        "colliding": [],
+        "frameSHA": "e85c321aca5709897d7eb640dd04616f1f743f9d35bd69dca13e984cb0a8f24e"
+      }
+    ]
+  }
+}
