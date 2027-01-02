@@ -271,8 +271,11 @@ export function playCast(u,h,t,height){
  if(!map.has(idle))idle=p.idle;
  const walk=(u.speed??pace)<36&&map.has('Walk_Formal_Loop')?'Walk_Formal_Loop':'Walk_Fwd_Loop';
  const victory=h.id===0?'Victory':'Dance_Loop',celebrate=h.victory&&map.has(victory);
+ let hitClip=h.hit?presentationClip(h.id,context?.hitStrength>.75?'Hit_Knockback':p.hit):null;
+ // Native mobile Sakura has its own Knockback alias, unlike the original GLB.
+ if(h.id===0&&hitClip&&!map.has(hitClip)&&map.has('Hit_Knockback'))hitClip='Hit_Knockback';
  const clip=h.dead?p.death:h.spawn?'Crouch_Exit':celebrate?victory:(command&&(!strike||!/^Attack0/.test(h.motion)))?command:(h.cast?presentationClip(h.id,p.cast):
-   strike?strikeClip:h.hit?presentationClip(h.id,context?.hitStrength>.75?'Hit_Knockback':p.hit):
+   strike?strikeClip:h.hit?hitClip:
    airSwing?presentationClip(h.id,p.strikes[0]):h.dash||burst?p.dash:moving?(u.running?'Jog_Fwd_Loop':walk):idle);
  const special=h.dash&&!h.dead&&!h.spawn&&!command&&!strike&&!h.cast?
   (h.id===8?'Slide_Start':null):null;
@@ -328,6 +331,13 @@ export function playCast(u,h,t,height){
     !strikeAction&&command&&Number.isFinite(h.left)&&h.duration>0?clamp01(1-h.left/h.duration):
     strike&&!h.cast&&!h.dead&&!h.spawn&&h.period>0?clamp01(1-h.strike/h.period):
     clamp01(age/Math.max(.01,duration||.24));
+  // A repeated contact extends recoilUntil even if the selected clip/serial is
+  // unchanged. Bound the clip phase by the latest authoritative .18s recoil
+  // age. Preserve the existing .24s sampling and initial observed blend.
+  if(serial==='hit'&&g.name===hitClip&&Number.isFinite(h.hit)&&h.hit>0){
+   const latest=clamp01((1-clamp01(h.hit))*.18/.24);
+   if(phase>latest+1e-7)phase=latest;
+  }
   if(strikeAction&&!scrub)phase=alignContact(cinePose&&u.premiumMotion?strikeTiming(phase,h.visualContact,h.id):phase,h.visualContact,clipContact[g.name]);
   else if(h.cast&&!scrub&&!h.dead&&!h.spawn&&((h.id===6&&g.name==='Sword_Attack')||(h.id===8&&g.name==='Lava_Ember_Burst')))
    phase=alignContact(phase,.18/.5,clipContact[g.name]);

@@ -1,0 +1,16 @@
+# Exact Phase9 repeated-hit native witness (NOT RUN)
+
+Candidate `162199b9f615f407a2d215d9d2a3fb66d1d0721a` tree `4d134235c9c1d620662f15750f2d5408ead04c81`, based on ordinary current arena `0b0ef2821201b0bee0fda9f9f32f912c35fbde4c`. Existing source regression RED2/4, GREEN4/4 proves same first light/heavy sampling, repeated recoil resets, native Sakura missing aliases restored via actual Knockback and original fallback Hit_Chest/Hit_Stomach unchanged. No new model, clip, rig, weight, hit authority, camera or index. `classic-motion.mjs` is outside the exact canonical 34 terrain source list; runner requires the existing exact prior ordinary replay, no generation.
+
+**Not a release/art/handset result.** No actual browser run has been made. Use existing FAST AUTO QA targeted environment only after dedicated code-change package review; no PR260, no new lab. Run scoped on an ordinary-root native Sakura selected in stock lobby profile. Actual match advances stock fixed ticks with stock bot for the local selected hero, same method as prior ordinary natural run. A read-only observer records actual HP decrease after original hit called once. No HP/cooldown/target/authority or actor position writes. A candidate first legal hit is considered only if a second already-scheduled stock hit is predicted a few ticks ahead. Search stops at 240 game seconds or four capture attempts, not natural victory. No direct hit invocation, no synthetic damage, no repeated full match/ults/grip. If actual legal separated pair doesn't happen, HOLD and report exact receipt. No retry without changed fixture reason.
+
+Stock draw hook is existing afterDrawPhase before local pose restoration: native owner actually drew in current camera pass, same owner matrix, existing Hit_Knockback group key bracket/normalized masterFrame, same actual clock and actor HP/recoil state. First/ongoing pre-second and fresh second clips <.18s prove reset; actual bone matrix change and original native + HUD PNGs. HUD may have a fresh render at identical frozen game state, not identical pixels to native canvas. No manual animation forcing or recomputed matrix. Original fallback model is not artificially loaded; actual mobile route required, original fallback must not be served. Fallback behavior already pinned and proven by source test using exact existing fallback asset metadata.
+
+Run in exact detached candidate+this fixture checkout, existing Playwright/Chromium only:
+```sh
+node --test tests/smart-combat-ui/character-combat-package/repeated-hit-native-gate.test.mjs
+node --test tests/smart-combat-ui/character-combat-package/repeated-hit-clip.test.cjs
+node tests/smart-combat-ui/character-combat-package/run-phase9-repeated-hit-native.cjs --verify-routes
+QA_ECONOMY_OUT=/tmp/qa-phase9-repeated-hit-native node tests/smart-combat-ui/character-combat-package/run-phase9-repeated-hit-native.cjs
+```
+Pure receipt gate tests use synthetic objects only, not gameplay or generated evidence. Native receipt never accepted without actual stock pair, exact served route hashes, real owner draw and animation group sample, old exact terrain replay, original PNG checks and no protected damage or route/page errors. Actual source-only fallback proof is not a native original-fallback render result.
