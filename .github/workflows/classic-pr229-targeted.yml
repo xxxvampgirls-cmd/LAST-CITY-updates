@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Next190-Hud-Counter-DOM]' <<< "$subject"; then
+          if grep -Fq '[Next190-Hud-Owned-DOM]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next190-hud-owned-dom" >> "$GITHUB_OUTPUT"
+            echo "base=521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next190-Hud-Counter-DOM]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next190-hud-counter-dom" >> "$GITHUB_OUTPUT"
             echo "base=521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac" >> "$GITHUB_OUTPUT"
@@ -239,8 +243,14 @@ jobs:
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
-          if [ "${{ steps.fixture_scope.outputs.package }}" != "next190-hud-counter-dom" ]; then node --test tests/classic-production-preview.test.mjs; fi
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-hud-counter-dom" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" != "next190-hud-counter-dom" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-hud-owned-dom" ]; then node --test tests/classic-production-preview.test.mjs; fi
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-hud-owned-dom" ]; then
+            git fetch --no-tags --depth=1 origin 756f756b2286149d11b3cf2880213aa0c47ae13a 4f9ace71f66702596b8fd9115d39abde7a2ba948 174b6e48195d53813293adf5d580ece4ba093a64
+            git worktree add --detach "$RUNNER_TEMP/lc-190-owned" 4f9ace71f66702596b8fd9115d39abde7a2ba948
+            git worktree add --detach "$RUNNER_TEMP/lc-190-owned-fixture" 174b6e48195d53813293adf5d580ece4ba093a64
+            d="$RUNNER_TEMP/lc-190-owned-fixture/tests/smart-combat-ui/character-combat-package"
+            QA_REPO_ROOT="$RUNNER_TEMP/lc-190-owned" node "$d/run-hud-owned-cache-dom.cjs" --source-only
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-hud-counter-dom" ]; then
             git fetch --no-tags --depth=1 origin 756f756b2286149d11b3cf2880213aa0c47ae13a e7d9f355fc7debed8ca85c17b1fcfc4376d2ec0a
             git worktree add --detach "$RUNNER_TEMP/lc-190-hud" 756f756b2286149d11b3cf2880213aa0c47ae13a
             git worktree add --detach "$RUNNER_TEMP/lc-190-hud-fixture" e7d9f355fc7debed8ca85c17b1fcfc4376d2ec0a
@@ -336,7 +346,10 @@ jobs:
       - name: Execute selected exact native test
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-hud-counter-dom" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-hud-owned-dom" ]; then
+            d="$RUNNER_TEMP/lc-190-owned-fixture/tests/smart-combat-ui/character-combat-package"
+            NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_REPO_ROOT="$RUNNER_TEMP/lc-190-owned" QA_UI_OUT="$QA_ECONOMY_OUT" node "$d/run-hud-owned-cache-dom.cjs"
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-hud-counter-dom" ]; then
             d="$RUNNER_TEMP/lc-190-hud-fixture/tests/smart-combat-ui/character-combat-package"
             NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_REPO_ROOT="$RUNNER_TEMP/lc-190-hud" QA_UI_OUT="$QA_ECONOMY_OUT" node "$d/run-hud-counter-dom.cjs"
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-batch-native-diagnostic" ]; then
