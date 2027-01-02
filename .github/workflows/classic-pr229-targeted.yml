@@ -11,7 +11,7 @@ permissions:
   actions: read
 jobs:
   targeted:
-    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-wreck-preflight' || github.event.pull_request.head.ref == 'dot/qa-next5-compact-rail' || github.event.pull_request.head.ref == 'dot/qa-next5-nav-goal' || github.event.pull_request.head.ref == 'dot/qa-next5-tower-rubble-lit' || github.event.pull_request.head.ref == 'dot/release-190-unified' || github.event.pull_request.head.ref == 'dot/qa-190-next6-combined') && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-wreck-preflight' || github.event.pull_request.head.ref == 'dot/qa-next5-compact-rail' || github.event.pull_request.head.ref == 'dot/qa-next5-nav-goal' || github.event.pull_request.head.ref == 'dot/qa-next5-tower-rubble-lit' || github.event.pull_request.head.ref == 'dot/release-190-unified' || github.event.pull_request.head.ref == 'dot/qa-190-next6-combined' || github.event.pull_request.head.ref == 'dot/fix-190-native-recoil') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Phase9-All-Ults-HUD]' <<< "$subject"; then
+          if grep -Fq '[Phase9-Repeated-Hit-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase9-repeated-hit-native" >> "$GITHUB_OUTPUT"
+            echo "base=162199b9f615f407a2d215d9d2a3fb66d1d0721a" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase9-All-Ults-HUD]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=phase9-all-ults" >> "$GITHUB_OUTPUT"
             echo "base=dcf2e39d13e5f6f13f022d7b3ce58e9958fbe0a5" >> "$GITHUB_OUTPUT"
@@ -221,7 +225,13 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
           node --test tests/classic-production-preview.test.mjs
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-diagnostic" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-repeated-hit-native" ]; then
+            git fetch --no-tags --depth=1 origin 0b0ef2821201b0bee0fda9f9f32f912c35fbde4c
+            git show 0b0ef2821201b0bee0fda9f9f32f912c35fbde4c:arena/classic-motion.mjs > "$RUNNER_TEMP/recoil-old.mjs"
+            QA_MOTION_BASE="$RUNNER_TEMP/recoil-old.mjs" node --test tests/smart-combat-ui/character-combat-package/repeated-hit-clip.test.cjs
+            node --test tests/smart-combat-ui/character-combat-package/repeated-hit-native-gate.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-phase9-repeated-hit-native.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-diagnostic" ]; then
             node tests/smart-combat-ui/character-combat-package/run-phase9-terrain-diagnostic.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-revalidate" ]; then
             node --test tests/smart-combat-ui/character-combat-package/oni-default.test.mjs
