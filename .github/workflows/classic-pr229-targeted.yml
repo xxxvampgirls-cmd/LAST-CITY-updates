@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Next190-Hud-Owned-DOM]' <<< "$subject"; then
+          if grep -Fq '[Next190-Night-Lord-Diagnostics]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next190-night-lord-diagnostics" >> "$GITHUB_OUTPUT"
+            echo "base=521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next190-Hud-Owned-DOM]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next190-hud-owned-dom" >> "$GITHUB_OUTPUT"
             echo "base=521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac" >> "$GITHUB_OUTPUT"
@@ -243,8 +247,26 @@ jobs:
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
-          if [ "${{ steps.fixture_scope.outputs.package }}" != "next190-hud-counter-dom" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-hud-owned-dom" ]; then node --test tests/classic-production-preview.test.mjs; fi
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-hud-owned-dom" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" != "next190-hud-counter-dom" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-hud-owned-dom" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-night-lord-diagnostics" ]; then node --test tests/classic-production-preview.test.mjs; fi
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-night-lord-diagnostics" ]; then
+            set +e
+            git fetch --no-tags --depth=1 origin 521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac ae65aa4a4b6b5de709171c87338b55e3cd3ec432 &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-night" 521ae434cb7d7fcd72ccba0b6ff7fa89ebfcaeac &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-night-fixture" ae65aa4a4b6b5de709171c87338b55e3cd3ec432 &&
+              node --test "$RUNNER_TEMP/lc-190-night-fixture/tests/smart-combat-ui/character-combat-package/source-contract-blue-minion-night.test.mjs" &&
+              QA_FIXTURE_HEAD=ae65aa4a4b6b5de709171c87338b55e3cd3ec432 QA_REPO_ROOT="$RUNNER_TEMP/lc-190-night" QA_ECONOMY_OUT="$QA_ECONOMY_OUT/night-preflight" node "$RUNNER_TEMP/lc-190-night-fixture/tests/smart-combat-ui/character-combat-package/run-phase9-blue-minion-night.cjs" --verify-routes
+            night_status=$?
+            echo "$night_status" > "$RUNNER_TEMP/lc-night-status"
+            git fetch --no-tags --depth=1 origin 4f9ace71f66702596b8fd9115d39abde7a2ba948 6b7e0b9152ab5600765bd9c25054784c217c93fa 9a6a48340ba773d1ef50d59297b6f98da431cb76 &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-lord" 6b7e0b9152ab5600765bd9c25054784c217c93fa &&
+              git worktree add --detach "$RUNNER_TEMP/lc-190-lord-fixture" 9a6a48340ba773d1ef50d59297b6f98da431cb76 &&
+              QA_REPO_ROOT="$RUNNER_TEMP/lc-190-lord" node "$RUNNER_TEMP/lc-190-lord-fixture/tests/smart-combat-ui/character-combat-package/run-lord-compact-dom.cjs" --source-only
+            lord_status=$?
+            echo "$lord_status" > "$RUNNER_TEMP/lc-lord-status"
+            set -e
+            echo "Independent preflight night=$night_status lord=$lord_status"
+            test "$night_status" -eq 0 || test "$lord_status" -eq 0
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-hud-owned-dom" ]; then
             git fetch --no-tags --depth=1 origin 756f756b2286149d11b3cf2880213aa0c47ae13a 4f9ace71f66702596b8fd9115d39abde7a2ba948 174b6e48195d53813293adf5d580ece4ba093a64
             git worktree add --detach "$RUNNER_TEMP/lc-190-owned" 4f9ace71f66702596b8fd9115d39abde7a2ba948
             git worktree add --detach "$RUNNER_TEMP/lc-190-owned-fixture" 174b6e48195d53813293adf5d580ece4ba093a64
@@ -346,7 +368,24 @@ jobs:
       - name: Execute selected exact native test
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-hud-owned-dom" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-night-lord-diagnostics" ]; then
+            set +e
+            lord_status=$(cat "$RUNNER_TEMP/lc-lord-status")
+            if [ "$lord_status" -eq 0 ]; then
+              NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_REPO_ROOT="$RUNNER_TEMP/lc-190-lord" QA_UI_OUT="$QA_ECONOMY_OUT/lord" node "$RUNNER_TEMP/lc-190-lord-fixture/tests/smart-combat-ui/character-combat-package/run-lord-compact-dom.cjs"
+              lord_status=$?
+            fi
+            night_status=$(cat "$RUNNER_TEMP/lc-night-status")
+            if [ "$night_status" -eq 0 ]; then
+              NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_FIXTURE_HEAD=ae65aa4a4b6b5de709171c87338b55e3cd3ec432 QA_REPO_ROOT="$RUNNER_TEMP/lc-190-night" QA_ECONOMY_OUT="$QA_ECONOMY_OUT/night" node "$RUNNER_TEMP/lc-190-night-fixture/tests/smart-combat-ui/character-combat-package/run-phase9-blue-minion-night.cjs"
+              night_status=$?
+            fi
+            set -e
+            mkdir -p "$QA_ECONOMY_OUT"
+            printf 'night=%s\nlord=%s\n' "$night_status" "$lord_status" > "$QA_ECONOMY_OUT/independent-status.txt"
+            echo "Independent native status night=$night_status lord=$lord_status"
+            test "$night_status" -eq 0 && test "$lord_status" -eq 0
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-hud-owned-dom" ]; then
             d="$RUNNER_TEMP/lc-190-owned-fixture/tests/smart-combat-ui/character-combat-package"
             NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_REPO_ROOT="$RUNNER_TEMP/lc-190-owned" QA_UI_OUT="$QA_ECONOMY_OUT" node "$d/run-hud-owned-cache-dom.cjs"
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-hud-counter-dom" ]; then
