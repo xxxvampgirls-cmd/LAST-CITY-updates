@@ -336,7 +336,8 @@
       state==='available'?(typeof battlefieldCampEnabled==='function'&&battlefieldCampEnabled()?['I · Захватите с союзниками','II · Броня +8%','III · Броня +16%'][ClassicMechanicalLord.stageAt(time)]:'Захватите с союзниками'):botName?botName+duty:ally?'Сопровождайте по центру':'Защитите центр';
     const action=siege?'Показать осаду на карте':'Показать логово Лорда';
     put('lcLordTitle',state==='waiting'&&lordCompactTitle.matches?'Лорд · '+clock(wait):title);put('lcLordDetail',detail);
-    const label=title+'. '+detail+'. '+action+'.';
+    const locale=window.classicLocale;
+    const label=state==='waiting'&&locale?.language==='en'?locale.text(title)+'. '+locale.text(detail)+'. '+locale.text(action)+'.':title+'. '+detail+'. '+action+'.';
     if(lordObjective.getAttribute('aria-label')!==label)lordObjective.setAttribute('aria-label',label);
     if(lordObjective.title!==action)lordObjective.title=action;
     if (lordObjective.dataset.state!==state||(botName&&lordObjective.dataset.assignedBot!==botName)) {
