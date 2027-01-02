@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Phase9-Player-Spy]' <<< "$subject"; then
+          if grep -Fq '[Phase9-Ordinary-Match]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase9-ordinary-match" >> "$GITHUB_OUTPUT"
+            echo "base=fe45659c14abf69846023aeba57712c4b0fd2ef4" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase9-Player-Spy]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=phase9-player-spy" >> "$GITHUB_OUTPUT"
             echo "base=96130ea8a7105e4d3115a05e5610b6b4a65b502b" >> "$GITHUB_OUTPUT"

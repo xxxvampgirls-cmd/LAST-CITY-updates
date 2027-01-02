@@ -12,7 +12,7 @@
     }
   },
   "files": {
-    "run-phase9-ordinary-match.cjs": "dd5906c69844329957b32ee2774e6c6ad9d751c433058f4dd9a8a26f5daa957d",
+    "run-phase9-ordinary-match.cjs": "d4007f02ae5864cbbb9abba0f405b3e7081baa42c32718e039f1eba3ce721ec9",
     "capture-phase9-ordinary-match.mjs": "53b7ea67fb1179e3d3ff2d0dbbabf8dac01b39ec1f8c61d5735f39fc5322ecbd",
     "capture-next6-classic.mjs": "996530ccddf5c61b34729f8c20e30c2c94bc8ff485c8213a96b98648b3df2543"
   },
@@ -75,9 +75,10 @@
     "edgeApron": "1",
     "jungleDebrisPool": "1",
     "jungleDebrisContact": "1",
-    "terrainPrebake": "1"
+    "terrainPrebake": "1",
+    "gpu": "0"
   },
-  "provenance": "Exact current ordinary-root Phase9 arena, same 54 route pins as prior diagnostic. Separate natural authority and strict static replay proof; prior rich diagnostic 25/26 remains HOLD.",
+  "provenance": "Exact current ordinary-root Phase9 arena, same 54 route pins as prior diagnostic. Separate natural authority and strict static replay proof; prior rich diagnostic 25/26 remains HOLD.; built-in ordinary bootstrap gpu=0 is verified, not user-supplied query.",
   "query": "",
   "routes": {
     "architect-west-shrine.mjs": {
