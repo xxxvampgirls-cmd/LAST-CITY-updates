@@ -6,7 +6,10 @@ const kinds=Object.freeze({
   towerShot:{length:.26, gain:.62, radius:585, near:162, gap:.105, emitter:.42, peak:.73},
   towerDown:{length:.86, gain:.58, radius:700, near:215, gap:.24, emitter:1.3, peak:.70},
   robotShot:{length:.134,gain:.28,radius:310,near:106,gap:.095,emitter:.29,peak:.56},
-  robotDown:{length:.224,gain:.29,radius:350,near:119,gap:.115,emitter:.49,peak:.57}
+  robotDown:{length:.224,gain:.29,radius:350,near:119,gap:.115,emitter:.49,peak:.57},
+  ford:{length:.39,gain:.32,radius:365,near:116,gap:.22,emitter:.5,peak:.56},
+  leaves:{length:.31,gain:.20,radius:250,near:100,gap:.25,emitter:.48,peak:.46},
+  settle:{length:.48,gain:.34,radius:460,near:156,gap:.34,emitter:.7,peak:.60}
 });
 const buffers=new WeakMap(),warming=new WeakSet();
 const palette=Object.keys(kinds);
@@ -27,7 +30,15 @@ function render(kind,index=0){
     noiseLow+=(white-noiseLow)*.031; noiseMid+=(white-noiseMid)*.218;
     const grit=noiseMid-noiseLow, tick=white-noiseMid;
     let x;
-    if(kind==='towerShot'){
+    if(kind==='ford'){
+      x=.44*grit*Math.exp(-t*10)+.32*noiseLow*Math.exp(-t*6)
+        +.09*ripple(t,.053,362*v,.052,-3.3)+.06*ripple(t,.141,516*v,.068,-4.2);
+    }else if(kind==='leaves'){
+      x=(.45*grit+.15*tick)*Math.exp(-t*9)*(.6+.4*Math.sin(t*135+v));
+    }else if(kind==='settle'){
+      x=.32*ripple(t,.012,104*v,.057,.46)+.18*ripple(t,.093,238*v,.05,.3)
+        +.22*ripple(t,.221,79*v,.052,.16)+grit*(.18+.11*Math.cos(57*t))*Math.exp(-t*6);
+    }else if(kind==='towerShot'){
       x=.58*ripple(t,.006,69*v,.056,.41)+.31*grit*Math.exp(-t/.023)+.22*tick*Math.exp(-t/.008)+
          .23*ripple(t,.016,138*v,.052,.37)+.085*ripple(t,.049,286*v,.03,.62);
     }else if(kind==='towerDown'){
