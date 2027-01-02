@@ -27,7 +27,11 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Next190-Wallet-World-Replay]' <<< "$subject"; then
+          if grep -Fq '[Next190-Aim-Terrain]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next190-aim-terrain" >> "$GITHUB_OUTPUT"
+            echo "base=bbce6f29549444f8a0fa3cb6e592e2325bbfee79" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next190-Wallet-World-Replay]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next190-wallet-world-replay" >> "$GITHUB_OUTPUT"
             echo "base=4f9ace71f66702596b8fd9115d39abde7a2ba948" >> "$GITHUB_OUTPUT"
@@ -263,8 +267,14 @@ jobs:
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
-          if [ "${{ steps.fixture_scope.outputs.package }}" != "next190-hud-counter-dom" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-hud-owned-dom" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-night-lord-diagnostics" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-world-aria-diagnostics" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-aria-only" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-world-halo-replay" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-wallet-world-replay" ]; then node --test tests/classic-production-preview.test.mjs; fi
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-wallet-world-replay" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" != "next190-hud-counter-dom" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-hud-owned-dom" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-night-lord-diagnostics" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-world-aria-diagnostics" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-aria-only" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-world-halo-replay" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-wallet-world-replay" ] && [ "${{ steps.fixture_scope.outputs.package }}" != "next190-aim-terrain" ]; then node --test tests/classic-production-preview.test.mjs; fi
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-aim-terrain" ]; then
+            git fetch --no-tags --depth=1 origin bbce6f29549444f8a0fa3cb6e592e2325bbfee79 ae7c99cefde9e8876e481ff837118dac3a9e4c83 234d81003013502db12d446be0bb941d57b76a1c
+            git worktree add --detach "$RUNNER_TEMP/lc-190-aim-terrain" 234d81003013502db12d446be0bb941d57b76a1c
+            d="$RUNNER_TEMP/lc-190-aim-terrain/tests/smart-combat-ui/character-combat-package"
+            node --check "$d/run-next190-aim-terrain.cjs"
+            QA_REPO_ROOT="$RUNNER_TEMP/lc-190-aim-terrain" QA_ECONOMY_OUT="$QA_ECONOMY_OUT/preflight" node "$d/run-next190-aim-terrain.cjs" --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-wallet-world-replay" ]; then
             set +e
             git fetch --no-tags --depth=1 origin bbce6f29549444f8a0fa3cb6e592e2325bbfee79 1cfef98341d985477bdaf7abc575125de8d317d2 &&
               git worktree add --detach "$RUNNER_TEMP/lc-190-wallet" bbce6f29549444f8a0fa3cb6e592e2325bbfee79 &&
@@ -439,7 +449,9 @@ jobs:
       - name: Execute selected exact native test
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-wallet-world-replay" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "next190-aim-terrain" ]; then
+            NODE_PATH="$GITHUB_WORKSPACE/node_modules" QA_REPO_ROOT="$RUNNER_TEMP/lc-190-aim-terrain" QA_ECONOMY_OUT="$QA_ECONOMY_OUT" node "$RUNNER_TEMP/lc-190-aim-terrain/tests/smart-combat-ui/character-combat-package/run-next190-aim-terrain.cjs"
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next190-wallet-world-replay" ]; then
             set +e
             wallet_status=$(cat "$RUNNER_TEMP/lc-wallet-status")
             if [ "$wallet_status" -eq 0 ]; then
