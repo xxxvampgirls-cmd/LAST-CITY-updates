@@ -188,7 +188,9 @@ jobs:
         if: always()
         with:
           name: classic-screens
-          path: '*.jpg'
+          path: |
+            *.jpg
+            sakura-p*.webm
 
   classic-stage:
     needs: qa-scope

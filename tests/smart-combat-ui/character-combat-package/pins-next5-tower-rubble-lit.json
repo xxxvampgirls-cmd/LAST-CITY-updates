@@ -1,0 +1,101 @@
+{
+  "base": "ed186c52f13551f4da40d36985b53e5649ff76d8",
+  "changedRoutes": [
+    "babylon-engine.mjs",
+    "minion-lit.mjs"
+  ],
+  "external": {
+    "https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.39.0/babylonjs.loaders.min.js": {
+      "bytes": 901729,
+      "sha256": "e58ccf01354c56a981ddf5969c42d0d60865bb76f3f408f2bda9c05441a2e35c"
+    },
+    "https://cdn.jsdelivr.net/npm/babylonjs@9.39.0/babylon.js": {
+      "bytes": 9083440,
+      "sha256": "afd5c5f989c527555213580fbd3b0fd8b8884b4a3adab8008d7d146e728866ea"
+    }
+  },
+  "files": {
+    "capture-next5-tower-rubble-lit.mjs": "9db3e77052ba66465eb234428f3af8561adde19825fb41e18332fb7741d6465e",
+    "run-next5-tower-rubble-lit.cjs": "9f700efb5bee7d656f1030f7e08ff12c115eb32accfd8b88a262216ca399233e"
+  },
+  "indexBlob": "9d5dc471642b4688542c837a16e1fb609990d3ce",
+  "indexSha256": "5dac2589efe5ccf9beefee613d45828627a1e264309ff13d2da062bbda67460e",
+  "profileFlags": {
+    "bridgeAssembly": "1",
+    "bridges": "1",
+    "companionByteCache": "1",
+    "companionParsedCache": "1",
+    "farview": "1",
+    "flowerRootFit": "1",
+    "focalBridge": "B",
+    "heroCameraBinding": "1",
+    "heroCoverAlpha": "1",
+    "integratedNature": "F",
+    "kickoffWallClock": "1",
+    "lanternDedup": "1",
+    "lanternTorou": "1",
+    "legacyRuinContact": "1",
+    "livingCombatScars": "1",
+    "livingNightCover": "2",
+    "livingNightPalette": "1",
+    "livingNightWest": "1",
+    "livingShrinePilot": "1",
+    "livingShrineVisual": "1",
+    "maykReachGuard": "1",
+    "mineralGlow": "1",
+    "mineralOutcrops": "1",
+    "minionLit": "1",
+    "minionNeutralPigment": "0",
+    "minionTexture": "1",
+    "nature2": "1",
+    "natureComposition": "1",
+    "natureVertexUpload": "1",
+    "nextControls": "1",
+    "oniCoverAlpha": "1",
+    "oniPerimeterContrast": "1",
+    "ordinaryShrineGround": "1",
+    "phase3": "1",
+    "phase4": "1",
+    "phase5": "1",
+    "premiumArchitecture": "1",
+    "premiumArchitectureDetail": "1",
+    "premiumCharacters": "1",
+    "premiumCombat": "1",
+    "premiumRails": "1",
+    "premiumSakuraBlade": "1",
+    "premiumSolarGround": "1",
+    "productionPreview": "1",
+    "sakuraGroundAccents": "1",
+    "shoalSurface": "1",
+    "smartCombatAim": "1",
+    "smartCombatUI": "1",
+    "smartRiver": "B",
+    "stableFog": "1",
+    "terrainLocalCache": "1",
+    "towerRubbleLit": "1",
+    "westPrecinctRuin": "1"
+  },
+  "provenance": {
+    "base": "ed186c52f13551f4da40d36985b53e5649ff76d8",
+    "purpose": "Exact natural first destroyed tower owner; pre-ready shared lit pose controller, A/B/A2 actual camera and phase, no changes to geometry/authority or generic material scope."
+  },
+  "query": "productionPreview=1&hero=3&gpu=0&quality=Ultra&native=1&startupDetail=1&worldAudit=1&premiumArchitectureQA=1&natureVertexUploadQA=1&mineralGlowQA=1&renderCategories=1&audioLifecycle=0&framebench=1&stallTrace=1&stallDetail=1&pacingTrace=1&kickoffWallClock=1&terrainLocalCache=1&nextControls=1&phase3=1&oniCoverAlpha=1&oniPerimeterContrast=1&phase4=1&phase5=1&shoalSurface=1&towerRubbleLit=1",
+  "routes": {
+    "babylon-engine.mjs": {
+      "blob": "06ae03df4efb9f3cc6fed28129f169aa01918921",
+      "bytes": 153719,
+      "sha256": "20c3ee26b4381684e0592dad90019969c46778b8d21525425d410c1f43473fd2"
+    },
+    "index.html": {
+      "blob": "9d5dc471642b4688542c837a16e1fb609990d3ce",
+      "bytes": 627994,
+      "sha256": "5dac2589efe5ccf9beefee613d45828627a1e264309ff13d2da062bbda67460e"
+    },
+    "minion-lit.mjs": {
+      "blob": "204f4c599b447f885b8e9b4ee9affa81e14ed9d3",
+      "bytes": 8632,
+      "sha256": "2bddcfc5532d91f39f2aec7c45838454264324e627a1018453b6ce2865723843"
+    }
+  },
+  "tree": "06b486d1bc34d1938d2ed5aaed38a1d7abeb8bd8"
+}

@@ -1,3 +1,4 @@
+import {makeTerrainEdgeApron} from './terrain-edge-apron.mjs?v=1';
 import {livingMineralLevel} from './living-night-palette.mjs?v=1';
 import {buildMineralOutcrop,mineralGlowPixels,mineralGlowLevel,createMineralGlowVertexData} from './mineral-outcrop.mjs?v=living-night1';
 import {planArchitectureUV,createArchitectureSurface,applyArchitectureUV} from './premium-architecture.mjs?v=aged1';
@@ -984,7 +985,17 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     }
     B.VertexData.ComputeNormals(verts,faces,vNormals);
     Object.assign(wall,{positions:verts,indices:faces,normals:vNormals});
-    geometry('cutaway banks',wall,skirt).freezeWorldMatrix();
+    const apronParams=new URLSearchParams(location.search),apronQA=w.index===0&&valley.battleground&&apronParams.get('edgeApronQA')==='1',apronEnabled=w.index===0&&valley.battleground&&apronParams.get('edgeApron')==='1';
+    const apron=apronEnabled||apronQA?new B.VertexData():null;
+    if(apron)Object.assign(apron,makeTerrainEdgeApron({n,S,step,samples,normals}));
+    const bank=geometry('cutaway banks',apronEnabled?apron:wall,apronEnabled?m:skirt);bank.freezeWorldMatrix();
+    if(apronQA){
+      window.terrainEdgeApronQA={meshId:bank.uniqueId,apply:on=>{
+        (on?apron:wall).applyToMesh(bank);
+        if(!on&&bank.isVerticesDataPresent(B.VertexBuffer.UVKind))bank.removeVerticesData(B.VertexBuffer.UVKind);
+        bank.material=on?m:skirt;bank.refreshBoundingInfo();return bank.uniqueId;
+      }};
+    }
   }
   // Continuous foothills with staggered ridgelines. The low edge leaves room for the outer village.
   let natureRidgeMaterial=null,natureEmbeddedPeaks=0;
@@ -1570,6 +1581,7 @@ export function createClassicWorld({B,scene,hemi,sun,mobile=false,fast=false,hig
     if(typeof window!=='undefined'&&window.captureFlowerRoots)delete window.captureFlowerRoots;
     if(typeof window!=='undefined'&&window.captureWetShoreNative)delete window.captureWetShoreNative;
     if(typeof window!=='undefined'&&window.captureTerrainBoxCulling)delete window.captureTerrainBoxCulling;
+    if(typeof window!=='undefined'&&window.terrainEdgeApronQA)delete window.terrainEdgeApronQA;
     if(typeof window!=='undefined'&&window.captureEnvironmentVisibility)delete window.captureEnvironmentVisibility;
     if(typeof window!=='undefined'&&window.worldArtAuditSnapshot)delete window.worldArtAuditSnapshot;
     if(villageRuinMat){villageRuinMat.diffuseTexture=null;villageRuinMat=null;}naturePools?.dispose();naturePools=null;livingNightCoverActive=false;natureRidgeMaterial=null;natureEmbeddedPeaks=0;

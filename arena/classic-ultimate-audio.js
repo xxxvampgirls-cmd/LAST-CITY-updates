@@ -71,6 +71,7 @@ function warm(c){
  g.setTimeout(()=>idle(step),400);
 }
 function create(get){
+ const refined=!/[?&]phase9=0(?:&|$)/.test(g.location?.search||'');
  const delivered=new WeakSet(), cycle=Object.create(null), last=Object.create(null);
  let voices=0;
  function play(event,source,stage,{local=false}={}){
@@ -80,12 +81,14 @@ function create(get){
   const d=source&&s.player?Math.hypot(source.x-s.player.x,source.y-s.player.y):0;
   const v=(1-limit(d/670,0,1))**2/(1+d/180);
   if(v<.005)return true;
-  if(confirm)delivered.add(event);
   if(voices>=(local?7:5)||!local&&c.currentTime-(last[stage]??-Infinity)<.092)return true;
+  if(confirm)delivered.add(event);
   if(!local)last[stage]=c.currentTime;
   const id=index+':'+stage, i=cycle[id]??0;cycle[id]=(i+1)%variants;
   const sample=c.createBufferSource(), volume=c.createGain(), pan=source&&s.player&&c.createStereoPanner?.();
-  sample.buffer=buffer(c,index,stage,i);volume.gain.value=v*(confirm?.50:.45)*(local?1:.74);
+  sample.buffer=buffer(c,index,stage,i);// Reduce crowd build-up while retaining the local contact transient.
+  const gain=v*(confirm?.50:.45)*(local?1:.74);
+  volume.gain.value=refined?gain/Math.sqrt(1+voices*(local?.12:.32)):gain;
   sample.connect(volume);
   if(pan){pan.pan.value=limit(s.pan?.(source)??0,-.86,.86);volume.connect(pan).connect(s.output);}else volume.connect(s.output);
   ++voices;sample.onended=()=>{--voices;sample.disconnect();volume.disconnect();pan?.disconnect();};

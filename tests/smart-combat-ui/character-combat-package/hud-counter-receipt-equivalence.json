@@ -1,0 +1,583 @@
+{
+  "artifactId": 18468142963,
+  "runId": 53303975591,
+  "archiveSHA": "423077b35130a2fa17e7104544a20a53424c9c7e85d1ff00e34dfa28d5ffa65f",
+  "rows": [
+    {
+      "tag": "640x320-ru-item3",
+      "text": "Оберег Кицунэ\n★ 200 ◈\nЗдоровье +60 · Урон вражеских ульт −20%",
+      "aria": "Купить Оберег Кицунэ · 200 ◈ · Здоровье +60 · Ультимейты врагов: −20% урона. Уникальный.",
+      "title": "Купить Оберег Кицунэ · 200 ◈ · Здоровье +60 · Ультимейты врагов: −20% урона. Уникальный. · Рекомендуется",
+      "icon": "ward",
+      "area": 10027.125,
+      "offer": {
+        "left": 370,
+        "right": 478,
+        "top": 105,
+        "bottom": 197.84375,
+        "width": 108,
+        "height": 92.84375,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "fixed",
+        "top": "105px",
+        "right": "162px",
+        "width": "108px"
+      }
+    },
+    {
+      "tag": "640x320-ru-item4",
+      "text": "Клинок рассечения\n★ 165 ◈\nАтака +18 · Урон сквозь щит: 50% вместо 38%",
+      "aria": "Купить Клинок рассечения · 165 ◈ · Атака +18 · По активному щиту героя: 50% вместо 38% урона. Уникальный.",
+      "title": "Купить Клинок рассечения · 165 ◈ · Атака +18 · По активному щиту героя: 50% вместо 38% урона. Уникальный. · Рекомендуется",
+      "icon": "pierce",
+      "area": 11235.375,
+      "offer": {
+        "left": 370,
+        "right": 478,
+        "top": 105,
+        "bottom": 209.03125,
+        "width": 108,
+        "height": 104.03125,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "fixed",
+        "top": "105px",
+        "right": "162px",
+        "width": "108px"
+      }
+    },
+    {
+      "tag": "640x320-en-item3",
+      "text": "Kitsune Ward\n★ 200 ◈\nHealth +60 · Enemy ult damage −20%",
+      "aria": "Buy Kitsune Ward · 200 ◈ · Health +60 · Enemy ultimate damage −20%. Unique.",
+      "title": "Buy Kitsune Ward · 200 ◈ · Health +60 · Enemy ultimate damage −20%. Unique. · Recommended",
+      "icon": "ward",
+      "area": 10027.125,
+      "offer": {
+        "left": 370,
+        "right": 478,
+        "top": 105,
+        "bottom": 197.84375,
+        "width": 108,
+        "height": 92.84375,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "fixed",
+        "top": "105px",
+        "right": "162px",
+        "width": "108px"
+      }
+    },
+    {
+      "tag": "640x320-en-item4",
+      "text": "Sunder Blade\n★ 165 ◈\nAttack +18 · Through shield: 50% vs 38% damage",
+      "aria": "Buy Sunder Blade · 165 ◈ · Attack +18 · Against active hero shields: 50% damage instead of 38%. Unique.",
+      "title": "Buy Sunder Blade · 165 ◈ · Attack +18 · Against active hero shields: 50% damage instead of 38%. Unique. · Recommended",
+      "icon": "pierce",
+      "area": 11235.375,
+      "offer": {
+        "left": 370,
+        "right": 478,
+        "top": 105,
+        "bottom": 209.03125,
+        "width": 108,
+        "height": 104.03125,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "fixed",
+        "top": "105px",
+        "right": "162px",
+        "width": "108px"
+      }
+    },
+    {
+      "tag": "667x320-ru-item3",
+      "text": "Оберег Кицунэ\n★ 200 ◈\nЗдоровье +60 · Урон вражеских ульт −20%",
+      "aria": "Купить Оберег Кицунэ · 200 ◈ · Здоровье +60 · Ультимейты врагов: −20% урона. Уникальный.",
+      "title": "Купить Оберег Кицунэ · 200 ◈ · Здоровье +60 · Ультимейты врагов: −20% урона. Уникальный. · Рекомендуется",
+      "icon": "ward",
+      "area": 10027.125,
+      "offer": {
+        "left": 397,
+        "right": 505,
+        "top": 105,
+        "bottom": 197.84375,
+        "width": 108,
+        "height": 92.84375,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "fixed",
+        "top": "105px",
+        "right": "162px",
+        "width": "108px"
+      }
+    },
+    {
+      "tag": "667x320-ru-item4",
+      "text": "Клинок рассечения\n★ 165 ◈\nАтака +18 · Урон сквозь щит: 50% вместо 38%",
+      "aria": "Купить Клинок рассечения · 165 ◈ · Атака +18 · По активному щиту героя: 50% вместо 38% урона. Уникальный.",
+      "title": "Купить Клинок рассечения · 165 ◈ · Атака +18 · По активному щиту героя: 50% вместо 38% урона. Уникальный. · Рекомендуется",
+      "icon": "pierce",
+      "area": 11235.375,
+      "offer": {
+        "left": 397,
+        "right": 505,
+        "top": 105,
+        "bottom": 209.03125,
+        "width": 108,
+        "height": 104.03125,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "fixed",
+        "top": "105px",
+        "right": "162px",
+        "width": "108px"
+      }
+    },
+    {
+      "tag": "667x320-en-item3",
+      "text": "Kitsune Ward\n★ 200 ◈\nHealth +60 · Enemy ult damage −20%",
+      "aria": "Buy Kitsune Ward · 200 ◈ · Health +60 · Enemy ultimate damage −20%. Unique.",
+      "title": "Buy Kitsune Ward · 200 ◈ · Health +60 · Enemy ultimate damage −20%. Unique. · Recommended",
+      "icon": "ward",
+      "area": 10027.125,
+      "offer": {
+        "left": 397,
+        "right": 505,
+        "top": 105,
+        "bottom": 197.84375,
+        "width": 108,
+        "height": 92.84375,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "fixed",
+        "top": "105px",
+        "right": "162px",
+        "width": "108px"
+      }
+    },
+    {
+      "tag": "667x320-en-item4",
+      "text": "Sunder Blade\n★ 165 ◈\nAttack +18 · Through shield: 50% vs 38% damage",
+      "aria": "Buy Sunder Blade · 165 ◈ · Attack +18 · Against active hero shields: 50% damage instead of 38%. Unique.",
+      "title": "Buy Sunder Blade · 165 ◈ · Attack +18 · Against active hero shields: 50% damage instead of 38%. Unique. · Recommended",
+      "icon": "pierce",
+      "area": 11235.375,
+      "offer": {
+        "left": 397,
+        "right": 505,
+        "top": 105,
+        "bottom": 209.03125,
+        "width": 108,
+        "height": 104.03125,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "fixed",
+        "top": "105px",
+        "right": "162px",
+        "width": "108px"
+      }
+    },
+    {
+      "tag": "719x360-ru-item3",
+      "text": "Оберег Кицунэ\n★ 200 ◈\nЗдоровье +60 · Урон вражеских ульт −20%",
+      "aria": "Купить Оберег Кицунэ · 200 ◈ · Здоровье +60 · Ультимейты врагов: −20% урона. Уникальный.",
+      "title": "Купить Оберег Кицунэ · 200 ◈ · Здоровье +60 · Ультимейты врагов: −20% урона. Уникальный. · Рекомендуется",
+      "icon": "ward",
+      "area": 10027.125,
+      "offer": {
+        "left": 594.734375,
+        "right": 702.734375,
+        "top": 56,
+        "bottom": 148.84375,
+        "width": 108,
+        "height": 92.84375,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "absolute",
+        "top": "6px",
+        "right": "8px",
+        "width": "108px"
+      }
+    },
+    {
+      "tag": "719x360-ru-item4",
+      "text": "Клинок рассечения\n★ 165 ◈\nАтака +18 · Урон сквозь щит: 50% вместо 38%",
+      "aria": "Купить Клинок рассечения · 165 ◈ · Атака +18 · По активному щиту героя: 50% вместо 38% урона. Уникальный.",
+      "title": "Купить Клинок рассечения · 165 ◈ · Атака +18 · По активному щиту героя: 50% вместо 38% урона. Уникальный. · Рекомендуется",
+      "icon": "pierce",
+      "area": 11235.375,
+      "offer": {
+        "left": 594.734375,
+        "right": 702.734375,
+        "top": 56,
+        "bottom": 160.03125,
+        "width": 108,
+        "height": 104.03125,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "absolute",
+        "top": "6px",
+        "right": "8px",
+        "width": "108px"
+      }
+    },
+    {
+      "tag": "719x360-en-item3",
+      "text": "Kitsune Ward\n★ 200 ◈\nHealth +60 · Enemy ult damage −20%",
+      "aria": "Buy Kitsune Ward · 200 ◈ · Health +60 · Enemy ultimate damage −20%. Unique.",
+      "title": "Buy Kitsune Ward · 200 ◈ · Health +60 · Enemy ultimate damage −20%. Unique. · Recommended",
+      "icon": "ward",
+      "area": 10027.125,
+      "offer": {
+        "left": 594.734375,
+        "right": 702.734375,
+        "top": 56,
+        "bottom": 148.84375,
+        "width": 108,
+        "height": 92.84375,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "absolute",
+        "top": "6px",
+        "right": "8px",
+        "width": "108px"
+      }
+    },
+    {
+      "tag": "719x360-en-item4",
+      "text": "Sunder Blade\n★ 165 ◈\nAttack +18 · Through shield: 50% vs 38% damage",
+      "aria": "Buy Sunder Blade · 165 ◈ · Attack +18 · Against active hero shields: 50% damage instead of 38%. Unique.",
+      "title": "Buy Sunder Blade · 165 ◈ · Attack +18 · Against active hero shields: 50% damage instead of 38%. Unique. · Recommended",
+      "icon": "pierce",
+      "area": 11235.375,
+      "offer": {
+        "left": 594.734375,
+        "right": 702.734375,
+        "top": 56,
+        "bottom": 160.03125,
+        "width": 108,
+        "height": 104.03125,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "absolute",
+        "top": "6px",
+        "right": "8px",
+        "width": "108px"
+      }
+    },
+    {
+      "tag": "844x390-ru-item3",
+      "text": "Оберег Кицунэ\n★ 200 ◈\nЗдоровье +60 · Урон вражеских ульт −20%",
+      "aria": "Купить Оберег Кицунэ · 200 ◈ · Здоровье +60 · Ультимейты врагов: −20% урона. Уникальный.",
+      "title": "Купить Оберег Кицунэ · 200 ◈ · Здоровье +60 · Ультимейты врагов: −20% урона. Уникальный. · Рекомендуется",
+      "icon": "ward",
+      "area": 10027.125,
+      "offer": {
+        "left": 718.296875,
+        "right": 826.296875,
+        "top": 50,
+        "bottom": 142.84375,
+        "width": 108,
+        "height": 92.84375,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "absolute",
+        "top": "0px",
+        "right": "8px",
+        "width": "108px"
+      }
+    },
+    {
+      "tag": "844x390-ru-item4",
+      "text": "Клинок рассечения\n★ 165 ◈\nАтака +18 · Урон сквозь щит: 50% вместо 38%",
+      "aria": "Купить Клинок рассечения · 165 ◈ · Атака +18 · По активному щиту героя: 50% вместо 38% урона. Уникальный.",
+      "title": "Купить Клинок рассечения · 165 ◈ · Атака +18 · По активному щиту героя: 50% вместо 38% урона. Уникальный. · Рекомендуется",
+      "icon": "pierce",
+      "area": 11235.375,
+      "offer": {
+        "left": 718.296875,
+        "right": 826.296875,
+        "top": 50,
+        "bottom": 154.03125,
+        "width": 108,
+        "height": 104.03125,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "absolute",
+        "top": "0px",
+        "right": "8px",
+        "width": "108px"
+      }
+    },
+    {
+      "tag": "844x390-en-item3",
+      "text": "Kitsune Ward\n★ 200 ◈\nHealth +60 · Enemy ult damage −20%",
+      "aria": "Buy Kitsune Ward · 200 ◈ · Health +60 · Enemy ultimate damage −20%. Unique.",
+      "title": "Buy Kitsune Ward · 200 ◈ · Health +60 · Enemy ultimate damage −20%. Unique. · Recommended",
+      "icon": "ward",
+      "area": 10027.125,
+      "offer": {
+        "left": 718.296875,
+        "right": 826.296875,
+        "top": 50,
+        "bottom": 142.84375,
+        "width": 108,
+        "height": 92.84375,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "absolute",
+        "top": "0px",
+        "right": "8px",
+        "width": "108px"
+      }
+    },
+    {
+      "tag": "844x390-en-item4",
+      "text": "Sunder Blade\n★ 165 ◈\nAttack +18 · Through shield: 50% vs 38% damage",
+      "aria": "Buy Sunder Blade · 165 ◈ · Attack +18 · Against active hero shields: 50% damage instead of 38%. Unique.",
+      "title": "Buy Sunder Blade · 165 ◈ · Attack +18 · Against active hero shields: 50% damage instead of 38%. Unique. · Recommended",
+      "icon": "pierce",
+      "area": 11235.375,
+      "offer": {
+        "left": 718.296875,
+        "right": 826.296875,
+        "top": 50,
+        "bottom": 154.03125,
+        "width": 108,
+        "height": 104.03125,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "absolute",
+        "top": "0px",
+        "right": "8px",
+        "width": "108px"
+      }
+    },
+    {
+      "tag": "915x412-ru-item3",
+      "text": "Оберег Кицунэ\n★ 200 ◈\nЗдоровье +60 · Урон вражеских ульт −20%",
+      "aria": "Купить Оберег Кицунэ · 200 ◈ · Здоровье +60 · Ультимейты врагов: −20% урона. Уникальный.",
+      "title": "Купить Оберег Кицунэ · 200 ◈ · Здоровье +60 · Ультимейты врагов: −20% урона. Уникальный. · Рекомендуется",
+      "icon": "ward",
+      "area": 11141.25,
+      "offer": {
+        "left": 776.484375,
+        "right": 896.484375,
+        "top": 50,
+        "bottom": 142.84375,
+        "width": 120,
+        "height": 92.84375,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "absolute",
+        "top": "0px",
+        "right": "8px",
+        "width": "120px"
+      }
+    },
+    {
+      "tag": "915x412-ru-item4",
+      "text": "Клинок рассечения\n★ 165 ◈\nАтака +18 · Урон сквозь щит: 50% вместо 38%",
+      "aria": "Купить Клинок рассечения · 165 ◈ · Атака +18 · По активному щиту героя: 50% вместо 38% урона. Уникальный.",
+      "title": "Купить Клинок рассечения · 165 ◈ · Атака +18 · По активному щиту героя: 50% вместо 38% урона. Уникальный. · Рекомендуется",
+      "icon": "pierce",
+      "area": 11141.25,
+      "offer": {
+        "left": 776.484375,
+        "right": 896.484375,
+        "top": 50,
+        "bottom": 142.84375,
+        "width": 120,
+        "height": 92.84375,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "absolute",
+        "top": "0px",
+        "right": "8px",
+        "width": "120px"
+      }
+    },
+    {
+      "tag": "915x412-en-item3",
+      "text": "Kitsune Ward\n★ 200 ◈\nHealth +60 · Enemy ult damage −20%",
+      "aria": "Buy Kitsune Ward · 200 ◈ · Health +60 · Enemy ultimate damage −20%. Unique.",
+      "title": "Buy Kitsune Ward · 200 ◈ · Health +60 · Enemy ultimate damage −20%. Unique. · Recommended",
+      "icon": "ward",
+      "area": 9821.25,
+      "offer": {
+        "left": 776.484375,
+        "right": 896.484375,
+        "top": 50,
+        "bottom": 131.84375,
+        "width": 120,
+        "height": 81.84375,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "absolute",
+        "top": "0px",
+        "right": "8px",
+        "width": "120px"
+      }
+    },
+    {
+      "tag": "915x412-en-item4",
+      "text": "Sunder Blade\n★ 165 ◈\nAttack +18 · Through shield: 50% vs 38% damage",
+      "aria": "Buy Sunder Blade · 165 ◈ · Attack +18 · Against active hero shields: 50% damage instead of 38%. Unique.",
+      "title": "Buy Sunder Blade · 165 ◈ · Attack +18 · Against active hero shields: 50% damage instead of 38%. Unique. · Recommended",
+      "icon": "pierce",
+      "area": 11163.75,
+      "offer": {
+        "left": 776.484375,
+        "right": 896.484375,
+        "top": 50,
+        "bottom": 143.03125,
+        "width": 120,
+        "height": 93.03125,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "absolute",
+        "top": "0px",
+        "right": "8px",
+        "width": "120px"
+      }
+    },
+    {
+      "tag": "360x800-ru-item3",
+      "text": "Оберег Кицунэ\n★ 200 ◈\nЗдоровье +60 · Урон вражеских ульт −20%",
+      "aria": "Купить Оберег Кицунэ · 200 ◈ · Здоровье +60 · Ультимейты врагов: −20% урона. Уникальный.",
+      "title": "Купить Оберег Кицунэ · 200 ◈ · Здоровье +60 · Ультимейты врагов: −20% урона. Уникальный. · Рекомендуется",
+      "icon": "ward",
+      "area": 8965.125,
+      "offer": {
+        "left": 196,
+        "right": 352,
+        "top": 200.5625,
+        "bottom": 258.03125,
+        "width": 156,
+        "height": 57.46875,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "static",
+        "top": "auto",
+        "right": "auto",
+        "width": "156px"
+      }
+    },
+    {
+      "tag": "360x800-ru-item4",
+      "text": "Клинок рассечения\n★ 165 ◈\nАтака +18 · Урон сквозь щит: 50% вместо 38%",
+      "aria": "Купить Клинок рассечения · 165 ◈ · Атака +18 · По активному щиту героя: 50% вместо 38% урона. Уникальный.",
+      "title": "Купить Клинок рассечения · 165 ◈ · Атака +18 · По активному щиту героя: 50% вместо 38% урона. Уникальный. · Рекомендуется",
+      "icon": "pierce",
+      "area": 8965.125,
+      "offer": {
+        "left": 196,
+        "right": 352,
+        "top": 200.5625,
+        "bottom": 258.03125,
+        "width": 156,
+        "height": 57.46875,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "static",
+        "top": "auto",
+        "right": "auto",
+        "width": "156px"
+      }
+    },
+    {
+      "tag": "360x800-en-item3",
+      "text": "Kitsune Ward\n★ 200 ◈\nHealth +60 · Enemy ult damage −20%",
+      "aria": "Buy Kitsune Ward · 200 ◈ · Health +60 · Enemy ultimate damage −20%. Unique.",
+      "title": "Buy Kitsune Ward · 200 ◈ · Health +60 · Enemy ultimate damage −20%. Unique. · Recommended",
+      "icon": "ward",
+      "area": 8965.125,
+      "offer": {
+        "left": 196,
+        "right": 352,
+        "top": 186.765625,
+        "bottom": 244.234375,
+        "width": 156,
+        "height": 57.46875,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "static",
+        "top": "auto",
+        "right": "auto",
+        "width": "156px"
+      }
+    },
+    {
+      "tag": "360x800-en-item4",
+      "text": "Sunder Blade\n★ 165 ◈\nAttack +18 · Through shield: 50% vs 38% damage",
+      "aria": "Buy Sunder Blade · 165 ◈ · Attack +18 · Against active hero shields: 50% damage instead of 38%. Unique.",
+      "title": "Buy Sunder Blade · 165 ◈ · Attack +18 · Against active hero shields: 50% damage instead of 38%. Unique. · Recommended",
+      "icon": "pierce",
+      "area": 10710.375,
+      "offer": {
+        "left": 196,
+        "right": 352,
+        "top": 186.765625,
+        "bottom": 255.421875,
+        "width": 156,
+        "height": 68.65625,
+        "visible": true,
+        "pointerEvents": "auto"
+      },
+      "cascade": {
+        "position": "static",
+        "top": "auto",
+        "right": "auto",
+        "width": "156px"
+      }
+    }
+  ]
+}

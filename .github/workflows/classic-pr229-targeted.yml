@@ -11,7 +11,7 @@ permissions:
   actions: read
 jobs:
   targeted:
-    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-wreck-preflight' || github.event.pull_request.head.ref == 'dot/qa-next5-compact-rail' || github.event.pull_request.head.ref == 'dot/qa-next5-nav-goal') && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.event.pull_request.head.ref == 'dot/classic-1811-lab046-playable' || github.event.pull_request.head.ref == 'dot/qa-next5-wreck-preflight' || github.event.pull_request.head.ref == 'dot/qa-next5-compact-rail' || github.event.pull_request.head.ref == 'dot/qa-next5-nav-goal' || github.event.pull_request.head.ref == 'dot/qa-next5-tower-rubble-lit' || github.event.pull_request.head.ref == 'dot/release-190-unified' || github.event.pull_request.head.ref == 'dot/qa-190-next6-combined') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -27,7 +27,55 @@ jobs:
         id: fixture_scope
         run: |
           subject=$(git log -1 --format=%s)
-          if grep -Fq '[Next5-Nav-Goal-AB]' <<< "$subject"; then
+          if grep -Fq '[Phase9-All-Ults-HUD]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase9-all-ults" >> "$GITHUB_OUTPUT"
+            echo "base=dcf2e39d13e5f6f13f022d7b3ce58e9958fbe0a5" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase9-Terrain-Diagnostic]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase9-terrain-diagnostic" >> "$GITHUB_OUTPUT"
+            echo "base=40678f01b14dfa01db6bca3dfc840f6168acb3a5" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Phase9-Terrain-Revalidate]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=phase9-terrain-revalidate" >> "$GITHUB_OUTPUT"
+            echo "base=40678f01b14dfa01db6bca3dfc840f6168acb3a5" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next6-Oni-Default]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next6-oni-default" >> "$GITHUB_OUTPUT"
+            echo "base=40678f01b14dfa01db6bca3dfc840f6168acb3a5" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next6-River-Owner]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next6-river-owner" >> "$GITHUB_OUTPUT"
+            echo "base=b499f3b1bcff3f0549286dacd842782bd1390385" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next6-Prebake-Asset]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next6-prebake-asset" >> "$GITHUB_OUTPUT"
+            echo "base=41f1aef38fe6c9bd91dd051b37191b6099c870f1" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next6-Prebake-Root]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next6-prebake-root" >> "$GITHUB_OUTPUT"
+            echo "base=e755eadfa4010ff19da3b8f9ab33017557808eac" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next6-Scoped-Match]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next6-scoped-match" >> "$GITHUB_OUTPUT"
+            echo "base=d5bfa8f1106522fa2143801cc9330adf57264c48" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next6-Default-Smoke]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next6-default-smoke" >> "$GITHUB_OUTPUT"
+            echo "base=d5bfa8f1106522fa2143801cc9330adf57264c48" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next6-Combined-Native]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next6-match" >> "$GITHUB_OUTPUT"
+            echo "base=d5bfa8f1106522fa2143801cc9330adf57264c48" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Release190-Unified]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=release190-match" >> "$GITHUB_OUTPUT"
+            echo "base=ed186c52f13551f4da40d36985b53e5649ff76d8" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next5-Tower-Rubble-Lit]' <<< "$subject"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "package=next5-tower-rubble-lit" >> "$GITHUB_OUTPUT"
+            echo "base=ed186c52f13551f4da40d36985b53e5649ff76d8" >> "$GITHUB_OUTPUT"
+          elif grep -Fq '[Next5-Nav-Goal-AB]' <<< "$subject"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "package=next5-nav-goal-ab" >> "$GITHUB_OUTPUT"
             echo "base=0c2144c5b78dbf087a9d1095335b9775d0d0e83f" >> "$GITHUB_OUTPUT"
@@ -173,7 +221,24 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "${{ steps.fixture_scope.outputs.base }}"
           node --test tests/classic-production-preview.test.mjs
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "next5-nav-goal-ab" ]; then
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-diagnostic" ]; then
+            node tests/smart-combat-ui/character-combat-package/run-phase9-terrain-diagnostic.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-terrain-revalidate" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/oni-default.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-phase9-terrain-revalidate.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next6-oni-default" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/oni-default.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-next6-oni-default.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next6-scoped-match" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/jungle-debris-contact.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-next6-scoped-match.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "release190-match" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/tower-rubble-lit.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-release190-match.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next5-tower-rubble-lit" ]; then
+            node --test tests/smart-combat-ui/character-combat-package/tower-rubble-lit.test.mjs
+            node tests/smart-combat-ui/character-combat-package/run-next5-tower-rubble-lit.cjs --verify-routes
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "next5-nav-goal-ab" ]; then
             node --test tests/smart-combat-ui/character-combat-package/nav-goal-reuse.test.mjs
             node tests/smart-combat-ui/character-combat-package/run-next5-nav-goal-ab.cjs --verify-routes
           elif [ "${{ steps.fixture_scope.outputs.package }}" = "next5-compact-rail" ]; then
@@ -238,7 +303,16 @@ jobs:
       - name: Execute selected exact native test
         if: steps.fixture_scope.outputs.run == 'true'
         run: |
-          if [ "${{ steps.fixture_scope.outputs.package }}" = "shrine-first-hit-accent" ]; then node tests/factory-real-production-living-shrine/run-shrine-first-hit-accent.cjs
+          if [ "${{ steps.fixture_scope.outputs.package }}" = "phase9-all-ults" ]; then
+            set +e
+            QA_UI_OUT="$QA_ECONOMY_OUT/hud-layout" node tests/smart-combat-ui/character-combat-package/battle-notice-layout.cjs
+            ui_status=$?
+            node tests/smart-combat-ui/character-combat-package/run-phase9-all-ults.cjs
+            ult_status=$?
+            set -e
+            echo "Independent HUD status=$ui_status; actual all-ten status=$ult_status"
+            test "$ui_status" -eq 0 && test "$ult_status" -eq 0
+          elif [ "${{ steps.fixture_scope.outputs.package }}" = "shrine-first-hit-accent" ]; then node tests/factory-real-production-living-shrine/run-shrine-first-hit-accent.cjs
           else node tests/smart-combat-ui/character-combat-package/run-${{ steps.fixture_scope.outputs.package }}.cjs; fi
       - uses: actions/upload-artifact@v4
         if: always() && steps.fixture_scope.outputs.run == 'true'

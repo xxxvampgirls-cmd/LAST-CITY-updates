@@ -112,11 +112,44 @@ export function fragmentLift(t){
  const u=t<.56?t/.56:(t-.56)/.24;
  return (t<.56?18:3.3)*4*u*(1-u);
 }
+// Reuse alternate ground slots. Each style has a distinct silhouette in
+// polar coordinates. The authoritative windup still owns the outer rim.
+export function waveFacet(put,b,f,j,n,u,light,height,crowd=0,dx,dz,crest){
+ if(!(u>0&&u<1))return;
+ const angle=f.angle||0,width=f.cone?2*Math.acos(.2):tauFull;
+ const a=width*(j/n-.5),t=angle+a,beat=crest??Math.sin(Math.PI*u);
+ const sweep=u*(2-u),turn=tauFull*u,side=Math.abs(a)*2/width;
+ let r=.18+.73*sweep,h=2,roll=0,tilt=0;
+ switch(f.style){
+  case 0: {const petal=.5+.5*Math.cos(5*a-turn*.45);r*=.67+.33*petal;h+=16*petal;tilt=.47*Math.sin(5*a-turn*.45);break}
+  case 1: r*=.75+.22*Math.sin(2*a+turn);h+=10*(1+Math.cos(2*a+turn));roll=.58;break;
+  case 2: r=.54+.36*sweep;h+=27*Math.sqrt(1-sweep);roll=-.46;break;
+  case 3: r*=1-.38*side;h+=17*(1-side);tilt=.67*Math.sign(a);break;
+  case 4: r*=.87+.13*Math.cos(12*a);h+=26*Math.cos(6*a)**2;break;
+  case 5: r*=.63+.35*Math.abs(Math.sin(3*a+turn));h+=7;tilt=-.76*Math.sin(3*a+turn);break;
+  case 6: r*=.52+.48*Math.sin(side*Math.PI*.83);h+=17*side;roll=-.8;break;
+  case 7: r*=.76+.23*Math.cos(4*a);h+=31*(1-side*.5);roll=.38;break;
+  case 8: r*=.78+.20*Math.cos(9*a+turn);h+=26*(1-side);tilt=Math.sin(11*a)*.86;break;
+  case 9: r*=.68+.3*Math.sin(a-turn);h+=37*sweep*(.5+.5*Math.cos(a-turn));roll=-.62;break;
+ }
+ const radius=f.reach*r,x=f.a.x+radius*(dx??Math.cos(t)),z=f.a.y+radius*(dz??Math.sin(t)),ground=height(x,z);
+ if(!Number.isFinite(ground))return;
+ const fade=beat/(1+.24*crowd),rise=h*fade*light;
+ put(b,x,ground+1+rise*.82,z,(1.2+rise*.09)*fade,.65*fade+rise*.75,radius*width/n*.84*fade,tilt*.25,-t,roll*beat);
+}
 export function combat(B,scene,batch,put,sparks,debris,mobile){
  const next=new URLSearchParams(globalThis.location?.search).get('nextControls')==='1';
  const polish=next&&new URLSearchParams(globalThis.location?.search).get('phase3')==='1';
  const oniRimPolish=polish&&new URLSearchParams(globalThis.location?.search).get('oniPerimeterContrast')==='1';
+ const pigmentProfile=new URLSearchParams(globalThis.location?.search);
+ // Accepted post-hit Oni pigment is default in unified 190; explicit 0 keeps the A/B baseline.
+ const oniImpactPigment=polish&&(pigmentProfile.has('oniImpactPigment')?pigmentProfile.get('oniImpactPigment')==='1':pigmentProfile.get('productionPreview')==='1');
+ let oniShardBlendMode=B.Engine.ALPHA_ADD;
  const layered=polish&&new URLSearchParams(globalThis.location?.search).get('phase4')==='1';
+ const signature=layered&&new URLSearchParams(globalThis.location?.search).get('phase9')!=='0';
+ // Per-hero follow-through: elevation and roll at mid-swing.
+ const sweepHeight=[5,8,2,-3,7,-5,4,10,-2,6],sweepRoll=[.20,-.32,.11,.04,-.18,.36,-.24,.44,-.06,.29];
+ const cinematic=layered&&new URLSearchParams(globalThis.location?.search).get('phase8')!=='0';
  const colors=['#ff7fa2','#56eaff','#ffbc62','#c4fc8c','#ffcf5c','#c19aff','#ef68ce','#66ffcd','#51a6ff','#ff6748','#ffd67e'];
  const arcs=new Map(),bits=new Map();
  function pool(style,cut=false){
@@ -124,13 +157,33 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
   if(!map.has(style)){
    const mesh=cut?ribbon(B,scene):B.MeshBuilder.CreatePolyhedron('shard',{type:1,size:1},scene);
    const b=batch('fx '+style,mesh,colors[style]||colors[1],cut?12:80,.84);
-   b.mat.alphaMode=B.Engine.ALPHA_ADD;b.mat.alpha=cut?.73:.52;map.set(style,b);
+   b.mat.alphaMode=oniImpactPigment&&!cut&&style===3?oniShardBlendMode:B.Engine.ALPHA_ADD;b.mat.alpha=cut?.73:.52;map.set(style,b);
   }
   return map.get(style);
  }
  const smoke=batch('ash',B.MeshBuilder.CreateIcoSphere('dust',{radius:1,subdivisions:1},scene),'#896f60',40,.24);
  const tau=Math.PI*2;
  const update=(v,height)=>{
+  if(oniImpactPigment){
+   // Preserve charging and unrelated same-style visuals. The actual Oni hit
+   // also creates a stock heavy-contact cue (reach38/.48); it may share pigment
+   // only if the factory recognized it and its time/location/direction match
+   // this actual post-impact wave. The ribbon and all geometry stay stock.
+   const events=v.combatFx||[],wave=events.find(f=>f?.style===3&&f.mode==='ultimate'&&f.cone===true&&v.premiumOniWaves?.has(f)&&f.life>0&&(1-f.life)*f.max>=f.windup&&(1-f.life)*f.max<f.max);
+   let other=false;
+   if(wave){
+    const age=(1-wave.life)*wave.max-wave.windup;
+    for(const f of events){
+     if(f===wave||f?.style!==3||!f.mode&&!f.slash&&!f.destruction)continue;
+     const dx=(f.a?.x??Infinity)-wave.a.x,dz=(f.a?.y??Infinity)-wave.a.y,d=Math.hypot(dx,dz);
+     const linked=f.mode==='crush'&&f.reach===38&&f.max===.48&&v.premiumHeavyAccents?.has(f)&&f.life>0&&Math.abs((1-f.life)*f.max-age)<=1/30+1e-7&&d>1e-6&&d<=wave.reach&&dx*Math.cos(wave.angle)+dz*Math.sin(wave.angle)>=.2*d&&Math.cos(f.angle-wave.angle)>=.2;
+     if(!linked){other=true;break}
+    }
+   }
+   oniShardBlendMode=wave&&!other?B.Engine.ALPHA_COMBINE:B.Engine.ALPHA_ADD;
+   const existing=bits.get(3)?.mat;
+   if(existing&&existing.alphaMode!==oniShardBlendMode)existing.alphaMode=oniShardBlendMode;
+  }
   const quality=({Low:.35,Medium:.57,High:.82,Ultra:1})[v.fxBudget]||.7;
   const density=quality*(mobile?.7:1)*(scene.getEngine().getFps()<43?.55:1);
   const light=v.quietLight?.38:1;
@@ -140,6 +193,15 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
    if(f?.mode==='shrine-fracture-accent'){const shapes=planShrineFractureAccent(f,height,density);for(const q of shapes||[])put(q.kind==='smoke'?smoke:debris,...q.values);continue;}
    const {a,mode,style=1,reach:r=24,angle=0}=f;
    const p=1-f.life,life=f.life,x=a.x,z=a.y,y=height(x,z),age=p*f.max;
+   if(cinematic&&f.healCue&&life>0){
+    const u=1-life,amp=Math.sin(Math.PI*u)*light;
+    const leaf=pool(7,true);
+    for(let i=0;i<2&&leaf.n<leaf.max/2;i++){
+     const r=(12+7*u)*amp;
+     put(leaf,x,y+6+31*u,z,r,14*amp,r,0,i*Math.PI+u*4,.32);
+    }
+    continue;
+   }
    if(!mode&&!f.slash&&!f.destruction)continue;
    const b=pool(style),count=Math.ceil(density*14);
    if(f.destruction){
@@ -170,11 +232,17 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
      const stroke=polish?s*s*(3-2*s):s;
      if(follow>0){
       const edge=pool(style,true),yaw=-angle+1.09*(1-stroke);
-      const bank=layered?.13+.22*Math.sin(stroke*Math.PI):.13;
-      put(edge,x,y+23,z,size,22*stroke*follow,size*light,0,yaw,bank);
+      const lift=signature?Math.sin(stroke*Math.PI):0;
+      const handY=y+23+(sweepHeight[style]||0)*lift;
+      const bank=(layered?.13+.22*Math.sin(stroke*Math.PI):.13)+(sweepRoll[style]||0)*lift;
+      put(edge,x,handY,z,size,22*stroke*follow,size*light,0,yaw,bank);
       if(layered&&stroke>.2&&edge.n<edge.max/2){
        const tip=.87*size;
-       put(edge,x,y+22,z,tip,5*follow*stroke,tip*light,0,yaw+.16,bank-.1);
+       if(cinematic&&edge.n+1<edge.max/2){
+        const lag=(1-stroke)*.38+.11,fade=follow*Math.sin(stroke*Math.PI);
+        put(edge,x,handY-2,z,size*.73,11*fade*light,size*.73,lag*.3,yaw+lag,bank-.28);
+       }
+       put(edge,x,handY-1,z,tip,5*follow*stroke,tip*light,0,yaw+.16,bank-.1);
       }
      }
     }
@@ -191,14 +259,33 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
     // outward phase. The true full stock cone and warning remain untouched.
     const waveT=oniWave?Math.max(0,Math.min(1,k)):0;
     const waveR=oniWave?Math.min(225,r)*(.34+.66*waveT*(2-waveT)):0;
-    const n=Math.ceil(22+density*19);
+    // Keep all telegraphs and both endpoints. Thin only overlapping
+    // post-impact arcs, without allocating a per-frame candidate list.
+    let overlap=0;
+    if(layered&&!charging)for(const other of v.combatFx){
+     if(other===f||other.mode!=='ultimate'||!other.a||!((1-other.life)*other.max>=other.windup))continue;
+     const dx=x-other.a.x,dz=z-other.a.y,span=r+other.reach;
+     if(dx*dx+dz*dz<span*span&&++overlap===3)break;
+    }
+    const n=Math.ceil((22+density*19)/(1+.19*overlap));
+    if(cinematic&&!charging&&k<1&&!overlap&&!f.cone&&accents[style]){
+     const ring=pool(style,true),pulse=Math.sin(Math.PI*k),radius=r*(.19+.18*k);
+     const count=style===0?5:style===7?4:3;
+     if(ring.n+count<=ring.max/2)for(let i=0;i<count;i++){
+      const arc=angle+i*tau/count+accents[style][1]*k;
+      put(ring,x,y+2+2*pulse,z,radius,3*pulse*light,radius*(.62+.38*pulse),0,arc,.035);
+     }
+    }
+    const u=Math.min(1,Math.max(0,k)),crest=Math.sin(Math.PI*u);
     for(let j=0;j<=n;j++){
      const t=angle+width*(j/n-.5),dx=Math.cos(t),dz=Math.sin(t);
      // Reuse alternate perimeter slots only after impact. No deformation of warning.
      if(layered&&!charging&&j%2===1&&j<n){
-      const u=Math.min(1,Math.max(0,k)),crest=Math.sin(Math.PI*u);
+      if(cinematic)waveFacet(put,b,f,j,n,u,light,height,overlap,dx,dz,crest);
+      else {
       const radius=r*(.14+.84*u*(2-u)),X=x+radius*dx,Z=z+radius*dz;
       put(b,X,height(X,Z)+1.2+crest,Z,1.3+crest,.65+1.25*crest*light,radius*width/n*.74*(1-u*u),0,-t);
+      }
       if(j%3!==0)continue;
      }
      const R=charging?r:layered?r:r*(1+.04*k);
@@ -239,6 +326,10 @@ export function combat(B,scene,batch,put,sparks,debris,mobile){
    }else if(mode==='guard'){
     // Exact blocked-contact preview: turn the existing single feathered ribbon
     // into a brief upright parry stroke. This is not a persistent shield.
+    if(cinematic&&p<.8){
+     const pulse=Math.sin(Math.PI*p/.8),shield=pool(7,true);
+     if(shield.n<shield.max/2)put(shield,x,y+21,z,19*pulse,12*pulse*light,19*pulse,1.35,Math.PI-angle-.4,.25);
+    }
     if(v.premiumGuardAccents?.has(f)){
      const sweep=22*(.68+.32*Math.sin(Math.PI*p)),rise=4*Math.sin(Math.PI*p);
      put(pool(7,true),x,y+23+rise,z,sweep,22*(.65+.35*life),sweep,.92,Math.PI-angle+.36*(p-.5),.18);

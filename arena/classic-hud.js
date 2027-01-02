@@ -159,7 +159,30 @@
   compass.title='Исходный ракурс';flip.title='Развернуть камеру';
   compass.onclick=()=>{if(thirdPerson){thirdYawGoal=player.angle||0;thirdPitch=0;return}orbit+=Math.atan2(Math.sin(homeYaw-orbit),Math.cos(homeYaw-orbit));tiltGoal=0;returnCamera()};
   flip.onclick=()=>{if(thirdPerson)thirdYawGoal+=Math.PI;else orbit+=Math.PI;};
-  hud.append(compass,flip);
+  const camera=el('cameraControls'),toggle=document.createElement('button');
+  toggle.id='cameraToggle';toggle.type='button';toggle.setAttribute('aria-controls','zoomOut zoomValue zoomIn cameraFollow lcCompass lcFlip');
+  function expandCamera(open){
+    camera.classList.toggle('expanded',open);toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'Свернуть':'Камера';
+  }
+  toggle.onclick=()=>expandCamera(!camera.classList.contains('expanded'));
+  camera.prepend(toggle);expandCamera(false);
+  const wide=matchMedia('(orientation:landscape)');
+  function dockCamera(){(wide.matches?camera:hud).append(compass,flip);expandCamera(false)}
+  wide.addEventListener('change',dockCamera);dockCamera();
+  stage.addEventListener('pointerdown',e=>{if(camera.classList.contains('expanded')&&!camera.contains(e.target))expandCamera(false)},true);
+  const seals=[
+   'M32 6Q56 32 32 58Q8 32 32 6M6 32Q32 8 58 32Q32 56 6 32',
+   'M45 6A26 26 0 1 0 58 44A24 24 0 0 1 45 6',
+   'M32 5L54 15V32Q51 49 32 59Q13 49 10 32V15ZM32 16V47M20 29H44',
+   'M5 32Q32 2 59 32Q32 62 5 32ZM32 19L40 32L32 45L24 32Z',
+   'M32 4L39 22L58 15L45 32L58 49L39 42L32 60L25 42L6 49L19 32L6 15L25 22Z',
+   'M7 49L49 7L47 21L14 54ZM23 11L55 46L49 54L14 13Z',
+   'M12 51Q48 54 47 16L36 23L46 5L59 24L51 21Q57 60 12 51',
+   'M7 11L25 22H39L57 11L51 42L32 56L13 42ZM15 28L26 35M49 28L38 35',
+   'M35 4L10 37H28L21 60L55 24H36L45 4Z',
+   'M13 53Q3 34 24 18L22 32Q40 21 34 5Q62 30 49 50L35 57Q43 42 31 36Q33 48 21 55Z'
+  ];
+  let seal=-1;
   const commands = {
     hit:['Атака','Space','cd',.72], dash:['Рывок','Q','dash',5],
     ult:[window.axeNinja&&selected===1?'Буря':'Ульта','R','ult',16], pet:['Спутник','E','petCd',8],
@@ -285,6 +308,7 @@
   }
   const lordObjective=el('lcLordObjective');
   const clock=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+  const lordCompactTitle=window.matchMedia('(orientation:landscape) and (max-width:780px)');
   function objectiveTarget(boss){
     return !alive(boss)&&lordSiege&&alive(lordSiege)?lordSiege:boss.home||boss;
   }
@@ -311,8 +335,9 @@
     const detail=state==='waiting'?'Осадная волна за захват':
       state==='available'?(typeof battlefieldCampEnabled==='function'&&battlefieldCampEnabled()?['I · Захватите с союзниками','II · Броня +8%','III · Броня +16%'][ClassicMechanicalLord.stageAt(time)]:'Захватите с союзниками'):botName?botName+duty:ally?'Сопровождайте по центру':'Защитите центр';
     const action=siege?'Показать осаду на карте':'Показать логово Лорда';
-    put('lcLordTitle',title);put('lcLordDetail',detail);
-    const label=title+'. '+detail+'. '+action+'.';
+    put('lcLordTitle',state==='waiting'&&lordCompactTitle.matches?'Лорд · '+clock(wait):title);put('lcLordDetail',detail);
+    const locale=window.classicLocale;
+    const label=state==='waiting'&&locale?.language==='en'?locale.text(title)+'. '+locale.text(detail)+'. '+locale.text(action)+'.':title+'. '+detail+'. '+action+'.';
     if(lordObjective.getAttribute('aria-label')!==label)lordObjective.setAttribute('aria-label',label);
     if(lordObjective.title!==action)lordObjective.title=action;
     if (lordObjective.dataset.state!==state||(botName&&lordObjective.dataset.assignedBot!==botName)) {
@@ -341,11 +366,53 @@
     const t=el(id);
     if (t.textContent!==String(v)) t.textContent=v;
   }
+  // Stock quick-offer and owned-list identity are the only triggers. This
+  // presentation lane never changes item authority or any active gesture.
+  let counterOfferToken=null,counterOwnedToken=null;
+  function compactCounterPassive(item,en){
+    if(item.counter==='ward'){
+      const pct=Math.round(100-strategyCounterDamage(100,false,true,false,true));
+      return (en?'Enemy ult damage −':'Урон вражеских ульт −')+pct+'%';
+    }
+    if(item.counter==='pierce'){
+      const withPierce=Math.round(strategyCounterDamage(100,true,false,true,false)),withoutPierce=Math.round(strategyCounterDamage(100,true,false,false,false));
+      return en?'Through shield: '+withPierce+'% vs '+withoutPierce+'% damage':'Урон сквозь щит: '+withPierce+'% вместо '+withoutPierce+'%';
+    }
+    return '';
+  }
+  function syncCounterPresentation(){
+    const offer=quickOfferShown;
+    if(offer!==counterOfferToken&&!quickOfferPointer){
+      const item=offer?ITEMS[offer.id]:null;
+      if(!item?.counter)counterOfferToken=offer;
+      else if(offer.en===(document.documentElement.lang==='en')&&quickOffer&&!quickOffer.hidden&&Number(quickOffer.dataset.offer)===offer.id&&Number(quickOffer.dataset.preferred)===offer.preferred&&quickOffer.dataset.offerKind===(offer.fallback?'available':'recommended')){
+        const en=offer.en,full=shopItemPassive(item,en),compact=compactCounterPassive(item,en),stockStats=shopItemStats(item,en);
+        const stats=quickOffer.querySelector('.lc-quick-offer-stats'),aria=quickOffer.getAttribute('aria-label'),title=quickOffer.title;
+        if(stats&&full&&compact&&stats.textContent===stockStats&&aria?.endsWith(' · '+stockStats)&&title.startsWith(aria)){
+          const nextAria=aria+' · '+full;
+          stats.textContent=stockStats+' · '+compact;quickOffer.setAttribute('aria-label',nextAria);quickOffer.title=nextAria+title.slice(aria.length);counterOfferToken=offer;
+        }
+      }
+    }
+    if(!shopRefresh||shopEvolutionTab||!tacticsEnabled()){counterOwnedToken=null;return;}
+    const en=document.documentElement.lang==='en',old=counterOwnedToken;
+    if(old&&old.refresh===shopRefresh&&old.counterTab===shopCounterTab&&old.inventory===inventory&&old.count===inventory.length&&old.en===en&&(!old.view||old.view.isConnected))return;
+    const token={refresh:shopRefresh,counterTab:shopCounterTab,inventory,count:inventory.length,en};
+    const item=inventory.find(x=>x.counter==='pierce');if(!item){counterOwnedToken=token;return;}
+    const view=el('classicShopLoadout'),key=inventory.map(x=>ITEMS.indexOf(x)).join(',')+'|'+(en?'en':'ru');
+    if(!view||view.dataset.key!==key)return;
+    const info=view.querySelector('[data-owned-item="'+ITEMS.indexOf(item)+'"] small'),full=shopItemPassive(item,en);
+    if(!info||!full||info.title!==full||info.getAttribute('aria-label')!==full)return;
+    const compact=compactCounterPassive(item,en);
+    if(info.textContent!==compact)info.textContent=compact;
+    token.view=view;counterOwnedToken=token;
+  }
   let last=0,hero;
   function tick() {
     const now=performance.now();
     if (!inMatch || !player || now-last<66) return;
     last=now;
+    syncCounterPresentation();
     if (hero!==player) {
       hero=player;
       put('lcName', player.name);
@@ -364,7 +431,7 @@
     const progress=player.lv>=15?70:player.xp%70;
     el('lcXp').setAttribute('aria-valuenow',progress);
     el('lcXp').firstElementChild.style.width=(progress*100/70)+'%';
-    put('lcGold',Math.round(shownGold));
+    put('lcGold',Math.round(player.gold));
     el('lcGold').style.textShadow=player.gold-shownGold>.4?'0 0 8px #ffe376':'';
     el('lcGold').style.color=player.gold-shownGold>.4?'#fff6b9':'';put('lcBlue',score[0]);put('lcRed',score[1]);
     put('lcClock',Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0'));
@@ -372,6 +439,15 @@
     updateLordObjective(bosses[0]);
     el('lcRevive').hidden=alive(player)||over;
     if(!alive(player))put('lcRevive','Возрождение · '+Math.max(0,Math.ceil(player.resp-time))+' с');
+    const sealIndex=player.team*5+player.i;
+    if(sealIndex!==seal&&seals[sealIndex]){
+      seal=sealIndex;
+      const ult=skills.querySelector('[data-skill="ult"]');
+      const color=['#de6294','#c84848','#349da0','#525faf','#d98e35','#4462a1','#27855e','#9c5abb','#d75a37','#a74226'][sealIndex];
+      const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#ffdf94" fill-opacity=".44" stroke="#fff5d5" stroke-width="3" stroke-linejoin="round" d="'+seals[sealIndex]+'"/></svg>';
+      ult.style.setProperty('--glyph','url("data:image/svg+xml,'+encodeURIComponent(svg)+'")');
+      ult.style.setProperty('--aura',color);ult.title=ULTIMATES[sealIndex].name+' · R';
+    }
     for (const {id,button,prop,duration,extra,label} of slots) {
       const left=Math.max(0,(player[prop]||0)-time);
       button.style.setProperty('--charge', (100*clamp(1-left/duration,0,1)).toFixed(1)+'%');
